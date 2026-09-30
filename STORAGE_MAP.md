@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-09-30T19:20:48+00:00 | scan_id=6
+Updated: 2026-09-30T19:24:11+00:00 | scan_id=7
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 47G | 178G | 21% | / |
+| /dev/block/dm-63 | 225G | 47G | 179G | 21% | / |
 | /dev | 2.7G | 2.4M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-09-30T19:20:48+00:00 | scan_id=6
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 47G | 178G | 21% | /sdcard |
+| /storage/emulated/0 | 225G | 47G | 179G | 21% | /sdcard |
 
-## /sdcard/Download (43 entries)
+## /sdcard/Download (44 entries)
 
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - DefaultRemoteOffice.zip (25367751 bytes, 2026-09-27T13:49:36+00:00)
@@ -59,6 +59,7 @@ Updated: 2026-09-30T19:20:48+00:00 | scan_id=6
 - rootfs.tar.xz (40787696 bytes, 2026-09-29T20:21:36+00:00)
 - rootfs.tar.xz.asc (833 bytes, 2026-09-29T20:21:28+00:00)
 - terminal-backup-20260930_184313.tar.gz (28304 bytes, 2026-09-30T18:43:35+00:00)
+- terminal-backup-20260930_192048.tar.gz (58753 bytes, 2026-09-30T19:20:49+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - zoho-cliq-admin-handbook.pdf (2076436 bytes, 2026-09-27T16:18:19+00:00)
 
@@ -69,8 +70,8 @@ Updated: 2026-09-30T19:20:48+00:00 | scan_id=6
 - /sdcard/Download/nautilus_nutstore_amd64.deb (64386 bytes, 2026-09-30T15:53:15+00:00)
 
 ## Sessions
-- total logged in DB: 5
-- latest terminal_md: /root/sessions/terminal_6_20260930_192048.md
+- total logged in DB: 6
+- latest terminal_md: /root/sessions/terminal_7_20260930_192411.md
 - subfolder: /root/sessions/
 
 ## Notes
