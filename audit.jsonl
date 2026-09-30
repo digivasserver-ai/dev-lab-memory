@@ -3,3 +3,4 @@
 {"ts":"2026-09-30T18:43:35Z","agent":"opencode","action":"terminal_backup","target":"/sdcard/Download/terminal-backup-20260930_184313.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:18:48Z","agent":"opencode","action":"mega_sdk_login","target":"Digivas.server@gmail.com","result":"ok 1.7G/25G 7492 entries"}
 {"ts":"2026-09-30T20:21:45Z","agent":"opencode","action":"consolidate_tumbleweed","target":"POST-TUMBLEWEED.tar","result":"23 files 4.7G"}
+{"ts":"2026-09-30T20:25:06Z","agent":"opencode","action":"park_nutstore_use_mega","result":"nutstore disabled, mega primary"}
