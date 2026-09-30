@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-09-30T20:23:33+00:00 | scan_id=10
+Updated: 2026-09-30T20:24:13+00:00 | scan_id=11
 
 ## Disks
 
@@ -52,8 +52,8 @@ Updated: 2026-09-30T20:23:33+00:00 | scan_id=10
 - /sdcard/Download/nautilus_nutstore_amd64.deb (64386 bytes, 2026-09-30T15:53:15+00:00)
 
 ## Sessions
-- total logged in DB: 9
-- latest terminal_md: /root/sessions/terminal_10_20260930_202333.md
+- total logged in DB: 10
+- latest terminal_md: /root/sessions/terminal_11_20260930_202413.md
 - subfolder: /root/sessions/
 
 ## Notes
