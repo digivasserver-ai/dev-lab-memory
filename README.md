@@ -1,7 +1,5 @@
 # dev-lab-memory
-Continuous AI memory: versioned, survives rebuilds.
-- MEMORY.md: long-term facts
-- STORAGE_MAP.md: auto storage map (30min)
-- sessions/: terminal snapshots + LATEST.md
-- audit.jsonl: Nutstore/MCP call audit
-Sync: /root/map_storage.sh copies fresh dumps here; commit after each scan.
+Continuous AI memory — versioned, survives rebuilds. Start at DEV-PAPERS.md.
+- MEMORY.md: long-term facts | STORAGE_MAP.md: auto map | sessions/: snapshots
+- MEGA.md: cloud SDK | wiki/: dev docs | audit.jsonl: call log
+Sync: map_storage.sh every 30min auto-commits. "save point" -> savepoint.sh.
