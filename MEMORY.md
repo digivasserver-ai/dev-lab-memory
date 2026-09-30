@@ -56,4 +56,17 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 
 ## One-word commands
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
-- "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, audit).
+- "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github sync, audit).
+
+## GitHub integration (2026-09-30)
+- Division: Mega = bulk storage + backup tarballs; GitHub = versioned mirror of /root/dev-lab-memory.
+- gh 2.102.0 at /root/bin/gh (official linux_arm64 static build). Sync script /root/github_sync.sh [--check|--init|--push|--tag NAME], docs /root/dev-lab-memory/GITHUB.md.
+- Push uses GIT_ASKPASS so GITHUB_USER/GITHUB_TOKEN stay in /root/.profile only; repo had no remote at install time.
+- Blocked until user adds GITHUB_TOKEN + GITHUB_USER (fine-grained PAT, repo scope) to /root/.profile, then run `github_sync.sh --init`.
+- Secret guard: github_sync.sh scans before every commit (glpat-*, ghp_*, github_pat_*, **REDACTED**, literal *_TOKEN=/*_PASS=) and aborts.
+- Leak found+scrubbed: live GitLab PAT glpat-<redacted> was committed in sessions/terminal_8..13. History rewritten (filter-branch + reflog expire + gc), tree clean. Rotate that GitLab PAT — still present in /sdcard and Mega tarballs.
+- Also fixed: savepoint.sh and devlab_init.sh had MEGA_PASSWORD hardcoded; both now source /root/.profile. /root/bin/python3 shim (uv 3.10) added for the Nutstore client.
+
+## Nutstore Linux verdict (2026-09-30)
+- Downloads page "arm64" option serves nutstore_linux_dist_aarch64.tar.gz (200); nutstore_linux_dist_arm64.tar.gz is 403 (no such file).
+- install_core.sh ran ok -> ~/.local/share/applications/nutstore-menu.desktop. Python side starts, but bundled JRE/SWT dies (no DISPLAY, no Xvfb) => GUI client unusable headless. Nutstore stays parked.

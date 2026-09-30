@@ -8,3 +8,4 @@ Mapper: /root/map_mega.py -> /root/storage_map.db table mega_files(scan_id,ts,me
 Latest: scan_id=11, 7492 entries, total 1698422792 bytes.
 Env: MEGA_EMAIL/MEGA_PASSWORD in /root/.profile (never commit secrets).
 Use for: primary cloud storage (Nutstore parked). Upload memory/backups here on request.
+Division of labour: Mega = bytes + backup tarballs (/Tumbleweed-Dev-Lab). GitHub = versioned mirror of this memory repo -> see GITHUB.md + /root/github_sync.sh. Mega copies of the repo were taken 2026-09-30 and contain a since-scrubbed GitLab PAT, so the GitLab token must be rotated.

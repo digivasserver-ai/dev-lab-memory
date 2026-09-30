@@ -18,3 +18,8 @@ Read in this order:
 ## Status (2026-09-30)
 - Nutstore PARKED (401). Primary Mega (1.7G/25G). GitLab MCP needs_auth until restart loads GITLAB_TOKEN.
 - Terminal aarch64 openSUSE Tumbleweed proot; .deb amd64 incompatible — native aarch64 core in /root/.nutstore/dist.
+
+## GitHub (added 2026-09-30)
+- gh 2.102.0 at /root/bin/gh; sync script /root/github_sync.sh [--check|--init|--push|--tag NAME]; details in GITHUB.md.
+- Mega = storage/bytes, GitHub = versioned memory mirror. Push needs GITHUB_USER + GITHUB_TOKEN in /root/.profile (GIT_ASKPASS, token never on disk).
+- Secret leak fixed: live GitLab PAT was committed in sessions/terminal_8..13 (2026-09-30). History scrubbed with filter-branch + reflog expire + gc; repo is clean and has no remote, so nothing left GitLab-style. **Rotate that GitLab PAT** — it still exists in /sdcard + Mega tarballs.
