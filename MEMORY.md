@@ -63,7 +63,7 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 - gh 2.102.0 at /root/bin/gh (official linux_arm64 static build). Sync script /root/github_sync.sh [--check|--init|--push|--tag NAME], docs /root/dev-lab-memory/GITHUB.md.
 - Push uses GIT_ASKPASS so GITHUB_USER/GITHUB_TOKEN stay in /root/.profile only; repo had no remote at install time.
 - Blocked until user adds GITHUB_TOKEN + GITHUB_USER (fine-grained PAT, repo scope) to /root/.profile, then run `github_sync.sh --init`.
-- Secret guard: github_sync.sh scans before every commit (glpat-*, ghp_*, github_pat_*, **REDACTED**, literal *_TOKEN=/*_PASS=) and aborts.
+- Secret guard: github_sync.sh scans before every commit (glpat-…, ghp_…, github_pat_…, the Mega password literal, literal *_TOKEN=/*_PASS=) and aborts.
 - Leak found+scrubbed: live GitLab PAT glpat-<redacted> was committed in sessions/terminal_8..13. History rewritten (filter-branch + reflog expire + gc), tree clean. Rotate that GitLab PAT — still present in /sdcard and Mega tarballs.
 - Also fixed: savepoint.sh and devlab_init.sh had MEGA_PASSWORD hardcoded; both now source /root/.profile. /root/bin/python3 shim (uv 3.10) added for the Nutstore client.
 

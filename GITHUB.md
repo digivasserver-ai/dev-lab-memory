@@ -15,7 +15,7 @@ Role split: **Mega** = bulk cloud storage + backup tarballs (1.7G/25G). **GitHub
 - `--init` creates the repo private via `gh repo create` and sets the remote.
 
 ## Safety
-- `github_sync.sh` runs a secret scan before every commit and aborts on `glpat-*`, `ghp_*`, `github_pat_*`, `**REDACTED**`, or a literal `*_TOKEN=`/`*_PASS=` value. Verified clean after the 2026-09-30 scrub.
+- `github_sync.sh` runs a secret scan before every commit and aborts on `glpat-…`, `ghp_…`, `github_pat_…`, `**REDACTED_MEGA_PASS**`, or a literal `*_TOKEN=`/`*_PASS=` value. Verified clean after the 2026-09-30 scrub.
 - Use a fine-grained PAT, not a classic PAT; rotate if it ever lands in a log or tarball.
 
 ## Status
