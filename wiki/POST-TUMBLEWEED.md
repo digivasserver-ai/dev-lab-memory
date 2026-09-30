@@ -33,3 +33,9 @@ Single file: `/sdcard/Download/POST-TUMBLEWEED.tar` (4.7G)
 ## Notes
 - aarch64 media matches this terminal (aarch64 Tumbleweed proot). x86_64 ISOs are for other hosts.
 - Single-file tar duplicates folder (4.7G x2 = 9.4G). Delete folder or tar to reclaim.
+
+## Study (2026-09-30)
+- Source: official openSUSE `image-opensuse` Jenkins #5321, built 2026-09-27 on native arm64 (`shf-buildd08`), serial 20260927_04:27, arch aarch64, variant default, types container+VM.
+- Recipe: distrobuilder `opensuse.yaml` — Tumbleweed, zypper base (apparmor, dbus, iproute2, sudo, tar, which...), GRUB EFI (arm64/x86_64 shims), cloud-init, KDE Plasma desktop variant (sddm autologin user `opensuse`, NOPASSWD sudo).
+- Integrity: SHA256SUMS covers 9 artifacts (rootfs, disk.qcow2, meta, incus, image.yaml, build.log, vcdiff). Note build.log shows `gpg: no valid OpenPGP data found` during base download — verify signatures manually before trusting images.
+- This terminal matches: aarch64 Tumbleweed proot — use aarch64 NET ISO / rootfs, not x86_64 media.
