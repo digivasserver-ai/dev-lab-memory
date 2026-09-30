@@ -62,3 +62,25 @@ Three more bound arguments to the wrong parameters: `manage_orphans` (dry_run→
 - Tests: `tests/test_server_dispatch.py`, 16 tests over `call_tool` with mocked backends asserting exact argument mapping. Suite now 250 passed / 1 pre-existing fail.
 - Local checkout used by the MCP server lives on branch `local/tumbleweed-fixes` (merges both PR branches). Do not leave the clone on `main`, or the running server loses the fixes.
 - Verified-safe tools after the fix: query_file_ownership, optimize_mirrors, manage_orphans, manage_install_reason, query_package_history. Write tools (install_obs_package, remove_packages with cascade) were **not** exercised live.
+
+## Third upstream PR: command detection (2026-09-30)
+Third live-test finding: `check_command_exists` in `utils.py` ran `os.system("which <cmd>")`. This proot has zypper at /bin/zypper but **no `which` binary at all**, so every guarded tool misreported `CommandNotFound` — e.g. `manage_orphans(action='list')` claimed "zypper is not installed or not in PATH". The helper is used in 9 places, so the blast radius is wider than one tool.
+- PR: https://github.com/chrisjohntapp/suse-mcp/pull/3 (branch `fix/command-detection-without-which`).
+- Fix: `shutil.which` (pure Python, no subprocess, same PATH semantics). Existing exception-path test repointed to `shutil.which`; new `tests/test_utils_command_detection.py` with 3 tests including the exact regression case (tool on PATH, no `which`).
+- After the fix, `list_orphan_packages()` returns real data: `{"orphan_count": 0, "has_orphans": false}`.
+
+## MCP test summary (2026-09-30, live calls)
+| tool | before | after (on local/tumbleweed-fixes) |
+|---|---|---|
+| get_system_info | ok | ok |
+| analyze_storage / analyze_zypper_conf / analyze_rpm_macros | NotFound (Fedora paths) | ok (PR #1) |
+| check_database_freshness | ok | ok |
+| manage_patterns | ok | ok |
+| query_file_ownership | TypeError every call | mode dispatch (PR #2) |
+| optimize_mirrors | TypeError every call | mirror_url→baseurl (PR #2) |
+| query_package_history | TypeError every call | query_type mapped (PR #2) |
+| manage_orphans | wrong args + CommandNotFound | fixed (PR #2 + #3) |
+| manage_install_reason list | wrong args | list→list_explicit_packages (PR #2) |
+| remove_packages | force/cascade unreachable | mapped (PR #2), not exercised live (destructive) |
+
+Local branch `local/tumbleweed-fixes` carries all three fixes: 253 passed, 1 pre-existing fail. Restart opencode to load the dispatcher and command-detection fixes into the running server.

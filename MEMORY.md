@@ -80,7 +80,8 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Caution: install_obs_package / remove_packages / manage_orphans / optimize_mirrors are write tools — ask before use.
 - PR https://github.com/chrisjohntapp/suse-mcp/pull/1 (open): SUSE path fix, merged macro sources, host-arch detection, 4 new tests.
 - PR https://github.com/chrisjohntapp/suse-mcp/pull/2 (open): six unified tools were wired to wrong function signatures — query_file_ownership / optimize_mirrors / query_package_history raised TypeError on every call on any platform; manage_orphans / remove_packages / manage_install_reason bound args wrongly (force-cascade was unreachable). Fixed + 16 dispatcher tests. Suite 250 pass / 1 pre-existing fail.
-- Local checkout runs branch local/tumbleweed-fixes (merges both PRs). Never leave /root/mcp/suse-mcp on main or the live server loses the fixes.
+- PR https://github.com/chrisjohntapp/suse-mcp/pull/3 (open): check_command_exists shelled out to the `which` binary, absent in this proot, so zypper-dependent tools all reported CommandNotFound. Replaced with shutil.which + 3 tests.
+- Local checkout runs branch local/tumbleweed-fixes (merges all three PRs). Never leave /root/mcp/suse-mcp on main or the live server loses the fixes.
 - Rejected: official SUSE Multi-Linux Manager MCP (needs podman + an MLM fleet server; N/A for one proot terminal).
 
 ## One-word commands

@@ -9,3 +9,4 @@
 {"ts":"2026-09-30T20:55:04Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205504.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:55:50Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205550.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:59:49Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205949.tar.gz","result":"ok"}
+{"ts":"2026-09-30T23:02:56Z","agent":"opencode","action":"suse_mcp_command_detection_fix","root_cause":"check_command_exists used os.system(which), binary absent in proot -> CommandNotFound for zypper","fix":"shutil.which","pr":"https://github.com/chrisjohntapp/suse-mcp/pull/3","tests":"tests/test_utils_command_detection.py 3 tests; local suite 253 pass 1 pre-existing fail","verify":"list_orphan_packages -> orphan_count 0","local_branch":"local/tumbleweed-fixes (3 PRs merged)"}
