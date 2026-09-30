@@ -78,6 +78,7 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Root cause found and fixed: upstream hard-coded Fedora paths. Tumbleweed ships /etc/zypp/zypper.conf (not /etc/zypper/) and its RPM macros live in /usr/lib/rpm/macros + macros.d + platform/aarch64-linux (not a single /etc/rpm/macros file). Patched src/suse_ops_server/config.py accordingly; both tools now return real data (14 files, 355 macros, build_arch aarch64). Patch kept at /root/mcp/suse-mcp-tumbleweed.patch. Upstream suite: 230 pass, 1 pre-existing fail (test_analyze_storage_cache_stats).
 - Fixes: installed `hostname` via zypper; wrote /usr/local/bin/uptime shim (procps 4.0.7 here ships no /bin/uptime) that reads /proc/uptime so reported uptime is real.
 - Caution: install_obs_package / remove_packages / manage_orphans / optimize_mirrors are write tools — ask before use.
+- Upstream contribution: fork digivasserver-ai/suse-mcp + PR https://github.com/chrisjohntapp/suse-mcp/pull/1 (open) carrying the SUSE path fix, merged macro sources, host-arch detection and 4 new tests (red-first per the repo AGENTS.md TDD rule). Suite 234 pass / 1 pre-existing fail.
 - Rejected: official SUSE Multi-Linux Manager MCP (needs podman + an MLM fleet server; N/A for one proot terminal).
 
 ## One-word commands

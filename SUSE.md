@@ -39,3 +39,9 @@ The toolset includes write operations: `install_obs_package`, `remove_packages`,
 
 ## Rejected alternative
 Official **SUSE Multi-Linux Manager MCP** (`registry.suse.com/suse/agentic/mcp/multi-linux-manager`, tech preview v0.5) is containerised and needs podman plus a running MLM server managing a fleet. Neither exists here, so it does not apply to a single proot terminal. Re-evaluate only if this lab ever grows into a managed multi-host estate.
+
+## Upstream contribution (2026-09-30)
+- Fork: `digivasserver-ai/suse-mcp`, branch `fix/suse-paths-and-macro-layout`, PR: https://github.com/chrisjohntapp/suse-mcp/pull/1 (open).
+- Patch contents: SUSE zypper.conf path + Fedora fallback, merged RPM macro sources, host-arch detection via `rpm --eval %{_arch}`, plus a new `TestSuseLayoutFallbacks` class (4 tests) written red-first per the repo's AGENTS.md TDD rule.
+- Local clone `/root/mcp/suse-mcp` now also carries a `fork` remote, so `git push fork fix/suse-paths-and-macro-layout` refreshes the PR (token via GIT_ASKPASS, same helper pattern as the memory mirrors).
+- Upstream suite with the fix: 234 passed, 1 pre-existing failure. No CI runs configured on that fork (0 workflow runs).
