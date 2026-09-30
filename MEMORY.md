@@ -70,3 +70,11 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 ## Nutstore Linux verdict (2026-09-30)
 - Downloads page "arm64" option serves nutstore_linux_dist_aarch64.tar.gz (200); nutstore_linux_dist_arm64.tar.gz is 403 (no such file).
 - install_core.sh ran ok -> ~/.local/share/applications/nutstore-menu.desktop. Python side starts, but bundled JRE/SWT dies (no DISPLAY, no Xvfb) => GUI client unusable headless. Nutstore stays parked.
+
+## GitHub live (2026-09-30 21:54Z)
+- Private repo created: https://github.com/digivasserver-ai/dev-lab-memory (visibility PRIVATE, verified via gh api)
+- Token in use: classic PAT ghp_… supplied by user, stored /root/.profile (0600) only; push path = GIT_ASKPASS, never in git config/remote.
+- Local branch `master` tracks origin/master. `savepoint-<ts>` and snapshot tags mirrored.
+- Token also lives in opencode session logs (/root/.local/share/opencode/*) because it was pasted in chat — rotate the PAT once a fine-grained one replaces it.
+- map_storage.sh now redacts tokens/passwords from every generated snapshot before git (belt-and-braces after the leak).
+- Still outstanding: rotate the GitLab PAT glpat-<redacted> (present in old /sdcard + Mega tarballs) and consider purging those tarballs.
