@@ -1,2 +1,6 @@
-- [[POST-TUMBLEWEED]]
-- [[MEGA]] (see ../MEGA.md)
+- [[POST-TUMBLEWEED]] — origin post: media, build artifacts, distrobuilder recipe, extract study
+- [[../MASTER_MAP]] — live system map (auto, /root/master_map.sh)
+- [[../SPIDER_MAP]] — visual system map (Mermaid + backbone)
+- [[../MEMORY]] — long-term facts
+- [[../CREDENTIALS]] — disposable-key swap runbook
+- [[../MEGA]] / [[../GITHUB]] / [[../GITLAB]] — the three cloud surfaces

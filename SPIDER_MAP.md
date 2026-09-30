@@ -24,8 +24,21 @@ mindmap
         terminal_<scan>.md
       wiki/
         POST-TUMBLEWEED.md
+        origin post, 4.7G media
+        + build artifacts
+        "where this stands now"
       audit.jsonl
         every call + savepoint
+    INTEGRATION
+      opencode.jsonc
+        instructions 5 always-on
+        references 8 on-demand
+      memory_sync.sh
+        verify + repair
+        push both mirrors
+      master_map.sh
+      loop 30min
+        map + mega + push
     AUTOMATION
       map_storage.sh
         df ps who history
@@ -42,6 +55,7 @@ mindmap
         github sync
       master_map.sh
       github_sync.sh
+      gitlab_sync.sh
         check init push tag
         GIT_ASKPASS
         pre-commit secret scan
@@ -121,6 +135,7 @@ mindmap
 ```
 dev-lab
  ├─ MEMORY      MEMORY.md -> MASTER_MAP.md -> STORAGE_MAP.md -> sessions/ -> wiki/ -> audit.jsonl
+ ├─ INTEGRATION opencode.jsonc wiring -> memory_sync.sh (verify/repair/push)
  ├─ AUTOMATION  loop(30m) -> map_storage.sh + map_mega.py + master_map.sh -> git -> github_sync.sh
  │               savepoint.sh = scan + commit + tag + tarball + audit + push
  ├─ STATE       storage_map.db(scans,disks,files,sessions,mega_files) + /root + /sdcard + backup

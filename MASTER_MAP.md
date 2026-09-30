@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-09-30T22:10:21+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
+Updated: 2026-09-30T22:14:22+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -29,7 +29,8 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | savepoint.sh | `/root/savepoint.sh` | 2026-09-30 22:05:07 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-09-30 22:09:18 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-09-30 22:09:13 |
-| master_map.sh | `/root/master_map.sh` | 2026-09-30 22:10:19 |
+| master_map.sh | `/root/master_map.sh` | 2026-09-30 22:14:12 |
+| memory_sync.sh | `/root/memory_sync.sh` | 2026-09-30 22:12:44 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-09-30 21:11:32 |
 | storage_map.db | `/root/storage_map.db` | 5480448 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
@@ -61,9 +62,16 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 51, pending: 0
+- commits: 53, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20260930_205550 savepoint-20260930_205949 snap-20260930_203248-clean 
+
+## 6b. Memory integration (what the AI loads)
+
+- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 8 on-demand references
+- always-on: MEMORY.md | MASTER_MAP.md | DEV-PAPERS.md | STORAGE_MAP.md | LATEST.md
+- on-demand: credentials, dev-papers, github, gitlab, master-map, mega, memory, post-tumbleweed
+- integrity check: /root/memory_sync.sh (memory sync) - verifies every path exists, pushes both mirrors, logs an audit line
 
 ## 7. Secrets (never in git)
 
@@ -81,6 +89,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | "Dev-Lab-init" | /root/devlab_init.sh — memory check, ensure loop, fresh local+mega scan, env checks |
 | "save point" | /root/savepoint.sh — scan, commit, tag, tarball, github + gitlab sync, audit |
 | "master map" | /root/master_map.sh — regenerate this page |
+| "memory sync" | /root/memory_sync.sh — verify + repair the memory layer, push both mirrors |
 
 ## 9. Open issues
 

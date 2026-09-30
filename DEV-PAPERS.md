@@ -12,15 +12,18 @@ Read in this order:
 9. audit.jsonl — every tool call / savepoint, JSONL
 
 ## Systems
-- Mapper: /root/map_storage.sh (local) + /root/map_mega.py (Mega 7492 entries) + /root/map_storage_loop.sh (30min, pidfile /tmp/map_storage_loop.pid)
+- Mapper: /root/map_storage.sh (local) + /root/map_mega.py (Mega 7494 entries) + /root/master_map.sh (MASTER_MAP.md) + /root/map_storage_loop.sh (30min, pidfile /tmp/map_storage_loop.pid, also pushes both mirrors)
 - DB: /root/storage_map.db (scans, disks, files, sessions, mega_files)
 - Savepoint: /root/savepoint.sh on user request "save point"
 - Backup: /root/backup + /sdcard/Download/terminal-backup-*.tar.gz + Mega /Tumbleweed-Dev-Lab/
-- Secrets: NEVER in git. NUTSTORE_* in opencode.jsonc, GITLAB_TOKEN + MEGA_* in /root/.profile + env only.
+- Mirrors: /root/github_sync.sh (remote origin) + /root/gitlab_sync.sh (remote gitlab) — both GIT_ASKPASS, both scan before commit.
+- Memory wiring: /root/.config/opencode/opencode.jsonc instructions+references; /root/memory_sync.sh verifies and repairs it ("memory sync").
+- Secrets: NEVER in git. NUTSTORE_PASS in opencode.jsonc, GITLAB_TOKEN + GITHUB_* + MEGA_* in /root/.profile. Keys are disposable by policy; see CREDENTIALS.md.
 
-## Status (2026-09-30)
-- Nutstore PARKED (401). Primary Mega (1.7G/25G). GitLab MCP needs_auth until restart loads GITLAB_TOKEN.
-- Terminal aarch64 openSUSE Tumbleweed proot; .deb amd64 incompatible — native aarch64 core in /root/.nutstore/dist.
+## Status (2026-09-30 22:2xZ)
+- Four surfaces live: Mega (bytes) + GitHub + GitLab (private mirrors) + local state. Both mirrors verified identical.
+- Nutstore PARKED (401 auth + no X display). Terminal is aarch64 openSUSE Tumbleweed proot; .deb amd64 incompatible, native aarch64 core installed at /root/.nutstore/dist but cannot start headless.
+- Origin post: wiki/POST-TUMBLEWEED.md — read its "Where this stands now" for the bridge from the 4.7G media dump to this lab.
 
 ## GitHub (added 2026-09-30)
 - gh 2.102.0 at /root/bin/gh; sync script /root/github_sync.sh [--check|--init|--push|--tag NAME]; details in GITHUB.md.
