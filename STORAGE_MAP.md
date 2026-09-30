@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-09-30T20:37:17+00:00 | scan_id=14
+Updated: 2026-09-30T20:55:04+00:00 | scan_id=15
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-09-30T20:37:17+00:00 | scan_id=14
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 53G | 172G | 24% | /sdcard |
 
-## /sdcard/Download (27 entries)
+## /sdcard/Download (28 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
@@ -26,7 +26,7 @@ Updated: 2026-09-30T20:37:17+00:00 | scan_id=14
 - Let J Van Der Schyff vs Easybet f (1).pdf (406484 bytes, 2026-09-18T21:02:13+00:00)
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (929 bytes, 2026-09-30T20:25:06+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (1218 bytes, 2026-09-30T20:53:32+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -43,6 +43,7 @@ Updated: 2026-09-30T20:37:17+00:00 | scan_id=14
 - terminal-backup-20260930_184313.tar.gz (28304 bytes, 2026-09-30T18:43:35+00:00)
 - terminal-backup-20260930_192048.tar.gz (58753 bytes, 2026-09-30T19:20:49+00:00)
 - terminal-backup-20260930_203248.tar.gz (423633 bytes, 2026-09-30T20:32:48+00:00)
+- terminal-backup-20260930_203732.tar.gz (562023 bytes, 2026-09-30T20:37:32+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - zoho-cliq-admin-handbook.pdf (2076436 bytes, 2026-09-27T16:18:19+00:00)
 
@@ -53,8 +54,8 @@ Updated: 2026-09-30T20:37:17+00:00 | scan_id=14
 - /sdcard/Download/nautilus_nutstore_amd64.deb (64386 bytes, 2026-09-30T15:53:15+00:00)
 
 ## Sessions
-- total logged in DB: 13
-- latest terminal_md: /root/sessions/terminal_14_20260930_203717.md
+- total logged in DB: 14
+- latest terminal_md: /root/sessions/terminal_15_20260930_205504.md
 - subfolder: /root/sessions/
 
 ## Notes
