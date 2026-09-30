@@ -1,0 +1,90 @@
+# MASTER_MAP (auto)
+
+Updated: 2026-09-30T22:10:21+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
+
+## 1. Purpose
+Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
+- **Mega** = bulk cloud storage + backup tarballs
+- **GitHub + GitLab** = two versioned mirrors of the memory repo (private, auto-pushed each scan)
+- **local /root + /sdcard** = working state, SQLite map, tarballs
+
+## 2. Data flow
+```
+map_storage_loop.sh (30min, pid 8843, pidfile /tmp/map_storage_loop.pid)
+  |-- map_storage.sh   -> df/ps/who/history -> storage_map.db -> STORAGE_MAP.md + sessions/terminal_<scan>.md
+  |-- map_mega.py      -> Mega tree        -> storage_map.db:mega_files
+  |-- master_map.sh    -> this page
+  `-> git commit (auto scan) -> github_sync.sh --push -> private GitHub repo
+savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcard + audit + github + gitlab sync
+```
+
+## 3. Components
+
+| component | path | state |
+|---|---|---|
+| map_storage.sh | `/root/map_storage.sh` | 2026-09-30 21:54:14 |
+| map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-09-30 22:05:10 |
+| map_mega.py | `/root/map_mega.py` | 2026-09-30 20:26:22 |
+| mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
+| savepoint.sh | `/root/savepoint.sh` | 2026-09-30 22:05:07 |
+| github_sync.sh | `/root/github_sync.sh` | 2026-09-30 22:09:18 |
+| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-09-30 22:09:13 |
+| master_map.sh | `/root/master_map.sh` | 2026-09-30 22:10:19 |
+| devlab_init.sh | `/root/devlab_init.sh` | 2026-09-30 21:11:32 |
+| storage_map.db | `/root/storage_map.db` | 5480448 bytes |
+| MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
+| Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
+
+## 4. Database
+
+| table | rows |
+|---|---|
+| scans | 24 |
+| disks | 216 |
+| files | 1634 |
+| sessions | 23 |
+| mega_files | 82428 |
+
+- last local scan: 24 @ 2026-09-30T21:58:56+00:00
+- last mega scan: 24 @ 2026-09-30T21:59:12+00:00
+
+## 5. Cloud + mirrors
+
+| store | role | detail |
+|---|---|---|
+| Mega | primary bytes | Digivas.server@gmail.com, folder /Tumbleweed-Dev-Lab |
+| GitHub | versioned mirror | no remote |
+| GitLab | 2nd mirror, live | private digivas.server/dev-lab-memory, glab 1.120.0, auto-pushed each scan |
+| Nutstore | parked | auth 401 + headless GUI impossible |
+
+## 6. Memory repo (git)
+
+- path: /root/dev-lab-memory
+- branch: master -> no upstream
+- commits: 51, pending: 0
+- docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
+- tags: savepoint-20260930_205550 savepoint-20260930_205949 snap-20260930_203248-clean 
+
+## 7. Secrets (never in git)
+
+| secret | home |
+|---|---|
+| MEGA_*, GITHUB_*, GITLAB_TOKEN | /root/.profile, sourced by scripts (chmod NOT enforced in proot) |
+| NUTSTORE_PASS | /root/.config/opencode/opencode.jsonc |
+
+- map_storage.sh redacts token/password patterns from every generated snapshot; github_sync.sh re-scans before each commit and aborts on a hit.
+
+## 8. One-word commands
+
+| say | effect |
+|---|---|
+| "Dev-Lab-init" | /root/devlab_init.sh — memory check, ensure loop, fresh local+mega scan, env checks |
+| "save point" | /root/savepoint.sh — scan, commit, tag, tarball, github + gitlab sync, audit |
+| "master map" | /root/master_map.sh — regenerate this page |
+
+## 9. Open issues
+
+1. Nutstore unusable headless (no DISPLAY/Xvfb) and auth still 401 -> needs app password if ever revived.
+2. Container has no system python; /root/bin/python3 -> uv CPython 3.10 shim is what scripts rely on.
+3. chmod 600 is NOT enforced in this proot (nobody can read a 600 root file) — credentials are free/disposable by policy, so CREDENTIALS.md is a swap runbook, not a defence plan.
+4. Anything pasted in chat is kept in opencode.db / opencode.log (not scrubbed while opencode runs). Acceptable for disposable keys.
