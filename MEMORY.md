@@ -53,3 +53,7 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 ## Savepoint (2026-09-30)
 - Script /root/savepoint.sh: on user request "save point" run it. Does: local scan + mega map + git commit + savepoint-<ts> tag + tarball to /sdcard/Download + audit entry.
 - First savepoint: 20260930_205504 (716K tarball, includes savepoint.sh itself).
+
+## One-word commands
+- "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
+- "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, audit).
