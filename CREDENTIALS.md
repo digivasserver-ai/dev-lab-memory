@@ -6,11 +6,11 @@ Accounts and keys here are **free and disposable** — treat them as replaceable
 `/root/.profile` (env exports only, never in git, never echoed by scripts):
 
 ```
-export MEGA_EMAIL="..."
-export MEGA_PASSWORD="..."
-export GITLAB_TOKEN="glpat-..."
-export GITHUB_USER="..."
-export GITHUB_TOKEN="ghp_..."
+export MEGA_EMAIL="<email>"
+export MEGA_PASSWORD="<password>"
+export GITLAB_TOKEN="<glpat token>"
+export GITHUB_USER="<github username>"
+export GITHUB_TOKEN="<github token>"
 ```
 
 `/root/.config/opencode/opencode.jsonc` holds `NUTSTORE_PASS` (Nutstore is parked anyway).
