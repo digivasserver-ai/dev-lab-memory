@@ -9,12 +9,3 @@
 {"ts":"2026-09-30T20:55:04Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205504.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:55:50Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205550.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:59:49Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205949.tar.gz","result":"ok"}
-{"ts":"2026-09-30T22:01:57Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:04:54Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:09:30Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:10:31Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:14:33Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:14:44Z","agent":"opencode","action":"memory_sync","result":"ok"}
-{"ts":"2026-09-30T22:14:50Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:15:41Z","agent":"opencode","action":"memory_integration_refresh","details":["opencode.jsonc instructions=5 references=8 (verified, backup in /root/backup)","/root/memory_sync.sh added (memory sync command)","MEMORY.md current-state block + historical demotion","wiki/POST-TUMBLEWEED.md bridge section","MASTER_MAP/SPIDER_MAP/DEV-PAPERS/README/_Sidebar refreshed","both mirrors verified at d2c0b71"],"result":"ok"}
-{"ts":"2026-09-30T22:15:48Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}

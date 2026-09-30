@@ -8,8 +8,9 @@ Read in this order:
 5. MEGA.md (@mega) — Mega SDK, CLI, DB mapping
 6. GITHUB.md / GITLAB.md — gh + glab CLIs, two private versioned mirrors
 7. CREDENTIALS.md — disposable-key swap runbook (chmod is not enforced here)
-8. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
-9. audit.jsonl — every tool call / savepoint, JSONL
+8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
+9. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
+10. audit.jsonl — every tool call / savepoint, JSONL
 
 ## Systems
 - Mapper: /root/map_storage.sh (local) + /root/map_mega.py (Mega 7494 entries) + /root/master_map.sh (MASTER_MAP.md) + /root/map_storage_loop.sh (30min, pidfile /tmp/map_storage_loop.pid, also pushes both mirrors)
@@ -20,7 +21,13 @@ Read in this order:
 - Memory wiring: /root/.config/opencode/opencode.jsonc instructions+references; /root/memory_sync.sh verifies and repairs it ("memory sync").
 - Secrets: NEVER in git. NUTSTORE_PASS in opencode.jsonc, GITLAB_TOKEN + GITHUB_* + MEGA_* in /root/.profile. Keys are disposable by policy; see CREDENTIALS.md.
 
-## Status (2026-09-30 22:2xZ)
+## MCP servers
+- suse-linux (local, enabled): suse-ops-server 22 tools over zypper/OBS/wiki. See SUSE.md.
+- gitlab (remote, enabled): https://gitlab.com/api/v4/mcp, toolsets=all, Bearer env token.
+- nutstore (local, disabled): parked — auth 401 and the client cannot start headless.
+
+## Status (2026-09-30 22:3xZ)
+- SUSE MCP live: `hostname` package installed, `/usr/local/bin/uptime` shim added (procps ships none in this proot).
 - Four surfaces live: Mega (bytes) + GitHub + GitLab (private mirrors) + local state. Both mirrors verified identical.
 - Nutstore PARKED (401 auth + no X display). Terminal is aarch64 openSUSE Tumbleweed proot; .deb amd64 incompatible, native aarch64 core installed at /root/.nutstore/dist but cannot start headless.
 - Origin post: wiki/POST-TUMBLEWEED.md — read its "Where this stands now" for the bridge from the 4.7G media dump to this lab.

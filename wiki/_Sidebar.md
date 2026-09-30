@@ -4,3 +4,4 @@
 - [[../MEMORY]] — long-term facts
 - [[../CREDENTIALS]] — disposable-key swap runbook
 - [[../MEGA]] / [[../GITHUB]] / [[../GITLAB]] — the three cloud surfaces
+- [[../SUSE]] — SUSE/openSUSE Linux MCP server (zypper, OBS, wiki, system info)

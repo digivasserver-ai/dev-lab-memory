@@ -71,6 +71,15 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Backup of the pre-refresh config: /root/backup/opencode.jsonc.bak-*.
 - GitLab MCP: remote server enabled with toolsets=all, Bearer {env:GITLAB_TOKEN} — authenticates on the next opencode restart.
 
+## SUSE MCP integration (2026-09-30 22:3xZ)
+- Chosen: chrisjohntapp/suse-mcp (community, GPL-3.0-or-MIT, 1 star) = suse-ops-server, stdio MCP, 22 tools over zypper/OBS/openSUSE Wiki/system info. Not on PyPI, so run from the clone /root/mcp/suse-mcp with `uv run --quiet --python 3.14 --project /root/mcp/suse-mcp suse-ops-server`.
+- Wired as mcp.suse-linux (local, enabled) in /root/.config/opencode/opencode.jsonc; PATH forced to include /usr/local/bin. Reference doc SUSE.md.
+- Verified live: get_system_info, analyze_storage, check_database_freshness (15 DBs ~13h old, needs_sync false), run_system_health_check, fetch_news, manage_patterns (102 patterns).
+- Two tools error only because this proot lacks /etc/zypper/zypper.conf and /etc/rpm/macros — environment gap, not a server bug.
+- Fixes: installed `hostname` via zypper; wrote /usr/local/bin/uptime shim (procps 4.0.7 here ships no /bin/uptime) that reads /proc/uptime so reported uptime is real.
+- Caution: install_obs_package / remove_packages / manage_orphans / optimize_mirrors are write tools — ask before use.
+- Rejected: official SUSE Multi-Linux Manager MCP (needs podman + an MLM fleet server; N/A for one proot terminal).
+
 ## One-word commands
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
 - "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github + gitlab sync, audit).
