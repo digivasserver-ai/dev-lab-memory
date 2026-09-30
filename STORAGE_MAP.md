@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-09-30T18:54:10+00:00 | scan_id=5
+Updated: 2026-09-30T19:20:48+00:00 | scan_id=6
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 47G | 179G | 21% | / |
+| /dev/block/dm-63 | 225G | 47G | 178G | 21% | / |
 | /dev | 2.7G | 2.4M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-09-30T18:54:10+00:00 | scan_id=5
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 47G | 179G | 21% | /sdcard |
+| /storage/emulated/0 | 225G | 47G | 178G | 21% | /sdcard |
 
 ## /sdcard/Download (43 entries)
 
@@ -69,8 +69,8 @@ Updated: 2026-09-30T18:54:10+00:00 | scan_id=5
 - /sdcard/Download/nautilus_nutstore_amd64.deb (64386 bytes, 2026-09-30T15:53:15+00:00)
 
 ## Sessions
-- total logged in DB: 4
-- latest terminal_md: /root/sessions/terminal_5_20260930_185410.md
+- total logged in DB: 5
+- latest terminal_md: /root/sessions/terminal_6_20260930_192048.md
 - subfolder: /root/sessions/
 
 ## Notes
