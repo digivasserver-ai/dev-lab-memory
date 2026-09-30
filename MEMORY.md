@@ -89,6 +89,7 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github + gitlab sync, audit).
 - "master map" -> AI runs /root/master_map.sh (regenerate MASTER_MAP.md).
 - "memory sync" -> AI runs /root/memory_sync.sh (verify/repair the whole memory layer, push both mirrors).
+- "suse check" -> AI runs /root/suse_mcp_check.sh (probe the SUSE MCP server the way opencode does: 11 read-only calls, prints healthy/degraded).
 
 ## GitHub integration (2026-09-30) — superseded by "GitHub live" below, kept as the build log
 - gh 2.102.0 at /root/bin/gh (official linux_arm64 static build). Sync script /root/github_sync.sh [--check|--init|--push|--tag NAME], docs GITHUB.md.

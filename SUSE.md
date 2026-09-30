@@ -69,6 +69,11 @@ Third live-test finding: `check_command_exists` in `utils.py` ran `os.system("wh
 - Fix: `shutil.which` (pure Python, no subprocess, same PATH semantics). Existing exception-path test repointed to `shutil.which`; new `tests/test_utils_command_detection.py` with 3 tests including the exact regression case (tool on PATH, no `which`).
 - After the fix, `list_orphan_packages()` returns real data: `{"orphan_count": 0, "has_orphans": false}`.
 
+## Health check (say "suse check")
+`/root/suse_mcp_check.sh` starts the server exactly as opencode does, then makes 11 read-only calls and prints a healthy/degraded table. Read the result before trusting any tool: opencode loads the server once per session, so fixes on disk only take effect after a restart. Current state on `local/tumbleweed-fixes`: 22 tools exposed, 11/11 healthy (exit 0). It never calls install/remove tools.
+
+Note: killing the MCP process mid-session does not make opencode respawn it — the tools simply disappear until restart. Restart first, then run this.
+
 ## MCP test summary (2026-09-30, live calls)
 | tool | before | after (on local/tumbleweed-fixes) |
 |---|---|---|
