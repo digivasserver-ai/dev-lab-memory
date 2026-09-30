@@ -4,7 +4,7 @@ Role split: **Mega** = bulk cloud storage + backup tarballs (1.7G/25G). **GitHub
 
 ## Pieces
 - CLI: `/root/bin/gh` (gh 2.102.0, official linux_arm64 static build, installed from cli/cli releases).
-- Sync script: `/root/github_sync.sh [--check|--init|--push|--tag NAME]`
+- Sync script: `/root/github_sync.sh [--check|--init|--push|--tag NAME|--tag-only NAME]` (`--tag-only` re-points the tag at HEAD and force-pushes just that ref, no commit, no audit line)
 - Local repo: `/root/dev-lab-memory` (branch `master`), remote `origin` -> `https://github.com/$GITHUB_USER/$GITHUB_REPO.git` (default repo name `dev-lab-memory`).
 - Python shim: `/root/bin/python3` -> uv CPython 3.10 (needed by the Nutstore client, harmless elsewhere).
 

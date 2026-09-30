@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-09-30T23:08:41+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
+Updated: 2026-09-30T23:18:23+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -26,13 +26,13 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-09-30 22:05:10 |
 | map_mega.py | `/root/map_mega.py` | 2026-09-30 20:26:22 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
-| savepoint.sh | `/root/savepoint.sh` | 2026-09-30 22:05:07 |
-| github_sync.sh | `/root/github_sync.sh` | 2026-09-30 22:09:18 |
-| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-09-30 22:09:13 |
+| savepoint.sh | `/root/savepoint.sh` | 2026-09-30 23:15:26 |
+| github_sync.sh | `/root/github_sync.sh` | 2026-09-30 23:16:51 |
+| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-09-30 23:16:51 |
 | master_map.sh | `/root/master_map.sh` | 2026-09-30 22:14:12 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-09-30 22:12:44 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-09-30 21:11:32 |
-| storage_map.db | `/root/storage_map.db` | 6463488 bytes |
+| storage_map.db | `/root/storage_map.db` | 7933952 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -40,14 +40,14 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 | table | rows |
 |---|---|
-| scans | 26 |
-| disks | 234 |
-| files | 1784 |
-| sessions | 25 |
-| mega_files | 97416 |
+| scans | 29 |
+| disks | 261 |
+| files | 2015 |
+| sessions | 28 |
+| mega_files | 119898 |
 
-- last local scan: 26 @ 2026-09-30T23:00:22+00:00
-- last mega scan: 26 @ 2026-09-30T23:00:41+00:00
+- last local scan: 29 @ 2026-09-30T23:16:59+00:00
+- last mega scan: 29 @ 2026-09-30T23:17:11+00:00
 
 ## 5. Cloud + mirrors
 
@@ -62,9 +62,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 83, pending: 0
+- commits: 93, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20260930_205550 savepoint-20260930_205949 snap-20260930_203248-clean 
+- tags: savepoint-20260930_231531 savepoint-20260930_231658 snap-20260930_203248-clean 
 
 ## 6b. Memory integration (what the AI loads)
 

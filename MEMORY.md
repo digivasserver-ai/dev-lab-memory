@@ -61,7 +61,9 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Upload path: root upload then move (mega.py dest-folder upload returns ENOENT, two-step works)
 
 ## Savepoint (2026-09-30)
-- Script /root/savepoint.sh: on user request "save point" run it. Does: local scan + mega map + git commit + savepoint-<ts> tag + tarball to /sdcard/Download + audit entry.
+- Script /root/savepoint.sh: on user request "save point" run it. Does: local scan + mega map + git commit + tarball to /sdcard/Download + audit entry + tag + push to both mirrors.
+- Tag ordering invariant: the tag is created AFTER the audit commits and re-pointed at the final HEAD by `github_sync.sh/gitlab_sync.sh --tag-only NAME` (forced ref push). Verified: local tag == local HEAD == GitHub branch == GitLab branch == tag on both remotes.
+- Both sync scripts are cwd-independent now (they cd into the repo themselves); previously the tag step only worked when the caller had already cd-ed there.
 - First savepoint: 20260930_205504 (716K tarball, includes savepoint.sh itself).
 
 ## Memory integration (refreshed 2026-09-30 22:2xZ)
