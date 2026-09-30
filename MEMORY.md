@@ -45,3 +45,7 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 ## Known benign warnings (2026-09-30, accepted)
 - `background dependency install failed (NpmInstallFailedError)` in /root/.config/opencode: no node/npm/bun in container; no plugins configured so init continues normally. Install nodejs via zypper only if JS plugins needed.
 - `failed to initialize fff` in /root: opencode file picker refuses fs-root/home dirs by design. Work in /root/dev-lab-memory for full picker features.
+
+## Mega backup (2026-09-30)
+- Folder /Tumbleweed-Dev-Lab (Km4VADbK) holds terminal-backup-20260930_203732.tar.gz (562023 bytes, qvZjwJjA)
+- Upload path: root upload then move (mega.py dest-folder upload returns ENOENT, two-step works)
