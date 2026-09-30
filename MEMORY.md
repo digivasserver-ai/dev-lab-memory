@@ -31,3 +31,9 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 - On load: read MEMORY.md, STORAGE_MAP.md, sessions/LATEST.md first
 - On each task: append audit.jsonl entry; update MEMORY.md facts if changed; commit dev-lab-memory
 - Never commit secrets (NUTSTORE_PASS, GITLAB_TOKEN) — keep in opencode.jsonc/env only
+
+## Mega integration (2026-09-30)
+- Account Digivas.server@gmail.com verified via mega.py (py3.10): 1.7G/25G used, 7492 entries
+- SDK: mega.py (needs python<=3.10, asyncio.coroutine removed in 3.11+). Wrapper: /root/mega_cli.py [info|ls]
+- Env: MEGA_EMAIL/MEGA_PASSWORD in /root/.profile (not in git)
+- MCP options rejected: mega-claude-connector 0.1.9 broken (Server.list_tools removed); mega-mcp-server needs node+MEGAcmd; Anicodeth/mega-mcp public-links only
