@@ -78,3 +78,18 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 - Token also lives in opencode session logs (/root/.local/share/opencode/*) because it was pasted in chat — rotate the PAT once a fine-grained one replaces it.
 - map_storage.sh now redacts tokens/passwords from every generated snapshot before git (belt-and-braces after the leak).
 - Still outstanding: rotate the GitLab PAT glpat-<redacted> (present in old /sdcard + Mega tarballs) and consider purging those tarballs.
+
+## GitLab integration complete (2026-09-30 22:0xZ)
+- glab 1.120.0 (official linux_arm64 tarball, sha256 verified) at /root/bin/glab.
+- /root/gitlab_sync.sh [--check|--init|--push|--tag NAME] — same contract as github_sync.sh; remote name `gitlab`; push user `oauth2` via GIT_ASKPASS.
+- Private project https://gitlab.com/digivas.server/dev-lab-memory created via POST /api/v4/projects; master pushed with tags; api 200 verified. Namespace/user digivas.server (id 38708282).
+- Auto-push wired into map_storage_loop.sh (after each scan, next to GitHub) and into savepoint.sh with the savepoint-<ts> tag.
+- Docs: dev-lab-memory/GITLAB.md; master map + spider map updated (GitLab no longer "parked").
+- Env knobs: GITLAB_HOST, GITLAB_NAMESPACE, GITLAB_REPO.
+
+## Credential policy (decided by user 2026-09-30)
+- Keys and accounts are FREE AND DISPOSABLE. Rotation is explicitly deprioritised; do not keep pushing it.
+- Verified: chmod 600 is NOT enforced in this proot (user nobody read a 600 root file). File modes are cosmetic; only real fix is not writing secrets to disk / swapping them.
+- CREDENTIALS.md = swap runbook: one file (/root/.profile) holds all env credentials; nothing hardcoded in scripts; no creds cached in git config, remotes, ~/.config/gh, ~/.config/glab-cli.
+- Guards kept because they are free: mapper redacts secrets from snapshots; both sync scripts abort on a secret before committing.
+- prompt-history.jsonl scrubbed (backup /root/backup/prompt-history.jsonl.bak). opencode.db/-wal/opencode.log still hold pasted keys — deliberately not touched while opencode runs (live SQLite + log fd); acceptable for disposable keys.

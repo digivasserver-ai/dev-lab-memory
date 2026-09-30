@@ -45,6 +45,10 @@ mindmap
         check init push tag
         GIT_ASKPASS
         pre-commit secret scan
+      gitlab_sync.sh
+        same contract
+        remote name gitlab
+        GIT_ASKPASS oauth2
     STATE
       storage_map.db
         scans 23
@@ -70,8 +74,10 @@ mindmap
         savepoint tags
         gh 2.102.0 arm64
       GitLab
-        planned parked
-        needs_auth
+        2nd mirror live
+        digivas.server/dev-lab-memory
+        glab 1.120.0 arm64
+        gitlab_sync.sh
       Nutstore
         parked 401
         no X display
@@ -100,14 +106,14 @@ mindmap
         no system python
         bin/python3 to uv 3.10
     OPEN ISSUES
-      rotate GitLab PAT
-        in old sdcard + Mega tarballs
-      GitHub PAT to fine-grained
-        pasted in chat
-        in opencode session logs
-      purge old tarballs
       Nutstore revival
         app password + X server
+      no system python
+        uv shim dependency
+      chmod not enforced
+        proot, perms cosmetic
+      opencode.db keeps pasted keys
+        accepted, disposable
 ```
 
 ## Backbone (linear view)
@@ -118,8 +124,8 @@ dev-lab
  ├─ AUTOMATION  loop(30m) -> map_storage.sh + map_mega.py + master_map.sh -> git -> github_sync.sh
  │               savepoint.sh = scan + commit + tag + tarball + audit + push
  ├─ STATE       storage_map.db(scans,disks,files,sessions,mega_files) + /root + /sdcard + backup
- ├─ CLOUD       Mega(bytes) | GitHub(mirror) | GitLab(parked) | Nutstore(parked)
- ├─ SECRETS     .profile(0600) + opencode.jsonc  <- guarded by redaction + pre-commit scan + GIT_ASKPASS
+ ├─ CLOUD       Mega(bytes) | GitHub(mirror) | GitLab(mirror) | Nutstore(parked)
+ ├─ SECRETS     .profile + opencode.jsonc + CREDENTIALS.md swap runbook  <- redaction + pre-commit scan + GIT_ASKPASS
  ├─ OPS         one-word commands + rebuild.sh + uv python shim
- └─ ISSUES      rotate GitLab PAT | fine-grained GitHub PAT | purge tarballs | Nutstore dead headless
+ └─ ISSUES      Nutstore headless | no system python | chmod cosmetic | keys disposable by policy
 ```

@@ -6,9 +6,10 @@ Read in this order:
 3. STORAGE_MAP.md — disks + /sdcard/Download (auto, 30min)
 4. sessions/LATEST.md — latest terminal snapshot
 5. MEGA.md (@mega) — Mega SDK, CLI, DB mapping
-6. GITHUB.md — gh CLI + github_sync.sh, private versioned mirror
-7. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
-8. audit.jsonl — every tool call / savepoint, JSONL
+6. GITHUB.md / GITLAB.md — gh + glab CLIs, two private versioned mirrors
+7. CREDENTIALS.md — disposable-key swap runbook (chmod is not enforced here)
+8. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
+9. audit.jsonl — every tool call / savepoint, JSONL
 
 ## Systems
 - Mapper: /root/map_storage.sh (local) + /root/map_mega.py (Mega 7492 entries) + /root/map_storage_loop.sh (30min, pidfile /tmp/map_storage_loop.pid)
