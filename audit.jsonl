@@ -9,17 +9,3 @@
 {"ts":"2026-09-30T20:55:04Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205504.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:55:50Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205550.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:59:49Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205949.tar.gz","result":"ok"}
-{"ts":"2026-09-30T22:37:05Z","agent":"opencode","action":"suse_mcp_tumbleweed_fix","root_cause":"upstream Fedora paths: /etc/zypper/zypper.conf and /etc/rpm/macros as single file","tumbleweed_truth":"/etc/zypp/zypper.conf; /usr/lib/rpm/macros + macros.d + platform/aarch64-linux/macros","fix":"patched config.py: SUSE default + fallback only when unpatched, merge macro sources in rpm precedence, host arch via rpm --eval","verify":"analyze_zypper_conf 7809 bytes; analyze_rpm_macros 3 sources 14 files 355 macros build_arch aarch64; tests 230 pass 1 pre-existing fail","patch":"/root/mcp/suse-mcp-tumbleweed.patch"}
-{"ts":"2026-09-30T22:37:11Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:37:19Z","agent":"opencode","action":"memory_sync","result":"ok"}
-{"ts":"2026-09-30T22:37:23Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:49:25Z","agent":"opencode","action":"suse_mcp_post_restart_verify","tools":{"get_system_info":"kernel 6.17.0-PRoot-Distro aarch64 tumbleweed 7224MB uptime ok","analyze_rpm_macros":"3 sources 14 files 355 macros build_arch aarch64","analyze_zypper_conf":"/etc/zypp/zypper.conf 7809 bytes","check_database_freshness":"15 DBs oldest 13.5h needs_sync false"},"result":"ok"}
-{"ts":"2026-09-30T22:49:29Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:52:37Z","agent":"opencode","action":"suse_mcp_upstream_pr","pr":"https://github.com/chrisjohntapp/suse-mcp/pull/1","fork":"digivasserver-ai/suse-mcp","branch":"fix/suse-paths-and-macro-layout","files":["src/suse_ops_server/config.py +78/-15","tests/test_config.py +83/-0"],"tests":"234 passed, 1 pre-existing fail","result":"ok"}
-{"ts":"2026-09-30T22:52:44Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:52:52Z","agent":"opencode","action":"memory_sync","result":"ok"}
-{"ts":"2026-09-30T22:52:57Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:59:01Z","agent":"opencode","action":"suse_mcp_dispatcher_bugs","tested":"live MCP calls across the suse-linux toolset","broken_always":["query_file_ownership (TypeError)","optimize_mirrors (TypeError)","query_package_history (TypeError)"],"silently_miswired":["manage_orphans","remove_packages (cascade unreachable)","manage_install_reason (list)"],"pr":"https://github.com/chrisjohntapp/suse-mcp/pull/2","tests":"tests/test_server_dispatch.py 16 tests, suite 250 pass 1 pre-existing fail","local_branch":"local/tumbleweed-fixes","note":"needs opencode restart to load dispatcher fix"}
-{"ts":"2026-09-30T22:59:07Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T22:59:20Z","agent":"opencode","action":"memory_sync","result":"ok"}
-{"ts":"2026-09-30T22:59:24Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
