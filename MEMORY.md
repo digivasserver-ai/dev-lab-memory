@@ -1,0 +1,33 @@
+# MEMORY — long-term facts (AI continuous memory)
+
+Updated: 2026-09-30 | owner: divivas.server@gmail.com
+
+## Identity
+- Terminal: aarch64 openSUSE Tumbleweed (proot on Android), /root container, /sdcard shared storage 225G
+- AI: opencode 1.18.32, model muse-spark-1.3-contributor-free
+- Cloud: Nutstore/Jianguoyun (WebDAV dav.jianguoyun.com), GitLab gitlab.com (planned)
+
+## Credentials (refs only, secrets in opencode.jsonc / env)
+- NUTSTORE_USER=divivas.server@gmail.com, NUTSTORE_PASS in opencode.jsonc (currently 401 — needs app password, not login password)
+- GITLAB_TOKEN env required for gitlab MCP (api scope), not yet set
+
+## Storage map (auto every 30min)
+- DB: /root/storage_map.db tables scans/disks/files/sessions
+- Mapper: /root/map_storage.sh + /root/map_storage_loop.sh (pidfile /tmp/map_storage_loop.pid, log /tmp/map_storage.log)
+- AI dumps: /root/STORAGE_MAP.md, /root/sessions/LATEST.md, per-run /root/sessions/terminal_<scan>_<ts>.md
+- Key files: /sdcard/Download/nautilus_nutstore_amd64.deb (64386), nautilus_nutstore_amd64-1.deb (63728), -2.deb
+- .deb verdict: nautilus-nutstore-public 6.4.3 amd64 Debian GNOME extension — incompatible with aarch64 openSUSE. Correct core: nutstore_linux_dist_aarch64 6.4.3 in /root/.nutstore/dist (headless limits: no which/gi/Nautilus)
+
+## Audit
+- Nutstore MCP audit: /sdcard/Download/Nutstore-*-490Z.jsonl (JSONL, appended per call)
+- Backup: /root/backup/ + /sdcard/Download/terminal-backup-*.tar.gz + rebuild.sh
+
+## GitLab plan (selected)
+- Use: Wiki pages (dev lab docs) + Repo memory (code+maps) + Work items (notes/tasks), toolsets=all (enables wikis opt-in)
+- Repo: dev-lab-memory (this repo) = MEMORY.md + STORAGE_MAP.md + sessions/ + audit.jsonl
+- Agent: opencode instructions load STORAGE_MAP.md + LATEST.md + MEMORY.md; sync DB->repo each scan
+
+## Rules for AI
+- On load: read MEMORY.md, STORAGE_MAP.md, sessions/LATEST.md first
+- On each task: append audit.jsonl entry; update MEMORY.md facts if changed; commit dev-lab-memory
+- Never commit secrets (NUTSTORE_PASS, GITLAB_TOKEN) — keep in opencode.jsonc/env only
