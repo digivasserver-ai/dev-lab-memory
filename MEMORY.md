@@ -49,3 +49,7 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 ## Mega backup (2026-09-30)
 - Folder /Tumbleweed-Dev-Lab (Km4VADbK) holds terminal-backup-20260930_203732.tar.gz (562023 bytes, qvZjwJjA)
 - Upload path: root upload then move (mega.py dest-folder upload returns ENOENT, two-step works)
+
+## Savepoint (2026-09-30)
+- Script /root/savepoint.sh: on user request "save point" run it. Does: local scan + mega map + git commit + savepoint-<ts> tag + tarball to /sdcard/Download + audit entry.
+- First savepoint: 20260930_205504 (716K tarball, includes savepoint.sh itself).
