@@ -39,3 +39,9 @@ Single file: `/sdcard/Download/POST-TUMBLEWEED.tar` (4.7G)
 - Recipe: distrobuilder `opensuse.yaml` — Tumbleweed, zypper base (apparmor, dbus, iproute2, sudo, tar, which...), GRUB EFI (arm64/x86_64 shims), cloud-init, KDE Plasma desktop variant (sddm autologin user `opensuse`, NOPASSWD sudo).
 - Integrity: SHA256SUMS covers 9 artifacts (rootfs, disk.qcow2, meta, incus, image.yaml, build.log, vcdiff). Note build.log shows `gpg: no valid OpenPGP data found` during base download — verify signatures manually before trusting images.
 - This terminal matches: aarch64 Tumbleweed proot — use aarch64 NET ISO / rootfs, not x86_64 media.
+
+## Extract study (2026-09-30, /tmp/study)
+- rootfs.tar.xz extracts to full Linux tree (bin/boot/dev/etc/home/lib...). Container-ready aarch64 rootfs.
+- incus metadata: `openSUSE-tumbleweed-aarch64-default-20260927_04:27`, arch aarch64, creation 1790483682, expiry +30d. Templates for hostname/hosts on create/copy.
+- meta: LXC `common.conf`, arch aarch64, create-message confirms container identity.
+- disk.qcow2 (364M VM disk) and ISOs not extracted (need qemu/loop, skipped in proot).
