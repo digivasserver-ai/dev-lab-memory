@@ -13,3 +13,4 @@
 {"ts":"2026-09-30T23:03:03Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-09-30T23:03:11Z","agent":"opencode","action":"memory_sync","result":"ok"}
 {"ts":"2026-09-30T23:03:15Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-09-30T23:06:25Z","agent":"opencode","action":"suse_mcp_process_killed","detail":"killed stale suse-ops-server (pid 32409/32422) at user request; opencode does not respawn MCP servers mid-session, so suse-linux tools are unavailable until restart","state":"clone on local/tumbleweed-fixes with all 3 PR fixes; tests 253 pass 1 pre-existing fail","action_required":"restart opencode"}
