@@ -75,7 +75,7 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Chosen: chrisjohntapp/suse-mcp (community, GPL-3.0-or-MIT, 1 star) = suse-ops-server, stdio MCP, 22 tools over zypper/OBS/openSUSE Wiki/system info. Not on PyPI, so run from the clone /root/mcp/suse-mcp with `uv run --quiet --python 3.14 --project /root/mcp/suse-mcp suse-ops-server`.
 - Wired as mcp.suse-linux (local, enabled) in /root/.config/opencode/opencode.jsonc; PATH forced to include /usr/local/bin. Reference doc SUSE.md.
 - Verified live: get_system_info, analyze_storage, check_database_freshness (15 DBs ~13h old, needs_sync false), run_system_health_check, fetch_news, manage_patterns (102 patterns).
-- Two tools error only because this proot lacks /etc/zypper/zypper.conf and /etc/rpm/macros — environment gap, not a server bug.
+- Root cause found and fixed: upstream hard-coded Fedora paths. Tumbleweed ships /etc/zypp/zypper.conf (not /etc/zypper/) and its RPM macros live in /usr/lib/rpm/macros + macros.d + platform/aarch64-linux (not a single /etc/rpm/macros file). Patched src/suse_ops_server/config.py accordingly; both tools now return real data (14 files, 355 macros, build_arch aarch64). Patch kept at /root/mcp/suse-mcp-tumbleweed.patch. Upstream suite: 230 pass, 1 pre-existing fail (test_analyze_storage_cache_stats).
 - Fixes: installed `hostname` via zypper; wrote /usr/local/bin/uptime shim (procps 4.0.7 here ships no /bin/uptime) that reads /proc/uptime so reported uptime is real.
 - Caution: install_obs_package / remove_packages / manage_orphans / optimize_mirrors are write tools — ask before use.
 - Rejected: official SUSE Multi-Linux Manager MCP (needs podman + an MLM fleet server; N/A for one proot terminal).

@@ -14,11 +14,20 @@ Local MCP server that exposes the openSUSE/SUSE ecosystem to the AI over stdio: 
 
 Sample data pulled from this terminal: kernel + arch + memory + uptime, `/` = 225G/53G, 15 zypper databases ~13h old, `needs_sync: false`, 102 installable patterns.
 
-## Environment gaps found (server is fine, box is stripped)
-| tool | symptom | note |
+## Tumbleweed path bugs found and fixed locally (upstream is Fedora-shaped)
+Upstream hard-coded Fedora paths, which is why two tools returned NotFound on a real openSUSE box:
+
+| tool | upstream expectation | Tumbleweed reality |
 |---|---|---|
-| `analyze_zypper_conf` | `zypper.conf not found at /etc/zypper/zypper.conf` | file absent in this proot, not a bug |
-| `analyze_rpm_macros` | `RPM macros not found at /etc/rpm/macros` | same |
+| `analyze_zypper_conf` | `/etc/zypper/zypper.conf` | `/etc/zypp/zypper.conf` (owned by the `zypper` package; `rpm -ql zypper` proves it) |
+| `analyze_rpm_macros` | `/etc/rpm/macros` read as one file | `/etc/rpm/macros` is an **empty dir**; real macros are `/usr/lib/rpm/macros` (file), `/usr/lib/rpm/macros.d/` (12 files) and `/usr/lib/rpm/platform/aarch64-linux/macros` |
+
+Fix in `/root/mcp/suse-mcp/src/suse_ops_server/config.py` (patch saved at `/root/mcp/suse-mcp-tumbleweed.patch`):
+1. `ZYPPER_CONF` default is now the real SUSE path, with `/etc/zypper/zypper.conf` as a fallback **only when the constant is not overridden** — upstream tests that patch the constant keep working.
+2. `analyze_rpm_macros` merges `/etc/rpm/macros(.d)`, `/usr/lib/rpm/macros`, `/usr/lib/rpm/macros.d` and the host's platform macros in rpm's own precedence order; an explicit `RPM_MACROS` override is still honoured exactly.
+3. Host arch is resolved with `rpm --eval %{_arch}` (short name `aarch64`) and matched against canonical triplet dirs (`aarch64-linux`) — scanning every platform dir would have reported `build_arch: x86_64` on this box.
+
+Verified after the fix: `analyze_zypper_conf` -> `/etc/zypp/zypper.conf` (7809 bytes parsed); `analyze_rpm_macros` -> 3 sources, 14 files, 355 macros, `build_arch: aarch64`. Upstream test suite: 230 passed, 1 failed — that failure (`test_analyze_storage_cache_stats`) is pre-existing and reproduces on pristine upstream code.
 
 ## Fixes applied to make it work here
 - Installed the `hostname` package (the server shells out to `hostname`).
