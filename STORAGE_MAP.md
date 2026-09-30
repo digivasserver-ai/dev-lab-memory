@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-09-30T19:24:11+00:00 | scan_id=7
+Updated: 2026-09-30T19:54:12+00:00 | scan_id=8
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 47G | 179G | 21% | / |
+| /dev/block/dm-63 | 225G | 48G | 178G | 22% | / |
 | /dev | 2.7G | 2.4M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,10 +14,11 @@ Updated: 2026-09-30T19:24:11+00:00 | scan_id=7
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 47G | 179G | 21% | /sdcard |
+| /storage/emulated/0 | 225G | 48G | 178G | 22% | /sdcard |
 
-## /sdcard/Download (44 entries)
+## /sdcard/Download (45 entries)
 
+- .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - DefaultRemoteOffice.zip (25367751 bytes, 2026-09-27T13:49:36+00:00)
 - F-Droid.apk (12426276 bytes, 2026-09-28T07:24:53+00:00)
@@ -70,8 +71,8 @@ Updated: 2026-09-30T19:24:11+00:00 | scan_id=7
 - /sdcard/Download/nautilus_nutstore_amd64.deb (64386 bytes, 2026-09-30T15:53:15+00:00)
 
 ## Sessions
-- total logged in DB: 6
-- latest terminal_md: /root/sessions/terminal_7_20260930_192411.md
+- total logged in DB: 7
+- latest terminal_md: /root/sessions/terminal_8_20260930_195412.md
 - subfolder: /root/sessions/
 
 ## Notes
