@@ -45,3 +45,20 @@ Official **SUSE Multi-Linux Manager MCP** (`registry.suse.com/suse/agentic/mcp/m
 - Patch contents: SUSE zypper.conf path + Fedora fallback, merged RPM macro sources, host-arch detection via `rpm --eval %{_arch}`, plus a new `TestSuseLayoutFallbacks` class (4 tests) written red-first per the repo's AGENTS.md TDD rule.
 - Local clone `/root/mcp/suse-mcp` now also carries a `fork` remote, so `git push fork fix/suse-paths-and-macro-layout` refreshes the PR (token via GIT_ASKPASS, same helper pattern as the memory mirrors).
 - Upstream suite with the fix: 234 passed, 1 pre-existing failure. No CI runs configured on that fork (0 workflow runs).
+
+## Second upstream PR: dispatcher argument mapping (2026-09-30)
+Live MCP testing exposed a second, platform-independent bug cluster: six unified tools advertise input schemas their dispatcher never matched. Three raised `TypeError` on **every** call, on any OS:
+
+```
+query_file_ownership() takes 1 positional argument but 3 were given
+optimize_mirrors() got an unexpected keyword argument 'country'
+query_package_history() got an unexpected keyword argument 'query_type'
+```
+
+Three more bound arguments to the wrong parameters: `manage_orphans` (dry_run→packages, exclude→dry_run), `remove_packages` (so `force`/cascade was unreachable), `manage_install_reason` (action used as the package name, so `list` never reached `list_explicit_packages`).
+
+- PR: https://github.com/chrisjohntapp/suse-mcp/pull/2 (branch `fix/dispatcher-argument-mapping`).
+- Fix: mode dispatch for `query_file_ownership` (find_package_owner / list_package_files + filter / search_package_files, `InvalidMode` otherwise), `mirror_url`→`baseurl` for `optimize_mirrors` with `NotSupported` for country/limit/auto_test, keyword mapping for `manage_orphans` and `remove_packages`, `list`→`list_explicit_packages`, and query_type→(package_name, limit) mapping.
+- Tests: `tests/test_server_dispatch.py`, 16 tests over `call_tool` with mocked backends asserting exact argument mapping. Suite now 250 passed / 1 pre-existing fail.
+- Local checkout used by the MCP server lives on branch `local/tumbleweed-fixes` (merges both PR branches). Do not leave the clone on `main`, or the running server loses the fixes.
+- Verified-safe tools after the fix: query_file_ownership, optimize_mirrors, manage_orphans, manage_install_reason, query_package_history. Write tools (install_obs_package, remove_packages with cascade) were **not** exercised live.
