@@ -41,3 +41,7 @@ Updated: 2026-09-30 | owner: divivas.server@gmail.com
 ## Storage decision (2026-09-30)
 - Nutstore PARKED (401, app password outstanding). MCP disabled (enabled:false), config kept.
 - Primary: Mega (Digivas.server@gmail.com, 1.7G/25G) via /root/mega_cli.py
+
+## Known benign warnings (2026-09-30, accepted)
+- `background dependency install failed (NpmInstallFailedError)` in /root/.config/opencode: no node/npm/bun in container; no plugins configured so init continues normally. Install nodejs via zypper only if JS plugins needed.
+- `failed to initialize fff` in /root: opencode file picker refuses fs-root/home dirs by design. Work in /root/dev-lab-memory for full picker features.
