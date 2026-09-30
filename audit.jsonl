@@ -9,12 +9,3 @@
 {"ts":"2026-09-30T20:55:04Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205504.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:55:50Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205550.tar.gz","result":"ok"}
 {"ts":"2026-09-30T20:59:49Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20260930_205949.tar.gz","result":"ok"}
-{"ts":"2026-09-30T23:02:56Z","agent":"opencode","action":"suse_mcp_command_detection_fix","root_cause":"check_command_exists used os.system(which), binary absent in proot -> CommandNotFound for zypper","fix":"shutil.which","pr":"https://github.com/chrisjohntapp/suse-mcp/pull/3","tests":"tests/test_utils_command_detection.py 3 tests; local suite 253 pass 1 pre-existing fail","verify":"list_orphan_packages -> orphan_count 0","local_branch":"local/tumbleweed-fixes (3 PRs merged)"}
-{"ts":"2026-09-30T23:03:03Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T23:03:11Z","agent":"opencode","action":"memory_sync","result":"ok"}
-{"ts":"2026-09-30T23:03:15Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T23:06:25Z","agent":"opencode","action":"suse_mcp_process_killed","detail":"killed stale suse-ops-server (pid 32409/32422) at user request; opencode does not respawn MCP servers mid-session, so suse-linux tools are unavailable until restart","state":"clone on local/tumbleweed-fixes with all 3 PR fixes; tests 253 pass 1 pre-existing fail","action_required":"restart opencode"}
-{"ts":"2026-09-30T23:06:31Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T23:06:39Z","agent":"opencode","action":"memory_sync","result":"ok"}
-{"ts":"2026-09-30T23:06:43Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
-{"ts":"2026-09-30T23:08:42Z","agent":"opencode","action":"suse_mcp_check_script","script":"/root/suse_mcp_check.sh","command":"suse check","result":"11/11 healthy exit 0 on local/tumbleweed-fixes"}
