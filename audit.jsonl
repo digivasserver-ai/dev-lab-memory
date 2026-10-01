@@ -16,4 +16,14 @@
 {"ts":"2026-10-01T01:28:26Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261001_012826.tar.gz","result":"ok"}
 {"ts":"2026-10-01T01:44:03Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261001_014403.tar.gz","result":"ok"}
 {"ts":"2026-10-01T17:58:11Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261001_175811.tar.gz","result":"ok"}
+{"ts":"2026-10-01T22:25:40Z","agent":"opencode","action":"ai_behavior_audit","target":"current_session sunny-squid","result":"pass_with_minor_issues","note":"DB-verified current session; minor which/ls probe and audit logging after checks"}
+{"ts":"2026-10-01T22:42:05Z","agent":"opencode","action":"build_knollage","target":"/root/devspace/KNOLLAGE.md","result":"ok","note":"created knollage.sh probe; added reference in opencode.jsonc; ADB missing, Google unauthorised, Android bridge reachable"}
+{"ts":"2026-10-01T22:44:46Z","agent":"opencode","action":"devspace_layout","target":"/root/devspace","result":"ok","note":"created notes/findings/scripts/data/reports/tests/tmp/archive; moved knollage.sh to scripts; report refreshed"}
+{"ts":"2026-10-01T22:48:17Z","agent":"opencode","action":"install_devtools","target":"android-tools 37.0.0-2.2","result":"ok","note":"adb/fastboot installed; adb daemon started; no devices listed"}
+{"ts":"2026-10-01T22:49:49Z","agent":"opencode","action":"finding_note","target":"/root/devspace/findings/001-GOOGLE-ANDROID-WORKSTATIONS.md","result":"ok","note":"recorded Google Android workstation model and local parity caveats"}
+{"ts":"2026-10-01T22:52:19Z","agent":"opencode","action":"adb_wifi","target":"100.76.192.70:38589","result":"failed","note":"first connect showed offline transport_id:1; adb shell failed device offline; after adb kill-server/start-server connect refused"}
+{"ts":"2026-10-01T22:55:39Z","agent":"opencode","action":"adb_wifi_pair","target":"100.76.192.70:35023","result":"paired","note":"adb paired, connect 45567 ok, device SM-S721B Android 16 sdk 36"}
+{"ts":"2026-10-01T22:56:43Z","agent":"opencode","action":"google_dev_space","target":"/root/devspace/google","result":"ok","note":"created Google workspace folders and status file"}
+{"ts":"2026-10-01T22:57:40Z","agent":"opencode","action":"audit_clobber_defect","target":"/root/dev-lab-memory/audit.jsonl","result":"confirmed","note":"map_storage.sh and savepoint.sh cp Nutstore jsonl over repo audit, wiping manual entries; appended lost entries to Nutstore source and restored repo audit"}
+{"ts":"2026-10-01T22:59:00Z","agent":"opencode","action":"audit_merge_fix","target":"map_storage.sh/savepoint.sh","result":"ok","note":"replaced cp-over-audit with awk union dedupe preserving repo+Nutstore lines"}
 {"ts":"2026-10-01T22:56:20Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
