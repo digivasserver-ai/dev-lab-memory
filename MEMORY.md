@@ -86,12 +86,20 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Local checkout runs branch local/tumbleweed-fixes (merges all three PRs). Never leave /root/mcp/suse-mcp on main or the live server loses the fixes.
 - Rejected: official SUSE Multi-Linux Manager MCP (needs podman + an MLM fleet server; N/A for one proot terminal).
 
+## Tomorrow's first task (set up 2026-10-01)
+- Single task: register on en.opensuse.org, confirm email, accept Guiding Principles, publish User:<openid> from /root/opensuse-profile.txt (38 lines, paste-ready).
+- Why it is the first task: the Membership team has no tooling to verify contributions and asks for a linked evidence list. That list is the asset.
+- Files: /root/TOMORROW.md (ordered checklist + what "done" looks like), /root/opensuse-profile.txt (wikitext only), /root/opensuse_setup.sh (prints both).
+- Not done by the AI on purpose: no account registration, no acceptance of the Guiding Principles on the user's behalf.
+- After that, when appetite allows: openSUSE:Junior_jobs (Build Service low-hanging fruit).
+
 ## One-word commands
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
 - "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github + gitlab sync, audit).
 - "master map" -> AI runs /root/master_map.sh (regenerate MASTER_MAP.md).
 - "memory sync" -> AI runs /root/memory_sync.sh (verify/repair the whole memory layer, push both mirrors).
 - "suse check" -> AI runs /root/suse_mcp_check.sh (probe the SUSE MCP server the way opencode does: 11 read-only calls, prints healthy/degraded).
+- "opensuse setup" -> AI runs /root/opensuse_setup.sh (prints the openSUSE registration steps + the paste-ready file path). Checklist in /root/TOMORROW.md, wikitext in /root/opensuse-profile.txt.
 - "leak scan" -> AI runs /root/leak_scan.sh (read-only hunt for every credential value across git objects, DBs, logs, sessions and tarballs; prints PUBLISHED/LOCAL/CLEAN).
 - "scrub history" -> AI runs /root/scrub_history.sh (value-first history rewrite incl. tags, gc, force-push both mirrors; handles the GitLab protected-branch dance). See LEAKS.md.
 

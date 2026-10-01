@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-01T01:27:48+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
+Updated: 2026-10-01T01:43:29+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -29,13 +29,14 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | savepoint.sh | `/root/savepoint.sh` | 2026-09-30 23:15:26 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-09-30 23:16:51 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-09-30 23:16:51 |
-| master_map.sh | `/root/master_map.sh` | 2026-10-01 00:20:46 |
+| master_map.sh | `/root/master_map.sh` | 2026-10-01 01:43:28 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-09-30 22:12:44 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-09-30 21:11:32 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
-| storage_map.db | `/root/storage_map.db` | 10387456 bytes |
+| opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
+| storage_map.db | `/root/storage_map.db` | 11370496 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -43,14 +44,14 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 | table | rows |
 |---|---|
-| scans | 35 |
-| disks | 315 |
-| files | 2496 |
-| sessions | 34 |
-| mega_files | 157368 |
+| scans | 37 |
+| disks | 333 |
+| files | 2663 |
+| sessions | 36 |
+| mega_files | 172356 |
 
-- last local scan: 35 @ 2026-10-01T01:01:40+00:00
-- last mega scan: 35 @ 2026-10-01T01:01:58+00:00
+- last local scan: 37 @ 2026-10-01T01:31:58+00:00
+- last mega scan: 37 @ 2026-10-01T01:32:12+00:00
 
 ## 5. Cloud + mirrors
 
@@ -65,9 +66,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 113, pending: 0
-- docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20260930_231658 savepoint-20261001_004327 snap-20260930_203248-clean 
+- commits: 121, pending: 0
+- docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
+- tags: savepoint-20261001_004327 savepoint-20261001_012826 snap-20260930_203248-clean 
 
 ## 6b. Memory integration (what the AI loads)
 
@@ -96,6 +97,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | "leak scan" | /root/leak_scan.sh — read-only hunt for every credential across git, DBs, logs, tarballs |
 | "scrub history" | /root/scrub_history.sh — rewrite history from .profile values and force-push both mirrors |
 | "suse check" | /root/suse_mcp_check.sh — probe the SUSE MCP server, 11 read-only calls |
+| "opensuse setup" | /root/opensuse_setup.sh — print the openSUSE registration steps + paste-ready profile path |
 
 ## 9. Open issues
 
