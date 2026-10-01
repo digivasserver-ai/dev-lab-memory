@@ -129,6 +129,13 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Traps documented in LEAKS.md: GitLab master protection blocks force push (PUT allow_force_push is a no-op; DELETE+recreate); find/xargs missing in this proot made a tree-filter silently no-op; filter-branch evals the tree-filter so an unquoted s|..|..| becomes a shell pipe.
 - New leak channel found: /root/backup/prompt-history.jsonl.bak (a backup of an already-scrubbed file) was re-including the GitHub PAT into every new savepoint tarball. Backup now scrubbed too.
 
+## Quiet-path decision (2026-10-01, user delegated)
+- User chose to stay quiet: no outbound marketing, no sending the landscape doc, no PR follow-up spam.
+- The openSUSE landscape inventory was removed from the public toolkit (README + git history, old URL now 404) and parked privately at wiki/OPENSUSE-MCP-LANDSCAPE.md. It was never sent to anyone.
+- Public repo keeps only the tooling + methodology. Honest caveat: GitHub may retain the old commit object for a while even after a force-push; the content was benign, and the amended commit is what the repo shows.
+- openSUSE User: profile page drafted privately at wiki/OPENCONTRIBUTIONS.md, in the exact evidence format the Membership team requires (they have no tooling to verify contributions). Publishing needs the user's own account and agreement to the Guiding Principles — the AI does not register accounts on their behalf.
+- Position on openSUSE karma, recorded: karma pays $0 structurally; conversion to money happens only via a hiring/vouching conversation; quiet + a linked evidence list is the mechanism, publicity is not.
+
 ## Public portfolio (2026-10-01)
 - github.com/digivasserver-ai/mcp-audit-toolkit (public, MIT): leak_scan.sh (parameterised: --target/--profile/--env/--no-shape), suse_mcp_check.sh, docs/METHODOLOGY.md (three MCP defect classes), docs/OPENSUSE-MCP-LANDSCAPE.md (independent inventory of SUSE-ecosystem MCP, no endorsement claim, written so openSUSE can use it for positioning).
 - Profile README in the special repo digivasserver-ai/digivasserver-ai; name/bio updated.

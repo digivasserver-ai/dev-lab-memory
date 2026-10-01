@@ -5,3 +5,5 @@
 - [[../CREDENTIALS]] — disposable-key swap runbook
 - [[../MEGA]] / [[../GITHUB]] / [[../GITLAB]] — the three cloud surfaces
 - [[../SUSE]] — SUSE/openSUSE Linux MCP server (zypper, OBS, wiki, system info)
+- [[OPENSUSE-MCP-LANDSCAPE]] — independent MCP inventory (private, unsent; removed from the public toolkit on request)
+- [[OPENCONTRIBUTIONS]] — draft openSUSE User: profile page + rules for the quiet path
