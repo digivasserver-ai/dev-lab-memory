@@ -27,3 +27,4 @@
 {"ts":"2026-10-01T22:57:40Z","agent":"opencode","action":"audit_clobber_defect","target":"/root/dev-lab-memory/audit.jsonl","result":"confirmed","note":"map_storage.sh and savepoint.sh cp Nutstore jsonl over repo audit, wiping manual entries; appended lost entries to Nutstore source and restored repo audit"}
 {"ts":"2026-10-01T22:59:00Z","agent":"opencode","action":"audit_merge_fix","target":"map_storage.sh/savepoint.sh","result":"ok","note":"replaced cp-over-audit with awk union dedupe preserving repo+Nutstore lines"}
 {"ts":"2026-10-01T22:56:20Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-01T23:05:10Z","agent":"opencode","action":"storage_check","target":"android_s24_fe","result":"ok","note":"adb df/mount: /data 224G 25% rw, /storage/emulated rw fuse, system/vendor/product/odm are normal 100% ro"}
