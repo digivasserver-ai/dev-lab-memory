@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-09-30T23:52:11+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
+Updated: 2026-10-01T00:20:48+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -29,10 +29,13 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | savepoint.sh | `/root/savepoint.sh` | 2026-09-30 23:15:26 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-09-30 23:16:51 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-09-30 23:16:51 |
-| master_map.sh | `/root/master_map.sh` | 2026-09-30 22:14:12 |
+| master_map.sh | `/root/master_map.sh` | 2026-10-01 00:20:46 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-09-30 22:12:44 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-09-30 21:11:32 |
-| storage_map.db | `/root/storage_map.db` | 8433664 bytes |
+| leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 00:12:05 |
+| scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
+| suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
+| storage_map.db | `/root/storage_map.db` | 8921088 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -40,14 +43,14 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 | table | rows |
 |---|---|
-| scans | 31 |
-| disks | 279 |
-| files | 2173 |
-| sessions | 30 |
-| mega_files | 127392 |
+| scans | 32 |
+| disks | 288 |
+| files | 2252 |
+| sessions | 31 |
+| mega_files | 134886 |
 
-- last local scan: 31 @ 2026-09-30T23:51:55+00:00
-- last mega scan: 30 @ 2026-09-30T23:31:05+00:00
+- last local scan: 32 @ 2026-10-01T00:01:06+00:00
+- last mega scan: 32 @ 2026-10-01T00:01:23+00:00
 
 ## 5. Cloud + mirrors
 
@@ -62,7 +65,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 99, pending: 0
+- commits: 100, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20260930_231531 savepoint-20260930_231658 snap-20260930_203248-clean 
 
@@ -90,6 +93,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | "save point" | /root/savepoint.sh — scan, commit, tag, tarball, github + gitlab sync, audit |
 | "master map" | /root/master_map.sh — regenerate this page |
 | "memory sync" | /root/memory_sync.sh — verify + repair the memory layer, push both mirrors |
+| "leak scan" | /root/leak_scan.sh — read-only hunt for every credential across git, DBs, logs, tarballs |
+| "scrub history" | /root/scrub_history.sh — rewrite history from .profile values and force-push both mirrors |
+| "suse check" | /root/suse_mcp_check.sh — probe the SUSE MCP server, 11 read-only calls |
 
 ## 9. Open issues
 

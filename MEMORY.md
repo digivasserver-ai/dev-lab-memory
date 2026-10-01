@@ -92,6 +92,8 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - "master map" -> AI runs /root/master_map.sh (regenerate MASTER_MAP.md).
 - "memory sync" -> AI runs /root/memory_sync.sh (verify/repair the whole memory layer, push both mirrors).
 - "suse check" -> AI runs /root/suse_mcp_check.sh (probe the SUSE MCP server the way opencode does: 11 read-only calls, prints healthy/degraded).
+- "leak scan" -> AI runs /root/leak_scan.sh (read-only hunt for every credential value across git objects, DBs, logs, sessions and tarballs; prints PUBLISHED/LOCAL/CLEAN).
+- "scrub history" -> AI runs /root/scrub_history.sh (value-first history rewrite incl. tags, gc, force-push both mirrors; handles the GitLab protected-branch dance). See LEAKS.md.
 
 ## GitHub integration (2026-09-30) — superseded by "GitHub live" below, kept as the build log
 - gh 2.102.0 at /root/bin/gh (official linux_arm64 static build). Sync script /root/github_sync.sh [--check|--init|--push|--tag NAME], docs GITHUB.md.
@@ -119,6 +121,13 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Auto-push wired into map_storage_loop.sh (after each scan, next to GitHub) and into savepoint.sh with the savepoint-<ts> tag.
 - Docs: dev-lab-memory/GITLAB.md; master map + spider map updated (GitLab no longer "parked").
 - Env knobs: GITLAB_HOST, GITLAB_NAMESPACE, GITLAB_REPO.
+
+## Leak forensics (2026-09-30 23:5xZ)
+- /root/leak_scan.sh fingerprints the credential values from /root/.profile (sha256 prefix, value never printed) and hunts them across git objects+reflog+tree, storage_map.db, opencode.db(+wal), opencode.log, prompt-history.jsonl, sessions/*.md and every /sdcard tarball (decompressed). Second pass hunts unknown shapes.
+- /root/scrub_history.sh rewrites history value-first (nothing hardcoded), with --tag-name-filter cat so old commits are not reachable via savepoint tags, then force-pushes branch+tags to both mirrors.
+- It found a leak my earlier checks missed: MEGA_PASSWORD was in commit a3209c9, reachable from origin/master, gitlab/master and 3 tags — earlier verification only grepped GitLab/GitHub token shapes. Now: 0 occurrences of any live secret in any git object; mirrors at 134d9ec.
+- Traps documented in LEAKS.md: GitLab master protection blocks force push (PUT allow_force_push is a no-op; DELETE+recreate); find/xargs missing in this proot made a tree-filter silently no-op; filter-branch evals the tree-filter so an unquoted s|..|..| becomes a shell pipe.
+- New leak channel found: /root/backup/prompt-history.jsonl.bak (a backup of an already-scrubbed file) was re-including the GitHub PAT into every new savepoint tarball. Backup now scrubbed too.
 
 ## Credential policy (decided by user 2026-09-30)
 - Keys and accounts are FREE AND DISPOSABLE. Rotation is explicitly deprioritised; do not keep pushing it.

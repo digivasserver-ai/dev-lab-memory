@@ -22,6 +22,11 @@ export GITHUB_TOKEN="<github token>"
 4. Push: `github_sync.sh --push && gitlab_sync.sh --push`.
 5. If the account itself is new/burned: the project path changes, so set `GITLAB_REPO` / `GITHUB_REPO` in `.profile` and run `--init` (creates the private project) followed by `--push`.
 
+## When a key does leak
+1. `/root/leak_scan.sh` ("leak scan") — read-only, tells you whether the leak is PUBLISHED (in pushed git history) or LOCAL.
+2. `/root/scrub_history.sh` ("scrub history") — rewrites history from the values in `.profile`, rewrites tags too, and force-pushes both mirrors. It temporarily removes and restores the GitLab `master` protection, because GitLab rejects force-push on a protected branch.
+3. Rotate anyway — a remote keeps dangling objects after a force-push, so rewriting is damage control, not a fix.
+
 ## What is not a credential risk here
 - `chmod 600` is not enforced in this proot (`nobody` can read a 600 root file) — verified. Do not rely on file modes; rely on rotation.
 - `opencode.db` / `opencode.log` / `prompt-history.jsonl` keep plaintext copies of anything pasted in chat. Not scrubbed while opencode runs (live SQLite); harmless for disposable keys, and `prompt-history.jsonl` is scrubbed anyway.

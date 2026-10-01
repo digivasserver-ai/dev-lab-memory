@@ -9,10 +9,12 @@ Read in this order:
 6. GITHUB.md / GITLAB.md — gh + glab CLIs, two private versioned mirrors
 7. CREDENTIALS.md — disposable-key swap runbook (chmod is not enforced here)
 8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
-9. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
-10. audit.jsonl — every tool call / savepoint, JSONL
+9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
+10. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
+11. audit.jsonl — every tool call / savepoint, JSONL
 
 ## Systems
+- Forensics: /root/leak_scan.sh (read-only) + /root/scrub_history.sh (rewrite+push), docs LEAKS.md
 - Mapper: /root/map_storage.sh (local) + /root/map_mega.py (Mega 7494 entries) + /root/master_map.sh (MASTER_MAP.md) + /root/map_storage_loop.sh (30min, pidfile /tmp/map_storage_loop.pid, also pushes both mirrors)
 - DB: /root/storage_map.db (scans, disks, files, sessions, mega_files)
 - Savepoint: /root/savepoint.sh on user request "save point"
