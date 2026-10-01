@@ -1,13 +1,13 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-01T01:01:40+00:00 | scan_id=35
+Updated: 2026-10-01T01:28:27+00:00 | scan_id=36
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
 | /dev/block/dm-63 | 225G | 53G | 172G | 24% | / |
-| /dev | 2.7G | 2.4M | 2.7G | 1% | /dev |
+| /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
@@ -61,8 +61,8 @@ Updated: 2026-10-01T01:01:40+00:00 | scan_id=35
 - /sdcard/Download/nautilus_nutstore_amd64.deb (64386 bytes, 2026-09-30T15:53:15+00:00)
 
 ## Sessions
-- total logged in DB: 34
-- latest terminal_md: /root/sessions/terminal_35_20261001_010140.md
+- total logged in DB: 35
+- latest terminal_md: /root/sessions/terminal_36_20261001_012827.md
 - subfolder: /root/sessions/
 
 ## Notes
