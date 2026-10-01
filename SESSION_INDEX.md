@@ -5,7 +5,7 @@ Conversation record only — platform state lives in MEMORY.md / MASTER_MAP.md.
 Secret-shaped strings are redacted before writing. Assistant reasoning is
 excluded; this indexes what the human asked for, not what the model said.
 
-Last generated: 2026-10-01T21:57:10Z
+Last generated: 2026-10-01T21:58:30Z
 
 ## opencode.json config addition
 
@@ -29,7 +29,7 @@ Last generated: 2026-10-01T21:57:10Z
 - `2026-09-30 18:43Z` svae a full backup of this terminal for easy rebuild
 - `2026-09-30 18:47Z` whats better for adding as a assisted application for documenting notes and creating dev lab wiki and continus memory intergrated for ai Notion slacks  gitlab
 - `2026-09-30 19:19Z` MORY.md (long-term facts), STORAGE_MAP.md, sessions/LATEST.md, audit.jsonl — versioned, survives reb
-- `2026-09-30 20:14Z` little side task to help can you add a mega storage sdk intergration Digivas.server@gmail.com Uzm8TC2eyT
+- `2026-09-30 20:14Z` little side task to help can you add a mega storage sdk intergration Digivas.server@gmail.com <redacted-mega_password>
 - `2026-09-30 20:20Z` move all fils/foulders and save them under a single file - POST TUMBLEWEED
 - `2026-09-30 20:51Z` do a full backup under Tumberweed dev lab file  on mega storage
 - `2026-09-30 20:54Z` create a  save point todo sh on my request to ai in session , save point. and save point
@@ -87,12 +87,12 @@ Last generated: 2026-10-01T21:57:10Z
 ## System reboot request
 
 - session id: `ses_f07dfa536ffeBc7gwO2zJevqzQ`
-- span: 2026-10-01 15:41Z -> 2026-10-01 21:57Z
+- span: 2026-10-01 15:41Z -> 2026-10-01 21:58Z
 - user turns: 63
-- assistant calls: 241
-- tokens: in 1,637,051 / out 61,784 / reasoning 22,245
-- cache read: 23,138,121 (write 0)
-- peak single-call context: **207,029**
+- assistant calls: 254
+- tokens: in 2,259,072 / out 64,159 / reasoning 22,371
+- cache read: 25,243,419 (write 0)
+- peak single-call context: **211,769**
 - compaction: NEVER RAN
 
 **What was asked for**
@@ -119,11 +119,11 @@ Last generated: 2026-10-01T21:57:10Z
 | metric | value |
 |---|---|
 | sessions | 4 |
-| assistant calls | 930 |
-| input tokens | 12,989,775 |
-| output tokens | 264,025 |
-| cache-read tokens | 97,578,347 |
-| peak context | 734,487 |
+| assistant calls | 943 |
+| input tokens | 13,611,796 |
+| output tokens | 266,400 |
+| cache-read tokens | 99,683,645 |
+| peak context | 739,227 |
 
 If peak context is climbing toward 200k+, start a fresh session. The
 always-on memory layer is ~9k tokens, so context growth is conversation,
