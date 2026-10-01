@@ -94,6 +94,12 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Not done by the AI on purpose: no account registration, no acceptance of the Guiding Principles on the user's behalf.
 - After that, when appetite allows: openSUSE:Junior_jobs (Build Service low-hanging fruit).
 
+## Conversation record (READ THIS when the user refers to past work)
+- The conversation record is `/root/.local/share/opencode/opencode.db` (SQLite, live while opencode runs; `-wal` is 4MB). Tables: session, message, part. Assistant token usage lives in `message.data.tokens`; peak single-call context has reached 309,890 and **compaction has never run** in any session.
+- `SESSION_INDEX.md` (repo, auto) is the human-readable index of it: per session, span, token totals, peak context, and what the user actually asked for. Regenerate: `/root/session_index.py` (read-only, redacts secret shapes, excludes assistant reasoning).
+- **If the user says we worked on something before and you cannot find it, read SESSION_INDEX.md before claiming it does not exist.** Twice on 2026-10-01 a whole morning session (07:48-14:08) was unread because nothing in this memory layer pointed at the DB. That is the failure this section exists to prevent.
+- The user's 2026-10-01 standing complaint: fragments get answered with guesses instead of one question. Correct behaviour: when a term is not found, say what was searched and ask for ONE filename or ONE word, then grep the whole filesystem. Do not produce a menu of interpretations.
+
 ## One-word commands
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
 - "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github + gitlab sync, audit).
@@ -103,6 +109,7 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - "opensuse setup" -> AI runs /root/opensuse_setup.sh (prints the openSUSE registration steps + the paste-ready file path). Checklist in /root/TOMORROW.md, wikitext in /root/opensuse-profile.txt.
 - "leak scan" -> AI runs /root/leak_scan.sh (read-only hunt for every credential value across git objects, DBs, logs, sessions and tarballs; prints PUBLISHED/LOCAL/CLEAN).
 - "scrub history" -> AI runs /root/scrub_history.sh (value-first history rewrite incl. tags, gc, force-push both mirrors; handles the GitLab protected-branch dance). See LEAKS.md.
+- "session index" -> AI runs /root/session_index.py (regenerate SESSION_INDEX.md from opencode.db, read-only). Use before claiming past work does not exist.
 
 ## GitHub integration (2026-09-30) — superseded by "GitHub live" below, kept as the build log
 - gh 2.102.0 at /root/bin/gh (official linux_arm64 static build). Sync script /root/github_sync.sh [--check|--init|--push|--tag NAME], docs GITHUB.md.
