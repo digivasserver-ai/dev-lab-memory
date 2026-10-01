@@ -129,6 +129,12 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Traps documented in LEAKS.md: GitLab master protection blocks force push (PUT allow_force_push is a no-op; DELETE+recreate); find/xargs missing in this proot made a tree-filter silently no-op; filter-branch evals the tree-filter so an unquoted s|..|..| becomes a shell pipe.
 - New leak channel found: /root/backup/prompt-history.jsonl.bak (a backup of an already-scrubbed file) was re-including the GitHub PAT into every new savepoint tarball. Backup now scrubbed too.
 
+## Public portfolio (2026-10-01)
+- github.com/digivasserver-ai/mcp-audit-toolkit (public, MIT): leak_scan.sh (parameterised: --target/--profile/--env/--no-shape), suse_mcp_check.sh, docs/METHODOLOGY.md (three MCP defect classes), docs/OPENSUSE-MCP-LANDSCAPE.md (independent inventory of SUSE-ecosystem MCP, no endorsement claim, written so openSUSE can use it for positioning).
+- Profile README in the special repo digivasserver-ai/digivasserver-ai; name/bio updated.
+- Publish gate: leak_scan on the public tree before every push (no credential values, no secret shapes outside the scanner's own regexes).
+- Upstream: 3 open PRs on chrisjohntapp/suse-mcp (#1 SUSE paths + macro merge, #2 dispatcher mapping, #3 shutil.which).
+
 ## Credential policy (decided by user 2026-09-30)
 - Keys and accounts are FREE AND DISPOSABLE. Rotation is explicitly deprioritised; do not keep pushing it.
 - Verified: chmod 600 is NOT enforced in this proot (user nobody read a 600 root file). File modes are cosmetic; only real fix is not writing secrets to disk / swapping them.

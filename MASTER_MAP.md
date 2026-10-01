@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-01T00:20:48+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
+Updated: 2026-10-01T01:07:57+00:00 | host=aarch64 openSUSE Tumbleweed | root=53G/225G (24%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -32,10 +32,10 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | master_map.sh | `/root/master_map.sh` | 2026-10-01 00:20:46 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-09-30 22:12:44 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-09-30 21:11:32 |
-| leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 00:12:05 |
+| leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
-| storage_map.db | `/root/storage_map.db` | 8921088 bytes |
+| storage_map.db | `/root/storage_map.db` | 10387456 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -43,14 +43,14 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 | table | rows |
 |---|---|
-| scans | 32 |
-| disks | 288 |
-| files | 2252 |
-| sessions | 31 |
-| mega_files | 134886 |
+| scans | 35 |
+| disks | 315 |
+| files | 2496 |
+| sessions | 34 |
+| mega_files | 157368 |
 
-- last local scan: 32 @ 2026-10-01T00:01:06+00:00
-- last mega scan: 32 @ 2026-10-01T00:01:23+00:00
+- last local scan: 35 @ 2026-10-01T01:01:40+00:00
+- last mega scan: 35 @ 2026-10-01T01:01:58+00:00
 
 ## 5. Cloud + mirrors
 
@@ -65,9 +65,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 100, pending: 0
+- commits: 109, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20260930_231531 savepoint-20260930_231658 snap-20260930_203248-clean 
+- tags: savepoint-20260930_231658 savepoint-20261001_004327 snap-20260930_203248-clean 
 
 ## 6b. Memory integration (what the AI loads)
 
