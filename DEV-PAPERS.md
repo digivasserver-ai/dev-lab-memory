@@ -10,8 +10,9 @@ Read in this order:
 7. CREDENTIALS.md — disposable-key swap runbook (chmod is not enforced here)
 8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
 9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
-10. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
-11. audit.jsonl — every tool call / savepoint, JSONL
+10. PLAYBOOK.md — saved outcomes: implementations, limitations, opportunities/gaps, open defects
+11. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
+12. audit.jsonl — every tool call / savepoint, JSONL
 
 ## Systems
 - Forensics: /root/leak_scan.sh (read-only) + /root/scrub_history.sh (rewrite+push), docs LEAKS.md

@@ -16,3 +16,4 @@
 {"ts":"2026-10-01T01:28:26Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261001_012826.tar.gz","result":"ok"}
 {"ts":"2026-10-01T01:44:03Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261001_014403.tar.gz","result":"ok"}
 {"ts":"2026-10-01T08:00:00+00:00","event":"rule_persisted","detail":"user directive: never bluff; report only what was executed or read, distinguish memory context from fresh verification","actor":"ai"}
+{"ts":"2026-10-01T08:20:00+00:00","actor":"ai","action":"add_playbook","target":"PLAYBOOK.md","result":"ok - implementations/limitations/opportunities + 3 defects found (master_map.sh git -C file, sync pending semantics, loop pre-edit push)","note":"playbook added as opencode reference; wired into DEV-PAPERS read order + master_map doc list"}
