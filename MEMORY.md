@@ -38,6 +38,7 @@ Updated: 2026-09-30 22:2xZ | owner: divivas.server@gmail.com | supersedes the pr
 - Agent: opencode instructions load MEMORY.md + MASTER_MAP.md + DEV-PAPERS.md + STORAGE_MAP.md + LATEST.md; sync DB->repo->both mirrors each scan
 
 ## Rules for AI
+- **NEVER BLUFF (user directive, 2026-10-01).** Report only what was actually executed or read. Never imply a script ran, a check passed, or data was verified without a real tool call in this session. Distinguish clearly between loaded-from-memory context and fresh verification. If something is unknown or not run, say so plainly. Guessing dressed as fact is the one failure mode the user will not tolerate.
 - On load: read MEMORY.md, STORAGE_MAP.md, sessions/LATEST.md first
 - On each task: append audit.jsonl entry; update MEMORY.md facts if changed; commit dev-lab-memory
 - Never commit secrets (NUTSTORE_PASS, GITLAB_TOKEN) — keep in opencode.jsonc/env only
