@@ -40,3 +40,4 @@
 {"ts":"2026-10-02T06:32:00Z","agent":"opencode","action":"knollage_db_insert","target":"/root/storage_map.db","result":"ok","note":"created knollage_infra table with 10 rows: adb, tailscale, gdrive, devspace, python, docker, cloudflare, huggingface, notion, slack"}
 {"ts":"2026-10-02T06:35:00Z","agent":"opencode","action":"record_mpc_warp_finding","target":"/root/devspace/findings/005-MPC-WARP-CACHED-DATA.md","result":"ok","note":"recorded user-provided MPC/warp cached-data possibility and evidence rule; no secret action taken"}
 {"ts":"2026-10-02T06:45:00Z","agent":"opencode","action":"prompt_header_reference","target":"/root/devspace/consciousness/PROMPT-HEADER.md","result":"ok","note":"created reusable prompt header and added on-demand reference in opencode.jsonc"}
+{"ts":"2026-10-02T07:27:45Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261002_072745.tar.gz","result":"ok"}
