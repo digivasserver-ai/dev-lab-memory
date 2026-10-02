@@ -45,3 +45,5 @@
 {"ts":"2026-10-02T08:07:51Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261002_080751.tar.gz","result":"ok"}
 {"ts":"2026-10-02T08:08:12Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-10-02T08:55:27Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-02T09:05:41Z","agent":"opencode","action":"research","target":"microsoft partner marketplace payout/paypal/south africa","result":"verified: ZA PayPal payout=Yes (MS payout table); listing free, 3% transact fee; tax profile before payout; PayPal ZA has no native crypto buy; crypto legal in ZA via local exchanges/FNB EFT"}
+{"ts":"2026-10-02T09:14:28Z","agent":"opencode","action":"focus-set","target":"GO-TO-MARKET-MCP-AUDIT.md","result":"MCP-audit revenue declared sole focus; openSUSE task parked; MEMORY.md updated"}

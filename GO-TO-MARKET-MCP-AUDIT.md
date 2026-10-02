@@ -1,0 +1,78 @@
+# GO-TO-MARKET — MCP Audit Revenue (SOLE FOCUS until first paid)
+
+Status: **ACTIVE** (2026-10-02) | Owner: user | Operator: opencode
+Supersedes the openSUSE registration task in MEMORY.md — parked, not cancelled.
+This is the only agenda item until **money is received**, then until a second sale is repeatable.
+
+## Definition of done
+
+1. **Cash received** from a first paying customer for an MCP server audit (invoice paid, not "listed", not "outreach done").
+2. A second paid audit within 45 days of the first, delivered with under one day of bespoke setup.
+
+## The offer
+
+**MCP Server Audit** — fixed scope, fixed price, 5 business days:
+
+| # | check | tool/evidence |
+|---|---|---|
+| 1 | stdio health probe: every advertised tool is actually callable | `suse_mcp_check.sh` |
+| 2 | schema↔signature diff (the "TypeError on every call" class) | static diff method |
+| 3 | platform path drift (Fedora paths on SUSE, etc.) | config validation |
+| 4 | dependency reality check (tools that shell out to missing binaries) | `shutil.which` class |
+| 5 | secret leak scan across git history, DBs, logs, archives | `leak_scan.sh` |
+| 6 | deliverable: findings report (PDF) + optional fix PRs with regression tests | template TBD |
+
+Pricing (proposed — user decides):
+- Pilot: **$250** (discount in exchange for testimonial + case-study permission)
+- Standard: **$750** per MCP server, report + fix PRs
+- Deep: **$2,000** multi-server + CI integration
+- Retainer: **$500/mo** monitoring (only after two audits)
+
+Payment: PayPal ZA (verified supported) or Microsoft Marketplace private offer (3% store fee only on transactions Microsoft processes).
+
+## Evidence already in hand (proof assets)
+
+- Public toolkit: github.com/digivasserver-ai/mcp-audit-toolkit (MIT)
+- Published methodology: docs/METHODOLOGY.md (three MCP defect classes)
+- 3 upstream PRs on `chrisjohntapp/suse-mcp` with fixes + tests
+- Real findings from that audit: 3 tools raising TypeError on every call, a `which` dependency absent in the target env, Fedora hard-coded paths on Tumbleweed
+- The dev lab itself: 30 repos, working scripts, CI-style probes — evidence of engineering discipline
+
+## Channels (speed order)
+
+1. **Direct + pilot** — personalized outreach to MCP server maintainers and AI dev shops; offer a discounted pilot to one project with public findings. Target 10 personalized contacts/week.
+2. **Microsoft Marketplace professional service** (transacted via Private Offers per Microsoft Learn) — parallel while verification completes.
+3. **Freelance platforms** (Upwork/Contra) — immediate cash-flow fallback using the same service brief.
+4. **Communities** — SA AI/dev groups, MCP developer communities (respect each community's promo rules; no spam).
+
+## Milestones (targets, adjust explicitly rather than drift)
+
+- **M1 — by Oct 5:** entity status confirmed (CIPC business or individual freelancer), pricing chosen, Partner Center verification state known.
+- **M2 — by Oct 9:** redacted sample audit report, service brief, landing page on the toolkit repo.
+- **M3 — by Oct 12:** Marketplace publisher enrollment + service listing drafted; 20 outreach contacts sent.
+- **M4 — by Oct 31:** first signed paid engagement.
+- **M5 — by Nov 30:** first payment received. ← definition of done, part 1.
+
+## Blockers to resolve now
+
+- [ ] Does a registered business entity exist (CIPC)? Marketplace publisher verification requires a legally registered business; direct freelancing can start as an individual.
+- [ ] Partner Center: MAICPP verification status, Publisher Agreement accepted, tax profile (validates before payout), payout profile (PayPal ZA).
+- [ ] Pricing decision (user).
+- [ ] First channel decision (recommended: direct pilot now, Marketplace in parallel).
+
+## Kill criteria
+
+If no paid engagement by **2026-12-15**: stop, write up what was tried (response rates, objections), and reassess. Do not keep polishing artifacts.
+
+## Honesty clause
+
+No plan can promise demand. This plan's job is to put a real offer with real proof in front of buyers fast and cheap, and to stop if it does not land.
+
+## Roles
+
+- **AI (opencode):** report template, sample report, service brief, landing/listing copy, outreach research from public data, delivery scripts, tracker upkeep, honest progress reporting.
+- **User:** entity/verification decisions, all sign-ups and agreements (the AI never registers or accepts terms on the user's behalf), outreach approval/sending, pricing, invoicing, delivery sign-off.
+
+## Progress log
+
+- 2026-10-02: plan created; marketplace mechanics verified (ZA PayPal payout = Yes; listing free; 3% transact fee; professional services sellable via Private Offers; tax profile before payout).
