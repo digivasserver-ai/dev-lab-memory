@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-01T23:26:41+00:00 | scan_id=81
+Updated: 2026-10-02T00:00:30+00:00 | scan_id=82
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 56G | 169G | 25% | / |
+| /dev/block/dm-63 | 225G | 57G | 169G | 26% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,12 +14,11 @@ Updated: 2026-10-01T23:26:41+00:00 | scan_id=81
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 56G | 169G | 25% | /sdcard |
+| /storage/emulated/0 | 225G | 57G | 169G | 26% | /sdcard |
 
 ## /sdcard/Download (50 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
-- .pending-1791501772-android-studio-rabbit1-linux.tar.gz (1180058900 bytes, 2026-10-01T23:26:41+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - Canva AI Image Oct 1, 2026, 6_19_52 PM.jpg (68393 bytes, 2026-10-01T16:20:14+00:00)
 - Canva AI Image Oct 1, 2026, 6_20_13 PM.jpg (56308 bytes, 2026-10-01T16:20:37+00:00)
@@ -42,6 +41,7 @@ Updated: 2026-10-01T23:26:41+00:00 | scan_id=81
 - UpdateStar.msi (46567424 bytes, 2026-09-30T20:11:37+00:00)
 - Van Der Schyff evidence.pdf (91301 bytes, 2026-09-18T14:13:26+00:00)
 - X (3452 bytes, 2026-10-01T12:27:24+00:00)
+- android-studio-rabbit1-linux.tar.gz (1570628738 bytes, 2026-10-01T23:37:04+00:00)
 - fr.xgouchet.packageexplorer_19.apk (5013418 bytes, 2026-09-15T22:34:51+00:00)
 - github-recovery-codes.txt (206 bytes, 2026-09-25T13:16:51+00:00)
 - me.zhanghai.android.files_40.apk (10944578 bytes, 2026-10-01T16:05:26+00:00)
@@ -77,7 +77,7 @@ Updated: 2026-10-01T23:26:41+00:00 | scan_id=81
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_81_20261001_232641.md
+- latest terminal_md: /root/sessions/terminal_82_20261002_000030.md
 - subfolder: /root/sessions/
 
 ## Notes
