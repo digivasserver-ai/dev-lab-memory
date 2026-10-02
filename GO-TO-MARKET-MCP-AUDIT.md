@@ -55,7 +55,7 @@ Payment: PayPal ZA (verified supported) or Microsoft Marketplace private offer (
 
 ## Blockers to resolve now
 
-- [ ] Does a registered business entity exist (CIPC)? Marketplace publisher verification requires a legally registered business; direct freelancing can start as an individual.
+- [x] Registered business entity exists (CIPC) — confirmed by user 2026-10-02. Marketplace publisher path open.
 - [ ] Partner Center: MAICPP verification status, Publisher Agreement accepted, tax profile (validates before payout), payout profile (PayPal ZA).
 - [ ] Pricing decision (user).
 - [ ] First channel decision (recommended: direct pilot now, Marketplace in parallel).
@@ -76,3 +76,4 @@ No plan can promise demand. This plan's job is to put a real offer with real pro
 ## Progress log
 
 - 2026-10-02: plan created; marketplace mechanics verified (ZA PayPal payout = Yes; listing free; 3% transact fee; professional services sellable via Private Offers; tax profile before payout).
+- 2026-10-02: M1 partial — CIPC business entity confirmed by user. Remaining M1: pricing decision, Partner Center verification status check.
