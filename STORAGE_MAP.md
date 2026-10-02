@@ -1,22 +1,22 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-02T08:07:51+00:00 | scan_id=98
+Updated: 2026-10-02T08:55:20+00:00 | scan_id=99
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 57G | 168G | 26% | / |
-| /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
+| /dev/block/dm-63 | 225G | 56G | 169G | 25% | / |
+| /dev | 2.7G | 2.4M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 57G | 168G | 26% | /sdcard |
+| /storage/emulated/0 | 225G | 56G | 169G | 25% | /sdcard |
 
-## /sdcard/Download (54 entries)
+## /sdcard/Download (55 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
@@ -34,7 +34,7 @@ Updated: 2026-10-02T08:07:51+00:00 | scan_id=98
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
 - MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (8487 bytes, 2026-10-02T07:28:03+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (8638 bytes, 2026-10-02T08:08:07+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -70,6 +70,7 @@ Updated: 2026-10-02T08:07:51+00:00 | scan_id=98
 - terminal-backup-20261001_175811.tar.gz (9278056 bytes, 2026-10-01T17:58:28+00:00)
 - terminal-backup-20261002_003802.tar.gz (11613643 bytes, 2026-10-02T00:38:25+00:00)
 - terminal-backup-20261002_072745.tar.gz (13306270 bytes, 2026-10-02T07:28:03+00:00)
+- terminal-backup-20261002_080751.tar.gz (13480290 bytes, 2026-10-02T08:08:07+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - zoho-cliq-admin-handbook.pdf (2076436 bytes, 2026-09-27T16:18:19+00:00)
 
@@ -81,7 +82,7 @@ Updated: 2026-10-02T08:07:51+00:00 | scan_id=98
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_98_20261002_080751.md
+- latest terminal_md: /root/sessions/terminal_99_20261002_085520.md
 - subfolder: /root/sessions/
 
 ## Notes
