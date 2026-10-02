@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-02T06:09:01+00:00 | scan_id=95
+Updated: 2026-10-02T06:30:34+00:00 | scan_id=96
 
 ## Disks
 
@@ -34,7 +34,7 @@ Updated: 2026-10-02T06:09:01+00:00 | scan_id=95
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
 - MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (7014 bytes, 2026-10-02T00:38:25+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (7559 bytes, 2026-10-02T06:29:43+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -80,7 +80,7 @@ Updated: 2026-10-02T06:09:01+00:00 | scan_id=95
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_95_20261002_060901.md
+- latest terminal_md: /root/sessions/terminal_96_20261002_063034.md
 - subfolder: /root/sessions/
 
 ## Notes
