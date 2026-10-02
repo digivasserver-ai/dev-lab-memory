@@ -34,3 +34,4 @@
 {"ts":"2026-10-01T23:22:00Z","agent":"opencode","action":"two_layer_finding","target":"/root/devspace/findings/004-TWO-LAYER-BRIDGE.md","result":"ok","note":"documented Android host layer + Tumbleweed proot workstation layer and adb/file bridge state"}
 {"ts":"2026-10-01T23:25:00Z","agent":"opencode","action":"gmail_probe","target":"com.google.android.gm","result":"installed_not_authorized","note":"adb launches Gmail, but gdrive_cli has no OAuth client secrets/auth token yet"}
 {"ts":"2026-10-02T00:35:00Z","agent":"opencode","action":"tailscale_up","target":"digivas-devspace","result":"online","note":"tailscaled userspace-networking on /tmp/tailscaled.sock; node IP 100.126.89.33; peer digivas-2 at 100.76.192.70 seen online"}
+{"ts":"2026-10-02T00:38:02Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261002_003802.tar.gz","result":"ok"}
