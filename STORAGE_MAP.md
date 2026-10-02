@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-02T00:38:03+00:00 | scan_id=84
+Updated: 2026-10-02T01:01:41+00:00 | scan_id=85
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-02T00:38:03+00:00 | scan_id=84
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 57G | 168G | 26% | /sdcard |
 
-## /sdcard/Download (52 entries)
+## /sdcard/Download (53 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
@@ -34,7 +34,7 @@ Updated: 2026-10-02T00:38:03+00:00 | scan_id=84
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
 - MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (6863 bytes, 2026-10-02T00:34:34+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (7014 bytes, 2026-10-02T00:38:25+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -68,6 +68,7 @@ Updated: 2026-10-02T00:38:03+00:00 | scan_id=84
 - terminal-backup-20261001_012826.tar.gz (3844609 bytes, 2026-10-01T01:28:49+00:00)
 - terminal-backup-20261001_014403.tar.gz (4203890 bytes, 2026-10-01T01:44:17+00:00)
 - terminal-backup-20261001_175811.tar.gz (9278056 bytes, 2026-10-01T17:58:28+00:00)
+- terminal-backup-20261002_003802.tar.gz (11613643 bytes, 2026-10-02T00:38:25+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - zoho-cliq-admin-handbook.pdf (2076436 bytes, 2026-09-27T16:18:19+00:00)
 
@@ -79,7 +80,7 @@ Updated: 2026-10-02T00:38:03+00:00 | scan_id=84
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_84_20261002_003803.md
+- latest terminal_md: /root/sessions/terminal_85_20261002_010141.md
 - subfolder: /root/sessions/
 
 ## Notes
