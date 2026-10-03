@@ -67,3 +67,7 @@
 {"ts":"2026-10-02T23:14:45Z","agent":"opencode","action":"memory_sync","result":"ok"}
 {"ts":"2026-10-02T23:14:50Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-10-03T01:37:47+00:00","tool":"bash","event":"shizuku_rish_fix","detail":"Root cause: adbd reaps the process group when the starting adb shell session ends, so shizuku_server died after 'exit with 0'. Added /root/shizuku_up.sh (device-side path resolve + test -f + 4x retry + held adb shell). Fixed /sdcard/sui/rish (RISH_APPLICATION_ID PKG->com.termux, dex moved to /data/data/com.termux/files/usr/bin/ where chmod 400 sticks; on /sdcard chmod is a no-op). Verified: shizuku_server pid alive and rish returns uid=2000(shell) via adb shell. Not verifiable from proot: app_process exec denied, so rish must run in real Termux."}
+{"ts":"2026-10-03T01:58:16Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261003_015816.tar.gz","result":"ok"}
+{"ts":"2026-10-03T01:58:45Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T01:58:52Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T02:02:54Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
