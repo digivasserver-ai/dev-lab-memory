@@ -433,6 +433,8 @@ and define exactly what each module will call once root exists.
   - `activity:org.chromium.chrome.browser.app.bookmarks.BookmarkActivity`
 
 ## foss-release.apk
+- package: `com.valhalla.thor` — Thor browser (F-Droid `threads.thor`): WebKit, JS disabled,
+  torrent magnet downloads, adblock (pgl.yoyo.org), no third-party cookies, safe browsing on.
 - package: `com.valhalla.thor` — v1.96.3 (1963) — 4792701 bytes
 - entries: 223
 - permissions (20): android.permission.INTERNET, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.QUERY_ALL_PACKAGES, com.android.permission.GET_INSTALLED_APPS, android.permission.REQUEST_DELETE_PACKAGES, shizuku.permission.API_V23, com.rosan.dhizuku.permission.API, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.PACKAGE_USAGE_STATS, android.permission.POST_NOTIFICATIONS, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_DATA_SYNC, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.WAKE_LOCK, android.permission.USE_BIOMETRIC, android.permission.USE_FINGERPRINT, android.permission.ACCESS_NETWORK_STATE, com.valhalla.thor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, moe.shizuku.manager.permission.API_V23
