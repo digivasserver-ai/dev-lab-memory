@@ -312,3 +312,20 @@ Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - CREDENTIALS.md = swap runbook: one file (/root/.profile) holds all env credentials; nothing hardcoded in scripts; no creds cached in git config, remotes, ~/.config/gh, ~/.config/glab-cli.
 - Guards kept because they are free: mapper redacts secrets from snapshots; both sync scripts abort on a secret before committing.
 - prompt-history.jsonl scrubbed (backup /root/backup/prompt-history.jsonl.bak). opencode.db/-wal/opencode.log still hold pasted keys — deliberately not touched while opencode runs (live SQLite + log fd); acceptable for disposable keys.
+
+## Automation stack (built 2026-10-03, user directive: zypper+python+adb+java/kotlin via proot)
+- Stack: proot hosts everything. Phone = serpent, proot = speaker. No root needed anywhere.
+- Playbook executor `/root/playbook_run.sh` (list/validate/run/--dry-run) -> `/root/android_ctl.sh`
+  (shell commands incl. new `start`/`burst`). Reader on fd 3, adb stdin sealed (stdin-eating bug fixed twice).
+- Playbooks `/root/playbooks/`: device-info, open-url, test-notification, take-screenshot, open-gmail (muscle memory: resolve component once, force-stop first, `am start -n`), icebox-burst.
+- Lessons: `monkey` launch fails silently (use resolve-activity + am start -n); burst = single adb session (start+captures together, pulls after); expect SIGINT, retry once, verify not exit codes.
+- HTML side-menu GUI `/root/shell-gui.html` served at `http://127.0.0.1:8399/gui` by `endpoint_sync.py`
+  (routes /gui + /tool/<name> whitelisted + /tool/type?s= + ARG_TOOLS ?arg= sanitised). Rem units + light/dark follow phone settings.
+- Parseltongue (named 2026-10-03): the toolcall parsing layer (parse_qs + whitelist + GUI prompt buttons).
+- Screen buffer `/root/screen_buffer.sh`: constant timestamped device captures (~1fps), 5GB cap oldest-first delete, pull on demand. Screen record `/root/screen_record.sh`.
+- APK housing model: each APK owns tool calls by function; playbook = routing reference (wiki/AUTOMATION-PLAYBOOK.md).
+- Brail dictionary `wiki/APK-DICTIONARY.md`: 20 on-disk APKs parsed via pure-python AXML (`/root/axml.py`).
+  MinkLauncher files = OpenMiniLaunch v2.0.0 (default HOME). Zimux installed (com.zimux TerminalActivity, session tabs + key bar).
+- Package inventory `wiki/PACKAGE-INVENTORY.md`: 246 third-party stanzas from pasted dumpsys (live 162).
+- KernelSU modules in Download/Resources for Dev mapped (GrantToast/Hybrid-Mount/AppNuker/DeviceSpoofLab/sui).
+- Full dev notes: /root/devspace/notes/shell-gui.md (speed rules). Kotlin 2.4.20 verified (jansi stderr noise is non-fatal).

@@ -4,6 +4,40 @@ Built 2026-10-03 by parsing binary `AndroidManifest.xml` from each APK
 (pure-python AXML parser at `/tmp/axml.py` — no aapt/apktool in repos).
 Cross-check install state with `wiki/PACKAGE-INVENTORY.md`.
 
+## Extracted module contents (2026-10-03 17:28)
+
+Two KernelSU/APatch module zips were extracted on-device (not by the lab):
+
+- `KernelSUGrantToast (1)/daemon.apk` → `com.suisho.kernelsugranttoast` v1.0 — companion
+  daemon for module `ksuGrantToast` (KernelSU Grant Toast v2.3 by NativeStar,
+  currently **Disabled**: "Show a root granted toast like Magisk").
+- `Hybrid-Mount-6.2.2-2053/` → module `hybrid_mount` v6.2.2 (Hybrid Mount Developers):
+  mixed OverlayFS / Magic Mount / VFS for KernelSU and APatch. Contains
+  `customize.sh`, `boot-completed.sh`, `metainstall.sh`, `metamount.sh`,
+  `uninstall.sh`, `binaries/`, `lkm/`, `vfs/`, `webroot/`. No APK inside.
+- Verdict: both are tier-3 (root) artifacts — inert on this unrooted phone, but the
+  `webroot/` dirs and `boot-completed.sh` scripts are worth reading before any
+  root attempt. See `PLAYBOOK.md` root limitation.
+
+## Module zips + their entry-point calls (2026-10-03)
+
+Every root-module zip speaks the same call convention. Related calls per module:
+
+| module zip | id / name | entry calls | notes |
+|---|---|---|---|
+| `KernelSUGrantToast (1).zip` | `ksuGrantToast` / Grant Toast v2.3 | `customize.sh`, `boot-completed.sh`, `uninstall.sh`, `daemon.apk`, `webroot/` | daemon = `com.suisho.kernelsugranttoast`; Disabled |
+| `Hybrid-Mount-6.2.2-2053.zip` | `hybrid_mount` v6.2.2 | `customize.sh`, `boot-completed.sh`, `metainstall.sh`, `metamount.sh`, `uninstall.sh`, `binaries/`, `lkm/`, `vfs/`, `webroot/` | OverlayFS/Magic Mount/VFS; metamodule |
+| `SAN_v2.2.6.zip` | `system_app_nuker` / App Nuker v2.2.6 | `customize.sh`, `action.sh` (manual trigger), `service.sh`, `uninstall.sh`, `webroot/` WebUI (`uad.json` debloat list) | WebUI debloater + whiteout creator |
+| `devicespooflab-v3.1.zip` | `devicespooflab` v3.1 @yubunus | `post-fs-data.sh`, `uninstall.sh`, `config/*.conf`, `webroot/` UI | spoofs device props across Magisk/KernelSU/APatch |
+| `sui-zygisk-v13.5.1-release.zip` | sui zygisk | `customize.sh`, `post-fs-data.sh`, `lib/` | Sui bridge (Shizuku predecessor path) |
+| `sui-riru-v13.5.1-release.zip` | sui riru | `customize.sh`, `post-fs-data.sh`, `lib/` | Riru variant, same role |
+
+Shared call vocabulary: `customize.sh` = install-time, `post-fs-data.sh` = early boot,
+`service.sh`/`boot-completed.sh` = late boot, `action.sh` = manual (MMRL/KernelSU app
+button), `uninstall.sh` = removal, `webroot/` = in-app WebUI, `update.json` = OTA.
+All inert without root — but the `webroot/` UIs and `*.sh` scripts are readable now
+and define exactly what each module will call once root exists.
+
 ## AutoPie-v0.19.2-beta-aarch64.apk
 - package: `com.autopi` — v0.19.2-beta (72) — 79465257 bytes
 - entries: 2219
