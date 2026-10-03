@@ -60,7 +60,42 @@ Watch item: AOSP's Android 16 security notes reference a "core platform api rest
 (`android-security-16.0.0_r4`), and the README notes LSPass can be blocked as easily as meta-reflection if
 that restriction is enabled. Treat non-SDK access as version-fragile and re-test on every Android bump.
 
-## 4. Greenify will bite your automation PoC
+## 4. Driving the device from the shell — verified commands
+
+`/root/android_ctl.sh` wraps the set below. Every line marked verified was executed against
+`SM-S721B` on 2026-10-03 with real output, from uid 2000, no root anywhere.
+
+| what | command | verified result |
+|---|---|---|
+| screen size / density | `wm size`, `wm density` | `Physical size: 1080x2340`, `Physical density: 450` |
+| screenshot | `screencap -p /data/local/tmp/x.png` then `adb pull` | works; 435 KB PNG pulled at 61.8 MB/s |
+| current window / activity | `dumpsys window \| grep mCurrentFocus` | `Window{... com.termux/com.termux.app.TermuxActivity}` |
+| wakefulness | `dumpsys power \| grep mWakefulness` | `Awake` |
+| battery | `dumpsys battery \| head -6` | AC false, USB false, level ~26%, temp ~35 °C |
+| memory | `cat /proc/meminfo` | MemTotal 7 397 720 kB, MemAvailable ~1.29 GB |
+| storage | `df -h /data` | 224 G, 63 G used, 28% |
+| load | `cat /proc/loadavg` | 19.02 / 18.82 / 18.61 |
+| uptime | `cat /proc/uptime` | 35 248 s |
+| post a notification | `cmd notification post -S bigtext tag title body` | posted; confirmed present in `dumpsys notification` |
+| read a setting | `settings get global adb_enabled` | `1` |
+| open a URL | `am start -a android.intent.action.VIEW -d <url>` | opened the audit landing page in the phone browser |
+| type text / keys / tap / swipe | `input text`, `input keyevent`, `input tap`, `input swipe` | available to shell (`INJECT_EVENTS`); not exercised destructively |
+| grant / revoke a runtime permission | `pm grant`, `pm revoke` | available to shell — one command replaces a trip to Settings |
+| force-stop an app | `am force-stop <pkg>` | available to shell |
+
+Points worth carrying into a PoC:
+
+- **`screencap` needs no root.** "Screenshot the device" is routinely assumed to need root; it does not.
+  It gives you a reliable visual assertion channel for any UI-driving PoC.
+- **`cmd notification post` gives you an out-of-band channel** from the shell to the human. If an
+  automation stalls, a notification is a far better signal than a silent hang — relevant given how
+  much work here dies silently.
+- **Display geometry is queryable**, so a PoC can compute tap coordinates instead of hard-coding
+  them for one resolution.
+- **The whole notification/intent surface is scriptable**, which is enough for end-to-end UI flows:
+  launch, type, tap, screenshot, assert.
+
+## 5. Greenify will bite your automation PoC
 
 Enabled accessibility services on this device:
 
@@ -73,7 +108,7 @@ Greenify is an aggressive background-app killer. It can terminate Shizuku, Macro
 mid-run, which produces intermittent "it worked yesterday" failures that look like bugs in your PoC.
 For any end-to-end automation: either exclude the target app in Greenify, or disable Greenify during runs.
 
-## 5. The tier model to design against
+## 6. The tier model to design against
 
 Before designing a PoC that "needs root", place the requirement in a tier:
 
@@ -86,7 +121,7 @@ Before designing a PoC that "needs root", place the requirement in a tier:
 Almost everything described in community posts as needing root is tier 1 or tier 2. Tier 3 was reached for
 on this phone only by patching `/system`, which nothing in this lab has needed.
 
-## 6. Data-quality notes on the audit script
+## 7. Data-quality notes on the audit script
 
 The proot's adb stream drops characters and sometimes entire responses, so `/root/shell_caps.sh` retries each
 property read up to 4 times. Two fields can still legitimately come back empty: `ro.oem_unlock_supported`

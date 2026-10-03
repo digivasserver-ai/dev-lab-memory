@@ -130,6 +130,8 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 ## adb shell capability audit (2026-10-03 — the answer to "do I need root?")
 - `/root/shell_caps.sh` = read-only audit of what uid 2000 can do on the connected phone. Run it before designing any PoC that seems to need root. Output = ground truth; doc = wiki/ADB-SHELL-CAPABILITIES.md.
 - The reference file is `platform_frameworks_base/packages/Shell/AndroidManifest.xml` (the `com.android.shell` package): **551 uses-permission entries**. Notable ones: INSTALL_PACKAGES, DELETE_PACKAGES, GRANT_RUNTIME_PERMISSIONS, INSTALL_GRANT_RUNTIME_PERMISSIONS (`adb install -g` grants everything at install), WRITE_SECURE_SETTINGS, DUMP, SET_PREFERRED_APPLICATIONS, INJECT_EVENTS, MANAGE_EXTERNAL_STORAGE, LOCAL_MAC_ADDRESS. AOSP master is an upper bound; Samsung trims it.
+- `/root/android_ctl.sh` = drive the phone from adb shell (no root): `info`, `focus`, `shot`, `url`, `app`, `text`, `key`, `tap`, `swipe`, `notif`, `grant/revoke`, `get/put/putf`, `shade/qs`, `home/back/stop`. Verified live 2026-10-03: display 1080x2340 @450dpi, screencap+pull works, `cmd notification post` works, `am start -a VIEW` opens URLs, `settings get global` works. `put` refuses the `secure` namespace unless you use `putf`.
+- **screencap needs no root** — assumed otherwise by most people. It is a reliable visual assertion channel for any UI-driving PoC, and `cmd notification post` is an out-of-band channel from shell to human, which matters here because work dies silently.
 - Tier model to design against: tier 1 = adb shell commands (free, now), tier 2 = Shizuku + rish (free, running), tier 3 = boot/kernel modification (wipe + Knox; **no published chain fits Android 16 / Exynos 2400 / kernel 6.1** — see wiki/TERMUX-ADB-SAMSUNG.md §4).
 - Hidden APIs without root: `LSPosed/AndroidHiddenApiBypass` (2528★, Apache-2.0, pushed 2026-09-28, not archived) ships as a **Maven library** `org.lsposed.hiddenapibypass:hiddenapibypass` for your own app, not primarily a Magisk module. Device-wide alternative: `settings put global hidden_api_policy 1` (reads `null` on this device today). Non-SDK access is version-fragile — AOSP Android 16 has a "core platform api restriction".
 - **Greenify** (`com.oasisfeng.greenify`) accessibility service is ENABLED on this phone and kills background apps. It will terminate Shizuku/MacroDroid/test apps mid-run and look like a PoC bug. Exclude targets in Greenify or disable it during E2E runs.
@@ -138,6 +140,7 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 
 ## One-word commands
 - "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
+- "android ctl" -> AI runs /root/android_ctl.sh <cmd> (info/focus/shot/url/app/text/key/tap/swipe/notif/grant/revoke/get/put/shade/home/back/stop). Drive the phone from adb shell, no root.
 - "shell caps" -> AI runs /root/shell_caps.sh (read-only audit of uid 2000 capability on the connected phone: baseline + AOSP 551 permission surface + live probes). Run this before assuming a PoC needs root.
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
 - "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github + gitlab sync, audit).
