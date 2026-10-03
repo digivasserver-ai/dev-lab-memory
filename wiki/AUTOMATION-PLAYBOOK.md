@@ -302,6 +302,26 @@ while true; do
 done
 ```
 
+## RethinkDNS research (2026-10-03, for re-init understanding)
+
+- Installed `com.celzero.bravedns` v0.5.7 (arm64, 31MB, `rethink-69-arm64-v8a.apk`).
+  Launcher alias: `.ui.activity.LauncherAliasAppLock`.
+- Onboarding: Skip → main screen. START begins VPN (system consent dialog must be
+  tapped by hand or automation). State after start: PROTECTED, RDNS Plus 71 lists,
+  655/656 apps, per-app firewall rows.
+- VPN tunnel addressing: gw 10.111.222.1/24 + fd66:f83a:c650::1/120, router .2, DNS .3.
+- SOCKS5/HTTP-CONNECT proxy rows exist; forwarding to Termux Tor 127.0.0.1:9050
+  was configured but 9050 was closed from proot side (Tor not installed in Termux).
+- Hard constraint found in App Logs (Error level): `dial tcp [2606:...]:443:
+  network is unreachable` — IPv6 egress is dead on this WiFi (flight mode), so
+  anything IPv6-only fails regardless of settings. Prefer IPv4.
+- Re-init procedure: force-stop → start launcher alias → tap START → accept VPN
+  consent → verify PROTECTED + RDNS Plus lists. ADB port rotates on wireless
+  debugging restarts (seen 37975 → 40977 → 34529); always re-resolve via
+  `adb mdns services` + `adb connect`, never assume the port.
+- ShizuWall verdict (same session): per-app firewall only, no DNS/hosts import —
+  RethinkDNS is the correct housing for the 3551-host blocklist.
+
 ## Rules
 
 1. **Shell first, screen second** — prefer `am start`, `pm`, `settings` over taps
