@@ -118,7 +118,17 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - **If the user says we worked on something before and you cannot find it, read SESSION_INDEX.md before claiming it does not exist.** Twice on 2026-10-01 a whole morning session (07:48-14:08) was unread because nothing in this memory layer pointed at the DB. That is the failure this section exists to prevent.
 - The user's 2026-10-01 standing complaint: fragments get answered with guesses instead of one question. Correct behaviour: when a term is not found, say what was searched and ask for ONE filename or ONE word, then grep the whole filesystem. Do not produce a menu of interpretations.
 
+## Shizuku + rish (2026-10-03 — WORKS, root cause found)
+- Goal: shell(uid) access on the phone from Termux without staying on wireless adb. Shizuku 13.6.0 r1086 (targetSdk 36) installed as `moe.shizuku.privileged.api`.
+- **Root cause of "server dies instantly": adbd reaps the entire process group when the adb shell session that spawned it ends.** The starter always prints `info: shizuku_starter exit with 0` and looks healthy, yet the server is gone by the next command. Fix = hold the starting connection open: `adb shell "<libshizuku.so> & sleep 86400"`, detached with setsid+nohup.
+- `/root/shizuku_up.sh` does this: resolves the starter path **on the device** (`/data/app` is invisible from the proot), verifies it with `test -f`, retries up to 4x, then starts + holds. Log `/tmp/shizuku_up.log`. `SHIZUKU_HOLD=NNN` overrides the hold time.
+- **adb's shell stream is lossy in this proot**: characters drop intermittently (`moe.shizuku.pivileged`, `mU54JtS658oUaGh`). Never trust a single captured `adb shell` string — verify device-side and retry. `service check shizuku` says "not found" and `service list` omits it **even when the server is alive and working** — `service` is not a valid liveness test here; use `ps -A | grep shizuku_server` (needs a live shell session, the process is invisible to a one-shot `ps`) and a real rish call.
+- rish install (fixed): `/sdcard/sui/rish` had `RISH_APPLICATION_ID="PKG"` unreplaced, and `chmod 400` on the dex is a **no-op on /sdcard** (fuse) so on Android 14+ the script aborts. Both files copied to `/data/data/com.termux/files/usr/bin/` (dex now `-rw-------`), `RISH_APPLICATION_ID=com.termux`. `~/.termux/termux.properties` has `allow-external-apps=true`.
+- rish **cannot run inside the proot**: exec of `/system/bin/app_process` returns `Operation not permitted` (same reason `am` and `termux-reload-settings` fail). It must be run from a real Termux session. Verified working via `adb shell` from `/data/local/tmp/rish` + pushed dex (uid=2000(shell) returned).
+- `sui-zygisk-v13.5.1-release` in /sdcard/Download is a **dead end on this phone**: it is a Magisk module (`libmain.so`/`libsui.so`, `post-fs-data.sh` calls `magisk -V`), and there is no Magisk and no `su` (`su: inaccessible or not found`, `adb root` = "cannot run as root in production builds"). Samsung + locked bootloader. Its `rish` is also a different implementation (`rikka.sui.shell.Shell`, needs a generated `rish.dex`).
+
 ## One-word commands
+- "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
 - "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github + gitlab sync, audit).
 - "master map" -> AI runs /root/master_map.sh (regenerate MASTER_MAP.md).
