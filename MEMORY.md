@@ -146,6 +146,14 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Serving on 0.0.0.0:8399 inside the proot is reachable at 127.0.0.1:8399 from the proot. NOT verified: reaching it from the phone's app over the Tailscale IP (100.76.192.70:8399 did not answer from inside the proot). If the sending app blocks cleartext HTTP, it will need an HTTPS URL.
 - Both processes keep getting SIGINT'd by the freeze even when started with setsid+nohup (bg.sh included). `setsid setsid nohup ... < /dev/null &` survived longest. Verify with pgrep after starting anything long-lived.
 
+## External liveness watchdog (healthchecks.io, 2026-10-03)
+- healthchecks.io IS reachable from the proot (verified: site 200, hc-ping.com 200). f-droid.org and registry.npmjs.org are not, so egress is selective, not absent.
+- Check `proxy-lab`, grace 600s, no period = dead-man switch. Its real UUID was fetched with the Management API; the strings first pasted into chat were **not** UUIDs and returned `400 invalid url format`. Never guess a ping URL from the UI text - look up `ping_url` via `GET /api/v3/checks/` with the `X-Api-Key` header.
+- `/root/hc_ping.sh` = heartbeat that reports **real state**, not mere liveness: mapper loop pid, endpoint receiver, autoconnect watcher, `adb get-state`, and age of STORAGE_MAP.md. All pass -> ping success; any fail -> immediate `/fail` ping instead of waiting for the grace window. Log `/root/hc_ping.log`.
+- `/root/hc_loop.sh` = runs it every 300s (grace is 600s). Both started with `setsid setsid nohup ... < /dev/null &` because the freeze SIGINTs anything else.
+- Credentials in `/root/.profile` as `HC_PING_URL` and `HC_API_KEY` - never in git, never in audit.jsonl. One-word command below.
+- **Already paid for itself**: the first run reported `mapper=DOWN` - the 30 min mapper loop had been killed by the freeze again since 11:21. That is the third time this session. Silent death is the dominant failure mode here, so it gets an external check now.
+
 ## One-word commands
 - "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
 ## Boot automation via Termux:Boot (2026-10-03)
@@ -155,6 +163,7 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - `/root/boot_tasks.sh` (inside the proot) waits up to 10 min for an adb transport, runs `/root/shizuku_up.sh`, and restarts `/root/map_storage_loop.sh` if its pidfile is stale. Log `/root/boot.log`.
 - Caveat: after a reboot **Wireless debugging is off by default**, so the adb wait will time out and log that it needs enabling by hand. The script says so rather than failing silently.
 - Discovered while testing: `/tmp/map_storage_loop.pid` had a stale pid (18860) with no process - the 30 min mapper loop had died at some point during the freezes. Restarted (pid 16249) and verified alive with mega mapped 7494 entries, scan_id 112.
+- "hc ping" -> AI runs /root/hc_ping.sh (lab health heartbeat to healthchecks.io: mapper/receiver/autoconnect/adb/scan age).
 - "android ctl" -> AI runs /root/android_ctl.sh <cmd> (info/focus/shot/url/app/text/key/tap/swipe/notif/grant/revoke/get/put/shade/home/back/stop). Drive the phone from adb shell, no root.
 - "shell caps" -> AI runs /root/shell_caps.sh (read-only audit of uid 2000 capability on the connected phone: baseline + AOSP 551 permission surface + live probes). Run this before assuming a PoC needs root.
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
