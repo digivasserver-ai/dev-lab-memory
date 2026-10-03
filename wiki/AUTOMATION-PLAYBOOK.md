@@ -1,0 +1,291 @@
+# Automation Playbook — ADB Deeplink & Shell Automation
+
+Status: **IMPLEMENTED v1** (2026-10-03) | Goal: playbook-driven automation from Termux proot → ADB → phone
+
+## What is live
+
+- Executor: `/root/playbook_run.sh` (`list` | `validate <file>` | `run <file> [--dry-run]`) → dispatches to `/root/android_ctl.sh`. Fail-fast with one retry (the freeze SIGINTs pipelines spuriously).
+- Playbooks: `/root/playbooks/` — `device-info.yaml`, `open-url.yaml`, `test-notification.yaml`, `take-screenshot.yaml`. All validated; `device-info` + `take-screenshot` + `notif` verified live on SM-S721B.
+- Contract for any launcher: `adb shell am start -a android.intent.action.VIEW -d "digivas://playbook?name=<file>"` → host maps `<file>` to `/root/playbooks/<file>.yaml` → runs `playbook_run.sh run <file>` in the proot and reports the result (notification recommended as the out-of-band channel).
+
+## Vision
+
+Define automation sequences as YAML playbooks. Execute them from the proot via ADB shell commands + screen taps. Focus on shell, not screen. Live screen view is nice-to-have.
+
+```
+┌─────────────────────────────────────────────────────┐
+│  Playbook YAML                                      │
+│  (defined in /root/playbooks/)                      │
+└────────────────────┬────────────────────────────────┘
+                     │
+                     ▼
+┌─────────────────────────────────────────────────────┐
+│  Playbook Engine (proot)                            │
+│  - parse YAML → steps                               │
+│  - execute steps via adb shell                      │
+│  - log results                                      │
+└────────────────────┬────────────────────────────────┘
+                     │
+                     ▼
+┌─────────────────────────────────────────────────────┐
+│  ADB shell (uid 2000, no root)                      │
+│  - am start, pm, settings, input, screencap         │
+└────────────────────┬────────────────────────────────┘
+                     │
+                     ▼
+┌─────────────────────────────────────────────────────┐
+│  Android Phone (SM-S721B, Android 16)              │
+│  - apps, deeplinks, notifications                   │
+└─────────────────────────────────────────────────────┘
+```
+
+## Playbook Format
+
+```yaml
+name: "Open Google Docs"
+description: "Launch Google Docs and create a new document"
+author: "digivas"
+version: 1
+tags: [docs, google]
+
+steps:
+  - action: app
+    package: "com.google.android.apps.docs.editors.docs"
+    description: "Launch Google Docs"
+
+  - action: wait
+    ms: 2000
+    description: "Wait for app to load"
+
+  - action: tap
+    x: 540
+    y: 1200
+    description: "Tap the + button"
+
+  - action: wait
+    ms: 1000
+
+  - action: text
+    string: "Hello from playbook"
+    description: "Type a title"
+
+  - action: key
+    keycode: "KEYCODE_HOME"
+    description: "Go home"
+```
+
+## Actions
+
+All actions map to `android_ctl.sh` commands:
+
+| Action | Parameters | Description | android_ctl.sh equivalent |
+|---|---|---|---|
+| `app` | `package` | Launch app by package | `app <pkg>` |
+| `url` | `url` | Open URL/deeplink in browser | `url <url>` |
+| `deeplink` | `scheme`, `host`, `path`, `data` | Open custom deeplink | `url <scheme>://<host><path>` |
+| `text` | `string` | Type into focused field | `text <string>` |
+| `key` | `keycode` | Send keyevent | `key <keycode>` |
+| `tap` | `x`, `y` | Tap screen coordinates | `tap <x> <y>` |
+| `swipe` | `x1`, `y1`, `x2`, `y2`, `ms` (optional) | Swipe | `swipe <x1> <y1> <x2> <y2> [ms]` |
+| `notif` | `title`, `body` | Post notification | `notif <title>\|<body>` |
+| `grant` | `package`, `permission` | Grant runtime permission | `grant <pkg> <perm>` |
+| `revoke` | `package`, `permission` | Revoke runtime permission | `revoke <pkg> <perm>` |
+| `get` | `namespace`, `key` | Get setting | `get <ns> <key>` |
+| `put` | `namespace`, `key`, `value` | Put setting | `put <ns> <key> <value>` |
+| `putf` | `namespace`, `key`, `value` | Put setting (force secure) | `putf <ns> <key> <value>` |
+| `shot` | `name` (optional) | Screenshot | `shot [name]` |
+| `info` | — | Device info | `info` |
+| `focus` | — | Current focus | `focus` |
+| `wait` | `ms` | Wait milliseconds | (built-in) |
+| `home` | — | Home key | `home` |
+| `back` | — | Back key | `back` |
+| `stop` | `package` | Force-stop app | `stop <pkg>` |
+| `shade` | — | Open notification shade | `shade` |
+| `qs` | — | Open quick settings | `qs` |
+
+## Deeplink Examples
+
+```yaml
+name: "Open specific Google Doc"
+steps:
+  - action: deeplink
+    scheme: "https"
+    host: "docs.google.com"
+    path: "/document/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit"
+    description: "Open a specific Google Doc"
+```
+
+```yaml
+name: "Open WhatsApp chat"
+steps:
+  - action: deeplink
+    scheme: "whatsapp"
+    host: "send"
+    path: "?text=Hello"
+    description: "Open WhatsApp with pre-filled text"
+```
+
+```yaml
+name: "Open app settings"
+steps:
+  - action: deeplink
+    scheme: "package"
+    host: "com.example.app"
+    description: "Open app's settings page"
+```
+
+## Example Playbooks
+
+### 1. Open Google Docs and create new document
+```yaml
+name: "New Google Doc"
+steps:
+  - action: app
+    package: "com.google.android.apps.docs.editors.docs"
+  - action: wait
+    ms: 2000
+  - action: tap
+    x: 540
+    y: 1200
+  - action: wait
+    ms: 1000
+  - action: text
+    string: "Playbook test document"
+```
+
+### 2. Open a URL in browser
+```yaml
+name: "Open URL"
+steps:
+  - action: url
+    url: "https://example.com"
+```
+
+### 3. Post a notification
+```yaml
+name: "Test notification"
+steps:
+  - action: notif
+    title: "Playbook"
+    body: "Automation works!"
+```
+
+### 4. Open app settings
+```yaml
+name: "App settings"
+steps:
+  - action: deeplink
+    scheme: "android-app"
+    host: "com.android.settings"
+```
+
+### 5. Screenshot
+```yaml
+name: "Take screenshot"
+steps:
+  - action: shot
+    name: "playbook-test"
+```
+
+## Architecture
+
+### What exists (verified 2026-10-03)
+- `/root/android_ctl.sh` — all shell commands via ADB
+- `/root/playbook_run.sh` — playbook executor (list/validate/run/--dry-run), verified live
+- `/root/playbooks/*.yaml` — 4 example playbooks, all validated, 3 executed live
+- ADB connected to SM-S721B (Android 16, no root)
+- Kotlin/JVM toolchain (kotlinc 2.4.20, Gradle 9.8.0)
+- Screencap + pull works
+- `am start -a VIEW` opens URLs
+- `cmd notification post` works
+
+### What needs building
+1. **Launcher host binding** — pick the launcher package that will own the GUI + tool-call buttons and wire the `digivas://playbook` contract to `playbook_run.sh` (see question in MEMORY.md — package name TBD by user)
+2. **Playbook parser upgrade** — YAML → steps is currently a bash subset parser; upgrade to Kotlin + SnakeYAML if playbooks outgrow it
+3. **Live screen view** — screencap stream (optional)
+
+### Proposed structure
+```
+/root/playbooks/
+├── new-google-doc.yaml
+├── open-url.yaml
+├── test-notification.yaml
+└── app-settings.yaml
+
+/root/playbook/
+├── src/main/kotlin/dev/digivas/playbook/
+│   ├── Playbook.kt          # data class
+│   ├── PlaybookParser.kt    # YAML → Playbook
+│   ├── PlaybookExecutor.kt   # Playbook → adb commands
+│   └── PlaybookCli.kt       # CLI entry point
+├── build.gradle.kts
+└── settings.gradle.kts
+```
+
+## Execution Flow
+
+```
+1. User says: "playbook run new-google-doc"
+2. PlaybookCli loads /root/playbooks/new-google-doc.yaml
+3. PlaybookParser validates YAML → Playbook object
+4. PlaybookExecutor iterates steps:
+   For each step:
+     a. Look up action handler
+     b. Execute via adb shell (android_ctl.sh)
+     c. Log result
+     d. If step fails, stop (or continue if step.optional=true)
+5. Report success/failure
+```
+
+## Error Handling
+
+- **Step fails**: Stop execution, log error, report which step failed
+- **ADB disconnected**: Try to reconnect (autoconnect.sh), then retry
+- **Invalid YAML**: Validate before execution, report syntax errors
+- **Unknown action**: Reject at validation time
+
+## Future: Android APK Trigger
+
+An Android app that can be triggered to run playbooks:
+
+```kotlin
+// In AndroidManifest.xml
+<intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <data android:scheme="digivas" android:host="playbook" />
+</intent-filter>
+
+// In MainActivity.kt
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    val playbook = intent.data?.getQueryParameter("name")
+    if (playbook != null) {
+        // Send command to proot via ADB or local socket
+        Runtime.getRuntime().exec("adb shell am start -a digivas.PLAYBOOK --es name $playbook")
+    }
+}
+```
+
+Trigger via: `adb shell am start -a android.intent.action.VIEW -d "digivas://playbook?name=new-google-doc"`
+
+## Future: Live Screen View
+
+Screencap + pull works. Could stream:
+```
+while true; do
+  adb shell screencap -p /data/local/tmp/screen.png
+  adb pull /data/local/tmp/screen.png /tmp/screen.png
+  # Display in proot (needs image viewer or web server)
+  sleep 1
+done
+```
+
+## Rules
+
+1. **Shell first, screen second** — prefer `am start`, `pm`, `settings` over taps
+2. **Verify before executing** — check ADB connection, validate playbook
+3. **Log everything** — every step, every command, every result
+4. **Fail fast** — if a step fails, stop and report
+5. **Idempotent when possible** — playbooks should be safe to re-run
+6. **No root required** — everything works with uid 2000 (adb shell)
