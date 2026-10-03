@@ -19,8 +19,10 @@ Role split: **Mega** = bulk cloud storage + backup tarballs (1.7G/25G). **GitHub
 - Use a fine-grained PAT, not a classic PAT; rotate if it ever lands in a log or tarball.
 
 ## Status
-- 2026-09-30: gh installed, script + guard in place. **Push blocked until the user adds `GITHUB_TOKEN` + `GITHUB_USER` to `/root/.profile`.**
-- Not yet pushed: repo has no remote until `--init` succeeds.
+- 2026-09-30: gh installed, script + guard in place.
+- 2026-09-30 21:54Z: Private repo created at `github.com/digivasserver-ai/dev-lab-memory` (verified via gh api). Token in `/root/.profile` only; push path = GIT_ASKPASS.
+- Auto-pushed by `map_storage_loop.sh` after each scan; `savepoint.sh` pushes with `savepoint-<ts>` tag.
+- Verified: local branch `master` tracks `origin/master`, tags mirrored.
 
 ## Related
 - @mega (MEGA.md) — Mega mapper/CLI and the backup copies of this repo.

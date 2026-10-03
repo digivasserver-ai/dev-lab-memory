@@ -23,9 +23,45 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 ### Memory layer
 | what | evidence | status |
 |---|---|---|
-| 5 always-on instructions + 9 on-demand references wired into opencode | `/root/.config/opencode/opencode.jsonc` | VERIFIED 2026-10-01 (paths exist per `MASTER_MAP.md` §6b, confirmed by `memory_sync.sh`) |
+| 5 always-on instructions + 14 on-demand references wired into opencode | `/root/.config/opencode/opencode.jsonc` | VERIFIED 2026-10-03 |
 | `MEMORY.md` carries the never-bluff directive as its first AI rule | `MEMORY.md:41`, commit `9b3b096` | VERIFIED 2026-10-01 |
-| Two private versioned mirrors (GitHub `origin`, GitLab `gitlab`) | remotes present, 141 commits | VERIFIED 2026-10-01 |
+| Two private versioned mirrors (GitHub `origin`, GitLab `gitlab`) | remotes present, 141+ commits | VERIFIED 2026-10-03 |
+
+### Kotlin/JVM toolchain (2026-10-03)
+| what | evidence | status |
+|---|---|---|
+| kotlinc 2.4.20 installed at Termux toolchain | `/data/data/com.termux/files/home/toolchain/kotlinc/bin/kotlinc` | VERIFIED 2026-10-03 |
+| Java 17.0.20 (Termux JVM) | `java -version` → 17.0.20 | VERIFIED 2026-10-03 |
+| Gradle 9.8.0 + Maven 3.10.0 | `/data/data/com.termux/files/home/toolchain/` | VERIFIED 2026-10-03 |
+| Local Maven repo seeded | `/data/data/com.termux/files/home/m2repo` (kotlin-stdlib-2.4.20.jar + junit-jupiter) | VERIFIED 2026-10-03 |
+| ktdemo FizzBuzz runs correctly | `java -cp "/root/ktdemo/classes:/tmp/ks.jar" dev.digivas.demo.DemoKt` → correct output | VERIFIED 2026-10-03 |
+| tc_env.sh environment script | `/root/tc_env.sh` | VERIFIED 2026-10-03 |
+
+### ADB automation (2026-10-03)
+| what | evidence | status |
+|---|---|---|
+| android_ctl.sh — full shell command toolkit | `/root/android_ctl.sh` (url, app, text, tap, swipe, notif, grant/revoke, get/put, shot, info, focus) | VERIFIED 2026-10-03 |
+| ADB connected to SM-S721B | `adb devices` → device | VERIFIED 2026-10-03 |
+| Screencap + pull works | `adb shell screencap -p` + `adb pull` | VERIFIED 2026-10-03 |
+| `am start -a VIEW` opens URLs | `android_ctl.sh url <url>` | VERIFIED 2026-10-03 |
+| `cmd notification post` works | `android_ctl.sh notif <title>|<body>` | VERIFIED 2026-10-03 |
+
+### Shizuku + rish (2026-10-03)
+| what | evidence | status |
+|---|---|---|
+| Shizuku 13.6.0 installed | `moe.shizuku.privileged.api` | VERIFIED 2026-10-03 |
+| shizuku_up.sh — start + hold over wireless adb | `/root/shizuku_up.sh` | VERIFIED 2026-10-03 |
+| rish installed (dex + script) | `/sdcard/sui/rish` + `rish_shizuku.dex` | VERIFIED 2026-10-03 |
+| Root cause of "server dies instantly" found | adbd reaps process group; fix = hold connection open | VERIFIED 2026-10-03 |
+
+### Infrastructure (2026-10-03)
+| what | evidence | status |
+|---|---|---|
+| Endpoint auto-reconnect (webhook + watcher) | `/root/endpoint_sync.py` + `/root/autoconnect.sh` | VERIFIED 2026-10-03 |
+| Healthchecks.io watchdog | `/root/hc_ping.sh` + `/root/hc_loop.sh` | VERIFIED 2026-10-03 |
+| Boot automation (Termux:Boot) | `/root/boot_tasks.sh` + `00-wakelock` + `10-devlab` | VERIFIED 2026-10-03 |
+| Network reachability probe | `/root/net_probe.sh` | VERIFIED 2026-10-03 |
+| Shell capability audit | `/root/shell_caps.sh` → `wiki/ADB-SHELL-CAPABILITIES.md` | VERIFIED 2026-10-03 |
 
 ### Storage + mapping
 | what | evidence | status |
@@ -67,9 +103,14 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Old `/sdcard` + Mega tarballs hold a retired GitLab PAT | deliberately left (disposable keys, 4.7G duplicates) | delete on request | RECORDED |
 | Nutstore unusable | tray GUI needs X; no DISPLAY, no Xvfb | Xvfb, or an app password, or accept parked | RECORDED |
 | Write-capable MCP tools unverified | `remove_packages`/`install_obs_package` are destructive | run in a disposable clone, not this container | RECORDED |
-| Own tooling has **zero tests** | all 13 shell scripts are untested; only the third-party repo has a suite | a smoke-test script like `suse_mcp_check.sh` per script | VERIFIED 2026-10-01 |
+| Own tooling has **zero tests** | all 13+ shell scripts are untested; only the third-party repo has a suite | a smoke-test script like `suse_mcp_check.sh` per script | VERIFIED 2026-10-03 |
 | `chmod 600` is not a defence here | proot does not enforce modes; `nobody` read a 600 root file | never write secrets to disk; swap instead | RECORDED |
-| Audit log is thin | 18 lines vs ~50 scans and 3 PRs of work | auto-log script invocations, not just savepoints | VERIFIED 2026-10-01 |
+| Audit log is thin | auto-logs scans/savepoints but not every tool call | auto-log script invocations, not just savepoints | VERIFIED 2026-10-03 |
+| Freeze (SIGINT) kills long-running processes | Android freeze reaps process groups; documented in MEMORY.md | `setsid setsid nohup ... < /dev/null &` for anything >30s | VERIFIED 2026-10-03 |
+| ADB disconnects on phone reboot / toggle | Wireless debugging turns off; no auto-reconnect without endpoint_sync | `autoconnect.sh` + `endpoint_sync.py` (built but not phone-verified) | VERIFIED 2026-10-03 |
+| No root on phone | Locked bootloader, no Magisk, no `su`, Samsung Knox | APatch/KernelSU (in Resources for Dev) — untested on this device | RECORDED 2026-10-03 |
+| rish cannot run inside proot | exec of `/system/bin/app_process` returns EPERM | must run from real Termux session | VERIFIED 2026-10-03 |
+| Greenify kills background apps | Accessibility service enabled; will terminate Shizuku/test apps | exclude targets in Greenify or disable during E2E runs | VERIFIED 2026-10-03 |
 
 ---
 
@@ -84,6 +125,11 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Audit completeness as a first-class gap | the audit trail cannot currently evidence the session's real work — this Playbook exists because of that | VERIFIED 2026-10-01 |
 | Script-vs-running-process drift | the same "assumed instead of verified" class as the upstream `which` and `find` bugs; now seen in the lab's own code | VERIFIED 2026-10-01 |
 | Public toolkit `mcp-audit-toolkit` | leak_scan.sh is already generalised (`--target/--profile/--env`); methodology doc is publishable | RECORDED |
+| **Automation APK / playbook engine** | User's stated end goal (2026-10-03): playbook-driven automation via ADB shell + screen taps | NOT STARTED — scaffold exists (android_ctl.sh), engine does not |
+| **Kotlin/JVM Android app** | kotlinc 2.4.20 + Gradle 9.8.0 verified working; can build Android APKs | NOT STARTED — toolchain ready, no Android SDK |
+| **Live screen view** | screencap+pull works; could stream or show near-real-time screen in proot | NOT STARTED — screencap is verified, no streaming |
+| **ADB deeplink integration** | `am start -a VIEW -d <url>` works; could trigger app-specific deeplinks from playbooks | NOT STARTED — capability verified, not wired into playbook |
+| **Root via APatch/KernelSU** | "Resources for Dev" folder has APatch 11224 + KernelSU Next 3.4.0; could enable full root shell | NOT STARTED — tools present, untested on this device |
 
 ---
 

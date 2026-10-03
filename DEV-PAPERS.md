@@ -11,8 +11,12 @@ Read in this order:
 8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
 9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
 10. PLAYBOOK.md — saved outcomes: implementations, limitations, opportunities/gaps, open defects
-11. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
-12. audit.jsonl — every tool call / savepoint, JSONL
+11. GO-TO-MARKET-MCP-AUDIT.md — SOLE FOCUS: revenue plan, milestones, blockers
+12. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
+13. wiki/ADB-SHELL-CAPABILITIES.md — uid 2000 capability audit
+14. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
+15. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
+16. audit.jsonl — every tool call / savepoint, JSONL
 
 ## Systems
 - Forensics: /root/leak_scan.sh (read-only) + /root/scrub_history.sh (rewrite+push), docs LEAKS.md

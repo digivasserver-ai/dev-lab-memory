@@ -65,11 +65,11 @@ mindmap
         GIT_ASKPASS oauth2
     STATE
       storage_map.db
-        scans 23
-        disks 207
-        files 1562
-        sessions 22
-        mega_files 74934
+        scans 48
+        disks 432
+        files 3675
+        sessions 48
+        mega_files 7494
       /root
         scripts + DB
       /sdcard/Download
