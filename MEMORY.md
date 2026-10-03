@@ -140,6 +140,13 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 
 ## One-word commands
 - "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
+## Boot automation via Termux:Boot (2026-10-03)
+- `com.termux.boot` is installed. Boot scripts live in the **Termux** home, not the proot: `/data/data/com.termux/files/home/.termux/boot/` (they run under `/data/data/com.termux/files/usr/bin/sh`, so the proot must be re-entered explicitly).
+- `00-wakelock` runs `termux-wake-lock` — this is the direct counter to the freeze that has been SIGINTing long jobs.
+- `10-devlab` background-starts `proot-distro login tumbleweed -- /root/boot_tasks.sh` (nesting proot inside proot is avoided by letting Termux do the login).
+- `/root/boot_tasks.sh` (inside the proot) waits up to 10 min for an adb transport, runs `/root/shizuku_up.sh`, and restarts `/root/map_storage_loop.sh` if its pidfile is stale. Log `/root/boot.log`.
+- Caveat: after a reboot **Wireless debugging is off by default**, so the adb wait will time out and log that it needs enabling by hand. The script says so rather than failing silently.
+- Discovered while testing: `/tmp/map_storage_loop.pid` had a stale pid (18860) with no process - the 30 min mapper loop had died at some point during the freezes. Restarted (pid 16249) and verified alive with mega mapped 7494 entries, scan_id 112.
 - "android ctl" -> AI runs /root/android_ctl.sh <cmd> (info/focus/shot/url/app/text/key/tap/swipe/notif/grant/revoke/get/put/shade/home/back/stop). Drive the phone from adb shell, no root.
 - "shell caps" -> AI runs /root/shell_caps.sh (read-only audit of uid 2000 capability on the connected phone: baseline + AOSP 551 permission surface + live probes). Run this before assuming a PoC needs root.
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
