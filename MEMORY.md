@@ -154,6 +154,13 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Credentials in `/root/.profile` as `HC_PING_URL` and `HC_API_KEY` - never in git, never in audit.jsonl. One-word command below.
 - **Already paid for itself**: the first run reported `mapper=DOWN` - the 30 min mapper loop had been killed by the freeze again since 11:21. That is the third time this session. Silent death is the dominant failure mode here, so it gets an external check now.
 
+## Network reachability map (probed 2026-10-03, /root/net_probe.sh)
+- Egress is **selective AND variable** - the same host can answer then stop. Never conclude "blocked" from one failure; re-probe.
+- **REACHABLE:** github.com + api.github.com + objects.githubusercontent.com (releases work), `repo.maven.apache.org`, maven.google.com, services.gradle.org, dl.google.com (Android SDK), api.adoptium.net, proxy.golang.org, crates.io, `registry.npmmirror.com`, files.pythonhosted.org, f-droid.org.
+- **BLOCKED:** repo1.maven.org (use repo.maven.apache.org instead), raw.githubusercontent.com, pypi.org, registry.npmjs.org (use npmmirror), mirror.sunred.org from the proot (it works from Termux - the two are not equivalent), and healthchecks.io/hc-ping.com which answered 200 at 12:45 and were blocked at 14:46.
+- Consequences: Kotlin/Android builds are viable here (Gradle + Maven Central via the apache.org hostname + Google Maven + SDK repo). npm must be pointed at npmmirror. The watchdog can false-alarm if hc-ping is unreachable - treat a missing ping as "network", not "lab down".
+- `download.opensuse.org/.../repomd.xml` returns 404 not a timeout = host reachable, wrong path. The zypper failure was a corrupt transfer of one package (file-magic), not connectivity.
+
 ## One-word commands
 - "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
 ## Boot automation via Termux:Boot (2026-10-03)
@@ -163,6 +170,7 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - `/root/boot_tasks.sh` (inside the proot) waits up to 10 min for an adb transport, runs `/root/shizuku_up.sh`, and restarts `/root/map_storage_loop.sh` if its pidfile is stale. Log `/root/boot.log`.
 - Caveat: after a reboot **Wireless debugging is off by default**, so the adb wait will time out and log that it needs enabling by hand. The script says so rather than failing silently.
 - Discovered while testing: `/tmp/map_storage_loop.pid` had a stale pid (18860) with no process - the 30 min mapper loop had died at some point during the freezes. Restarted (pid 16249) and verified alive with mega mapped 7494 entries, scan_id 112.
+- "net probe" -> AI runs /root/net_probe.sh (reachable vs blocked destinations; re-probe before trusting any of it).
 - "hc ping" -> AI runs /root/hc_ping.sh (lab health heartbeat to healthchecks.io: mapper/receiver/autoconnect/adb/scan age).
 - "android ctl" -> AI runs /root/android_ctl.sh <cmd> (info/focus/shot/url/app/text/key/tap/swipe/notif/grant/revoke/get/put/shade/home/back/stop). Drive the phone from adb shell, no root.
 - "shell caps" -> AI runs /root/shell_caps.sh (read-only audit of uid 2000 capability on the connected phone: baseline + AOSP 551 permission surface + live probes). Run this before assuming a PoC needs root.

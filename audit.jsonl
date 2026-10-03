@@ -90,3 +90,10 @@
 {"ts":"2026-10-03T11:47:36Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-10-03T11:51:28+00:00","tool":"bash","event":"healthchecks_watchdog","detail":"Wired healthchecks.io as an external liveness watchdog. healthchecks.io and hc-ping.com ARE reachable from the proot (site 200, ping 200) - egress is selective, not absent. Fetched real check list via Management API: check 'proxy-lab' grace=600s no period (dead-man switch); the UUID strings pasted into chat were NOT UUIDs and returned 400 invalid url format. Added /root/hc_ping.sh (checks mapper loop pid, endpoint receiver, autoconnect watcher, adb get-state, STORAGE_MAP.md age; success ping when all pass, immediate /fail otherwise; verified both endpoints return 200 OK) and /root/hc_loop.sh (every 300s). HC_PING_URL + HC_API_KEY live only in /root/.profile, never in git or audit. First run immediately caught mapper=DOWN - the 30min loop had been freeze-killed again since 11:21, third occurrence this session; restarted (pid 28087) and heartbeat now UP."}
 {"ts":"2026-10-03T12:45:30Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T12:45:35Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T13:15:49Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T13:15:52Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T13:46:32Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T13:46:35Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T14:17:10Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T14:47:38Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
