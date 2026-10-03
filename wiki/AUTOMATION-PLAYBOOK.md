@@ -39,6 +39,27 @@ Define automation sequences as YAML playbooks. Execute them from the proot via A
 └─────────────────────────────────────────────────────┘
 ```
 
+## APK housing model (user directive 2026-10-03)
+
+Each APK is a housing for tool calls matching its function. The playbook is a
+reference map: step → package → function → transport (ADB shell, intent, or proot).
+
+| APK (housing) | function (tool calls it owns) | transport |
+|---|---|---|
+| `com.termux` | shell, proot (everything in `/root`) | proot direct |
+| `com.termux.api` / `com.termux.tasker` | event-driven commands, Tasker bridge | intent / API |
+| `io.github.swiftstagrime.termuxrunner` | widget/QS/event-triggered Termux runs | widget / QS tile / receiver |
+| `com.defang.launcher` | UI control (accessibility + notification listener) | accessibility service |
+| `com.katoaapps.openminilaunch` | default HOME, app launching | HOME intent |
+| `com.autopi` | image jobs (`convert-to-webp` profile verified in pastes) | AutoPie profile |
+| `alsultan.shell` | `.sh`/`.apk` VIEW+SEND handling | VIEW/SEND intent |
+| `moe.shizuku.privileged.api` | elevated app-context calls (rish) | Shizuku binder |
+| `adb.captain` / `app.devswitch` | ADB endpoint mgmt (roles TBD live) | app UI |
+
+Routing rule: a playbook step names the housing (`package:`) and the function
+(`action:` + params); the executor picks the transport. Shell-first still holds —
+prefer the housing that exposes a non-visual function (API/intent/service) over taps.
+
 ## Playbook Format
 
 ```yaml

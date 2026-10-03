@@ -1,0 +1,809 @@
+# APK dictionary (brail dictionary) — on-disk APKs mapped to tool-call housings
+
+Built 2026-10-03 by parsing binary `AndroidManifest.xml` from each APK
+(pure-python AXML parser at `/tmp/axml.py` — no aapt/apktool in repos).
+Cross-check install state with `wiki/PACKAGE-INVENTORY.md`.
+
+## AutoPie-v0.19.2-beta-aarch64.apk
+- package: `com.autopi` — v0.19.2-beta (72) — 79465257 bytes
+- entries: 2219
+- permissions (12): android.permission.INTERNET, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.WAKE_LOCK, android.permission.MANAGE_EXTERNAL_STORAGE, android.permission.READ_EXTERNAL_STORAGE, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.POST_NOTIFICATIONS, android.permission.FOREGROUND_SERVICE, android.permission.ACCESS_NETWORK_STATE, android.permission.VIBRATE, android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, com.autopi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (28):
+  - `android.appwidget.action.APPWIDGET_UPDATE`
+  - `android.intent.action.ACTION_POWER_CONNECTED`
+  - `android.intent.action.ACTION_POWER_DISCONNECTED`
+  - `android.intent.action.BATTERY_LOW`
+  - `android.intent.action.BATTERY_OKAY`
+  - `android.intent.action.BOOT_COMPLETED`
+  - `android.intent.action.DEVICE_STORAGE_LOW`
+  - `android.intent.action.DEVICE_STORAGE_OK`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.MY_PACKAGE_REPLACED`
+  - `android.intent.action.SCREEN_OFF`
+  - `android.intent.action.SCREEN_ON`
+  - `android.intent.action.SEND`
+  - `android.intent.action.SEND_MULTIPLE`
+  - `android.intent.action.TIMEZONE_CHANGED`
+  - `android.intent.action.TIME_SET`
+  - `android.intent.action.VIEW`
+  - `android.net.conn.CONNECTIVITY_CHANGE`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `androidx.work.diagnostics.REQUEST_DIAGNOSTICS`
+  - `androidx.work.impl.background.systemalarm.UpdateProxies`
+  - `com.autopi.CANCEL_NOTIFICATION`
+  - `com.autopi.CANCEL_PROCESS`
+  - `com.autopi.PLAY_MEDIA`
+  - `com.autopi.SHOW_NOTIFICATION`
+- components (49):
+  - `activity:com.autopi.MainActivity`
+  - `activity:com.autosec.pie.BrowserActivity`
+  - `activity:com.autopi.ShareReceiverActivity`
+  - `activity:com.autopi.terminal.TerminalEmulatorActivity`
+  - `activity:com.termux.app.TermuxActivity`
+  - `activity:com.autopi.DirectCommandActivity`
+  - `activity:com.autopi.OutputViewerActivity`
+  - `activity:com.autopi.OutputPresentationActivity`
+  - `activity:com.autopi.LoadingActivity`
+  - `activity:com.autopi.SmallLoadingActivity`
+  - `service:com.autopi.autopieapp.data.services.FileObserverJobService`
+  - `service:com.autopi.autopieapp.data.services.ForegroundService`
+  - `service:com.termux.app.TermuxService`
+  - `receiver:com.autopi.autopieapp.data.services.ScreenStateReceiver`
+  - `receiver:com.autopi.autopieapp.data.services.ProcessBroadcastReceiver`
+  - `receiver:com.autopi.autopieapp.widget.CommandWidgetReceiver`
+  - `receiver:com.autopi.autopieapp.widget.CommandWidgetPinReceiver`
+  - `provider:androidx.core.content.FileProvider`
+  - `provider:com.autopi.ProcessStatusProvider`
+  - `provider:com.autopi.SecretProvider`
+  - `activity:com.termux.app.activities.HelpActivity`
+  - `activity:com.termux.app.activities.SettingsActivity`
+  - `activity:com.termux.shared.activities.ReportActivity`
+  - `receiver:com.termux.app.TermuxOpenReceiver`
+  - `receiver:com.termux.app.event.SystemEventReceiver`
+  - `receiver:com.termux.shared.activities.ReportActivity$ReportActivityBroadcastReceiver`
+  - `service:com.termux.app.RunCommandService`
+  - `activity:androidx.glance.appwidget.action.ActionTrampolineActivity`
+  - `activity:androidx.glance.appwidget.action.InvisibleActionTrampolineActivity`
+  - `receiver:androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver`
+
+## F-Droid.apk
+- package: `org.fdroid.fdroid` — v1.23.2 (1023052) — 12426276 bytes
+- entries: 1119
+- permissions (28): android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.ACCESS_WIFI_STATE, android.permission.CHANGE_WIFI_MULTICAST_STATE, android.permission.CHANGE_NETWORK_STATE, android.permission.CHANGE_WIFI_STATE, android.permission.FOREGROUND_SERVICE, android.permission.BLUETOOTH, android.permission.BLUETOOTH_ADMIN, android.permission.BLUETOOTH_CONNECT, android.permission.BLUETOOTH_SCAN, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.READ_EXTERNAL_STORAGE, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.MANAGE_EXTERNAL_STORAGE, android.permission.WRITE_SETTINGS, android.permission.USB_PERMISSION, android.permission.WAKE_LOCK, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.REQUEST_DELETE_PACKAGES ...
+- intent actions (34):
+  - `android.hardware.usb.action.USB_DEVICE_ATTACHED`
+  - `android.hardware.usb.action.USB_DEVICE_DETACHED`
+  - `android.intent.action.ACTION_POWER_CONNECTED`
+  - `android.intent.action.ACTION_POWER_DISCONNECTED`
+  - `android.intent.action.BATTERY_LOW`
+  - `android.intent.action.BATTERY_OKAY`
+  - `android.intent.action.BOOT_COMPLETED`
+  - `android.intent.action.DEVICE_STORAGE_LOW`
+  - `android.intent.action.DEVICE_STORAGE_OK`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.MEDIA_BAD_REMOVAL`
+  - `android.intent.action.MEDIA_EJECT`
+  - `android.intent.action.MEDIA_MOUNTED`
+  - `android.intent.action.MEDIA_REMOVED`
+  - `android.intent.action.SEARCH`
+  - `android.intent.action.SEND`
+  - `android.intent.action.SENDTO`
+  - `android.intent.action.SEND_MULTIPLE`
+  - `android.intent.action.SHOW_APP_INFO`
+  - `android.intent.action.TIMEZONE_CHANGED`
+  - `android.intent.action.TIME_SET`
+  - `android.intent.action.UNARCHIVE_PACKAGE`
+  - `android.intent.action.VIEW`
+  - `android.net.conn.CONNECTIVITY_CHANGE`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `androidx.work.diagnostics.REQUEST_DIAGNOSTICS`
+  - `androidx.work.impl.background.systemalarm.UpdateProxies`
+- components (61):
+  - `activity:org.fdroid.fdroid.nearby.SwapWorkflowActivity`
+  - `activity:org.fdroid.fdroid.panic.PanicPreferencesActivity`
+  - `activity:org.fdroid.fdroid.panic.SelectInstalledAppsActivity`
+  - `activity:org.fdroid.fdroid.panic.PanicResponderActivity`
+  - `activity:org.fdroid.fdroid.panic.ExitActivity`
+  - `activity:org.fdroid.fdroid.panic.CalculatorActivity`
+  - `receiver:org.fdroid.fdroid.nearby.UsbDeviceAttachedReceiver`
+  - `receiver:org.fdroid.fdroid.nearby.UsbDeviceDetachedReceiver`
+  - `receiver:org.fdroid.fdroid.nearby.UsbDeviceMediaMountedReceiver`
+  - `service:org.fdroid.fdroid.nearby.SwapService`
+  - `service:org.fdroid.fdroid.nearby.LocalRepoService`
+  - `service:org.fdroid.fdroid.nearby.TreeUriScannerIntentService`
+  - `service:org.fdroid.fdroid.nearby.SDCardScannerService`
+  - `activity:org.fdroid.fdroid.privileged.views.InstallConfirmActivity`
+  - `activity:org.fdroid.fdroid.privileged.views.UninstallDialogActivity`
+  - `activity:org.fdroid.fdroid.views.repos.ManageReposActivity`
+  - `activity:org.fdroid.fdroid.views.repos.AddRepoActivity`
+  - `activity:org.fdroid.fdroid.views.IpfsGatewaySettingsActivity`
+  - `activity:org.fdroid.fdroid.views.IpfsGatewayAddActivity`
+  - `activity:com.journeyapps.barcodescanner.CaptureActivity`
+  - `activity:org.fdroid.fdroid.views.repos.RepoDetailsActivity`
+  - `activity:org.fdroid.fdroid.views.AppDetailsActivity`
+  - `activity:org.fdroid.fdroid.views.ScreenShotsActivity`
+  - `activity:org.fdroid.fdroid.data.ObbUrlActivity`
+  - `activity:org.fdroid.fdroid.installer.DefaultInstallerActivity`
+  - `activity:org.fdroid.fdroid.installer.ErrorDialogActivity`
+  - `activity:org.fdroid.fdroid.views.main.MainActivity`
+  - `activity:org.fdroid.fdroid.views.apps.AppListActivity`
+  - `activity:org.fdroid.fdroid.views.installed.InstalledAppsActivity`
+  - `activity:org.fdroid.fdroid.views.InstallHistoryActivity`
+
+## Magisk-v30.7.apk
+- package: `com.topjohnwu.magisk` — v30.7 (30700) — 11613864 bytes
+- entries: 690
+- permissions (11): android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.HIDE_OVERLAY_WINDOWS, android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION, android.permission.POST_NOTIFICATIONS, android.permission.RUN_USER_INITIATED_JOBS, android.permission.FOREGROUND_SERVICE, android.permission.READ_EXTERNAL_STORAGE, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.QUERY_ALL_PACKAGES
+- intent actions (8):
+  - `android.intent.action.APPLICATION_PREFERENCES`
+  - `android.intent.action.LOCALE_CHANGED`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.MY_PACKAGE_REPLACED`
+  - `android.intent.action.PACKAGE_FULLY_REMOVED`
+  - `android.intent.action.PACKAGE_REPLACED`
+  - `android.intent.action.UID_REMOVED`
+  - `android.intent.action.VIEW`
+- components (6):
+  - `activity:com.topjohnwu.magisk.ui.MainActivity`
+  - `activity:com.topjohnwu.magisk.ui.surequest.SuRequestActivity`
+  - `receiver:com.topjohnwu.magisk.core.Receiver`
+  - `service:com.topjohnwu.magisk.core.Service`
+  - `service:com.topjohnwu.magisk.core.JobService`
+  - `provider:com.topjohnwu.magisk.core.Provider`
+
+## MinkLauncher-OpenSource-1.apk
+- package: `com.katoaapps.openminilaunch` — v2.0.0 (29) — 15655892 bytes
+- entries: 210
+- permissions (16): android.permission.INTERNET, android.permission.SET_WALLPAPER, android.permission.SET_WALLPAPER_HINTS, android.permission.READ_CONTACTS, android.permission.CALL_PHONE, android.permission.SEND_SMS, android.permission.POST_NOTIFICATIONS, android.permission.EXPAND_STATUS_BAR, android.permission.ACCESS_HIDDEN_PROFILES, android.permission.READ_EXTERNAL_STORAGE, android.permission.READ_MEDIA_IMAGES, android.permission.READ_MEDIA_VIDEO, android.permission.READ_MEDIA_AUDIO, android.permission.READ_MEDIA_VISUAL_USER_SELECTED, android.permission.PACKAGE_USAGE_STATS, com.katoaapps.openminilaunch.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (20):
+  - `android.accessibilityservice.AccessibilityService`
+  - `android.content.pm.action.CONFIRM_PIN_SHORTCUT`
+  - `android.intent.action.ASSIST`
+  - `android.intent.action.CALL`
+  - `android.intent.action.CREATE_NOTE`
+  - `android.intent.action.DIAL`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.SEND`
+  - `android.intent.action.SENDTO`
+  - `android.intent.action.VIEW`
+  - `android.intent.action.WEB_SEARCH`
+  - `android.service.notification.NotificationListenerService`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `com.android.launcher.action.INSTALL_SHORTCUT`
+  - `com.google.android.gms.actions.CREATE_NOTE`
+  - `com.novalauncher.THEME`
+  - `org.adw.ActivityStarter.THEMES`
+- components (18):
+  - `provider:androidx.core.content.FileProvider`
+  - `service:com.katoaapps.openminilaunch.features.conversations.MinkNotificationListenerService`
+  - `service:com.katoaapps.openminilaunch.platform.LockScreenAccessibilityService`
+  - `activity:com.katoaapps.openminilaunch.features.bubbles.AppBubbleHostActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.magic.AssistantActivity`
+  - `activity-alias:com.katoaapps.openminilaunch.AssistantActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.apps.AllAppsActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.apps.PrivateAppsActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.apps.work.WorkAppsActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.minkspace.calculator.CalculatorLabActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.minkspace.media.MediaLabActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.minkspace.music.MusicLabActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.shortcuts.PinShortcutActivity`
+  - `receiver:com.katoaapps.openminilaunch.features.apps.LegacyInstallShortcutReceiver`
+  - `activity:com.katoaapps.openminilaunch.ui.profile.VirtualContactCardActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.launcher.MainActivity`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## MinkLauncher-OpenSource.apk
+- package: `com.katoaapps.openminilaunch` — v2.0.0 (29) — 15655892 bytes
+- entries: 210
+- permissions (16): android.permission.INTERNET, android.permission.SET_WALLPAPER, android.permission.SET_WALLPAPER_HINTS, android.permission.READ_CONTACTS, android.permission.CALL_PHONE, android.permission.SEND_SMS, android.permission.POST_NOTIFICATIONS, android.permission.EXPAND_STATUS_BAR, android.permission.ACCESS_HIDDEN_PROFILES, android.permission.READ_EXTERNAL_STORAGE, android.permission.READ_MEDIA_IMAGES, android.permission.READ_MEDIA_VIDEO, android.permission.READ_MEDIA_AUDIO, android.permission.READ_MEDIA_VISUAL_USER_SELECTED, android.permission.PACKAGE_USAGE_STATS, com.katoaapps.openminilaunch.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (20):
+  - `android.accessibilityservice.AccessibilityService`
+  - `android.content.pm.action.CONFIRM_PIN_SHORTCUT`
+  - `android.intent.action.ASSIST`
+  - `android.intent.action.CALL`
+  - `android.intent.action.CREATE_NOTE`
+  - `android.intent.action.DIAL`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.SEND`
+  - `android.intent.action.SENDTO`
+  - `android.intent.action.VIEW`
+  - `android.intent.action.WEB_SEARCH`
+  - `android.service.notification.NotificationListenerService`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `com.android.launcher.action.INSTALL_SHORTCUT`
+  - `com.google.android.gms.actions.CREATE_NOTE`
+  - `com.novalauncher.THEME`
+  - `org.adw.ActivityStarter.THEMES`
+- components (18):
+  - `provider:androidx.core.content.FileProvider`
+  - `service:com.katoaapps.openminilaunch.features.conversations.MinkNotificationListenerService`
+  - `service:com.katoaapps.openminilaunch.platform.LockScreenAccessibilityService`
+  - `activity:com.katoaapps.openminilaunch.features.bubbles.AppBubbleHostActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.magic.AssistantActivity`
+  - `activity-alias:com.katoaapps.openminilaunch.AssistantActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.apps.AllAppsActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.apps.PrivateAppsActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.apps.work.WorkAppsActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.minkspace.calculator.CalculatorLabActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.minkspace.media.MediaLabActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.minkspace.music.MusicLabActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.shortcuts.PinShortcutActivity`
+  - `receiver:com.katoaapps.openminilaunch.features.apps.LegacyInstallShortcutReceiver`
+  - `activity:com.katoaapps.openminilaunch.ui.profile.VirtualContactCardActivity`
+  - `activity:com.katoaapps.openminilaunch.ui.launcher.MainActivity`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## APatch_11224_9a63e0f_HEAD-release-signed.apk
+- package: `me.bmax.apatch` — v9a63e0f (11224) — 6569091 bytes
+- entries: 329
+- permissions (5): android.permission.INTERNET, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.READ_EXTERNAL_STORAGE, android.permission.QUERY_ALL_PACKAGES, me.bmax.apatch.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (8):
+  - `android.intent.action.BOOT_COMPLETED`
+  - `android.intent.action.LOCKED_BOOT_COMPLETED`
+  - `android.intent.action.MAIN`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `me.bmax.apatch.magica.LAUNCH`
+- components (9):
+  - `activity:me.bmax.apatch.ui.MainActivity`
+  - `activity:me.bmax.apatch.ui.WebUIActivity`
+  - `activity:me.bmax.apatch.ui.CrashHandleActivity`
+  - `provider:androidx.core.content.FileProvider`
+  - `service:androidx.appcompat.app.AppLocalesMetadataHolderService`
+  - `service:me.bmax.apatch.magica.MagicaService`
+  - `receiver:me.bmax.apatch.magica.BootCompletedReceiver`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## KernelSU_Next_v3.4.0-spoofed_33294-release.apk
+- package: `yhaxhr.birgvn.bmwbne` — vv3.4.0-spoofed (33294) — 11859167 bytes
+- entries: 546
+- permissions (2): android.permission.INTERNET, yhaxhr.birgvn.bmwbne.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (6):
+  - `android.intent.action.MAIN`
+  - `android.intent.action.VIEW`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+- components (8):
+  - `activity:yhaxhr.birgvn.bmwbne.ui.MainActivity`
+  - `activity-alias:yhaxhr.birgvn.bmwbne.FlashAnyKernel`
+  - `activity-alias:yhaxhr.birgvn.bmwbne.FlashModule`
+  - `activity:yhaxhr.birgvn.bmwbne.ui.webui.WebUIActivity`
+  - `provider:androidx.core.content.FileProvider`
+  - `activity:androidx.compose.ui.tooling.PreviewActivity`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## KernelSU_Next_v3.4.0_33294-release.apk
+- package: `com.rifsxd.ksunext` — vv3.4.0 (33294) — 11857955 bytes
+- entries: 546
+- permissions (2): android.permission.INTERNET, com.rifsxd.ksunext.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (6):
+  - `android.intent.action.MAIN`
+  - `android.intent.action.VIEW`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+- components (8):
+  - `activity:com.rifsxd.ksunext.ui.MainActivity`
+  - `activity-alias:com.rifsxd.ksunext.FlashAnyKernel`
+  - `activity-alias:com.rifsxd.ksunext.FlashModule`
+  - `activity:com.rifsxd.ksunext.ui.webui.WebUIActivity`
+  - `provider:androidx.core.content.FileProvider`
+  - `activity:androidx.compose.ui.tooling.PreviewActivity`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## Loki_v1.apk
+- package: `com.valhalla.loki` — v1.00.00 (10000) — 1733508 bytes
+- entries: 357
+- permissions (8): android.permission.QUERY_ALL_PACKAGES, android.permission.POST_NOTIFICATIONS, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_DATA_SYNC, shizuku.permission.API_V23, android.permission.READ_LOGS, com.valhalla.loki.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, moe.shizuku.manager.permission.API_V23
+- intent actions (5):
+  - `android.intent.action.MAIN`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+- components (6):
+  - `activity:com.valhalla.loki.MainActivity`
+  - `service:com.valhalla.loki.services.LogcatService`
+  - `provider:androidx.core.content.FileProvider`
+  - `provider:rikka.shizuku.ShizukuProvider`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## arm64_ChromePublic_HEVC-148.0.7778.288.apk
+- package: `org.chromium.chrome.stable` — v148.0.7778.288 (777828802) — 242069657 bytes
+- entries: 4285
+- permissions (37): android.permission.ACCESS_COARSE_LOCATION, android.permission.ACCESS_FINE_LOCATION, android.permission.ACCESS_NETWORK_STATE, android.permission.CAMERA, android.permission.CAPTURE_KEYBOARD, android.permission.DOWNLOAD_WITHOUT_NOTIFICATION, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_CAMERA, android.permission.FOREGROUND_SERVICE_MICROPHONE, android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION, android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK, android.permission.FOREGROUND_SERVICE_DATA_SYNC, android.permission.RUN_USER_INITIATED_JOBS, android.permission.INTERNET, android.permission.MODIFY_AUDIO_SETTINGS, android.permission.NFC, android.permission.POST_NOTIFICATIONS, android.permission.QUERY_ALL_PACKAGES, android.permission.READ_EXTERNAL_STORAGE, android.permission.RECEIVE_BOOT_COMPLETED ...
+- intent actions (43):
+  - `.BOOKMARK_APPWIDGET_UPDATE`
+  - `android.app.action.APP_BLOCK_STATE_CHANGED`
+  - `android.app.action.NOTIFICATION_CHANNEL_BLOCK_STATE_CHANGED`
+  - `android.appwidget.action.APPWIDGET_UPDATE`
+  - `android.intent.action.APPLICATION_PREFERENCES`
+  - `android.intent.action.LOCALE_CHANGED`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.MEDIA_BUTTON`
+  - `android.intent.action.MEDIA_SEARCH`
+  - `android.intent.action.MY_PACKAGE_REPLACED`
+  - `android.intent.action.PACKAGE_DATA_CLEARED`
+  - `android.intent.action.PACKAGE_FULLY_REMOVED`
+  - `android.intent.action.SEARCH`
+  - `android.intent.action.SEND`
+  - `android.intent.action.VIEW`
+  - `android.intent.action.WEB_SEARCH`
+  - `android.nfc.action.NDEF_DISCOVERED`
+  - `android.speech.action.VOICE_SEARCH_RESULTS`
+  - `android.support.customtabs.action.ACTION_MANAGE_TRUSTED_WEB_ACTIVITY_DATA`
+  - `android.support.customtabs.action.CustomTabsService`
+  - `com.google.android.apps.chrome.webapps.WebappManager.ACTION_START_WEBAPP`
+  - `com.sec.android.airview.HOVER`
+  - `io.grpc.action.BIND`
+  - `org.chromium.chrome.browser.actor.ACTION_CANCEL`
+  - `org.chromium.chrome.browser.actor.ACTION_PAUSE`
+  - `org.chromium.chrome.browser.actor.ACTION_RESUME`
+  - `org.chromium.chrome.browser.dragdrop.action.VIEW`
+  - `org.chromium.chrome.browser.dummy.action`
+  - `org.chromium.chrome.browser.incognito.OPEN_PRIVATE_TAB`
+  - `org.chromium.chrome.browser.notifications.ALWAYS_ALLOW`
+- components (161):
+  - `activity:org.chromium.chrome.browser.document.ChromeLauncherActivity`
+  - `activity-alias:com.google.android.apps.chrome.IntentDispatcher`
+  - `activity:org.chromium.chrome.browser.media.MediaLauncherActivity`
+  - `activity-alias:org.chromium.chrome.browser.media.AudioLauncherActivity`
+  - `activity:org.chromium.chrome.browser.sharing.shared_intent.SharedIntentShareActivity`
+  - `activity:org.chromium.chrome.browser.media.DocumentPictureInPictureActivity`
+  - `activity:org.chromium.chrome.browser.media.PictureInPictureActivity`
+  - `activity:org.chromium.chrome.browser.LauncherShortcutActivity`
+  - `activity:org.chromium.chrome.browser.dragdrop.DragAndDropLauncherActivity`
+  - `activity:org.chromium.chrome.browser.incognito.IncognitoTabLauncher`
+  - `activity:org.chromium.chrome.browser.AutofillOptionsLauncher`
+  - `activity:org.chromium.chrome.browser.app.reengagement.ReengagementActivity`
+  - `receiver:org.chromium.chrome.browser.upgrade.PackageReplacedBroadcastReceiver`
+  - `receiver:org.chromium.chrome.browser.notifications.channels.LocaleChangedBroadcastReceiver`
+  - `receiver:org.chromium.chrome.browser.actor.ActorBroadcastReceiver`
+  - `activity:org.chromium.chrome.browser.customtabs.CustomTabActivity`
+  - `activity:org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity`
+  - `activity:org.chromium.chrome.browser.ChromeTabbedActivity`
+  - `activity-alias:com.google.android.apps.chrome.Main`
+  - `activity:org.chromium.chrome.browser.ChromeTabbedActivity2`
+  - `activity:org.chromium.chrome.browser.sync.ui.SyncTrustedVaultProxyActivity`
+  - `activity:org.chromium.chrome.browser.sync.ui.PassphraseActivity`
+  - `activity:org.chromium.chrome.browser.firstrun.LightweightFirstRunActivity`
+  - `activity:org.chromium.chrome.browser.firstrun.FirstRunActivity`
+  - `activity:org.chromium.chrome.browser.signin.SigninAndHistorySyncActivity`
+  - `activity:org.chromium.chrome.browser.device_lock.DeviceLockActivity`
+  - `activity:org.chromium.chrome.browser.settings.SettingsActivity`
+  - `activity:org.chromium.chrome.browser.site_settings.ManageSpaceActivity`
+  - `activity:org.chromium.chrome.browser.chrome_item_picker.ChromeItemPickerActivity`
+  - `activity:org.chromium.chrome.browser.app.bookmarks.BookmarkActivity`
+
+## foss-release.apk
+- package: `com.valhalla.thor` — v1.96.3 (1963) — 4792701 bytes
+- entries: 223
+- permissions (20): android.permission.INTERNET, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.QUERY_ALL_PACKAGES, com.android.permission.GET_INSTALLED_APPS, android.permission.REQUEST_DELETE_PACKAGES, shizuku.permission.API_V23, com.rosan.dhizuku.permission.API, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.PACKAGE_USAGE_STATS, android.permission.POST_NOTIFICATIONS, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_DATA_SYNC, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.WAKE_LOCK, android.permission.USE_BIOMETRIC, android.permission.USE_FINGERPRINT, android.permission.ACCESS_NETWORK_STATE, com.valhalla.thor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, moe.shizuku.manager.permission.API_V23
+- intent actions (13):
+  - `android.intent.action.BOOT_COMPLETED`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.PACKAGE_ADDED`
+  - `android.intent.action.PACKAGE_REPLACED`
+  - `android.intent.action.VIEW`
+  - `android.service.quicksettings.action.QS_TILE`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `androidx.work.diagnostics.REQUEST_DIAGNOSTICS`
+  - `com.rosan.dhizuku.server.provider`
+  - `com.valhalla.thor.INSTALL_STATUS`
+- components (30):
+  - `provider:?`
+  - `activity:com.valhalla.thor.HomeActivity`
+  - `service:com.valhalla.thor.rootservice.ThorRootService`
+  - `activity:com.valhalla.thor.presentation.installer.PortableInstallerActivity`
+  - `activity-alias:com.valhalla.thor.presentation.installer.AnyFileInstallerAlias`
+  - `receiver:com.valhalla.thor.data.receivers.FreezerShortcutPinnedReceiver`
+  - `receiver:com.valhalla.thor.data.receivers.InstallReceiver`
+  - `receiver:com.valhalla.thor.data.receivers.BootReceiver`
+  - `receiver:com.valhalla.thor.data.receivers.AutoReinstallReceiver`
+  - `provider:androidx.core.content.FileProvider`
+  - `provider:rikka.shizuku.ShizukuProvider`
+  - `service:com.valhalla.thor.presentation.tile.FreezerTileService`
+  - `activity:com.valhalla.thor.presentation.launcher.FreezerLaunchActivity`
+  - `activity:com.valhalla.thor.presentation.launcher.JobSheetLaunchActivity`
+  - `activity:com.valhalla.thor.presentation.launcher.TaskQueueLaunchActivity`
+  - `activity:com.valhalla.thor.presentation.launcher.ShareHandoffActivity`
+  - `provider:com.valhalla.thor.data.provider.FreezerBridgeProvider`
+  - `provider:com.valhalla.thor.data.provider.ExtensionOpsProvider`
+  - `service:com.valhalla.thor.data.backup.service.DataSyncService`
+  - `receiver:com.valhalla.thor.data.backup.service.DataTaskCancelReceiver`
+  - `service:com.valhalla.thor.data.freezer.PrivilegeSweepService`
+  - `receiver:com.valhalla.thor.data.freezer.PrivilegeSweepCancelReceiver`
+  - `service:androidx.work.impl.foreground.SystemForegroundService`
+  - `provider:androidx.startup.InitializationProvider`
+  - `service:androidx.work.impl.background.systemjob.SystemJobService`
+  - `receiver:androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver`
+  - `receiver:androidx.work.impl.background.systemalarm.RescheduleReceiver`
+  - `receiver:androidx.work.impl.diagnostics.DiagnosticsReceiver`
+  - `service:androidx.room.MultiInstanceInvalidationService`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## zimux-1.4.2.apk
+- package: `com.zimux` — v1.4.2 (7) — 22675799 bytes
+- entries: 948
+- permissions (12): android.permission.READ_EXTERNAL_STORAGE, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.MANAGE_EXTERNAL_STORAGE, android.permission.POST_NOTIFICATIONS, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_DATA_SYNC, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.WAKE_LOCK, com.zimux.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (6):
+  - `android.intent.action.MAIN`
+  - `android.intent.action.VIEW`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+- components (18):
+  - `provider:androidx.core.content.FileProvider`
+  - `service:com.zimux.data.RootFileService`
+  - `service:com.zimux.data.TaskService`
+  - `service:com.zimux.data.TerminalService`
+  - `activity:com.zimux.MainActivity`
+  - `activity:com.zimux.ui.ExploreActivity`
+  - `activity:com.zimux.ui.BrowserActivity`
+  - `activity:com.zimux.ui.HtmlViewerActivity`
+  - `activity:com.zimux.ui.PdfViewerActivity`
+  - `activity:com.zimux.ui.TasksActivity`
+  - `activity:com.zimux.ui.TerminalActivity`
+  - `activity-alias:com.zimux.ui.RunOnTerminalAlias`
+  - `activity:com.zimux.ui.ScriptRunnerActivity`
+  - `activity:com.zimux.ui.CodeEditorActivity`
+  - `activity:com.zimux.ui.SettingsActivity`
+  - `activity:com.zimux.ui.ImageViewerActivity`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## ShizuWall-4.6.4.apk
+- package: `com.arslan.shizuwall` — v4.6.4 (49) — 16371238 bytes
+- entries: 1035
+- permissions (16): android.permission.QUERY_ALL_PACKAGES, android.permission.POST_NOTIFICATIONS, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_DATA_SYNC, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.SYSTEM_ALERT_WINDOW, android.permission.USE_BIOMETRIC, android.permission.WAKE_LOCK, com.arslan.shizuwall.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, moe.shizuku.manager.permission.API_V23, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.READ_PHONE_STATE, android.permission.READ_EXTERNAL_STORAGE
+- intent actions (29):
+  - `android.appwidget.action.APPWIDGET_CONFIGURE`
+  - `android.appwidget.action.APPWIDGET_UPDATE`
+  - `android.intent.action.ACTION_POWER_CONNECTED`
+  - `android.intent.action.ACTION_POWER_DISCONNECTED`
+  - `android.intent.action.BATTERY_LOW`
+  - `android.intent.action.BATTERY_OKAY`
+  - `android.intent.action.BOOT_COMPLETED`
+  - `android.intent.action.DEVICE_STORAGE_LOW`
+  - `android.intent.action.DEVICE_STORAGE_OK`
+  - `android.intent.action.LOCKED_BOOT_COMPLETED`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.PACKAGE_ADDED`
+  - `android.intent.action.PACKAGE_REMOVED`
+  - `android.intent.action.PACKAGE_REPLACED`
+  - `android.intent.action.TIMEZONE_CHANGED`
+  - `android.intent.action.TIME_SET`
+  - `android.net.conn.CONNECTIVITY_CHANGE`
+  - `android.service.quicksettings.action.QS_TILE`
+  - `android.service.quicksettings.action.QS_TILE_PREFERENCES`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `androidx.work.diagnostics.REQUEST_DIAGNOSTICS`
+  - `androidx.work.impl.background.systemalarm.UpdateProxies`
+  - `com.arslan.shizuwall.ACTION_FIREWALL_STATE_CHANGED`
+  - `com.arslan.shizuwall.ACTION_LADB_PAIRING_CODE`
+  - `shizuwall.CONTROL`
+  - `shizuwall.PROFILE`
+- components (47):
+  - `activity:com.arslan.shizuwall.ui.OnboardingActivity`
+  - `activity:com.arslan.shizuwall.shizuku.ShizukuSetupActivity`
+  - `activity:com.arslan.shizuwall.LadbSetupActivity`
+  - `activity:com.arslan.shizuwall.ui.SettingsActivity`
+  - `activity:com.arslan.shizuwall.ui.FloatingButtonSettingsActivity`
+  - `activity:com.arslan.shizuwall.ui.AppearanceSettingsActivity`
+  - `activity:com.arslan.shizuwall.ui.FirewallSettingsActivity`
+  - `activity:com.arslan.shizuwall.ui.BackendSettingsActivity`
+  - `activity:com.arslan.shizuwall.ui.NotificationsSettingsActivity`
+  - `activity:com.arslan.shizuwall.ui.SecuritySettingsActivity`
+  - `activity:com.arslan.shizuwall.ui.AppLockActivity`
+  - `activity:com.arslan.shizuwall.ui.MainActivity`
+  - `provider:rikka.shizuku.ShizukuProvider`
+  - `receiver:com.arslan.shizuwall.receivers.BootReceiver`
+  - `receiver:com.arslan.shizuwall.receivers.FirewallControlReceiver`
+  - `receiver:com.arslan.shizuwall.receivers.ProfileControlReceiver`
+  - `service:com.arslan.shizuwall.services.ScreenLockMonitorService`
+  - `receiver:com.arslan.shizuwall.receivers.LadbPairingCodeReceiver`
+  - `receiver:com.arslan.shizuwall.receivers.NotificationActionReceiver`
+  - `receiver:com.arslan.shizuwall.receivers.PackageChangeReceiver`
+  - `service:com.arslan.shizuwall.services.AppMonitorService`
+  - `service:com.arslan.shizuwall.services.FirewallTileService`
+  - `service:com.arslan.shizuwall.services.ProfileTileService1`
+  - `service:com.arslan.shizuwall.services.ProfileTileService2`
+  - `service:com.arslan.shizuwall.services.ProfileTileService3`
+  - `service:com.arslan.shizuwall.services.ProfileTileService4`
+  - `service:com.arslan.shizuwall.services.ProfileTileService5`
+  - `service:com.arslan.shizuwall.services.FloatingButtonService`
+  - `service:com.arslan.shizuwall.services.ForegroundDetectionService`
+  - `receiver:com.arslan.shizuwall.widgets.FirewallWidgetProvider`
+
+## Unexpected-Keyboard-release.apk
+- package: `juloo.keyboard2` — v2.1.0 (56) — 1104032 bytes
+- entries: 199
+- permissions (5): android.permission.VIBRATE, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, juloo.keyboard2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (6):
+  - `android.intent.action.MAIN`
+  - `android.view.InputMethod`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+- components (6):
+  - `service:juloo.keyboard2.Keyboard2`
+  - `activity:juloo.keyboard2.SettingsActivity`
+  - `activity:juloo.keyboard2.LauncherActivity`
+  - `activity:juloo.keyboard2.dict.DictionariesActivity`
+  - `provider:androidx.startup.InitializationProvider`
+  - `receiver:androidx.profileinstaller.ProfileInstallReceiver`
+
+## fr.xgouchet.packageexplorer_19.apk
+- package: `fr.xgouchet.packageexplorer` — v2.7 (19) — 5013418 bytes
+- entries: 792
+- permissions (3): android.permission.READ_EXTERNAL_STORAGE, android.permission.REQUEST_DELETE_PACKAGES, android.permission.QUERY_ALL_PACKAGES
+- intent actions (3):
+  - `android.intent.action.MAIN`
+  - `android.intent.action.VIEW`
+  - `android.provider.Telephony.SECRET_CODE`
+- components (8):
+  - `activity:fr.xgouchet.packageexplorer.applist.AppListActivity`
+  - `activity:fr.xgouchet.packageexplorer.applist.CertificateAppListActivity`
+  - `activity:fr.xgouchet.packageexplorer.details.app.AppDetailsActivity`
+  - `activity:fr.xgouchet.packageexplorer.details.apk.ApkDetailsActivity`
+  - `activity:fr.xgouchet.packageexplorer.about.AboutActivity`
+  - `activity:fr.xgouchet.packageexplorer.oss.OSSActivity`
+  - `provider:androidx.core.content.FileProvider`
+  - `receiver:fr.xgouchet.packageexplorer.easteregg.EasterEggReceiver`
+
+## me.zhanghai.android.files_40.apk
+- package: `me.zhanghai.android.files` — v1.7.5 (40) — 10944578 bytes
+- entries: 1038
+- permissions (14): android.permission.ACCESS_NETWORK_STATE, android.permission.ACCESS_WIFI_STATE, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.INTERNET, android.permission.MANAGE_EXTERNAL_STORAGE, android.permission.POST_NOTIFICATIONS, android.permission.QUERY_ALL_PACKAGES, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.WAKE_LOCK, android.permission.WRITE_EXTERNAL_STORAGE, com.android.launcher.permission.INSTALL_SHORTCUT, me.zhanghai.android.files.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, moe.shizuku.manager.permission.API_V23
+- intent actions (16):
+  - `android.intent.action.APPLICATION_PREFERENCES`
+  - `android.intent.action.CREATE_DOCUMENT`
+  - `android.intent.action.GET_CONTENT`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.OPEN_DOCUMENT`
+  - `android.intent.action.SEND`
+  - `android.intent.action.VIEW`
+  - `android.service.quicksettings.action.QS_TILE`
+  - `android.service.quicksettings.action.QS_TILE_PREFERENCES`
+  - `androidx.profileinstaller.action.BENCHMARK_OPERATION`
+  - `androidx.profileinstaller.action.INSTALL_PROFILE`
+  - `androidx.profileinstaller.action.SAVE_PROFILE`
+  - `androidx.profileinstaller.action.SKIP_FILE`
+  - `me.zhanghai.android.files.intent.action.MANAGE_FTP_SERVER`
+  - `me.zhanghai.android.files.intent.action.OPEN_FILE`
+  - `me.zhanghai.android.files.intent.action.VIEW_DOWNLOADS`
+- components (39):
+  - `activity:me.zhanghai.android.files.filelist.FileListActivity`
+  - `activity:me.zhanghai.android.files.filelist.OpenFileActivity`
+  - `activity:me.zhanghai.android.files.filelist.EditFileActivity`
+  - `activity:me.zhanghai.android.files.filelist.OpenFileAsDialogActivity`
+  - `activity:me.zhanghai.android.files.storage.AddStorageDialogActivity`
+  - `activity:me.zhanghai.android.files.storage.EditDeviceStorageDialogActivity`
+  - `activity:me.zhanghai.android.files.storage.AddExternalStorageShortcutActivity`
+  - `activity:me.zhanghai.android.files.storage.EditExternalStorageShortcutDialogActivity`
+  - `activity:me.zhanghai.android.files.storage.AddDocumentTreeActivity`
+  - `activity:me.zhanghai.android.files.storage.EditDocumentTreeDialogActivity`
+  - `activity:me.zhanghai.android.files.storage.EditFtpServerActivity`
+  - `activity:me.zhanghai.android.files.storage.EditSftpServerActivity`
+  - `activity:me.zhanghai.android.files.storage.AddLanSmbServerActivity`
+  - `activity:me.zhanghai.android.files.storage.EditSmbServerActivity`
+  - `activity:me.zhanghai.android.files.storage.EditWebDavServerActivity`
+  - `activity:me.zhanghai.android.files.navigation.EditBookmarkDirectoryDialogActivity`
+  - `activity:me.zhanghai.android.files.ftpserver.FtpServerActivity`
+  - `activity:me.zhanghai.android.files.settings.SettingsActivity`
+  - `activity:me.zhanghai.android.files.storage.StorageListActivity`
+  - `activity:me.zhanghai.android.files.settings.StandardDirectoryListActivity`
+  - `activity:me.zhanghai.android.files.settings.BookmarkDirectoryListActivity`
+  - `activity:me.zhanghai.android.files.about.AboutActivity`
+  - `activity:me.zhanghai.android.files.fileaction.ArchivePasswordDialogActivity`
+  - `activity:me.zhanghai.android.files.filejob.FileJobErrorDialogActivity`
+  - `activity:me.zhanghai.android.files.filejob.FileJobConflictDialogActivity`
+  - `activity:me.zhanghai.android.files.viewer.saveas.SaveAsActivity`
+  - `activity:me.zhanghai.android.files.viewer.text.TextEditorActivity`
+  - `activity:me.zhanghai.android.files.viewer.image.ImageViewerActivity`
+  - `service:me.zhanghai.android.files.filejob.FileJobService`
+  - `service:me.zhanghai.android.files.ftpserver.FtpServerService`
+
+## net.gsantner.markor_163.apk
+- package: `net.gsantner.markor` — v2.16.1 (163) — 12054040 bytes
+- entries: 2529
+- permissions (7): android.permission.WRITE_EXTERNAL_STORAGE, android.permission.READ_EXTERNAL_STORAGE, android.permission.INTERNET, com.android.launcher.permission.INSTALL_SHORTCUT, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.MANAGE_EXTERNAL_STORAGE, net.gsantner.markor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- intent actions (10):
+  - `android.appwidget.action.APPWIDGET_CONFIGURE`
+  - `android.appwidget.action.APPWIDGET_UPDATE`
+  - `android.intent.action.EDIT`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.PROCESS_TEXT`
+  - `android.intent.action.SEND`
+  - `android.intent.action.VIEW`
+  - `android.media.action.IMAGE_CAPTURE`
+  - `com.google.android.gm.action.AUTO_SEND`
+  - `com.google.android.gms.actions.CREATE_NOTE`
+- components (18):
+  - `activity:net.gsantner.markor.activity.MainActivity`
+  - `activity:net.gsantner.markor.activity.SettingsActivity`
+  - `activity:net.gsantner.markor.activity.StoragePermissionActivity`
+  - `activity:net.gsantner.markor.activity.ActionButtonSettingsActivity`
+  - `activity:other.writeily.widget.WrWidgetConfigure`
+  - `receiver:other.writeily.widget.WrMarkorWidgetProvider`
+  - `service:other.writeily.widget.WrFilesWidgetService`
+  - `receiver:net.gsantner.markor.widget.TodoWidgetProvider`
+  - `service:net.gsantner.markor.widget.TodoWidgetService`
+  - `provider:androidx.core.content.FileProvider`
+  - `activity:net.gsantner.markor.activity.openeditor.OpenEditorTodoActivity`
+  - `activity:net.gsantner.markor.activity.IntroActivity`
+  - `activity:net.gsantner.markor.activity.openeditor.OpenEditorQuickNoteActivity`
+  - `activity:net.gsantner.markor.activity.openeditor.OpenShareIntoActivity`
+  - `activity:net.gsantner.markor.activity.openeditor.OpenFromShortcutOrWidgetActivity`
+  - `activity:net.gsantner.markor.activity.DocumentActivity`
+  - `activity-alias:net.gsantner.markor.AliasDocumentProcessText`
+  - `provider:androidx.startup.InitializationProvider`
+
+## shizuku-v13.7.0-thedjchi-1.apk
+- package: `moe.shizuku.privileged.api` — v13.7.0-thedjchi (1361) — 3653986 bytes
+- entries: 980
+- permissions (16): android.permission.RECEIVE_BOOT_COMPLETED, android.permission.FOREGROUND_SERVICE, android.permission.INTERNET, android.permission.USE_LOOPBACK_INTERFACE, android.permission.ACCESS_LOCAL_NETWORK, android.permission.NEARBY_WIFI_DEVICES, android.permission.CHANGE_WIFI_MULTICAST_STATE, android.permission.POST_NOTIFICATIONS, android.permission.ACCESS_NETWORK_STATE, android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.REQUEST_DELETE_PACKAGES, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.WRITE_SECURE_SETTINGS, moe.shizuku.manager.permission.MANAGER, android.permission.WAKE_LOCK
+- intent actions (20):
+  - `android.accessibilityservice.AccessibilityService`
+  - `android.intent.action.ACTION_POWER_CONNECTED`
+  - `android.intent.action.ACTION_POWER_DISCONNECTED`
+  - `android.intent.action.APPLICATION_PREFERENCES`
+  - `android.intent.action.BATTERY_LOW`
+  - `android.intent.action.BATTERY_OKAY`
+  - `android.intent.action.BOOT_COMPLETED`
+  - `android.intent.action.DEVICE_STORAGE_LOW`
+  - `android.intent.action.DEVICE_STORAGE_OK`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.TIMEZONE_CHANGED`
+  - `android.intent.action.TIME_SET`
+  - `android.net.conn.CONNECTIVITY_CHANGE`
+  - `androidx.work.diagnostics.REQUEST_DIAGNOSTICS`
+  - `androidx.work.impl.background.systemalarm.UpdateProxies`
+  - `moe.shizuku.privileged.api.START`
+  - `moe.shizuku.privileged.api.STOP`
+  - `moe.shizuku.privileged.api.intent.action.REQUEST_AUTHORIZATION`
+  - `moe.shizuku.privileged.api.intent.action.REQUEST_PERMISSION`
+  - `rikka.shizuku.intent.action.REQUEST_BINDER`
+- components (36):
+  - `activity:moe.shizuku.manager.MainActivity`
+  - `activity:moe.shizuku.manager.management.ApplicationManagementActivity`
+  - `activity:moe.shizuku.manager.adb.AdbPairingTutorialActivity`
+  - `activity:moe.shizuku.manager.shell.ShellTutorialActivity`
+  - `activity:moe.shizuku.manager.stealth.StealthTutorialActivity`
+  - `activity:moe.shizuku.manager.settings.SettingsActivity`
+  - `activity:moe.shizuku.manager.starter.StarterActivity`
+  - `activity:moe.shizuku.manager.settings.BugReportDialogActivity`
+  - `activity:moe.shizuku.manager.authorization.RequestPermissionActivity`
+  - `activity:moe.shizuku.manager.legacy.ShellRequestHandlerActivity`
+  - `activity:moe.shizuku.manager.legacy.LegacyIsNotSupportedActivity`
+  - `service:moe.shizuku.manager.adb.AdbPairingService`
+  - `service:moe.shizuku.manager.adb.AdbPairingAccessibilityService`
+  - `service:moe.shizuku.manager.service.WatchdogService`
+  - `receiver:moe.shizuku.manager.receiver.BinderRequestReceiver`
+  - `receiver:moe.shizuku.manager.receiver.BootCompleteReceiver`
+  - `receiver:moe.shizuku.manager.receiver.ManualStartReceiver`
+  - `receiver:moe.shizuku.manager.receiver.ManualStopReceiver`
+  - `receiver:moe.shizuku.manager.receiver.NotifAttemptReceiver`
+  - `receiver:moe.shizuku.manager.receiver.NotifCancelReceiver`
+  - `receiver:moe.shizuku.manager.receiver.NotifRestoreReceiver`
+  - `provider:androidx.core.content.FileProvider`
+  - `provider:moe.shizuku.manager.ShizukuManagerProvider`
+  - `provider:androidx.startup.InitializationProvider`
+  - `service:androidx.work.impl.background.systemalarm.SystemAlarmService`
+  - `service:androidx.work.impl.background.systemjob.SystemJobService`
+  - `service:androidx.work.impl.foreground.SystemForegroundService`
+  - `receiver:androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver`
+  - `receiver:androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy`
+  - `receiver:androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy`
+
+## shizuku-v13.7.0-thedjchi.apk
+- package: `moe.shizuku.privileged.api` — v13.7.0-thedjchi (1361) — 3653986 bytes
+- entries: 980
+- permissions (16): android.permission.RECEIVE_BOOT_COMPLETED, android.permission.FOREGROUND_SERVICE, android.permission.INTERNET, android.permission.USE_LOOPBACK_INTERFACE, android.permission.ACCESS_LOCAL_NETWORK, android.permission.NEARBY_WIFI_DEVICES, android.permission.CHANGE_WIFI_MULTICAST_STATE, android.permission.POST_NOTIFICATIONS, android.permission.ACCESS_NETWORK_STATE, android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.REQUEST_DELETE_PACKAGES, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.WRITE_SECURE_SETTINGS, moe.shizuku.manager.permission.MANAGER, android.permission.WAKE_LOCK
+- intent actions (20):
+  - `android.accessibilityservice.AccessibilityService`
+  - `android.intent.action.ACTION_POWER_CONNECTED`
+  - `android.intent.action.ACTION_POWER_DISCONNECTED`
+  - `android.intent.action.APPLICATION_PREFERENCES`
+  - `android.intent.action.BATTERY_LOW`
+  - `android.intent.action.BATTERY_OKAY`
+  - `android.intent.action.BOOT_COMPLETED`
+  - `android.intent.action.DEVICE_STORAGE_LOW`
+  - `android.intent.action.DEVICE_STORAGE_OK`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.TIMEZONE_CHANGED`
+  - `android.intent.action.TIME_SET`
+  - `android.net.conn.CONNECTIVITY_CHANGE`
+  - `androidx.work.diagnostics.REQUEST_DIAGNOSTICS`
+  - `androidx.work.impl.background.systemalarm.UpdateProxies`
+  - `moe.shizuku.privileged.api.START`
+  - `moe.shizuku.privileged.api.STOP`
+  - `moe.shizuku.privileged.api.intent.action.REQUEST_AUTHORIZATION`
+  - `moe.shizuku.privileged.api.intent.action.REQUEST_PERMISSION`
+  - `rikka.shizuku.intent.action.REQUEST_BINDER`
+- components (36):
+  - `activity:moe.shizuku.manager.MainActivity`
+  - `activity:moe.shizuku.manager.management.ApplicationManagementActivity`
+  - `activity:moe.shizuku.manager.adb.AdbPairingTutorialActivity`
+  - `activity:moe.shizuku.manager.shell.ShellTutorialActivity`
+  - `activity:moe.shizuku.manager.stealth.StealthTutorialActivity`
+  - `activity:moe.shizuku.manager.settings.SettingsActivity`
+  - `activity:moe.shizuku.manager.starter.StarterActivity`
+  - `activity:moe.shizuku.manager.settings.BugReportDialogActivity`
+  - `activity:moe.shizuku.manager.authorization.RequestPermissionActivity`
+  - `activity:moe.shizuku.manager.legacy.ShellRequestHandlerActivity`
+  - `activity:moe.shizuku.manager.legacy.LegacyIsNotSupportedActivity`
+  - `service:moe.shizuku.manager.adb.AdbPairingService`
+  - `service:moe.shizuku.manager.adb.AdbPairingAccessibilityService`
+  - `service:moe.shizuku.manager.service.WatchdogService`
+  - `receiver:moe.shizuku.manager.receiver.BinderRequestReceiver`
+  - `receiver:moe.shizuku.manager.receiver.BootCompleteReceiver`
+  - `receiver:moe.shizuku.manager.receiver.ManualStartReceiver`
+  - `receiver:moe.shizuku.manager.receiver.ManualStopReceiver`
+  - `receiver:moe.shizuku.manager.receiver.NotifAttemptReceiver`
+  - `receiver:moe.shizuku.manager.receiver.NotifCancelReceiver`
+  - `receiver:moe.shizuku.manager.receiver.NotifRestoreReceiver`
+  - `provider:androidx.core.content.FileProvider`
+  - `provider:moe.shizuku.manager.ShizukuManagerProvider`
+  - `provider:androidx.startup.InitializationProvider`
+  - `service:androidx.work.impl.background.systemalarm.SystemAlarmService`
+  - `service:androidx.work.impl.background.systemjob.SystemJobService`
+  - `service:androidx.work.impl.foreground.SystemForegroundService`
+  - `receiver:androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver`
+  - `receiver:androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy`
+  - `receiver:androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy`
+
+## termux-app_v0.118.3+github-debug_universal.apk
+- package: `com.termux` — v0.118.3 (1002) — 117775723 bytes
+- entries: 763
+- permissions (15): android.permission.ACCESS_NETWORK_STATE, android.permission.INTERNET, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.MANAGE_EXTERNAL_STORAGE, android.permission.WAKE_LOCK, android.permission.VIBRATE, android.permission.FOREGROUND_SERVICE, android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.permission.SYSTEM_ALERT_WINDOW, android.permission.READ_LOGS, android.permission.DUMP, android.permission.WRITE_SECURE_SETTINGS, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.PACKAGE_USAGE_STATS, com.android.alarm.permission.SET_ALARM
+- intent actions (5):
+  - `android.content.action.DOCUMENTS_PROVIDER`
+  - `android.intent.action.MAIN`
+  - `android.intent.action.SEND`
+  - `android.intent.action.VIEW`
+  - `com.termux.RUN_COMMAND`
+- components (12):
+  - `activity:com.termux.app.TermuxActivity`
+  - `activity-alias:com.termux.HomeActivity`
+  - `activity:com.termux.app.activities.HelpActivity`
+  - `activity:com.termux.app.activities.SettingsActivity`
+  - `activity:com.termux.shared.activities.ReportActivity`
+  - `activity:com.termux.filepicker.TermuxFileReceiverActivity`
+  - `provider:com.termux.filepicker.TermuxDocumentsProvider`
+  - `provider:com.termux.app.TermuxOpenReceiver$ContentProvider`
+  - `receiver:com.termux.app.TermuxOpenReceiver`
+  - `receiver:com.termux.shared.activities.ReportActivity$ReportActivityBroadcastReceiver`
+  - `service:com.termux.app.TermuxService`
+  - `service:com.termux.app.RunCommandService`
