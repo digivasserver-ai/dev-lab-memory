@@ -127,8 +127,18 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - rish **cannot run inside the proot**: exec of `/system/bin/app_process` returns `Operation not permitted` (same reason `am` and `termux-reload-settings` fail). It must be run from a real Termux session. Verified working via `adb shell` from `/data/local/tmp/rish` + pushed dex (uid=2000(shell) returned).
 - `sui-zygisk-v13.5.1-release` in /sdcard/Download is a **dead end on this phone**: it is a Magisk module (`libmain.so`/`libsui.so`, `post-fs-data.sh` calls `magisk -V`), and there is no Magisk and no `su` (`su: inaccessible or not found`, `adb root` = "cannot run as root in production builds"). Samsung + locked bootloader. Its `rish` is also a different implementation (`rikka.sui.shell.Shell`, needs a generated `rish.dex`).
 
+## adb shell capability audit (2026-10-03 — the answer to "do I need root?")
+- `/root/shell_caps.sh` = read-only audit of what uid 2000 can do on the connected phone. Run it before designing any PoC that seems to need root. Output = ground truth; doc = wiki/ADB-SHELL-CAPABILITIES.md.
+- The reference file is `platform_frameworks_base/packages/Shell/AndroidManifest.xml` (the `com.android.shell` package): **551 uses-permission entries**. Notable ones: INSTALL_PACKAGES, DELETE_PACKAGES, GRANT_RUNTIME_PERMISSIONS, INSTALL_GRANT_RUNTIME_PERMISSIONS (`adb install -g` grants everything at install), WRITE_SECURE_SETTINGS, DUMP, SET_PREFERRED_APPLICATIONS, INJECT_EVENTS, MANAGE_EXTERNAL_STORAGE, LOCAL_MAC_ADDRESS. AOSP master is an upper bound; Samsung trims it.
+- Tier model to design against: tier 1 = adb shell commands (free, now), tier 2 = Shizuku + rish (free, running), tier 3 = boot/kernel modification (wipe + Knox; **no published chain fits Android 16 / Exynos 2400 / kernel 6.1** — see wiki/TERMUX-ADB-SAMSUNG.md §4).
+- Hidden APIs without root: `LSPosed/AndroidHiddenApiBypass` (2528★, Apache-2.0, pushed 2026-09-28, not archived) ships as a **Maven library** `org.lsposed.hiddenapibypass:hiddenapibypass` for your own app, not primarily a Magisk module. Device-wide alternative: `settings put global hidden_api_policy 1` (reads `null` on this device today). Non-SDK access is version-fragile — AOSP Android 16 has a "core platform api restriction".
+- **Greenify** (`com.oasisfeng.greenify`) accessibility service is ENABLED on this phone and kills background apps. It will terminate Shizuku/MacroDroid/test apps mid-run and look like a PoC bug. Exclude targets in Greenify or disable it during E2E runs.
+- Device facts re-verified 2026-10-03: 162 third-party packages, 438 binder services, 1363 props, `su` absent, `adb root` refused, `ro.oem_unlock_supported` absent (OEM Unlock toggle off), kernel 6.1, s5e9945 (Exynos 2400), verity enforcing.
+- Kernel-exploit landscape 2026 (live API check): LSPosed/LSPromise 433★ (CVE-2026-49881 Telecom 0-day + CVE-2026-43284 DirtyFrag, **needs Android 17**, tested Pixel 10, no license), ghostlock-oneplus 383★ (CVE-2026-43499, OnePlus), IonStack-S22U 82★ (same CVE, S22U), CVE-2025-21479 (Qualcomm Adreno — impossible on Exynos).
+
 ## One-word commands
 - "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
+- "shell caps" -> AI runs /root/shell_caps.sh (read-only audit of uid 2000 capability on the connected phone: baseline + AOSP 551 permission surface + live probes). Run this before assuming a PoC needs root.
 - "Dev-Lab-init" -> AI runs /root/devlab_init.sh (memory check, loop ensure, fresh scan+mega map, env checks).
 - "save point" -> AI runs /root/savepoint.sh (scan, commit, tag, tarball, github + gitlab sync, audit).
 - "master map" -> AI runs /root/master_map.sh (regenerate MASTER_MAP.md).
