@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-03T14:47:28+00:00 | scan_id=120
+Updated: 2026-10-03T15:17:59+00:00 | scan_id=121
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-03T14:47:28+00:00 | scan_id=120
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 66G | 159G | 30% | /sdcard |
 
-## /sdcard/Download (81 entries)
+## /sdcard/Download (82 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -37,7 +37,7 @@ Updated: 2026-10-03T14:47:28+00:00 | scan_id=120
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
 - MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
 - Magisk-v30.7.apk (11613864 bytes, 2026-10-03T01:59:30+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (9091 bytes, 2026-10-03T10:45:16+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (9242 bytes, 2026-10-03T15:01:12+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -94,6 +94,7 @@ Updated: 2026-10-03T14:47:28+00:00 | scan_id=120
 - terminal-backup-20261003_015816.tar.gz (15218914 bytes, 2026-10-03T02:23:46+00:00)
 - terminal-backup-20261003_063251.tar.gz (15272154 bytes, 2026-10-03T06:32:57+00:00)
 - terminal-backup-20261003_104459.tar.gz (15871277 bytes, 2026-10-03T10:45:16+00:00)
+- terminal-backup-20261003_150105.tar.gz (17008537 bytes, 2026-10-03T15:01:12+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - wp1828979.jpg (655685 bytes, 2026-10-02T20:48:37+00:00)
 - wp3988316.png (97259 bytes, 2026-10-02T20:45:53+00:00)
@@ -108,7 +109,7 @@ Updated: 2026-10-03T14:47:28+00:00 | scan_id=120
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_120_20261003_144728.md
+- latest terminal_md: /root/sessions/terminal_121_20261003_151759.md
 - subfolder: /root/sessions/
 
 ## Notes
