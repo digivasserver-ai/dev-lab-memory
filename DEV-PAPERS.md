@@ -14,6 +14,8 @@ Read in this order:
 11. GO-TO-MARKET-MCP-AUDIT.md — SOLE FOCUS: revenue plan, milestones, blockers
 12. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
 13. wiki/ADB-SHELL-CAPABILITIES.md — uid 2000 capability audit
+14. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract
+15. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162)
 14. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
 15. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
 16. audit.jsonl — every tool call / savepoint, JSONL
