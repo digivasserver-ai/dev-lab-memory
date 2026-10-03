@@ -71,3 +71,6 @@
 {"ts":"2026-10-03T01:58:45Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-10-03T01:58:52Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
 {"ts":"2026-10-03T02:02:54Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T02:03:23Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T02:04:02Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-03T02:57:09+00:00","tool":"bash","event":"doc_android_community_landscape","detail":"Wrote wiki/TERMUX-ADB-SAMSUNG.md from live GitHub API scrapes (gh). Verified device baseline via getprop dump (kernel 6.1, s5e9945 Exynos2400, flash.locked=1, green, verity enforcing, oem_unlock_supported absent). Kernel-root chains found: LSPosed/LSPromise (CVE-2026-49881+43284, needs Android 17, no license), ghostlock-oneplus (CVE-2026-43499, OnePlus), IonStack-S22U (same CVE, S22U), cve-2025-21479 (Qualcomm Adreno - not applicable to Exynos). None applicable to this device. Limitation: general HTTPS egress blocked, GitHub API only."}
