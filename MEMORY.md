@@ -138,6 +138,14 @@ Updated: 2026-10-02 09:1xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Device facts re-verified 2026-10-03: 162 third-party packages, 438 binder services, 1363 props, `su` absent, `adb root` refused, `ro.oem_unlock_supported` absent (OEM Unlock toggle off), kernel 6.1, s5e9945 (Exynos 2400), verity enforcing.
 - Kernel-exploit landscape 2026 (live API check): LSPosed/LSPromise 433★ (CVE-2026-49881 Telecom 0-day + CVE-2026-43284 DirtyFrag, **needs Android 17**, tested Pixel 10, no license), ghostlock-oneplus 383★ (CVE-2026-43499, OnePlus), IonStack-S22U 82★ (same CVE, S22U), CVE-2025-21479 (Qualcomm Adreno — impossible on Exynos).
 
+## adb endpoint auto-reconnect via webhook (2026-10-03)
+- Solves the session's worst recurring failure: after a reboot or a toggle, `adb mdns services` is empty and nobody knows the phone's wireless-debugging port. The phone has an app that can POST the active endpoint on wireless-debugging enable - that is now wired into the lab.
+- `/root/endpoint_sync.py` = tiny stdlib HTTP receiver, port **8399** (8399, not 8322 - that port is taken by another local app). Contract: `POST /register/device` (plain `IP:port` or JSON with `endpoint`/`ip`/`address`/`host`) stores it in `/root/adb_endpoint.txt`; `DELETE` clears it; `GET` returns current state. Log `/root/endpoint_sync.log`.
+- `/root/autoconnect.sh` = watcher loop (60s). On a new endpoint it runs `timeout 25 adb connect <ep>` then `/root/shizuku_up.sh`, so adb + Shizuku come up unattended. Log `/root/autoconnect.log`. **The `timeout` on adb connect is essential** - a dead endpoint blocks forever otherwise (observed).
+- Verified end to end 2026-10-03: POST 192.168.1.15:42425 -> connected -> shizuku_server up (pid 8654) -> "shizuku up" logged.
+- Serving on 0.0.0.0:8399 inside the proot is reachable at 127.0.0.1:8399 from the proot. NOT verified: reaching it from the phone's app over the Tailscale IP (100.76.192.70:8399 did not answer from inside the proot). If the sending app blocks cleartext HTTP, it will need an HTTPS URL.
+- Both processes keep getting SIGINT'd by the freeze even when started with setsid+nohup (bg.sh included). `setsid setsid nohup ... < /dev/null &` survived longest. Verify with pgrep after starting anything long-lived.
+
 ## One-word commands
 - "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
 ## Boot automation via Termux:Boot (2026-10-03)
