@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-04T18:41:22+00:00 | host=aarch64 openSUSE Tumbleweed | root=71G/225G (32%)
+Updated: 2026-10-04T19:11:53+00:00 | host=aarch64 openSUSE Tumbleweed | root=71G/225G (32%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 56328192 bytes |
+| storage_map.db | `/root/storage_map.db` | 57298944 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,12 +46,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 8517 |
+| files | 8630 |
 | sessions | 48 |
-| mega_files | 861244 |
+| mega_files | 876134 |
 
-- last local scan: 145 @ 2026-10-04T18:41:17+00:00
-- last mega scan: 144 @ 2026-10-04T18:36:00+00:00
+- last local scan: 
+- last mega scan: 146 @ 2026-10-04T18:45:03+00:00
 
 ## 5. Cloud + mirrors
 
@@ -66,9 +66,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 390, pending: 0
+- commits: 400, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20261004_173630 savepoint-20261004_183530 snap-20260930_203248-clean 
+- tags: savepoint-20261004_183530 savepoint-20261004_184420 snap-20260930_203248-clean 
 
 ## 6b. Memory integration (what the AI loads)
 
