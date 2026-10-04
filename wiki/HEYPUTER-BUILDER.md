@@ -137,6 +137,85 @@ That is still a `hi@puter.com` conversation, which is a **user gate**.
    channel, or the audit as a service to them), that is a deliberate outward-contact
    decision reversing the quiet-path stance — theirs to make, not ours.
 
+## WORK LOG — local build, 2026-10-04 (this lab)
+
+Cloned to `/root/devspace/builder/builder`. **HEAD `917c90e`, main branch, 21 MB.**
+
+### Toolchain: Node without touching the system
+
+`zypper install nodejs24` **failed twice, both times killed mid-RPM-transaction by signal
+36** (`libcares2` install aborted, `Abort, retry, ignore? -> a`). Even detached it did not
+complete. A single-file download survives where a multi-package transaction does not, so:
+
+- `node-v24.18.1-linux-arm64.tar.xz` + `node-v22.20.0-linux-arm64.tar.xz` from
+  `cdn.npmmirror.com/binaries/node/` → `/root/toolchain/nodejs` and `/root/toolchain/nodejs22`.
+  **Works: `node -v` prints v24.18.1 / v22.20.0.**
+- `npm config set registry https://registry.npmmirror.com` — `registry.npmjs.org` is blocked
+  from this lab. `npm install` and `npm ci` both succeed: **114 packages in ~17-19 s**.
+- **There is no Ubuntu proot on this device.** `proot-distro` refuses to run nested inside
+  the openSUSE proot ("attempted to run proot-distro in a proot session"), there is no
+  second rootfs under `$PREFIX/var/proot-distro`, and no `node`/`npm` in the Termux prefix.
+
+### The suite is green — and signal 36 masquerades as test failure
+
+First full run reported **PASS=63 FAIL=5**. Every one of those 5 was `rc=164`. **164 =
+128 + 36**, i.e. killed by our signal 36, **not a test failure**. Re-running just those five
+three times: 14 of 15 runs passed, and the single non-pass was again `rc=164`.
+
+Per-file results, each test run individually:
+
+| Node | pass | real failures | killed by signal 36 |
+|---|---|---|---|
+| v24.18.1 | 66 | **0** | 2 |
+| v22.20.0 | 65 | **0** | 3 |
+
+**68 tests, zero real failures on both versions.** Anything reporting failures here must
+check the exit code before believing it.
+
+Consequence worth passing to them: their `npm test` chains 65 scripts with `&&`. At this
+environment's ~1-in-15 per-launch kill rate, the chance of a clean full chain run is
+`(14/15)^65` ≈ **0.1%** — which is exactly what we observed (3 attempts, all `rc=164`, each
+dying partway through with passing output). Individual runs are the only reliable signal
+here. That is an artefact of *our* environment, not their project.
+
+`npx vite build` → **`✓ built in 3.74s`**, `dist/` populated (27 entries).
+`npm ci` → rc=0, 114 packages, **and it did not modify `package-lock.json`**.
+
+### Their MCP tests are the real ones
+
+`scripts/test-mcp.mjs` asserts against the **real SDK**, not mocks — including
+`real SDK initialization, pagination, dispatch and results (JSON)` and the same over SSE,
+plus `auth errors are sanitized and repeated cursors fail closed` and
+`top-level schema unions, which the Claude API rejects, reach the model flattened`.
+
+### Governance
+
+**No `CONTRIBUTING.md`, no `CODE_OF_CONDUCT`, no `SECURITY.md`, no `.github/`** — the
+contribution path is entirely informal and has to be inferred from the README, which
+points at GitHub issues, X, `security@puter.com` and `hi@puter.com`.
+
+## The deliverable: branch `ci/add-github-actions-workflow`
+
+Commit **`617c3ea`**, one file, `.github/workflows/ci.yml` (+57 lines). Nothing pushed.
+
+- `actions/checkout@v7` and `actions/setup-node@v7`. **My first draft used `@v4` and was
+  wrong** — the tags API shows majors 4-7 for both, and `releases/latest` confirms v7 is a
+  stable non-prerelease (checkout v7.0.1 and setup-node v7.0.0, both July 2026). A stale
+  major in a first PR is exactly the kind of thing that costs credibility.
+- Matrix `node: ['22', '24']` on `ubuntu-latest`, `fail-fast: false`. **Both versions were
+  actually run locally** rather than guessed; Vite 6 declares `^18 || ^20 || >=22` and the
+  MCP SDK `>=18`, so 22 and 24 are the two worth guarding. `fail-fast: false` because a
+  version matrix that hides half its results is worse than no matrix.
+- `npm ci`, not `npm install` — installs exactly the lockfile tree and fails if lock and
+  manifest disagree.
+- `npx vite build` rather than `npm run build`, **because `prebuild` is `npm test`** and
+  would run all 65 tests a second time. This is called out in a comment in the file.
+- `permissions: contents: read` (least privilege), `concurrency` cancel-in-progress,
+  `actions/cache` via `setup-node`'s npm cache.
+
+`npm ci` and the build were verified; the workflow itself has **not** been executed because
+that needs GitHub's runners.
+
 ## Verification notes
 
 - `.github/workflows` → HTTP 404 and `.github` → HTTP 404: two independent API calls, both
