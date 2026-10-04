@@ -29,6 +29,29 @@ Android/Termux, which is a small community. Lead with K1–K2.
 
 ## 2. Target list, ordered by expected value
 
+### T0 — `HeyPuter/builder`: add the missing CI (user-nominated 2026-10-04)
+
+Full assessment with evidence: **`wiki/HEYPUTER-BUILDER.md`**. Short version:
+
+- Apache-2.0, 217★, created 2026-09-21, **pushed 1 minute before assessment**.
+- **`.github/` returns HTTP 404 — there is no CI at all**, while `npm test` chains **65**
+  test scripts and `prebuild: npm test` gates every build. So the project enforces its
+  suite locally and cannot enforce it on a PR.
+- **3 open community PRs**, one a real bug fix (#10), none rejected. The door is open.
+- **Their MCP client (`src/mcp/client.mjs`, 331 lines) is genuinely clean.** I read it and
+  found no defect worth claiming, so **no MCP-audit PR against them** — overclaiming here
+  would cost the credibility the audit service depends on.
+- Honest fit: K4/K5 apply (toolchains, CI, offline npm). **K2/K3/K6/K7 do not apply at
+  all.** The `opencode` repo topic is positioning, not an integration point — there are no
+  agent adapter files in the tree.
+- **The real prize is strategic, not technical:** Puter distributes MCP servers, so every
+  app their builder makes can call MCP servers. A relationship there is worth more than one
+  PR — but the first move is still outward contact, which is a **user gate**.
+
+Blocker to check before starting: **this lab has no Node toolchain**, and
+`registry.npmjs.org` is blocked (npmmirror works). Verify we can actually run their suite
+before promising a CI PR.
+
 ### T1 — Land the three open PRs on `chrisjohntapp/suse-mcp` (highest value, already 90% done)
 
 Verified live 2026-10-04 via the GitHub API — all three `state: open`, `mergeable: true`,

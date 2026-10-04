@@ -20,6 +20,7 @@ Read in this order:
 16. wiki/APK-DICTIONARY.md — brail dictionary: 20 on-disk APKs → package/version/intents/components
 17. wiki/REINIT.md — rebuild this lab from a wiped phone, incl. the invariants that cost the most time to learn
 18. wiki/CONTROL-CENTER.md — planned single-app consolidation: one app with the functions now spread across several (not started)
+18a. wiki/HEYPUTER-BUILDER.md — collaboration assessment of HeyPuter/builder: no CI + 65 tests, clean MCP client, strategic MCP-distribution angle
 19. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
 20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
 21. audit.jsonl — every tool call / savepoint, JSONL
