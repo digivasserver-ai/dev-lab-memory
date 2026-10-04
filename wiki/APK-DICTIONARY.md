@@ -843,3 +843,19 @@ and define exactly what each module will call once root exists.
   - `receiver:com.termux.shared.activities.ReportActivity$ReportActivityBroadcastReceiver`
   - `service:com.termux.app.TermuxService`
   - `service:com.termux.app.RunCommandService`
+
+## aShellYou-v7.4.0-fdroid-release.apk / aShellYou-v7.4.0-github-release.apk
+- package: `in.hridayan.ashell` — v7.4.0 (62) — fdroid 11490894 bytes (889 entries) / github 13156722 bytes (1049 entries)
+- housing: on-device ADB shell (WiFi ADB self-pair + Shizuku path + 10 QS tiles). Verified CONNECTED 2026-10-03 via `SelfPairingService`; MainActivity seen live in logcat (`in.hridayan.ashell/.activities.MainActivity`).
+- permissions fdroid (18): android.permission.ACCESS_NETWORK_STATE, android.permission.ACCESS_WIFI_STATE, android.permission.CHANGE_WIFI_MULTICAST_STATE, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE, android.permission.INTERNET, android.permission.MANAGE_EXTERNAL_STORAGE, android.permission.NEARBY_WIFI_DEVICES, android.permission.POST_NOTIFICATIONS, android.permission.QUERY_ALL_PACKAGES, android.permission.READ_EXTERNAL_STORAGE, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.REQUEST_INSTALL_PACKAGES, android.permission.USB_PERMISSION, android.permission.WAKE_LOCK, android.permission.WRITE_EXTERNAL_STORAGE, in.hridayan.ashell.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, moe.shizuku.manager.permission.API_V23
+- github adds (20): + android.permission.USE_BIOMETRIC, android.permission.USE_FINGERPRINT (GMS sign-in activities)
+- intent actions (9): `android.intent.action.BOOT_COMPLETED`, `android.intent.action.MAIN`, `android.intent.action.SEND`, `android.service.quicksettings.action.QS_TILE`, `androidx.profileinstaller.action.BENCHMARK_OPERATION`, `androidx.profileinstaller.action.INSTALL_PROFILE`, `androidx.profileinstaller.action.SAVE_PROFILE`, `androidx.profileinstaller.action.SKIP_FILE`, `androidx.work.diagnostics.REQUEST_DIAGNOSTICS`
+- components fdroid (25) / github (31, + GMS/credentials):
+  - `activity:in.hridayan.ashell.activities.MainActivity`
+  - `activity:in.hridayan.ashell.activities.CrashReportActivity`
+  - `service:in.hridayan.ashell.shell.wifi_adb_shell.service.AdbConnectionService`
+  - `service:in.hridayan.ashell.shell.wifi_adb_shell.service.SelfPairingService`
+  - `service:in.hridayan.ashell.qstiles.service.tiles.Tile01Service` … `Tile10Service` (10 QS tiles)
+  - `provider:rikka.shizuku.ShizukuProvider`
+  - `provider:androidx.core.content.FileProvider`
+- routing: no VIEW handler — launch via `monkey -p in.hridayan.ashell` or `am start -n in.hridayan.ashell/.activities.MainActivity`; shell jobs stay inside the app's own terminal; proot drives it via `android_ctl.sh app in.hridayan.ashell` / playbook `open-ashell.yaml`.

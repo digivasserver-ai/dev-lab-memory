@@ -317,7 +317,7 @@ Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Stack: proot hosts everything. Phone = serpent, proot = speaker. No root needed anywhere.
 - Playbook executor `/root/playbook_run.sh` (list/validate/run/--dry-run) -> `/root/android_ctl.sh`
   (shell commands incl. new `start`/`burst`). Reader on fd 3, adb stdin sealed (stdin-eating bug fixed twice).
-- Playbooks `/root/playbooks/`: device-info, open-url, test-notification, take-screenshot, open-gmail (muscle memory: resolve component once, force-stop first, `am start -n`), icebox-burst.
+- Playbooks `/root/playbooks/`: device-info, open-url, test-notification, take-screenshot, open-gmail, open-ashell (muscle memory: resolve component once, force-stop first, `am start -n`), icebox-burst.
 - Lessons: `monkey` launch fails silently (use resolve-activity + am start -n); burst = single adb session (start+captures together, pulls after); expect SIGINT, retry once, verify not exit codes.
 - HTML side-menu GUI `/root/shell-gui.html` served at `http://127.0.0.1:8399/gui` by `endpoint_sync.py`
   (routes /gui + /tool/<name> whitelisted + /tool/type?s= + ARG_TOOLS ?arg= sanitised). Rem units + light/dark follow phone settings.
