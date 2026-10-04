@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-04T19:57:01+00:00 | host=aarch64 openSUSE Tumbleweed | root=72G/225G (32%)
+Updated: 2026-10-04T20:13:43+00:00 | host=aarch64 openSUSE Tumbleweed | root=72G/225G (32%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -48,7 +48,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | disks | 432 |
 | files | 8860 |
 | sessions | 48 |
-| mega_files | 891024 |
+| mega_files |  |
 
 - last local scan: 148 @ 2026-10-04T19:55:10+00:00
 - last mega scan: 148 @ 2026-10-04T19:55:43+00:00
@@ -66,13 +66,13 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: , pending: 0
+- commits: 411, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261004_183530 savepoint-20261004_184420 snap-20260930_203248-clean 
 
 ## 6b. Memory integration (what the AI loads)
 
-- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 14 on-demand references
+- config: /root/.config/opencode/opencode.jsonc -> instructions: 
 - always-on: MEMORY.md | MASTER_MAP.md | DEV-PAPERS.md | STORAGE_MAP.md | LATEST.md
 - on-demand: consciousness, credentials, dev-papers, github, gitlab, knollage, master-map, mega, memory, playbook, post-tumbleweed, prompt-header, session-index, suse-linux
 - integrity check: /root/memory_sync.sh (memory sync) - verifies every path exists, pushes both mirrors, logs an audit line
