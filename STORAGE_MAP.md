@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-04T12:02:18+00:00 | scan_id=130
+Updated: 2026-10-04T13:02:47+00:00 | scan_id=131
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-04T12:02:18+00:00 | scan_id=130
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 70G | 156G | 31% | /sdcard |
 
-## /sdcard/Download (110 entries)
+## /sdcard/Download (111 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -39,7 +39,7 @@ Updated: 2026-10-04T12:02:18+00:00 | scan_id=130
 - Magisk-v30.7.apk (11613864 bytes, 2026-10-03T01:59:30+00:00)
 - MinkLauncher-OpenSource-1.apk (15655892 bytes, 2026-10-03T16:51:57+00:00)
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (9393 bytes, 2026-10-03T16:31:59+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (9544 bytes, 2026-10-04T13:01:10+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -119,6 +119,7 @@ Updated: 2026-10-04T12:02:18+00:00 | scan_id=130
 - terminal-backup-20261003_231812.tar.gz (17502890 bytes, 2026-10-03T23:18:17+00:00)
 - terminal-backup-20261003_233346.tar.gz (17511284 bytes, 2026-10-03T23:33:51+00:00)
 - terminal-backup-20261003_234138.tar.gz (17521111 bytes, 2026-10-03T23:41:43+00:00)
+- terminal-backup-20261004_130107.tar.gz (18629997 bytes, 2026-10-04T13:02:27+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
@@ -137,7 +138,7 @@ Updated: 2026-10-04T12:02:18+00:00 | scan_id=130
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_130_20261004_120218.md
+- latest terminal_md: /root/sessions/terminal_131_20261004_130247.md
 - subfolder: /root/sessions/
 
 ## Notes
