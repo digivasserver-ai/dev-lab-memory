@@ -11,7 +11,8 @@ Read in this order:
 8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
 9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
 10. PLAYBOOK.md — saved outcomes: implementations, limitations, opportunities/gaps, open defects
-11. GO-TO-MARKET-MCP-AUDIT.md — SOLE FOCUS: revenue plan, milestones, blockers
+11. GO-TO-MARKET-MCP-AUDIT.md — revenue plan (PAUSED 2026-10-04, resumable)
+11a. COMMUNITY-FOCUS.md — **THIS WEEK'S AGENDA: community projects that benefit from our knowledge base; K1–K7 knowledge inventory, T1–T5 targets, user/AI split
 12. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
 13. wiki/ADB-SHELL-CAPABILITIES.md — uid 2000 capability audit
 14. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract

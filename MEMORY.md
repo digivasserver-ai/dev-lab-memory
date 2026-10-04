@@ -16,12 +16,21 @@ Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - **Kotlin/JVM toolchain verified working** (2026-10-03): kotlinc 2.4.20, Java 17.0.20, Gradle 9.8.0, Maven 3.10.0, local m2repo. See "Kotlin/JVM toolchain" section below.
 - **Automation goal** (user directive 2026-10-03): Build a playbook-driven automation system — Termux proot → ADB shell + screen taps → deeplink/app control. Focus on shell, not screen. See "Automation APK / playbook" section below.
 
-## SOLE FOCUS (user directive 2026-10-02)
-- The only agenda item until done: **make money from MCP server audits** (user has no job; wants to test this path end to end).
+## FOCUS (user directive 2026-10-04, revised — was "SOLE FOCUS: MCP revenue")
+- **THIS WEEK: community projects that could benefit from our knowledge base.** Plan, target list, sequencing and user/AI split: **`COMMUNITY-FOCUS.md`** in this repo. Lead with the MCP-audit defect classes (K1) and openSUSE internals (K2) — they are proven and cash-carryable.
+- The MCP-audit revenue path is **PAUSED, not cancelled** for this week only; its state is frozen in `GO-TO-MARKET-MCP-AUDIT.md` (M1+M2 complete and published, M3 prepared with zero outreach, all remaining M3 items are user gates). Resumable.
+- Top target is already 90% done: **3 open PRs on `chrisjohntapp/suse-mcp`** (#1 zypper.conf+RPM macro paths, #2 tool-dispatch signatures, #3 shutil.which). Verified live 2026-10-04 via API — all `open`, `mergeable: true`, 0 comments, `updated_at == created_at`, untouched since 2026-09-30. Unblocking them needs a **user ping** (outward contact is a user gate).
+- Second target, no user gate until submission: **the unfilled OBS packaging gap** — a Tumbleweed-native `mcp-server-suse` package. Named as an unfilled gap in `wiki/OPENSUSE-MCP-LANDSCAPE.md` #2; OBS karma rewards it.
+- **The real knowledge base is not `KNOLLAGE.md`** — that is a narrow auto-probe (host/Termux presence/Google auth/repo head). The transferable knowledge is enumerated as K1–K7 in `COMMUNITY-FOCUS.md` §1, each backed by work actually executed here.
+- Gates that need the user (AI never does these): sending any ping or outward contact, openSUSE/OBS account submission, reversing the 2026-10-01 quiet-path decision by publishing anything user-facing.
+
+## PRIOR FOCUS — MCP-audit revenue (PAUSED 2026-10-04, was sole focus from 2026-10-02)
+- The agenda below was the only agenda item until done: **make money from MCP server audits** (user has no job; wants to test this path end to end).
 - Plan, pricing, milestones, blockers, kill criteria: **GO-TO-MARKET-MCP-AUDIT.md** in this repo. Update its Progress log on every step; do not start side quests.
 - Definition of done: first invoice **paid** (M5 target Nov 30), then a second repeatable sale. All other topics wait.
 - Gates that need the user (AI never does these): legal-entity decision (CIPC business vs individual), Partner Center verification/agreements, pricing choice, outreach sending, invoicing.
 - Marketplace facts verified 2026-10-02: South Africa PayPal payout = Yes ($50 threshold, monthly, ~1 day); listing free; 3% store fee only on Microsoft-processed transactions; professional services sellable via Private Offers; tax profile validates before payout profile.
+- **Why the pause is not a loss of momentum:** M2's published assets are the same proof that makes T1–T2 credible, and M3 had no AI-doable work left.
 
 ## Devspace build log (2026-10-01)
 - Android/Termux/ADB: paired+connected to SM-S721B over Wi-Fi; `adb devices` shows transport `100.76.192.70:45567`; Android 16, SDK 36, Samsung user/release-keys, verified boot green, One UI prop `80500`.

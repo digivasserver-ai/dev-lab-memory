@@ -72,6 +72,7 @@ No plan can promise demand. This plan's job is to put a real offer with real pro
 - **User:** entity/verification decisions, all sign-ups and agreements (the AI never registers or accepts terms on the user's behalf), outreach approval/sending, pricing, invoicing, delivery sign-off.
 
 ## Progress log
+- 2026-10-04: **PAUSED (not cancelled) by user directive — this week's focus is community projects that benefit from our knowledge base, see `COMMUNITY-FOCUS.md`.** Frozen exactly here: M1 complete, M2 complete and published, M3 prepared with **zero outreach sent**. All three remaining M3 items (Partner Center verification, Marketplace publisher enrollment, sending contacts) are user gates, so nothing AI-doable was being dropped. Definition of done (first paid invoice, M5 target Nov 30) stands and is deferred, not abandoned. Note the overlap rather than the loss: the same defect-class knowledge that makes this service credible is what T1–T2 in `COMMUNITY-FOCUS.md` act on, so the two tracks reinforce rather than compete.
 
 - 2026-10-02: plan created; marketplace mechanics verified (ZA PayPal payout = Yes; listing free; 3% transact fee; professional services sellable via Private Offers; tax profile before payout).
 - 2026-10-02: M1 partial — CIPC business entity confirmed by user. Remaining M1: pricing decision, Partner Center verification status check.
