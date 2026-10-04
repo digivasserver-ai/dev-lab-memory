@@ -139,6 +139,15 @@ backgrounds `proot-distro login tumbleweed -- /root/boot_tasks.sh`.
    apps. Exclude any target an automation PoC depends on.
 10. The proot's `/root` is inside the container rootfs and **dies on reinstall**. Anything
     worth keeping goes in Termux home.
+11. **Re-linking wireless debugging leaves TWO adb transports, and every unpinned `adb`
+    call then dies.** After a toggle/relink the old `adb-<serial>._adb-tls-connect._tcp`
+    mDNS entry stays listed next to the fresh `IP:port`, so bare `adb shell` returns
+    `adb: more than one device/emulator` — silently, if the output is piped. Fix:
+    `adb disconnect adb-<serial>._adb-tls-connect._tcp`. Longer scripts should pin
+    `adb -s "$endpoint"` from `/root/adb_endpoint.txt` rather than trust transport count.
+    The relink **also kills the Shizuku hold session** (it lived on the old transport), so
+    a relink means: disconnect stale transport → `shizuku_up.sh` → verify with a real
+    `rish -c id`, never with `ps` (invariant 4 and the `service` caveat both apply).
 
 ## 6. Order of operations after a full wipe
 
