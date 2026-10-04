@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-04T13:02:52+00:00 | host=aarch64 openSUSE Tumbleweed | root=70G/225G (31%)
+Updated: 2026-10-04T13:33:24+00:00 | host=aarch64 openSUSE Tumbleweed | root=70G/225G (31%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 51789824 bytes |
+| storage_map.db | `/root/storage_map.db` | 52289536 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -45,13 +45,13 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | table | rows |
 |---|---|
 | scans | 48 |
-| disks | 432 |
-| files | 6973 |
+| disks |  |
+| files | 7082 |
 | sessions | 48 |
-| mega_files | 794190 |
+| mega_files | 801649 |
 
-- last local scan: 131 @ 2026-10-04T13:02:47+00:00
-- last mega scan: 129 @ 2026-10-04T11:32:17+00:00
+- last local scan: 
+- last mega scan: 131 @ 2026-10-04T13:03:17+00:00
 
 ## 5. Cloud + mirrors
 
@@ -66,7 +66,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 373, pending: 0
+- commits: 379, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261003_234138 savepoint-20261004_130107 snap-20260930_203248-clean 
 
