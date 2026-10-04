@@ -236,6 +236,13 @@ Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Consequences: Kotlin/Android builds are viable here (Gradle + Maven Central via the apache.org hostname + Google Maven + SDK repo). npm must be pointed at npmmirror. The watchdog can false-alarm if hc-ping is unreachable - treat a missing ping as "network", not "lab down".
 - `download.opensuse.org/.../repomd.xml` returns 404 not a timeout = host reachable, wrong path. The zypper failure was a corrupt transfer of one package (file-magic), not connectivity.
 
+## Android APK builds without Gradle (2026-10-04, pending 3 packages)
+- **REINIT guide: wiki/REINIT.md** - rebuild this lab from a wiped phone or recreated proot, including the 10 invariants that cost the most time to learn. Read it first in a new session.
+- Gradle is unnecessary here: Termux ships **native aarch64** `aapt2` (16.0.0.4), `aapt`, `d8` (37.0.0), `apksigner` (37.0.0). `pkg` refuses to run as root from the proot, so **the user** must run `pkg install aapt2 d8 apksigner openjdk-21`.
+- `/root/build_apk.sh <project>` = kotlinc -jvm-target 17 -> d8 --min-api 26 -> aapt2 link -I android.jar -> inject dex -> apksigner, each stage failing loudly (notably: verifies classes.dex exists, and verifies the signature after signing). Generates its own debug keystore.
+- `android.jar` (27.8 MB) came from `platform-36-ext19_r01.zip` (66 MB, dl.google.com) into `…/toolchain/android-platforms/`. The directory inside the zip is `android-36-ext19/`, NOT `android-36/` - a wrong extract pattern silently produced nothing.
+- App source `/root/apksrc/`: a home launcher whose only job is showing live lab state (hc_ping heartbeat, adb endpoint, watcher count, storage, memory) as cards, refreshed every 5s, tap opens Termux at the matching path, long-press opens Settings. Manifest declares LAUNCHER + HOME. Honest limit: as its own uid it cannot read /root, so each probe runs as a subprocess with a 4s bound and only output crosses the boundary; Termux must be installed.
+
 ## One-word commands
 - "shizuku up" -> AI runs /root/shizuku_up.sh (start Shizuku over wireless adb and hold the session so the server survives).
 ## Boot automation via Termux:Boot (2026-10-03)
@@ -245,6 +252,7 @@ Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - `/root/boot_tasks.sh` (inside the proot) waits up to 10 min for an adb transport, runs `/root/shizuku_up.sh`, and restarts `/root/map_storage_loop.sh` if its pidfile is stale. Log `/root/boot.log`.
 - Caveat: after a reboot **Wireless debugging is off by default**, so the adb wait will time out and log that it needs enabling by hand. The script says so rather than failing silently.
 - Discovered while testing: `/tmp/map_storage_loop.pid` had a stale pid (18860) with no process - the 30 min mapper loop had died at some point during the freezes. Restarted (pid 16249) and verified alive with mega mapped 7494 entries, scan_id 112.
+- "build apk" -> AI runs /root/build_apk.sh <project> (kotlinc + d8 + aapt2 + apksigner, no Gradle; needs Termux aapt2/d8/apksigner).
 - "net probe" -> AI runs /root/net_probe.sh (reachable vs blocked destinations; re-probe before trusting any of it).
 - "hc ping" -> AI runs /root/hc_ping.sh (lab health heartbeat to healthchecks.io: mapper/receiver/autoconnect/adb/scan age).
 - "android ctl" -> AI runs /root/android_ctl.sh <cmd> (info/focus/shot/url/app/text/key/tap/swipe/notif/grant/revoke/get/put/shade/home/back/stop). Drive the phone from adb shell, no root.
