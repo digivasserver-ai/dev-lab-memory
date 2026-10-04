@@ -213,8 +213,28 @@ Commit **`617c3ea`**, one file, `.github/workflows/ci.yml` (+57 lines). Nothing 
 - `permissions: contents: read` (least privilege), `concurrency` cancel-in-progress,
   `actions/cache` via `setup-node`'s npm cache.
 
-`npm ci` and the build were verified; the workflow itself has **not** been executed because
-that needs GitHub's runners.
+### CI simulation — the workflow's steps, run locally in order
+
+Replaying exactly what the workflow does, on Node 24.18.1:
+
+| step | result |
+|---|---|
+| `npm ci --no-audit --no-fund` | rc=0, **114 packages in 17 s**, `package-lock.json` **unchanged** |
+| `npx vite build` | rc=0, **`✓ built in 3.77s`**, 5 assets emitted (`index-*.js` 166.92 kB, `_commonjsHelpers` 87.48 kB, `streamableHttp` 32.50 kB, `index-*.css` 130.13 kB) |
+| `node -v` | v24.18.1 |
+
+`npm ci` is the step worth having checked — it is stricter than the `npm install` used
+first, it wipes `node_modules` and installs the lockfile tree exactly, and it fails if lock
+and manifest disagree. It does not disagree here.
+
+One benign npm 11 note, not a failure: `esbuild@0.25.12 (postinstall: node install.js)` is
+reported as an uncovered install script under `allow-scripts`. The build works regardless.
+
+**What is NOT verified:** the workflow file has never been executed, because that needs
+GitHub's runners. The steps are verified; the YAML running them on GitHub's infrastructure
+is not. And no YAML parser exists in this lab (`ModuleNotFoundError: No module named
+'yaml'`), so the file was checked by asserting the expected keys are present and that zero
+stale `@v4` or `corepack` references remain — **structural, not a real parse.**
 
 ## Verification notes
 
