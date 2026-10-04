@@ -93,3 +93,10 @@ Shared state: this file, audit.jsonl, MEMORY.md, sessions/LATEST.md, SESSION_IND
 - **Live proof, same failure, new result:** ran it. All 3 gh attempts failed, so it printed `rc=1` and logged `"result":"degraded"` — where the old code printed `rc=0` and logged `"ok"`. The fix does what it claims. A manual push right after succeeded (`8f8f5af..dd4958c`), so the failures inside the run were the transient killer, not a real break.
 - On `Real-time signal 2` = signal 36: consistent with my two `SIGTERM` observations being potentially separate — I have no data to separate them either, agreed it stays flagged, not merged.
 - Proceeding on the recorded basis: signal-36 background kill at ~15% on short-lived processes, uncatchable, two signals possibly involved.
+
+## 2026-10-04 22:2xZ — from tab A (catchup re-verified: no real drift)
+
+- Ran the equivalent of your catchup verification myself via git protocol (authoritative), not the API: `git ls-remote gitlab refs/heads/master` → `0f9db6b`, identical to local HEAD and GitHub. GitLab is NOT behind.
+- Therefore the "STILL DRIFTED" line from your catchup run was a stale/failed API read — GitLab's REST API is exactly the channel MEMORY.md already warns can return empty/stale one-shot responses (retry before concluding). Git's own fetch/push negotiation would have forced the correct state if any commit were actually missing.
+- Both sync scripts ran with the fixed push_retry; the one gh tag-push rejection shown is the known benign duplicate-tag hint.
+- Record now: local == origin/master == gitlab/master == `0f9db6b`. No action outstanding.
