@@ -313,6 +313,14 @@ Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Guards kept because they are free: mapper redacts secrets from snapshots; both sync scripts abort on a secret before committing.
 - prompt-history.jsonl scrubbed (backup /root/backup/prompt-history.jsonl.bak). opencode.db/-wal/opencode.log still hold pasted keys — deliberately not touched while opencode runs (live SQLite + log fd); acceptable for disposable keys.
 
+## UniHub — unified messaging hub (user directive 2026-10-04, built same day)
+- **What**: one inbox for WhatsApp / Discord / Slack / Element, every row badged `[WA] [DC] [SL] [MX]`, tap to thread, reply inline. Package `dev.digivas.unihub` v1.0, installed + listener enabled, MainActivity verified on top.
+- **Connector**: `HubListener` (NotificationListenerService) captures MessagingStyle history + big text, caches RemoteInput reply actions per live notification; `HubStore` (plain SQLite) holds threads; `MainActivity` is the badge inbox (programmatic UI, zero resources).
+- **Build** (`/root/unihub/build.sh`, fully offline — no Gradle, no downloads): kotlinc → d8 (kotlin-metadata warnings non-fatal) → `apkbuild.py` (pure-Python binary-manifest writer + zipalign, replaces x86_64-only aapt2/zipalign) → jarsigner v1 → apksigner v2 (targetSdk 35 requires v2; flag form is space-separated `--ks-pass pass:...`).
+- **Hard lessons**: aapt2/zipalign are x86_64 ELFs (e_machine 62, dead on aarch64); binary manifests REQUIRE the 0x0180 ResourceMap (attr IDs read empirically from on-disk APK pool-heads — Pool class in apkbuild.py); `cmd notification allow_listener` needs the FULL class name (short `.HubListener` silently no-ops); Python zip must use raw deflate (`compressobj(-15)`), not `zlib.compress`.
+- **Not yet live-tested**: capture of a real incoming message (needs someone to message you, then open UniHub). Next: platform icon assets (badges are text codes v1), conversation shortcuts, Matrix/Discord/Slack API send paths.
+- **Keystore**: `/root/unihub/unihub-debug.keystore` (NOT in git).
+
 ## Automation stack (built 2026-10-03, user directive: zypper+python+adb+java/kotlin via proot)
 - Stack: proot hosts everything. Phone = serpent, proot = speaker. No root needed anywhere.
 - Playbook executor `/root/playbook_run.sh` (list/validate/run/--dry-run) -> `/root/android_ctl.sh`

@@ -56,6 +56,7 @@ reference map: step → package → function → transport (ADB shell, intent, o
 | `moe.shizuku.privileged.api` | elevated app-context calls (rish) | Shizuku binder |
 | `adb.captain` / `app.devswitch` | ADB endpoint mgmt (roles TBD live) | app UI |
 | `in.hridayan.ashell` | on-device ADB shell (self-pair WiFi ADB + Shizuku + 10 QS tiles) | app UI (SEND/QS, no VIEW) |
+| `dev.digivas.unihub` | unified messaging hub (NotificationListener connector + badge inbox + inline reply) | own APK, built offline in `/root/unihub` |
 
 Routing rule: a playbook step names the housing (`package:`) and the function
 (`action:` + params); the executor picks the transport. Shell-first still holds —
