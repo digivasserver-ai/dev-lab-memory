@@ -17,9 +17,11 @@ Read in this order:
 14. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract
 15. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162)
 16. wiki/APK-DICTIONARY.md — brail dictionary: 20 on-disk APKs → package/version/intents/components
-14. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
-15. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
-16. audit.jsonl — every tool call / savepoint, JSONL
+17. wiki/REINIT.md — rebuild this lab from a wiped phone, incl. the invariants that cost the most time to learn
+18. wiki/CONTROL-CENTER.md — planned single-app consolidation: one app with the functions now spread across several (not started)
+19. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
+20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
+21. audit.jsonl — every tool call / savepoint, JSONL
 
 ## Systems
 - Forensics: /root/leak_scan.sh (read-only) + /root/scrub_history.sh (rewrite+push), docs LEAKS.md

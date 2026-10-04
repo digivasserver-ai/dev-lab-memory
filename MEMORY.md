@@ -2,7 +2,10 @@
 
 Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-audit revenue → GO-TO-MARKET-MCP-AUDIT.md
 
-## CURRENT STATE (read this first — 2026-10-03 18:4xZ)
+## CURRENT STATE (read this first — 2026-10-04 18:4xZ)
+- **Relink lesson (2026-10-04, invariant 11 in wiki/REINIT.md):** re-linking wireless debugging leaves TWO adb transports (stale `adb-<serial>._adb-tls-connect._tcp` mDNS + fresh `IP:port`), so every unpinned `adb` call dies with `more than one device/emulator` — silently when piped. Fix: `adb disconnect adb-<serial>._adb-tls-connect._tcp`. The relink **also kills the Shizuku hold session**; recovery is disconnect → `shizuku_up.sh` → verify with a real `rish -c id` (never `ps`, never `service check`).
+- **Control centre direction (user, 2026-10-04):** one app holding the functions currently spread across several, instead of N apps open at once. Note: `wiki/CONTROL-CENTER.md`. Not started. Hard constraint: the consolidated app is still its own uid, so every absorbed capability must route through rish/Shizuku or the `:8399` endpoint — it cannot read `/root`. Closest existing seed is `/root/apksrc/` (card launcher); UniHub is the worked APK-with-a-service precedent.
+- **M3 has no AI-doable work left** (2026-10-04): pricing sign-off, Partner Center verification, outreach sending and Marketplace enrollment are all user gates. M2 assets are built and published. The control-centre direction therefore competes for time the AI has not queued, but the SOLE FOCUS directive stands until the user changes it.
 - Dev lab = one memory repo mirrored to two private remotes: **GitHub** `digivasserver-ai/dev-lab-memory` (remote `origin`) and **GitLab** `digivas.server/dev-lab-memory` (remote `gitlab`). Both auto-pushed every 30min by the loop; `savepoint.sh` pushes with the `savepoint-<ts>` tag.
 - **Mega** is the byte store (1.7G/25G, folder /Tumbleweed-Dev-Lab). **Nutstore is parked** — auth 401 and the client is a tray GUI that cannot start headless (no DISPLAY, no Xvfb). Do not spend time on it.
 - Memory integration wiring: opencode loads 5 instruction files (MEMORY.md, MASTER_MAP.md, DEV-PAPERS.md, live STORAGE_MAP.md, live sessions/LATEST.md) and 14 on-demand references. Keep it that way; `/root/memory_sync.sh` ("memory sync") verifies and repairs it.
