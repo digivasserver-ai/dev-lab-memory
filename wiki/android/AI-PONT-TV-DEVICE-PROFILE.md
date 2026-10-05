@@ -1,4 +1,9 @@
-# Device Profile — AI PONT (Changhong)
+# Secondary Device Profile — AI PONT (Changhong TV)
+
+Lab device, NOT the main device. It was previously committed here as the
+main device profile by mistake; the main device is the SM-S721B.
+Main device profile: `/root/device_profile.md` (live copy, outside this repo).
+Target it with `/root/adb_tv.sh`. Fixed address, so no resolver needed.
 
 ## Basics
 - Model: AI PONT

@@ -22,6 +22,7 @@ Read in this order:
 18. wiki/CONTROL-CENTER.md — planned single-app consolidation: one app with the functions now spread across several (not started)
 18a. wiki/HEYPUTER-BUILDER.md — collaboration assessment of HeyPuter/builder: no CI + 65 tests, clean MCP client, strategic MCP-distribution angle
 19. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
+19a. wiki/android/AI-PONT-TV-DEVICE-PROFILE.md — secondary lab device (Changhong TV), NOT main. Main = SM-S721B, live profile at /root/device_profile.md, target /root/adb_main.sh
 20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
 21. audit.jsonl — every tool call / savepoint, JSONL
 
