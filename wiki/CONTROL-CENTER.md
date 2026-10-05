@@ -12,12 +12,12 @@ separate surfaces:
 
 | source | what it already does | where |
 |---|---|---|
-| `android_ctl.sh` | shell drive of the phone: `info focus shot url app text key tap swipe notif grant revoke get put putf shade home back stop burst start` | `/root/android_ctl.sh` |
-| `playbook_run.sh` + `/root/playbooks/` | YAML/JSON playbook executor → `android_ctl.sh`; list/validate/run/--dry-run | `/root/playbook_run.sh` |
+| `android_ctl.sh` | shell drive of the phone: `info focus shot url app text key tap swipe notif grant revoke get put putf shade home back stop burst start`. Targets `$ADB` = the SM-S721B by default | `/root/android_ctl.sh` |
+| `playbook_run.sh` + `/root/playbooks/` | YAML/JSON playbook executor → `android_ctl.sh`; list/validate/run/--dry-run. Same `$ADB` targeting | `/root/playbook_run.sh` |
 | `shell-gui.html` | **already a control panel** — web UI with rem units, light/dark, whitelisted tool routes | served at `http://127.0.0.1:8399/gui` by `endpoint_sync.py` |
 | `apksrc` launcher | already renders live lab state as cards (5s poll), tap→Termux, long-press→Settings | `/root/apksrc/` |
 | UniHub `dev.digivas.unihub` | unified messaging inbox, NotificationListener-based, per-row channel badges | `/root/unihub/` |
-| `hc_ping.sh` | real-state heartbeat: mapper/receiver/autoconnect/adb/scan-age | `/root/hc_ping.sh` |
+| `hc_ping.sh` | real-state heartbeat: mapper/receiver/autoconnect/adb/scan-age (adb check pins the SM-S721B via `/root/adb_main.sh --target`, since bare `adb get-state` also passes on the TV) | `/root/hc_ping.sh` |
 | `screen_buffer.sh` / `screen_record.sh` | constant timestamped captures, 5 GB ring, pull on demand | `/root/` |
 | `wiki/APK-DICTIONARY.md` | 20 on-disk APKs already parsed to package/version/intents/components | via `/root/axml.py` |
 
@@ -56,8 +56,10 @@ The consolidated app is still **its own uid**. It cannot read `/root`, and it ca
    `REINIT.md` §5.11). Cost: needs Termux + Shizuku alive + a relink recovery step.
 2. **`endpoint_sync.py` on `:8399`** — the proot serves state and takes commands over HTTP.
    The app is a client. This is the cleanest route and needs no root, but it dies if the
-   proot is not running, and cleartext HTTP from the phone has never been verified over
-   Tailscale (`MEMORY.md`: 100.76.192.70:8399 did not answer).
+   proot is not running. **Update 2026-10-05: the cleartext-HTTP worry is partly answered —
+   `http://100.76.192.70:8399/` returned HTTP 200 in ~10ms from the proot over Tailscale.**
+   The remaining untested part is an *app on the phone* fetching that URL; if the app
+   blocks cleartext it will need HTTPS.
 
 Every capability absorbed into the app inherits this. It is the thing to design against, and
 it is why "one app" is a routing decision before it is a UI decision.

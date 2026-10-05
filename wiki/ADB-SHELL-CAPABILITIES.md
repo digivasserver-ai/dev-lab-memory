@@ -65,6 +65,11 @@ that restriction is enabled. Treat non-SDK access as version-fragile and re-test
 `/root/android_ctl.sh` wraps the set below. Every line marked verified was executed against
 `SM-S721B` on 2026-10-03 with real output, from uid 2000, no root anywhere.
 
+All results below are the **SM-S721B**. The script follows `$ADB`, which since
+2026-10-05 defaults to `/root/adb_main.sh` (the phone). Run it against the AI
+PONT TV with `export ADB=/root/adb_tv.sh` — expect different display metrics
+(3840x2160 @320, override 1920x1080) and a 32-bit userland.
+
 | what | command | verified result |
 |---|---|---|
 | screen size / density | `wm size`, `wm density` | `Physical size: 1080x2340`, `Physical density: 450` |

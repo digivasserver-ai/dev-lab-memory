@@ -3,7 +3,11 @@
 Lab device, NOT the main device. It was previously committed here as the
 main device profile by mistake; the main device is the SM-S721B.
 Main device profile: `/root/device_profile.md` (live copy, outside this repo).
-Target it with `/root/adb_tv.sh`. Fixed address, so no resolver needed.
+Target the TV with `/root/adb_tv.sh` (`$ADB_TV`). Fixed address, no resolver
+needed. To aim the usual tools here, `export ADB=/root/adb_tv.sh`.
+
+Probed 2026-10-05. Anything in "System" below is a count captured at that
+moment and will drift.
 
 ## Basics
 - Model: AI PONT
@@ -48,12 +52,29 @@ Target it with `/root/adb_tv.sh`. Fixed address, so no resolver needed.
 
 ## System
 - User 3rd-party apps: 9
-- Total packages (f -f count): large
+- Total packages: not counted here (the "large" note in the original was a
+  placeholder, not a measurement — do not read it as a fact)
 - Permissions groups: 1346
 - Features: 59
 - Services: 232
 - Running processes: 461
 - Settings: secure 116, system 38, global 389
+
+## Not to be confused with the phone
+The phone (SM-S721B) has 653 packages / 174 user 3rd-party, 10 cores, ~7.1 GiB
+RAM, 224G `/data` at 33%, 1080x2340 @450dpi, arm64-v8a, Android 16. This TV is
+4 cores, ~1.8G RAM, 4.0G `/data` at 69%, 3840x2160 @320dpi, armv8l, Android 14.
+
+## Provenance of the mistakes this page records
+1. The TV profile was written to `/root/device_profile.md` and
+   `/root/DEV-LAB-NOTES.md`, and `$ADB` was pointed at `192.168.1.12:5555` in
+   both `/root/adb_env.sh` and `/root/.config/profile.d/adb.sh`, so
+   `android_ctl.sh` / `playbook_run.sh` drove the TV while this page was
+   committed as "the device profile".
+2. `hc_ping.sh` used bare `adb get-state`, which passes on ANY connected device,
+   so a live TV would report the lab healthy even with the phone gone.
+3. `.bashrc` read `ANDROID_SERIAL` from `/root/adb_endpoint.txt`, which is stale
+   after any wireless-debugging restart because the port rotates.
 
 ## Build
 - Build ID: UKNV.260504.001

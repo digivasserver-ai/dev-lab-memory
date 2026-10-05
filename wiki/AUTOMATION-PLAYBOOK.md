@@ -216,7 +216,11 @@ steps:
 - `/root/android_ctl.sh` — all shell commands via ADB
 - `/root/playbook_run.sh` — playbook executor (list/validate/run/--dry-run), verified live
 - `/root/playbooks/*.yaml` — 4 example playbooks, all validated, 3 executed live
-- ADB connected to SM-S721B (Android 16, no root)
+- ADB connected to SM-S721B (Android 16, no root), reached via
+  `/root/adb_main.sh`. Both tools above read `${ADB:-adb}`, so they follow the
+  shell's `$ADB`: the phone by default, the AI PONT TV only if you
+  `export ADB=/root/adb_tv.sh`. Verified 2026-10-05 — previously `$ADB` was
+  pinned to the TV and these two tools silently drove the wrong device.
 - Kotlin/JVM toolchain (kotlinc 2.4.20, Gradle 9.8.0)
 - Screencap + pull works
 - `am start -a VIEW` opens URLs

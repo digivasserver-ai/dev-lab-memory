@@ -41,7 +41,9 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | what | evidence | status |
 |---|---|---|
 | android_ctl.sh — full shell command toolkit | `/root/android_ctl.sh` (url, app, text, tap, swipe, notif, grant/revoke, get/put, shot, info, focus) | VERIFIED 2026-10-03 |
-| ADB connected to SM-S721B | `adb devices` → device | VERIFIED 2026-10-03 |
+| ADB connected to SM-S721B | `/root/adb_main.sh get-state` → device | VERIFIED 2026-10-05 |
+| Main-device target survives port rotation | `adb disconnect` the phone, then `/root/adb_main.sh --target` | VERIFIED 2026-10-05, reconnected in 0.37s |
+| Two ADB devices kept apart by product string | `/root/adb_main.sh` (r12s) vs `/root/adb_tv.sh` (DVB99OB) | VERIFIED 2026-10-05 |
 | Screencap + pull works | `adb shell screencap -p` + `adb pull` | VERIFIED 2026-10-03 |
 | `am start -a VIEW` opens URLs | `android_ctl.sh url <url>` | VERIFIED 2026-10-03 |
 | `cmd notification post` works | `android_ctl.sh notif <title>|<body>` | VERIFIED 2026-10-03 |
@@ -59,6 +61,7 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 |---|---|---|
 | Endpoint auto-reconnect (webhook + watcher) | `/root/endpoint_sync.py` + `/root/autoconnect.sh` | VERIFIED 2026-10-03 |
 | Healthchecks.io watchdog | `/root/hc_ping.sh` + `/root/hc_loop.sh` | VERIFIED 2026-10-03 |
+| Watchdog detects a *missing main device* | `hc_ping.sh verify` with only the TV on adb | VERIFIED 2026-10-05 — bare `adb get-state` would have passed; the check now uses `adb_main.sh --target` |
 | Boot automation (Termux:Boot) | `/root/boot_tasks.sh` + `00-wakelock` + `10-devlab` | VERIFIED 2026-10-03 |
 | Network reachability probe | `/root/net_probe.sh` | VERIFIED 2026-10-03 |
 | Shell capability audit | `/root/shell_caps.sh` → `wiki/ADB-SHELL-CAPABILITIES.md` | VERIFIED 2026-10-03 |
