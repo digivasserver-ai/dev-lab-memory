@@ -11,6 +11,13 @@ memory layer mirrored to GitHub and GitLab. It drives the phone over wireless ad
 Shizuku for shell-uid app automation, and builds JVM/Android artefacts from a **local
 Maven repository** so builds work without depending on upstream.
 
+**Two devices are on ADB here, and telling them apart is a standing hazard.** The
+**main device** is the SM-S721B (`product:r12s`, serial R5CY63RDARF) — it hosts the
+proot and is the default target for every tool. The **AI PONT TV** (`product:DVB99OB`,
+serial G99GLO0CHOD00138042, fixed `192.168.1.12:5555`) is a secondary lab device for
+sideload/display testing. See invariants 11–14; in short, never pick a target by bare
+serial or by "any device present".
+
 ## 0. Preconditions on the phone
 
 | need | how it was satisfied |
@@ -106,7 +113,7 @@ App sources: `/root/apksrc/` (`MainActivity.kt`, `LabState.kt`, `AndroidManifest
 | `/root/shizuku_up.sh` | start Shizuku over adb **and hold the session** |
 | `/root/endpoint_sync.py` | HTTP receiver on `:8399` for the phone's adb-endpoint webhook |
 | `/root/autoconnect.sh` | 60s watcher: new endpoint → `adb connect` → `shizuku_up.sh` |
-| `/root/hc_ping.sh` | real-state heartbeat to healthchecks.io |
+| `/root/hc_ping.sh` | real-state heartbeat to healthchecks.io. Its adb check is `adb_main.sh --target`, so the TV alone cannot make a missing phone look healthy |
 | `/root/hc_loop.sh` | runs the heartbeat every 300s |
 | `/root/map_storage_loop.sh` | the 30-minute scan + push to both mirrors |
 | `/root/android_ctl.sh` | drive the phone from the shell (`info`, `shot`, `tap`, `notif`, …) |
