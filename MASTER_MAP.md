@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-05T01:00:36+00:00 | host=aarch64 openSUSE Tumbleweed | root=73G/225G (33%)
+Updated: 2026-10-05T16:46:22+00:00 | host=aarch64 openSUSE Tumbleweed | root=74G/225G (33%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -10,7 +10,7 @@ Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. 
 
 ## 2. Data flow
 ```
-map_storage_loop.sh (30min, pid 23305, pidfile /tmp/map_storage_loop.pid)
+map_storage_loop.sh (30min, pid 15957, pidfile /tmp/map_storage_loop.pid)
   |-- map_storage.sh   -> df/ps/who/history -> storage_map.db -> STORAGE_MAP.md + sessions/terminal_<scan>.md
   |-- map_mega.py      -> Mega tree        -> storage_map.db:mega_files
   |-- master_map.sh    -> this page
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 58843136 bytes |
+| storage_map.db | `/root/storage_map.db` | 59359232 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,12 +46,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 9234 |
+| files | 9498 |
 | sessions | 48 |
-| mega_files | 898469 |
+| mega_files | 905914 |
 
-- last local scan: 151 @ 2026-10-05T01:00:32+00:00
-- last mega scan: 149 @ 2026-10-04T20:44:49+00:00
+- last local scan: 153 @ 2026-10-05T16:46:17+00:00
+- last mega scan: 152 @ 2026-10-05T01:02:42+00:00
 
 ## 5. Cloud + mirrors
 
@@ -66,7 +66,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> no upstream
-- commits: 487, pending: 0
+- commits: 489, pending: 0
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261004_183530 savepoint-20261004_184420 snap-20260930_203248-clean 
 
