@@ -21,8 +21,11 @@ Maven repository** so builds work without depending on upstream.
 | Shizuku | started by `/root/shizuku_up.sh`, **not** the app's one-shot script |
 | rish | `/data/data/com.termux/files/usr/bin/rish`, `RISH_APPLICATION_ID=com.termux`, dex mode `400` |
 
-Keep at most one adb transport. Two entries make every `adb shell` fail with
-`more than one device/emulator`.
+Keep at most one adb transport *per device*. Two entries for the same phone make
+every `adb shell` fail with `more than one device/emulator`. Note that the lab also
+has a second, unrelated device on ADB (AI PONT TV, `product:DVB99OB`) which is
+legitimate and stays connected — so transport count alone is not a health signal.
+Use `/root/adb_main.sh` (phone, `product:r12s`) and `/root/adb_tv.sh` (TV).
 
 ## 1. JVM toolchain
 
@@ -97,6 +100,9 @@ App sources: `/root/apksrc/` (`MainActivity.kt`, `LabState.kt`, `AndroidManifest
 
 | script | purpose |
 |---|---|
+| `/root/adb_main.sh` | resolve + run adb against the SM-S721B (main device). Handles the rotating port and the mDNS transport name. Also `--target` to print the transport |
+| `/root/adb_tv.sh` | run adb against the AI PONT TV, a secondary lab device (sideload/display testing) |
+| `/root/adb_env.sh` | sets `$ADB` (main) and `$ADB_TV`; sourced by `.bashrc` and `.config/profile.d/adb.sh` |
 | `/root/shizuku_up.sh` | start Shizuku over adb **and hold the session** |
 | `/root/endpoint_sync.py` | HTTP receiver on `:8399` for the phone's adb-endpoint webhook |
 | `/root/autoconnect.sh` | 60s watcher: new endpoint → `adb connect` → `shizuku_up.sh` |
@@ -148,6 +154,29 @@ backgrounds `proot-distro login tumbleweed -- /root/boot_tasks.sh`.
     The relink **also kills the Shizuku hold session** (it lived on the old transport), so
     a relink means: disconnect stale transport → `shizuku_up.sh` → verify with a real
     `rish -c id`, never with `ps` (invariant 4 and the `service` caveat both apply).
+12. **The wireless-debugging port ROTATES, and the serial does not resolve.** The same
+    re-link that leaves two transports also hands out a new `IP:port` each time — observed
+    `38593 → 44207 → 38459` within one session — so any pinned address from an earlier
+    session is dead, and `/root/adb_endpoint.txt` goes stale with it. And
+    `adb -s R5CY63RDARF` fails outright (`device not found`), because the phone is exposed
+    under its **mDNS transport name**, not `ro.serialno`. So neither a remembered address
+    nor the serial works. Pin by **product string** instead: `product:r12s` = SM-S721B
+    (main), `product:DVB99OB` = AI PONT TV (secondary). `/root/adb_main.sh` does this —
+    connected transport, then mDNS, then the posted endpoint — and is the default `$ADB`.
+13. **With a second device on ADB, "any device" and "the serial" are both unsafe ways to
+    pick a target.** This caused the 2026-10-05 mix-up: `$ADB` was set to the TV
+    (`192.168.1.12:5555`), and because `android_ctl.sh` / `playbook_run.sh` read
+    `${ADB:-adb}`, the entire toolchain silently drove the wrong device while the profile
+    docs described the TV as "the device". Two rules: health checks must verify the main
+    device explicitly (`/root/adb_main.sh --target`, **not** bare `adb get-state`, which
+    passes on any device including the TV), and any second device needs its own named
+    target (`/root/adb_tv.sh` here) that is never the default.
+14. **The proot cannot run `tailscaled`.** Tailscale is carried by the phone's Termux
+    (`tun0` = 100.76.192.70/32) and the proot merely uses that address. Starting
+    tailscaled inside the proot fails at `tstun.New("tailscale0")` with permission denied,
+    and `modprobe tun` reports the module is missing for kernel 6.17.0-PRoot-Distro —
+    there is no TUN device to create. So `tailscale up` has to be done in a real Termux
+    session. Verified reachable from the proot anyway: `http://100.76.192.70:8399/` → 200.
 
 ## 6. Order of operations after a full wipe
 

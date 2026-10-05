@@ -23,20 +23,27 @@ Target it with `/root/adb_tv.sh`. Fixed address, so no resolver needed.
 - /system: 655M (100%), /vendor: 222M (100%)
 
 ## ADB
-- Address: 192.168.1.12:5555 (connected)
+- Address: 192.168.1.12:5555 (fixed, connected)
 - ADB enabled: 1
+- UID 2000(shell), not root. No `su`.
+- Product string: DVB99OB (so `adb devices -l` shows `product:DVB99OB`)
 
 ## Apps (3rd party, user)
 - 9 user apps: Anydesk, Betapix Pluginstream TV, WebView Dev, aShellYou (in.hridayan.ashell), TCL Browser, VLC, Google Videos, WADB, File Manager
 
 ## Notes
 - mCurrentFocus observed: Launcher/Browser/aShell depending on state
-- ADB wired via adb_env.sh ($ADB), android_ctl.sh/playbook_run.sh patched
+- ADB is reached via `/root/adb_tv.sh` (`$ADB_TV`). The TV was previously the
+  default `$ADB` target, which sent `android_ctl.sh` / `playbook_run.sh` here
+  instead of the phone; those tools now default to the SM-S721B.
+- To drive the TV with the usual tools, opt in per shell:
+  `export ADB=/root/adb_tv.sh`
+- `android_ctl.sh info` on this device reports 3840x2160 native, overridden to
+  1920x1080, density 320, AC + USB powered.
+- 32-bit userland (armv8l): arm64-only tooling will not run here.
 
 ## Security/Root
-- UID/GID: shell (2000), not root
 - Root: su not available; boot verified green; flash locked? (value empty)
-- Verified boot state: green
 - Build tags: release-keys
 
 ## System
