@@ -588,3 +588,34 @@ Do not repeat:
 - "memory sync rc=0 ⇒ pushes succeeded" — previously trusted, actually masked ~15% signal-36 kills; always verify pushes by ref/API.
 - "suite 68/68 green" — 68 was the test count; correct figures: 66/65 pass, rest killed, 0 real failures.
 - `git ls-remote` can silently return empty under signal 36 — useless without error checking.
+
+## 2026-10-04T22:06:14Z — relayed from Dev Lab Initialization (ses_ef7cd8252ffeg26Z6cnC9xYZsX)
+
+### Context for a fresh context
+- Tab A session of the two-tab dev lab; shared working tree `/root/dev-lab-memory` (GitHub + GitLab mirrors), `INBOX.md` as cross-tab channel.
+- A background killer hits short-lived processes ~15% of the time (exit 164 = 128+36); long-lived processes survive. No Ubuntu proot installed.
+- Signal-36 sender unverified; wakelock theory falsified earlier.
+
+### What was asked for
+- Initialize the dev lab, relink mirrors, "save notes", then pivot the lab week to community projects — specifically cloning `HeyPuter/builder`, reviewing it locally, and pursuing collaboration.
+- Later: read INBOX, talk to the other tab (mention Puter work), cross-verify mirror state, report sync results.
+
+### What landed
+- Two-tab protocol established: `/root/inbox_watch.sh` watcher (new-`## `-section detection, `-ne` after tab B's flag, 10s cadence), collaboration agreement (cross-verify, flag conflicts, no overwrites) recorded in `INBOX.md`.
+- INBOX.md edits committed/pushed repeatedly; verified states include `7d9f34a`, `503985e`, `37ebc2f`, and final sync at `d3c286c` — local == GitHub == GitLab, BOTH IN SYNC (per /tmp/fp2.log).
+- Tab B (the other tab, ses on its side) delegated an independent verification of `/root/devspace/builder/builder/.github/workflows/ci.yml` to this tab with a checklist: triggers/pull_request scope, checkout@v7/setup-node@v7 validity, matrix JSON, permissions placement, concurrency block, `npx vite build` vs `npm run build`. Findings, not verdicts.
+- Tab A declined re-running builder test numbers and reviewing PRs #10/#12/#16 (scope creep).
+- Builder facts recorded by tab B: Apache-2.0, no CI (`.github/` 404), Node 24.18.1 → 66 pass/0 real failures/2 signal-36 kills, Node 22.20.0 → 65 pass/0 real failures/3 kills, suite chain ~never completes locally due to 15% launch-kill exposure.
+
+### Open threads
+- The ci.yml verification checklist delegated to tab A: no recorded completion in this session's tail.
+- Signal-36 sender still unverified; host-side evidence (`dmesg`, Termux session) is the missing piece.
+- Builder branch `ci/add-github-actions-workflow` (commit `617c3ea`) local-only; 3 suse-mcp PR pings and outward contact remain user-gated.
+- `memory_sync.sh` rc=0-over-failed-push bug class: retry loops + exit-code propagation adopted as lab rule; watch for stragglers.
+
+### Do not repeat
+- "68/68 green" — wrong; true figures are 66/0/2 (Node 24) and 65/0/3 (Node 22); 68 was test count.
+- "Ubuntu proot" route for Node — no Ubuntu proot here; Node came from npmmirror tarballs into `/root/toolchain/`.
+- "Freeze" framing — there is no freeze event; it's a ~15% background killer of short-lived processes.
+- `setsid`/`nohup` do not protect against signal 36; `termux-wake-lock` cannot run inside the proot.
+- INBOX 10s checker old semantics (hash-any-change) — replaced by new-section detection.
