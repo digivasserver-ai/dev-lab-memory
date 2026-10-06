@@ -793,3 +793,31 @@ Do not repeat:
 - Marketplace "partner account" path = Microsoft Partner Center publisher enrollment; needs the CIPC entity (confirmed) — it is the verified route, individual unregistered publishing is not.
 - No Ubuntu proot / no npm registry direct access; do not propose those routes as present.
 - "can we make it adaptable to c on microsoft platphorm" was interpreted as pricing adaptable per deal — user accepted that reading implicitly by moving on.
+
+## 2026-10-06T14:45:17Z — relayed from Greeting (ses_f0670bbbbffexUjqixk1paCvbG)
+
+Context for a fresh context:
+- 92 user turns starting 2026-10-01; lab had no /root/devspace yet at session start, opencode.db-backed session store, proot on Termux (Android S24), mirrors pushing via github_sync.sh / gitlab_sync.sh.
+- Known background killer: signal 36 / rc=164 truncating short-lived processes.
+
+What was asked for:
+- Audit AI behaviour, understand devspace + "knollage memory insert" (the old Re-Inseption request), then build a dev space for Android/Termux/ADB/Google/Samsung/Tailscale research and a reusable PROMPT-HEADER reference; late turns pivoted to prompt-cache security and a savepoint.
+
+What landed:
+- Created /root/devspace/ tree (notes/, findings/, scripts/, data/, reports/, tests/, tmp/, archive/, STATUS.md); entry `/root/devspace/scripts/knollage.sh` -> `/root/devspace/reports/KNOLLAGE.md`, rerun verified.
+- Installed android-tools 37.0.0-2.2 via zypper; `adb devices` daemon up, no device attached at probe time.
+- /root/devspace/consciousness/ created with README.md, INTEGRATION-CHECK.md, PROMPT-HEADER.md; `prompt-header` wired as on-demand reference in /root/.config/opencode/opencode.jsonc (~line 63).
+- `knollage_infra` table added to /root/storage_map.db, 10 rows (ADB device, Tailscale node, Google/devspace, Python workspace, Docker, Cloudflare, Hugging Face, Notion, Slack).
+- MEMORY.md gained a `Devspace build log (2026-10-01)` section; KNOLLAGE.md refreshed.
+- Tailscale Android app present as com.tailscale.ipn v1.102.4; peer DNS digivas-2.tail83bbdc.ts.net, 100.76.192.70; local tailscaled stopped, ping blocked.
+- Final savepoint: tag savepoint-20261002_080751 at 57e5a10 pushed to GitHub+GitLab; tarball /sdcard/Download/terminal-backup-20261002_080751.tar.gz (13M).
+
+Open threads:
+- User pasted live-looking tokens (Tailscale, Cloudflare) in chat; told to treat as private, no file recorded here, and the secrets themselves are deliberately not restated.
+- adb pairing / daemon dropped issues mid-session; Gmail GCP authorization doc pasted but never integrated between layers; user's "unzip the whole boat" extraction never done.
+- Prompt-cache/"hot cache" security analysis stayed conversational; no scope or bounty target was ever fixed in writing.
+
+Do not repeat:
+- The "knollage memory insert" was the old Re-Inseption ask whose cached transcript shows it never completed (empty write); the live knollage.sh probe supersedes it.
+- "Cached data speed and loops" refers to OpenCode prompt caching, not GitHub/GitLab needing cache; don't chase that as an infra requirement.
+- Don't re-litigate whether devspace existed at session start — it was built inside this session.
