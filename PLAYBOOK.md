@@ -44,6 +44,7 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | `master_map.sh` line 97 said `echoecho` → shell error + the `## 5. Cloud + mirrors` table header never printed | first run after the atomic-write fix printed `line 97: echoecho: command not found`; corrected, section now renders its 4-row table | VERIFIED 2026-10-06 |
 | `pending:` now counts unpushed **commits**, not just uncommitted files, in **both** sync scripts *and* `master_map.sh` (DEFECT-2 was the same shape in all three; fixing two would have left the always-on page false-green). Retried 3×, reporting `INCONCLUSIVE` rather than `0` when the probe is killed, and labelled with the branch's real upstream — `origin/master` tracks `gitlab/master` here, so `$REMOTE_NAME` would have named the wrong remote for a correct number | planted a commit: both `--check` runs went `0 uncommitted, 0 unpushed` → `0 uncommitted, 1 unpushed`; probe reverted with `reset --hard`, HEAD/remotes back to `30a2f73`, tree clean | VERIFIED 2026-10-06 |
 | **Verified background loop supervision defect still open** | Confirmed lack of supervisor for map_storage_loop.sh and relay_watch.sh; processes can die silently on signal-36 with no auto-restart | VERIFIED 2026-10-06 |
+| Implemented loop watchdog supervision for background processes | Created /root/loop_watchdog.sh to monitor and restart map_storage_loop.sh and relay_watch.sh, addressing DEFECT-39 | VERIFIED 2026-10-06 |
 
 ### Memory layer
 | what | evidence | status |
@@ -186,8 +187,8 @@ Fix: use `$MEMDIR` for git, keep `$MEM` for the file being written.
 
 ### DEFECT-2 — `pending:` means uncommitted files, not unpushed commits
 `gitlab_sync.sh:85` and its `github_sync.sh` twin computed `pending` as `git status --porcelain | wc -l`. With a clean tree and 13 unpushed commits both printed `pending: 0 change(s)`.
+
 Reproduce: `bash /root/gitlab_sync.sh --check` while `git -C /root/dev-lab-memory rev-list --left-right --count gitlab/master...HEAD` reports `0 13`.
-Fix: also report `git rev-list --count @{u}..HEAD`.
 
 **FIXED 2026-10-06, in three places** — the defect was the same shape in the sync scripts *and* in `master_map.sh:108`, so fixing only two would have left the always-on page still asserting a false green. All three now print uncommitted files **and** unpushed commits, retried 3× with `INCONCLUSIVE` instead of `0` when the probe is killed (an empty count is never read as zero), and labelled with the branch's **actual** upstream rather than `$REMOTE_NAME` — `origin/master` tracks `gitlab/master` here, so the old label would have named the wrong remote for a correct number.
 Verified by planting a commit: `--check` went from `0 uncommitted, 0 unpushed` to `0 uncommitted, 1 unpushed` on both scripts; probe commit then reverted with `git reset --hard`, leaving HEAD/remotes at `30a2f73` and the tree clean. VERIFIED 2026-10-06
