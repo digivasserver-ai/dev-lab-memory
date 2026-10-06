@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-06T22:18:54+00:00 | scan_id=210
+Updated: 2026-10-06T22:51:41+00:00 | scan_id=211
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 77G | 148G | 35% | / |
+| /dev/block/dm-63 | 225G | 80G | 145G | 36% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-06T22:18:54+00:00 | scan_id=210
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 77G | 148G | 35% | /sdcard |
+| /storage/emulated/0 | 225G | 80G | 145G | 36% | /sdcard |
 
-## /sdcard/Download (128 entries)
+## /sdcard/Download (131 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -32,6 +32,7 @@ Updated: 2026-10-06T22:18:54+00:00 | scan_id=210
 - Digivas Software branding asset set.zip (14402949 bytes, 2026-10-01T16:26:43+00:00)
 - F-Droid.apk (12426276 bytes, 2026-09-28T07:24:53+00:00)
 - F-Droid.apk.UNKNOWN-20MB (20142067 bytes, 2026-09-27T08:31:28+00:00)
+- Leonardo.Ai App - Generate AI Images, Videos & Designs.mht (3374827 bytes, 2026-10-06T22:24:10+00:00)
 - Let J Van Der Schyff vs Easybet f (1).pdf (406484 bytes, 2026-09-18T21:02:13+00:00)
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
@@ -69,6 +70,8 @@ Updated: 2026-10-06T22:18:54+00:00 | scan_id=210
 - devlab-backup-pre-reset.tar.gz (1818587 bytes, 2026-10-04T18:40:40+00:00)
 - devlab-backup-savepoint-20261006_131219.tar.gz (4078577 bytes, 2026-10-06T13:13:47+00:00)
 - fr.xgouchet.packageexplorer_19.apk (5013418 bytes, 2026-09-15T22:34:51+00:00)
+- gemini-2.5-flash-image_Insert_your_photo_here_A_digital_illustration_in_a_semi-realistic_vibrant_2D_art-0.jpg (331128 bytes, 2026-10-06T22:22:19+00:00)
+- gemini-2.5-flash-image_Insert_your_photo_here_A_professional_corporate_stock_photo._A_young_man_with_da-0.jpg (169246 bytes, 2026-10-06T22:25:46+00:00)
 - getadhosts.bat (1224 bytes, 2026-10-03T20:42:37+00:00)
 - github-recovery-codes.txt (206 bytes, 2026-09-25T13:16:51+00:00)
 - images (1).jpeg (21539 bytes, 2026-10-06T22:13:43+00:00)
@@ -155,7 +158,7 @@ Updated: 2026-10-06T22:18:54+00:00 | scan_id=210
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_210_20261006_221854.md
+- latest terminal_md: /root/sessions/terminal_211_20261006_225141.md
 - subfolder: /root/sessions/
 
 ## Notes

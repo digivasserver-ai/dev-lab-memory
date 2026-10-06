@@ -962,3 +962,154 @@ Do not repeat:
 - Do not try to "expedite" GitHub Sponsors approval — staff-only, no user action.
 - Do not rely on `bounty_watch.py` output without trust filtering; GitHub has no escrow signal in its issue labels.
 - Do not assume the classic bounty economy is intact — agent-generated submissions caused freezes in Oct 2026.
+
+## 2026-10-06T22:45:26Z — relayed from UpgradeAll repository review (ses_eed0c9a12ffeJPiIJA1Ndii26K)
+
+**Context for a fresh context**
+- Session started from a bare URL (https://github.com/DUpdateSystem/UpgradeAll); then ran `/root/devlab_init.sh` and read DEV-PAPERS/PLAYBOOK/MEMORY/MASTER_MAP. Init reported both loops started plus fresh scan and master map (per assistant summary; not re-checked).
+- Model for the work was nvidia/nemotron-3-ultra-550b-a55b. Shell was root in the proot; Termux `pkg` does not run there, but the Termux toolchain under /data/data/com.termux/files/home/toolchain is reachable.
+
+**What was asked for**
+- Judge whether UpgradeAll is a good contribution target, clone it, find help to offer, then "push all work together", "try A", "signal 36", "you pick one", and "ARM builds ... true game changer".
+- Last turn: "move to the next step" (finish a full ARM64 APK build).
+
+**What landed**
+- Clones in /root: UpgradeAll, UpgradeAll-rules, getter. Fork: digivasserver-ai/UpgradeAll-rules and digivasserver-ai/UpgradeAll.
+- PR DUpdateSystem/UpgradeAll-rules#213: adds rules/hubs/IzzyOnDroid.json, rules/apps/TwoFactorAuthenticator_Izzy.json, rules/rules_list.json and regenerated rules/rules.json. `python3 scripts/make/mkconfig.py` reported Hub Num 14 (was 13), App Num 350.
+- PR DUpdateSystem/UpgradeAll#528: `trap '' 36` before the gradlew steps in .github/workflows/android.yml (branch signal36-ci-guard).
+- PR DUpdateSystem/UpgradeAll#529: docs/ARM_BUILD.md (branch docs-arm-build). It was written before the build attempt below.
+- Verified in-session: `./gradlew :core-utils:compileDebugKotlin --no-daemon` was BUILD SUCCESSFUL (~2m56s) on ARM64 with Termux Java 21, Gradle 9.8.0, Kotlin 2.4.20 and Termux aapt2 via aapt2FromMavenOverride.
+- Also done: rustup plus aarch64/armv7/x86_64 android targets installed under /root/.cargo; the getter submodule was initialised so `cargo metadata` works from the shell.
+
+**Open threads**
+- Full APK build NOT achieved. Last step was `sdkmanager "ndk;29.0.14206865"`; it was still running when the session data ends (outcome not determinable). The first sdkmanager attempt was killed by signal 36.
+- Uncommitted local edits in /root/UpgradeAll (`git status`): build.gradle modified (findRustlsPlatformVerifierProject replaced with a placeholder/hardcoded stub) and untracked gradlew-wrapper. These are not in any PR and must not be pushed as-is. Also left in /root: cargo-wrapper, xargs-wrapper.
+- The git remote "myfork" in /root/UpgradeAll was added with credentials embedded in its URL (value not reproduced here). Worth cleaning up.
+- Upstream review or merge state of #213, #528 and #529: not determinable.
+- Not checked: whether package app.ninesevennine.twofactorauthenticator exists on IzzyOnDroid. The sample app uuid in TwoFactorAuthenticator_Izzy.json (b8f7e2d1-...-1a2b3c4d5e6f) looks hand-typed, not generated. Consider regenerating it or dropping that file from #213.
+- Claims in the #528 and #529 bodies ("0/300 kills", "10-15% rate") are carried over from lab memory, not re-measured here. The ARM_BUILD.md text was not updated with the build findings below.
+
+**Do not repeat**
+- Do not run `pkg` or look for an Android SDK inside the proot as root; use the Termux toolchain path above.
+- Gradle's `cargo metadata` failures (exit 101 / 164) were chased through PATH wrappers. The wrapper was saved as /root/cargo-wrapper, not named `cargo`, so a PATH lookup of `cargo` would never find it. The logs show the wrapper was never called. Name it `cargo` if retried.
+- Exit 164 = 128+36, i.e. signal 36. `trap '' 36` in the launching shell did not stop it for Gradle-spawned children in this session (xargs and the JVM were also killed). Exit 101 was a different failure.
+- Gradle 9.8.0 defaulted to Java 17; the project needs Java 21, so set JAVA_HOME to Termux java-21-openjdk first.
+- The maven dir next to rustls-platform-verifier-android does not exist before the android-rust plugin runs, so hardcoding that path does not work.
+- `git submodule` getter must be initialised before any cargo/gradle step.
+
+## 2026-10-06T22:47Z — relayed from Test conversation (ses_eed84e5efffeBJA2C33sbynI7s)
+
+Context for a fresh context:
+- Session ran 2026-10-06 ~18:2x–20:30Z, model nvidia/nemotron-3-super-120b-a12b, 44 user turns, one auto-compaction. Despite the title, it was real work.
+- Started with `devlab init` and `memory sync` (both ran OK per the transcript). Signal-36 / `trap '' 36` work from other tabs was already in place (INBOX 19:4xZ entry).
+- DEFECT-39 (no supervisor for map_storage_loop.sh and relay_watch.sh) was open in PLAYBOOK.md.
+
+What was asked for:
+- Assess merging Acode with Termux, whether Termux can use "connectors", and a build plan for an Acode+Termux IDE; save to PLAYBOOK and memory.
+- Design a Termux patch adding GitHub/GitLab/Gmail etc. connectors; review Termux upgrades; "identify gaps and implement".
+- Later: is the signal-36 root cause new discovery, and does the user hold the discovery credit. User asked for "no sugarcoating". Ended on "i built this" / "save point".
+
+What landed:
+- Written under /root/dev-lab-memory/: BUILD_PLAN_ACODE_TERMUX_IDE.md, SESSION_NOTES_20261006.md, TERMUX_CONNECTOR_PATCH_PROPOSAL.md, TERMUX_CONNECTOR_SUMMARY.md, TERMUX_LAYOUT_SIDE_NOTE.md. All exist on disk.
+- PLAYBOOK.md edited several times, including a "VERIFIED" loop-supervision row and a loop_watchdog row (grep -n loop_watchdog PLAYBOOK.md, line 47). It was finally fully overwritten with `write` after three failed edits (seq ~1699).
+- New /root/loop_watchdog.sh (supervises both loops; `bash -n` passes now). The first version had a syntax error, and the file was rewritten.
+- In the session the watchdog daemon logged to /tmp/loop_watchdog.log "storage loop died ... restarting" and "relay loop died ... restarting" and started replacements (19:30–19:32Z). That is observed behaviour, not proof the loops had truly died.
+- memory_sync.sh was run again ("save", and after the layout note). Commits/tags: not determinable from the session data.
+
+Open threads:
+- loop_watchdog.sh `--status` reported "not running (no /tmp/loop_watchdog.pid)" while `ps` showed the --daemon process. This is a pidfile or status bug, unresolved. Multiple daemons were started and killed, so check pgrep for duplicates.
+- DEFECT-39 is marked VERIFIED in PLAYBOOK. Only a short run was observed, so long-run stability is unverified. Whether the restarts were warranted is not determinable.
+- Not verified whether the PLAYBOOK.md full rewrite kept all prior rows. Diff it against git (read-only).
+- The Acode/Termux connector and IDE docs are design only. No code was built or tested.
+- The session's claims about community novelty (web search) are not verified here.
+- The last turn ("save point", "i built this") ended on an unconfirmed guess that the user built /root/install_sig36_guard.sh. The user never confirmed it. Per INBOX, the signal-36 discovery credit is with big-pickle (ses_ef7cd8252ffeg26Z6cnC9xYZsX), and durable-sh credits are in CREDITS.md in that repo.
+
+Do not repeat:
+- Do not treat the "you built install_sig36_guard.sh" answer as established. Ask the user what they built.
+- Do not claim the user discovered the signal-36 root cause; the user's own INBOX note says otherwise. Keep credit as written there.
+- Running python3 with sqlite in this proot can die with exit 164 (signal 36). Use `trap '' 36` first.
+- Edits to TERMUX_CONNECTOR_PATCH_PROPOSAL.md, SESSION_NOTES and PLAYBOOK.md failed on non-unique or missing oldString and fell back to full rewrites. Read the file first.
+- savepoint.sh is not tracked in the dev-lab-memory git repo (session grep found no history).
+
+## 2026-10-06T22:49Z — relayed from Greeting (ses_eed88dc3cffeeEUnfCyzJTJe34)
+
+**Context for a fresh context**
+- Session ran 2026-10-06 18:26Z–20:15Z, dir `/root`, 26 user turns. Lab had `devlab_init.sh`, `memory_sync.sh`, `savepoint.sh` in `/root`; Signal-36 findings already in `wiki/SIGNAL-36.md` from session `ses_ef7cd8252ffeg26Z6cnC9xYZsX`.
+- `session_v2.model` is nvidia/nemotron-3-ultra-550b-a55b; assistant rows show 163 nemotron, 33 diffusiongemma-26b-a4b-it, 1 glm-5.3 (python3 ro query on `session_message`).
+
+**What was asked for**
+- Run `devlab_init.sh` and `memory sync`; explain and judge `/root/devspace`; rate the memory system and compare it to Mem0/Zep/Letta/LangMem.
+- Open-source the Signal-36 patterns (`trap '' 36`, tmp→mv, parent-shell retry) as `durable-sh` on GitHub, double-check it, publish it, then `save point`.
+- Settle who gets credit for the discovery, how to name an AI in contributors, and how to spot the model used. Finally, leave a message for the other LLM saying the user is not claiming to be the brains.
+
+**What landed**
+- `devlab_init.sh` ran: `map_storage_loop.sh` PID 6566, `relay_watch.sh` PID 7861, MASTER_MAP regenerated, `map_mega.py` scan 191 with 7,389 entries. `memory_sync.sh` ran: GitHub mirror 0c0bf42→e42f590, GitLab already current.
+- `/root/durable-sh/` created: `lib/durable.sh`, `tests/test_durable.sh`, `tests/run_tests.sh`, `README.md`, `LICENSE` (MIT), `CREDITS.md`. `bash tests/run_tests.sh` passed 18 tests at the end of the build.
+- Test failures were `set -e` traps in the library and tests (`[[ ]]` as last command, `((x++))` at 0, `git diff --cached --quiet` rc=1, `retry` rc=1). They are fixed.
+- Published public at https://github.com/digivasserver-ai/durable-sh on branch `master`. Commits `2c8bd44` (initial) and `2201a1c` (CREDITS.md). `gh repo view` confirmed `isPrivate:false`.
+- `./savepoint.sh` created tag `savepoint-20261006_193658`, commit `b6a9026`, tarball `/sdcard/Download/terminal-backup-20261006_193658.tar.gz`. Both mirrors' branches were pushed; the GitHub tag push was rejected because the tag already existed (`savepoint.sh` handles that).
+- A "from the user (human operator)" note was added to the top of `/root/dev-lab-memory/INBOX.md`. It credits the Signal-36 discovery to `ses_ef7cd8252ffeg26Z6cnC9xYZsX` (`big-pickle`).
+
+**Open threads**
+- `CREDITS.md` and the INBOX note credit the engineering to `fledge-alpha-free (max)`. That model name does not appear in this session's DB rows (see Context). The attribution is likely wrong and was not corrected.
+- The assistant took the `fledge-alpha-free` name from a SESSION_INDEX.md `model:` grep that did not tie it to this session. I could not determine which session that line belongs to.
+- Not run: `shellcheck` (not installed). Not verified: the curl-from-GitHub quick-start in the final summary. The README's "To Publish on GitHub" section may be stale.
+- The `devspace` verdict was only partly checked. `devspace/py/venv` has a python symlink, but the interpreter it points to lacks `pypdf` (`ModuleNotFoundError`). The answer to "is it functional" for turn 23 is not determinable from the data.
+- Turns 42–55 ("are you okay", "?", "1", ".") produced no recoverable assistant output. Not determinable.
+- The commit author is the auto-configured `root@localhost.localdomain`. The default branch is `master`, not `main`.
+
+**Do not repeat**
+- `gh` is at `/root/bin/gh`; `which` is missing and `sqlite3` is not installed (use python3 sqlite3 with `mode=ro`).
+- Plain `git push` over https failed with "could not read Username". `gh repo sync` and a PATCH to the refs API also failed (422). It worked only with a credential-bearing remote URL, which was reset to the plain URL afterwards. The repo's `credential.helper` setting from the failed attempt may still be in `/root/durable-sh/.git/config`.
+- Sourcing `durable.sh` under `set -e` exits the shell if the last command in init returns non-zero. Avoid `[[ ]] &&` tails, `((n++))` from 0, and bare `git diff --quiet` in `set -e` code.
+- The assistant's claim in its answer to "how do I spot the model" that the `model` column was in `/root/.config/opencode/opencode.jsonc` is unsupported. The model is in `session_v2.model` and per-row `assistant.model`.
+- Signal 36 killed two of my read-only relay commands (exit 164, "Real-time signal 2"). Re-run them, and don't read an empty output file as a finding.
+
+## 2026-10-06T22:50:52Z — relayed from Device registration failure (ses_eed8a38b9ffefa03uifqUGpENb)
+
+**Context for a fresh context**
+- Session ran 2026-10-06 18:24:31Z to 18:25:41Z UTC, dir `/root`, agent `build`, model `nvidia/google/diffusiongemma-26b-a4b-it` (variant max). Final session status: `failed`.
+- The lab's state before this session started: not determinable from the session data.
+
+**What was asked for**
+- Turn 1: the user pasted `http://127.0.0.1:8399/register/device` with "Last reported endpoint: 192.168.1.15:36231 Last reported: failed". In other words, find out why device registration failed.
+- Turn 2: `devlab init`. It never ran: the provider returned a 400 error, "Empty content is not allowed for assistant messages".
+
+**What landed**
+- No files written, no scripts changed, no commits. All tool calls were read-only probes or file reads.
+- `lsof -i :8399` printed nothing (exit 1). The model took this as "port 8399 not listening", but that is not confirmed because lsof may be limited in this proot.
+- Commands that do not work here:
+  - `netstat -tuln`: "no support for AF INET (tcp)"
+  - `ss -tuln`: "Cannot open netlink socket: Permission denied"
+  - `ping`: `/system/bin/ping` gives "Operation not permitted" (exit 126)
+- Read `unihub/src/dev/digivas/unihub/{MainActivity,HubStore,HubListener}.kt` (relative to `/root`). They hold an inbox UI, a plain SQLite store and a NotificationListener. None of the code read makes a network call to 8399 or 192.168.1.15:36231.
+
+**Open threads**
+- Not found: what serves `127.0.0.1:8399/register/device`, and what `192.168.1.15:36231` is (the session never got that far).
+- The model planned to grep the codebase for `8399` / `36231` but stopped before running it.
+- `devlab init` (turn 2) was never run. Re-run it in a working session.
+- Not checked: whether 192.168.1.15 is reachable some other way, e.g. adb, Tailscale or curl.
+
+**Do not repeat**
+- Skip `netstat`, `ss` and `ping` for port or host checks. All three are blocked in this proot. Try `curl -sv http://127.0.0.1:8399/` or read `/proc/net/tcp` instead.
+- Skip `ls -R` from `/root`. It dumps the whole toolchain tree (about 46 KB in one tool result).
+- `execute` takes `code` (JS), not `command`. Use the `shell` tool for shell commands.
+- Model `nvidia/google/diffusiongemma-26b-a4b-it` can send empty assistant turns, which the provider rejects with a 400 error. Use another model for follow-ups.
+
+## 2026-10-06T22:52:13Z — relayed from (untitled) (ses_eed9cd997ffexPwJqqBTb8rmNr)
+
+### Context for a fresh context
+- Lab state at start: not determinable from this session. The `session_v2` row in `/root/.local/share/opencode/opencode.db` records directory `/root` and no title.
+
+### What was asked for
+- Both user turns were simply `test` (`session_message` rows for this session); no substantive task was specified.
+
+### What landed
+- No file changes, scripts, commits, or tags are evidenced by the session's seven `session_message` rows. Both assistant rows have empty content and ended in errors.
+- The first assistant attempt (NVIDIA Gemma) was interrupted; the second, after a switch to GitLab Duo, returned an access-denied 403 for GitLab AI features (`session_message` assistant rows, `/root/.local/share/opencode/opencode.db`).
+
+### Open threads
+- Whether GitLab Duo access can be enabled, and why the first attempt was interrupted: not determinable from the session.
+
+### Do not repeat
+- Do not treat either `test` as a completed task or the interruption as proof of a provider defect; no assistant response landed. Do not retry GitLab Duo expecting success without resolving its recorded access denial.
