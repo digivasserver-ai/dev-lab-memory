@@ -672,3 +672,59 @@ Do not repeat:
 - Don't trust a leak-scanner "clean" from a failed clone — phase 2 now reports failures explicitly.
 - Signal 36 / rc=164 on short-lived processes is environmental, not a new fault; use retry loops, never trust exit codes.
 - The `ghp_...` hit in PROXY-JOURNAL is the scanner's own test fixture, not a leaked token.
+
+## 2026-10-06T14:29:53Z — relayed from Momory docs initialization (ses_efa147e25ffe51rBP5hEVovgpg)
+
+Context for a fresh context:
+- Android/Termux-in-proot dev lab, signal-36 freezes during this window; aShell You v7.4.0 on device, Shizuku held up.
+- Wireless ADB endpoint rotates; `/root/adb_endpoint.txt` tracks current `192.168.1.15:36061` (`device` state).
+
+What was asked for:
+- Initialize memory docs, wire aShell shell integration, adb connect (tailnet `100.76.192.70:45555`), save points, experiment freezing bloat packages, then build an all-in-one messaging hub over messaging-app connectors.
+
+What landed:
+- Memory docs loaded/init'd: `MEMORY.md`, `MASTER_MAP.md`, `DEV-PAPERS.md`, `SESSION_INDEX.md`, `PLAYBOOK.md`, `CREDENTIALS.md`; `/root/devlab_init.sh` run (loop pid was stale, restarted).
+- aShell integration mapped: package `in.hridayan.ashell` v7.4.0; endpoints verified incl. `/root/endpoint_sync.py` on :8399 and `/tool/*` routes; stale `ANDROID_SERIAL` bug fixed (empty `/tool/*` data root-caused to stale serial, per session text).
+- Bloat frozen: 12 packages via `pm disable-user` (Facebook stubs appmanager/services/system, linkedin.android, tips, gamehome, etc.), 6→18 disabled total, phone healthy.
+- Savepoint `savepoint-20261004_130107` → commit `b9546bf`; tarball rebuilt at 18.6MB (`TAR-OK`) after a truncated first build; GH+GL mirrors pushed.
+- UniHub v1 built at `/root/unihub`, package `dev.digivas.unihub`, committed `788e1d0` ("unihub v1 messaging hub live"); tree clean. HubListener captures WhatsApp/Discord/Slack/Element notifications; text-code badges `[WA] [DC] [SL] [MX]`; inline reply. apkbuild.py pure-Python build (aapt2/zipalign x86_64 dead on aarch64), ResourceMap `0x0180` reverse-engineered.
+
+Open threads:
+- UniHub live-capture test still needs a real WhatsApp/Discord incoming message from someone; not verifiable in-lab.
+- Signal-36 root cause remains unverified (wakelock theory falsified per INBOX tab B); not fixed here.
+
+Do not repeat:
+- Wireless ADB port ":45555 → :36061" rotation is normal, not the freeze killing the connection.
+- `termux-wake-lock` cannot run inside the proot (app_process exec = EPERM).
+- First savepoint tarball (8.6K) was truncated by SIGINT; use rebuilt 18.6MB one.
+
+## 2026-10-06T12:56:44Z — relayed from Greeting (ses_efd76d1f6ffeS1KtUZ09e7v6e8)
+
+Context for a fresh context:
+- Lab was mid-Oct-2026: Android (SM-S721B) + Termux proot, memory layer at /root/dev-lab-memory, GitHub/GitLab mirrors, known signal-36 background killer intermittently killing short-lived processes (SIGINT/rc=164).
+- Prior session had frozen mid-Kotlin-demo debug and mid-ADB-deeplink work.
+
+What was asked for:
+- Pick up where the previous session left off; document dev work; refresh the memory/inventory docs; ADB deeplink/Kotlin-Java build; an automation playbook/scaffold; APK inventory; a Termux GUI shell app; logcat/wireless-ADB setup; a Tailscale backup connection.
+
+What landed:
+- Kotlin FizzBuzz demo at /root/ktdemo runs (previous SIGINT was the freeze killing the java process, not a classpath issue).
+- Savepoint `20261003_163145`: git tag `savepoint-20261003_163145` → `32565f1`, pushed to GitHub and GitLab.
+- Memory refresh 2026-10-03: 9 docs updated (MEMORY.md, DEV-PAPERS.md, GITHUB.md, MEGA.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, SESSION_INDEX.md), 262 insertions / 48 deletions, committed and pushed.
+- Playbook executor v1: `/root/playbook_run.sh` (list/validate/run [--dry-run]); 4 playbooks validate; `device-info` live 2/2 steps; `open-gmail.yaml` live 4/4 with fixes in `/root/android_ctl.sh`.
+- `/root/wiki/AUTOMATION-PLAYBOOK.md` model recorded; `/root/wiki/APK-DICTIONARY.md` built from 20 on-disk APKs parsed by `/root/axml.py` (moved from /tmp, verified). daemon.apk identified as `com.suisho.kernelsugranttoast` v1.0 (companion of ksuGrantToast module v2.3, Disabled).
+- Backup verified: `/sdcard/Download/devlab-backup-20261003_171600.tar.gz` (1.3MB, extracted file counts match).
+- GUI live at `http://127.0.0.1:8399/gui` via `/root/endpoint_sync.py`; shell app scaffolded at `/root/shellapp/` (`dev.digivas.shellapp`); screen/timestamped buffer running (`sbuf-20261003_195241*`, ~1fps on device, `/root/screen_buffer.sh`).
+- Gmail opened via monkey; OpenMiniLaunch remains default launcher; GUI fonts/menu bumped twice and relaunched.
+
+Open threads:
+- IceBox launched but bounced into Shizuku wireless-ADB setup splash (`SplashScreen2Activity`) — needs authorization before doing anything.
+- Reverse-shell / "shell like normal setup" ambition stated by user, not implemented/verified.
+- Tailscale backup connection requested ("quick tailscale backup connection") — state not determinable from this session.
+- Ember app as beta-test mannequin — discussed, no build outcome recorded here.
+- `en_US` recovery-log blueprint question raised; answer not recorded in this session.
+
+Do not repeat:
+- The kotlin-stdlib path `Digivas.server's S24 FE > sui > New026-10-03T00:32.4.20/...` was searched from both proot and adb shell and not found — don't re-hunt it.
+- Kotlin demo "classpath issue" was a dead end; the fix was simply re-running after the freeze killed the prior process.
+- Earlier ADB deeplink session transcript came back SIGINT-truncated; its state was reconstructed from summaries, not re-executed.
