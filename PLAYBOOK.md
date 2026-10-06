@@ -188,6 +188,10 @@ Related, still open: `map_storage.sh` copies `/root/sessions/` into the memory r
 ### DEFECT-5 — `master_map.sh:97` said `echoecho`
 A shell error that dropped the `## 5. Cloud + mirrors` table header from the always-on page on every run. Found only because the first post-fix run printed `line 97: echoecho: command not found` to stderr. Corrected; the section now renders all four stores. VERIFIED 2026-10-06
 
+### DEFECT-7 — a killed final push left `audit.jsonl` ending on a false `ok`
+Both sync scripts write `result:"ok"` to `audit.jsonl` **before** the final push, because the line has to be committed and pushed itself. That ordering is forced. But when signal 36 killed that final push, the script printed `FINAL push FAILED ... audit says ok but the mirror is BEHIND` and exited 1 — and the last line of the audit log still said `ok`, with nothing recording the correction. Observed live on GitHub: `FINAL push FAILED rc=164`, local `023416b` vs origin `08165c7`.
+The loud exit is not enough: a reader tailing `audit.jsonl` sees health. Fixed in both scripts — the failure branch now appends a `result:"behind"` record naming the rc, both shas and the command to re-run, so the log's last word is the truth. The next sync commits it. VERIFIED 2026-10-06
+
 ### DEFECT-6 — `devlab_init.sh` had no retry anywhere
 Init ran each step exactly once, so a single signal-36 kill ended the whole thing: first run died at `-- scan` with `rc=164` and produced no scan, no master map, no Mega map, no checks — while the loop behind it was happily doing the same work. Every other script in the lab retries; init did not.
 Fix: a `run_step` helper with 3 attempts, 5s backoff, output to `/tmp/devlab_init.<step>.out`. The retry loop lives in the **parent** shell on purpose (MEMORY.md invariant 10: a retry inside a command substitution is killed by the same signal). Verified — the same script now runs every step to completion, `FINAL rc=0`.
