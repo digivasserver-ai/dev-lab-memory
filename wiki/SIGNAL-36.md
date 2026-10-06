@@ -181,6 +181,44 @@ real-token-on-a-`CHANGEME`-line; 6 must-PASS, including the actual `INBOX.md:661
 text). If you change this scan, change it in **both** sync scripts — if they
 diverge, one mirror commits what the other refuses.
 
+## UPDATE 2026-10-06 (later): it is NOT proot — seen outside proot
+
+While building PureShell (`wiki/PURESHELL-ANDROID.md`) — an app with **no proot and no
+ptrace**, ordinary `untrusted_app`, forkpty via JNI, exec through `/system/bin/linker64`
+— its `adb shell` still printed a bare:
+
+```
+Signal 36
+```
+
+ADB shell is not ptraced by proot. So this kill arrived from **below the app**, at the
+Android/OS layer.
+
+**This contradicts the proot theory**, which had been the attractive explanation because
+it explained why `setsid`/`nohup` never helped. But that same explanation now covers a
+process with no ptrace at all, so ptrace was never the mechanism.
+
+It also relocates the blocker from the earlier notes — "anything you can observe from a
+real Termux session would settle the one thing I cannot see from inside the proot." **We
+can now observe it without proot.** That is the first real lead in two days.
+
+### Honest strength: ONE observation
+
+- The killed process was **never identified**; it may have been an unrelated short-lived
+  child of the adb shell pipeline.
+- **Not replicated.** No sender identified.
+- Do **not** upgrade this to "proved." Replicate first: run a bare loop inside an app's
+  own sandbox with no proot, count kills over many iterations.
+- If it replicates, the search moves to the Android side — lowmemorykiller, ANR teardown,
+  thermal governor, vendor watchdog, Samsung's process reaper.
+
+Also note: this contradicts **my own earlier reasoning in this file** that the risk
+plateau was tied to wall-clock lifetime. If the trigger is process reaping rather than
+ptrace overhead, lifetime may still matter but the plateau needs re-measuring outside
+proot.
+
+---
+
 ## Still unverified
 
 **Root cause remains unknown.** Sender unidentified. The signal-36 hypothesis

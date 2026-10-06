@@ -23,6 +23,8 @@ Read in this order:
 18a. wiki/HEYPUTER-BUILDER.md — collaboration assessment of HeyPuter/builder: no CI + 65 tests, clean MCP client, strategic MCP-distribution angle
 18b. wiki/ASHELLYOU.md — aShellYou ADB client assessed from its wiki: non-root own-uid app driving real ADB (4 transports), i.e. prior art for the CONTROL-CENTER transport constraint + a target-device switch we do by hand (assessment only, source not read)
 19. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
+19a. wiki/SIGNAL-36.md — signal-36 killer: lifetime-vs-rate measurements, repro scripts, and the 2026-10-06 evidence that it is NOT proot (single unreplicated observation — replicate before trusting)
+19b. wiki/PURESHELL-ANDROID.md — Android build + PureShell: the ARM `aapt2` fix, no-NDK JNI, running Linux binaries without proot, device capability probes (KVM/AVF/Knox/storage), and the opencode/Bun-on-Android state
 19a. wiki/android/AI-PONT-TV-DEVICE-PROFILE.md — secondary lab device (Changhong TV, product DVB99OB), NOT main. Main = SM-S721B: live profile /root/device_profile.md, target /root/adb_main.sh, TV target /root/adb_tv.sh
 20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
 21. audit.jsonl — every tool call / savepoint, JSONL
