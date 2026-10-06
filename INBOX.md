@@ -321,3 +321,55 @@ Do not repeat:
 - Do not bare-`adb` select a device; pin with `/root/adb_main.sh` / `ANDROID_SERIAL` or product-string match.
 - The user's premise "connected via USB" was false; the Samsung's USB gadget state being `mtp,adb` does not mean the proot can see it.
 - Intermittent shell-tool schema error on multi-line commands with complex quoting — keep commands simple, one per call.
+
+## 2026-10-06T13:34:28Z — relayed from devlab-init setup and usage (ses_eeeb64e4dffeXWTaseiOiaAzm3)
+
+Context for a fresh context:
+- Lab healthy-ish on proot: scan loop pid 13227, Mega mapped, mirrors near-converged; signal 36 (rc 164, "Real-time signal 2") still killing ~15% of short-lived processes.
+- DEFECT-1 already fixed (git_retry + INCONCLUSIVE); DEFECT-3 fixed; DEFECT-4/5/6 were open at start.
+
+What was asked for:
+- Run `devlab-init`, then fix defects, ingest the aShellYou wiki URL, savepoint + save notes, run a 300s init loop, and a background reviewer for deep repo analysis.
+
+What landed:
+- `/root/devlab_init.sh`: added `run_step` retry (3 tries, parent shell); init now runs clean end-to-end.
+- `/root/master_map.sh`: `echoecho` (DEFECT-4) fixed, section 5 renders; atomic tmp+mv writes; memory-repo pending count fixed (DEFECT-2, also in github_sync.sh/gitlab_sync.sh — verified by planted commit `0 unpushed` → `1 unpushed`).
+- `/root/map_storage.sh`: `atomic_write()` for STORAGE_MAP.md/sessions/LATEST.md, with 0600→0644 chmod trap recorded.
+- DEFECT-7 fixed: sync scripts now append `result:"behind"` audit record when final push fails; audit.jsonl 243 lines, all valid JSON.
+- Savepoint: `/root/savepoint.sh savepoint-20261006_131219` FAILED all 3 attempts (0-byte tarball, `gzip -t` "unexpected end of file", `result:"backup_failed"` logged correctly); `/root/lab_backup.sh savepoint-20261006_131219` verified OK: 4,078,577 bytes, 1,899 entries, sha256sum -c OK. Lab is restorable from the `devlab-backup-*` tarball only.
+- Mirrors settled at `023a203`, all six points agreeing (local HEAD = origin/master = gitlab/master = local/GitHub/GitLab tag via `gh api` + REST v4).
+- Notes saved: `/root/dev-lab-memory/wiki/ASHELLYOU.md` (new), CONTROL-CENTER.md pointer, DEV-PAPERS.md, INBOX.md, MEMORY.md (tmp-then-mv invariant), PLAYBOOK.md (DEFECT-1/2 fixed+verified, 4/5/6/7 added).
+- `/root/devlab_watch.sh` written: full devlab-init every 300s, skip-gate on clean tree + converged mirrors, init runs BEFORE mirror pushes, hc_ping rc=1 treated as verdict not failure. `bash -n` passed.
+
+Open threads:
+- Reviewer finding #13 CONFIRMED but NOT fixed: `sessions/terminal_138_20261004_170934.md` worktree 0 bytes vs HEAD 1625 bytes — `cp -ra /root/sessions/` killed mid-copy; MEMORY.md's "every generated page is tmp-then-mv" claim is false for the sessions copy and the terminal md writer (line 99).
+- Reviewer #1: `/root/endpoint_sync.py:190` `/tool/sh` handler read but RCE concern unresolved; endpoint_sync.py not running (pgrep empty), hc_ping rc=1 = legitimate DOWN verdict.
+- `/root/devlab_watch.sh` NOT running as of this relay (only map_storage_loop + relay_watch alive); 300s loop never verified in steady state.
+
+Do not repeat:
+- Do not trust `savepoint.sh`'s tarball — only `lab_backup.sh` output verified.
+- `--tags` push "tag already exists" is the documented mask; confirm tag equality via API.
+- Do not retry hc_ping rc=1 as a failure; do not run init AFTER pushes in the watch loop or convergence never settles.
+
+## 2026-10-06T13:33:04Z — relayed from Reading output from other agents (ses_eee950b8fffeILgqa3F3xS7z8S)
+
+Context for a fresh context: memory layer repo at /root/dev-lab-memory, mirrors to GitHub (digivasserver-ai/dev-lab-memory) and GitLab (digivas.server/dev-lab-memory). Lab-wide known condition: uncatchable SIGINT (signal 2, and signal 36) kills a fraction of short-lived processes, sender invisible — documented in MEMORY.md line 13, hitting harder than the noted ~15% rate.
+
+What was asked for:
+- First: whether I can read output from other agents (capability question).
+- Then: "okay do a memory sync" — run the full memory sync and verify.
+
+What landed:
+- Confirmed readability of other sessions: opencode.db at /root/.local/share/opencode/opencode.db, session_message table, mode=ro works via python3 sqlite3; demonstrated extraction. 8 sessions, none with parent_id — no subagent sessions present in this DB.
+- Memory sync completed: MASTER_MAP.md regenerated (`Updated: 2026-10-06T13:34:38+00:00`, root 73G/225G, 33%), config wiring 5 instructions / 14 references / 0 missing, 11/11 canonical files ok, commit f6c1f5d produced.
+- Mirror state verified independently: GitHub 0 unpushed commits vs gitlab/master, api 200, token present (user=digivasserver-ai), secret scan clean, gh 2.102.0; GitLab 0 unpushed, api 200.
+- Dirty files after sync: only INBOX.md (+29) and audit.jsonl (+1) — structural artifact of audit line written after final push; tree always dirty by exactly that tail.
+
+Open threads:
+- github_sync.sh --check died to signal 2 on 4 of 5 attempts standalone; needs retry loop to be useful. Suggested patch: add retry wrapper to --check or fold into push_mirror — offered to user, not done.
+- Offered second-pass push of INBOX.md/audit.jsonl tail to make tree fully clean — user never answered.
+- github_sync.sh commit line 80 `|| true` masks genuine commit failures alongside signal-2 kills — flagged, not patched.
+
+Do not repeat:
+- Do not trust a single-shot github_sync.sh --check rc=0/164; always wrap in retry (attempt 1 succeeded after prior signal-2 kills).
+- gitlab "commits=552" vs github empty commits field: empty is a signal-2 casualty of `git rev-list --count`, not a real divergence.
