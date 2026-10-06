@@ -410,3 +410,118 @@ Do not repeat:
 - **`map_storage.sh`'s final commit was also a source of the `index.lock` wedge** — it did `add -A; commit; || true` with no lock clearing. Now cleared and rc-checked like the sync scripts.
 - **Also from review, not yet fixed** (recorded, not done): `savepoint.sh` pipes all four sync calls into `sed` with no pipefail, so a rejected push still exits 0; `lab_backup.sh` tests `[ -e ]` on CWD-relative paths while tarring with `-C /root`, so run from elsewhere it silently drops the memory repo and still says "verified"; its restore.sh looks for the sha256 one directory above itself, so checksum verification is dead code; `secret_scan` greps away any line mentioning `MASTER_MAP.md`, which is machine-generated with no redaction pass, and it runs *before* `git add`, so new session files are committed unscanned. Say the word and I will take these next.
 - **New: `/root/devlab_watch.sh`** runs the full `devlab-init` every 300s (per your choice). It has a skip gate — if the tree is clean and HEAD equals both remotes it does nothing, because init does not push but `map_storage.sh` inside it commits, so a naive 5-minute cadence would create a commit every 5 minutes that nothing pushes. It runs init *first* and the mirror pushes after, since my first version had that order backwards and ended every pass unconverged. Start it with `setsid setsid nohup /root/devlab_watch.sh >/tmp/devlab_watch.out 2>&1 </dev/null &`, check with `/root/devlab_watch.sh --status`.
+
+## 2026-10-05T16:41:15Z — relayed from Dev space initialization (ses_ef30f2067ffe1JE3HRtCLbhWVI)
+
+**Context for a fresh context:**
+- Dev lab on 2026-10-05, session ran in `/root`, model `longcat-2.5-preview-free` (provider opencode), agent build.
+- `/root/devspace` present with STATUS.md, scripts/ (knollage.sh, token_watchdog.py), consciousness/, builder/, etc.
+
+**What was asked for:**
+- Single user turn: "dev space init" — one short terse prompt, intent ambiguous (no init script exists in /root/devspace/scripts).
+
+**What landed:**
+- Nothing written. No files changed, no commits, no tags; session_v2 summary fields (additions/deletions/files) are NULL, cost 0.0.
+- Reads only: `/root/devspace/consciousness/README.md`, `/root/devspace`, `/root/devspace/STATUS.md`, `/root/devspace/scripts`, `/root/devspace/scripts/knollage.sh`, plus repeated greps for `init` under `/root/devspace`.
+- Terminal state: provider quota error (`provider.quota`, HTTP 429 "Rate limit exceeded") at 2026-10-05T17:13:07Z; tokens_input 646958, tokens_output 4073.
+
+**Open threads:**
+- "dev space init" was never resolved or defined; no init procedure exists in /root/devspace/scripts (only knollage.sh and token_watchdog.py per the session's reads).
+- What a working init should do is not determinable from this session — ask the user or check STATUS.md directly in the next session.
+
+**Do not repeat:**
+- Do NOT re-run the session's read loop: it burned ~647k input tokens repeating identical reads of knollage.sh and greps for 'init' with no convergence. One read of each file is enough; the greps found no init entrypoint.
+- This session crashed on rate limit; it produced no verified facts, code, or fixes.
+
+## 2026-10-06T13:45Z — relayed from Dev space initialization (ses_ef30f2067ffe1JE3HRtCLbhWVI)
+
+### Context for a fresh context
+- Ran 2026-10-05 16:41–17:13Z in `/root`, OpenCode 2.0.18, agent `build`, model `longcat-2.5-preview-free` (opencode provider, cost 0).
+- Devspace pre-existed and was populated: `/root/devspace` had 17 entries (notes/ findings/ scripts/ data/ reports/ archive/ consciousness/ builder/ google/ py/ audit/ tmp/ tests/ + sig36 scripts), and `/root/devspace/STATUS.md` was already generated 2026-10-01T22:44:00Z.
+
+### What was asked for
+- Single terse user turn: "dev space init". No further specification; the assistant had to infer intent from `/root/devspace` contents.
+
+### What landed
+- Nothing. Zero `write`/`edit`/`shell` tool calls in `session_message` — only 69 `read` + 65 `grep` calls. No files created, no scripts changed, no commits.
+- Only useful exploration before the loop: read `/root/devspace/consciousness/README.md`, `/root/devspace/STATUS.md`, dir listings of `/root/devspace` and `/root/devspace/scripts` (contains `knollage.sh`, `token_watchdog.py`).
+- Session record: slug `crisp-star`, tokens input=646,958 output=4,073 reasoning=18,578 cache_read=21,191,040; final state `idle_outcome: failed`.
+
+### Open threads
+- "dev space init" was never interpreted or executed — the intent is not determinable from the data. If retried, ask the user what init means before exploring.
+- Session died on provider quota: last assistant row finish=error, `provider.quota` 429 "Rate limit exceeded" (opencode/Console for longcat-2.5-preview-free). Work ended uncompleted, not by user choice.
+
+### Do not repeat
+- Degenerate loop: after the initial 3 exploration steps, the assistant re-read `/root/devspace/scripts/knollage.sh` and re-ran `grep "init" /root/devspace` ~65 times each with identical inputs, across two auto "previous response was interrupted — continue" nudges (rows 33, 39). Burning ~21M cache-read tokens produced zero new information — do not resume this session's approach.
+- Grep for "init" over all of `/root/devspace` is noise (hits in reports/archive/builder); it never located an init procedure because none is named that way.
+
+## 2026-10-06T13:45:50Z — relayed from Initializing dev-lab (ses_ef66c7f02ffeF8lxHw3h3aJFtk)
+
+Context for a fresh context:
+- Lab on SM-S721B proot; an extra network device (Changhong AI PONT Android TV, 192.168.1.12:5555) was initially mistaken by some sessions for the main device.
+- Session ran 2026-10-05 01:00Z → 15:43Z, model big-pickle, 18 user turns, 249 assistant calls.
+
+What was asked for:
+- Kick off `dev-lab init`, then review MEMORY/PLAYBOOK and the android work.
+- Explore community-driven funding: open-source grants, GitHub Sponsors, Polar.sh, bounty-label watch scripts.
+- Later: full-function ADB exploration of the connected device, "complete understanding on this device," which turned out to be the TV.
+
+What landed:
+- Device profiled and documented: `/root/device_profile.md`, `/root/device_profile-tv.md`, `/root/dev-lab-memory/wiki/android/AI-PONT-TV-DEVICE-PROFILE.md` (Changhong AI PONT, Android 14 SDK 34, 192.168.1.12:5555, no root, 3840x2160→1920x1080, ~1.8GB RAM).
+- `/root/android_ctl.sh` (Oct 5 11:03) and `/root/playbook_run.sh` (Oct 5 11:05) created for device control/playbooks; `/root/adb_env.sh`, `/root/adb_main.sh`, `/root/adb_tv.sh` (Oct 5 17:10-17:11) created for ADB env/endpoints.
+- `/root/bounty_watch.py` present (Oct 5 10:04) for GitHub bounty-label/webhook polling.
+- Assistant's final summary cites `/root/device_profile.md` and `/root/dev-lab-memory/wiki/android/AI-PONT-DEVICE-PROFILE.md` — actual file on disk is `AI-PONT-TV-DEVICE-PROFILE.md`.
+
+Open threads:
+- No grant application, sponsor setup, or funding outcome recorded — grants thread discussed but not completed in captured data.
+- TV-vs-main-device confusion unresolved within this session; later session (ses_ef30e3786ffeI8Tgle0AG1rnaA) directed that SM-S721B stays main, TV is a lab station.
+- Question tool call offering "Probe more / Playbooks / Grants / Stop" was aborted by user dismissal — no continuation chosen.
+
+Do not repeat:
+- Do not treat the Changhong TV as the primary device — primary is SM-S721B.
+- The `AI-PONT-DEVICE-PROFILE.md` path quoted in the session does not exist; use the TV-suffixed filename.
+
+## 2026-10-06T13:42:36Z — relayed from replay ses_eeeb64e4dffeXWTaseiOiaAzm3 (ses_eee8c5235ffehL2c16CYjymn9x)
+
+Context for a fresh context:
+- This was a relay session: its single user turn asked to relay the earlier session ses_eeeb64e4dffeXWTaseiOiaAzm3 ("devlab-init") into /root/relay_out.
+- Lab automation scripts under /root, memory layer at /root/dev-lab-memory, relay output dir /root/relay_out.
+
+What was asked for:
+- Read ses_eeeb64e4dffeXWTaseiOiaAzm3 from /root/.local/share/opencode/opencode.db (python3 sqlite3, mode=ro, table session_message), summarize per the standard handoff headings, write ONE file to /root/relay_out/, max 40 lines, no credentials, no other writes.
+
+What landed:
+- `/root/relay_out/ses_eeeb64e4dffeXWTaseiOiaAzm3.md` written, verified 26 lines, session id present (grep count 1).
+- Its content captured from ses_eeeb64e4dffeXWTaseiOiaAzm3: devlab_init.sh hardened after rc=164/signal-36 death; master_map.sh `echoecho` fix; endpoint_sync.py DEFECT-8 unauth-RCE fix (bind 0.0.0.0 -> localhost, recorded in PLAYBOOK.md); devlab_watch.sh running (pid 454, 300s, log /tmp/devlab_watch.log); savepoint 20261006_131219 with lab_backup.sh archive verified and savepoint.sh tarball failed honestly; audit.jsonl false-`ok` defect; unresolved reviewer contradiction.
+- Session ended idle_outcome 'succeeded' at 2026-10-06T13:45:26Z.
+
+Open threads:
+- The caller of this relay chains session to session; ses_eee8c5235ffehL2c16CYjymn9x itself is now awaiting relay (this file).
+- Whether INBOX.md/MEMORY.md etc. were ever appended with the relayed entry is not determinable from this session's rows.
+
+Do not repeat:
+- Reading relayed content only from the last few assistant rows is sufficient; full transcript re-read is wasted tokens.
+- sqlite3 CLI is absent; use python3 sqlite3 with uri mode=ro — re-trying the CLI is a dead end.
+
+## 2026-10-06T13:42:36Z — relayed from replay ses_eeeb64e4dffeXWTaseiOiaAzm3 (ses_eee8c5235ffehL2c16CYjymn9x)
+
+Context for a fresh context:
+- Prior session ses_eeeb64e4dffeXWTaseiOiaAzm3 ("devlab-init") had already been replayed/summarized; its relay output existed at /root/relay_out/ses_eeeb64e4dffeXWTaseiOiaAzm3.md.
+- Signal 36 / rc=164 still hits short-lived processes (one python3 heredoc died this way, exit "Real-time signal 2").
+
+What was asked for:
+- Relay one opencode session (ses_eeeb64e4dffeXWTaseiOiaAzm3) into the dev lab memory layer using the same INBOX house-style handoff format, reading messages via python3 sqlite3 mode=ro on /root/.local/share/opencode/opencode.db.
+
+What landed:
+- /root/relay_out/ses_eeeb64e4dffeXWTaseiOiaAzm3.md written (2292 bytes, 26 lines per `wc -l`, session id grep count 1); header `## 2026-10-06T12:56:44Z — relayed from devlab-init setup and usage`.
+- Entry content: devlab_init.sh hardened after rc=164/signal-36 death, master_map.sh `echoecho` fix, endpoint_sync.py DEFECT-8 unauth-RCE fix, devlab_watch.sh loop running (pid 454, 300s), savepoint 20261006_131219 (lab_backup.sh archive verified, savepoint.sh tarball failed honestly), audit.jsonl false-`ok` defect, unresolved reviewer contradiction.
+- No other paths touched; INBOX.md/MEMORY.md/git repos unchanged by this session.
+
+Open threads:
+- The inner-session caveats stand: audit.jsonl false-`ok` defect unfixed, reviewer contradiction unresolved, savepoint tarball failure recorded but not repaired.
+- /root/relay_out/*.md files are not yet appended into INBOX.md by a human/caller — this relay only staged the file.
+
+Do not repeat:
+- No sqlite3 CLI; use `python3` with `file:...?mode=ro`.
+- The live message table is session_message (data JSON, top-level "text" for user turns); session_v2 holds title/status.
+- One user turn with 1 user row and 22 assistant rows in this session; assistant content lives under `content[].type == "text"` / tool results in `state.content`.
