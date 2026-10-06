@@ -851,3 +851,19 @@ Do not repeat:
   - Universal links are iOS-only; no Xcode/iOS SDK here.
   - No `adb`, USB passthrough, `keytool`, `java`, or browser in this proot; `termux-dialog`/clipboard return nothing.
   - Do not search lab files/Mega/`storage_map.db` again for `colabri`/`memorbank`/`openEdlur`/`mpcvault`; only real hit was `mpcvault.svg`.
+
+## 2026-10-01T14:08:19Z — relayed from Good morning greeting (ses_f0990379effeCEtp6XOPjbyqP7)
+
+Context for a fresh context: morning of 2026-10-01; lab reported healthy (scan 50 at 07:44Z, 53G/225G, mirrors in sync); session opened with a greeting and a claimed fast init that had actually run nothing — memory-layer docs loaded instead. Session id: ses_f0990379effeCEtp6XOPjbyqP7.
+
+What was asked for: (1) never bluff, (2) persist last night's architecture findings as "Playbook", (3) an efficient request/brief for an external image model to produce Digivas Development branding (logos, banners, profile pictures), (4) to actually do it and save results on device storage.
+
+What landed:
+- "Never bluff" rule added to `/root/dev-lab-memory/MEMORY.md` Rules for AI, logged in `audit.jsonl`, committed `9b3b096` ("rules: never bluff directive persisted"), tree clean.
+- `/root/dev-lab-memory/PLAYBOOK.md` created — implementations/limitations/opportunities, each row tagged VERIFIED / RECORDED / DEFECT; committed `4376132`. Wired into `DEV-PAPERS.md` read order, `master_map.sh` doc list, and `/root/.config/opencode/opencode.jsonc` as a 10th reference (re-parsed: 5 instructions, 10 references, no missing paths).
+- Four verified defects recorded in PLAYBOOK: `master_map.sh` `$MEM` points at the file `MASTER_MAP.md` so `git -C "$MEM"` fails silently; dev-lab-memory was 13 commits unpushed to both origin (GitHub) and gitlab; running loop PID 8843 started 2023-03-29 predates the `map_storage_loop.sh` edit that added `--push`; `--check` reported "pending: 0" while 13 commits unpushed (false-green).
+- Brand kit written to `/sdcard/Documents/Digivas-Brand/`: `00-README.md`, `01-brand-brief-image-prompts.md`, `02-copy-bio-and-header.md`, `03-asset-spec.md`; audit logged; committed `40d0a9c`. Short bio 151 chars. Verified facts: no images generated — these are requests/prompts, not assets.
+
+Open threads: openSUSE account registration still owed by the user (`User:<openid>` from `/root/opensuse-profile.txt`, checklist `/root/TOMORROW.md`); branding images not yet created by any external model; stale loop process PID 8843 diagnosed but restart not confirmed in this session; sync push false-greens diagnosed but root cause not fixed here; rc=164 (128+36) process kills still UNVERIFIED as to cause.
+
+Do not repeat: the "fast init" ran nothing (memory context, not execution); "Playbook" did not exist anywhere before this session (initial grep empty) and is NOT a new SQLite table — user clarified it is an additive outcomes record on existing docs; brand prompts deliberately forbid rendered lettering in generated images (text garbles — wordmark added in post).
