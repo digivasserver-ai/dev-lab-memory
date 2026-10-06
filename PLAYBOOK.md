@@ -30,6 +30,7 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | `devlab_init.sh` steps now retry 3× through a `run_step` helper in the **parent** shell (invariant 10 shape) — previously it ran each step once, so signal 36 ended the whole init mid-scan | init run under signal 36: died at `-- scan` with `rc=164`, no scan output; after fix the same script completes all steps `FINAL rc=0` | VERIFIED 2026-10-06 |
 | Generated AI pages are written **atomically** (tmp + `mv`/`os.replace`), so a signal-36 kill can only lose the new page, never truncate the live one | `master_map.sh` had `} > "$OUT"`; a kill mid-write left `/root/MASTER_MAP.md` at **21 bytes** (title only). Same class in `map_storage.sh` for `STORAGE_MAP.md` + `sessions/LATEST.md`, now `atomic_write()` with `chmod 0644` (mkstemp defaults 0600, which would have hidden the pages from the AI) | VERIFIED 2026-10-06 |
 | `master_map.sh` line 97 said `echoecho` → shell error + the `## 5. Cloud + mirrors` table header never printed | first run after the atomic-write fix printed `line 97: echoecho: command not found`; corrected, section now renders its 4-row table | VERIFIED 2026-10-06 |
+| `pending:` now counts unpushed **commits**, not just uncommitted files, in **both** sync scripts *and* `master_map.sh` (DEFECT-2 was the same shape in all three; fixing two would have left the always-on page false-green). Retried 3×, reporting `INCONCLUSIVE` rather than `0` when the probe is killed, and labelled with the branch's real upstream — `origin/master` tracks `gitlab/master` here, so `$REMOTE_NAME` would have named the wrong remote for a correct number | planted a commit: both `--check` runs went `0 uncommitted, 0 unpushed` → `0 uncommitted, 1 unpushed`; probe reverted with `reset --hard`, HEAD/remotes back to `30a2f73`, tree clean | VERIFIED 2026-10-06 |
 
 ### Memory layer
 | what | evidence | status |
@@ -151,8 +152,12 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 
 Found while building this Playbook. All three are **reporting** bugs: they do not corrupt data, they make healthy state look healthy when it is not.
 
+DEFECT-1/2/3 are now **fixed and verified** (status on each). DEFECT-4/5/6 were found on 2026-10-06 while running `devlab-init`; 4 and 5 are fixed, 4 has one open remainder noted below it.
+
 ### DEFECT-1 — `master_map.sh` runs `git` against a file path
-`master_map.sh:9` sets `MEM="$MEMDIR/MASTER_MAP.md"`, then uses `git -C "$MEM"` at lines 75, 82, 83. `git -C <file>` fails, `|| echo` swallows it, so the always-on `MASTER_MAP.md` reports:
+**Status: fixed.** All git calls now target `$MEMREPO`; `$MEM` is used only as the file being copied. Verified 2026-10-06 — section 5 renders both real remote URLs instead of `no remote`, and section 6 shows `master -> gitlab/master`. A `git_retry` wrapper (3 attempts, then `INCONCLUSIVE`) now guards the probes, because a killed `git remote get-url` returning empty used to trip the `|| echo` fallback and write "no remote" into the page while the mirror was live — a flaky probe writing a confident falsehood.
+
+`master_map.sh:9` sets `MEM="$MEMDIR/MASTER_MAP.md"`, then used `git -C "$MEM"` at lines 75, 82, 83. `git -C <file>` fails, `|| echo` swallows it, so the always-on `MASTER_MAP.md` reported:
 - GitHub remote: `no remote` — origin exists
 - branch: `master -> no upstream` — it tracks `gitlab/master`
 - `pending: 0` — structurally always 0, so real uncommitted changes would be invisible
@@ -161,14 +166,31 @@ Reproduce: `bash /root/master_map.sh && sed -n '/## 5/,/## 6b/p' /root/MASTER_MA
 Fix: use `$MEMDIR` for git, keep `$MEM` for the file being written.
 
 ### DEFECT-2 — `pending:` means uncommitted files, not unpushed commits
-`gitlab_sync.sh:85` and its `github_sync.sh` twin compute `pending` as `git status --porcelain | wc -l`. With a clean tree and 13 unpushed commits both print `pending: 0 change(s)`.
+`gitlab_sync.sh:85` and its `github_sync.sh` twin computed `pending` as `git status --porcelain | wc -l`. With a clean tree and 13 unpushed commits both printed `pending: 0 change(s)`.
 Reproduce: `bash /root/gitlab_sync.sh --check` while `git -C /root/dev-lab-memory rev-list --left-right --count gitlab/master...HEAD` reports `0 13`.
 Fix: also report `git rev-list --count @{u}..HEAD`.
 
+**FIXED 2026-10-06, in three places** — the defect was the same shape in the sync scripts *and* in `master_map.sh:108`, so fixing only two would have left the always-on page still asserting a false green. All three now print uncommitted files **and** unpushed commits, retried 3× with `INCONCLUSIVE` instead of `0` when the probe is killed (an empty count is never read as zero), and labelled with the branch's **actual** upstream rather than `$REMOTE_NAME` — `origin/master` tracks `gitlab/master` here, so the old label would have named the wrong remote for a correct number.
+Verified by planting a commit: `--check` went from `0 uncommitted, 0 unpushed` to `0 uncommitted, 1 unpushed` on both scripts; probe commit then reverted with `git reset --hard`, leaving HEAD/remotes at `30a2f73` and the tree clean. VERIFIED 2026-10-06
+
 ### DEFECT-3 — the running loop predates the auto-push edit
-`map_storage_loop.sh:10-11` calls both sync scripts with `--push`, but `/tmp/map_storage.log` contains **zero** lines matching `github|gitlab|push` across scans 3→50, and `master` is 13 commits ahead of both remotes. Cause: the loop process was started from a version of the script before the push lines were added (script mtime 2026-09-30 22:05:10). Bash parses a `while` loop body once at start, so editing the file afterwards does not change the running process.
+**Status: fixed, verified 2026-10-06.** The loop body now reaches both remotes: `/tmp/map_storage.log` holds 89 `pushed master` lines (was 0 across scans 3→50), and the live loop process runs the on-disk script. Caveat that made this defect possible and still applies: **bash parses a `while` body once at start, so editing `map_storage_loop.sh` does not change the running process** — after any edit to the loop body, restart it via `devlab_init.sh` (which does exactly that when the pidfile is stale).
+
+`map_storage_loop.sh:10-11` calls both sync scripts with `--push`, but `/tmp/map_storage.log` contained **zero** lines matching `github|gitlab|push` across scans 3→50, and `master` was 13 commits ahead of both remotes. Cause: the loop process was started from a version of the script before the push lines were added (script mtime 2026-09-30 22:05:10). Bash parses a `while` loop body once at start, so editing the file afterwards does not change the running process.
 Reproduce: `grep -c 'github\|gitlab\|push' /tmp/map_storage.log` → `0`; `ps -p $(cat /tmp/map_storage_loop.pid)` → alive.
-Consequence: `MEMORY.md`'s "both auto-pushed every 30min by the loop" is **false in practice**, and 13 commits of memory work are sitting unpushed on disk only.
+Consequence: `MEMORY.md`'s "both auto-pushed every 30min by the loop" was **false in practice**, and 13 commits of memory work were sitting unpushed on disk only.
+
+### DEFECT-4 — a signal-36 kill truncated the entry-point page (found 2026-10-06)
+`/root/MASTER_MAP.md` was found at **21 bytes** — literally only its own title. `master_map.sh` ended with `} > "$OUT"`, a plain truncate-then-write, so a kill mid-write leaves only the bytes already flushed. This is the worst damage class in the lab: the file is read on **every session load**, and it looked present, non-empty and plausible.
+Fix: all three generators now write tmp-then-`mv`/`os.replace` (atomic on the same fs), so a kill can only lose the *new* page, never truncate the live one. In python, `tempfile.mkstemp` in the target directory + `os.replace`, **plus `os.chmod(tmp, 0o644)`** — `mkstemp` creates 0600, so without the chmod the atomic version silently hides the pages from anything not running as root. Verified: modes stayed `-rw-r--r--` and a kill during a scan left the previous content intact.
+Related, still open: `map_storage.sh` copies `/root/sessions/` into the memory repo with `cp -ra`, and signal 36 killed that child during init — the repo copy can lag a scan. Atomic writes protect the pages, not that copy.
+
+### DEFECT-5 — `master_map.sh:97` said `echoecho`
+A shell error that dropped the `## 5. Cloud + mirrors` table header from the always-on page on every run. Found only because the first post-fix run printed `line 97: echoecho: command not found` to stderr. Corrected; the section now renders all four stores. VERIFIED 2026-10-06
+
+### DEFECT-6 — `devlab_init.sh` had no retry anywhere
+Init ran each step exactly once, so a single signal-36 kill ended the whole thing: first run died at `-- scan` with `rc=164` and produced no scan, no master map, no Mega map, no checks — while the loop behind it was happily doing the same work. Every other script in the lab retries; init did not.
+Fix: a `run_step` helper with 3 attempts, 5s backoff, output to `/tmp/devlab_init.<step>.out`. The retry loop lives in the **parent** shell on purpose (MEMORY.md invariant 10: a retry inside a command substitution is killed by the same signal). Verified — the same script now runs every step to completion, `FINAL rc=0`.
 
 ---
 
