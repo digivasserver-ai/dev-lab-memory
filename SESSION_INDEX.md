@@ -5,7 +5,7 @@ Conversation record only — platform state lives in MEMORY.md / MASTER_MAP.md.
 Secret-shaped strings are redacted before writing. Assistant reasoning is
 excluded; this indexes what the human asked for, not what the model said.
 
-Last generated: 2026-10-03T16:48:14Z
+Last generated: 2026-10-06T13:17:02Z
 
 ## opencode.json config addition
 
