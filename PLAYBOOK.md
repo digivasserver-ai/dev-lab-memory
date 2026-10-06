@@ -66,6 +66,7 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | what | evidence | status |
 |---|---|---|
 | Created detailed build plan for integrated Acode+Termux mobile IDE (DevLab Mobile IDE) | This conversation session | VERIFIED 2026-10-06 |
+| Proposed Termux Connector Patch to add Acode-like remote access (FTP/SFTP/WebDAV/Git/cloud) to Termux via rclone-based helper scripts | This conversation session | VERIFIED 2026-10-06 |
 
 ### ADB automation (2026-10-03)
 | what | evidence | status |
