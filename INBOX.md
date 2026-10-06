@@ -647,3 +647,28 @@ Do not repeat:
 - Don't treat empty gh/glab API output as drift — INCONCLUSIVE until .profile is sourced.
 - Don't trust the old "15% of short-lived children randomly" claim in master_map.sh comments; data shows wall-clock lifetime plateau and setsid makes it worse.
 - Don't conclude loops are alive from pid files alone; both were found dead with live-looking state.
+
+## 2026-10-06T14:27:17Z — relayed from Shizuku stuck waiting for service (ses_f00cdb36effeHt22R3jaegTvqj)
+
+Context for a fresh context:
+- Android dev lab in proot (Tumbleweed) on device via wireless ADB; signal 36 / rc=164 still killing short-lived processes system-wide (known, unfixed root cause).
+- Shizuku was the entry point: stuck "waiting for service" after `libshizuku.so` starter runs; sui/rish/rish Terminal experiments ongoing.
+
+What was asked for:
+- Debug Shizuku startup, keep ADB connectivity alive, research Android/Termux/Samsung community repos and Shizuku/rish docs, build a local Termux mirror, screenshot/record the home screen, and finally sweep GitHub public repos for leaked credentials (`/root/gh_leak_scan.py`).
+
+What landed:
+- `/root/gh_leak_scan.py` built and run to completion: Phase 1 tree scan (24 public repos) + Phase 2 local clone-and-compare of 4 credential values by sha256 (23/23 repos scanned, zero failures). Verdict: no real credential exposure; all 37 "shape" hits explained as benign fixtures (e.g. `ghp_abcdefghijklmnopqrstuvwxyz123456` in PROXY-JOURNAL test/security.test.mjs). Scanner now reports clone failures separately.
+- Helper scripts live on disk: `/root/shizuku_up.sh`, `/root/android_ctl.sh`, `/root/autoconnect.sh`, `/root/hc_loop.sh`, `/root/hc_ping.sh`, `/root/endpoint_sync.py`, `/root/lab_backup.sh`, `/root/boot_tasks.sh`, plus Kotlin scaffolds `/root/ktdemo/`, `/root/ktplain/`, `/root/m2seed/`.
+- Wiki docs written: `/root/dev-lab-memory/wiki/ADB-SHELL-CAPABILITIES.md`, `wiki/TERMUX-ADB-SAMSUNG.md`, `wiki/PUTER-BUILDER-COMPARISON.md`; mcp-audit-toolkit docs touched (`docs/SAMPLE-AUDIT.md`, `docs/index.html`, README.md).
+- Noted finding (not fixed in-session): gh_leak_scan SHAPES regex yields ~36 false positives per scan — needs entropy/length gating before next client audit.
+
+Open threads:
+- Shizuku "waiting for service" was never definitively root-caused; rish PKG replacement (`com.termux`) and Termux:Boot prompt ("Start the Termux:Boot app once") were identified as requirements but not closed out.
+- Local Termux apt mirror research (BRING YOUR OWN mirror, krnk.org mirror in use) left as research, not deployed.
+- Signal-36 sender still UNVERIFIED from inside proot.
+
+Do not repeat:
+- Don't trust a leak-scanner "clean" from a failed clone — phase 2 now reports failures explicitly.
+- Signal 36 / rc=164 on short-lived processes is environmental, not a new fault; use retry loops, never trust exit codes.
+- The `ghp_...` hit in PROXY-JOURNAL is the scanner's own test fixture, not a leaked token.
