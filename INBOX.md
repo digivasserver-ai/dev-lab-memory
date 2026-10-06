@@ -821,3 +821,33 @@ Do not repeat:
 - The "knollage memory insert" was the old Re-Inseption ask whose cached transcript shows it never completed (empty write); the live knollage.sh probe supersedes it.
 - "Cached data speed and loops" refers to OpenCode prompt caching, not GitHub/GitLab needing cache; don't chase that as an infra requirement.
 - Don't re-litigate whether devspace existed at session start — it was built inside this session.
+
+## 2026-10-06T14:50Z — relayed from System reboot request (ses_f07dfa536ffeBc7gwO2zJevqzQ)
+
+- **Context for a fresh context:** Started 2026-10-01 15:41Z, ended 22:09Z. Lab was coming out of a power loss (`user[1] "i am coming out of one due to power loss"`); the background loop was dead. Prior morning work was mislaid because nothing in the memory layer pointed at `opencode.db`.
+
+- **What was asked for:** Re-init after reboot; install a file explorer + Markdown viewer on Android; deep-sync/recover memory of prior work (Mega, Drive, Gmail, 22 "API integrations" / Python OAuth key); debug a perceived stall; Google Workspace integration; a popup secret-input window; APK/signing fingerprint help; fix a "terminal reset" bug.
+
+- **What landed (all verified, from `git -C /root/dev-lab-memory log` and session tool output):**
+  - Loop restarted (pid 30493); savepoint `a536c29` aligned local = origin = gitlab + tag, tree clean; tarball `/sdcard/Download/terminal-backup-20261001_175811.tar.gz` (8.9 MB).
+  - `/root/session_index.py` + `/root/dev-lab-memory/SESSION_INDEX.md`: reads `opencode.db` read-only, indexes user turns/token totals/peak context. Committed & pushed to both mirrors at `038c84e`.
+  - `/root/gdrive/gdrive_cli.py` + `/root/gdrive/venv` (CPython 3.11.16): 11 commands, mirrors `mega_cli.py`; OOB flow replaced with loopback `127.0.0.1` + PKCE S256.
+  - APKs in `/sdcard/Download`, hash-verified: `net.gsantner.markor_163.apk`, `me.zhanghai.android.files_40.apk`, `F-Droid.apk`. Markor confirmed installed (its `markor/` dir created 16:10).
+  - Recovered prior work: `opencode.db` session `ses_f0990379effeCEtp6XOPjbyqP7` ("Good morning greeting") holds `qlippoth`/`memorbank`/`openEdlur`/`colabri` — terms absent from lab files, Mega metadata and `storage_map.db`.
+  - Stall diagnosed: always-on payload = 9,038 tokens; `time_compacting` null for all sessions; peak context 309,890 tokens; cache hit 87.3%.
+  - Pasted Google key measured across 7 API calls: Gmail 401, Drive/Calendar/Translate/CustomSearch 403.
+
+- **Open threads:**
+  - User did not supply `/root/.secrets/gdrive_client.json`; OAuth never completed, so Gmail/Drive access is untested.
+  - Pasted Google API key still needs revoking; it is in `opencode.db`/`opencode.log`.
+  - Moorcheh link fix in `scripts/data/integration_external_docs.yaml` unresolved — file not present in proot, no copies found.
+  - User's stated "22 integrations + Python OAuth key" was **not found** in `/root/dev-lab-memory`, `/sdcard`, or `/sdcard/Documents` ("not determinable").
+  - "terminal reset" fix requested but no text discussing it exists in the DB rows.
+  - Session ended with user distrust: `user[64] "i need to get another cli to audit this"`. Requested an audit; subject is unclear, treat with care.
+
+- **Do not repeat:**
+  - OOB/`urn:ietf:wg:oauth:2.0:oob` is deprecated — do not reintroduce it.
+  - `rclone` headless OAuth is a dead end (no browser, no `DISPLAY`).
+  - Universal links are iOS-only; no Xcode/iOS SDK here.
+  - No `adb`, USB passthrough, `keytool`, `java`, or browser in this proot; `termux-dialog`/clipboard return nothing.
+  - Do not search lab files/Mega/`storage_map.db` again for `colabri`/`memorbank`/`openEdlur`/`mpcvault`; only real hit was `mpcvault.svg`.
