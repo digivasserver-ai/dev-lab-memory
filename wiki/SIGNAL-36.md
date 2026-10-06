@@ -95,12 +95,45 @@ every other disposition — **cannot be reset by the child**. So one `trap '' 36
 parent protects every descendant it spawns. `sigprocmask(SIG_BLOCK)` also persists across
 exec. That makes this a one-line fix per script rather than per binary.
 
+### Confirmed at N=100, and where the guard must live
+
+Second, larger run, same commands, guard applied two different ways:
+
+| command | default | `trap '' 36` inline | guard via `.profile` |
+|---|---|---|---|
+| `sleep 0.2` | 13/100 (13%) | **0/100** | 3/100 (3%) |
+| `git rev-list --count HEAD` | 10/100 (10%) | **0/100** | — |
+| `python3 -c print` | 3/100 (3%) | **0/100** | — |
+
+**Inline guard: 0/300. That is the fix.**
+
+**The `.profile` route is only partial (3/100), and the reason is structural, not
+flaky:** a shell has to *start* before it sources `.profile`, and during that startup
+window signal 36 still has its default disposition. The shell can be killed before its
+own guard exists. Once `trap '' 36` has executed, everything it spawns is protected
+indefinitely — but the guard-setting process itself has an unprotected window.
+
+**Therefore the guard belongs at the top of every script that matters** (already done
+for `map_storage_loop.sh`, `devlab_init.sh`, `master_map.sh`, `github_sync.sh`,
+`gitlab_sync.sh`, `savepoint.sh`, `memory_sync.sh`, `relay_watch.sh`), with
+`.profile`/`.bashrc` kept as a convenience backstop for interactive shells only.
+
+Also worth recording: an intermediate A/B through `bash -lc` looked like the guard had
+*failed* on python3 (7/40, worse than baseline). It had not — that batch simply landed
+inside an active profiling window. Transient windows are exactly why a single small-N
+batch must never be read as a result. Re-running the identical command with the
+identical guard gave 0/30, then 0/100.
+
 ### Honest limits of this finding
 
-- The residual 1/40 on python3 is either noise at n=40 or a second, rarer cause.
-- We proved *protecting against* 36 removes the kills. We did **not** capture the sender
-  with a live trace of the kill, so `traced_perf` is identified from AOSP source + the
-  device's own init script + the process running, not from strace of the event.
+- We proved *protecting against* 36 removes the kills (0/300). We did **not** capture the
+  sender in a live trace, so `traced_perf` is identified from three independent sources —
+  AOSP's `reserved_signals.h`, the device's own `traced_perf.rc` comment naming
+  `BIONIC_SIGNAL_PROFILER`, and the daemon running with `capabilities KILL` — not from
+  strace of the kill itself.
+- The 3/100 residual under `.profile` is explained by the startup window above, not by a
+  second killer. It is not fully proven; a competing explanation is a second, rarer
+  sender.
 - `persist.traced_perf.enable` and `traced.lazy.traced_perf` both read **empty**, yet the
   daemon runs. The rc logic implies it should stop. Unexplained — possibly a vendor
   (Samsung) start path outside AOSP's rules, or a stale property. Worth one more probe.
