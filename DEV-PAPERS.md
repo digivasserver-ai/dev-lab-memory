@@ -21,6 +21,7 @@ Read in this order:
 17. wiki/REINIT.md — rebuild this lab from a wiped phone, incl. the invariants that cost the most time to learn
 18. wiki/CONTROL-CENTER.md — planned single-app consolidation: one app with the functions now spread across several (not started)
 18a. wiki/HEYPUTER-BUILDER.md — collaboration assessment of HeyPuter/builder: no CI + 65 tests, clean MCP client, strategic MCP-distribution angle
+18b. wiki/ASHELLYOU.md — aShellYou ADB client assessed from its wiki: non-root own-uid app driving real ADB (4 transports), i.e. prior art for the CONTROL-CENTER transport constraint + a target-device switch we do by hand (assessment only, source not read)
 19. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
 19a. wiki/android/AI-PONT-TV-DEVICE-PROFILE.md — secondary lab device (Changhong TV, product DVB99OB), NOT main. Main = SM-S721B: live profile /root/device_profile.md, target /root/adb_main.sh, TV target /root/adb_tv.sh
 20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison

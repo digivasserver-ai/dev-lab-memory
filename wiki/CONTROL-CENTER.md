@@ -47,6 +47,16 @@ needing N apps open at once to see and drive the lab"**. Consolidation, not accu
   no Gradle. Its `HubListener`/`HubStore` split is the pattern to copy for anything that
   needs to keep running while the UI is closed.
 
+## Existing prior art (added 2026-10-06): aShellYou
+
+`wiki/ASHELLYOU.md` inventories the **aShellYou** ADB client (DP-Hridayan), assessed from its
+own wiki only. It matters here for one specific reason: it is a working, public, non-root app
+that drives a real ADB channel as **its own uid** — which is precisely the constraint below that
+this plan was designing against. It also ships a **target-device switch** (host device vs own
+device), and this lab already has that split by hand via `adb_main.sh` / `adb_tv.sh`.
+So the transport problem is not unsolved in the world; it is unsolved *in our code*.
+Nothing has been adopted or forked — assessment only, source not read.
+
 ## The one hard constraint, stated plainly
 
 The consolidated app is still **its own uid**. It cannot read `/root`, and it cannot reach
