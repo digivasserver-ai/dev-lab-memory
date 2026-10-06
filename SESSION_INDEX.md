@@ -7,14 +7,14 @@ excluded; this indexes what the human asked for, not what the model said.
 
 - schema read: **v2** (session_v2 + session_message)
 - sessions found: **18**
-- last generated: 2026-10-06T13:21:25Z
+- last generated: 2026-10-06T13:21:45Z
 
 ## opencode.json config addition
 
 - session id: `ses_f0d35d697ffea4Lesf1KWDKX41`
 - span: 2026-09-30 14:48Z -> 2026-09-30 21:00Z
 - directory: `/root`
-- model: {"id":"muse-spark-1.3-contributor-free","providerID":"opencode","variant":"xhigh"}
+- model: muse-spark-1.3-contributor-free (xhigh)
 - user turns: 44
 - assistant calls: 188
 - tokens: in 3,440,858 / out 39,679 / reasoning 25,373
@@ -44,7 +44,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_f0be073f6ffemKEc4f07dvaaIw`
 - span: 2026-09-30 21:01Z -> 2026-10-01 01:44Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 39
 - assistant calls: 456
 - tokens: in 7,640,300 / out 149,983 / reasoning 39,606
@@ -74,7 +74,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_f0990379effeCEtp6XOPjbyqP7`
 - span: 2026-10-01 07:48Z -> 2026-10-01 14:08Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 7
 - assistant calls: 46
 - tokens: in 271,566 / out 12,579 / reasoning 8,521
@@ -97,7 +97,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_f07dfa536ffeBc7gwO2zJevqzQ`
 - span: 2026-10-01 15:41Z -> 2026-10-01 22:10Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 65
 - assistant calls: 261
 - tokens: in 2,892,573 / out 65,886 / reasoning 22,371
@@ -127,7 +127,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_f0670bbbbffexUjqixk1paCvbG`
 - span: 2026-10-01 22:21Z -> 2026-10-02 08:08Z
 - directory: `/root`
-- model: {"id":"fledge-alpha-free","providerID":"opencode","variant":"max"}
+- model: fledge-alpha-free (max)
 - user turns: 92
 - assistant calls: 349
 - tokens: in 5,970,677 / out 99,617 / reasoning 0
@@ -157,7 +157,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_f042cd616ffe3Wn3fXVaDxpFZE`
 - span: 2026-10-02 08:55Z -> 2026-10-02 10:24Z
 - directory: `/root`
-- model: {"id":"fledge-alpha-free","providerID":"opencode","variant":"max"}
+- model: fledge-alpha-free (max)
 - user turns: 10
 - assistant calls: 43
 - tokens: in 474,072 / out 11,201 / reasoning 28,290
@@ -183,7 +183,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_f01ae8a4cffeZSAnd4n3QrU1bt`
 - span: 2026-10-02 20:32Z -> 2026-10-03 00:28Z
 - directory: `/root`
-- model: {"id":"longcat-2.5-preview-free","providerID":"opencode","variant":"medium"}
+- model: longcat-2.5-preview-free (medium)
 - user turns: 37
 - assistant calls: 119
 - tokens: in 797,634 / out 31,347 / reasoning 0
@@ -213,7 +213,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_f00cdb36effeHt22R3jaegTvqj`
 - span: 2026-10-03 00:38Z -> 2026-10-04 19:24Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 130
 - assistant calls: 865
 - tokens: in 10,923,115 / out 163,166 / reasoning 131,552
@@ -243,7 +243,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_efd76d1f6ffeS1KtUZ09e7v6e8`
 - span: 2026-10-03 16:11Z -> 2026-10-03 23:46Z
 - directory: `/root`
-- model: {"id":"muse-spark-1.3-contributor-free","providerID":"opencode","variant":"xhigh"}
+- model: muse-spark-1.3-contributor-free (xhigh)
 - user turns: 238
 - assistant calls: 904
 - tokens: in 2,859,969 / out 145,123 / reasoning 93,292
@@ -273,7 +273,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_efa147e25ffe51rBP5hEVovgpg`
 - span: 2026-10-04 07:58Z -> 2026-10-04 13:05Z
 - directory: `/root`
-- model: {"id":"muse-spark-1.3-contributor-free","providerID":"opencode","variant":"xhigh"}
+- model: muse-spark-1.3-contributor-free (xhigh)
 - user turns: 9
 - assistant calls: 270
 - tokens: in 461,122 / out 44,117 / reasoning 29,908
@@ -298,7 +298,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_ef7cd8252ffeg26Z6cnC9xYZsX`
 - span: 2026-10-04 18:34Z -> 2026-10-04 22:03Z
 - directory: `/root`
-- model: {"id":"big-pickle","providerID":"opencode"}
+- model: big-pickle
 - user turns: 28
 - assistant calls: 336
 - tokens: in 538,921 / out 91,466 / reasoning 44,818
@@ -328,7 +328,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_ef784261bffeiscME1fAS5QL3w`
 - span: 2026-10-04 19:54Z -> 2026-10-04 23:52Z
 - directory: `/root`
-- model: {"id":"muse-spark-1.3-contributor-free","providerID":"opencode","variant":"xhigh"}
+- model: muse-spark-1.3-contributor-free (xhigh)
 - user turns: 74
 - assistant calls: 447
 - tokens: in 563,197 / out 72,719 / reasoning 16,695
@@ -358,7 +358,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_ef66c7f02ffeF8lxHw3h3aJFtk`
 - span: 2026-10-05 01:00Z -> 2026-10-05 15:43Z
 - directory: `/root`
-- model: {"id":"big-pickle","providerID":"opencode"}
+- model: big-pickle
 - user turns: 18
 - assistant calls: 249
 - tokens: in 2,637,730 / out 28,318 / reasoning 7,087
@@ -388,7 +388,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_ef30f2067ffe1JE3HRtCLbhWVI`
 - span: 2026-10-05 16:41Z -> 2026-10-05 16:41Z
 - directory: `/root`
-- model: {"id":"longcat-2.5-preview-free","providerID":"opencode"}
+- model: longcat-2.5-preview-free
 - user turns: 1
 - assistant calls: 70
 - tokens: in 646,949 / out 4,067 / reasoning 18,474
@@ -405,7 +405,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_ef30e3786ffeI8Tgle0AG1rnaA`
 - span: 2026-10-05 16:42Z -> 2026-10-05 17:26Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 8
 - assistant calls: 193
 - tokens: in 225,133 / out 32,441 / reasoning 10,220
@@ -429,7 +429,7 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_eeeec9fafffefXLINWJR8ZAjXd`
 - span: 2026-10-06 11:57Z -> 2026-10-06 12:00Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 1
 - assistant calls: 108
 - tokens: in 104,328 / out 24,807 / reasoning 15,785
@@ -446,9 +446,9 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_eeeb64e4dffeXWTaseiOiaAzm3`
 - span: 2026-10-06 12:56Z -> 2026-10-06 13:10Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 4
-- assistant calls: 130
+- assistant calls: 131
 - tokens: in 89,498 / out 27,370 / reasoning 10,770
 - cache read: 6,877,185 (write 0)
 - peak single-call context: **90,093**
@@ -465,12 +465,12 @@ excluded; this indexes what the human asked for, not what the model said.
 - session id: `ses_eeea5c528ffeinihDy3Pv185Jc`
 - span: 2026-10-06 13:14Z -> 2026-10-06 13:20Z
 - directory: `/root`
-- model: {"id":"space-bunny-free","providerID":"opencode","variant":"max"}
+- model: space-bunny-free (max)
 - user turns: 15
-- assistant calls: 31
-- tokens: in 61,356 / out 9,250 / reasoning 5,744
-- cache read: 902,272 (write 0)
-- peak single-call context: **58,063**
+- assistant calls: 33
+- tokens: in 64,592 / out 9,593 / reasoning 6,652
+- cache read: 1,021,568 (write 0)
+- peak single-call context: **62,360**
 - compaction: NEVER RAN
 
 **What was asked for**
@@ -497,11 +497,11 @@ excluded; this indexes what the human asked for, not what the model said.
 | metric | value |
 |---|---|
 | sessions | 18 |
-| assistant calls | 5065 |
-| input tokens | 40,598,998 |
-| output tokens | 1,053,136 |
-| cache-read tokens | 827,864,749 |
-| peak context | 4,166,202 |
+| assistant calls | 5068 |
+| input tokens | 40,602,234 |
+| output tokens | 1,053,479 |
+| cache-read tokens | 827,984,045 |
+| peak context | 4,170,499 |
 
 If peak context is climbing toward 200k+, start a fresh session. The
 always-on memory layer is ~9k tokens, so context growth is conversation,
