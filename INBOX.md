@@ -525,3 +525,66 @@ Do not repeat:
 - No sqlite3 CLI; use `python3` with `file:...?mode=ro`.
 - The live message table is session_message (data JSON, top-level "text" for user turns); session_v2 holds title/status.
 - One user turn with 1 user row and 22 assistant rows in this session; assistant content lives under `content[].type == "text"` / tool results in `state.content`.
+
+## 2026-10-06T13:51:00Z — relayed from Dev-lab initialization (ses_ef784261bffeiscME1fAS5QL3w)
+
+Context for a fresh context:
+- Lab memory layer at /root/dev-lab-memory, MEMORY.md/MASTER_MAP.md/PLAYBOOK.md/INBOX.md, mirrors via github_sync.sh/gitlab_sync.sh.
+- Signal 36 / rc=164 background killer was already chewing on mirror pushes; two opencode tabs were sharing one working tree.
+
+What was asked for:
+- "Dev-lab init", then mostly cross-tab collaboration experiments: notes in INBOX.md, a checker tripwire, shared git work, plus a long tail of WorldSportsBetting/casino-viewer questions.
+
+What landed:
+- `/root/memory_sync.sh` patched to strip jsonc control chars/trailing commas; now reports instructions:5, references:14, missing:0 (was false-alarming).
+- INBOX.md used as the cross-tab note channel; `/root/inbox_watch.sh` 10s hash checker created (pid 18646 then later dead), writing /root/INBOX_NEW.flag.
+- Verified mirror convergence: local == GitHub == GitLab == `2e908e6` (via REST API), then `fc48441` after a backgrounded push.
+- Fixed push_retry blank-line regression: on success captured output was never printed (Test C).
+- HeyPuter/builder evaluated by tab B: suite 68/68 green via npmmirror Node tarballs in /root/toolchain/, drafted ci.yml; Puter/builder branch `ci/add-github-actions-workflow`, commit `617c3ea`, PR not pushed (user gate).
+- Gmail: no API access — `/root/gdrive/gdrive_cli.py whoami` fails, status in /root/devspace/google/auth/GMAIL-STATUS.md.
+- Casino probes verified: Cash Volt (Red Tiger) RTP 95.71%, operator-configurable 91–96%; WSB catalogue open (3,183 games) but has NO RTP field.
+- Browser-read WSB account data: turnover met 129.38 / required 1000 (block message says 129.38/1500.00 (9%)), casino bonus funds R5000, withdrawable R0.08, KYC A, withdrawals blocked, client record 2026-09-13.
+
+Open threads:
+- Signal-36 cause still unverified; wakelock theory falsified by tab B.
+- WSB turnover panel blank on the app's UI while backend record exists — display gap, unresolved.
+- 1000 vs 1500 turnover totals never resolved; cannot reach second account/browser.
+- Two hc_loop.sh instances (pids 18548, 18836) flagged, left running.
+- Puter PR still waiting on user gate.
+
+Do not repeat:
+- Don't trust `git ls-remote` for reachability here — it returns empty silently; verify with REST/ref checks.
+- Don't treat empty tool results as "no match" — empty is inconclusive on this box.
+- Don't kill/collide over the shared working tree (index.lock contention between tabs).
+
+## 2026-10-06T13:51:08Z — relayed from Dev-lab initialization (ses_ef784261bffeiscME1fAS5QL3w)
+
+### Context for a fresh context:
+- Dev lab was freshly initialized on 2026-10-04: MEMORY.md, STORAGE_MAP.md, sessions/LATEST.md regenerated, map_storage_loop alive (pid 29349), mega scan rc=0 (7445 entries, scan_id=148), GITLAB_TOKEN/GITHUB_TOKEN set.
+- Two opencode tabs ran side-by-side on the same proot; tab A (this session) and tab B (`HeyPuter/builder`) could not message directly and used `/root/dev-lab-memory/INBOX.md` as the note channel.
+- Environment hazard recorded as "signal 36": a background killer hits short-lived processes at ~15% (rc=164, "Real-time signal 2"). No PID 1 in namespace; not Docker/Podman/hypervisor. Sender never identified.
+
+### What was asked for:
+- "Dev-lab init", master-map regeneration, `memory sync` with cross-tab notes through INBOX.md, inbox checker tooling, and help troubleshooting sync/push failures.
+- Later the user pivoted to a gambling question: 30x turnover clause on a R5000 balance at worldsportsbet.co.za (WSB), scraping for low-RTP slots, and reading their live account/turnover via the phone browser.
+
+### What landed:
+- `/root/memory_sync.sh` patched: jsonc-tolerant config parse (`json.loads` choked on control chars/trailing commas) and push exit codes propagated instead of testing `tail` (seq 263, 1455; blank-line-on-success bug in `push_retry` fixed, verified end-to-end via `/tmp/verify_blank.sh`).
+- `MASTER_MAP.md` regenerated 2026-10-04 19:57Z; DB 48 scans, 8860 files, mega_files 891024 rows, root 72G/225G, master at 4e0a4c2 (seq 85).
+- INBOX.md collab protocol written: append-only notes, cross-verify claims, flag conflicts first. `/root/inbox_watch.sh` 10s checker raising `/root/INBOX_NEW.flag` + beep; tightened to fire only on new `## ` sections (pid 20311, commit 503985e; seq 483, 687).
+- Mirrors verified in sync by REST API with 40-hex validation: local == GitHub == GitLab == `2e908e6`, pending=0 (seq 1740).
+- WSB catalogue scraped to `/tmp/wsbcat/p1.json…p32.json` (3,183 games, 51 providers); CMS token at `/tmp/cms_token.txt`, site bundle `/tmp/bundle.js` (5.8MB) (seq 3515). Lowest stakes R0.02; Blood Suckers RTP 98% / min R0.25; Cash Volt RTP ≈95.71% verified from its HELP panel (seq 3398, 3470).
+- Live account read from the browser page store (token not exfiltrated): turnover met 129.38, remaining 870.62, required 1000, while block message cites 129.38/1500.00 (9%) under the 30X clause — two conflicting totals (seq 3886). Wallet header: sports wallet 21.48, second wallet R0.08 (seq 3843).
+- Kotlin toolchain verified: kotlinc 2.4.20 + Java 17 + Gradle 9.8.0, demo builds in `/root/ktdemo/`, env `/root/tc_env.sh` (seq 3537).
+
+### Open threads:
+- Signal-36 sender still UNVERIFIED; needs host-side evidence (`dmesg` / real Termux). Practical rule recorded: short-lived processes are unreliable; retry loops + log everything, never trust your own rc.
+- User's WSB turnover panel shows blank/0 while backend shows 129.38 met — mismatch unexplained (seq 3909). "Place it in the other account" / second WSB account clarification was in progress when the session ended.
+- Gmail access requested for Puter work: not available (`/root/gdrive/gdrive_cli.py whoami` fails; no `/root/.secrets/gdrive_client.json`; see `/root/devspace/google/auth/GMAIL-STATUS.md`) (seq 1865).
+- HeyPuter/builder: 66 pass / 0 real failures / 2 killed (Node 24.18.1), 65 pass / 3 killed (Node 22.20.0); ci.yml drafted, PR gate still a user decision.
+
+### Do not repeat:
+- Wakelock theory of signal-36 — falsified; `termux-wake-lock` is held, `isFrozen=false`, and cannot be run from inside proot anyway.
+- "memory sync rc=0 ⇒ pushes succeeded" — previously trusted, actually masked ~15% signal-36 kills; always verify pushes by ref/API.
+- "suite 68/68 green" — 68 was the test count; correct figures: 66/65 pass, rest killed, 0 real failures.
+- `git ls-remote` can silently return empty under signal 36 — useless without error checking.
