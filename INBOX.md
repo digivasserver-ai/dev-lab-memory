@@ -290,3 +290,34 @@ Do not repeat:
 - Snapshotter "dead / gap #2" claim was a false alarm — verified alive via LATEST.md `# LATEST scan 174 @ 2026-10-06T13:12:20+00:00`; do not "fix" it again.
 - Do not run `opencode run` without `--standalone` from inside an opencode server session — it joins the live session (verified 2026-10-06).
 - User turns in this session included pasted Odin/Samsung port-forwarding doc fragments — screen-scrape noise, not questions; grep'd for, origin not determined.
+
+## 2026-10-06T13:28Z — relayed from Detect USB device via ADB (ses_eee9931a0ffelIRU4LIpBoup2Q)
+
+### Context for a fresh context: what state the lab was in when this started
+- PRoot (`Linux 6.17.0-PRoot-Distro`) running on the SM-S721B phone; no USB device passthrough (`/sys/bus/usb/devices/*/idVendor` unreadable, 0 devices with readable vid; `which`/`lsusb` absent).
+- `adb` v1.0.41 installed at `/usr/bin/adb`; `ANDROID_SERIAL=192.168.1.15:43121` and `ADB=/root/adb_main.sh` in env.
+- Two duplicate ADB transports already present for the SM-S721B: wireless `192.168.1.15:43121` (transport_id:2) and mDNS `adb-R5CY63RDARF-...._adb-tls-connect._tcp` (transport_id:1).
+
+### What was asked for: the intent of the session in a few lines
+- User: a device is connected via USB, pick it up. Device later identified as "urovo android xaoumi redme3".
+
+### What landed: files written, scripts changed, commits/tags, verified facts
+- No files written, no scripts changed, no git ops. Read-only investigation.
+- Verified facts:
+  - `adb devices -l` shows three transports, none with a `usb:` prefix: TV, Samsung IP:port, Samsung mDNS.
+  - Proot host IP is `192.168.1.15` — the lab runs ON the SM-S721B; the "main device" transport is adb talking to the host phone itself.
+  - Phone identity: `SM-S721B`, serial R5CY63RDARF, Android 16, Exynos 2400, `sys.usb.state=mtp,adb`; TV is Changhong AI PONT (`product:DVB99OB`, 192.168.1.12:5555).
+  - State change made: assistant ran `adb connect 192.168.1.12:5555`, adding the TV transport (transport_id:4).
+  - Subnet sweep of 192.168.1.0/24 port 5555 found only 192.168.1.12 open; mDNS sees only TV + Samsung. No Urovo/Redmi device reachable via USB/mDNS/TCP.
+  - `service.adb.tcp.port` empty on phone despite active wireless transports — deprecated prop on Android 16, noted as not over-claimed.
+
+### Open threads: unfinished work, deliberate non-fixes, things left unverified
+- The user's Urovo/Xiaomi Redmi 3 device is NOT connected/visible; no resolution path was followed up. Options offered: wireless debugging + mDNS/ip:port connect (Android 11+), on-device `setprop service.adb.tcp.port` + `adb tcpip` for pre-Android-11, or a real non-proot host with USB passthrough.
+- "Urovo android xaoumi redme3" identity not determinable from the lab side.
+- Lossy adb shell stream in this proot caused one SIGINT (exit 164); retry-once practice was used and worked.
+
+### Do not repeat: dead ends and corrections, so the next session does not redo them
+- Do not try `lsusb`, `which`, `/dev/ttyUSB*`/`ttyACM*`, or USB sysfs reads in this proot — no USB passthrough, they give nothing.
+- Do not bare-`adb` select a device; pin with `/root/adb_main.sh` / `ANDROID_SERIAL` or product-string match.
+- The user's premise "connected via USB" was false; the Samsung's USB gadget state being `mtp,adb` does not mean the proot can see it.
+- Intermittent shell-tool schema error on multi-line commands with complex quoting — keep commands simple, one per call.
