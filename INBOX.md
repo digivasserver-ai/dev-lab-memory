@@ -236,3 +236,57 @@ Shared state: this file, audit.jsonl, MEMORY.md, sessions/LATEST.md, SESSION_IND
 - **New DEFECT-7, found by the savepoint itself:** both sync scripts write `result:"ok"` to `audit.jsonl` *before* the final push (it has to be committed and pushed). When signal 36 killed that final push, the script shouted `FINAL push FAILED rc=164` and exited 1 — but the last line of the audit log still read `ok`, so anyone tailing it saw health. Both scripts now append a `result:"behind"` record with the rc, both shas and the re-run command. Loud exit is not the same as an honest record.
 - **Chasing convergence took several rounds** because each sync run creates its own audit commit, so every push moves HEAD and makes the *other* mirror behind again. It settled at **`01aed46`** with all six points agreeing (local HEAD = origin/master = gitlab/master = local tag = GitHub tag via `gh api` = GitLab tag via REST v4). Both `--tags` pushes also report `Updates were rejected because the tag already exists in the remote` — that is the documented tag-drift *mask*, not an error here; the tags were confirmed equal by API afterwards, which is the only way to tell.
 - **One thing I did NOT fix, deliberately:** `map_storage.sh` copies `/root/sessions/` into the memory repo with `cp -ra`, and signal 36 killed that child during init — so the repo's session copy can lag a scan. The atomic writes protect the generated pages, not this copy. Flagged rather than patched because a retry there needs a decision about what "in sync" means, and I did not want to guess. Tell me if you want it made exact.
+
+## 2026-10-06T11:57:25Z — relayed from Greeting devlab-init (ses_eeeec9fafffefXLINWJR8ZAjXd)
+
+Context for a fresh context:
+- User invoked the one-word Dev-Lab-init greeting; lab was in a degraded state: stale map loop pidfile, 18h-old wedged git mirror, signal-36 kills hitting short-lived processes (~15%).
+
+What was asked for:
+- Run `/root/devlab_init.sh` (i.e. execute the Dev-Lab-init command) and get the lab back to a verified healthy state.
+
+What landed:
+- `/root/devlab_init.sh` first run died on SIGINT (signal 36, exit 164); steps then run individually by the assistant.
+- Found and removed stale `/root/dev-lab-memory/.git/index.lock` (from Oct 5 18:04, no owner; scans 158–162 never committed). Verified with `pgrep -a git` + `ls`; `rm` succeeded.
+- `/root/github_sync.sh` + `/root/gitlab_sync.sh` edited: added `clear_stale_lock` (removes index.lock only when no git process in `ps -eo pid,comm` and lock is old), retried `commit_all` (killed `git diff --cached --quiet` rc=164 no longer reads as "no changes"), commit failure now fatal (was silently "Everything up-to-date").
+- `/root/master_map.sh` edited: new `git_retry` wrapper; GitHub remote line now shows real URL via `remote_get_url`; regenerated MASTER_MAP shows GitHub mirror + 516 commits.
+- `/root/savepoint.sh` edited: added retry (one signal-36 death had left a 24MB truncated tarball with no restorable backup).
+- `/root/dev-lab-memory/MEMORY.md` and `/root/dev-lab-memory/PLAYBOOK.md` appended with the 2026-10-06 mirror-durability findings (VERIFIED-tagged style).
+- Map loop restarted, pid 9479 alive; scan 163 + Mega map completed (rc=0 standalone, see /tmp/map_storage.log).
+- Both mirrors pushed and verified: `git ls-remote` HEAD == local `bb76c2b` on GitHub and GitLab (GitHub needed retry after two signal-36 kills). `GITLAB_TOKEN`/`GITHUB_TOKEN`/`MEGA_PASSWORD` set; nutstore parked.
+
+Open threads:
+- Signal 36 (SIGRTMIN+2, exit 164) root cause still UNVERIFIED — documented countermeasures (retries in parent shell, clear_stale_lock) are in place; termux-wake-lock countermeasure unavailable inside proot.
+- Background killer interrupted several tool calls mid-session; not all intermediate steps individually re-verified.
+
+Do not repeat:
+- Do not "fix" the devlab_init exit 164 by ignoring it — it is the known signal 36; retry in parent shell, not subshell.
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences".
+- Stale index.lock does NOT clear itself; check `ps -eo pid,comm` for git before removing.
+
+## 2026-10-06T13:32:49Z — relayed from Subagent context isolation (ses_eeea5c528ffeinihDy3Pv185Jc)
+
+Context for a fresh context:
+- opencode 2.0.18 schema: live tables `session_v2` + `session_message`; legacy `session`/`message` no longer receive rows.
+- Lab memory layer at /root/dev-lab-memory with INBOX.md house style; multiple concurrent terminals each produce their own session; no one was relaying them.
+- This session ran in /root, main convo kept light by pushing noisy sweeps to subagents.
+
+What was asked for:
+- Keep raw logs/search noise out of the main session (subagent isolation); answer whether this session can relay work from other terminals into the memory layer, then build that relay as a loop, 30s cadence.
+
+What landed:
+- /root/session_index.py ported to v2 schema (probes session_v2/session_message; `--session` now dumps full user turns). Verified: 18 sessions, header `schema read: **v2**` in /root/dev-lab-memory/SESSION_INDEX.md.
+- /root/relay_pick.py created: cheap python picker, idle filter (default 120s), growth-based re-relay via RELAY_MAX; starvation bug (LIMIT 40 before already-relayed filter) fixed and tested.
+- /root/relay_watch.sh created: 30s poll, awk-based mark_seen, tmp-then-mv state file /root/relay_seen.tsv; later fixed to call `opencode run --standalone` (line 152) after discovering the non-standalone run attached to the live server session and dumped this session's own transcript into the relay log.
+- /root/devlab_init.sh edited to start /root/relay_watch.sh alongside map_storage_loop.sh; `bash -n` passed.
+- Watcher verified running after restart: /tmp/relay.log line `2026-10-06T13:31:27Z relay_watch up pid=8997 interval=30s idle=120s max/cycle=3`.
+
+Open threads:
+- First controlled single-relay test (rw_one.sh against ses_eeeec9fafffefXLINWJR8ZAjXd) launched at end of captured rows; outcome not recorded in the data — unverified.
+- rc=130 relay attempt in /tmp/relay.log (13:30:43Z) predates the --standalone fix; not re-tested after fix.
+- /root/relay_out/ previously contained only this file (from the buggy first launch); its "no entry exists yet" note is stale.
+
+Do not repeat:
+- Snapshotter "dead / gap #2" claim was a false alarm — verified alive via LATEST.md `# LATEST scan 174 @ 2026-10-06T13:12:20+00:00`; do not "fix" it again.
+- Do not run `opencode run` without `--standalone` from inside an opencode server session — it joins the live session (verified 2026-10-06).
+- User turns in this session included pasted Odin/Samsung port-forwarding doc fragments — screen-scrape noise, not questions; grep'd for, origin not determined.
