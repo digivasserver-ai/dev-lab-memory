@@ -728,3 +728,38 @@ Do not repeat:
 - The kotlin-stdlib path `Digivas.server's S24 FE > sui > New026-10-03T00:32.4.20/...` was searched from both proot and adb shell and not found — don't re-hunt it.
 - Kotlin demo "classpath issue" was a dead end; the fix was simply re-running after the freeze killed the prior process.
 - Earlier ADB deeplink session transcript came back SIGINT-truncated; its state was reconstructed from summaries, not re-executed.
+
+## 2026-10-06T14:38Z — relayed from Integrating Termux additions and F-Droid APKs (ses_f01ae8a4cffeZSAnd4n3QrU1bt)
+
+**Context for a fresh context**
+- Session ran 2026-10-02T20:32Z → 2026-10-03T00:28Z (37 user turns) on the Tumbleweed proot station; Samsung phone R5CY63RDARF (SDK 36) reachable via adb; findings 001–005 already in /root/devspace/findings/.
+- User had just loaded the phone with Termux plugins + F-Droid APKs and staged Shizuku v13.7.0 and sui-riru v13.5.1 under /sdcard/Download.
+
+**What was asked for**
+- Survey shared storage for the new Termux/F-Droid state and record it for the lab.
+- Start Shizuku from this shell; advise on rish/Shizuku-API and "can we root without tripping knox".
+- Fix an AutoPie action failing `ffmpeg: command not found` ("fix your way"); replay a tap/swipe sequence; grant app.devswitch WRITE_SECURE_SETTINGS; inventory Termux plugins; "get live screen".
+
+**What landed**
+- Created/appended /root/devspace/findings/006-TERMUX-FDROID-STATE.md (storage audit, Shizuku + rish notes, sui-riru staging, Shizuku-start verification, plugin set); one line appended to /root/dev-lab-memory/audit.jsonl; `/root/memory_sync.sh` rc=0, GitHub master 8f494e8..fd2c64e + tag push, GitLab up-to-date.
+- Shizuku server started/restarted 4× via `adb shell /data/app/~~…/moe.shizuku.privileged.api-…/lib/arm64/libshizuku.so`; last verified pid 6601; re-run is safe (kills + restarts).
+- Input replay verified: `adb shell 'sleep 1; input tap 540 900; …'` → "done", user confirmed "worked".
+- `adb -s 192.168.1.15:40377 shell pm grant app.devswitch android.permission.WRITE_SECURE_SETTINGS` → dumpsys shows granted=true.
+- ffmpeg 8.1.3 + ~50 Termux debs fetched to /tmp/tdebs, extracted, copied into /data/data/com.termux/files/usr; `ffmpeg -version` verified from the proot shell.
+- Plugin inventory verified via pm/dumpsys: com.termux 0.118.3, boot 0.8.1, gui 0.1.6, api 0.53.0, tasker 0.9.0, styling 0.32.1, nix 0.118.0_v0.3.7_nix; extra emulators Terminator 2.3.3, Termux:Plus 5.7.0, TermuC 0.2.4.
+- Saved valid /sdcard/Download/convert-to-webp.autopie.json; diagnosed AutoPie failure: it runs its own embedded Termux, so the real fix is `pkg install ffmpeg imagemagick` inside AutoPie's terminal or an `install.dependencies.pkg` block (catalog format at github.com/cryptrr/autopie-commands).
+- Knox verdict: no root path on Samsung without tripping the Knox eFuse; advised staying on Shizuku (uid 2000).
+- Second Samsung spotted on LAN: adb-G99GLO0CHOD00138042 at 192.168.1.12:5555 (classic adb, no pairing).
+
+**Open threads**
+- AutoPie ffmpeg fix NOT completed — needs `pkg install` inside AutoPie's embedded Termux by the user; unverified.
+- "can you get live screen" and a final "hi" never answered: last 3 assistant rows empty, last attempt errored `getaddrinfo ETIMEOUT opencode.ai`.
+- Shizuku starter not yet aliased into ~/.termux/boot (suggested only); rish not exported from the Shizuku app.
+- Root decision pending: sui-riru zip staged only, needs Magisk + Riru v25+, would trip Knox.
+
+**Do not repeat**
+- Don't fix AutoPie via the com.termux prefix — AutoPie uses its own embedded Termux and cross-app /data/data is blocked; that copy only works inside the proot.
+- Don't stage files to /data/local/tmp from proot expecting `adb shell` to see them — device-side ls doesn't show proot-written files (views diverge, mechanism unexplained).
+- Pairing transport 192.168.1.15:40377 drops mid-session; use the persistent mDNS TLS device `adb-R5CY63RDARF-AZMGra._adb-tls-connect._tcp`; pairing codes are single-use.
+- packages.termux.dev Packages.xz would not parse as xz — fetch Packages.gz instead.
+- "deep synvv" was never clarified — not a real task, don't chase it.
