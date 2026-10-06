@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-06T14:05:00+00:00 | host=aarch64 openSUSE Tumbleweed | root=73G/225G (33%)
+Updated: 2026-10-06T14:10:14+0000 | host=aarch64 openSUSE Tumbleweed | root=72G/224G (32%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -29,7 +29,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | savepoint.sh | `/root/savepoint.sh` | 2026-10-06 12:15:18 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-10-06 13:15:53 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-06 13:16:06 |
-| master_map.sh | `/root/master_map.sh` | 2026-10-06 13:08:42 |
+| master_map.sh | `/root/master_map.sh` | 2026-10-06 14:10:00 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-10-04 21:14:48 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-10-06 13:29:31 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
@@ -65,9 +65,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 563, pending: 0 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 565, pending: 5 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20261006_121532 savepoint-20261006_131219 snap-20260930_203248-clean 
+- tags: savepoint-20261006_121532 savepoint-20261006_131219 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
