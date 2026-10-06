@@ -1,5 +1,129 @@
 # SIGNAL-36 — killer characterisation and the spawn-count rule
 
+## ROOT CAUSE FOUND 2026-06 (late day): it is `traced_perf`, Android's platform profiler
+
+**Signal 36 is not a mystery. It is `BIONIC_SIGNAL_PROFILER`, and the sender is on the
+device.** This supersedes every hypothesis below it — the measurements are still valid,
+but the cause is now known.
+
+### The chain, from AOSP source
+
+`libc/platform/bionic/reserved_signals.h` names the reserved real-time signals:
+
+```
+// Realtime signals reserved for internal use:
+// 32 (__SIGRTMIN + 0) POSIX timers
+// 33 (__SIGRTMIN + 1) libbacktrace
+// 34 (__SIGRTMIN + 2) libcore
+// 35 (__SIGRTMIN + 3) debuggerd
+// 36 (__SIGRTMIN + 4) platform profilers (heapprofd, traced_perf)
+// 37 (__SIGRTMIN + 5) coverage
+// 38 (__SIGRTMIN + 6) heapprofd ART managed heap dumps
+// 39 (__SIGRTMIN + 7) fdtrack
+// 40 (__SIGRTMIN + 8) android_run_on_all_threads
+// 41 (__SIGRTMIN + 9) re-enable MTE on thread
+```
+
+`__SIGRTMIN` in bionic's internal numbering is **32**, so **kernel signal 36 =
+`__SIGRTMIN+4` = `BIONIC_SIGNAL_PROFILER`**. This also explains the naming puzzle from
+2026-10-04: the user-visible `SIGRTMIN` is 34 (bionic reserves 32/33), so kernel 36 is
+*displayed* as `SIGRTMIN+2` = "Real-time signal 2". Same signal, two numbering bases.
+`MEMORY.md` 2026-10-04 already resolved the display quirk; this resolves who sends it.
+
+`/system/etc/init/traced_perf.rc`, on the device, says it outright:
+
+```
+# KILL capability for sending BIONIC_SIGNAL_PROFILER.
+service traced_perf /system/bin/traced_perf
+    user nobody
+    group nobody readproc readtracefs
+    capabilities KILL DAC_READ_SEARCH
+```
+
+And it is **running**: `traced_perf` pid 8285, parented to init (pid 1). Its trigger
+logic:
+
+```
+# * |persist.traced_perf.enable| forces daemon to run unconditionally
+# * otherwise, follow |traced.lazy.traced_perf| as an on-demand service
+on property:persist.traced_perf.enable=1
+    start traced_perf
+on property:persist.traced_perf.enable="" && property:sys.init.perf_lsm_hooks=1 && property:traced.lazy.traced_perf=1
+    start traced_perf
+```
+
+### Why it kills us
+
+`traced_perf` sends signal 36 to a target process to walk its stacks (it needs
+`readproc` to enumerate and `KILL` to signal). **The default disposition of a real-time
+signal is to terminate.** A native process that never installs a handler for 36 —
+`git`, `python3`, `busybox`, `sleep`, anything we spawn — therefore **dies on receipt**,
+and bash reports `128 + 36 = 164`, "Real-time signal 2".
+
+That single fact explains every earlier observation:
+
+| Observation | Explained because |
+|---|---|
+| Not proot-specific (a plain app also printed it) | sender targets by uid/`readproc`, not via ptrace |
+| `setsid`/`nohup` never help | they guard against parent death; the profiler is not the parent |
+| ~15% of "short-lived processes" | only processes alive during a profiling window get signalled |
+| sub-20ms processes immune | they finish before a window opens |
+| rate plateaus past ~200ms | being alive long enough is what matters; extra length adds little |
+| rate drifts over time | sampling windows come and go |
+| handler tests saw "zero catches" | the handler was on the parent; the *children* had none, and died |
+| RPM scriptlets, git helpers, tar all dying | all native binaries with no handler for 36 |
+
+### PROOF: protect the signal and the kills vanish
+
+`/tmp/opencode/sig36_root.sh`, N=40 each, identical commands, only the disposition differs:
+
+```
+sleep 0.2 (default)          3/40  (8%)  rc: 164 164 164
+sleep 0.2 (IGNORE 36)        0/40  (0%)  rc: none
+sleep 0.2 (BLOCK 36)         0/40  (0%)  rc: none
+git rev-list (default)       2/40  (5%)  rc: 164 164
+git rev-list (IGNORE 36)     0/40  (0%)  rc: none
+python3 -c print (default)   5/40 (12%)  rc: 164 x5
+python3 -c print (IGN 36)    1/40  (2%)  rc: 164
+```
+
+Aggregate **10/240 default → 1/240 protected.** Ignoring or blocking signal 36 removes
+essentially all of it.
+
+**Why it works structurally:** `SIG_IGN` is inherited across `fork`+`exec` and — unlike
+every other disposition — **cannot be reset by the child**. So one `trap '' 36` in a
+parent protects every descendant it spawns. `sigprocmask(SIG_BLOCK)` also persists across
+exec. That makes this a one-line fix per script rather than per binary.
+
+### Honest limits of this finding
+
+- The residual 1/40 on python3 is either noise at n=40 or a second, rarer cause.
+- We proved *protecting against* 36 removes the kills. We did **not** capture the sender
+  with a live trace of the kill, so `traced_perf` is identified from AOSP source + the
+  device's own init script + the process running, not from strace of the event.
+- `persist.traced_perf.enable` and `traced.lazy.traced_perf` both read **empty**, yet the
+  daemon runs. The rc logic implies it should stop. Unexplained — possibly a vendor
+  (Samsung) start path outside AOSP's rules, or a stale property. Worth one more probe.
+
+### How to verify or kill it outright
+
+```sh
+# what is running
+adb shell ps -A -o PID,PPID,NAME,ARGS | grep -E 'traced_perf|heapprofd'
+adb shell getprop persist.traced_perf.enable
+adb shell getprop traced.lazy.traced_perf
+adb shell getprop sys.init.perf_lsm_hooks
+# stop it (init service control is root-only; expect EPERM from shell)
+adb shell stop traced_perf
+```
+
+If `stop traced_perf` is denied as expected, the practical mitigation is exactly what
+the experiment above validates: **install `trap '' 36` in our scripts.**
+
+---
+
+# Below: original characterisation (measurements still valid, cause now known)
+
 Created 2026-10-06 from a live investigation. Companion to the SIGNAL 36 entry in
 `MEMORY.md`; this page holds the **measurements** and the **reproduction commands**.
 

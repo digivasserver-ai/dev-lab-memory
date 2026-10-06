@@ -918,3 +918,33 @@ Do not repeat:
 - Don't re-add Nutstore as active; user chose Mega as primary.
 - Don't trust savepoint tarballs blindly in later sessions without gzip -t (cf. PLAYBOOK.md tagged backup defects).
 - Don't quote the credentials from this session anywhere; reference /root/.profile only.
+
+## 2026-10-06T16:26:52Z — relayed from GitHub Sponsors profile approval help (ses_eee15be69ffeTQv2AMfslznCNy)
+
+Context for a fresh context:
+- User's GitHub Sponsors profile for digivasserver-ai is pending manual GitHub staff review; `https://github.com/sponsors/digivasserver-ai` still redirects to the normal profile (expected pending state, verified in-session).
+- FUNDING.yml at `/root/mcp-audit-toolkit/.github/FUNDING.yml` already points at `github: digivasserver-ai`; README already has a Support/funding section. No code changes were needed.
+- Session ran with no shell/browser tool; investigation was filesystem reads + webfetch + websearch only.
+
+What was asked for:
+- (1) Help with the "profile submitted for approval" message. (2) Ways to earn money via pay-on-merge forks or communities that advertise paid software jobs.
+
+What landed:
+- Verified pending-state facts: Sponsor button renders automatically once approved; South Africa is a supported payout region; review is manual and cannot be expedited.
+- Flagged one real fix: public profile LinkedIn URL contains literal `in/digivas-server-undefined-372962423` — a bad paste in Settings → Profile → LinkedIn account; user was told to fix it.
+- Drafted sponsor bio/introduction text (to paste once the dashboard unlocks) with verified evidence: 3 open PRs against chrisjohntapp/suse-mcp, 253 passing tests.
+- Market research findings recorded: Google froze its OSS bug bounty 2026-10-01 over AI-generated submissions; curl HackerOne ended early 2026 (single source, unconfirmed); GitHub Security Lab CodeQL bounty "no longer active"; huntr pivoting to competitions. Still paying: Microsoft MSRC ($20M/562 researchers/yr), Algora (global bounty list now 404/auth-gated, org-by-org), Opire, Polar (already commented in FUNDING.yml), Boss.dev (unverified).
+- Identified edge: aarch64 openSUSE Tumbleweed proot on Android is an environment MSRC triagers can't test — documented testing-environment advantage; MCP audit service (`/root/devspace/reports/KNOLLAGE.md`-adjacent; brief at `/root/dev-lab-memory/wiki/gtm/service-brief.md`) rated highest $/hour.
+- Warning given: `/root/bounty_watch.py` trusts `label:bounty` + any `$N` regex and would print fake bot-generated bounty issues (example: relayhop/sn-monetization-runtime) as real jobs; needs trust filters.
+- Final recommendation ranking presented; user's answer to the "what to build first" question is NOT in the DB (question tool state "running") — not determinable.
+
+Open threads:
+- LinkedIn `undefined` profile URL fix: stated, not verified as applied.
+- Security Lab "no longer active" and curl bounty end are single-source/conflicting-source claims; worth re-verifying before acting.
+- Whether to harden `bounty_watch.py` (trust filters) or build the MCP audit-service outreach was left unchosen.
+- MSRC-oriented work, Algora/Opire paid issues, and Boss.dev verification all unstarted.
+
+Do not repeat:
+- Do not try to "expedite" GitHub Sponsors approval — staff-only, no user action.
+- Do not rely on `bounty_watch.py` output without trust filtering; GitHub has no escrow signal in its issue labels.
+- Do not assume the classic bounty economy is intact — agent-generated submissions caused freezes in Oct 2026.
