@@ -138,6 +138,48 @@ config's tally to its file as it completes, never buffer to the end.
   and read `.commit.id` with `head -c`. Verified working: `c7cc831`.
 - `gh api git/ref/heads/master` 404s on a private repo. Use
   `gh api repos/OWNER/REPO/branches/master --jq .commit.sha`.
+- **`gh` needs `/root/.profile` sourced in the shell**, or it answers
+  `To get started with GitHub CLI, please run: gh auth login` and the API read
+  comes back **empty**. That is missing auth, **not drift** — three separate
+  causes of "empty" that all masquerade as mirror divergence. Verified here.
+
+### Do not "fix" the push by inlining the token
+
+`github_sync.sh`'s `GIT_ASKPASS` helper is sound. When a push appeared to fail
+here the real cause was `GITHUB_TOKEN` missing from that shell's env, and the
+tempting shortcut — `git push https://x-access-token:$TOKEN@github.com/...` —
+pushes successfully **and writes a live credential into the remote URL, where it
+lands in `.git/config`, `git remote -v`, and any log**. The helper exists
+precisely to keep the token out of URLs. When a push fails, check auth, not the
+helper.
+
+## Also fixed this session: secret_scan false positive (DEFECT-9)
+
+`INBOX.md:661` describes `gh_leak_scan.py` and quotes its own benign fixture
+`ghp_abcdefghijklmnopqrstuvwxyz123456`, which matches `ghp_[A-Za-z0-9]{20,}`.
+The scan therefore **refused the commit**, and since both sync scripts run it,
+GitLab silently fell behind while GitHub had converged — the mirrors diverged
+*through* a safety check.
+
+The old code also **allowlisted whole files** (`MEMORY.md`, `CREDENTIALS.md`,
+`MASTER_MAP.md`, …), which means a real secret pasted into any of them was never
+scanned at all. Fix, in both scripts: **delete known placeholder tokens, then
+rescan the remainder.** A line survives only if it holds no secret-shaped text
+once the fakes are gone.
+
+Two mistakes my own tests caught, both worth remembering:
+
+- The first fix used `grep -v` **per line**. Test: "fixture … AND real_token" came
+  back **PASS** — a real secret sharing a line with a placeholder was invisible.
+  That is the same "empty reads as clean" family as everything else here.
+- The first test wrote an **untracked** probe file. `git grep` only searches
+  tracked files, so all four must-BLOCK cases passed **vacuously** — the test was
+  green because it was checking nothing.
+
+Final suite: **13/13** (7 must-BLOCK, including two-fakes-plus-real and
+real-token-on-a-`CHANGEME`-line; 6 must-PASS, including the actual `INBOX.md:661`
+text). If you change this scan, change it in **both** sync scripts — if they
+diverge, one mirror commits what the other refuses.
 
 ## Still unverified
 
