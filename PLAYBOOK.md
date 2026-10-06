@@ -27,6 +27,9 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | A failed `commit_all` is now **fatal** instead of falling through to a push of an unchanged tree (the `rc=0`-over-failure family, one level deeper) | reproduced the old behaviour first: wedged repo printed `Everything up-to-date`, exit 0, scans 158–162 silently dropped over ~18h | VERIFIED 2026-10-06 |
 | `commit_all` separates `git diff --cached --quiet` rc 0 / rc 1 / rc>1, so a killed diff (164) is not read as "no changes" | signal 36 killed that exact diff mid-run (`Real-time signal 2` on `git diff --cached --quiet`) | VERIFIED 2026-10-06 |
 | Both mirrors confirmed converged at `fd8b2742`, working tree clean | GitHub via `ls-remote` 40-hex MATCH; GitLab via REST API v4 `branches/master` MATCH | VERIFIED 2026-10-06 |
+| `devlab_init.sh` steps now retry 3× through a `run_step` helper in the **parent** shell (invariant 10 shape) — previously it ran each step once, so signal 36 ended the whole init mid-scan | init run under signal 36: died at `-- scan` with `rc=164`, no scan output; after fix the same script completes all steps `FINAL rc=0` | VERIFIED 2026-10-06 |
+| Generated AI pages are written **atomically** (tmp + `mv`/`os.replace`), so a signal-36 kill can only lose the new page, never truncate the live one | `master_map.sh` had `} > "$OUT"`; a kill mid-write left `/root/MASTER_MAP.md` at **21 bytes** (title only). Same class in `map_storage.sh` for `STORAGE_MAP.md` + `sessions/LATEST.md`, now `atomic_write()` with `chmod 0644` (mkstemp defaults 0600, which would have hidden the pages from the AI) | VERIFIED 2026-10-06 |
+| `master_map.sh` line 97 said `echoecho` → shell error + the `## 5. Cloud + mirrors` table header never printed | first run after the atomic-write fix printed `line 97: echoecho: command not found`; corrected, section now renders its 4-row table | VERIFIED 2026-10-06 |
 
 ### Memory layer
 | what | evidence | status |
