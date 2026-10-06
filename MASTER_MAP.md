@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-06T14:10:14+0000 | host=aarch64 openSUSE Tumbleweed | root=72G/224G (32%)
+Updated: 2026-10-06T14:18:14+0000 | host=aarch64 openSUSE Tumbleweed | root=73G/224G (32%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -10,7 +10,7 @@ Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. 
 
 ## 2. Data flow
 ```
-map_storage_loop.sh (30min, pid 20674, pidfile /tmp/map_storage_loop.pid)
+map_storage_loop.sh (30min, pid 6449, pidfile /tmp/map_storage_loop.pid)
   |-- map_storage.sh   -> df/ps/who/history -> storage_map.db -> STORAGE_MAP.md + sessions/terminal_<scan>.md
   |-- map_mega.py      -> Mega tree        -> storage_map.db:mega_files
   |-- master_map.sh    -> this page
@@ -29,14 +29,14 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | savepoint.sh | `/root/savepoint.sh` | 2026-10-06 12:15:18 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-10-06 13:15:53 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-06 13:16:06 |
-| master_map.sh | `/root/master_map.sh` | 2026-10-06 14:10:00 |
+| master_map.sh | `/root/master_map.sh` | 2026-10-06 14:18:10 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-10-04 21:14:48 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-10-06 13:29:31 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 69279744 bytes |
+| storage_map.db | `/root/storage_map.db` | 69283840 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,11 +46,11 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 12010 |
+| files | 12060 |
 | sessions | 48 |
 | mega_files | 1053766 |
 
-- last local scan: 183 @ 2026-10-06T14:04:45+00:00
+- last local scan: 184 @ 2026-10-06T14:17:46+00:00
 - last mega scan: 182 @ 2026-10-06T13:52:41+00:00
 
 ## 5. Cloud + mirrors
@@ -65,7 +65,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 565, pending: 5 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
+- commits: 566, pending: 1 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261006_121532 savepoint-20261006_131219 snap-20260930_203248-clean
 
@@ -104,3 +104,6 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 2. Container has no system python; /root/bin/python3 -> uv CPython 3.10 shim is what scripts rely on.
 3. chmod 600 is NOT enforced in this proot (nobody can read a 600 root file) — credentials are free/disposable by policy, so CREDENTIALS.md is a swap runbook, not a defence plan.
 4. Anything pasted in chat is kept in opencode.db / opencode.log (not scrubbed while opencode runs). Acceptable for disposable keys.
+5. Signal 36 (SIGRTMIN+2, exit 164) still kills ~10-15% of processes living >~20ms, plateauing past ~200ms; root cause UNVERIFIED. Exposure = spawn COUNT, not process length (measured: 60 spawns => 99.97% chance of a kill per run). Retry in the parent shell, write atomically, never read an empty probe as a match. Measurements: wiki/SIGNAL-36.md.
+6. NO SUPERVISOR for map_storage_loop.sh / relay_watch.sh. Both have while-true with no trap or restart, so one kill is terminal and silent; an opencode/proot restart also kills them. The pidfile keeps naming a dead pid, so liveness must be tested with `kill -0 $(cat pidfile)`, never `[ -s pidfile ]`. devlab_init.sh is the only reviver and is far too slow to serve as a watchdog.
+7. `glab api --jq` intermittently returns an empty body plus a bare ERROR string, and `gh api git/ref/heads/master` 404s on a private repo. Per the empty-result rule both are INCONCLUSIVE, not DRIFT: use `glab api ... | head -c` and `gh api repos/OWNER/REPO/branches/master --jq .commit.sha`.
