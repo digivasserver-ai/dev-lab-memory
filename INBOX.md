@@ -763,3 +763,33 @@ Do not repeat:
 - Pairing transport 192.168.1.15:40377 drops mid-session; use the persistent mDNS TLS device `adb-R5CY63RDARF-AZMGra._adb-tls-connect._tcp`; pairing codes are single-use.
 - packages.termux.dev Packages.xz would not parse as xz — fetch Packages.gz instead.
 - "deep synvv" was never clarified — not a real task, don't chase it.
+
+## 2026-10-06T14:42:00Z — relayed from Dev lab initialization (ses_f042cd616ffe3Wn3fXVaDxpFZE)
+
+### Context for a fresh context: what state the lab was in when this started
+- Session ran 2026-10-02 ~08:55Z–10:24Z UTC; workspace proot at /root, model fledge-alpha-free, agent "build".
+- Dev-lab-init one-word command triggered /root/devlab_init.sh (memory check, loop ensure, scan/mega map, env checks).
+- User is unemployed, user has a CIPC-registered business, PayPal account, no crypto purchase path in ZA resolved.
+
+### What was asked for: the intent of the session in a few lines
+- Start with lab init, then pivot to making money: can they distribute software on a Partner account for compensation, sell what exists, what might sell.
+- User set sole agenda: an end-to-end GTM path, focused until money comes in ("id like to see if i can make money this way as i dont have a job").
+
+### What landed: files written, scripts changed, commits/tags, verified facts
+- Wrote /root/dev-lab-memory/GO-TO-MARKET-MCP-AUDIT.md ("SOLE FOCUS until first paid"), confirmed CIPC entity noted, pricing set to "adaptable per deal" (user decision 2026-10-02), progress log appended.
+- Edited /root/dev-lab-memory/MEMORY.md (timestamp, tomorrow-task replaced, GTM pointer added).
+- Wrote draft /root/dev-lab-memory/wiki/gtm/service-brief.md — marked DRAFT, not published, user approval required.
+- Pushed to both mirrors; verified local = origin = gitlab at 63b6df2 (earlier sync 985dd05, 5fdf15d).
+- Marketplace facts researched via websearch/webfetch and audit.jsonl appended with research entries.
+- Audit trail in /root/dev-lab-memory/audit.jsonl.
+
+### Open threads: unfinished work, deliberate non-fixes, things left unverified
+- GTM is M1-partial: pricing decision done, Partner Center publisher verification + first published offer NOT done; service brief remains an unpublished draft.
+- User pasted a GitHub notification re JustVugg/colibri#19 and asked "can we join"; assistant answered yes (public Discord invite https://discord.gg/RXV83nSZdk from README) — no join action taken by the lab.
+- Crypto purchase in South Africa: PayPal crypto/FNB withdrawal angle researched, never settled.
+- No outreach, listing, or PR was sent; everything customer-facing is explicitly pending user approval.
+
+### Do not repeat: dead ends and corrections, so the next session does not redo them
+- Marketplace "partner account" path = Microsoft Partner Center publisher enrollment; needs the CIPC entity (confirmed) — it is the verified route, individual unregistered publishing is not.
+- No Ubuntu proot / no npm registry direct access; do not propose those routes as present.
+- "can we make it adaptable to c on microsoft platphorm" was interpreted as pricing adaptable per deal — user accepted that reading implicitly by moving on.
