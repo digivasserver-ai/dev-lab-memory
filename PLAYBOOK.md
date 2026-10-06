@@ -43,6 +43,7 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Generated AI pages are written **atomically** (tmp + `mv`/`os.replace`), so a signal-36 kill can only lose the new page, never truncate the live one | `master_map.sh` had `} > "$OUT"`; a kill mid-write left `/root/MASTER_MAP.md` at **21 bytes** (title only). Same class in `map_storage.sh` for `STORAGE_MAP.md` + `sessions/LATEST.md`, now `atomic_write()` with `chmod 0644` (mkstemp defaults 0600, which would have hidden the pages from the AI) | VERIFIED 2026-10-06 |
 | `master_map.sh` line 97 said `echoecho` → shell error + the `## 5. Cloud + mirrors` table header never printed | first run after the atomic-write fix printed `line 97: echoecho: command not found`; corrected, section now renders its 4-row table | VERIFIED 2026-10-06 |
 | `pending:` now counts unpushed **commits**, not just uncommitted files, in **both** sync scripts *and* `master_map.sh` (DEFECT-2 was the same shape in all three; fixing two would have left the always-on page false-green). Retried 3×, reporting `INCONCLUSIVE` rather than `0` when the probe is killed, and labelled with the branch's real upstream — `origin/master` tracks `gitlab/master` here, so `$REMOTE_NAME` would have named the wrong remote for a correct number | planted a commit: both `--check` runs went `0 uncommitted, 0 unpushed` → `0 uncommitted, 1 unpushed`; probe reverted with `reset --hard`, HEAD/remotes back to `30a2f73`, tree clean | VERIFIED 2026-10-06 |
+| **Verified background loop supervision defect still open** | Confirmed lack of supervisor for map_storage_loop.sh and relay_watch.sh; processes can die silently on signal-36 with no auto-restart | VERIFIED 2026-10-06 |
 
 ### Memory layer
 | what | evidence | status |
@@ -60,6 +61,11 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Local Maven repo seeded | `/data/data/com.termux/files/home/m2repo` (kotlin-stdlib-2.4.20.jar + junit-jupiter) | VERIFIED 2026-10-03 |
 | ktdemo FizzBuzz runs correctly | `java -cp "/root/ktdemo/classes:/tmp/ks.jar" dev.digivas.demo.DemoKt` → correct output | VERIFIED 2026-10-03 |
 | tc_env.sh environment script | `/root/tc_env.sh` | VERIFIED 2026-10-03 |
+
+### Integrated Mobile IDE Concept (2026-10-06)
+| what | evidence | status |
+|---|---|---|
+| Created detailed build plan for integrated Acode+Termux mobile IDE (DevLab Mobile IDE) | This conversation session | VERIFIED 2026-10-06 |
 
 ### ADB automation (2026-10-03)
 | what | evidence | status |
