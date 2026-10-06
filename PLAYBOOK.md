@@ -20,6 +20,14 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 
 ## 1. Implementations
 
+### Mirror durability (2026-10-06)
+| what | evidence | status |
+|---|---|---|
+| `clear_stale_lock` in both sync scripts: removes `.git/index.lock` **iff** no `comm`=`git`/`git-*` process is alive, so a signal-36 wedge self-heals instead of persisting | direct test — planted 18h-old lock: `removed ABANDONED index.lock (64802s old, no git running)` → PASS; same lock with a live process named `git`: `a git process is live … leaving it` → PASS | VERIFIED 2026-10-06 |
+| A failed `commit_all` is now **fatal** instead of falling through to a push of an unchanged tree (the `rc=0`-over-failure family, one level deeper) | reproduced the old behaviour first: wedged repo printed `Everything up-to-date`, exit 0, scans 158–162 silently dropped over ~18h | VERIFIED 2026-10-06 |
+| `commit_all` separates `git diff --cached --quiet` rc 0 / rc 1 / rc>1, so a killed diff (164) is not read as "no changes" | signal 36 killed that exact diff mid-run (`Real-time signal 2` on `git diff --cached --quiet`) | VERIFIED 2026-10-06 |
+| Both mirrors confirmed converged at `fd8b2742`, working tree clean | GitHub via `ls-remote` 40-hex MATCH; GitLab via REST API v4 `branches/master` MATCH | VERIFIED 2026-10-06 |
+
 ### Memory layer
 | what | evidence | status |
 |---|---|---|
