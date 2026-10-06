@@ -619,3 +619,31 @@ Do not repeat:
 - "Freeze" framing — there is no freeze event; it's a ~15% background killer of short-lived processes.
 - `setsid`/`nohup` do not protect against signal 36; `termux-wake-lock` cannot run inside the proot.
 - INBOX 10s checker old semantics (hash-any-change) — replaced by new-section detection.
+
+## 2026-10-06T14:22:14Z — relayed from Friendly Greeting (ses_eee8440feffeDphc64v1KqVgOk)
+
+Context for a fresh context:
+- Lab automation at /root, memory layer /root/dev-lab-memory, mirrors via /root/github_sync.sh and /root/gitlab_sync.sh, proot kernel 6.17.0-PRoot-Distro.
+- Known background killer: rc=164 (signal 36 = SIGRTMIN+2) hitting short-lived children under proot ptrace.
+
+What was asked for:
+- "devlab sh init", then "see whats the problem", then "save current state and add notes for future debug".
+
+What landed:
+- /root/devlab_init.sh ran end-to-end; no new fault — the single master_map.sh rc=164 on try 1 was absorbed by the run_step retry as designed.
+- Root-caused the killer with probes: kill rate tracks wall-clock lifetime (~0% at <=0.01s, ~15% at 0.2s, plateau ~10-15% at 1-3s), not process type; /bin/true 0/300 killed vs git rev-list/status 7-17%.
+- Falsified prior MEMORY.md claim: setsid does NOT protect — attached 3/100 killed vs setsid 13/100 vs nohup 3/50.
+- Found live wedge: stale 0-byte /root/dev-lab-memory/.git/index.lock; cleared it; both sync loops (map_storage_loop, relay_watch) were DEAD; restarted via setsid nohup (pids 20674/20675).
+- Mirrors converged and verified via APIs: GitHub 0fcfc46, GitLab 0fcfc46, local HEAD equal; verification requires sourcing /root/.profile for GH_TOKEN, otherwise results are INCONCLUSIVE.
+- Created /root/master_map_probe.py (single-process replacement for ~60 forked probes in master_map.sh); edited master_map.sh to use it; bash -n OK; 8/8 runs; fake-killed-probe simulation rc=36 forced retry path; committed as "signal 36 recharacterisation + master_map probe batching".
+- Notes for future debug appended to /root/dev-lab-memory/MEMORY.md, PLAYBOOK.md, audit.jsonl (session audit entry).
+
+Open threads:
+- Signal 36 itself is not eliminated — only mitigated by batching + shell-level retry; root cause under proot unverified.
+- Long-term rc=164 rate of the new master_map_probe.py path not yet measured over many runs.
+- Loop commits every cycle, so mirror HEAD is a moving target; re-verify with APIs before declaring drift.
+
+Do not repeat:
+- Don't treat empty gh/glab API output as drift — INCONCLUSIVE until .profile is sourced.
+- Don't trust the old "15% of short-lived children randomly" claim in master_map.sh comments; data shows wall-clock lifetime plateau and setsid makes it worse.
+- Don't conclude loops are alive from pid files alone; both were found dead with live-looking state.
