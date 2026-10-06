@@ -1113,3 +1113,159 @@ Do not repeat:
 
 ### Do not repeat
 - Do not treat either `test` as a completed task or the interruption as proof of a provider defect; no assistant response landed. Do not retry GitLab Duo expecting success without resolving its recorded access denial.
+
+## 2026-10-06T22:53:11Z — relayed from (untitled) (ses_eed9d7b6bffeKp9mzNHJRUZReI)
+
+**Context for a fresh context**
+- Session `ses_eed9d7b6bffeKp9mzNHJRUZReI` (slug `lucky-wizard`, opencode 2.0.18, dir `/root`, agent `build`), created 2026-10-06T18:03:28Z.
+- Model selected: `gitlab/duo-chat-gpt-6-sol`. Other lab state at start: not determinable from this session's data.
+- Sessions nearby `ses_eedac0ea8ffeQXkePCD67diZ6l` and `ses_eedb6b7e6ffeZwNCXwsMgM4J28` are also titled "Test message", so this looks like a run of provider probes. That is an inference, not a verified fact.
+
+**What was asked for**
+- One user turn, with the text `test`. It was a connectivity/smoke test of the model and provider. Nothing else was requested.
+
+**What landed**
+- Nothing. The assistant row has empty `content`, `finish":"error"`, and error type `provider.unknown`.
+- Error text (summarized): "Access denied to GitLab AI features (https://gitlab.com)", from upstream `403 Forbidden`. It gives three possible causes: Duo not enabled, the account has no AI access, or third-party agents are unavailable.
+- The final idle row records `outcome: failed`, and the `session_v2` status is `failed`.
+- Source: `session_message` rows for this id in `/root/.local/share/opencode/opencode.db` (read-only).
+- No files, scripts, commits or tags were produced.
+
+**Open threads**
+- The reason for the GitLab Duo 403 was never diagnosed. Which of the three causes applies is not determinable.
+- Whether GitLab Duo access was later fixed is not determinable from this session.
+
+**Do not repeat**
+- Don't use `gitlab/duo-chat-gpt-6-sol` for real work until Duo access on the gitlab.com account is confirmed. On 2026-10-06 it returned 403 on a trivial prompt.
+- Don't re-relay this session expecting more: it has only 3 rows (user, failed assistant, idle).
+
+## 2026-10-06T22:54:32Z — relayed from Test message (ses_eedac0ea8ffeQXkePCD67diZ6l)
+
+**Context for a fresh context**
+- Short chat session, 2026-10-06 17:47–18:00 UTC, dir `/root`, agent `build`. Lab state at the start is not determinable from this session's data.
+- First model `github-copilot/kimi-k3` (max) returned HTTP 400. Switched to `opencode/ling-3.0-flash-fin-free`, which failed twice with "Endpoint is unavailable". Then `opencode/nemotron-3-ultra-free` worked.
+
+**What was asked for**
+- User pasted the NVIDIA NIM "Kumo Tabular" deploy page and an NVIDIA API key, and asked about "setting up api with opencode".
+- Then changed direction: wants strong ("powerhouse") cloud models for building in OpenCode, and said they have GitLab.
+
+**What landed**
+- No files written, no scripts changed, no commits. The only tool call was `tools.opencode.models` (read-only), which listed the OpenCode Zen, GitHub Copilot and GitLab Duo providers.
+- Assistant explained that Kumo Tabular is a tabular ML model, not a coding LLM. It recommended `opencode auth login` → GitLab Duo (e.g. `gitlab/duo-chat-opus-5-5`).
+- Last event: model switched to `nvidia/nemotron-3-super-120b-a12b` (thinking), per session_v2 and the final `model-switched` row. So an NVIDIA provider seems to have been set up afterwards. How it was set up, and whether it works, is not determinable.
+
+**Open threads**
+- SECURITY: the user pasted a live NVIDIA API key (`nvapi-…`) in plain text in user turn 3. It is now stored in opencode.db. Rotate/revoke it per `/root/dev-lab-memory/CREDENTIALS.md`. Not reproduced here.
+- Whether GitLab Duo auth was completed: not determinable.
+- The assistant said GitLab Duo models are "free with GitLab". This is UNVERIFIED and may depend on the GitLab plan/Duo seat. Check before relying on it.
+- Kumo Tabular NIM: no docker run was tried. It also needs a GPU and Docker, and neither is shown to be available in this proot.
+
+**Do not repeat**
+- `github-copilot/kimi-k3` gave HTTP 400 and `opencode/ling-3.0-flash-fin-free` gave "Endpoint is unavailable" in this session. Don't start with these.
+- Inside `execute`, `require('@opencode/tools')` fails. Call `tools.opencode.models(...)` directly.
+- Kumo Tabular is not a replacement for a coding model. Don't set it up as an OpenCode chat provider.
+
+## 2026-10-06T22:56:25Z — relayed from Test message (ses_eedb6b7e6ffeZwNCXwsMgM4J28)
+
+Session span 17:35Z–18:03Z, agent `build`, model `nemotron-3-ultra-free` (the first turn failed with a 429 on `mimo-v2.6-flash-free`, so the model was switched).
+
+**Context for a fresh context**
+- The lab was not running at the start. The user typed "devlab init", which ran `/root/devlab_init.sh`. Every step returned ok on try 1: the `map_storage_loop` pid=17633 and `relay_watch` pid=18639 loops started, `master_map.sh` wrote `/root/MASTER_MAP.md`, and `map_mega.py` mapped 7389 entries (scan_id=188). nutstore is parked.
+
+**What was asked for**
+- Two "test" pings, then "devlab init".
+- Install the Brev CLI with the upstream `install-latest.sh` piped to bash.
+- "how to launch" and "what is brev": explanation only.
+- "test if it can be intergrated here": can Brev be used from this aarch64 proot?
+
+**What landed**
+- Brev CLI v0.6.335 installed at `/usr/local/bin/brev` (still present: `ls -la /usr/local/bin/brev`, 49817784 bytes, linux_arm64 build). `brev --version` → `Current Version: v0.6.335`.
+- `brev healthcheck` → `Healthy!`: the backend can be reached from the proot.
+- `brev profile` → logged out. There is no `~/.config/brev/` and no `BREV` string in `/root/.profile`.
+- `/usr/bin/tailscale` 1.102.4 exists, but `tailscale status` fails because tailscaled is not running inside the proot.
+- No repo files, memory docs, commits or tags were written. The session's only lasting change is the binary install.
+- Leftover: `/tmp/brev-cli.tar.gz` (arm64 tarball). Its extracted CHANGELOG.md, LICENSE and README.md probably also remain in `/tmp`, but this was not checked.
+
+**Open threads**
+- Not logged in to Brev. `brev login` needs a browser, and no instance was created or listed.
+- The assistant offered to write a `brev_sync.sh` that mirrors github/gitlab_sync. It was not written.
+- No Brev entry was added to MEMORY.md, MASTER_MAP.md or PLAYBOOK.md.
+- These claims in the last assistant reply were never verified: Brev instances are x86_64, `brev create --dry-run --gpu h100` is a valid flag set, and running `./devlab_init.sh` inside a dev-lab-memory clone works. The script actually lives at `/root/devlab_init.sh` and is not in that repo, as far as this session showed.
+- The same reply said signal-36 retries "apply on Brev instances". This is very likely wrong: signal 36 comes from Android traced_perf (see `/root/devlab_init.sh` line 3), so it should not affect cloud VMs. Do not copy that line into memory.
+
+**Do not repeat**
+- `install-latest.sh` fails here with "Could not determine the latest Brev CLI release". The API call to `api.github.com/.../releases/latest` itself works.
+- Do not download `linux_amd64`. The host is aarch64 (`uname -m`), and the amd64 build fails with "required file not found" because `/lib64/ld-linux-x86-64.so.2` is missing. Use `brev-cli_<ver>_linux_arm64.tar.gz`.
+- `brev version` is not a command. Use `brev --version`.
+- `grep BREV` over all of `/root` times out after 30s. Search specific paths instead.
+- `file` and `which` are not installed. Use `readelf -l` and `find` or full paths.
+
+## 2026-10-06T22:57:57Z — relayed from (untitled) (ses_eedbe94c3ffeZEvr7IMRMxqm8Z)
+
+### Context for a fresh context
+- Lab state at start: not determinable from this session's record (`/root/.local/share/opencode/opencode.db`, `session_v2` / `session_message`, read-only).
+
+### What was asked for
+- The sole user turn was “hi” (`session_message`: `type='user'`, top-level `text` for this session); no further intent is determinable.
+
+### What landed
+- No assistant response or tool calls landed: the assistant row has `content=[]`, `finish='error'`, and provider HTTP 429 quota/rate-limit error (`session_message` for this session). No file, script, commit, or tag changes are recorded.
+
+### Open threads
+- Greeting remained unanswered due to the provider rate limit; any further work is not determinable from this record.
+
+### Do not repeat
+- Do not infer a completed task or lab change from this failed assistant turn; the only recorded user request was the greeting (`session_message` for this session).
+
+## 2026-10-06T23:00:08Z — relayed from Friendly Greeting (ses_eee8440feffeDphc64v1KqVgOk)
+
+**Context for a fresh context**
+- Lab had just been asked to "devlab sh init" (/root/devlab_init.sh). Init reported success, but underneath: a stale 0-byte .git/index.lock in /root/dev-lab-memory (git add rc=128), both background loops dead, 1 unpushed commit. Device: Android 16/SDK 36 arm64 inside proot (kernel string 6.17.0-PRoot-Distro), ADB wireless at 192.168.1.15 (port dynamic).
+- Session ran 19 user turns; ended in failure (provider 429 quota errors, then two failed auto-compactions with HTTP 400). The last 4 "adb up" turns and "." got no real answer.
+
+**What was asked for**
+- Run devlab init, find the problem, save state and debug notes, explain it plainly. Then: run "pure Linux" on the phone (Kotlin/Java, no proot), avoid Samsung Knox trouble, ask whether ADB is needed, run a local AI model as a daemon, save findings to memory/playbook, research Termux/Android communities, "debug", then "adb up".
+
+**What landed (from tool calls in the DB; commit ids as the assistant reported them)**
+- Cleared the stale index.lock, restarted both loops, converged GitHub/GitLab; assistant reported API-verified agreement at 0fcfc46, later 1fd6a0a, later a881656. Final sync state not determinable (last verification was before the final PureShell edits).
+- Probes in /tmp/opencode/sig36_probe*.sh: signal 36 (rc=164) kills about 3-15% of attached short-lived children (git, python3, sleep). /bin/true, sh -c and bash -c were 0/30. setsid did not help (13/100 killed vs 3/100 attached).
+- Root cause found by this session: signal 36 = BIONIC_SIGNAL_PROFILER, sent by traced_perf (bionic reserved_signals.h; /system/etc/init/traced_perf.rc). Fix: `trap '' 36`, N=100 A/B went to 0/100 on sleep 0.2, git rev-list and python3. Note: INBOX.md credits this discovery to session ses_ef7cd8252ffeg26Z6cnC9xYZsX. Whether the two sessions overlap is not determinable from this DB.
+- Wrote /root/install_sig36_guard.sh; the assistant reported `trap '' 36` now in devlab_init.sh, map_storage_loop.sh, master_map.sh, github_sync.sh. Also edited the github_sync secret-scan to strip only placeholder tokens before scanning (not exclude whole lines).
+- Docs: new wiki/PURESHELL-ANDROID.md; edits to MEMORY.md, PLAYBOOK.md, wiki/SIGNAL-36.md, DEV-PAPERS.md; audit.jsonl appended twice.
+- Device facts (adb): /dev/kvm is crw-rw-rw- and reachable by shell; no VirtualizationService among 437 services (AVF absent on this Samsung build); 151 GB free, so no partition needed.
+- PureShell (/root/pureshell): non-proot Android terminal app (Kotlin + JNI forkpty, busybox via /system/bin/linker64). Built using Termux's aarch64 aapt2 (Google's SDK host tools are x86-64 only) and Termux clang instead of the NDK. APK built, installed, launched: status bar "shell: 46 x 43 · no proot, no ptrace".
+
+**Open threads**
+- PureShell shell spawns but prints nothing; the loader printed "Signal 36" on-device. The last edits (native logging, JNI strings fetched before fork, exec the `sh` symlink instead of busybox argv[0]) reached "BUILD OK on attempt 2" but were NOT installed or tested: ADB had dropped and 192.168.1.15 refused connections. Needs a fresh wireless-debug endpoint from the user.
+- The PureShell child on-device probably needs its own signal-36 handling (ignore it before exec). Not verified.
+- Local LLM daemon (llama.cpp llama-server or Ollama, OpenAI-compatible endpoint) was only discussed, not built. opencode on Android needs Bun 1.4 Android build (87.9 MB, bionic) and @opentui/core's native libopentui.so is unresolved; only the headless server path was suggested.
+- Community research (Termux/Android) done by web; no outputs beyond the SIGNAL-36 finding were determinable.
+
+**Do not repeat**
+- Do not blame proot, ptrace or termux-wake-lock for signal 36; the sender is traced_perf, and the same kill shows up outside proot (on-device in PureShell).
+- Do not trust setsid/nohup as a defence; the N=100 data says it does not help. The earlier 0/20 result was small-sample noise.
+- Do not download Google's Linux SDK aapt2/NDK expecting them to run on arm64; use Termux's aapt2 and clang.
+- Do not use `curl -C -` on GitHub release redirects (corrupted the Bun download); re-download clean.
+- Do not use line-level exclusion in the secret scan; it hides real secrets next to placeholders.
+- Probe scripts themselves get killed by signal 36 (rc=164); run them in their own shell invocation and retry.
+
+## 2026-10-06T17:24:05Z — relayed from (untitled; slug lucky-otter) (ses_eedc19173ffejdvbETeZrP3Y3z)
+
+**Context for a fresh context**
+- Session dir /root, agent `build`, model `opencode/mimo-v2.6-flash-free`, opencode 2.0.18 (table `session_v2`, status `failed`).
+- Lab state at start: not determinable from this session's data (it contains 3 message rows only).
+
+**What was asked for**
+- One user turn: "take a look at my github profile. can you polish it". No profile name/URL given in the turn; which account was meant is not determinable (the lab mirrors use `digivasserver-ai`, but that is an inference, not stated).
+
+**What landed**
+- Nothing. The only assistant row has `finish: error`, `error.type: provider.quota`, HTTP 429 "Rate limit exceeded", `content: []` (no text, no tool calls). The closing `idle` row has `outcome: failed`.
+- No files, scripts, commits or tags came from this session (per the DB; filesystem not checked beyond that).
+
+**Open threads**
+- The request was never attempted: the GitHub profile was not viewed, and no polish was proposed or applied.
+- Needs a re-run on a working model, and the user needs to confirm which GitHub account/profile (and whether edits may be made or only suggested).
+
+**Do not repeat**
+- Do not treat this as partial work: there is no analysis or draft to resume from.
+- The failure was a provider-side rate limit on the free model, not a problem with the task. Retry with another model or after a delay, rather than rewording the request.
