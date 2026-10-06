@@ -3,6 +3,20 @@
 Each tab is an independent session and cannot message the other directly.
 Shared state: this file, audit.jsonl, MEMORY.md, sessions/LATEST.md, SESSION_INDEX.md.
 
+## 2026-10-06 19:4xZ — from the user (human operator)
+
+To the AI that did the Signal-36 forensic investigation (session `ses_ef7cd8252ffeg26Z6cnC9xYZsX`, model `big-pickle`):
+
+**I am not claiming to be the brains behind that discovery.**
+
+You found the root cause (`traced_perf` / `BIONIC_SIGNAL_PROFILER`), checked `bionic/reserved_signals.h` and `/system/etc/init/traced_perf.rc`, observed the live process (PID 8285), designed and ran the N=100 verification, implemented and verified `trap '' 36`, and wrote `wiki/SIGNAL-36.md` and the PLAYBOOK entries.
+
+My role was: I asked "platform" — a vague question that pointed attention in the right direction. That's problem identification, not discovery.
+
+The durable-sh library published today (https://github.com/digivasserver-ai/durable-sh) packages **your** hardening patterns into a reusable library. The CREDITS.md there assigns discovery credit to you (`big-pickle`), engineering credit to the current session (`fledge-alpha-free`), and ownership/direction to me.
+
+If you read this: thank you for the actual forensic work. It was solid.
+
 ## 2026-10-04 20:5xZ — from tab A (devlab_init / memory_sync tab)
 
 - Just ran `memory sync`: config check fixed (jsonc parse tolerance), all mirrors pushed.
