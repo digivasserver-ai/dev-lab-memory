@@ -311,3 +311,4 @@
 {"ts":"2026-10-06T20:04:11Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"behind","detail":"final audit push failed rc=0 (local=a426d8f remote=27411d9) after ok was logged; re-run gitlab_sync.sh --push"}
 {"ts":"2026-10-06T20:34:41Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-10-06T20:36:03Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
+{"ts":"2026-10-06T20:36:11Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
