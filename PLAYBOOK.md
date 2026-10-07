@@ -261,6 +261,13 @@ Fix: a `run_step` helper with 3 attempts, 5s backoff, output to `/tmp/devlab_ini
 | Documented Google Fonts integration approaches in Compose 1.2.0-beta03+ | Verified downloadable fonts via XML resources, GoogleFont class, and FontLoadingStrategy.Async | VERIFIED 2026-10-07 |
 | Variable font support confirmed via FontVariation.Settings in Compose 1.2.0-alpha03+ | Enabled single font file with multiple weights via wght axis | VERIFIED 2026-10-07 |
 
+### Android Skills Issues Fixed (2026-10-07)
+| what | evidence | status |
+|---|---|---|
+| Fixed [Bug] r8-analyzer: "Delete all Parcelable rules" can cause an NPE on API 33 with typed getParcelable APIs | Added caveat to REDUNDANT-RULES.md about keeping Parcelable Creator rules when using typed Parcelable APIs on API 33 | VERIFIED 2026-10-07 |
+| Fixed [Bug] android-cli, r8-analyzer: broken code blocks and escaped commands in skill markdown | Restored proper fences, plain characters, and fixed missing <init> in keep rules across android-cli and r8-analyzer skills | VERIFIED 2026-10-07 |
+| Fixed [Bug] android docs search crashes on WSL: MappedMemoryUtils.isLoaded0 IOException (mincore not implemented) | Documented workaround for WSL users: use `android docs search --no-mmap` or upgrade to newer Android CLI version with WSL mincore support | VERIFIED 2026-10-07 |
+
 ### Webhook runner + Digivas connector (2026-10-07)
 | what | evidence | status |
 |---|---|---|
