@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-07T06:30:34+00:00 | scan_id=232
+Updated: 2026-10-07T09:05:42+00:00 | scan_id=233
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-07T06:30:34+00:00 | scan_id=232
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 83G | 142G | 37% | /sdcard |
 
-## /sdcard/Download (137 entries)
+## /sdcard/Download (139 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -48,6 +48,8 @@ Updated: 2026-10-07T06:30:34+00:00 | scan_id=232
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
 - ShizuWall-4.6.4.apk (16371238 bytes, 2026-10-03T02:29:50+00:00)
 - Termux_GUI logcat (1).txt (435387 bytes, 2026-10-03T02:21:36+00:00)
+- Termux_GUI logcat (2).txt (1897796 bytes, 2026-10-07T07:08:45+00:00)
+- Termux_GUI logcat (3).txt (47815 bytes, 2026-10-07T06:55:15+00:00)
 - Termux_GUI logcat.txt (23054 bytes, 2026-10-02T22:56:02+00:00)
 - Tumbleweed Dev Lab Data (3452 bytes, 2026-09-30T20:22:31+00:00)
 - Unexpected-Keyboard-release.apk (1104032 bytes, 2026-10-02T23:29:08+00:00)
@@ -164,7 +166,7 @@ Updated: 2026-10-07T06:30:34+00:00 | scan_id=232
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_232_20261007_063034.md
+- latest terminal_md: /root/sessions/terminal_233_20261007_090542.md
 - subfolder: /root/sessions/
 
 ## Notes
