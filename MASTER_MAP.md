@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-07T23:23:23+0000 | host=aarch64 openSUSE Tumbleweed | root=86G/224G (38%)
+Updated: 2026-10-07T23:25:06+0000 | host=aarch64 openSUSE Tumbleweed | root=86G/224G (38%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 95154176 bytes |
+| storage_map.db | `/root/storage_map.db` | 95608832 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -48,10 +48,10 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | disks | 432 |
 | files | 15110 |
 | sessions | 48 |
-| mega_files | 1445383 |
+| mega_files | 1452772 |
 
 - last local scan: 249 @ 2026-10-07T23:22:36+00:00
-- last mega scan: 248 @ 2026-10-07T23:20:56+00:00
+- last mega scan: 249 @ 2026-10-07T23:24:14+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -64,8 +64,8 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 ## 6. Memory repo (git)
 
 - path: /root/dev-lab-memory
-- branch: master -> origin/master
-- commits: 824, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs origin/master
+- branch: master -> gitlab/master
+- commits: 829, pending: 1 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261007_203332 savepoint-20261007_225421 snap-20260930_203248-clean
 
