@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-07T23:35:15+0000 | host=aarch64 openSUSE Tumbleweed | root=86G/224G (38%)
+Updated: 2026-10-07T23:38:38+0000 | host=aarch64 openSUSE Tumbleweed | root=86G/224G (38%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -30,13 +30,13 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | github_sync.sh | `/root/github_sync.sh` | 2026-10-06 16:27:00 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-06 16:27:01 |
 | master_map.sh | `/root/master_map.sh` | 2026-10-07 23:32:08 |
-| memory_sync.sh | `/root/memory_sync.sh` | 2026-10-06 16:27:01 |
+| memory_sync.sh | `/root/memory_sync.sh` | 2026-10-07 23:37:45 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-10-06 16:27:00 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 96587776 bytes |
+| storage_map.db | `/root/storage_map.db` | 96628736 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,11 +46,11 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 15252 |
+| files | 15329 |
 | sessions | 48 |
 | mega_files | 1467550 |
 
-- last local scan: 251 @ 2026-10-07T23:29:11+00:00
+- last local scan: 252 @ 2026-10-07T23:38:28+00:00
 - last mega scan: 251 @ 2026-10-07T23:33:39+00:00
 
 ## 5. Cloud + mirrors
@@ -65,7 +65,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 838, pending: 3 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
+- commits: 840, pending: 1 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261007_225421 savepoint-20261007_232911 snap-20260930_203248-clean
 
