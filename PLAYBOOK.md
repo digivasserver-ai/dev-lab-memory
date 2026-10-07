@@ -341,9 +341,9 @@ Lift: one cheap liveness pass over the pidfile list (`kill -0` each, alert on an
 
 **Proof the heartbeat actually left the box** (a local log write would not have proved it): `hc_ping.log` went from `2026-10-06T13:50:26 DOWN … failing: autoconnect` to `2026-10-07T23:20:03 UP auto 2319 | mapper=up receiver=up autoconnect=up adb=device scan=25m (ping=200)` — **healthchecks.io returned HTTP 200, ending a 33h29m gap.**
 
-**Root cause of the outage:** no supervisor covers these six. `devlab_init.sh` and `boot_tasks.sh` each revive *only* the mapper loop, and `loop_watchdog.sh` supervises *only* mapper + relay — so five services had **no restart path at all**. A freeze killed them and they stayed dead while every per-check stayed green.
+**Root cause of the outage:** five services had **no restart path at all**. The revivers were narrower than assumed — `boot_tasks.sh` (boot) revives *only* the mapper, `devlab_init.sh` revives mapper **and** relay (it has a separate `relay loop` block with its own `kill -0` pidfile guard), and `loop_watchdog.sh` supervised *only* mapper + relay. So `hc_loop`, `endpoint_sync`, `autoconnect`, `inbox_watch` and `devlab_watch` were covered by **nobody**: a freeze killed them and they stayed dead while every per-check stayed green. (Correction to my first reading of `devlab_init.sh` — I initially wrote that it revived only the mapper; it does not. Read the file, do not infer it from its name.)
 
-Lift (still open): teach `loop_watchdog.sh` to watch all eight instead of two; have `devlab_init.sh` revive the dead six, not just the loops; run the pidfile liveness pass often enough to beat the 33h gap. **PARTIAL — services restored, supervision coverage still 2 of 8.** DEFECT 2026-10-07
+Lift (now discharged): teach `loop_watchdog.sh` to watch all eight instead of two, and run a liveness pass often enough to beat the 33h gap. **Done 2026-10-07** — `loop_watchdog.sh` now supervises **7 of 8** (everything but itself) via `SVC_TABLE`, with pattern-based detection and per-service backoff, and `--status` became the cheap liveness pass. Verified by killing a live service and watching it return. The eighth — the watchdog itself — still has no supervisor, and `boot_tasks.sh` still starts only the mapper on a cold boot. **PARTIAL → services restored AND supervision extended; residual gap = the supervisor itself + cold boot.** DEFECT 2026-10-07
 
 ### DEFECT-16 — `loop_watchdog` deletes its own pidfile the moment it daemonizes, so `--status` lies and the duplicate guard is dead code (found 2026-10-07, **FIXED 2026-10-07**)
 Discovered while restarting the watchdog under DEFECT-15 — the fix exposed a second, unrelated bug. Evidence chain, not inference:
@@ -370,6 +370,20 @@ Discovered while restarting the watchdog under DEFECT-15 — the fix exposed a s
 ## Maintenance
 
 Add a row when a task ends. Never rewrite a `VERIFIED` row into `RECORDED` to hide a regression — instead add a `DEFECT` row and fix it. `master map` does not generate this file; it is hand-maintained on purpose, since it is the one doc that is supposed to be able to disagree with the others.
+
+### Supervision extended from 2 to 7 services (2026-10-07)
+| what | evidence | status |
+|---|---|---|
+| `loop_watchdog.sh` extended from 2 hard-coded loops to a 7-entry `SVC_TABLE` (mapper, relay, hc_loop, endpoint receiver, autoconnect, inbox watcher, devlab_watch) | `bash -n` clean on bash 5.3.20; `--status` prints `7/7 up, supervision gap: none`; log line `supervising 7 services` | VERIFIED 2026-10-07 |
+| Detection switched from pidfile to **pattern** (`pgrep -f` on the launch path) | mandatory, not stylistic: `hc_loop`, `inbox_watch` and `autoconnect` have **no pidfile at all**, so a pidfile check could never have seen them. DEFECT-16 also proved a pidfile can vanish while its process lives on | VERIFIED 2026-10-07 |
+| Watchdog's own pidfiles left to their owners | `map_storage_loop` / `relay_watch` / `devlab_watch` each write their own and refuse a second copy; `boot_tasks.sh`, `devlab_init.sh`, `master_map.sh`, `hc_ping.sh` read them. The watchdog only *removes* a pidfile once it is proven to name a dead pid | VERIFIED 2026-10-07 |
+| **Kill test** — watchdog detects and revives a dead service | `inbox_watch` killed `-9` (pid 12388); log `23:30:03 DOWN (no process matching '/root/inbox_watch.sh') - restarting` → `23:30:06 restarted OK (pid 27255)`; `--status` back to `7/7 up` with a **new** pid | VERIFIED 2026-10-07 |
+| **Backoff prevents a restart storm** | killed again 23:30:44, i.e. 41s after the last attempt. Watchdog held off — still `DOWN` at 23:31:01 — then restarted **23:31:07**, exactly 64s after the previous attempt (gap 60s). `hc_loop` is capped at 300s so a broken heartbeat cannot spam healthchecks.io | VERIFIED 2026-10-07 |
+| DEFECT-16 fix holds across real restarts | old watchdog killed → new instance logged `pidfile pointed at dead pid 25347, taking over`; `--status` `RUNNING pid=26859` now **agrees with** `ps` (was disagreeing before the fix) | VERIFIED 2026-10-07 |
+| `--status` is now the one-pass liveness check the DEFECT-15 lift asked for | prints every service with pid, plus `N/M up` and the supervision gap — this is what answers *"is anything scheduled at all?"* | VERIFIED 2026-10-07 |
+| `MASTER_MAP` issue 6 corrected **in the generator** | edited `/root/master_map.sh` line 178, not `MASTER_MAP.md` — the page is rewritten every 30min by `map_storage_loop`, so editing the output would have silently reverted | VERIFIED 2026-10-07 |
+| Live confirmation that `devlab_init.sh` revives **relay too** (not just the mapper) | relay died ~23:31:30 and returned as pid 27649 with no watchdog log entry — the 23:31:35 `devlab_watch` pass ran `devlab_init.sh`, whose `relay loop` block restarted it. `relay.log` shows no gap past 30s | VERIFIED 2026-10-07 |
+
 ### Android Skills Issues Fixed (2026-10-07)
 | what | evidence | status |
 |---|---|---|

@@ -141,28 +141,49 @@ own command line**, so a bare `pgrep -f` counts the shell asking the question.
 | service | script | pid | state |
 |---|---|---|---|
 | storage mapper loop | `map_storage_loop.sh` | 7608 | **LIVE** (was already) |
-| relay watcher | `relay_watch.sh` | 8792 | **LIVE** (was already) |
+| relay watcher | `relay_watch.sh` | 27649 | **LIVE** (recovered via `devlab_init.sh`) |
 | healthchecks watchdog | `hc_loop.sh` | 12398 | **LIVE** (was DOWN ~33h) |
 | endpoint receiver | `endpoint_sync.py` | 12372 | **LIVE** — `127.0.0.1:8399` |
 | adb autoconnect | `autoconnect.sh` | 12386 | **LIVE** (60s watch) |
-| inbox watcher | `inbox_watch.sh` | 12388 | **LIVE** |
+| inbox watcher | `inbox_watch.sh` | 28172 | **LIVE** (restarted twice by the kill test) |
 | periodic init loop | `devlab_watch.sh` | 12371 | **LIVE** — 300s, skip-gated |
-| **loop watchdog** | `loop_watchdog.sh` | 15873 | **LIVE** — `--daemon`, 30s |
+| **loop watchdog** | `loop_watchdog.sh` | 26859 | **LIVE** — `--daemon`, 30s, supervises 7 |
+
+*Pids are a snapshot at 2026-10-07 23:33Z and drift by design — `loop_watchdog.sh --status`
+is the live source of truth.*
 
 **Not a service:** `screen_buffer.sh` is an on-demand `start`/`stop`/`status` capture tool.
 A dead `screen_buffer.pid` is its normal idle state and was mis-counted as a failure in
 the first draft of this file. Likewise `demo.pid` / `fallback_hold.pid` are one-shot tools.
+Supervising `screen_buffer` would start permanent device-side screencaps and burn its 5GB
+buffer — it must stay **unsupervised**, and that is written into `SVC_TABLE`'s header.
 
-**Launch contract** (nothing here is started by a supervisor — every one is
-`setsid setsid nohup <script> >/tmp/<name>.out 2>&1 </dev/null &`, which is what lets
-them survive the Android foreground freeze):
+**Who can restart what (this is the actual supervision topology):**
 
-- `devlab_init.sh` starts **only** the mapper loop; `boot_tasks.sh` (boot) starts **only**
-  the mapper + Shizuku. Neither revives the other six — that gap is what let half the
-  layer die unnoticed.
-- `loop_watchdog.sh` supervises **only** the mapper + relay loops. It does not know
-  `hc_loop`, `endpoint_sync`, `autoconnect`, `inbox_watch` or `devlab_watch` exist.
-  The supervisor's coverage is 2 of 8.
+| reviver | covers |
+|---|---|
+| `boot_tasks.sh` (runs at boot) | mapper loop + Shizuku **only** |
+| `devlab_init.sh` (invoked by `devlab_watch` every 300s) | mapper loop **and** relay loop — separate blocks, each with its own `kill -0` pidfile guard |
+| `loop_watchdog.sh` (30s tick) | **7 of 8** — everything except itself |
+
+Before 2026-10-07 the watchdog covered only mapper + relay, so `hc_loop`, `endpoint_sync`,
+`autoconnect`, `inbox_watch` and `devlab_watch` were restarted by **nobody**. That gap is
+what let five services die and stay dead while every per-check stayed green.
+
+**Launch contract:** every one of these is `setsid nohup <script> >/tmp/<name>.out 2>&1 </dev/null &`,
+which is what lets them survive the Android foreground freeze. Nothing is started by a
+supervisor at boot — on a cold boot only the mapper comes back, so the watchdog must be
+started by hand:
+
+```
+setsid setsid nohup /root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &
+```
+
+**The one-pass liveness check** (answers *"is anything scheduled at all?"*):
+
+```
+/root/loop_watchdog.sh --status     # every service + pid, then "N/7 up, supervision gap: ..."
+```
 
 **What was silent before the fix (kept as evidence):**
 - `hc_ping.log` last written **2026-10-06 13:50** — **~33h29m with no external heartbeat**,
@@ -173,8 +194,12 @@ them survive the Android foreground freeze):
   receiver=up autoconnect=up adb=device scan=25m (ping=200)` — healthchecks.io returned
   **200**. A local log line alone would not have proved that.
 
-**The watchdog could not have caught this even if it had been up** — see
-`PLAYBOOK` DEFECT-15/DEFECT-16.
+**Even a running watchdog could not have caught that outage** — at the time it supervised only
+mapper + relay, so five of the six dead services were invisible to it. It now supervises all
+seven, and that claim was tested rather than asserted: kill a live service, watch the watchdog
+bring it back, then kill it again inside the backoff window and watch it *refuse* to. See
+`PLAYBOOK` DEFECT-15 (outage + restoration), DEFECT-16 (the pidfile self-deletion bug found while
+fixing it), and the *"Supervision extended from 2 to 7 services"* evidence table.
 
 ---
 
