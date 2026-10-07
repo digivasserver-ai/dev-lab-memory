@@ -319,3 +319,27 @@ Add a row when a task ends. Never rewrite a `VERIFIED` row into `RECORDED` to hi
 | Skill covers adaptive UI for phones, tablets, foldables, laptops, desktop, TV, Auto and XR | Documentation describes handling different window sizes, pointing devices, and text entry devices using Compose MediaQuery API | VERIFIED 2026-10-07 |
 | Includes multi-pane layouts using Navigation3 Scenes and adaptive layouts with Grid/FlexBox APIs | Skill details workflows for navigation bars, vertical lists, and app bar hiding behavior | VERIFIED 2026-10-07 |
 
+### Newly Available Skills (2026-10-07)
+| what | evidence | status |
+|---|---|---|
+| AGP 9 Upgrade Skill | Skill for migrating Android projects to Android Gradle Plugin (AGP) version 9 | VERIFIED 2026-10-07 |
+| Android Intent Security Skill | Best practices for preventing Intent Redirection and unauthorized access when handling incoming Intents | VERIFIED 2026-10-07 |
+| Android Permissions Security Skill | Audits, detects gaps, and remediates Android permissions and IPC component security vulnerabilities | VERIFIED 2026-10-07 |
+| Android Profiler Skill | Manages Android performance profiling and debugging (system traces, heap dumps, method recordings, etc.) | VERIFIED 2026-10-07 |
+| AppFunctions Skill | Analyzes apps to identify key user workflows and generates Kotlin code to expose them to the Android system | VERIFIED 2026-10-07 |
+| CameraX Skill | Technical guidance for Android camera development with CameraX | VERIFIED 2026-10-07 |
+| Edge-to-Edge Skill | Migrates Jetpack Compose apps to add adaptive edge-to-edge support and troubleshoot common issues | VERIFIED 2026-10-07 |
+| Leanback to Compose TV Migration Skill | Instructions for migrating Android TV apps from Leanback to Jetpack Compose for TV | VERIFIED 2026-10-07 |
+| Media3 Cast Integration Skill | Implements Google Cast support in Android apps using Jetpack Media3 | VERIFIED 2026-10-07 |
+| Migrate XML Views to Jetpack Compose Skill | Structured workflow for migrating Android XML Views to Jetpack Compose | VERIFIED 2026-10-07 |
+| ML Kit GenAI Prompt API Skill | Implements ML Kit GenAI Prompt API for natural language requests to Gemini Nano on-device | VERIFIED 2026-10-07 |
+| Navigation 3 Skill | Learn to install and migrate to Jetpack Navigation 3 with features like deep links, multiple backstacks, scenes | VERIFIED 2026-10-07 |
+| Navigation Event Skill | Intercept back gestures and run Predictive Back animations using NavigationEvent library | VERIFIED 2026-10-07 |
+| Play Billing Library Version Upgrade Skill | Upgrade from any legacy Google Play Billing Library version to latest stable | VERIFIED 2026-10-07 |
+| Play Policy Insights Skill | Automated auditor to verify Android apps against Google Play Policy domains | VERIFIED 2026-10-07 |
+| Restore Credentials Skill | Implement Android's Restore Credentials feature using androidx.credentials library | VERIFIED 2026-10-07 |
+| Styles Skill | Integrate Jetpack Compose Styles API into Android projects | VERIFIED 2026-10-07 |
+| Testing Setup Skill | Analyze and create testing strategy for Android apps (unit tests, UI tests, screenshot tests, etc.) | VERIFIED 2026-10-07 |
+| Verified Email Skill | Implement verified email retrieval on Android Credential Manager API | VERIFIED 2026-10-07 |
+| Wear Compose M3 Skill | Guidance for Wear OS Compose Material3 watch and wearable apps | VERIFIED 2026-10-07 |
+
