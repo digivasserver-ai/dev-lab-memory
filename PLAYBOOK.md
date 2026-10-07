@@ -303,21 +303,21 @@ Verifying the Digivas menus needed `adb shell input tap`. The dialog opened and 
 **Consequence: on a device that is itself the dev box, "tap the button" can silently mean "type into your own agent."** Two exposures: taps landing on the on-screen keyboard insert characters into a running session, and taps in the terminal body move the cursor that the next injection will use.
 Lift: keep every injected tap above the keyboard region, verify `topResumedActivity` immediately before *each* tap (not once at the start), and prefer a non-UI path (deep link, `am start` with an extra, or an instrumented test) when one exists. When none exists, mark the claim `RECORDED — NOT RUN` rather than inferring success from a screenshot that shows something else. **OPEN.** DEFECT 2026-10-07
 
-### DEFECT-15 — 6 of 8 background services are dead, including the watchdog meant to catch exactly this (found 2026-10-07, OPEN)
+### DEFECT-15 — 6 of 8 background services are dead, including the watchdog meant to catch exactly this (found 2026-10-07, **FIXED 2026-10-07 23:20Z**)
 An inventory pass (`INTEGRATED.md`) checked every background service with `kill -0` on its pidfile pid — **not** `[ -s pidfile ]`, which is non-empty precisely while its process is dead, exactly as MASTER_MAP §9.6 warns.
 
-| service | script | pidfile pid | state |
+| service | script | pidfile pid | state at 23:03Z |
 |---|---|---|---|
 | storage mapper loop | `map_storage_loop.sh` | 7608 | LIVE (12,325s) |
 | relay watcher | `relay_watch.sh` | 8792 | LIVE (12,285s) |
 | healthchecks watchdog | `hc_loop.sh` | — | **DOWN** |
-| endpoint reconnect | `endpoint_sync.py` | 21393 | **DOWN** stale pidfile |
+| endpoint receiver | `endpoint_sync.py` | 21393 | **DOWN** stale pidfile |
 | adb autoconnect | `autoconnect.sh` | 22426 | **DOWN** stale pidfile |
 | **loop watchdog** | `loop_watchdog.sh` | — | **DOWN** |
 | inbox watcher | `inbox_watch.sh` | — | **DOWN** |
-| screen buffer | `screen_buffer.sh` | 28222 | **DOWN** stale pidfile |
+| periodic init loop | `devlab_watch.sh` | 454 | **DOWN** stale pidfile |
 
-Plus dead pidfiles: `demo.pid` 2788, `devlab_watch.pid` 454, `fallback_hold.pid` 17449.
+Dead pidfiles for one-shot tools: `demo.pid` 2788, `fallback_hold.pid` 17449. **Correction to the first draft of this row:** `screen_buffer.pid` 28222 was listed as a dead service — it is not one. `screen_buffer.sh` is an on-demand `start`/`stop`/`status` capture tool, so a dead pidfile is its idle state. Counting it inflated the damage and hid `devlab_watch`, which was genuinely down.
 
 **Three consequences, all already felt:**
 1. `hc_ping.log` last written **2026-10-06 13:50**, `endpoint_sync.log` **2026-10-06 13:40** — **~33 hours with no external heartbeat.** If the lab had died in that window, nothing would have alerted; healthchecks.io was simply not being told.
@@ -326,7 +326,44 @@ Plus dead pidfiles: `demo.pid` 2788, `devlab_watch.pid` 454, `fallback_hold.pid`
 
 **This is the lab's own stated quietest-failure pattern, now confirmed one level up:** every individual check still passed (`Everything up-to-date`, fresh pages, exit 0) while half the scheduling layer was gone, because nothing asks *"is anything scheduled at all?"*
 
-Lift: one cheap liveness pass over the pidfile list (`kill -0` each, alert on any DEAD) run frequently enough to beat the33h gap — and have `devlab_init.sh` restart the dead ones rather than only reviving the two loops. **OPEN — recorded, not fixed.** DEFECT 2026-10-07
+Lift: one cheap liveness pass over the pidfile list (`kill -0` each, alert on any DEAD) run frequently enough to beat the 33h gap — and have `devlab_init.sh` restart the dead ones rather than only reviving the two loops.
+
+**FIXED 2026-10-07 23:20Z — all six restarted** with the lab's documented detach form `setsid setsid nohup <script> >/tmp/<name>.out 2>&1 </dev/null &`, then verified by `kill -0`, never by exit code:
+
+| service | pid | state |
+|---|---|---|
+| `hc_loop.sh` | 12398 | ALIVE |
+| `inbox_watch.sh` | 12388 | ALIVE |
+| `autoconnect.sh` | 12386 | ALIVE |
+| `endpoint_sync.py` | 12372 | ALIVE — `listening on 127.0.0.1:8399` |
+| `devlab_watch.sh` | 12371 | ALIVE — 300s, skip-gated (no commit noise) |
+| `loop_watchdog.sh` | 15873 | ALIVE — `--daemon`, 30s |
+
+**Proof the heartbeat actually left the box** (a local log write would not have proved it): `hc_ping.log` went from `2026-10-06T13:50:26 DOWN … failing: autoconnect` to `2026-10-07T23:20:03 UP auto 2319 | mapper=up receiver=up autoconnect=up adb=device scan=25m (ping=200)` — **healthchecks.io returned HTTP 200, ending a 33h29m gap.**
+
+**Root cause of the outage:** no supervisor covers these six. `devlab_init.sh` and `boot_tasks.sh` each revive *only* the mapper loop, and `loop_watchdog.sh` supervises *only* mapper + relay — so five services had **no restart path at all**. A freeze killed them and they stayed dead while every per-check stayed green.
+
+Lift (still open): teach `loop_watchdog.sh` to watch all eight instead of two; have `devlab_init.sh` revive the dead six, not just the loops; run the pidfile liveness pass often enough to beat the 33h gap. **PARTIAL — services restored, supervision coverage still 2 of 8.** DEFECT 2026-10-07
+
+### DEFECT-16 — `loop_watchdog` deletes its own pidfile the moment it daemonizes, so `--status` lies and the duplicate guard is dead code (found 2026-10-07, **FIXED 2026-10-07**)
+Discovered while restarting the watchdog under DEFECT-15 — the fix exposed a second, unrelated bug. Evidence chain, not inference:
+
+- `/tmp/loop_watchdog.log`: `loop_watchdog started pid=12370`
+- `/tmp/loop_watchdog.pid`: **absent**
+- `ps -eo pid,ppid,args`: `12422 1 /bin/bash /root/loop_watchdog.sh --daemon` — alive, orphaned
+- `loop_watchdog.sh --status`: `not running (no /tmp/loop_watchdog.pid)`
+
+**Cause.** `setup_watchdog_pidfile` writes `echo $$ > "$WATCHDOG_PIDFILE"` and then installs `trap 'rm -f "$WATCHDOG_PIDFILE"' EXIT`. `main()` daemonises with `supervision_loop &` followed by `exit 0` — so the **parent's EXIT trap fires and deletes the pidfile it had just written**, while the spawned child keeps running with no pidfile at all.
+
+**Two consequences:**
+1. `--status` reports *"not running"* for a healthy watchdog — **false-unhealthy**, the exact inverse of DEFECT-39's false-healthy. An operator believing it would start a second copy.
+2. The duplicate guard (`if pidfile exists && kill -0 → "already running"`) is keyed to a pidfile that never survives daemonising, so **it could never fire** — that branch was unreachable dead code, and repeated starts would stack supervisors.
+
+**Fix** (daemonise branch): `supervision_loop &; child=$!; trap - EXIT INT TERM; echo "$child" > "$WATCHDOG_PIDFILE"; exit 0`.
+
+**Recorded verified:** pidfile pid **15873** and `kill -0` on it passes · `--status` → `RUNNING pid=15873` · `ps` → same pid · exactly **1** copy, counted by `ppid==1` because a bare `pgrep -f` also matches the shell asking · a second `--daemon` now prints `already running (pid 15873) - not starting a second copy` with the copy count unchanged. A stale pidfile from a genuinely dead child is still cleaned up by the pre-existing *"pointed at dead pid, taking over"* branch, which is correct. **FIXED.** DEFECT 2026-10-07
+
+**DEFECT-13 recurred in this same session.** I ran `pkill -f 'loop_watchdog.sh --daemon'` and it killed **my own shell**, because the literal pattern was present in my own command line — even though this file already documents that hazard. The bracket form (`loop_watch[d]og`) does *not* save you either if the same command also contains the plain literal elsewhere; the reliable discriminator is `ps -eo ppid,args | awk '$2==1'`, which a `setsid` orphan has and the asking shell does not. **SELF-INFlicted, not fixed — pattern remains live.** DEFECT 2026-10-07
 
 ---
 
