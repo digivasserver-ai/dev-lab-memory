@@ -1298,3 +1298,31 @@ Session span 17:35Z–18:03Z, agent `build`, model `nemotron-3-ultra-free` (the 
 - Neither bumping android-rust nor writing cargo configs fixes the Rust build. The real limit is that the NDK compilers are x86_64-only, so a symlink to NDK clang fails with "cannot execute".
 - AWS_LC_SYS_NO_ASM is only allowed for debug builds, so release builds fail with it. Rust 1.82+/rustup update did not fix the CMake cross-compile.
 - auditctl/ausearch are not present. Root `stop traced_perf` is impossible (no su). The suggested route is building the Rust .so files on CI (x86_64 or ubuntu-24.04-arm), but that is untested.
+
+## 2026-10-07T01:05:50Z — relayed from UpgradeAll repository review (ses_eed0c9a12ffeJPiIJA1Ndii26K)
+
+### Context for a fresh context
+- Lab was an Android/Termux ARM64 device with an openSUSE PRoot shell, community-project focus, an ARM Gradle/aapt2 toolchain, and an established Android signal-36 workaround (`/root/dev-lab-memory/PLAYBOOK.md`, `/root/dev-lab-memory/MEMORY.md`). The session ran `Dev-Lab-init` and read the memory/playbook before contributing.
+- Clones used `/root/UpgradeAll` and `/root/UpgradeAll-rules`; the Rust crates live under `/root/UpgradeAll/core-getter/src/main/rust/`.
+
+### What was asked for
+- Review `DUpdateSystem/UpgradeAll` for useful community contributions; inspect/clone it, double-check the fit, contribute a rule, then pursue signal-36 handling and ARM build guidance.
+- Explore a real ARM64 Rust/Android build, a downloaded x86_64 workflow, shell setup, and save/update the lab memory and playbook.
+
+### What landed
+- Rules fork: `rules/hubs/IzzyOnDroid.json`, `rules/apps/TwoFactorAuthenticator_Izzy.json`, `rules/rules_list.json`, regenerated `rules/rules.json`; `python3 scripts/make/mkconfig.py` reported 350 apps/14 hubs. Commit `dfea8df` pushed to the fork; `gh pr create` returned `DUpdateSystem/UpgradeAll-rules#213`. JSON/generation verified, not an app-level integration test.
+- UpgradeAll fork: `.github/workflows/android.yml` signal-36 guard committed `c9c1c140` on `signal36-ci-guard`, pushed, PR `DUpdateSystem/UpgradeAll#528`; `docs/ARM_BUILD.md` committed `57484648` on `docs-arm-build`, pushed, PR `DUpdateSystem/UpgradeAll#529` (`gh pr create` outputs). These are **three PRs**, not four.
+- Local `/root/UpgradeAll/.github/workflows/android-x86_64.yml` committed `a82860a1` on `docs-arm-build`; the subsequent command was `git push myfork master` and printed `Everything up-to-date`, so this new commit was **not shown pushed to PR #529**. No runner execution is evidenced.
+- `./gradlew :core-utils:compileDebugKotlin --no-daemon` reached `BUILD SUCCESSFUL` in the PRoot/ARM environment; a trivial Rust test crate built for `aarch64-linux-android` (`/tmp/test_signal`). Full `core-getter`/APK builds did not succeed.
+- Created `/root/arm-build-env.sh`, `/root/termux-arm-build.sh`, `/root/SHELL_PATCHES_SUMMARY.md`, Cargo/Rust/shell wrappers, crate `.cargo/config.toml` files and `/root/.cargo/config.toml`; also edited `/root/UpgradeAll/build.gradle` and made a local Rust workspace manifest at `/root/UpgradeAll/core-getter/src/main/rust/Cargo.toml`. These exploratory build changes were not demonstrated as a working end-to-end configuration.
+- `/root/savepoint.sh` reported verified backup `/sdcard/Download/terminal-backup-20261007_004700.tar.gz` and tag `savepoint-20261007_004700` at `21d4dc4`, with GitHub/GitLab branch pushes. Later edits to `/root/dev-lab-memory/PLAYBOOK.md` and `/root/dev-lab-memory/MEMORY.md`, plus Cargo configs, came **after** this savepoint; no later sync is evidenced.
+
+### Open threads
+- Full Android Rust build remains blocked: NDK `linux-x86_64` compiler binaries cannot execute on this ARM64 host; `aws-lc-sys`/CMake builds failed. The last completed `cargo check -p getter` output said `cannot produce proc-macro ... aarch64-unknown-linux-gnu`; another check was still running at relay time. See `/root/UpgradeAll/core-getter/src/main/rust/Cargo.toml` and `/root/.cargo/config.toml` before further edits.
+- Review/correct `docs/ARM_BUILD.md` before treating #529 as validated: it gives full APK and Rust build commands despite only Kotlin-module and trivial-crate success; the new workflow has no CI validation and is not evidenced in the PR. Check fork branch/PR state explicitly before any push.
+- `/root/dev-lab-memory/MEMORY.md` calls these “4 PRs” and mislabels #529 as an UpgradeAll-rules PR; `/root/dev-lab-memory/PLAYBOOK.md` marks unrun CI and full ARM guidance VERIFIED. These claims need reconciliation, not blind propagation.
+
+### Do not repeat
+- Do not recommend `pkg`/`apt` inside the openSUSE root PRoot as if it were Termux/Debian; do not assume the x86_64 NDK toolchain works on an ARM64 host. Installing ARM64 CMake did not make its x86_64 NDK compiler executable.
+- Do not call Android's `traced_perf` signal-36 guard a verified fix for GitHub's Ubuntu CI runners; #528 was opened without runner evidence. Nor call the x86_64 workflow or full APK build successful merely because a file was committed or a trivial Rust crate built.
+- Do not trust the `cargo check ... 2>&1 | tail` shell exit code of 0: its output contained errors. The initial `/root/.cargo/config.toml` had duplicate target tables (later rewritten), and the later check still failed on proc-macros; `rustup` wrapper versus real Cargo also caused a misleading `unexpected argument --workspace` error.
