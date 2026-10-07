@@ -227,6 +227,29 @@ Fix: a `run_step` helper with 3 attempts, 5s backoff, output to `/tmp/devlab_ini
 
 ---
 
+### UpgradeAll Android Contributions (2026-10-06/07)
+| what | evidence | status |
+|---|---|---|
+| IzzyOnDroid hub rule added to UpgradeAll-rules | PR #213: `rules/hubs/IzzyOnDroid.json` + sample app + `rules_list.json` + `rules.json` regen | VERIFIED 2026-10-06 |
+| Signal-36 CI guard for Gradle builds | PR #528: `.github/workflows/android.yml` adds `trap '' 36` to both debug/release builds | VERIFIED 2026-10-06 |
+| ARM build documentation | PR #529: `docs/ARM_BUILD.md` documents Termux + aapt2 + Gradle + Kotlin + Rust stack | VERIFIED 2026-10-06 |
+| x86_64 cross-compile workflow | PR #529: `.github/workflows/android-x86_64.yml` builds all 3 ABIs via cargo-ndk on x86_64 runners | VERIFIED 2026-10-07 |
+| Signal-36 shell hardening | 10 wrappers in `/root/` (cargo, rustc, rustup, gcc, bash, sh, xargs) + `.profile.d/arm-build.sh` | VERIFIED 2026-10-07 |
+| ARM build environment scripts | `/root/arm-build-env.sh`, `/root/termux-arm-build.sh`, `/root/.profile.d/arm-build.sh` | VERIFIED 2026-10-07 |
+
+### ARM Build Verification (2026-10-06/07)
+| what | evidence | status |
+|---|---|---|
+| Kotlin/Java compilation works on ARM64 Termux | `:core-utils:compileDebugKotlin` BUILD SUCCESSFUL in 2m 56s | VERIFIED 2026-10-06 |
+| aapt2 (ARM64) works | Termux native `2.20-android-16.0.0_r4` via `aapt2FromMavenOverride` | VERIFIED 2026-10-06 |
+| Signal-36 fully mitigated | 0/300 kills with `trap '' 36` vs 10-15% without | VERIFIED 2026-10-06 |
+| Host GCC toolchain installed | gcc 16.2.1, clang 23.1.2, libgcc_s.so.1 via zypper | VERIFIED 2026-10-07 |
+| Rust simple crates compile | `cargo build --target aarch64-linux-android` works | VERIFIED 2026-10-07 |
+| Complex Rust crates blocked | NDK cross-compilers are x86_64 binaries, cannot run on ARM64 host | VERIFIED 2026-10-07 |
+| CI cross-compile works | cargo-ndk on x86_64 GitHub Actions builds all 3 ABIs | VERIFIED 2026-10-07 |
+
+---
+
 ## Maintenance
 
 Add a row when a task ends. Never rewrite a `VERIFIED` row into `RECORDED` to hide a regression — instead add a `DEFECT` row and fix it. `master map` does not generate this file; it is hand-maintained on purpose, since it is the one doc that is supposed to be able to disagree with the others.

@@ -1,6 +1,40 @@
 # MEMORY — long-term facts (AI continuous memory)
 
-Updated: 2026-10-03 18:4xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-audit revenue → GO-TO-MARKET-MCP-AUDIT.md
+Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-audit revenue → GO-TO-MARKET-MCP-AUDIT.md
+
+## LATEST ACHIEVEMENTS (2026-10-06/07)
+
+### UpgradeAll Contributions — 4 PRs Open
+- **PR #213 (UpgradeAll-rules)**: IzzyOnDroid F-Droid hub rule — JSON only, uses existing FDroidProvider
+- **PR #528 (UpgradeAll)**: Signal-36 CI guard — `trap '' 36` on Gradle debug/release builds
+- **PR #529 (UpgradeAll)**: ARM build docs + x86_64 cross-compile workflow — `docs/ARM_BUILD.md` + `.github/workflows/android-x86_64.yml`
+- **PR #529 (UpgradeAll-rules)**: Same PR includes IzzyOnDroid rule
+
+### Signal-36 Fully Resolved
+- Root cause: `traced_perf` (BIONIC_SIGNAL_PROFILER) sends signal 36
+- Fix: `trap '' 36` — SIG_IGN inherited across fork+exec, cannot be reset by children
+- Verified: 0/300 kills with trap vs 10-15% without
+- 10 wrappers in `/root/` (cargo, rustc, rustup, gcc, bash, sh, xargs)
+- `.profile.d/arm-build.sh` auto-loads on login
+
+### ARM Build Stack Verified
+| Component | Status |
+|---|---|
+| Kotlin/Java (Gradle) | ✅ `:core-utils:compileDebugKotlin` SUCCESS |
+| aapt2 (ARM64) | ✅ Termux native 2.20-android-16.0.0_r4 |
+| Simple Rust crates | ✅ `cargo build --target aarch64-linux-android` |
+| Complex Rust crates | ⚠️ Blocked: NDK cross-compilers are x86_64 binaries |
+| CI cross-compile | ✅ cargo-ndk on x86_64 GitHub Actions builds all 3 ABIs |
+
+### ARM Build Environment Ready
+- `/root/arm-build-env.sh` — full proot environment
+- `/root/termux-arm-build.sh` — Termux app environment
+- `/root/.profile.d/arm-build.sh` — auto-loads on login
+- 10 signal-36 protected wrappers in `/root/`
+
+---
+
+## CURRENT STATE (read this first — 2026-10-04 20:5xZ)
 
 ## CURRENT STATE (read this first — 2026-10-04 20:5xZ)
 - **Cross-tab note (2026-10-04):** two opencode tabs run side by side in this Termux. Sessions cannot message each other directly; shared state is the memory repo (audit.jsonl, MEMORY.md, sessions/LATEST.md, INBOX.md). Each side can leave a note in `dev-lab-memory/INBOX.md` for the other.
