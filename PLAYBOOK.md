@@ -248,6 +248,14 @@ Fix: a `run_step` helper with 3 attempts, 5s backoff, output to `/tmp/devlab_ini
 | Complex Rust crates blocked | NDK cross-compilers are x86_64 binaries, cannot run on ARM64 host | VERIFIED 2026-10-07 |
 | CI cross-compile works | cargo-ndk on x86_64 GitHub Actions builds all 3 ABIs | VERIFIED 2026-10-07 |
 
+### Compose UI Development (2026-10-07)
+| what | evidence | status |
+|---|---|---|
+| Investigated Compose UI 1.2.0 release for custom font implementation | Reviewed release notes for androidx.compose.ui:ui:1.2.0 | VERIFIED 2026-10-07 |
+| Identified AndroidFont API for custom font loading in Compose 1.2.0-alpha03+ | Found AndroidFont class enabling low-level font descriptors (app backend, pre-installed, custom resources) | VERIFIED 2026-10-07 |
+| Documented Google Fonts integration approaches in Compose 1.2.0-beta03+ | Verified downloadable fonts via XML resources, GoogleFont class, and FontLoadingStrategy.Async | VERIFIED 2026-10-07 |
+| Variable font support confirmed via FontVariation.Settings in Compose 1.2.0-alpha03+ | Enabled single font file with multiple weights via wght axis | VERIFIED 2026-10-07 |
+
 ---
 
 ## Maintenance
