@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-07T21:46:29+00:00 | scan_id=243
+Updated: 2026-10-07T22:18:47+00:00 | scan_id=244
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-07T21:46:29+00:00 | scan_id=243
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 86G | 140G | 38% | /sdcard |
 
-## /sdcard/Download (162 entries)
+## /sdcard/Download (163 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -115,6 +115,7 @@ Updated: 2026-10-07T21:46:29+00:00 | scan_id=243
 - rethink-69-arm64-v8a.apk (31680073 bytes, 2026-10-03T21:00:07+00:00)
 - shizuku-v13.7.0-thedjchi-1.apk (3653986 bytes, 2026-10-02T19:09:09+00:00)
 - shizuku-v13.7.0-thedjchi.apk (3653986 bytes, 2026-10-02T17:53:53+00:00)
+- sponsor_pytconf26_100126.pdf (1543167 bytes, 2026-10-07T22:06:56+00:00)
 - sprite_coder (3452 bytes, 2026-10-07T18:32:52+00:00)
 - sprite_coder (1) (3452 bytes, 2026-10-07T18:32:41+00:00)
 - sprite_coder (2) (3452 bytes, 2026-10-07T18:32:43+00:00)
@@ -189,7 +190,7 @@ Updated: 2026-10-07T21:46:29+00:00 | scan_id=243
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_243_20261007_214629.md
+- latest terminal_md: /root/sessions/terminal_244_20261007_221847.md
 - subfolder: /root/sessions/
 
 ## Notes
