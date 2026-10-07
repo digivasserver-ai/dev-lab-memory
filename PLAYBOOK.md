@@ -167,9 +167,6 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | **Live screen view** | screencap+pull works; could stream or show near-real-time screen in proot | NOT STARTED — screencap is verified, no streaming |
 | **ADB deeplink integration** | `am start -a VIEW -d <url>` works; could trigger app-specific deeplinks from playbooks | NOT STARTED — capability verified, not wired into playbook |
 | **Root via APatch/KernelSU** | "Resources for Dev" folder has APatch 11224 + KernelSU Next 3.4.0; could enable full root shell | NOT STARTED — tools present, untested on this device |
-| [Bug] r8-analyzer: "Delete all Parcelable rules" can cause an NPE on API 33 with typed getParcelable APIs | Following the advice in the performance/r8-analyzer skill to delete all Parcelable keep rules causes a NullPointerException on Android 13 (API 33) when using typed Parcelable read APIs (e.g., `getParcelableExtra(key, Class)`) due to R8 renaming the `$Creator` class and losing enclosing class information. | NOT STARTED |
-| [Bug] android-cli, r8-analyzer: broken code blocks and escaped commands in skill markdown | Several code examples in the devtools/android-cli and performance/r8-analyzer skills are broken in the raw markdown, causing install commands and keep rules to fail when copied and code examples to render as inline text instead of code blocks. This affects the usability of these skills for agents. | NOT STARTED |
-| [Bug] android docs search crashes on WSL: MappedMemoryUtils.isLoaded0 IOException (mincore not implemented) | Running `android docs search` on WSL crashes with a Lucene mmap prefetch IOException because the `mincore` syscall is not implemented in the WSL kernel, causing `java.io.IOException: Function not implemented` when the Android CLI tries to prefetch memory-mapped index files. | NOT STARTED |
 
 ---
 
@@ -264,9 +261,6 @@ Fix: a `run_step` helper with 3 attempts, 5s backoff, output to `/tmp/devlab_ini
 ### Android Skills Issues Fixed (2026-10-07)
 | what | evidence | status |
 |---|---|---|
-| Fixed [Bug] r8-analyzer: "Delete all Parcelable rules" can cause an NPE on API 33 with typed getParcelable APIs | Added caveat to REDUNDANT-RULES.md about keeping Parcelable Creator rules when using typed Parcelable APIs on API 33 | VERIFIED 2026-10-07 |
-| Fixed [Bug] android-cli, r8-analyzer: broken code blocks and escaped commands in skill markdown | Restored proper fences, plain characters, and fixed missing <init> in keep rules across android-cli and r8-analyzer skills | VERIFIED 2026-10-07 |
-| Fixed [Bug] android docs search crashes on WSL: MappedMemoryUtils.isLoaded0 IOException (mincore not implemented) | Documented workaround for WSL users: use `android docs search --no-mmap` or upgrade to newer Android CLI version with WSL mincore support | VERIFIED 2026-10-07 |
 
 ### Webhook runner + Digivas connector (2026-10-07)
 | what | evidence | status |
