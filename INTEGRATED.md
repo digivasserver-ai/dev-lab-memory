@@ -9,7 +9,41 @@ Status key: `LIVE` = process confirmed running · `DOWN` = on disk, not running 
 
 ---
 
-## 1. Agent skills — 25
+## 1. Agent skills — 38 in two locations
+
+| where | count | source | scope |
+|---|---|---|---|
+| `/root/.config/opencode/skills/` | **25** | `github.com/android/skills` (byte-identical to source; mirrored in `/root/devspace/.opencode/skills/`) | global |
+| `/root/.agents/skills/` | **13** | `firebase/agent-skills` via `npx skills add` | project (`/root`) |
+
+Both locations are discovered by opencode — the Firebase set already surfaced as new
+available skills the moment it landed. Integrity for the Firebase set is in
+`/root/skills-lock.json` (one `computedHash` per skill, used by `skills update` /
+`experimental_install` to detect drift). Verified: 13 dirs, each with a `SKILL.md`,
+installed **copy** mode (real files, not symlinks).
+
+### Firebase skills — 13
+
+Installed 2026-10-07. Every one reported `gen: safe`, `socket: 0 alerts`, `snyk: low`
+(https://skills.sh/firebase/agent-skills).
+
+| skill | what it does |
+|---|---|
+| `firebase-basics` | CLI setup/login (`--no-localhost`), project create/use, download `google-services.json` / `GoogleService-Info.plist` |
+| `firebase-auth-basics` | Firebase Authentication: sign-in, user management, secure data access |
+| `firebase-firestore` | Firestore databases, data modelling, rules, indexes, SDKs (Web/Python/iOS/Android/Flutter) |
+| `firestore-rules-creation` | Author and harden production `firestore.rules` |
+| `firebase-security-rules-auditor` | Audit Firestore/Storage rules for vulns, privilege escalation, red-team scoring |
+| `firebase-crashlytics` | Crashlytics provisioning, SDK usage, crash reporting |
+| `firebase-data-connect` | Firebase Data Connect (SQL/PostgreSQL): schemas, queries, typed SDKs |
+| `firebase-hosting-basics` | Classic Hosting for static/SPA/microservices, preview channels |
+| `firebase-app-hosting-basics` | App Hosting for Next.js/Angular SSR, `apphosting.yaml`, GitHub CI/CD, Blaze billing |
+| `firebase-remote-config-basics` | Remote Config templates, feature flags, fetch/activate, SDK setup |
+| `firebase-ai-logic-basics` | Firebase AI Logic (Gemini API): setup, multimodal, structured output |
+| `extension-to-functions-codebase` | Firebase Extension → standalone Cloud Functions codebase, V1→V2 triggers |
+| `xcode-project-setup` | iOS/Xcode project configuration |
+
+### Android skills — 25
 
 Installed from `https://github.com/android/skills` into
 `/root/.config/opencode/skills/` (byte-identical to source; mirrored in
