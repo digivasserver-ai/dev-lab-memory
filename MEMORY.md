@@ -4,6 +4,16 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 
 ## LATEST ACHIEVEMENTS (2026-10-06/07)
 
+### Webhook Runner + Digivas connector (2026-10-07)
+- **`/root/webhook-runner/`** — the `:8322` stub is now a real script runner: Bearer-token auth, `{code}` → `scripts/`|`automations/` under strict `[A-Za-z0-9_-]+`, subprocess stdout/stderr/exit-code capture, per-run timeout, audit trail in `runs.jsonl`. 6 scripts + 2 automations (`health sync backup adb-devices endpoint sessions` / `status nightly`). Async via `?wait=false` → HTTP 202 + `run_id`.
+- **Deck served on the LAN** at `GET /presentation` (no token — one hardcoded file, so no static traversal). Source: `/root/webhook-runner/PRESENTATION.html` (Google Fonts, 10 slides) + `PRESENTATION.md`.
+- **Webhook-runner connector in the Digivas Homelab APK** (`dev.digivas.homelab`): home-screen card, wired into the List/Test/Configure connector menus. On device it reads `HTTP/1.0 401 Unauthorized`, green — summary **14/17 → 15/17**.
+  - **Rule learned: a network probe must run in a child process.** `snapshot()` is called from `render()` on the UI thread, so a Kotlin socket throws `NetworkOnMainThreadException`. The check now runs under `sh` via `nc` (device has `/system/bin/nc`, **no curl/wget**).
+  - **401 is the right health signal** for a token-gated endpoint — proves the server is live without shipping the bearer token inside an APK.
+- **`build_apk.sh` keystore moved out of `$BUILD`** (was `rm -rf`'d every build → every rebuild failed `INSTALL_FAILED_UPDATE_INCOMPATIBLE`). Now `${APK_KEYSTORE:-$PROJ/debug.keystore}`.
+- **NEW OPEN DEFECTS — see PLAYBOOK:** DEFECT-11 `storage` card false-green (prints `df: '/root': No such file` with a green dot), DEFECT-12 `heartbeat`/`adb endpoint` can never work (app uid cannot read `/root`), DEFECT-13 `stop.sh` `pkill -f` self-matches its own wrapper shell.
+- **Architectural read:** the app can reach *device* state but never *lab* files. The webhook runner is the bridge — ask the proot over HTTP instead of trying to read its filesystem.
+
 ### UpgradeAll Contributions — 4 PRs Open
 - **PR #213 (UpgradeAll-rules)**: IzzyOnDroid F-Droid hub rule — JSON only, uses existing FDroidProvider
 - **PR #528 (UpgradeAll)**: Signal-36 CI guard — `trap '' 36` on Gradle debug/release builds

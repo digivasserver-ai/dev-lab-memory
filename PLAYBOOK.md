@@ -146,6 +146,8 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | No root on phone | Locked bootloader, no Magisk, no `su`, Samsung Knox | APatch/KernelSU (in Resources for Dev) — untested on this device | RECORDED 2026-10-03 |
 | rish cannot run inside proot | exec of `/system/bin/app_process` returns EPERM | must run from real Termux session | VERIFIED 2026-10-03 |
 | Greenify kills background apps | Accessibility service enabled; will terminate Shizuku/test apps | exclude targets in Greenify or disable during E2E runs | VERIFIED 2026-10-03 |
+| Async `nightly` exceeds the runner's 60s default | `sync`+`backup` genuinely take longer than a one-off health check; the queued run landed as `status:"timeout"` in `runs.jsonl` with partial stdout | callers pass `?timeout=600`; longer term, a per-code default timeout instead of one global | VERIFIED 2026-10-07 |
+| Digivas APK cannot read `/root` at all | app runs as its own uid; proot files live under Termux private storage — see DEFECT-12 | route lab state through an HTTP endpoint the app *can* reach (the webhook runner already is one) | VERIFIED 2026-10-07 |
 
 ---
 
