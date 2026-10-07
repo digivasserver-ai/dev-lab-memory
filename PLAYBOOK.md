@@ -148,6 +148,8 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Greenify kills background apps | Accessibility service enabled; will terminate Shizuku/test apps | exclude targets in Greenify or disable during E2E runs | VERIFIED 2026-10-03 |
 | Async `nightly` exceeds the runner's 60s default | `sync`+`backup` genuinely take longer than a one-off health check; the queued run landed as `status:"timeout"` in `runs.jsonl` with partial stdout | callers pass `?timeout=600`; longer term, a per-code default timeout instead of one global | VERIFIED 2026-10-07 |
 | Digivas APK cannot read `/root` at all | app runs as its own uid; proot files live under Termux private storage — see DEFECT-12 | route lab state through an HTTP endpoint the app *can* reach (the webhook runner already is one) | VERIFIED 2026-10-07 |
+| Android skills exist in **two roots that can disagree** | `android skills update --all` only writes the global root, while the dev space project copy outranks it — see the shadowing row above | delete the project copy (global already covers every project), or always run `android_skills_sync.sh` after an update | VERIFIED 2026-10-07 |
+| The `android` CLI's arm64 support is **undocumented upstream** | its own skill lists no linux_arm64 installer; the URL works but is not part of the documented install matrix, so a docs change could remove it | pin the installer URL, or keep `--from-clone` as the offline fallback | VERIFIED 2026-10-07 |
 
 ---
 
@@ -367,4 +369,24 @@ Add a row when a task ends. Never rewrite a `VERIFIED` row into `RECORDED` to hi
 | Testing Setup Skill | Analyze and create testing strategy for Android apps (unit tests, UI tests, screenshot tests, etc.) | VERIFIED 2026-10-07 |
 | Verified Email Skill | Implement verified email retrieval on Android Credential Manager API | VERIFIED 2026-10-07 |
 | Wear Compose M3 Skill | Guidance for Wear OS Compose Material3 watch and wearable apps | VERIFIED 2026-10-07 |
+
+### Android skills INSTALLED + `android` CLI (2026-10-07)
+The section above records upstream *availability* only. This session is what made them actually usable in the lab.
+| what | evidence | status |
+|---|---|---|
+| Google's `android/skills` cloned to `/root/skills` (commit `42dc227`, plugin v1.0.13, 25 `SKILL.md`) | `git log --oneline -1` → `42dc227 Bump plugin version to v1.0.13`; `find . -name SKILL.md \| wc -l` → 25 | VERIFIED 2026-10-07 |
+| All 25 skills installed into **both** `/root/devspace/.opencode/skills` (project) and `/root/.config/opencode/skills` (global) | opencode listed them as newly available mid-task; `ls -d */ \| wc -l` → 25 per root, 4.5M each | VERIFIED 2026-10-07 |
+| **The repo's nested layout must be flattened by leaf directory name** — OpenCode derives the skill ID from the path, so `jetpack-compose/theming/styles/SKILL.md` is ID `styles`, not `theming/styles` | OpenCode V2 skills docs, "IDs" table: `<source>/teams/release/SKILL.md` → ID `release` | VERIFIED 2026-10-07 |
+| **Both roots were required, not redundant:** project skills load only when the session's project is `/root/devspace`, and this session's project is `/root` | before the global install none of the 25 appeared in the skill list; after it, all 25 did | VERIFIED 2026-10-07 |
+| **The `android` CLI has a `linux_arm64` installer that its own skill doc does not mention** — `android-cli/SKILL.md` lists only linux_x86_64 / darwin / windows, which reads as "no CLI on this aarch64 proot" | `curl -w '%{http_code}' .../latest/linux_arm64/install.sh` → **200**; installed to `/root/.local/bin/android`; `android skills list` → `Installed for: opencode` | VERIFIED 2026-10-07 |
+| The CLI is the canonical updater: `android skills update --all` rewrote all 25 skills in the global root | 25 × `Skill '<id>' updated in /root/.config/opencode/skills/<id>` | VERIFIED 2026-10-07 |
+| **The CLI manages only the global root, and a project copy SHADOWS it** (project precedence > global) — a stale dev space copy silently overrides an updated global one | V2 docs precedence list; `android_skills_sync.sh` re-mirrors global → project and prints a post-condition: `project copy verified: 25/25 identical` | VERIFIED 2026-10-07 |
+| The CLI's `android-cli` payload is a **rewrapped variant**, not the clone's file (same 3 files; flattened `description`, `metadata` dropped, body retitled "Android CLI Specialist") | `diff -r devtools/android-cli ~/.config/opencode/skills/android-cli` → 3 differing paths; the other 24 skills byte-identical | VERIFIED 2026-10-07 |
+| Provenance note lives **next to** each skills dir (`ANDROID-SKILLS.md`), never inside it | a root-level `*.md` inside a skills dir is registered by OpenCode as a flat skill, so an in-dir `SOURCE.md` would add a junk skill with ID `SOURCE` | VERIFIED 2026-10-07 |
+| Refresh command: `/root/devspace/scripts/android_skills_sync.sh [--check\|--update\|--global-only\|--project-only\|--from-clone]`, every external step retried 3× under `trap '' 36` | `--check` → `25 installed, 1 differ, 0 absent from clone`, nothing written | VERIFIED 2026-10-07 |
+
+### DEFECT-15 — my first drift check reported "identical" while one skill actually differed (found 2026-10-07 by self-review, fixed)
+`android_skills_sync.sh` compared the installed tree against the clone **by path**: `diff -r "$SRC/$p"` with `$p` from walking the *installed* root. The clone is nested (`devtools/android-cli/SKILL.md`), so `[ -d "$SRC/android-cli" ]` was false and the guard silently skipped every nested skill — including the only one that genuinely differed. The run printed `installed tree matches clone exactly` while `android-cli` had 3 differing files. Same family as DEFECT-2/3: a check that cannot fail is not a check.
+Fix: build an `id → clone-path` map from the clone's own `SKILL.md` files and compare **by ID**, reporting `not in clone` separately from `differs`. After the fix the same command reports `25 installed, 1 differ, 0 absent from clone`.
+Reproduce: `bash /tmp/opencode/drift_check.sh` (by-path) vs `android_skills_sync.sh --check` (by-ID). VERIFIED 2026-10-07
 

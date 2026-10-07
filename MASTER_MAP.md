@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-07T22:51:35+0000 | host=aarch64 openSUSE Tumbleweed | root=85G/224G (38%)
+Updated: 2026-10-07T23:07:00+0000 | host=aarch64 openSUSE Tumbleweed | root=85G/224G (38%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 93687808 bytes |
+| storage_map.db | `/root/storage_map.db` | 94625792 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,12 +46,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 14902 |
+| files | 14970 |
 | sessions | 48 |
-| mega_files | 1423216 |
+| mega_files | 1437994 |
 
-- last local scan: 246 @ 2026-10-07T22:51:12+00:00
-- last mega scan: 245 @ 2026-10-07T22:42:10+00:00
+- last local scan: 247 @ 2026-10-07T22:54:22+00:00
+- last mega scan: 247 @ 2026-10-07T22:54:51+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -64,16 +64,16 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 ## 6. Memory repo (git)
 
 - path: /root/dev-lab-memory
-- branch: master -> origin/master
-- commits: 795, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs origin/master
+- branch: master -> gitlab/master
+- commits: 813, pending: 2 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20261007_203122 savepoint-20261007_203332 snap-20260930_203248-clean
+- tags: savepoint-20261007_203332 savepoint-20261007_225421 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
-- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 14 on-demand references
+- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 15 on-demand references
 - always-on: MEMORY.md | MASTER_MAP.md | DEV-PAPERS.md | STORAGE_MAP.md | LATEST.md
-- on-demand: consciousness, credentials, dev-papers, github, gitlab, knollage, master-map, mega, memory, playbook, post-tumbleweed, prompt-header, session-index, suse-linux
+- on-demand: android-skills, consciousness, credentials, dev-papers, github, gitlab, knollage, master-map, mega, memory, playbook, post-tumbleweed, prompt-header, session-index, suse-linux
 - integrity check: /root/memory_sync.sh (memory sync) - verifies every path exists, pushes both mirrors, logs an audit line
 
 ## 7. Secrets (never in git)

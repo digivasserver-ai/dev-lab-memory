@@ -11,6 +11,7 @@ Read in this order:
 8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
 9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
 10. PLAYBOOK.md — saved outcomes: implementations, limitations, opportunities/gaps, open defects
+10a. ANDROID-SKILLS.md (@android-skills, /root/devspace/.opencode/) — the 25 Google android/skills installed in this lab, who manages them (`android skills update --all`), and the two-root shadowing caveat
 11. GO-TO-MARKET-MCP-AUDIT.md — revenue plan (PAUSED 2026-10-04, resumable)
 11a. COMMUNITY-FOCUS.md — **THIS WEEK'S AGENDA: community projects that benefit from our knowledge base; K1–K7 knowledge inventory, T1–T5 targets, user/AI split
 12. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
@@ -37,6 +38,7 @@ Read in this order:
 - Backup: /root/backup + /sdcard/Download/terminal-backup-*.tar.gz + Mega /Tumbleweed-Dev-Lab/
 - Mirrors: /root/github_sync.sh (remote origin) + /root/gitlab_sync.sh (remote gitlab) — both GIT_ASKPASS, both scan before commit.
 - Memory wiring: /root/.config/opencode/opencode.jsonc instructions+references; /root/memory_sync.sh verifies and repairs it ("memory sync").
+- Android skills: 25 Google skills in /root/.config/opencode/skills (global, `android skills update --all`) mirrored into /root/devspace/.opencode/skills (project, higher precedence); /root/devspace/scripts/android_skills_sync.sh [--check|--update] reports drift. CLI at /root/.local/bin/android.
 - Secrets: NEVER in git. NUTSTORE_PASS in opencode.jsonc, GITLAB_TOKEN + GITHUB_* + MEGA_* in /root/.profile. Keys are disposable by policy; see CREDENTIALS.md.
 
 ## MCP servers
