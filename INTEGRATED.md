@@ -131,31 +131,50 @@ Menus: List / Add / Test / Configure / Apply connector; `Test Connector` reports
 
 ---
 
-## 6. Background services — 2 of 8 running ⚠️
+## 6. Background services — 8 of 8 running ✅ (restored 2026-10-07 23:20Z)
 
-Measured 2026-10-07 23:03Z. Liveness tested with `kill -0` on the pidfile pid —
-never `[ -s pidfile ]`, because a stale pidfile is non-empty while its process is dead.
+Liveness tested with `kill -0` on the pidfile pid — never `[ -s pidfile ]`, because a
+stale pidfile is non-empty while its process is dead. For a `setsid` orphan use
+`ps -eo ppid,args | awk '$2==1'` instead of `pgrep -f`: **the pattern appears in your
+own command line**, so a bare `pgrep -f` counts the shell asking the question.
 
-| service | script | pidfile pid | state |
+| service | script | pid | state |
 |---|---|---|---|
-| storage mapper loop | `map_storage_loop.sh` | 7608 | **LIVE** (12,325s) |
-| relay watcher | `relay_watch.sh` | 8792 | **LIVE** (12,285s) |
-| healthchecks watchdog | `hc_loop.sh` | — | **DOWN** |
-| endpoint auto-reconnect | `endpoint_sync.py` | 21393 | **DOWN** (stale pidfile) |
-| adb autoconnect | `autoconnect.sh` | 22426 | **DOWN** (stale pidfile) |
-| **loop watchdog** | `loop_watchdog.sh` | — | **DOWN** |
-| inbox watcher | `inbox_watch.sh` | — | **DOWN** |
-| screen buffer | `screen_buffer.sh` | 28222 | **DOWN** (stale pidfile) |
+| storage mapper loop | `map_storage_loop.sh` | 7608 | **LIVE** (was already) |
+| relay watcher | `relay_watch.sh` | 8792 | **LIVE** (was already) |
+| healthchecks watchdog | `hc_loop.sh` | 12398 | **LIVE** (was DOWN ~33h) |
+| endpoint receiver | `endpoint_sync.py` | 12372 | **LIVE** — `127.0.0.1:8399` |
+| adb autoconnect | `autoconnect.sh` | 12386 | **LIVE** (60s watch) |
+| inbox watcher | `inbox_watch.sh` | 12388 | **LIVE** |
+| periodic init loop | `devlab_watch.sh` | 12371 | **LIVE** — 300s, skip-gated |
+| **loop watchdog** | `loop_watchdog.sh` | 15873 | **LIVE** — `--daemon`, 30s |
 
-Also DEAD pidfiles: `demo.pid` 2788, `devlab_watch.pid` 454, `fallback_hold.pid` 17449.
+**Not a service:** `screen_buffer.sh` is an on-demand `start`/`stop`/`status` capture tool.
+A dead `screen_buffer.pid` is its normal idle state and was mis-counted as a failure in
+the first draft of this file. Likewise `demo.pid` / `fallback_hold.pid` are one-shot tools.
 
-**Consequences already observed:**
-- `hc_ping.log` last written **2026-10-06 13:50** — ~33h with **no external heartbeat**;
-  if the lab died, nothing would alert.
-- `endpoint_sync.log` last written **2026-10-06 13:40** — no auto-reconnect, which is
-  why ADB dropped mid-session on 2026-10-07 and had to be re-established by hand.
-- The **loop watchdog is itself down**, so the "no supervisor" defect (DEFECT-39,
-  MASTER_MAP §9.6) is still effectively open despite `PLAYBOOK` row claiming it built.
+**Launch contract** (nothing here is started by a supervisor — every one is
+`setsid setsid nohup <script> >/tmp/<name>.out 2>&1 </dev/null &`, which is what lets
+them survive the Android foreground freeze):
+
+- `devlab_init.sh` starts **only** the mapper loop; `boot_tasks.sh` (boot) starts **only**
+  the mapper + Shizuku. Neither revives the other six — that gap is what let half the
+  layer die unnoticed.
+- `loop_watchdog.sh` supervises **only** the mapper + relay loops. It does not know
+  `hc_loop`, `endpoint_sync`, `autoconnect`, `inbox_watch` or `devlab_watch` exist.
+  The supervisor's coverage is 2 of 8.
+
+**What was silent before the fix (kept as evidence):**
+- `hc_ping.log` last written **2026-10-06 13:50** — **~33h29m with no external heartbeat**,
+  and every one of those last entries was `DOWN ... failing: autoconnect`.
+- `endpoint_sync.log` last written **2026-10-06 13:40** — no auto-reconnect, which is why
+  ADB dropped mid-session on 2026-10-07 and had to be re-established by hand.
+- First successful ping after the fix: `2026-10-07T23:20:03 UP auto 2319 | mapper=up
+  receiver=up autoconnect=up adb=device scan=25m (ping=200)` — healthchecks.io returned
+  **200**. A local log line alone would not have proved that.
+
+**The watchdog could not have caught this even if it had been up** — see
+`PLAYBOOK` DEFECT-15/DEFECT-16.
 
 ---
 
