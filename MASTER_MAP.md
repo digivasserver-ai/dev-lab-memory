@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-07T06:31:16+0000 | host=aarch64 openSUSE Tumbleweed | root=83G/224G (37%)
+Updated: 2026-10-07T19:37:45+0000 | host=aarch64 openSUSE Tumbleweed | root=84G/224G (37%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -10,7 +10,7 @@ Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. 
 
 ## 2. Data flow
 ```
-map_storage_loop.sh (30min, pid 26136, pidfile /tmp/map_storage_loop.pid)
+map_storage_loop.sh (30min, pid 7608, pidfile /tmp/map_storage_loop.pid)
   |-- map_storage.sh   -> df/ps/who/history -> storage_map.db -> STORAGE_MAP.md + sessions/terminal_<scan>.md
   |-- map_mega.py      -> Mega tree        -> storage_map.db:mega_files
   |-- master_map.sh    -> this page
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 87777280 bytes |
+| storage_map.db | `/root/storage_map.db` | 89280512 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,12 +46,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 14052 |
+| files | 14241 |
 | sessions | 48 |
-| mega_files | 1334548 |
+| mega_files | 1356715 |
 
-- last local scan: 232 @ 2026-10-07T06:30:34+00:00
-- last mega scan: 232 @ 2026-10-07T06:31:12+00:00
+- last local scan: 236 @ 2026-10-07T19:37:25+00:00
+- last mega scan: 235 @ 2026-10-07T09:38:16+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -65,9 +65,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 735, pending: 1 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 747, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20261007_013016 savepoint-20261007_021204 snap-20260930_203248-clean
+- tags: savepoint-20261007_090743 savepoint-20261007_093740 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
