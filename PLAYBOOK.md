@@ -300,6 +300,31 @@ Verifying the Digivas menus needed `adb shell input tap`. The dialog opened and 
 **Consequence: on a device that is itself the dev box, "tap the button" can silently mean "type into your own agent."** Two exposures: taps landing on the on-screen keyboard insert characters into a running session, and taps in the terminal body move the cursor that the next injection will use.
 Lift: keep every injected tap above the keyboard region, verify `topResumedActivity` immediately before *each* tap (not once at the start), and prefer a non-UI path (deep link, `am start` with an extra, or an instrumented test) when one exists. When none exists, mark the claim `RECORDED — NOT RUN` rather than inferring success from a screenshot that shows something else. **OPEN.** DEFECT 2026-10-07
 
+### DEFECT-15 — 6 of 8 background services are dead, including the watchdog meant to catch exactly this (found 2026-10-07, OPEN)
+An inventory pass (`INTEGRATED.md`) checked every background service with `kill -0` on its pidfile pid — **not** `[ -s pidfile ]`, which is non-empty precisely while its process is dead, exactly as MASTER_MAP §9.6 warns.
+
+| service | script | pidfile pid | state |
+|---|---|---|---|
+| storage mapper loop | `map_storage_loop.sh` | 7608 | LIVE (12,325s) |
+| relay watcher | `relay_watch.sh` | 8792 | LIVE (12,285s) |
+| healthchecks watchdog | `hc_loop.sh` | — | **DOWN** |
+| endpoint reconnect | `endpoint_sync.py` | 21393 | **DOWN** stale pidfile |
+| adb autoconnect | `autoconnect.sh` | 22426 | **DOWN** stale pidfile |
+| **loop watchdog** | `loop_watchdog.sh` | — | **DOWN** |
+| inbox watcher | `inbox_watch.sh` | — | **DOWN** |
+| screen buffer | `screen_buffer.sh` | 28222 | **DOWN** stale pidfile |
+
+Plus dead pidfiles: `demo.pid` 2788, `devlab_watch.pid` 454, `fallback_hold.pid` 17449.
+
+**Three consequences, all already felt:**
+1. `hc_ping.log` last written **2026-10-06 13:50**, `endpoint_sync.log` **2026-10-06 13:40** — **~33 hours with no external heartbeat.** If the lab had died in that window, nothing would have alerted; healthchecks.io was simply not being told.
+2. No endpoint auto-reconnect is why **ADB dropped mid-session on 2026-10-07** and had to be re-established by hand (`adb_main.sh --target` also returns a truncated transport name that `adb -s` then rejects — a second bug in the same path).
+3. **The `loop_watchdog.sh` built to fix DEFECT-39 is itself not running.** So `PLAYBOOK` row 47 ("Implemented loop watchdog supervision … VERIFIED") is true about the *artifact* and false about the *state* — the underlying no-supervisor defect is still live, and `MASTER_MAP` §9.6 still correctly says so. **The supervisor has no supervisor.**
+
+**This is the lab's own stated quietest-failure pattern, now confirmed one level up:** every individual check still passed (`Everything up-to-date`, fresh pages, exit 0) while half the scheduling layer was gone, because nothing asks *"is anything scheduled at all?"*
+
+Lift: one cheap liveness pass over the pidfile list (`kill -0` each, alert on any DEAD) run frequently enough to beat the33h gap — and have `devlab_init.sh` restart the dead ones rather than only reviving the two loops. **OPEN — recorded, not fixed.** DEFECT 2026-10-07
+
 ---
 
 ## Maintenance
