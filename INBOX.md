@@ -1269,3 +1269,32 @@ Session span 17:35Z–18:03Z, agent `build`, model `nemotron-3-ultra-free` (the 
 **Do not repeat**
 - Do not treat this as partial work: there is no analysis or draft to resume from.
 - The failure was a provider-side rate limit on the free model, not a problem with the task. Retry with another model or after a delay, rather than rewording the request.
+
+## 2026-10-07T00:30:00Z — relayed from UpgradeAll repository review (ses_eed0c9a12ffeJPiIJA1Ndii26K)
+
+**Context for a fresh context**
+- The lab already had the signal-36 fix (`trap '' 36`, traced_perf root cause) and the ARM Kotlin/aapt2 build path recorded in PLAYBOOK/MEMORY. The session started with Dev-Lab-init (both loops started) and a read of the memory layer.
+- Target: community app DUpdateSystem/UpgradeAll (Kotlin) + UpgradeAll-rules (JSON) + getter (Rust submodule). Clones are at /root/UpgradeAll, /root/UpgradeAll-rules, /root/getter.
+
+**What was asked for**
+- Find contribution angles for UpgradeAll, open PRs, then get the full build working on ARM64 (Termux/proot) as a "game changer", including the Rust parts.
+
+**What landed**
+- 3 upstream PRs from forks under digivasserver-ai, all OPEN (checked with `gh pr view`): UpgradeAll-rules #213 (IzzyOnDroid hub, commit dfea8df), UpgradeAll #528 (`trap '' 36` in android.yml, branch signal36-ci-guard), UpgradeAll #529 (docs/ARM_BUILD.md, branch docs-arm-build).
+- VERIFIED: `./gradlew :core-utils:compileDebugKotlin --no-daemon` printed "BUILD SUCCESSFUL in 2m 56s" on ARM64 (Termux JDK 21, Termux aapt2 via local.properties `aapt2FromMavenOverride`).
+- VERIFIED: a simple Rust crate builds for `--target aarch64-linux-android` with no signal-36 kills (/tmp/test_signal).
+- VERIFIED: the NDK 29 `prebuilt/linux-x86_64` compilers are x86_64 ELF files (`readelf -h .../clang-21`), so they cannot run on this ARM64 host. Rust crates that need CMake/the NDK compiler (aws-lc-sys, used by getter) do not build here.
+- Rustup 1.99.0 installed at /root/.rustup plus Android targets. Host gcc 16 / clang 23 / cmake / strace installed with zypper (apt and pkg do not work as root).
+
+**Open threads**
+- /root/UpgradeAll has uncommitted local hacks, not in any PR: build.gradle (cargo metadata moved out of the configuration phase), gradle/libs.versions.toml androidRust 0.6.0→0.8.0, api_proxy/.cargo/config.toml, plus untracked build-android.sh and gradlew-wrapper. Decide whether to keep them or run `git checkout`.
+- Toolchain changes made by the session are still in place: Termux `usr/bin/gcc` is now a trap wrapper (gcc.real -> clang-21). `aarch64-linux-android-gcc` was overwritten, and its original -cc1-aware script is lost. Rustup toolchain rustc/cargo/rustup were moved to *.real with wrappers. Extra wrappers sit in /root/*-wrapper (bash, sh, xargs, echo, cargo, rustc, rustup, host-clang).
+- PR #529 (ARM_BUILD.md) went up before the Rust blocker was found. Check that it does not claim a full ARM APK build works.
+- `adb shell setprop persist.traced_perf.enable 0` ran. getprop then returned empty and `stop traced_perf` failed with "Must be root", so whether the device state changed is not determinable.
+- A full APK build (`assembleDebug -Pfree`) on ARM was never completed.
+
+**Do not repeat**
+- `pkg install` (rust, tur-repo) fails as root in this proot. Use zypper or rustup.
+- Neither bumping android-rust nor writing cargo configs fixes the Rust build. The real limit is that the NDK compilers are x86_64-only, so a symlink to NDK clang fails with "cannot execute".
+- AWS_LC_SYS_NO_ASM is only allowed for debug builds, so release builds fail with it. Rust 1.82+/rustup update did not fix the CMake cross-compile.
+- auditctl/ausearch are not present. Root `stop traced_perf` is impossible (no su). The suggested route is building the Rust .so files on CI (x86_64 or ubuntu-24.04-arm), but that is untested.
