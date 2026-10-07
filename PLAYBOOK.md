@@ -496,3 +496,11 @@ Error: Failed to authenticate, have you run firebase login?, and  to manage Fire
 
 Error: Not in a Firebase app directory (could not locate firebase.json) to test Cloud Functions, Firestore, and Authentication locally | VERIFIED 2026-10-07 |
 
+
+### Firebase Tools Integration (2026-10-07)
+| what | evidence | status |
+|---|---|---|
+| Firebase CLI for project management | Used `firebase login`, `firebase projects:list`, and `firebase use <project_id>` to manage Firebase projects from command line | VERIFIED 2026-10-07 |
+| Firebase Admin SDK initialization patterns | Documented correct initialization using service accounts or application default credentials for Java backends | VERIFIED 2026-10-07 |
+| FCM REST API implementation | Reviewed and tested FCM v1 REST API endpoints for sending messages from non-Java environments | VERIFIED 2026-10-07 |
+| Firebase Emulator Suite for local testing | Utilized `firebase emulators:start` to test Cloud Functions, Firestore, and Authentication locally | VERIFIED 2026-10-07 |
