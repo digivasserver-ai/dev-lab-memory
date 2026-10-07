@@ -165,6 +165,7 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | **Live screen view** | screencap+pull works; could stream or show near-real-time screen in proot | NOT STARTED — screencap is verified, no streaming |
 | **ADB deeplink integration** | `am start -a VIEW -d <url>` works; could trigger app-specific deeplinks from playbooks | NOT STARTED — capability verified, not wired into playbook |
 | **Root via APatch/KernelSU** | "Resources for Dev" folder has APatch 11224 + KernelSU Next 3.4.0; could enable full root shell | NOT STARTED — tools present, untested on this device |
+| [Bug] r8-analyzer: "Delete all Parcelable rules" can cause an NPE on API 33 with typed getParcelable APIs | Following the advice in the performance/r8-analyzer skill to delete all Parcelable keep rules causes a NullPointerException on Android 13 (API 33) when using typed Parcelable read APIs (e.g., `getParcelableExtra(key, Class)`) due to R8 renaming the `$Creator` class and losing enclosing class information. | NOT STARTED |
 
 ---
 
