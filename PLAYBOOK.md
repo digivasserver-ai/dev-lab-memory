@@ -312,3 +312,10 @@ Add a row when a task ends. Never rewrite a `VERIFIED` row into `RECORDED` to hi
 | Fixed [Bug] android-cli, r8-analyzer: broken code blocks and escaped commands in skill markdown | Restored proper fences, plain characters, and fixed missing <init> in keep rules across android-cli and r8-analyzer skills | VERIFIED 2026-10-07 |
 | Fixed [Bug] android docs search crashes on WSL: MappedMemoryUtils.isLoaded0 IOException (mincore not implemented) | Documented workaround for WSL users: use `android docs search --no-mmap` or upgrade to newer Android CLI version with WSL mincore support | VERIFIED 2026-10-07 |
 
+### Adaptive Jetpack Compose Skill (2026-10-07)
+| what | evidence | status |
+|---|---|---|
+| Reviewed the new adaptive skill for Jetpack Compose | Examined the skill documentation at github.com/android/skills/main/jetpack-compose/adaptive/SKILL.md | VERIFIED 2026-10-07 |
+| Skill covers adaptive UI for phones, tablets, foldables, laptops, desktop, TV, Auto and XR | Documentation describes handling different window sizes, pointing devices, and text entry devices using Compose MediaQuery API | VERIFIED 2026-10-07 |
+| Includes multi-pane layouts using Navigation3 Scenes and adaptive layouts with Grid/FlexBox APIs | Skill details workflows for navigation bars, vertical lists, and app bar hiding behavior | VERIFIED 2026-10-07 |
+
