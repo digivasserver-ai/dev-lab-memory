@@ -1353,3 +1353,30 @@ Session span 17:35Z–18:03Z, agent `build`, model `nemotron-3-ultra-free` (the 
 - **Three PRs, not four:** rules #213 and app #528/#529. `/root/dev-lab-memory/MEMORY.md:11` incorrectly labels #529 as an UpgradeAll-rules PR; `PLAYBOOK.md:249` calls unrun CI verified. Do not equate a workflow file or one Kotlin module build with a successful three-ABI CI run or full APK.
 - Do not retry ARM-host NDK CMake/cargo-ndk or `CC=clang --target ... --sysroot ...` as if already working: installed NDK is x86_64-host-only; manual compile reached missing `libunwind.a` (session tool outcomes near 4926). An x86_64 runner remains a plausible route **after** fixing and testing the workflow, not a proven outcome.
 - The final user wording around `mpc`/bio was misread as Music Player Client; do not treat that interpretation or the committed upstream maintainer biography as the requested user-profile update (session messages 5215–5251).
+
+## 2026-10-07T02:27:19Z — relayed from Quick test (ses_eebd2ad9fffemslYVXCtyl4WCl)
+
+Session span 2026-10-07T02:24:37Z → 02:25:37Z, agent `build`, model `opencode/exo-free` (variant high), 2 user turns, outcome succeeded.
+
+**Context for a fresh context**
+- Lab was already up: mapper loop alive (pid 26136), relay loop alive (pid 28297), per `bash /root/devlab_init.sh` output.
+- `/root/dev-lab-memory/MEMORY.md` 80K (mtime Oct 7 00:50); `/root/STORAGE_MAP.md` and `/root/sessions/LATEST.md` refreshed 02:12.
+
+**What was asked for**
+- Turn 1: "test" (connectivity check; no action taken).
+- Turn 2: "devlab init" (run the lab's one-word re-init).
+
+**What landed**
+- Read `/root/dev-lab-memory/DEV-PAPERS.md` and `/root/devlab_init.sh`, then ran `bash /root/devlab_init.sh` (exit 0).
+- `[map_storage.sh] ok (try 1)`: scan done rc=0.
+- `[master_map.sh] ok (try 1)`: wrote `/root/MASTER_MAP.md`.
+- `[map_mega.py] ok (try 1)`: 7389 entries, scan_id=223, total_size=1317111719.
+- Checks: GITLAB_TOKEN set, GITHUB_TOKEN set, nutstore parked.
+- No files edited by hand, no commits or tags made in this session.
+
+**Open threads**
+- None raised in this session. Nutstore is still parked (as before, not changed here).
+- Whether the master-map and Mega results were pushed to the mirrors: not determinable (init doesn't push; the mapper owns mirror traffic).
+
+**Do not repeat**
+- No dead ends or corrections came up. This was a clean init, and all steps passed on try 1 with no signal-36 retries.
