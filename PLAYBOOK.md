@@ -305,3 +305,10 @@ Lift: keep every injected tap above the keyboard region, verify `topResumedActiv
 ## Maintenance
 
 Add a row when a task ends. Never rewrite a `VERIFIED` row into `RECORDED` to hide a regression — instead add a `DEFECT` row and fix it. `master map` does not generate this file; it is hand-maintained on purpose, since it is the one doc that is supposed to be able to disagree with the others.
+### Android Skills Issues Fixed (2026-10-07)
+| what | evidence | status |
+|---|---|---|
+| Fixed [Bug] r8-analyzer: "Delete all Parcelable rules" can cause an NPE on API 33 with typed getParcelable APIs | Added caveat to REDUNDANT-RULES.md about keeping Parcelable Creator rules when using typed Parcelable APIs on API 33 | VERIFIED 2026-10-07 |
+| Fixed [Bug] android-cli, r8-analyzer: broken code blocks and escaped commands in skill markdown | Restored proper fences, plain characters, and fixed missing <init> in keep rules across android-cli and r8-analyzer skills | VERIFIED 2026-10-07 |
+| Fixed [Bug] android docs search crashes on WSL: MappedMemoryUtils.isLoaded0 IOException (mincore not implemented) | Documented workaround for WSL users: use `android docs search --no-mmap` or upgrade to newer Android CLI version with WSL mincore support | VERIFIED 2026-10-07 |
+
