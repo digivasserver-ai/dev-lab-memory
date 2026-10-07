@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-07T19:38:05+00:00 | scan_id=237
+Updated: 2026-10-07T20:09:05+00:00 | scan_id=238
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 85G | 141G | 38% | / |
+| /dev/block/dm-63 | 225G | 85G | 140G | 38% | / |
 | /dev | 2.7G | 2.4M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-07T19:38:05+00:00 | scan_id=237
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 85G | 141G | 38% | /sdcard |
+| /storage/emulated/0 | 225G | 85G | 140G | 38% | /sdcard |
 
-## /sdcard/Download (158 entries)
+## /sdcard/Download (159 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -73,6 +73,7 @@ Updated: 2026-10-07T19:38:05+00:00 | scan_id=237
 - coders_crux (3452 bytes, 2026-10-07T18:32:56+00:00)
 - coders_crux.zip (5357 bytes, 2026-10-07T18:31:33+00:00)
 - convert-to-webp.autopie.json (804 bytes, 2026-10-02T23:18:13+00:00)
+- custom_font_installer.zip (71685 bytes, 2026-10-07T20:08:01+00:00)
 - devlab-backup-20261003_171600.tar.gz (1275467 bytes, 2026-10-03T17:16:07+00:00)
 - devlab-backup-20261003_220248.tar.gz (1388807 bytes, 2026-10-03T22:02:52+00:00)
 - devlab-backup-critical.tar.gz (1038114 bytes, 2026-10-03T12:46:45+00:00)
@@ -185,7 +186,7 @@ Updated: 2026-10-07T19:38:05+00:00 | scan_id=237
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_237_20261007_193805.md
+- latest terminal_md: /root/sessions/terminal_238_20261007_200905.md
 - subfolder: /root/sessions/
 
 ## Notes
