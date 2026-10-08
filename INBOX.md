@@ -1677,3 +1677,45 @@ Do not repeat:
 - Do not re-run this probe expecting new information; one successful round trip is all it contained.
 - Do not treat the `idle` row as a task or an error; `outcome: succeeded` means the session closed cleanly after the reply.
 - Do not read the `system` row as user content. It is a harness notice, not a request, and its bulk text is catalog documentation, not a finding.
+
+## 2026-10-08T07:38:28Z — relayed from arith (ses_ee58d18eaffeW995iI3Z8BzOKV)
+
+### Context for a fresh context
+- No lab state was touched: zero reads of `/root/dev-lab-memory/*`. Throwaway probe, not lab work.
+- `session_v2` row for `ses_ee58d18eaffeW995iI3Z8BzOKV`: title `arith`, slug `sunny-sailor`,
+  directory `/root`, version 2.0.22, no `parent_id`/`fork_session_id`, `idle_outcome` `succeeded`.
+- Part of a same-second probe cluster (all ~2026-10-08T07:38Z, `/root`): siblings
+  `ses_ee58d5530ffem3C5w0C98gzL53` (`opencode/space-bunny-free`) and
+  `ses_ee58d3c9fffeEF6XJuSqrUA61a` (`nvidia/z-ai/glm-5.3`); nearby `authprobe`, `cmp`,
+  `toolprobe` and a `relay ses_...` session — an active endpoint sweep.
+
+### What was asked for
+- One line, verbatim: `"Compute 17*23. Reply with only the number."`
+- Intent: confirm this model endpoint answers correctly and cheaply. Nothing about the lab.
+
+### What landed
+- Ran on `opencode/muse-spark-1.3-contributor-free` (variant `default`, agent `build`) — the
+  only one of the three siblings on a third model id.
+- Turn 1 (`finish: tool-calls`) emitted prose `391 — verifying with a quick calculation.`
+  and one `shell` call: `python3 -c "print(17*23)"` → stdout `391`, `status: completed`,
+  exit 0 (`call_01a11a72f8cf72ad93327a438d1ed069`).
+- A `system` row (`metadata.notice: instructions`, `instructionSources: ["core/codemode"]`)
+  landed between the two assistant turns: the Code Mode catalog was replaced mid-session.
+- Turn 2 (`finish: stop`) replied exactly `391`, honouring "only the number".
+- `session_v2` totals: input 13995, output 88, reasoning 573, cache read 11249, cache write
+  0, cost 0.0. Created 07:38:20.657Z → idle 07:38:28.024Z (~7.4 s).
+- Files written, scripts changed, commits/tags: none.
+
+### Open threads
+- `executed: False` on the shell call while `state.status: completed` — provider bookkeeping
+  quirk, not a failed call. Not investigated.
+- Whether the mid-session `core/codemode` swap changed tool resolution: not determinable from
+  this row set; the session used only `shell`, never `execute`.
+- Siblings both answered `391` (verified by reading their `session_message` rows); the
+  cross-model accuracy comparison was never written up anywhere.
+
+### Do not repeat
+- Do not re-run `17*23` expecting new signal — closed on the first turn, outcome `succeeded`.
+- Do not treat the sibling ids or the title `arith` as work items; they are auto-generated
+  probe labels from the same sweep.
+- Nothing was falsified or corrected, so there are no dead ends to carry forward.
