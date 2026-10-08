@@ -29,12 +29,14 @@ Read in this order:
 19a. wiki/android/AI-PONT-TV-DEVICE-PROFILE.md — secondary lab device (Changhong TV, product DVB99OB), NOT main. Main = SM-S721B: live profile /root/device_profile.md, target /root/adb_main.sh, TV target /root/adb_tv.sh
 20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
 21. audit.jsonl — every tool call / savepoint, JSONL
+21a. wiki/MODEL-400.md — **which LLM models actually WORK here** (catalog ≠ entitlement), the DEFECT-23 incident (relay inherited a moving CLI default: exo-free → claude-haiku-5.5 → gitlab/duo-chat-gpt-6-1-sol; 2113 failed calls), the verified-working model list, `/root/model_probe.sh` usage, and that tool's own two bugs (stdin-swallowed loop, broken provider filter). Partial inventory: models.json (11 rows, 9/11 usable; full 135-model sweep not run).
 
 ## Systems
 - Forensics: /root/leak_scan.sh (read-only) + /root/scrub_history.sh (rewrite+push), docs LEAKS.md
 - Mapper: /root/map_storage.sh (local) + /root/map_mega.py (Mega 7494 entries) + /root/master_map.sh (MASTER_MAP.md) + /root/map_storage_loop.sh (30min, pidfile /tmp/map_storage_loop.pid, also pushes both mirrors)
 - DB: /root/storage_map.db (scans, disks, files, sessions, mega_files)
 - Savepoint: /root/savepoint.sh on user request "save point"
+- Model probing: /root/model_probe.sh [--quick|--providers X,Y|--check|--json] → /root/dev-lab-memory/models.json + wiki/MODEL-400.md. Verifies by CALLING each model; the catalog's `status: active` is not entitlement (Copilot/GitLab models all fail). Relay model is pinned in relay_watch.sh ($RELAY_MODEL) AND opencode.jsonc "model" key.
 - Backup: /root/backup + /sdcard/Download/terminal-backup-*.tar.gz + Mega /Tumbleweed-Dev-Lab/
 - Mirrors: /root/github_sync.sh (remote origin) + /root/gitlab_sync.sh (remote gitlab) — both GIT_ASKPASS, both scan before commit.
 - Memory wiring: /root/.config/opencode/opencode.jsonc instructions+references; /root/memory_sync.sh verifies and repairs it ("memory sync").
