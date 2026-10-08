@@ -51,13 +51,14 @@ handful of names and missed `apksigner`/`keytool`/`d8`, which are all present):
 | `keytool`, `jarsigner`, `jar`, `javap`, `java`/`javac` 17 | **present** | Termux JVM (`openjdk 17.0.20`) |
 | `d8` (dexer) | **present** | Termux — note: `d8` **compiles** dex, it does not decompile |
 | `zipalign` | **absent** | not in Termux bin (AGENTS.md's ARM-build notes say `zipalign` runs as Java — see `agp-9-upgrade` / `r8-analyzer` skills) |
-| `jadx`, `apktool`, `radare2`, `ghidra`, `frida`, `frida-server`, `objection`, `drozer`, `dex2jar`, `smali`/`baksmali`, `dexdump` | **not installed** | `command -v` empty for each |
+| **`jadx` 1.5.6 (dex → java) + `apktool` 3.0.3 (smali + res)** | **installed 2026-10-08** | `/root/fetch_re_tools.sh` → `/root/tools/jadx`, `/root/tools/apktool`, wrappers `/root/bin/jadx|apktool`; pinned versions + recorded sha256, `/root/fetch_re_tools.sh --verify` rc=0. They are plain JVM jars, which is *why* they run on aarch64 |
+| `radare2`, `ghidra`, `frida`, `frida-server`, `objection`, `drozer`, `dex2jar`, `smali`/`baksmali`, `dexdump`, `zipalign` | **not installed** | `command -v` empty for each |
 | Python for scripting | present | `/root/bin/python3` = uv CPython 3.10 shim (no system python) |
 
-**What that means:** everything up to *smali* is doable offline today. The single missing
-step is **dex → java/smali**, which needs a jadx or apktool download. `/root/re_apk.sh`
-(added 2026-10-08) does the full pass with what is present and says so explicitly
-instead of silently stopping.
+**What that means:** as of 2026-10-08 the full offline triage works here — the only step
+that used to need a download (dex → java) is now installed, so `/root/re_apk.sh` runs
+end-to-end: badging → manifest tree → signer → layout → secret-shaped strings →
+**decompiled java via jadx**. Install/verify with `/root/fetch_re_tools.sh [--verify]`.
 
 ## Workflow test — 2026-10-08 (VERIFIED, `/root/re_apk.sh`)
 
@@ -105,6 +106,18 @@ the translation inline.
 - The only missing capability for a full triage is **dex → java/smali**: a jadx or apktool
   download. Everything before that step already works offline (see the workflow test
   above). `/root/re_apk.sh` is the entry point.
-- **Open, from the 2026-10-08 pass:** how does `dev.digivas.homelab.storeApiKeySecurely`
-  actually store the key? Needs the decompile step. And the `CATEGORY_HOME` filter means
-  the app is a launcher-replacement candidate — worth an explicit decision, not an accident.
+- **ANSWERED 2026-10-08 by the decompile step:** `storeApiKeySecurely(key)` **stores
+  nothing**. It is one `Toast` telling the user to paste the key into `/root/.profile`
+  by hand (`echo 'export SERVICE_KEY="<key>"' >> /root/.profile`) — and the caller then
+  shows **"API key stored securely"** regardless. So the app reports a security outcome it
+  never performed (false green), and the key it echoes is the kind that lands in
+  screenshots and shell history. VERIFIED by reading jadx output of `/root/current.apk`.
+- **`/root/current.apk` is STALE relative to `/root/apksrc`:** the built APK declares 2
+  permissions, the source manifest 5 (`INTERNET`, `READ/WRITE_EXTERNAL_STORAGE` added).
+  Any APK-level finding must be re-checked after a rebuild. VERIFIED 2026-10-08
+  (`aapt2 dump badging` vs `grep -c uses-permission /root/apksrc/AndroidManifest.xml`).
+- **Still open, needs a user decision:** the `CATEGORY_HOME` intent-filter. The source
+  documents it as deliberate ("Being the home app is the point: that is what makes status
+  visible without the user having to open anything"), so it is NOT an accident — but the
+  same activity also carries `MAIN`+`LAUNCHER` in a *second* filter, which yields two
+  launcher entries. See PLAYBOOK.
