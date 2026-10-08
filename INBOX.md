@@ -1517,3 +1517,26 @@ Do not repeat:
 **Do not repeat**
 - Do not treat this as evidence about model quality or about the `space-bunny-free` provider beyond the literal fact that it answered correctly on the first turn.
 - Do not re-run a probe for it or hunt for a "finding" — there is none to recover; the transcript is complete and has no hidden turns.
+## 2026-10-08T07:35Z — relayed from authprobe (ses_ee5921630ffeNkJq3tcFw4AIMp)
+
+**Context for a fresh context**
+- One-turn liveness/auth probe, not a lab work session. `session_v2.directory = /root`, created 2026-10-08T07:32:53Z, updated one second later.
+- Part of a batch of five identical probes across models. Siblings (verified in `session_v2`): `ses_ee59265d0ffelVCwPiYGObNVSF` (space-bunny-free), `ses_ee59250e2ffeAnRHpCH3swowBq` (ling-3.1-flash-free), `ses_ee5923bd2ffeDOCkMVz4AAlNtv` (muse-spark-1.3-contributor-free), `ses_ee59203b8ffe3RB6iEJWc2MqqF` (deepseek-v4.1-flash, provider nvidia).
+- The session never inspected lab state, so nothing about the lab changed on its account.
+
+**What was asked for**
+- A single user turn: "reply with exactly: PONG". Intent was to confirm the model endpoint `fledge-alpha-free` (providerID `opencode`, agent `build`) is authenticated and answering.
+
+**What landed**
+- Assistant returned exactly `PONG`, `finish: stop`; `session_v2.idle_outcome = succeeded`.
+- No tool calls, no files written, no scripts changed, no commits or tags. Nothing under `/root/dev-lab-memory/` touched.
+- Usage recorded: `tokens_input` 11958, `tokens_output` 26, `cost` 0.
+
+**Open threads**
+- Sibling `ses_ee59203b8ffe3RB6iEJWc2MqqF` holds 1 message (user only), 0 tokens in/out, no assistant row, `idle_outcome` NULL. Whether that probe failed auth or was simply cut off is not determinable from the data.
+- No open lab work is implied by this session; treat the entry as provider telemetry only.
+
+**Do not repeat**
+- No need to re-run the probe to learn the outcome: it is already settled by the `session_message` / `session_v2` rows above.
+- Do not read the 11958 input tokens as evidence that lab context was loaded. The user message carried `files: []`.
+- Do not treat the four sibling probe ids as lab sessions or merge them into this entry.
