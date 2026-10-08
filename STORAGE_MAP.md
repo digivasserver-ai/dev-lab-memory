@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-08T00:29:25+00:00 | scan_id=260
+Updated: 2026-10-08T00:30:18+00:00 | scan_id=261
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 88G | 137G | 39% | / |
+| /dev/block/dm-63 | 225G | 88G | 138G | 39% | / |
 | /dev | 2.7G | 2.4M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-10-08T00:29:25+00:00 | scan_id=260
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 88G | 137G | 39% | /sdcard |
+| /storage/emulated/0 | 225G | 88G | 138G | 39% | /sdcard |
 
 ## /sdcard/Download (166 entries)
 
@@ -44,7 +44,7 @@ Updated: 2026-10-08T00:29:25+00:00 | scan_id=260
 - Michroma.zip (67708 bytes, 2026-10-07T18:44:10+00:00)
 - MinkLauncher-OpenSource-1.apk (15655892 bytes, 2026-10-03T16:51:57+00:00)
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (12575 bytes, 2026-10-07T23:30:08+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (12726 bytes, 2026-10-08T00:29:29+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -193,7 +193,7 @@ Updated: 2026-10-08T00:29:25+00:00 | scan_id=260
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_260_20261008_002925.md
+- latest terminal_md: /root/sessions/terminal_261_20261008_003018.md
 - subfolder: /root/sessions/
 
 ## Notes
