@@ -1540,3 +1540,30 @@ Do not repeat:
 - No need to re-run the probe to learn the outcome: it is already settled by the `session_message` / `session_v2` rows above.
 - Do not read the 11958 input tokens as evidence that lab context was loaded. The user message carried `files: []`.
 - Do not treat the four sibling probe ids as lab sessions or merge them into this entry.
+## 2026-10-08T07:40Z — relayed from authprobe (ses_ee59203b8ffe3RB6iEJWc2MqqF)
+
+**Context for a fresh context**
+- One-turn liveness/auth probe, not lab work. `session_v2`: directory `/root`, version `2.0.22`, agent `build`, model `nvidia/deepseek-ai/deepseek-v4.1-flash` (variant `default`), `parent_id`/`workspace_id` NULL.
+- Created 2026-10-08T07:32:58.395Z, `time_updated` 07:32:59.029Z, `time_suspended` 07:32:59.085Z.
+- Same batch as four successful probes, all answering exactly `PONG` with `finish=stop`, all provider `opencode`: `ses_ee59265d0ffelVCwPiYGObNVSF` (space-bunny-free), `ses_ee5921630ffeNkJq3tcFw4AIMp` (fledge-alpha-free), `ses_ee5923bd2ffeDOCkMVz4AAlNtv` (muse-spark-1.3-contributor-free), `ses_ee59250e2ffeAnRHpCH3swowBq` (ling-3.1-flash-free).
+- This session never read lab state and changed nothing under `/root/dev-lab-memory/` or any repo.
+
+**What was asked for**
+- One user turn, verbatim: `reply with exactly: PONG`, with `files: []`. Intent: confirm the selected model/provider answers at all.
+
+**What landed**
+- Nothing. Exactly 2 `session_message` rows for this id: seq 5 user, seq 6 assistant (read via python3 sqlite3, `uri mode=ro`, `/root/.local/share/opencode/opencode.db`).
+- Assistant row: `content: []`, `finish: error`, `error {"type":"aborted","message":"Step interrupted"}`; created 07:32:59.185Z, completed 07:35:26.999Z.
+- All `session_v2` counters zero/null: `cost` 0, `tokens_input`/`tokens_output`/`tokens_reasoning`/`tokens_cache_read`/`tokens_cache_write` = 0, `summary_*` NULL, `idle_outcome` NULL, `resume_attempts` 0.
+- 0 rows in legacy `message`/`part`, 0 `session_pending`, 0 `session_inbox`, 0 `event` rows for this id.
+
+**Open threads**
+- Why the step was aborted is not determinable — no event or pending rows exist. `time_suspended` (07:32:59.085Z) precedes the assistant step by 0.1s; that is consistent with a suspended session, but the causal link is inference, not verified.
+- Whether the nvidia deepseek endpoint authenticates is unknown: this probe never got an answer. A later nvidia probe, `ses_ee58fb822ffeIfk5xCLz5LYx0e` (`z-ai/glm-5.3`, 07:35:28Z), did answer `PONG`, so the nvidia provider path was not uniformly dead minutes later.
+- Same-prompt probes after this batch, for comparison: `ses_ee58f9a97ffeDisyMef4U1oaFk` (gitlab duo-chat-opus-5-5) failed on a 403 GitLab Duo access error; `ses_ee58e2393ffeqtsywvJFOreCbi` (github-copilot claude-opus-5.5) failed with HTTP 400.
+
+**Do not repeat**
+- CORRECTION to the INBOX entry above for `ses_ee5921630ffeNkJq3tcFw4AIMp`: it states this session "holds 1 message (user only) … no assistant row". That is wrong — an assistant row exists with `finish=error` and empty content.
+- Do not re-run this probe to learn the outcome; the transcript is complete at 2 rows and settled.
+- Do not report this as an auth failure. The recorded error type is `aborted`, not a provider or credential rejection.
+- Do not read `tokens_input` 0 as proof nothing was sent, or as evidence about the deepseek endpoint — no token accounting was recorded at all.
