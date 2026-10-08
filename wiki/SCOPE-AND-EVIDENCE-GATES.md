@@ -135,6 +135,32 @@ inside the repo is untracked (so `git grep`-style checks pass vacuously) and wou
 gate under test. That lesson is from the assessed repo's own test suite, whose must-BLOCK
 cases initially passed for exactly that reason.
 
+## The gap your token paste exposed (fixed 2026-10-08)
+
+`secret_scan` in both sync scripts knew `ghp_`, `github_pat_`, `glpat-`, `sk-`, `Uzm8…` and
+the `*_TOKEN=` shapes — and **nothing else**. A Hugging Face key (`hf_` + 32) or a Fireworks
+key (`f_` + 32) would have sailed straight through into both mirrors. Found by pasting a
+`f_`-shaped key into the session and then testing whether either gate would have caught it:
+`NOT CAUGHT`, and the evidence gate reported `clean`.
+
+Both patterns are now in `github_sync.sh` **and** `gitlab_sync.sh` (identical `PAT`, per the
+never-diverge rule). Verified with 8 cases: real `f_…`, real `hf_…` and a real `ghp_…` all
+BLOCK; the known-benign fixture, a redacted key, prose about the prefix, `HF_TOKEN=<…>` and
+ordinary prose all PASS.
+
+**The test itself had two bugs worth recording**, because both are the same failure family:
+- I appended `_REAL` to the *known-benign* `ghp_abcdef…` fixture and expected a block. The
+  benign fixture is stripped by `sed` **before** the rescan (documented behaviour), so
+  nothing was left to match. A fixture that must be blocked cannot be built on top of one
+  that is deliberately ignored.
+- I wrote a "must allow" case that *contained* a real-shaped key inside a longer sentence.
+  The gate blocked it — correctly. The fixture was wrong, not the gate: a secret-shaped run
+  inside prose is still a secret-shaped run.
+
+Lesson, same shape as the evidence-gate 8-byte bug: **the test's expectation is code too.**
+Two of eight cases were wrong on the first run and both would have "passed" if I had not
+stated the expectation before reading the result.
+
 ## Note on mirror order
 The lab rule is GitHub first, GitLab last (each script pushes only its own remote).
 `memory_sync.sh`/`savepoint.sh` handle that; a bare `github_sync.sh --push` during testing
