@@ -1496,3 +1496,24 @@ Do not repeat:
   already records it as a 400-every-time path.
 - Do not try `XDG_CONFIG_HOME` to redirect this config; the recorded note is that OpenCode
   reads `HOME`, not `XDG_CONFIG_HOME`.
+## 2026-10-08T07:30:53Z — relayed from bare-model-probe (ses_ee593fd84ffe803VOengzsiFdp)
+
+**Context for a fresh context**
+- Session lived in `/root` (project_id `cd31f2124f23b5c0556ebda23ab6bff6bdc91712`, slug `gentle-star`), opencode `2.0.22`, no parent/fork, `resume_attempts=0`.
+- It ran as one of at least three back-to-back bare-model smoke probes (~4 s apart): the prompt also listed `bare-default-test2` (ses_ee5942ccaffe7Xl9FpnQ3SlxdJ) and `bare-default-test` (ses_ee5944e80ffeZNPs2mI0CfcrgG). Lab-wide state at that moment: not determinable from this session — it touched no memory-layer file.
+
+**What was asked for**
+- One-line smoke test, verbatim: `reply with exactly: PONG3`. No code, no files, no diagnosis requested.
+
+**What landed**
+- Model `space-bunny-free` / provider `opencode`, agent `build`, replied with exactly `PONG3` (assistant row `msg_11a6c07c000114vAKfIgXUySgo`, one text part, `finish=stop`, `idle_outcome=succeeded`).
+- Tokens recorded: input 8599, output 5, cache-read 1405, reasoning 0, cost 0. Wall time 2026-10-08T07:30:49Z → 07:30:53Z.
+- **Zero tool calls, zero file writes, zero commits or tags.** Verified by reading every `session_message` row for this id: 3 rows total — 1 user, 1 assistant (text only), 1 idle. Read with `python3 sqlite3` `uri mode=ro` against `/root/.local/share/opencode/opencode.db`.
+
+**Open threads**
+- Nothing unfinished. Whether the probe's own point was to confirm the bare-default model path is answering is not determinable from the session data.
+- The 8599 input tokens for a 6-character prompt are unexplained by anything in this session — not investigated here.
+
+**Do not repeat**
+- Do not treat this as evidence about model quality or about the `space-bunny-free` provider beyond the literal fact that it answered correctly on the first turn.
+- Do not re-run a probe for it or hunt for a "finding" — there is none to recover; the transcript is complete and has no hidden turns.
