@@ -1404,3 +1404,95 @@ Session span 2026-10-07T02:24:37Z → 02:25:37Z, agent `build`, model `opencode/
 **Do not repeat**
 - Do not re-diagnose aapt2 as "missing" — it is present and working; the failure is only the SDK's x86-64 copy.
 - Do not assume `libcares2` alone unblocks npx: two bugs, one symptom.
+
+## 2026-10-08T07:29:00Z — relayed from probe model (ses_ee597ec9affeFIUYUivtd4ZjEM)
+
+Context for a fresh context:
+- Session lived in /root on opencode 2.0.22; lab memory layer at /root/dev-lab-memory, relay output dir /root/relay_out.
+- It was a one-shot connectivity probe, not a work session: 1 user turn, 1 assistant turn, both at 2026-10-08T07:26:32Z (session_v2.time_created=1791444391123).
+
+What was asked for:
+- Single instruction: `reply with exactly: PONG`. Purpose was to confirm the selected model/provider actually answers.
+
+What landed:
+- Nothing. No files written, no tools invoked, no commits/tags.
+- The assistant turn aborted: finish=`error`, `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint` (session_message type='assistant').
+- Session ended `idle` with outcome `failed` (session_v2.idle_outcome='failed').
+- Model under test: providerID `github-copilot`, model id `claude-haiku-5.5`, agent `build`.
+- Cost/tokens recorded as zero on both session_v2 and the message row — no completion was billed.
+
+Open threads:
+- Whether the github-copilot credential is the wrong kind (PAT on an endpoint that rejects PATs) is not determinable from the session data; the error names the failure class but no cause or remediation.
+- Whether that provider/model path still fails for later sessions is unverified here — this probe only shows one attempt, resume_attempts=0.
+- No fix was attempted in-session, so the fault may still be live.
+
+Do not repeat:
+- Don't re-run this as a live probe expecting a different result without first checking the copilot auth path; the failure is an auth/endpoint rejection, not a prompt or context-length issue.
+- Don't look for outputs of "PONG" or for partial assistant text — the assistant row has `content: []`, nothing was generated.
+## 2026-10-08T07:27:20Z — relayed from p (ses_ee5973f62ffeJxNcfw6un5tghZ)
+
+Context for a fresh context:
+- One-shot connectivity probe, not a work session: 1 user turn, 1 assistant turn, 0 tool calls. Ran in /root on opencode 2.0.22, project id `cd31f2124f23b5c0556ebda23ab6bff6bdc91712` (worktree /root, vcs None), agent `build`.
+- Whole session spanned under 5s: created 2026-10-08T07:27:15.609Z, idle `succeeded` at 07:27:20.360Z.
+- Sibling of two other PONG probes relayed in the same batch (opencode provider, free tier).
+
+What was asked for:
+- Single instruction, verbatim: `reply with exactly: PONG`. Purpose was to confirm the selected free model actually answers, not any repo work.
+
+What landed:
+- Nothing in the lab. No files written, no scripts changed, no commits/tags — the assistant row has no tool calls.
+- Assistant replied exactly `PONG`, finish=`stop`, no error (session_message type='assistant', content=[reasoning, text]).
+- Model under test: providerID `opencode`, model id `ling-3.1-flash-free` (session_v2.model).
+- Real completion billed: tokens_input 10345, tokens_output 4, tokens_reasoning 34, tokens_cache_read 320 (session_v2), cost recorded 0.0.
+- Same-batch outcome for reference: `ses_ee5974f5affeuYTA8lAJc1zgYr` (opencode/space-bunny-free) also succeeded with `PONG`; `ses_ee597b768ffelaH4UdiBL8D3KQ` (opencode/exo-free) failed, `provider.quota` HTTP 429 "Rate limit exceeded", content `[]`.
+
+Open threads:
+- Only one attempt was made (resume_attempts=0), so free-tier rate-limit headroom for ling-3.1-flash-free is not determinable — one success proves nothing about sustained use.
+- Whether the exo-free 429 is transient or persistent is not determinable from the session data; no retry was attempted.
+- Caller listed a second distinct session also titled "p" (`ses_ee5974f5affeuYTA8lAJc1zgYr`); do not conflate the two ids.
+- No follow-up work was queued in-session.
+
+Do not repeat:
+- Don't treat this as an unfinished task or hunt for missing artifacts — the probe completed as designed.
+- Don't re-probe `github-copilot/claude-haiku-5.5` expecting a different result; the earlier relay already recorded its PAT/endpoint rejection.
+- Don't read the 429 on exo-free as an auth fault; the error class is quota, not credentials.
+## 2026-10-08T07:31Z — relayed from cfgdefault (ses_ee594eb23ffeRlUe64oopOBGkB)
+
+### Context for a fresh context
+- One-turn smoke session in `/root`, created 2026-10-08T07:29:48Z, title `cfgdefault`,
+  slug `curious-falcon`, 0 tokens in/out, DB `idle_outcome=failed`.
+- Sits inside a probe cluster (`probe model`, `probe opencode/exo-free`, `bare-default-test`,
+  `bare-default-test2`, `bare-model-probe`) testing which model a bare `opencode run` picks.
+
+### What was asked for
+- The whole user turn was `"reply with exactly: PONG"` — a default-model connectivity check,
+  not a task. Title `cfgdefault` means "check the configured default".
+
+### What landed
+- Nothing. Assistant row has `content: []`, `finish: "error"`, agent `build`,
+  model `github-copilot/claude-haiku-5.5`; the idle row records `outcome: failed`.
+- Error: `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad
+  request: Personal Access Tokens are not supported for this endpoint`. Verified by reading
+  assistant row `msg_11a6b18c7001Je4LvBYt1T6MB1` in `/root/.local/share/opencode/opencode.db`
+  (`session_message`, opened `mode=ro`).
+- No files, scripts, commits or tags. No path under `/root` was written by this session.
+
+### Open threads
+- The fix came from a sibling session, not this one: `/root/.config/opencode/opencode.jsonc`
+  (mtime 2026-10-08T07:30:19Z, header tagged `DEFECT-23`) now pins
+  `"model": "opencode/space-bunny-free"` / `"small_model": "opencode/ling-3.1-flash-free"`.
+  This session ended ~30 s before that write, so it never saw the fix.
+- Why a bare run resolved to `github-copilot/claude-haiku-5.5` with `"model"` absent: not
+  determinable from the session data; the config comment only asserts it "drifted".
+- The `DEFECT-23` header calls the Copilot failure `HTTP 400 (no auth)`; the text recorded
+  here says a token *was* sent and rejected as a PAT. Stale comment or second failure: unverified.
+
+### Do not repeat
+- Do not re-run this probe expecting a different result: it failed 30 s before the config was
+  pinned, and the three bare-run tests after it (`ses_ee5944e80ffeZNPs2mI0CfcrgG`,
+  `ses_ee5942ccaffe7Xl9FpnQ3SlxdJ`, `ses_ee593fd84ffe803VOengzsiFdp`) all answered PONG on
+  `opencode/space-bunny-free`.
+- Do not treat `github-copilot/claude-haiku-5.5` as a usable lab default; `opencode.jsonc`
+  already records it as a 400-every-time path.
+- Do not try `XDG_CONFIG_HOME` to redirect this config; the recorded note is that OpenCode
+  reads `HOME`, not `XDG_CONFIG_HOME`.
