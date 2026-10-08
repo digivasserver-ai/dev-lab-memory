@@ -116,8 +116,28 @@ the translation inline.
   permissions, the source manifest 5 (`INTERNET`, `READ/WRITE_EXTERNAL_STORAGE` added).
   Any APK-level finding must be re-checked after a rebuild. VERIFIED 2026-10-08
   (`aapt2 dump badging` vs `grep -c uses-permission /root/apksrc/AndroidManifest.xml`).
-- **Still open, needs a user decision:** the `CATEGORY_HOME` intent-filter. The source
-  documents it as deliberate ("Being the home app is the point: that is what makes status
-  visible without the user having to open anything"), so it is NOT an accident — but the
-  same activity also carries `MAIN`+`LAUNCHER` in a *second* filter, which yields two
-  launcher entries. See PLAYBOOK.
+- **FIXED 2026-10-08 (user-approved):** the `CATEGORY_HOME` filter was **deliberate** —
+  the source said "Being the home app is the point: that is what makes status visible
+  without the user having to open anything", so removing it was off the table. The real
+  defect was that the same activity also carried `MAIN`+`LAUNCHER` in a **second**
+  filter → two launcher entries. The duplicate `LAUNCHER` category is gone, `HOME`+
+  `DEFAULT` kept, with a comment explaining why `LAUNCHER` must not come back. Verified on
+  the installed app: `cmd package query-activities` now returns **1** launcher activity and
+  still **1** HOME candidate. Source `AndroidManifest.xml.bak-20261008-categoryhome`.
+- **FIXED 2026-10-08 (user-approved):** the API key was written in **plaintext** to
+  `getExternalFilesDir()/api_keys.conf`, and the app showed "API key stored securely"
+  unconditionally. `storeApiKeySecurely()` now encrypts with a 256-bit AES/GCM key held in
+  the **Android Keystore** (no external dependency — plain `android.security.keystore`),
+  writes only `SERVICE_KEY_ENC_V1=`/`SERVICE_KEY_IV_V1=` ciphertext, never echoes the key,
+  and returns `Boolean` so the caller's success toast is **conditional**. `loadApiKey()`
+  decrypts. Kept working: the Gmail IMAP probe (it authenticates from env vars, not from
+  the stored key — its old `SERVICE_KEY=` parse was a dead read that would have broken).
+  Removed the "Secure API Key Storage" dialog that advised `echo 'export SERVICE_KEY=…' >>
+  /root/.profile` — exactly where the lab's real secrets live. Verified in the jadx output
+  of the rebuilt+installed APK. Source backup
+  `MainActivity.kt.bak-20261008-apikey`; rebuild via `/root/build_apk.sh /root/apksrc
+  /root/homelab-1.1.0.apk` (rc=0, `signature: VERIFIED`).
+- Build-script wart, harmless but noisy: `build_apk.sh` has no `trap '' 36`, so
+  `kotlinc`'s jansi native library load fails every run
+  (`UnsatisfiedLinkError … libc.so.6`). It does not affect the build — run it as
+  `bash -c 'trap "" 36; exec /root/build_apk.sh …'` to protect it.
