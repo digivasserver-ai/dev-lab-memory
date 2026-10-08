@@ -40,19 +40,62 @@ awesome-list, so it is deliberately NOT added to `loop_watchdog.sh`'s supervised
 
 ## Tool reality in this proot (read before promising an RE workflow)
 
-The list is a menu of tools; this lab can only run some of them. State as of 2026-10-08:
+The list is a menu of tools; this lab can only run some of them. State as of 2026-10-08,
+**re-probed completely** (the first version of this table under-reported — it checked a
+handful of names and missed `apksigner`/`keytool`/`d8`, which are all present):
 
 | capability | state | evidence |
 |---|---|---|
-| Java 17 (needed by JADX, Apktool, dex2jar, Ghidra) | **present** | `java -version` → openjdk 17.0.20 (Termux JVM) |
-| `aapt2` (ARM-native, the one native blocker solved earlier) | **present** | `/data/data/com.termux/files/usr/bin/aapt2`, `2.20-android-16.0.0_r4` |
-| `jadx`, `apktool`, `radare2`, `ghidra`, `frida`, `objection`, `drozer`, `dex2jar` | **not installed** | `command -v` returned nothing for each |
-| Python for scripting analysis | present | `/root/bin/python3` = uv CPython 3.10 shim (no system python) |
+| `aapt2` (ARM-native; `dump badging`, `dump xmltree`, `dump resources`) | **present** | `/data/data/com.termux/files/usr/bin/aapt2`, `2.20-android-16.0.0_r4` |
+| `apksigner verify --print-certs` | **present** | Termux; verified V3.0 signing on `/root/current.apk` |
+| `keytool`, `jarsigner`, `jar`, `javap`, `java`/`javac` 17 | **present** | Termux JVM (`openjdk 17.0.20`) |
+| `d8` (dexer) | **present** | Termux — note: `d8` **compiles** dex, it does not decompile |
+| `zipalign` | **absent** | not in Termux bin (AGENTS.md's ARM-build notes say `zipalign` runs as Java — see `agp-9-upgrade` / `r8-analyzer` skills) |
+| `jadx`, `apktool`, `radare2`, `ghidra`, `frida`, `frida-server`, `objection`, `drozer`, `dex2jar`, `smali`/`baksmali`, `dexdump` | **not installed** | `command -v` empty for each |
+| Python for scripting | present | `/root/bin/python3` = uv CPython 3.10 shim (no system python) |
 
-So: **an APK can be unpacked here** (unzip/`aapt2`/Termux JVM + a downloaded `apktool`
-jar), but **dynamic instrumentation (Frida) runs on the phone, not in the proot** — the
-device is already reachable via `/root/adb_main.sh`, so Frida-style work is a device-side
-task, per AGENTS.md.
+**What that means:** everything up to *smali* is doable offline today. The single missing
+step is **dex → java/smali**, which needs a jadx or apktool download. `/root/re_apk.sh`
+(added 2026-10-08) does the full pass with what is present and says so explicitly
+instead of silently stopping.
+
+## Workflow test — 2026-10-08 (VERIFIED, `/root/re_apk.sh`)
+
+Ran the pass over the lab's own artifacts. `/root/re_apk.sh <apk>` = aapt2 badging +
+`/root/axml.py` manifest tree (intent-filters grouped) + `apksigner --print-certs` +
+archive layout + secret-shaped dex strings.
+
+**`/root/current.apk` → `dev.digivas.homelab` v1.0 (1)**, debug-signed
+`CN=Digivas Debug, OU=Dev, O=Digivas, L=Cape Town, C=ZA`, SHA-256 `d8850a83…c75245`,
+minSdk 26 / targetSdk 36. Findings worth acting on:
+
+1. **It declares a `CATEGORY_HOME` intent-filter** — `MAIN` + `HOME` + `DEFAULT` +
+   `LAUNCHER`, i.e. the app offers itself as a **Home-screen replacement**. Cross-checked
+   with an independent parser: `aapt2 dump xmltree --file AndroidManifest.xml` shows the
+   same two intent-filters, so this is the manifest, not a parser artefact.
+2. `QUERY_ALL_PACKAGES` (broad visibility of every installed app — Play-policy sensitive)
+   and `EXPAND_STATUS_BAR` (a `signature|privileged` permission a normal app can never
+   hold, so declaring it is a no-op) are both requested.
+3. `resources.arsc` is **40 bytes** → no compiled resources; the UI is built in code.
+4. dex strings expose `showApiKeyInput` and `storeApiKeySecurely` — an API-key UI plus a
+   secure-storage path. *How* it stores is the follow-up (EncryptedSharedPreferences vs
+   plain), and that needs the decompile step.
+5. **No URL, IP or port anywhere in the dex** — the app is local-only; its device probes
+   run through `sh`/`nc` on-device (see MEMORY.md webhook-runner section).
+
+**`/root/unihub/unihub.apk` → `dev.digivas.unihub` v1.0**, and a genuine defect in the
+lab's own artifact: **`apksigner verify` → `DOES NOT VERIFY`, "Target SDK version 35
+requires a minimum of signature scheme v2"**. It carries only a v1 JAR signature
+(`META-INF/UNIHUB.RSA`), so a modern Android would refuse to install it. `unihub-v2.apk`
+(`CN=UniHub Debug`, V3.0) verifies fine, and `out/base.apk` / `out/aligned.apk` are
+unsigned intermediates (expected). Its `HubListener` service **is** correctly guarded by
+`android.permission.BIND_NOTIFICATION_LISTENER_SERVICE` — verified, no finding there.
+
+**Cross-validation of the lab's own parser:** `/root/axml.py` and `aapt2 dump xmltree`
+agree on package, permissions, both intent-filters and the service permission. One caveat
+found the hard way: `axml.py` renders a boolean `true` (stored as −1) as the unsigned
+decimal `4294967295`, which reads like garbage; `re_apk.sh` now translates it and notes
+the translation inline.
 
 ## Gap / opportunity
 

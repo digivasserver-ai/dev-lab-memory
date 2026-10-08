@@ -184,6 +184,7 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - ro.serialno R5CY63RDARF, product `r12sxxx`/`r12s`, ABI arm64-v8a
 - Fingerprint: `samsung/r12sxxx/r12s:16/BP4A.251205.006/S721BXXSEDZH9:user/release-keys`
 - SoC: Exynos 2400 (s5e9945), kernel 6.1.157-android14-11, aarch64, Toybox
+- WebView: com.google.android.webview (153.0.8010.36/801003603)
 - No root: `su` absent, `adb root` refused, `ro.oem_unlock_supported` absent, verified boot green, SELinux Enforcing
 - Greenify (`com.oasisfeng.greenify`) accessibility service ENABLED — kills background apps, will terminate Shizuku/MacroDroid/test apps mid-run
 - Display: 1080x2340 @450dpi
