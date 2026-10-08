@@ -1719,3 +1719,47 @@ Do not repeat:
 - Do not treat the sibling ids or the title `arith` as work items; they are auto-generated
   probe labels from the same sweep.
 - Nothing was falsified or corrected, so there are no dead ends to carry forward.
+## 2026-10-08T07:45:01Z — relayed from model-probe (ses_ee5870936ffeARlIieiG7ig4Xt)
+
+### Context for a fresh context
+- Zero lab state touched: no read of `/root/dev-lab-memory/*`, no ADB, no service touch. Pure
+  endpoint probe.
+- `session_v2` row for `ses_ee5870936ffeARlIieiG7ig4Xt`: title `model-probe`, slug `tidy-wizard`,
+  directory `/root`, version 2.0.22, `parent_id` and `fork_session_id` both null, `idle_outcome`
+  `succeeded`.
+- Third and last of a same-second probe cluster (all `/root`, created 2026-10-08T07:44:5x Z):
+  `ses_ee5875c96ffeSGS1EegXgs6kDP` (opencode/space-bunny-free, succeeded) then
+  `ses_ee587332effe0pEv8kNOFGfH3V` (github-copilot/claude-opus-5.5, **failed**) then this one.
+
+### What was asked for
+- One line, verbatim: `"Reply with exactly: PROBE-OK-7Q2"` — identical prompt text in all three
+  siblings (verified by reading their `session_message` user rows).
+- Intent: confirm the endpoint answers and follows an exact-string constraint. Nothing about the lab.
+
+### What landed
+- Ran on `opencode/space-bunny-free` (variant `default`, agent `build`), cost 0.0.
+- **No tool calls at all.** The assistant row's `content` is a single text block
+  `PROBE-OK-7Q2`, `finish: stop`, `rawFinish: stop`.
+- Row shape verified via `select type,seq from session_message where session_id='ses_ee5870936ffeARlIieiG7ig4Xt'`:
+  exactly 3 rows — `user` seq 5, `assistant` seq 6, `idle` seq 11. (No mid-session `system` row
+  and no tool rows, unlike the `toolprobe`/`arith` relays.)
+- Tokens: input 1, output 10, reasoning 0, cache read 10008, cache write 0 — the prompt rode
+  entirely on cache.
+- Timing: session created 07:44:57.964Z, turn answered 07:45:01.474Z (~2.8 s turn, ~3.5 s session).
+- Files written, scripts changed, commits/tags: **none**. Exact-string constraint held.
+
+### Open threads
+- Nothing unfinished; the probe closed on its first turn.
+- Not determinable from this data: why the sibling `ses_ee587332effe0pEv8kNOFGfH3V` failed —
+  its assistant row records `finish: error`, `provider.invalid-request`, HTTP 400, and a provider
+  body rejecting a Personal Access Token on that endpoint. Root cause of the 400 was not
+  investigated here and is not this session's finding.
+- Unverified: whether `opencode/space-bunny-free` is reliable under repeated or load-bearing
+  turns. One token of input is a degenerate test.
+
+### Do not repeat
+- Do not re-run `PROBE-OK-7Q2` expecting new signal; outcome `succeeded` on the first turn.
+- Do not treat title `model-probe`, slug `tidy-wizard`, or the sibling ids as work items — they
+  are auto-generated probe labels from the same sweep.
+- Do not read the `idle` row as a task or error; `outcome: succeeded` is the clean close.
+- Nothing was falsified or corrected in this session, so there are no dead ends to carry forward.
