@@ -102,6 +102,9 @@ the translation inline.
 - The RE toolchain is **not** installed in this lab. The obvious next step is a
   `fetch_re_tools.sh` in the style of `/root/fetch_toolchain.sh` / `fetch_gradle.sh`
   (Termux-aarch64 compatible jars/binaries only, `trap '' 36`, atomic writes).
-- `imjtool`, `jtrace`, `disarm`, `apk-dependency-graph` and the `user1342` own projects
-  (AutoDroid, DroidDetective, DISintegrity, Obfu[DE]scate, Broken-Droid-Factory) are the
-  entries most aligned with this lab's existing Android work.
+- The only missing capability for a full triage is **dex → java/smali**: a jadx or apktool
+  download. Everything before that step already works offline (see the workflow test
+  above). `/root/re_apk.sh` is the entry point.
+- **Open, from the 2026-10-08 pass:** how does `dev.digivas.homelab.storeApiKeySecurely`
+  actually store the key? Needs the decompile step. And the `CATEGORY_HOME` filter means
+  the app is a launcher-replacement candidate — worth an explicit decision, not an accident.
