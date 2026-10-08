@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-08T15:51:37+00:00 | scan_id=306
+Updated: 2026-10-08T16:07:53+00:00 | scan_id=307
 
 ## Disks
 
@@ -203,7 +203,7 @@ Updated: 2026-10-08T15:51:37+00:00 | scan_id=306
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_306_20261008_155137.md
+- latest terminal_md: /root/sessions/terminal_307_20261008_160753.md
 - subfolder: /root/sessions/
 
 ## Notes
