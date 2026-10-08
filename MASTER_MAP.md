@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-08T09:53:36+0000 | host=aarch64 openSUSE Tumbleweed | root=88G/224G (39%)
+Updated: 2026-10-08T10:01:08+0000 | host=aarch64 openSUSE Tumbleweed | root=88G/224G (39%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 110358528 bytes |
+| storage_map.db | `/root/storage_map.db` | 111292416 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,12 +46,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 17280 |
+| files | 17319 |
 | sessions | 48 |
-| mega_files | 1674496 |
+| mega_files | 1689278 |
 
-- last local scan: 283 @ 2026-10-08T09:52:59+00:00
-- last mega scan: 281 @ 2026-10-08T09:22:33+00:00
+- last local scan: 284 @ 2026-10-08T10:00:21+00:00
+- last mega scan: 284 @ 2026-10-08T10:01:02+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -65,7 +65,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 965, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 968, pending: 1 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261008_003018 savepoint-20261008_085652 snap-20260930_203248-clean
 
