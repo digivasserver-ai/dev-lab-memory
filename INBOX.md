@@ -2174,3 +2174,106 @@ Do not repeat:
 - Do not retry "Say hello" against `space-bunny-free` expecting a different outcome without first checking entitlements — the failure was auth at the provider, before any inference, not a content or tool error.
 - Do not look for lab artifacts from this session; there are none, and their absence is not evidence of anything about the lab.
 - Do not mistake this relay for the neighbouring sessions in the index (e.g. the 31-turn morning-greeting session); they are unrelated records.
+
+## 2026-10-08 16:55:45Z — relayed from Morning greeting (ses_ee540abfcffec10mfGcFuENq93)
+
+### Context for a fresh context
+- Read from `/root/.local/share/opencode/opencode.db` (read-only, python3 sqlite3 `uri mode=ro`): 290 rows for this id — 31 `user`, 230 `assistant`, 22 `idle`, 6 `model-switched`, 1 `system`.
+- Session spanned one morning in an already-running lab: `./devlab_init.sh` reported mapper loop alive pid=7608, relay alive pid=9413, `map_storage.sh` scan rc=0. `./memory_sync.sh` then reported `instructions: 5  references: 16  missing: 0`, root 88G/224G (39%), both mirrors in sync.
+- Baseline state going in: `model` was absent from `/root/.config/opencode/opencode.jsonc`, and the config comment (DEFECT-23) records bare `opencode run` drifting to `github-copilot/claude-haiku-5.5` and failing HTTP 400.
+
+### What was asked for
+- Install and wire two LLM providers: OpenRouter (chat + free-model list) and TypeSafe AI / LangSmith gateway, then add the working one to the dev-lab connector list.
+- Fix the `UpgradeAll` Gradle build so `core-getter/provider` tests run, after `devlab_init.sh` + `memory_sync.sh`.
+- Two `save point` requests, and finally a diagnosis of why `opencode models` / opencode itself was asking for an API key.
+
+### What landed
+- `UpgradeAll/gradle/libs.versions.toml`: `androidRust = "0.8.0"` -> `"0.6.0"` (`sed -i`). 0.8.0 does not exist; `https://plugins.gradle.org/m2/io/github/MatrixDev/android-rust/io.github.MatrixDev.android-rust.gradle.plugin/maven-metadata.xml` lists 0.2.1..0.6.0, latest 0.6.0. JitPack paths returned "No access token" / "Repo not found", and `api.github.com/repos/MatrixDev/android-rust` returns 404.
+- `/usr/local/bin/rustc` written as a shim to `~/.rustup/toolchains/stable-aarch64-unknown-linux-gnu/bin/rustc` + `chmod +x`. Root cause: `rustup` was first on PATH, so the android-rust plugin parsed "rustup 1.29.1" as a compiler version and failed with `failed to parse rust compiler version`. Verified fix: `./gradlew :core-getter:provider:test --no-daemon` with `JAVA_HOME=/opt/jdk-21.0.12.1+1` (0.6.0 requires JVM 21, build default was 17) plus the rustc shim on PATH — tasks executed through the build.
+- `dev-lab-memory/wiki/TYPESAFE-AI.md` created and registered as reference `typesafe-ai` in `opencode.jsonc` (references list grew to 17 keys). `@typesafe-ai/sdk` installed via `npm install` in `/root`.
+- Verified by output: `/root/typesafe_eval.mjs` returns structured scores. `noul` 0.92 for "Is this correct?" on a trivial add(), `choice` refactor p=0.61, and on a PR prompt `choice` high p=0.83.
+- `/root/test_or.mjs` verified OpenRouter chat end-to-end (`chat.send` returned a Hello response). `fetch_openrouter_models.mjs` listed models through `client.models.list()`.
+- Two savepoints tagged and pushed to both mirrors: `savepoint-20261008_102834` -> f092314 and `savepoint-20261008_113313` -> 1e595ca (backup verified 3489 and 3568 files).
+
+### Open threads
+- `connectedAndroidTest` still fails: `AAPT2 aapt2-9.0.1-14304508-linux Daemon #0: Daemon startup failed`. Unit tests pass, instrumented tests do not. The AGENTS.md `android.aapt2FromMavenOverride` route is the untried next step.
+- Free OpenRouter models were listed but no free-tier chat call was ever confirmed working; only one paid/unknown-model call was verified.
+- The final conclusion that opencode free models need browser device-flow auth is **contradicted by the lab's own record**: the opencode.jsonc DEFECT-23 comment marks `opencode/space-bunny-free` and `opencode/ling-3.1-flash-free` as "verified PONG, rc=0", and this session's own transcript was served by `space-bunny-free`. The observed errors were `provider.auth` 401 "Invalid API key." and `provider.quota` 429 "FreeUsageLimitError" — i.e. quota/entitlement, not a missing auth mechanism. Unverified either way; run `opencode models` before re-concluding.
+- Two provider keys were added to `/root/.profile` this session (`OPENROUTER_API_KEY`, `LANGSMITH_API_KEY`). Values not recorded here; treat as in-policy disposable, and see `CREDENTIALS.md` before rotating.
+- `openrouter` was added to `mcp` in opencode.jsonc and then removed again after `opencode mcp auth openrouter` did not complete headless. Final state of that block is not determinable from this transcript; re-read the config.
+
+### Do not repeat
+- Do not retry the `openrouter` PyPI SDK. `pip install openrouter` fails in this proot (`externally-managed-environment`, uv-managed CPython); `openrouter<1.3`, `openrouter<0.10` and `--only-binary` all failed. JS `@openrouter/sdk` via `npm` works instead.
+- Do not reach for pnpm (`command not found`) or `which` (also `command not found`). Use `npm` and `command -v`.
+- `@typesafe-ai/sdk` exports `noul`, `score`, `choice`, `TypeSafeClient` — not `num`, `bool`, or `enum`, and no TypeScript annotations in `.mjs`. Three dead rewrites of `/root/typesafe_eval.mjs` came from guessing the API; read `node_modules/@typesafe-ai/sdk/dist/index.mjs` exports instead.
+- `python3 -m pip install` needs `--break-system-packages` here.
+- Do not assume `rustc --version` reporting `rustup ...` means rust is broken — that output is rustup's banner and is what broke the Gradle plugin.
+- Do not restart the `android-rust` version hunt: 0.6.0 is the ceiling, not a starting point.
+## 2026-10-08T11:36:32Z — relayed from (untitled) (ses_ee4b30497ffexG995t3gUpFxvg)
+
+### Context for a fresh context
+- Trivial one-turn session in `/root` (project `cd31f2124f23b5c0556ebda23ab6bff6bdc91712`,
+  opencode 2.0.22, slug `neon-wizard`). No lab state was inspected or consulted.
+- Verified read: 3 rows in `session_message` for this id — 1 user, 1 assistant, 1 idle
+  (`outcome: failed`). `session_v2` agrees: `idle_outcome=failed`, `cost=0.0`, all token
+  counters 0.
+- Contrast with `/root/relay_out/ses_ee5974f5affeuYTA8lAJc1zgYr.md`: that 07:27Z probe
+  got a clean `PONG` from the *same* model `opencode/space-bunny-free`. So on the same
+  day, that model endpoint worked at 07:27Z and returned 401 at 11:36Z.
+
+### What was asked for
+- Single user turn, whole text: `"Say hello"` — a liveness/auth probe of the model
+  endpoint, nothing else intended.
+
+### What landed
+- Nothing. Assistant row has `content: []` — zero tool calls, zero output text,
+  `finish: "error"`.
+- Error: `type=provider.auth`, `status=401`, message `Invalid API key.`, provider body
+  `{"type":"error","error":{"type":"AuthError","message":"Invalid API key."}}`.
+- No files written, no scripts changed, no commits, no tags, no git repo touched by
+  this session. Its only artifact on disk is this relay entry.
+
+### Open threads
+- Why the 401 happened is **not determinable** from the session row: the DB stores only
+  the provider's error string, no key id, no account id, no server-side timestamp.
+- Whether the credential was expired, rotated, or the key was a placeholder is
+  **not determinable** either — no auth diagnostics were captured before the session died.
+- If a probe of `space-bunny-free` is repeated, capture it as its own session with a
+  descriptive title so it can be distinguished from auto-generated `neon-wizard` slugs.
+
+### Do not repeat
+- Do not re-run "say hello" against this session id; it is terminal (`idle_outcome=failed`)
+  and contains no recoverable context.
+- Do not treat `invalid API key` here as a lab-wide credential failure: the current relay
+  session is answering on `space-bunny-free` at the same time this entry is written, so a
+  persistent auth outage is ruled out. Do not, however, treat this as proof the 07:27Z
+  comparison session used the *same* key — that was never verified.
+- No dead ends or corrections occurred inside this session; the failure is the whole record.
+## 2026-10-08T10:55:39Z — relayed from Debugging OpenCode GitLab 403 Forbidden error (ses_ee4d87197ffeKxZaTudz4wiPXE)
+
+### Context for a fresh context
+- Ran 10:55:39Z → 11:56:25Z (~61 min): 3 user turns, 40 assistant rows, 3 `idle` rows (failed, succeeded, succeeded).
+- Turn 1 died instantly on `opencode/space-bunny-free` (`provider.auth` 401 "Invalid API key"); a `model-switched` row moved the session to `nvidia/nemotron-3.5-lightning-30b-a3b` (variant `thinking`).
+- Config under test: `/root/.config/opencode/opencode.jsonc:108` — `gitlab`, `type: remote`, `url: https://gitlab.com/api/v4/mcp`, `Authorization: Bearer {env:GITLAB_TOKEN}`.
+
+### What was asked for
+- Diagnose a failed component: MCP server `gitlab` (`mcp.servers.gitlab`, integration `mcp_d4998dd9a54619d6`) erroring `403 Forbidden - MCP server not enabled for any of your groups`; find root cause, recommend a fix, "Do not expose credentials."
+- Turn 2 was a bare "."; turn 3 was "savepoint" — run the lab savepoint.
+
+### What landed
+- Root cause: the PAT is valid, but GitLab's MCP feature is enabled for none of the account's groups. Verified: `/api/v4/user` → 200, `/api/v4/groups` → 3 groups (`digivas1`, `digivas2`, `digivas3-deletion_scheduled-141486705`), `curl https://gitlab.com/api/v4/mcp/` → same 403 body + `HTTP 403`.
+- Fix is server-side, not actionable from the proot: a GitLab admin enables the MCP server via Admin Area > Settings > MCP server, or a group feature flag, for at least one group.
+- Savepoint ran; re-verified after the fact: tag `savepoint-20261008_113111` → `91dc49d` (`git -C /root/dev-lab-memory rev-parse --short`), backup `/sdcard/Download/terminal-backup-20261008_113111.tar.gz` = 53,307,117 B / 3554 files, `grep -c savepoint /root/dev-lab-memory/audit.jsonl` = 56.
+- No files written, no scripts edited, no memory doc updated — read-only probing plus the savepoint.
+
+### Open threads
+- Unfiled: `grep -i 'api/v4/mcp\|MCP 403' PLAYBOOK.md` and `MASTER_MAP.md` both return empty; PLAYBOOK's highest defect is DEFECT-39, so this would be a new entry.
+- MCP toolsets remain unusable, but git over HTTPS+PAT is unaffected — that is how the savepoint pushed the GitLab mirror, so both mirrors stay in sync without MCP.
+- Credential leak in this session's own output: despite the instruction, the answer text and several `shell` inputs pasted the raw `GITLAB_TOKEN`, and `~/.local/share/opencode/service.json` plus `mcp-auth.json` client material were dumped too. `leak_scan.sh` / `secret_scan` never ran after.
+- The closing `question` tool call was aborted ("Step interrupted"); MCP enablement was never put to the user.
+
+### Do not repeat
+- `execute` is Code Mode (JS), not a python REPL — bare `import os` failed twice with `'import' and 'export' may appear only with 'sourceType: module'`. Use `shell`, or wrap in JS.
+- `find /root -path "*/opencode*" ...` hit the 120 s tool timeout; scope finds to `/root/.config/opencode` and `/root/.local/share/opencode`.
+- Endpoint guessing under `/api/v4/mcp/` is a dead end: `toolsets`, `groups` and `statistics` all 404. Only the bare `/api/v4/mcp/` path returns the informative 403.
+- One assistant row died mid-stream (`provider.invalid-output`) and the server restarted once; both were survived, so neither is worth re-diagnosing.
