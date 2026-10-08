@@ -1870,3 +1870,307 @@ Do not repeat:
 - Do not treat this session as work or a finding — it is a liveness ping that succeeded.
 - Do not re-investigate the probe cluster's 403/429 failures on the strength of this entry;
   those belong to the other sessions, and here the model answered.
+## 2026-10-08T16:30:27Z — relayed from test (ses_ee3a9db2fffeBCkiwQbAxeKner)
+
+### Context for a fresh context
+- Memory repo `/root/dev-lab-memory` at relay time: branch `master`, HEAD `28dc174`
+  "sync 20261008_163015", newest tag `savepoint-20261008_150327`, working tree **clean**
+  (the dirty tree noted by the 16:28Z sibling entry was committed by that sync).
+  Verified: `git -C /root/dev-lab-memory log --oneline -3`,
+  `git -C /root/dev-lab-memory describe --tags --abbrev=0`, `git status --porcelain`.
+- Cluster of single-turn liveness probes: `/root/relay_out/` held
+  `ses_ee5974f5affeuYTA8lAJc1zgYr.md` + `ses_eeeb64e4dffeXWTaseiOiaAzm3.md`, and a
+  same-shape sibling (title `test`) is already in `INBOX.md` at 16:28:29Z as
+  `ses_ee3ab735affeaLI5ou092a5vID`. Window 2026-10-08T16:26:10Z–16:26:18Z, ~8s.
+
+### What was asked for
+- One user turn, verbatim: `PONG`. A bare keepalive/round-trip check, nothing else.
+- Why it was run, by whom, and what was expected back is **not determinable** from the
+  session data.
+
+### What landed
+- Assistant replied `PONG` plus two sentences: responsive, working directory `/root`,
+  session live, and a pointer to `/root/loop_watchdog.sh --status` as a cheap lab
+  liveness check. Single text part; `finish: stop`, `idle_outcome: succeeded`, cost 0.0.
+- Session row: title `test`, slug `lucky-cabin`, directory `/root`, opencode `2.0.22`,
+  agent `build`, model `opencode/space-bunny-free` (default). Tokens: input 10995 /
+  output 50 / reasoning 68 / cache read 1405 / cache write 0.
+- **Zero tool calls** — no file written, no script changed, no commit or tag, no scan
+  run. Nothing in the lab moved as a result of this session.
+- Verified by `select data from session_message where session_id='ses_ee3a9db2fffeBCkiwQbAxeKner'`
+  on `/root/.local/share/opencode/opencode.db` (read-only `mode=ro` uri via
+  `/root/bin/python3`; no sqlite3 CLI). 3 rows: 1 user, 1 assistant, 1 idle.
+
+### Open threads
+- Nothing outstanding. The suggested `/root/loop_watchdog.sh --status` was **offered but
+  never executed** in-session, so its `N/7 up` result here is unverified; nor is
+  `space-bunny-free` over any turn longer than this 50-token reply.
+
+### Do not repeat
+- Do not treat this as work or as a finding — it is a liveness ping that succeeded, and
+  re-running `PONG`-shaped probes yields no new information.
+- Do not carry the neighbouring probe cluster's `provider.auth` 403 /
+  `provider.quota` 429 failures onto this session: it answered cleanly on that provider.
+
+## 2026-10-08T09:00:27Z — relayed from Trivial message (ses_ee7795bb1ffeEiH9Kmmc6MhHOL)
+
+### Context for a fresh context
+- Span 2026-10-07T22:40Z → 2026-10-08T09:00Z, dir `/root`, agent `build`, 42 user turns. The title is misleading: a long lab-maintenance session, not a trivial one.
+- Opened with `./devlab_init.sh` (scan rc=0, `MASTER_MAP.md` rewritten, mega scan_id=245/7389 entries, mapper + relay loops alive). 13 Firebase skills appeared in `/root/.agents/skills` at 2026-10-07T23:42 from `firebase` CLI 15.32.1 — not a lab script, and that root is unmanaged.
+
+### What was asked for
+- Install Google's `android/skills` into the dev space, then the `android` CLI; can the emulator run here; "do through and debug" the relay loop; whole-system review; fix the APK build.
+- Probe which LLMs actually work here and wire it into tool calling, documented as **MODEL-400**. Close with `save point`.
+
+### What landed
+- 25 skills in `/root/.config/opencode/skills` + `/root/devspace/.opencode/skills`, clone `/root/skills`, updater `/root/devspace/scripts/android_skills_sync.sh`; `android` CLI installed from the **undocumented** `linux_arm64` installer → `/root/.local/bin/android`.
+- `/root/devspace/scripts/emulator_arch_probe.sh` (re-ran now, rc=1): emulator host binary is ELF64 `e_machine 0x3e` = x86-64 on aarch64, so `android emulator start` cannot work.
+- `relay_watch.sh` + `relay_pick.py`: global cooldown, per-session quarantine `60 300 900 3600s`, `is_provider_error()` matched on the `Error from provider` shape not a phrase list, `--model` pinned `RELAY_MODEL=opencode/space-bunny-free` (`relay_watch.sh:67`). Backups `*.bak-20261007*`/`*.bak-20261008-*`.
+- `opencode.jsonc` gained `"model"`/`small_model` + a `model-400` reference. `memory_sync.sh` now fails on duplicate defect ids; both sync scripts gained `--reconcile-tags` and a safe `--tag-only`.
+- `build_apk.sh` (DEFECT-21: dex must be STORED, `zip -0` run from `$BUILD/dex`, assertion now really fails the build) and `autoconnect.sh` (DEFECT-22: reconnect after port change) fixed; `zip` installed so the primary path is live.
+- `/root/model_probe.sh`, `dev-lab-memory/wiki/MODEL-400.md` (5830 B), `dev-lab-memory/models.json`; `PLAYBOOK.md` at 24 defect entries; `DEV-PAPERS.md` read-order entry added.
+- Session-end verified state: 954 commits, 0 unpushed, secret scan clean, api 200 both mirrors; savepoint `savepoint-20261008_085652` → `d537d88` on GitHub, GitLab and local HEAD.
+
+### Open threads
+- **`/root/model_probe.sh --check` is broken now, and not in the PLAYBOOK.** I ran it: rc=1, `check FAILED: no "model" key`. `opencode.jsonc` has a trailing comma after the `mcp` block (line 135) that `model_probe.sh:122-130` does not strip; `memory_sync.sh:57` does. One-line fix.
+- Full 135-model sweep never ran (~30 min quota shared with the relay); `models.json` holds 11 rows and is explicitly partial.
+- No lock on memory docs: a concurrent session rewrote `PLAYBOOK.md` mid-sync and claimed DEFECT-15 first. `memory_sync rc=0` does **not** mean the tree was still yours at commit time.
+- `storage_map.db` is 121 MB, phone-only; `mega_cli.py` has no put/upload and `savepoint.sh` only *maps* Mega. No off-device copy.
+- ADB endpoint was cleared 01:08:02Z by the phone (wireless debugging off) — device absence is device-side, not a lab fault.
+- Offered, never answered: lower `RELAY_RATE_LIMIT_COOLDOWN`, drop the project skills copy, libc `AHardwareBuffer` probe, `codewiki.google` trial.
+
+### Do not repeat
+- The `resources.arsc` re-deflation bug does **not** exist — `writestr(it, …)` preserves `compress_type`. The real fallback bug was `classes.dex` DEFLATE.
+- `com.android.build.api.variant.Aapt2` does not exist in AGP 8.7.3 (javap on the local jar; `SdkComponents` has no `aapt2`), so that snippet targets AGP 9.
+- `opencode models` reports a catalog, not entitlement: 17 `github-copilot/*` show `active` and answer HTTP 400; 12 `gitlab/duo-chat-*` show `active` and are Access-denied.
+- `opencode` reads `HOME`, not `XDG_CONFIG_HOME`, for config. Code Wiki's Gemini CLI extension is unpublished (0 mentions in `geminicli.com/extensions`, absent from all 65 `gemini-cli-extensions` repos).
+- A bare `\b5[0-9][0-9]\b` clause in a provider-error regex matches `text[:500]`/`[:512]` slice bounds — an agent log is a transcript, not an error channel.
+- Fake registries at bare IPs `45.136.13.115:8083` and `168.138.51.227:8088` appear in search results; do not use them.
+- Do not point `build_apk.sh` at the SDK aapt2 — that breaks the only working path. `npx` needed `zypper in libcares2 npm-default`; now node v24.18.1 / npm 11.16.0.
+- Pre-existing open defects, not this session's: DEFECT-11/12/13/14 (Digivas APK cards, `start.sh` pkill self-match, `input tap` focus theft).
+
+## 2026-10-08T08:33:02Z — relayed from model-probe (ses_ee55c742effeSPwiQu4tc11p9Z)
+
+### Context for a fresh context
+- Third probe in a 5-minute cluster, morning 2026-10-08. Siblings `ses_ee55f92a0ffen31pmfANf7rn8l`
+  (08:28:04Z, `gitlab/duo-chat-opus-4-7`) and `ses_ee55e076cffe8mooh62XhOXOlF` (08:29:46Z,
+  `gitlab/duo-chat-opus-4-8`) carry a byte-identical prompt; all three die the same way.
+- Row: title `model-probe`, slug `neon-star`, dir `/root`, opencode `2.0.22`, agent `build`,
+  cost 0.0, **all five token counters 0** (refused before inference, so it billed nothing).
+  `session_message`: 1 user, 1 system, 1 assistant, 1 idle row.
+
+### What was asked for
+- One turn: `"Reply with exactly: PROBE-OK-7Q2"` plus a pasted `opencode models` catalog
+  of 135 `listed` entries (37 `github-copilot/*`, 30 `gitlab/duo-chat-*`, 57 `nvidia/*`,
+  11 `opencode/*`), `files: []`. Intent: prove the model answers a trivial fixed string.
+
+### What landed
+- Nothing. `finish: error`, `idle_outcome: failed`, assistant `content: []` — zero text
+  parts, **zero tool calls**. `provider.unknown`: `Access denied to GitLab AI features
+  (https://gitlab.com) … 403 Forbidden`. Model: `gitlab/duo-chat-opus-5-5`.
+- VERIFIED read of `/root/.local/share/opencode/opencode.db` (read-only `mode=ro` uri via
+  `/root/bin/python3`; no sqlite3 CLI): `select data from session_message where
+  session_id='ses_ee55c742effeSPwiQu4tc11p9Z'` — same query on both sibling ids returns the
+  identical error. No file written, no script changed, no commit, no tag, no scan run.
+- Confirms rather than discovers: `dev-lab-memory/wiki/MODEL-400.md:13` already records `12 × gitlab/duo-chat-*` → `Access denied to GitLab AI features`.
+
+### Open threads
+- `PROBE-OK-7Q2` was never echoed, so `duo-chat-opus-5-5` is verified **failing**, never
+  verified working — it must not enter the MODEL-400 working set. The catalog lists **30**
+  `gitlab/duo-chat-*` against the 12 MODEL-400 tabulates; the other 18 are dead by
+  inference from a provider-wide 403, not individually measured — not determinable here.
+- Root cause unconfirmed: the error offers three possibilities (Duo not enabled on the
+  instance, account lacks AI features, third-party agents unavailable); which applies here
+  is not determinable from the session data.
+- `RELAY_MODEL` is already pinned to `opencode/space-bunny-free` (`/root/relay_watch.sh:67`, DEFECT-23 at line 279); nothing indicates the pin regressed.
+
+### Do not repeat
+- Do not read `listed` / `status: active` in a catalog dump as entitlement
+  (`MODEL-400.md:17`), and do not retry `gitlab/duo-chat-*` expecting a different answer:
+  3 of 3 probes here returned the same 403 within 5 minutes, refusal is account-level.
+- Do not re-walk the 135-model catalog on this provider with the shared ~30 min quota (`models.json` holds 11 rows, explicitly partial); nothing was falsified or corrected here, so there are no dead ends to record.
+
+## 2026-10-08T16:45:31Z — relayed from rl-test (ses_ee3a0f2baffe3cxRJ5g2XDQWMv)
+
+### Context for a fresh context
+- The session touched no lab state: nothing read, nothing written. It is one model-endpoint
+  ping inside a burst of pings in `/root` on 2026-10-08 16:31-16:38Z.
+- Session row (`select title,directory,model from session_v2 where id='ses_ee3a0f2baffe3cxRJ5g2XDQWMv'`):
+  title `rl-test`, directory `/root`, slug `cosmic-rocket`, opencode `2.0.22`, model `exo-free`.
+- Created 16:35:55.555Z, `time_suspended` 16:35:59.585Z, `time_idle` NULL, `idle_outcome` NULL,
+  all token counters 0, cost 0.0.
+- Same-burst siblings: `ses_ee3a14d74ffeUPyhLzAGzO0ZG7` (same title, `space-bunny-free`,
+  `succeeded`) and `ses_ee3ee8196ffeiVCpNKGPUqMjyX` (`space-bunny-free` variant `max`, user
+  text `.`, assistant `finish: error`, `idle_outcome` `failed`).
+
+### What was asked for
+- A bare liveness ping. The sole user turn text is `PONG` with `files: []`. No task, no repo.
+
+### What landed
+- Nothing. The assistant row (`msg_11c5f24e6001LAXp0NGFCUDVme`, seq 6) is a stub: `content: []`
+  and no `finish`, `rawFinish`, `cost` or `tokens` key; its `time` holds only `created`
+  (16:38:06.047Z, updated 16:38:19.531Z) — no `streamed`, no `completed`. The turn never
+  finished, and there is no `idle` row, so no outcome was ever recorded.
+- The contrast is the actual result: twin probe `ses_ee3a14d74ffeUPyhLzAGzO0ZG7` ran the
+  identical `PONG` prompt on `opencode/space-bunny-free` 23 s earlier and did complete —
+  reasoning + text reply, `finish: stop`, `tokens.output: 32`, `idle` row `succeeded`. Same
+  prompt, same directory: one free variant answered, `opencode/exo-free` did not.
+- No files, scripts, commits or tags; no tool call is recorded at all. n=1 per model — one
+  observation, not a verdict on `exo-free`.
+
+### Open threads
+- Why the `exo-free` turn stalled is not determinable from the data: no error row, no retry,
+  no `finish: error`, no tokens. Whether `exo-free` is reachable at all: not determinable here.
+- Whether the `rl-test` pair was a deliberate A/B of the two free variants: not determinable.
+- `session_v2.time_updated` (16:35:59Z) is *older* than the session's last `session_message`
+  row (16:38:19Z), so the session-level aggregates were never finalised.
+
+### Do not repeat
+- Do not read "no output" off the `part` table: it has 0 rows here *and* for the succeeded
+  sibling, so parts are not populated in this DB at all. Judge a turn on `content` plus the
+  presence of `finish`/`completed` in `session_message.data`, not on `session_v2` token totals
+  or `idle_outcome` — both zero/NULL here while a message row exists.
+- Do not re-run the `PONG` round trip expecting work; the prompt was closed in one turn.
+## 2026-10-08T16:47:17Z — relayed from rl-test (ses_ee3a14d74ffeUPyhLzAGzO0ZG7)
+
+### Context for a fresh context
+- Trivial liveness/ping session. Title `rl-test`, directory `/root` (dev lab proot),
+  opencode `2.0.22`, project id `cd31f2124f23b5c0556ebda23ab6bff6bdc91712` (`vcs` is NULL —
+  `/root` is not a git repo).
+- Verified read: `select id,title,time_created from session_v2 where id=...` →
+  title `rl-test`, created 2026-10-08T16:35:32.307Z, updated 16:35:43.157Z,
+  `idle_outcome succeeded`.
+- No lab state was inspected and no memory-repo work was in scope: the session ran in
+  `/root` but touched nothing under `/root/dev-lab-memory/`.
+- Sibling probe in the same cluster: `ses_ee3a0f2baffe3cxRJ5g2XDQWMv` (also titled
+  `rl-test`, created 16:35:55.555Z) was sent the identical user text `PONG` but has only
+  a `system` row and **no assistant reply** — it never completed.
+
+### What was asked for
+- One user turn, entire text: `PONG` (`files: []`). No files attached, no tools named.
+- Intent was to confirm the `opencode/space-bunny-free` endpoint answers. Nothing more.
+
+### What landed
+- Assistant replied `PONG` plus one status line. `finish: stop`, agent `build`,
+  model `opencode/space-bunny-free` variant `default`, cost 0.
+- Timing (from `session_message.data.time`): user 16:35:43.605Z → assistant completed
+  16:35:45.958Z (~2.35 s wall), idle `succeeded` at 16:35:46.011Z.
+- Token counters as stored: input 1, output 32, reasoning 117, cache_read 12399,
+  cache_write 0. Session totals identical — the whole turn was served from cache.
+- **No tool calls, no files written, no scripts changed, no commits, no tags.**
+  `select count(*) from part where session_id=...` → 0 rows, confirming zero tool activity.
+
+### Open threads
+- None from this session. It was self-contained and closed on turn one.
+- Whether the two `rl-test` titles mean the same test was run twice, or two distinct
+  probes were started ~23 s apart: not determinable from the DB rows.
+- Why sibling `ses_ee3a0f2baffe3cxRJ5g2XDQWMv` never produced an assistant turn:
+  not determinable — it has no reasoning, error or outcome record.
+
+### Do not repeat
+- Do not treat `rl-test` as substantive work. It is a connectivity probe like the earlier
+  `rl` probes (`ses_ee5974f5affeuYTA8lAJc1zgYr`); nothing here advances the lab.
+- Do not re-run the PONG round trip looking for extra signal — it answers on the first turn.
+- Do not expect output files from this session id; there were none.
+## 2026-10-08T16:48:58Z — relayed from (untitled) (ses_ee3ee8196ffeiVCpNKGPUqMjyX)
+
+### Context for a fresh context
+- Source session is a null result. Verified read: `select title,idle_outcome,model,version,directory
+  from session_v2 where id='ses_ee3ee8196ffeiVCpNKGPUqMjyX'` returns title NULL, `idle_outcome=failed`,
+  model `opencode/space-bunny-free` variant `max`, version 2.0.22, directory `/root`.
+- It sits in a provider-auth failure cluster: 88 sessions created 15:01–15:16Z, every one
+  `idle_outcome=failed`. That is a credential-rejection cluster, not lab state.
+- The sibling probes quoted in the relay call failed identically: `ses_ee4b29cfbffe5V7gGeUfJgy5w0`
+  (11:36:59Z) and `ses_ee4b0f20effexUpiaIYLTM1WAj` (11:38:48Z), user text `"Say hello"`, both 401.
+
+### What was asked for
+- One user turn. The text is the single character `"."`; `files: []`, `agents: []`.
+- Intent not determinable beyond a liveness ping. No task, path or target was ever named.
+
+### What landed
+- Nothing. The one assistant row has `content: []`, `finish: "error"`, `error.type="provider.auth"`,
+  message "Invalid API key.", HTTP 401, body `AuthError`. Zero tool calls were issued.
+- `cost=0.0`; `tokens_input/output/reasoning` all 0. Wall 1.8 s: request 2026-10-08T15:11:11.330Z,
+  completed 15:11:13.113Z.
+- No file under `/root` written, no script changed, no commit, no tag. There is nothing here that
+  belongs in MEMORY.md or PLAYBOOK.md as a finding.
+
+### Open threads
+- Cause of the rejection is not determinable from the DB: the error carries no endpoint, provider
+  account or credential id, and the `credential`/`account` tables were deliberately not read.
+- 12 earlier relay attempts for this same session id failed with the identical 401, 15:13:28Z to
+  15:38:53Z (`ses_ee3ec68bbffewOY3UHRRsCdmPA` … `ses_ee3d52258ffe8mJcIEaKeoe4ut`). This entry is
+  attempt 13 (`ses_ee395ba4bffeV3DlBG3gPXuvpR`, 16:48:09Z, in flight). Whether the credential was
+  rotated after 15:38Z is UNVERIFIED — no successful relay for this id exists in the DB.
+- The 401 is RECORDED from the DB, not VERIFIED against the provider; no live probe was run.
+
+### Do not repeat
+- Do not re-relay this id hoping for content. It has no assistant text, no tool calls, no files; the
+  result is structurally empty regardless of provider state.
+- Do not read `session_v2.idle_outcome` transitions as lab liveness. Failed relays and failed probes
+  interleave with `succeeded` rows, so the table has no clean outage edge to cite.
+- Do not infer key expiry, rotation or a provider change from this entry. It records one rejection,
+  nothing about its cause.
+
+## 2026-10-08T16:49:45Z — relayed from (untitled) (ses_ee4b0f20effexUpiaIYLTM1WAj)
+
+### Context for a fresh context
+- Source session is a null result. Verified read: `select title from session_v2 where
+  id='ses_ee4b0f20effexUpiaIYLTM1WAj'` returns `None`; 3 rows total in `session_message`.
+- Its own timestamps bracket 2026-10-08T11:36:59Z–11:38:53Z, which places it in the
+  provider-auth failure cluster already documented in INBOX.md (88 sessions created
+  15:01–15:16Z, every one `idle_outcome=failed`).
+- INBOX.md already cites this id as one of the two sibling probes of
+  `ses_ee3ee8196ffeiVCpNKGPUqMjyX`; that entry says only "both 401". This relay confirms
+  the DB contents directly and adds no new lab state.
+
+### What was asked for
+- One user turn: `data.text` = `"Say hello"`, `files: []`. No path, target or task named.
+- Intent not determinable beyond a liveness ping of the model endpoint.
+
+### What landed
+- Nothing. Assistant row: `content: []`, `finish: "error"`,
+  `error.type="provider.auth"`, message "Invalid API key.", status 401, body `AuthError`.
+  Zero tool calls issued.
+- Agent `build`, model `opencode/space-bunny-free` variant `default`.
+- Wall 1.4 s: created 2026-10-08T11:38:51.774Z, completed 11:38:53.193Z; third row `outcome=failed`.
+- No file under `/root` written, no script changed, no commit, no tag. Nothing here belongs
+  in MEMORY.md or PLAYBOOK.md.
+
+### Open threads
+- Cause of the 401 is not determinable from the DB: the error row carries no endpoint,
+  provider account or credential id; `credential`/`account` tables were not read.
+- Whether this id has any successful relay elsewhere is UNVERIFIED — no successful row for it
+  was found. This file is the first relay output written for it (verified: `ls /root/relay_out`
+  before the write held only `ses_ee5974f5affeuYTA8lAJc1zgYr.md`, `ses_eeeb64e4dffeXWTaseiOiaAzm3.md`).
+- The 401 is RECORDED from the DB, not VERIFIED against the provider; no live probe was run.
+
+### Do not repeat
+- Do not re-relay this id hoping for content. It is structurally empty: no assistant text, no
+  tool calls, no files, regardless of provider state.
+- Do not re-litigate the provider-auth cluster through this session; `ses_ee3ee8196ffeiVCpNKGPUqMjyX`
+  is the entry point for that thread and this id adds nothing to it.
+- Do not infer key expiry, rotation or a provider change from this entry. It records one
+  rejection and nothing about its cause.
+## 2026-10-08 11:37:00Z — relayed from (untitled) (ses_ee4b29cfbffe5V7gGeUfJgy5w0)
+
+### Context for a fresh context
+- Relayed from the opencode DB at `/root/.local/share/opencode/opencode.db` (read-only, `session_v2` / `session_message`). Session table shows 1 user turn, started `2026-10-08` (UTC timestamp 1791459420958 ms), model recorded as `space-bunny-free` (provider `opencode`), agent `build`.
+- No lab state was observed inside the session: it ran for ~1.4 s and never touched the filesystem, so nothing about loops, git mirrors or services was inspected. Current lab state is therefore **not determinable from this session** — read `MASTER_MAP.md` fresh.
+
+### What was asked for
+- One line of user intent, verbatim from `session_message` where `type='user'`: `"Say hello"` (plus JSON string wrapping only).
+
+### What landed
+- Nothing. Zero assistant content blocks: the `content` array of the single assistant row is empty, and there were no tool calls, no file writes, no commits or tags.
+- The turn ended in a hard provider error: `finish = "error"`, `error.type = "provider.auth"`, `message = "Invalid API key."`, `status = 401`. Message row 3 is type `idle` with `outcome = "failed"`.
+- Verified by reading all 3 rows of the session in `session_message` (1 user, 1 assistant, 1 idle) via python3 sqlite3 in `uri mode=ro`.
+
+### Open threads
+- Nothing was started, so nothing is half-finished. The session is a no-op.
+- Unverified: whether the 401 was transient or a persistent entitlement/credential problem for this model in this lab. `MODEL-400` in `/root/dev-lab-memory/wiki/` records that catalog != entitlement here; the correct next step is `opencode models` to see what is actually entitled, not a retry loop.
+
+### Do not repeat
+- Do not retry "Say hello" against `space-bunny-free` expecting a different outcome without first checking entitlements — the failure was auth at the provider, before any inference, not a content or tool error.
+- Do not look for lab artifacts from this session; there are none, and their absence is not evidence of anything about the lab.
+- Do not mistake this relay for the neighbouring sessions in the index (e.g. the 31-turn morning-greeting session); they are unrelated records.
