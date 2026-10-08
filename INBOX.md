@@ -1762,4 +1762,8 @@ Do not repeat:
 - Do not treat title `model-probe`, slug `tidy-wizard`, or the sibling ids as work items — they
   are auto-generated probe labels from the same sweep.
 - Do not read the `idle` row as a task or error; `outcome: succeeded` is the clean close.
-- Nothing was falsified or corrected in this session, so there are no dead ends to carry forward.
+- Nothing was falsified or corrected in this session, so there are no dead ends to carry forward.=== INVENTORY REFERENCE (Apktool + fixes) ===
+- Apktool built: /tmp/apktool (gradlew jar SUCCESS, 4m40s) | jar at build/libs/
+- DEFECT-20 fixed: relay_watch.sh regex includes 'Endpoint is unavailable'
+- DEFECT-12 lifted: health.sh checks exit status (real predicate)
+- Savepoint: 20261008_132137 -> 53M tar.gz, tag 7d28fff
