@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-08T09:22:04+0000 | host=aarch64 openSUSE Tumbleweed | root=88G/224G (39%)
+Updated: 2026-10-08T09:52:55+0000 | host=aarch64 openSUSE Tumbleweed | root=88G/224G (39%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 109858816 bytes |
+| storage_map.db | `/root/storage_map.db` | 110350336 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -46,12 +46,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 17171 |
+| files | 17226 |
 | sessions | 48 |
-| mega_files | 1667105 |
+| mega_files | 1674496 |
 
-- last local scan: 281 @ 2026-10-08T09:21:21+00:00
-- last mega scan: 279 @ 2026-10-08T08:57:46+00:00
+- last local scan: 282 @ 2026-10-08T09:52:34+00:00
+- last mega scan: 281 @ 2026-10-08T09:22:33+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -64,8 +64,8 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 ## 6. Memory repo (git)
 
 - path: /root/dev-lab-memory
-- branch: master -> origin/master
-- commits: 958, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs origin/master
+- branch: master -> gitlab/master
+- commits: 961, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261008_003018 savepoint-20261008_085652 snap-20260930_203248-clean
 
