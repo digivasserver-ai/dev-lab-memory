@@ -31,6 +31,7 @@ Read in this order:
 20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
 21. audit.jsonl — every tool call / savepoint, JSONL
 21a. wiki/MODEL-400.md — **which LLM models actually WORK here** (catalog ≠ entitlement), the DEFECT-23 incident (relay inherited a moving CLI default: exo-free → claude-haiku-5.5 → gitlab/duo-chat-gpt-6-1-sol; 2113 failed calls), the verified-working model list, `/root/model_probe.sh` usage, and that tool's own two bugs (stdin-swallowed loop, broken provider filter). Partial inventory: models.json (11 rows, 9/11 usable; full 135-model sweep not run).
+23. wiki/SCOPE-AND-EVIDENCE-GATES.md — **the two gates built from that assessment**: `/root/devscope/devscope.py` (deny-first device-action authorisation, wired into `/root/android_ctl.sh`) and `/root/check_evidence.sh` (blocks screenshots/dumpsys/keystores/APKs/temp-leftovers/IMEIs, wired into both sync scripts). Includes the mkstemp-leftover DEFECT it found on its first run, plus the two bugs its own tests caught in its own code
 22. wiki/BUGBOUNTY-LAB101-ASSESSMENT.md — third-party repo rating (`DevCop95/bugbounty-lab101`: 8/10 as a repo, 4/10 runnable here): what is genuinely verified-good in it, why none of it runs on an aarch64 proot, and the two reusable patterns to steal (`scripts/scope_guard.py` deny-first authorisation, `scripts/check-sensitive-files.sh` evidence-leak gate)
 
 ## Systems
