@@ -50,6 +50,7 @@ Read in this order:
 - suse-linux (local, enabled): suse-ops-server 22 tools over zypper/OBS/wiki. See SUSE.md.
 - gitlab (remote, enabled): https://gitlab.com/api/v4/mcp, toolsets=all, Bearer env token.
 - nutstore (local, disabled): parked — auth 401 and the client cannot start headless.
+- hf-mcp-server (remote, enabled 2026-10-08): https://huggingface.co/mcp?login — **registered but not yet usable**: a bare JSON-RPC `initialize` gets HTTP 401 + `www-authenticate: Bearer resource_metadata=...`, so a Bearer token is mandatory and none exists in this lab. Headless OAuth IS possible (HF advertises `/oauth/register`, device-code grant, PKCE S256) if we want a helper script. Detail in MEMORY.md.
 
 ## Status (2026-09-30 22:3xZ)
 - SUSE MCP live: `hostname` package installed, `/usr/local/bin/uptime` shim added (procps ships none in this proot).
