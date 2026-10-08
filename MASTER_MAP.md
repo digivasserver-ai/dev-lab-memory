@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-08T08:18:36+0000 | host=aarch64 openSUSE Tumbleweed | root=87G/224G (39%)
+Updated: 2026-10-08T08:19:00+0000 | host=aarch64 openSUSE Tumbleweed | root=87G/224G (39%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -65,15 +65,15 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 939, pending: 1 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
+- commits: 942, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261008_002836 savepoint-20261008_003018 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
-- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 15 on-demand references
+- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 16 on-demand references
 - always-on: MEMORY.md | MASTER_MAP.md | DEV-PAPERS.md | STORAGE_MAP.md | LATEST.md
-- on-demand: android-skills, consciousness, credentials, dev-papers, github, gitlab, knollage, master-map, mega, memory, playbook, post-tumbleweed, prompt-header, session-index, suse-linux
+- on-demand: android-skills, consciousness, credentials, dev-papers, github, gitlab, knollage, master-map, mega, memory, model-400, playbook, post-tumbleweed, prompt-header, session-index, suse-linux
 - integrity check: /root/memory_sync.sh (memory sync) - verifies every path exists, pushes both mirrors, logs an audit line
 
 ## 7. Secrets (never in git)
