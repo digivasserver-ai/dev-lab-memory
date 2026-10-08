@@ -1567,3 +1567,113 @@ Do not repeat:
 - Do not re-run this probe to learn the outcome; the transcript is complete at 2 rows and settled.
 - Do not report this as an auth failure. The recorded error type is `aborted`, not a provider or credential rejection.
 - Do not read `tokens_input` 0 as proof nothing was sent, or as evidence about the deepseek endpoint — no token accounting was recorded at all.
+
+## 2026-10-08T07:41:46Z — relayed from toolprobe (ses_ee58ccb2affeTKR6v0rH1rLeyD)
+
+### Context for a fresh context
+- Bare smoke test in `/root` (slug `shiny-orchid`, opencode `version` 2.0.22). Nothing from the
+  memory layer was read, referenced or written; no lab script ran.
+- Part of a ~20s probe cluster on 2026-10-08: `ses_ee58d18eaffeW995iI3Z8BzOKV` (title `arith`,
+  07:38:20Z) and `ses_ee58ce45effe7831ILJ7aG1M3A` (title `toolprobe`, 07:38:34Z); this session
+  07:38:40Z. Verified via `session_v2.time_created`.
+- Session opened and idled inside one turn: `time_idle` 07:38:56, `idle_outcome` = `succeeded`.
+
+### What was asked for
+- One user turn, a tool-invocation probe. User text verbatim: `Use the bash tool to run:
+  echo TOOLWORKS. Then reply with only the output.`
+- Intent: confirm the shell tool is wired and reachable end to end. Nothing else.
+
+### What landed
+- Exactly one tool call, `shell` with `{"command":"echo TOOLWORKS"}`: `status: completed`,
+  `metadata.exit: 0`, stdout exactly `TOOLWORKS\n`. Read from the `tool` entry in
+  `session_message.data` (assistant row 0).
+- The literal instruction was **not** honoured: the only assistant `text` in the session is
+  `Noted — the Code Mode tool catalog now includes the `suse-linux` namespace ...`. No message
+  contains only the echo output.
+- No files written, no scripts changed, no commits or tags. Cost 0.0; tokens in 2272 / out 52 /
+  reasoning 145 / cache_read 19520. Agent `build`, model `z-ai/glm-5.3` (providerID `nvidia`),
+  final `finish: stop`.
+
+### Open threads
+- None substantive — the probe closed on turn 1.
+- Why the final reply answered the injected system notice instead of the echo output: **not
+  determinable**. The ordering is visible (a `system` row for the Code Mode catalog change has
+  `time.created` 1791445123430, between tool completion 1791445123394 and the final assistant
+  text at 1791445136168), but the record carries no reason.
+
+### Do not repeat
+- Do not record this session as "assistant replied TOOLWORKS" — it did not. The tool ran; the
+  reply was a catalog acknowledgement.
+- Do not re-run the echo probe expecting more signal; it is a one-turn connectivity check.
+- Do not treat title `toolprobe` or the sibling probe session ids as work items.
+- The `suse-linux` namespace mention is a tool-catalog notice, not a lab finding — ignore it.
+## 2026-10-08T07:38:58Z — relayed from toolprobe (ses_ee58c8682ffeOPA3JIgKw1g9Tv)
+
+### Context for a fresh context
+- Bare smoke test in `/root`, slug `stellar-squid`, opencode `2.0.22`. Nothing from the memory
+  layer was read, referenced or written; no lab script ran; no repo touched.
+- Fourth and last of a ~38s probe cluster on 2026-10-08 — all in `/root`, all with 5
+  `session_message` rows, all `idle_outcome` = `succeeded`: `ses_ee58d18eaffeW995iI3Z8BzOKV`
+  (arith, 07:38:20Z), `ses_ee58ce45effe7831ILJ7aG1M3A` (toolprobe, 07:38:34Z),
+  `ses_ee58ccb2affeTKR6v0rH1rLeyD` (toolprobe, 07:38:40Z, already in INBOX.md), this one
+  07:38:58Z. Verified via `session_v2.time_created`.
+- Each probe ran a different model — read from `session_v2.model`: `muse-spark-1.3-contributor-free`,
+  `space-bunny-free`, `z-ai/glm-5.3` (provider `nvidia`), `ling-3.1-flash-free` (provider
+  `opencode`, this session). Consistent with a free-model connectivity sweep.
+
+### What was asked for
+- One user turn, verbatim from `session_message` seq=5: `Use the bash tool to run:
+  echo TOOLWORKS. Then reply with only the output.`
+- Intent: confirm the shell tool is reachable end to end and that the model obeys a strict
+  output format. Nothing else.
+
+### What landed
+- Exactly one tool call, `shell` with `{"command":"echo TOOLWORKS"}`: `status: completed`,
+  `metadata.exit: 0`, stdout exactly `TOOLWORKS\n` (seq=6).
+- Instruction honoured: the only assistant `text` in the session is `TOOLWORKS` (seq=16),
+  `finish: stop`. Unlike the sibling `shiny-orchid` probe, this run did not get derailed.
+- No files written, no scripts changed, no commits or tags. Cost 0.0; tokens in 2551 / out 21 /
+  reasoning 109 / cache_read 21248. Agent `build`, model `ling-3.1-flash-free`.
+
+### Open threads
+- None substantive — closed on turn 1 in ~7s (07:38:58Z → `time_idle` 07:39:05Z).
+- A Code Mode catalog-change system notice was injected mid-session (seq=15, 07:39:01Z) and
+  handled correctly here. Whether that notice caused the `shiny-orchid` misfire is
+  **not determinable** from the record.
+
+### Do not repeat
+- Do not re-run the echo probe; it is a one-turn connectivity check with no further signal.
+- Do not treat title `toolprobe`/`arith` or these four probe ids as work items.
+- Do not read the `suse-linux` namespace in that catalog notice as a lab finding — it is a
+  tool-catalog payload, not a result.
+## 2026-10-08T07:38:34Z — relayed from toolprobe (ses_ee58ce45effe7831ILJ7aG1M3A)
+
+### Context for a fresh context
+
+- Session is a single-turn smoke test in the dev lab proot, created 1791445114811 ms epoch (2026-10-08T07:38:34Z), agent `build`, model `space-bunny-free` (provider `opencode`, variant `default`).
+- Row counts in `session_message` for this id: 1 user, 2 assistant, 1 system, 1 idle. Idle row records `outcome: succeeded`. Nothing else in the lab was touched.
+- Read path that worked: `sqlite3` via `python3` module in `uri mode=ro` against `/root/.local/share/opencode/opencode.db`, live tables `session_v2` (id, title) and `session_message` (`session_id`, `type`, `data` JSON).
+
+### What was asked for
+
+- User turn verbatim: `Use the bash tool to run: echo TOOLWORKS. Then reply with only the output.`
+- Intent: verify that a shell/bash tool call executes end to end and that the model relays the raw output unchanged. No lab work, no files, no infra.
+
+### What landed
+
+- One tool call, `shell`, `input.command = "echo TOOLWORKS"`, recorded `status: completed`, `exit: 0`, `truncated: false`, stdout `TOOLWORKS\n` (tool id `call_01a11a73257f763fa509a3cc`).
+- Final assistant text was exactly `TOOLWORKS` — instruction-following on the "reply with only the output" constraint held.
+- Cost recorded as 0 on both assistant rows; tokens input 9528 then 2210, output 30 then 5, cache read 487 then 10015.
+- No files written, no scripts changed, no commits or tags. Tool probe only; the lab state after it is identical to before it.
+
+### Open threads
+
+- None from the session itself. It terminates on its own; nothing was left half-done.
+- Not determinable from the data: why a Code Mode tool-catalog change notice lands as a `system` row mid-session (row between the tool call and the reply, `instructionSources: ["core/codemode"]`). If catalog-churn is a recurring cost, it is worth watching here and in `SESSION_INDEX.md`.
+- Unverified by this session: whether the bash/shell tool behaves the same for exit != 0, long output, or truncation. Only the happy path was exercised.
+
+### Do not repeat
+
+- Do not re-run this probe expecting new information; one successful round trip is all it contained.
+- Do not treat the `idle` row as a task or an error; `outcome: succeeded` means the session closed cleanly after the reply.
+- Do not read the `system` row as user content. It is a harness notice, not a request, and its bulk text is catalog documentation, not a finding.
