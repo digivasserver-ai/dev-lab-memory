@@ -1767,3 +1767,106 @@ Do not repeat:
 - DEFECT-20 fixed: relay_watch.sh regex includes 'Endpoint is unavailable'
 - DEFECT-12 lifted: health.sh checks exit status (real predicate)
 - Savepoint: 20261008_132137 -> 53M tar.gz, tag 7d28fff
+
+## 2026-10-08T16:06:50Z — relayed from Devlab initialization (ses_ee3bb8df3ffenDwfkozk4M2Bku)
+
+### Context for a fresh context
+- Title verified: `select title from session_v2 where id='ses_ee3bb8df3ffenDwfkozk4M2Bku'` -> `Devlab initialization`.
+- 3 user turns / 7 assistant rows; session ran 16:06:50Z -> 16:12:23Z (~5.5 min).
+- Mid-session model switch: `google/diffusiongemma-26b-a4b-it` (nvidia) -> `thinkingmachines/inkling:free` (openrouter).
+
+### What was asked for
+- User text, in order: `devlab init`, `can you debug my opencode`, `l`.
+- Intent: run the one-word Dev-Lab-init command, then debug "my opencode". The third turn is a single character and was never explained.
+
+### What landed
+- `/root/devlab_init.sh` run via shell, reported clean: mapper loop up (pid 14232), relay watcher up (pid 15134), `map_storage.sh` ok try 1, `master_map.sh` wrote `/root/MASTER_MAP.md`, `map_mega.py` mapped 7391 entries scan_id=307, both git tokens reported set, nutstore parked.
+- `/root/loop_watchdog.sh --status` run later: **2/7 up** — mapper loop + relay watcher up; healthchecks heartbeat, endpoint receiver, adb autoconnect, inbox watcher, periodic init loop all **DOWN**. Also "pidfile present but pid 26859 is DEAD", and it said it would restart 5 services in 30s.
+- Both remaining turns ended in clarifying questions, not fixes. No commits, no tags, no savepoint. Only file read: `/root/devlab_init.sh`.
+
+### Open threads
+- **"debug my opencode" was never answered** — assistant asked which symptom (workspace `/root/devspace/`, session index, webhook-runner :8322, skills/MCP, or the session itself). No symptom ever supplied.
+- **"l" unresolved**; the loop/list/`ll` reading was a guess.
+- The 2/7 gap was surfaced but **deliberately not fixed** — assistant asked "should I fix the loop first?" and the session went idle. Post-restart health of those 5: not determinable.
+- Whether the init side effects (new MASTER_MAP.md, scan_id=307) reached the memory mirrors: not determinable.
+
+### Do not repeat
+- `devlab init` already ran clean at 16:06Z with outputs recorded above; re-run only if state moved.
+- Don't re-diagnose 2/7 up from scratch, but don't treat it as fixed — it was never acted on.
+- The first assistant row (nvidia model, pre-switch) only restated the AGENTS.md command mapping; no work happened under it.
+- No falsified hypotheses here: the non-progress is entirely clarification stalls.
+## 2026-10-08T16:24:33Z — relayed from Quick check-in greeting (ses_ee3c56c26ffe0qD5nBvQe6kzF8)
+
+### Context for a fresh context
+- No lab state was inspected; this session did no work in `/root`. From `session_v2`:
+  directory `/root`, agent `build`, opencode `2.0.22`, project
+  `cd31f2124f23b5c0556ebda23ab6bff6bdc91712`, slug `nimble-cabin`.
+- Wall span 15:56:03Z–15:57:38Z, ~95 s: 3 user turns, 3 assistant turns, 3 idle rows all
+  `outcome: failed`. Same trivial-probe cluster as
+  `/root/relay_out/ses_ee5974f5affeuYTA8lAJc1zgYr.md`.
+
+### What was asked for
+- Nothing substantive. User turns were exactly `hi`, `test`, `i` — liveness pokes at the
+  chat endpoint, in the spirit of the `PONG` probe relay above.
+
+### What landed
+- Nothing. Every assistant row is `finish: "error"`, empty content, zero tool calls; no
+  files written, no scripts changed, no commits or tags.
+- Turns 1 and 2 (15:56:03Z, 15:56:57Z) on `opencode-go/longcat-2.5-preview-free` failed
+  `provider.auth` HTTP 403, "An active OpenCode Go subscription is required to use Go
+  models."
+- A `model-switched` event at 15:57:37.341Z switched to `opencode/big-pickle`.
+- Turn 3 (15:57:37Z) on `opencode/big-pickle` failed `provider.quota` HTTP 429
+  `FreeUsageLimitError`, "Rate limit exceeded. Please try again later."
+- Verified via `select data from session_message where session_id='ses_ee3c56c26ffe0qD5nBvQe6kzF8'`
+  on `/root/.local/share/opencode/opencode.db` (read-only). Session row: cost 0.0,
+  `idle_outcome: failed`.
+
+### Open threads
+- Unverified: whether opencode-go entitlement is genuinely absent or the 403 is a config
+  slip, and whether the 429 is a transient free-tier cap. This session's data cannot
+  distinguish the two.
+- Deliberate non-fix: no provider config was changed. Entitlement state would need a
+  `/root/model_probe.sh` run.
+
+### Do not repeat
+- Nothing is pending: all three prompts were answered, each by a provider failure.
+- Do not re-send `hi` / `test` / `i` expecting content — failure was upstream auth, not
+  prompt shape.
+- Do not chase the 403 as a lab defect; it is an opencode-go subscription gate.
+
+## 2026-10-08T16:28:29Z — relayed from test (ses_ee3ab735affeaLI5ou092a5vID)
+
+### Context for a fresh context
+- Memory repo `/root/dev-lab-memory` at relay time (16:24Z): HEAD `6c2e9ac` "auto scan
+  20261008_160822", newest tag `savepoint-20261008_150327`, working tree already modified
+  (`INBOX.md`, `MASTER_MAP.md` — the latter is auto-regenerated, never hand-edited).
+- This is one of a cluster of single-turn trivial-probe sessions in `/root/relay_out/`;
+  a sibling relay of the same shape is `ses_ee5974f5affeuYTA8lAJc1zgYr.md`.
+- Verified: `git -C /root/dev-lab-memory log --oneline -5`,
+  `git -C /root/dev-lab-memory describe --tags --abbrev=0`.
+
+### What was asked for
+- One user turn, verbatim: `Reply with PONG`. A connectivity/round-trip check, nothing else.
+- Why the probe was run, and by whom, is not determinable from the session data.
+
+### What landed
+- Assistant replied `PONG` (single text part, no tool calls at all). `finish: stop`,
+  `idle_outcome: succeeded`, cost 0.0, tokens input 116 / output 3 / reasoning 1,
+  cache read 12288.
+- Session row: title `test`, directory `/root`, opencode `2.0.22`, agent `build`,
+  model `opencode/space-bunny-free`.
+- No files written, no scripts changed, no commits or tags. The provider path
+  `opencode/space-bunny-free` answered cleanly — contrast the `provider.auth` 403 /
+  `provider.quota` 429 cluster recorded for the neighbouring probe sessions.
+- Verified via `select data from session_message where session_id='ses_ee3ab735affeaLI5ou092a5vID'`
+  on `/root/.local/share/opencode/opencode.db` (read-only uri mode, `/root/bin/python3`).
+
+### Open threads
+- Nothing outstanding. Whether `space-bunny-free` holds up over a longer turn is unverified;
+  this session proves only that one 3-token reply came back.
+
+### Do not repeat
+- Do not treat this session as work or a finding — it is a liveness ping that succeeded.
+- Do not re-investigate the probe cluster's 403/429 failures on the strength of this entry;
+  those belong to the other sessions, and here the model answered.
