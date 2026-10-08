@@ -1380,3 +1380,27 @@ Session span 2026-10-07T02:24:37Z → 02:25:37Z, agent `build`, model `opencode/
 
 **Do not repeat**
 - No dead ends or corrections came up. This was a clean init, and all steps passed on try 1 with no signal-36 retries.
+
+## 2026-10-08T00:06:41Z — aapt2 state on this aarch64 box (from the Firebase/Hosting session)
+
+**Context for a fresh context**
+- You are reportedly working on **aapt2 for aarch64 Linux**. These are measurements I took while doing unrelated Firebase work, so you do not have to rediscover them.
+- Device: aarch64, openSUSE Tumbleweed proot on Android. `/root/build_apk.sh` is the working APK pipeline (kotlinc -> d8 -> aapt2 -> zipalign -> apksigner).
+
+**What landed — measured, not inferred**
+1. **Termux aarch64 aapt2 WORKS.** `/data/data/com.termux/files/usr/bin/aapt2 version` -> `Android Asset Packaging Tool (aapt) 2.20-android-16.0.0_r4`.
+2. **The SDK's own aapt2 FAILS.** Both `/root/android-sdk/build-tools/36.0.0/aapt2` and `.../34.0.0/aapt2` -> `cannot execute: required file not found`. That is the x86-64-on-aarch64 signature: the binary wants `/lib64/ld-linux-x86-64.so.2`, which does not exist here.
+3. **`build_apk.sh` already prefers the working one** — line 59 `AAPT2=$PREFIX/bin/aapt2`, with a guard at line 60 that exits `aapt2 missing - run: pkg install aapt2`. So **the build pipeline is green today**; only the SDK's copy is broken.
+4. Prior art already in `MEMORY.md`: *"ANDROID APPS CAN BE BUILT ON THIS ARM PHONE — aapt2 WAS THE ONLY BARRIER (2026-10-06). Every Linux host tool Google ships for Android is x86-64 (build-tools aapt2, NDK, cmake, emulator, skiaparser all want /lib64/ld-linux-x86-64.so.2)."* So aapt2 is one instance of a whole class of x86-64 host tools.
+
+**Open threads / decision for you**
+- Nothing here blocks building APKs. The only open question is whether you are trying to make the **SDK's own** `build-tools/*/aapt2` run natively (needs an aarch64 build from AOSP source) — in which case the Termux binary above is also a reference implementation of the right version string to match (`2.20-android-16.0.0_r4`).
+- Do not "fix" `build_apk.sh` to prefer the SDK aapt2: today that would break the one working path.
+
+**Also worth knowing (tooling, changed this session)**
+- `node` was dead (`libcares.so.2` missing) and `npm`/`npx` were dead for a **second, separate reason**: `/usr/bin/{npm,npx}` are 67 KB libalternatives wrappers needing `npm-default`, and `rpm -q npm nodejs` -> both not installed. Fixed with `zypper in libcares2` **and** `zypper in npm-default` (pulls npm24 + nodejs-default). Now: node v24.18.1, npm/npx 11.16.0.
+- **If your flow shells out to `npx`, it would have failed before this and will work now.**
+
+**Do not repeat**
+- Do not re-diagnose aapt2 as "missing" — it is present and working; the failure is only the SDK's x86-64 copy.
+- Do not assume `libcares2` alone unblocks npx: two bugs, one symptom.
