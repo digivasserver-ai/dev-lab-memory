@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-08T18:20:34+0000 | host=aarch64 openSUSE Tumbleweed | root=91G/224G (40%)
+Updated: 2026-10-08T18:26:26+0000 | host=aarch64 openSUSE Tumbleweed | root=91G/224G (40%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -29,16 +29,23 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | savepoint.sh | `/root/savepoint.sh` | 2026-10-06 16:27:01 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-10-08 00:52:40 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-08 00:52:43 |
-| master_map.sh | `/root/master_map.sh` | 2026-10-07 23:32:08 |
+| master_map.sh | `/root/master_map.sh` | 2026-10-08 18:24:42 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-10-07 23:37:45 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-10-06 16:27:00 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 124461056 bytes |
+| storage_map.db | `/root/storage_map.db` | 124911616 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
+
+## 3b. Reference repos
+
+| repo | path | state |
+|---|---|---|
+| Awesome-Android-Reverse-Engineering | `/root/Awesome-Android-Reverse-Engineering` | main @ 0ade43d, clean, tracking origin/main, 0 unpushed |
+- docs-only android RE awesome-list (user1342); refresh with git pull origin main
 
 ## 4. Database
 
@@ -46,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 18354 |
+| files | 18377 |
 | sessions | 48 |
-| mega_files | 1888835 |
+| mega_files | 1896226 |
 
-- last local scan: 317 @ 2026-10-08T18:20:06+00:00
-- last mega scan: 316 @ 2026-10-08T17:52:37+00:00
+- last local scan: 318 @ 2026-10-08T18:20:53+00:00
+- last mega scan: 318 @ 2026-10-08T18:21:39+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -65,9 +72,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 1063, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
-- docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
-- tags: savepoint-20261008_150327 savepoint-20261008_171908 snap-20260930_203248-clean
+- commits: 1068, pending: 1 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
+- docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
+- tags: savepoint-20261008_171908 savepoint-20261008_182053 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 

@@ -42,6 +42,11 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - `/root/.profile.d/arm-build.sh` — auto-loads on login
 - 10 signal-36 protected wrappers in `/root/`
 
+### Cloned reference repos (added 2026-10-08)
+- `/root/Awesome-Android-Reverse-Engineering` — docs-only Android RE awesome-list (upstream `user1342`, MIT, `main` @ `0ade43d`, cloned over HTTPS because **this proot has no `ssh` binary**; an `ssh` remote records the original URL).
+- Refresh: `cd /root/Awesome-Android-Reverse-Engineering && git pull origin main`. No watcher by design (static list, not a service).
+- Tracked in MASTER_MAP.md `## 3b. Reference repos`, generated from `REF_REPOS` in `/root/master_map_probe.py`. Owner doc: `wiki/ANDROID-RE-REFERENCES.md` (also records which RE tools are actually installable here — JADX/Apktool/Ghidra/Frida are NOT installed; Java 17 + aapt2 are present).
+
 ---
 
 ## CURRENT STATE (read this first — 2026-10-04 20:5xZ)

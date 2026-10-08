@@ -19,6 +19,7 @@ Read in this order:
 14. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract
 15. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162)
 16. wiki/APK-DICTIONARY.md — brail dictionary: 20 on-disk APKs → package/version/intents/components
+16a. wiki/ANDROID-RE-REFERENCES.md — **cloned reference repos** (`/root/Awesome-Android-Reverse-Engineering`), how MASTER_MAP.md `## 3b` is generated from `REF_REPOS` in master_map_probe.py, and which RE tools are actually runnable in this proot (JADX/Apktool/Ghidra/Frida are NOT installed)
 17. wiki/REINIT.md — rebuild this lab from a wiped phone, incl. the invariants that cost the most time to learn
 18. wiki/CONTROL-CENTER.md — planned single-app consolidation: one app with the functions now spread across several (not started)
 18a. wiki/HEYPUTER-BUILDER.md — collaboration assessment of HeyPuter/builder: no CI + 65 tests, clean MCP client, strategic MCP-distribution angle
