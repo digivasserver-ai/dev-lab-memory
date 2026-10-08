@@ -261,10 +261,6 @@ Fix: a `run_step` helper with 3 attempts, 5s backoff, output to `/tmp/devlab_ini
 | Documented Google Fonts integration approaches in Compose 1.2.0-beta03+ | Verified downloadable fonts via XML resources, GoogleFont class, and FontLoadingStrategy.Async | VERIFIED 2026-10-07 |
 | Variable font support confirmed via FontVariation.Settings in Compose 1.2.0-alpha03+ | Enabled single font file with multiple weights via wght axis | VERIFIED 2026-10-07 |
 
-### Android Skills Issues Fixed (2026-10-07)
-| what | evidence | status |
-|---|---|---|
-
 ### Webhook runner + Digivas connector (2026-10-07)
 | what | evidence | status |
 |---|---|---|
@@ -383,6 +379,21 @@ Add a row when a task ends. Never rewrite a `VERIFIED` row into `RECORDED` to hi
 | `--status` is now the one-pass liveness check the DEFECT-15 lift asked for | prints every service with pid, plus `N/M up` and the supervision gap — this is what answers *"is anything scheduled at all?"* | VERIFIED 2026-10-07 |
 | `MASTER_MAP` issue 6 corrected **in the generator** | edited `/root/master_map.sh` line 178, not `MASTER_MAP.md` — the page is rewritten every 30min by `map_storage_loop`, so editing the output would have silently reverted | VERIFIED 2026-10-07 |
 | Live confirmation that `devlab_init.sh` revives **relay too** (not just the mapper) | relay died ~23:31:30 and returned as pid 27649 with no watchdog log entry — the 23:31:35 `devlab_watch` pass ran `devlab_init.sh`, whose `relay loop` block restarted it. `relay.log` shows no gap past 30s | VERIFIED 2026-10-07 |
+
+### `npx skills add firebase/agent-skills` unblocked and run (2026-10-07/08)
+| what | evidence | status |
+|---|---|---|
+| Unblocked `node` | `libcares2` genuinely was not installed (`rpm -q libcares2` → not installed) although its RPM sat in `/var/cache/zypp/packages/repo-oss/aarch64/`. `zypper --non-interactive --no-refresh in libcares2` (RC=0, 125 KiB, offline) → `node --version` = **v24.18.1** | VERIFIED 2026-10-07 |
+| Unblocked `npm`/`npx` — **a second, entirely separate missing package** | after `node` was fixed, `npx` still failed with `/usr/bin/npx-default: No such file or directory`. `/usr/bin/{npm,npx}` are **67 KB libalternatives wrappers** owned by `nodejs-common` that dispatch to `npm-default`/`npx-default` (confirmed via `strings`: `-default`, `libalts_exec_default`); `rpm -q npm nodejs` → **both not installed**, while `node` runs off the real `/usr/bin/node24` (56 MB). Installing `npm-default` pulled `npm24` + `nodejs-default` → **npm/npx 11.16.0** | VERIFIED 2026-10-07 |
+| **Correction to my own earlier diagnosis** | the previous note said *"Fix = `zypper in libcares2`"*. That was **necessary but not sufficient**: libcares only unblocks `node`, and `npx` was broken by a different cause. **Two bugs, one symptom** — trusting the first fix would have left `npx` still dead | VERIFIED 2026-10-07 |
+| Installed the 13 Firebase skills | `npx skills add firebase/agent-skills -y --json` → RC=0; **13/13** dirs in `/root/.agents/skills/`, every one with `SKILL.md`, **copy** mode (real files, not symlinks); `skills list` reports all 13 as *Project Skills → Agents: OpenCode* | VERIFIED 2026-10-08 |
+| Only **1 of 13** was registered with the `skill` loader at first | `skill(firebase-basics)` and `skill(firebase-hosting-basics)` both errored `Unable to load skill`, while `extension-to-functions-codebase` loaded fine from the same `/root/.agents/skills/` base dir. The remaining 12 surfaced later via `system-update`; `SKILL.md` files were read directly in the interim | VERIFIED 2026-10-08 |
+| Integrity + security recorded | `/root/skills-lock.json` — 13 entries with `source`, `skillPath`, `computedHash` each; every skill `gen: safe`, `socket: 0 alerts`, `snyk: low` | VERIFIED 2026-10-08 |
+| `firebase-tools` installed for the Hosting work | `npm install -g firebase-tools` (RC=0, 671 packages) → `/usr/local/bin/firebase` **15.32.1**; `npx -y firebase-tools@latest login:list` → **`No authorized accounts`**, `projects:list` → **`Failed to authenticate`**. No `firebase-tools.json`, no gcloud ADC, no service account, no `FIREBASE_*` env anywhere locally | VERIFIED 2026-10-08 |
+| Scope note: skills landed in a **different dir** from the 25 Android ones | project-scope at `/root/.agents/skills/` (13) vs global `/root/.config/opencode/skills/` (25). `INTEGRATED.md` §1 documents both: **38 in two locations** | VERIFIED 2026-10-08 |
+| Local search for the target project `coffee-spark-ai-barista-8d8b9` | exhaustive negative: **0 matches** in `/root`; no barista/coffee/spark codebase (only false positives: pygments `coffee.py`, `cybercafe.fnt`, coffeescript mime). Sole Firebase artifact found = `/root/UpgradeAll/app/google-services.json` → belongs to a **different** project, `upgradeall-zero` / `net.xzos.upgradeall` | VERIFIED 2026-10-08 |
+| `firebase` org repo survey (103 repos) | only **one** mentions Hosting — `apphosting-adapters`, an experimental CLI addon, **not** a deployable app. No official Hosting app template exists. Web candidates: `quickstart-js` (5368★), `codelab-friendlychat-web` (1859★), `friendlyeats-web` (597★), `snippets-web` (802★) | VERIFIED 2026-10-08 |
+| **Hosting deploy / app registration / `firebase use` NOT DONE — blocked** | authentication is the single hard gate; nothing can deploy, register an app, or fetch config without it. Left as an open ask, **not** claimed as done | RECORDED — BLOCKED 2026-10-08 |
 
 ### Android Skills Issues Fixed (2026-10-07)
 | what | evidence | status |
