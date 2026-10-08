@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-08T00:36:04+0000 | host=aarch64 openSUSE Tumbleweed | root=87G/224G (39%)
+Updated: 2026-10-08T00:53:01+0000 | host=aarch64 openSUSE Tumbleweed | root=87G/224G (39%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -27,8 +27,8 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | map_mega.py | `/root/map_mega.py` | 2026-09-30 20:26:22 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
 | savepoint.sh | `/root/savepoint.sh` | 2026-10-06 16:27:01 |
-| github_sync.sh | `/root/github_sync.sh` | 2026-10-08 00:35:11 |
-| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-08 00:35:56 |
+| github_sync.sh | `/root/github_sync.sh` | 2026-10-08 00:52:40 |
+| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-08 00:52:43 |
 | master_map.sh | `/root/master_map.sh` | 2026-10-07 23:32:08 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-10-07 23:37:45 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-10-06 16:27:00 |
@@ -36,7 +36,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 101527552 bytes |
+| storage_map.db | `/root/storage_map.db` | 101978112 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -48,10 +48,10 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | disks | 432 |
 | files | 16049 |
 | sessions | 48 |
-| mega_files | 1541458 |
+| mega_files | 1548849 |
 
 - last local scan: 262 @ 2026-10-08T00:35:44+00:00
-- last mega scan: 261 @ 2026-10-08T00:30:51+00:00
+- last mega scan: 262 @ 2026-10-08T00:36:18+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -65,7 +65,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 882, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 889, pending: INCONCLUSIVE (probe killed 3x - do not read as absent) uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/, sessions/, audit.jsonl
 - tags: savepoint-20261008_002836 savepoint-20261008_003018 snap-20260930_203248-clean
 
