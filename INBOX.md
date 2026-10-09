@@ -3417,3 +3417,125 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
   Copilot auth. That is a **different** provider failure — do not merge it with this 403.
 - The pasted catalog is the payload of the probe, not data to store or re-verify.
 - Nothing was falsified or corrected inside this session; no dead ends of its own.
+## 2026-10-09T07:45:45Z — relayed from model-probe (ses_ee57f47d2ffeIjza4yDe1yPhGB)
+
+### Context for a fresh context
+
+- Not a work session: one row of the 2026-10-08 `/root/model_probe.sh` sweep, which tags every
+  run `--title "model-probe"` (`/root/model_probe.sh:96`); the caller's two sibling ids are the
+  same sweep, and the open question was catalog vs entitlement. Reproduce via python3
+  `sqlite3` (`mode=ro`) on `/root/.local/share/opencode/opencode.db`, tables `session_v2` +
+  `session_message` - no `sqlite3` CLI here. Recorded in `wiki/MODEL-400.md`.
+
+### What was asked for
+
+- Mechanical probe: reply with exactly `PROBE-OK-7Q2`. Model tested
+  `github-copilot/mai-code-1-flash-picker` (`session_v2.model`).
+
+### What landed
+
+- **Nothing.** `finish=error`, `content=[]`, `cost=0.0`, all token counters 0, no `part` rows,
+  `idle_outcome=failed`; no files, commits or tags.
+- Verified in `session_message.data`: `provider.invalid-request` HTTP 400 - `checking third-party
+  user token: bad request: Personal Access Tokens are not supported for this endpoint`. An auth
+  rejection, not a capability result: the model was never exercised.
+- Sweep tally (78 sessions, 07:44:36Z-08:33:09Z): **12 succeeded, 66 failed**, every success an
+  `opencode/*` model. github-copilot 38/38 failed (0 usable, identical PAT error); gitlab 26
+  failed (403); opencode 12 ok + 2 failed (`exo-free` 429, `ling-3.0-flash-fin-free` 400).
+
+### Open threads
+
+- `dev-lab-memory/models.json` is stale: 11 rows, all `provider=opencode`, `probed_at
+  2026-10-08T07:45:55Z`, missing the 07:48Z-08:33Z tail. MODEL-400.md:65-68 says "full 135-model
+  sweep not run" on that basis; the DB shows it ran. Not fixed here.
+- MODEL-400.md:56 lists `nvidia/z-ai/glm-5.3` usable, but no `nvidia` session is in the sweep, and
+  MODEL-400.md:12 says "17 x github-copilot" where catalog and DB show **38**. Both not
+  determinable - do not restate them as verified by this sweep.
+
+### Do not repeat
+
+- Do not re-probe `github-copilot/*` one by one: the 400 PAT rejection is identical across all 38
+  and only the credential changes it (MODEL-400.md:121, "do not chase Copilot").
+- Do not read a failed probe as a bad model: `idle_outcome=failed` + `content=[]` + `cost=0` = not
+  exercised. Do not treat `models.json` as the sweep result or re-run `model_probe.sh`; the DB holds it.
+## 2026-10-08T07:53:21Z — relayed from model-probe (ses_ee57f5c40ffe4NQgZUX2WxwsAE)
+
+### Context for a fresh context
+- One of three identical model probes fired from `/root` within the same second on 2026-10-08:
+  `ses_ee57f86a5ffeBmn1W52nQm3pIF` (kimi-k2.7-code) and `ses_ee57f71f5ffeLiqApf4F9oa1pt` (kimi-k3).
+  None of the three read or wrote lab state.
+- Verified read of `session_v2` for `ses_ee57f5c40ffe4NQgZUX2WxwsAE`: title `model-probe`,
+  directory `/root`, model `github-copilot/mai-code-1.1-flash`, `idle_outcome=failed`,
+  1 user + 1 assistant + 1 idle message.
+
+### What was asked for
+- A liveness check on one model: reply with exactly `PROBE-OK-7Q2`.
+- The same user turn also carried a 5.3 KB provider/model listing (github-copilot, gitlab,
+  nvidia, opencode rows, all marked `listed`) as context. It was not an instruction to act on.
+
+### What landed
+- Nothing. The assistant row is `content: []`, `finish: error`, agent `build`.
+- Error stored verbatim in the DB: `provider.invalid-request`, HTTP 400, body
+  `checking third-party user token: bad request: Personal Access Tokens are not supported
+  for this endpoint`.
+- Both sibling probe sessions recorded the identical 400, so all three github-copilot probes
+  failed the same way. `session_v2.cost=0.0`, all token counters 0.
+- No files written, no scripts changed, no commits or tags. Nothing under `/root` was touched.
+
+### Open threads
+- Why the github-copilot credential presented as a PAT against an endpoint that rejects PATs
+  is **not determinable** from this session: the error body names the mismatch, not the
+  configured auth path.
+- Whether any github-copilot model is reachable from this lab is untested — these three runs
+  only ever observed "listed" in a catalog, never a completed reply.
+- No memory doc was updated. Whether `mai-code-1.1-flash` should be added to the
+  which-models-work record (`dev-lab-memory/wiki/MODEL-400.md`) is left undecided here.
+
+### Do not repeat
+- Do not re-probe github-copilot by cloning these sessions. The PAT/endpoint mismatch is a
+  config fault, not a per-model one: three different models, one identical 400, one second.
+- Do not read the pasted `listed` table as availability. Catalog listing is not entitlement
+  (see MODEL-400.md); here that distinction is demonstrated rather than assumed.
+- Nothing was falsified or corrected inside the session — the model never answered, so there
+  is no dead end beyond the failure itself.
+
+## 2026-10-08T07:53:16Z — relayed from model-probe (ses_ee57f71f5ffeLiqApf4F9oa1pt)
+
+### Context for a fresh context
+- One of four identical model probes fired from directory `/root` on 2026-10-08, 07:53:05Z–07:53:21Z
+  (`session_v2.time_updated`): `ses_ee57f9a4dffeqmjrKRmIphKyI0` (grok-4.7),
+  `ses_ee57f86a5ffeBmn1W52nQm3pIF` (kimi-k2.7-code), this session `ses_ee57f71f5ffeLiqApf4F9oa1pt`
+  (kimi-k3), `ses_ee57f5c40ffe4NQgZUX2WxwsAE` (mai-code-1.1-flash). All provider `github-copilot`,
+  all `idle_outcome=failed`. None read or wrote lab state.
+- A sibling relay for the mai-code-1.1-flash probe is already in `dev-lab-memory/INBOX.md`; this
+  entry covers the kimi-k3 run only.
+
+### What was asked for
+- A liveness check on one model: user text was `"Reply with exactly: PROBE-OK-7Q2"`.
+- The same user turn carried a ~5.3 KB provider/model listing (github-copilot, gitlab, nvidia
+  and opencode rows, every line marked `listed`) as context, not as an instruction to act on.
+
+### What landed
+- Nothing. The assistant row is `content: []`, `finish: error`, agent `build`, variant `default`,
+  model `github-copilot/kimi-k3`.
+- Error stored verbatim: `provider.invalid-request`, HTTP 400, body
+  `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- `session_v2.cost=0.0`, all token counters 0, message count 1 user + 1 assistant + 1 idle.
+- No files, scripts, commits or tags; nothing under `/root` was touched.
+
+### Open threads
+- Why the github-copilot credential presented as a PAT against an endpoint that rejects PATs is
+  **not determinable** from the session row: the error body names the mismatch, not the auth path.
+- Whether any github-copilot model is reachable from this lab is still untested — these runs only
+  ever observed `listed` in a catalog, never a completed reply.
+- No memory doc was updated. `dev-lab-memory/wiki/MODEL-400.md:121` already says "Do not chase
+  Copilot", so recording kimi-k3 there is undecided rather than outstanding.
+
+### Do not repeat
+- Do not re-probe by cloning these sessions one model at a time: four different models returned the
+  identical 400, so the fault is the credential/endpoint pairing, not the model.
+- Correction to the sibling INBOX entry: the probes were **not** "within the same second" — the DB
+  spread across the four is ~16 s.
+- Do not read a pasted `listed` table as availability; here the gap is demonstrated, not assumed.
+- Nothing was falsified or corrected in-session — the model never answered, so the only dead end
+  is the failure itself.
