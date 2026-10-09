@@ -4111,3 +4111,166 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 ### Do not repeat
 - Do not re-probe `github-copilot/*` expecting a different answer: three different models, one identical 400, already recorded in MODEL-400.md.
 - Do not treat catalog `status: listed` as working — that is precisely the failure mode this session reproduced.
+
+## 2026-10-09T08:37:25Z — relayed from model-probe (ses_ee5814484ffehLvpNO619kZyzP)
+
+### Context for a fresh context
+- Single-turn child of the `/root/model_probe.sh` model sweep, run in `/root`, agent `build`,
+  opencode 2.0.22. Probe identity is confirmed, not inferred: `/root/model_probe.sh:47` holds the
+  exact canary `Reply with exactly: PROBE-OK-7Q2`, and `:96` passes `--title "model-probe"`.
+- Lab position already on record: `dev-lab-memory/wiki/MODEL-400.md` (2026-10-08) lists
+  17 × `github-copilot/*` as `active` in the catalog but `HTTP 400` when called (:12), and
+  concludes "Do not chase Copilot" (:121). This session re-confirms that and pins the exact body.
+- Same-DB cluster, 2-6 s earlier, same canary, same provider: `ses_ee581729dffeD34W0FfEDmkTHk`
+  (gemini-3.8-flash) and `ses_ee581b6c2ffe0RRROsPaggxDrp` (gemini-3.7-flash) — both `failed`.
+
+### What was asked for
+- Probe canary plus a pasted 136-line inventory: every catalog model with `listed` status and a third
+  column (`-` for the nvidia block, empty for opencode/gitlab). Liveness question only: does it answer.
+
+### What landed
+- Nothing. Model `github-copilot/gpt-5.3-codex`, `finish: error`, `content: []`,
+  `idle_outcome: failed`, 0 tokens, cost 0. Request 2026-10-08T07:51:15.756Z, failed ~5.9 s later.
+- Exact error (`session_message` rowid 17579): `provider.invalid-request`, HTTP 400, body
+  `checking third-party user token: bad request: Personal Access Tokens are not supported for
+  this endpoint`.
+- No files written, no scripts changed, no commits or tags. This is the expected negative result
+  for probing a known-dead provider, and it matches MODEL-400.md:12.
+
+### Open threads
+- MODEL-400.md attributes the Copilot 400 to "no Copilot auth" (:12) / "without a Copilot
+  subscription or another provider key" (:121). The body is more specific: the provider *is*
+  authenticated, with a PAT the endpoint refuses — which makes the doc's remedy wrong, since a PAT
+  and a Copilot subscription are not interchangeable. Not edited; memory docs are out of relay scope.
+- Of the 78 sessions titled `model-probe` in the DB, 66 ended `failed`, 12 `succeeded`. Which
+  providers those 12 were, and whether this failure reached
+  `/root/dev-lab-memory/models.json`, is not determinable from this session's data.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` expecting a different answer: three sibling probes in this
+  cluster returned the identical 400 body within seconds of each other.
+- Do not treat `listed` / `status: active` as entitlement — all 136 inventory rows said `listed`
+  and the endpoint still refused.
+- Nothing was falsified or corrected in-session, so there is no dead-end trail to preserve.
+## 2026-10-09T08:35:05Z — relayed from Potential hack targeting concern (ses_ee0353b48ffeNhY7lFRIbg2NkS)
+
+### Context for a fresh context
+- Security worry in the dev-lab proot (Samsung SM-S721B host, aarch64 openSUSE Tumbleweed
+  proot). Agent `build`, model `nvidia/nemotron-3-ultra-550b-a55b` (thinking), 3 user turns,
+  6 assistant rows, 2 idle; window 08:32:25Z -> 08:35:05Z.
+- Nothing in the lab was read or written before this session; all state below comes from the
+  two `suse-linux` MCP calls that succeeded.
+
+### What was asked for
+- T1: "i think im being targeted for a hack" — compromise check of the environment.
+- T2: a named person ("BAAGE siri", `@BAAGEsiri`, unknown to the user) is logged into the
+  YouTube app on the Android device.
+- T3: clarified it is Android-side, not proot, and asked if it relates to a memory sync.
+  Intent shifted from "audit my proot" to "secure a Google/YouTube account showing an
+  unknown session".
+
+### What landed
+- No files, scripts, commits or tags. `/root/.profile` token rotation was *advised*, never
+  read or performed.
+- `get_system_info` / `run_system_health_check` / `analyze_storage`: kernel
+  `6.17.0-PRoot-Distro`, aarch64, hostname `localhost`, uptime 2 min, 7224 MB RAM / ~1395 MB
+  free, 225G disk 42% used, `failed_count: 0`, `total_issues: 0`, 0 updates, 0 orphans,
+  2/7 repos reachable and healthy. Package DBs `needs_sync: true` (56.6 h old) — staleness,
+  not compromise.
+- Final message was guidance only (sign out devices, 2-step verification, device-admin and
+  "install unknown apps" checks, Knox trip counter, USB-debugging toggle, factory reset as
+  the only sure clean), then an offer to audit `/root/.profile` + the git mirrors the user
+  never answered. Ended `idle`/`succeeded`; one earlier step is `interrupted`.
+
+### Open threads
+- Whether the unknown YouTube session is real or touches the lab: not determinable. No ADB
+  evidence (no `dumpsys account`, Play Protect scan or Knox counter reading).
+- No evidence either way about a hack; the health check covers package/disk/repo state
+  only, not processes, listeners, `.profile` or the mirrors.
+- The "related to memory sync" question was never answered on the record.
+- Suggested but never run: `/root/leak_scan.sh` and a recent-commit check on both mirrors.
+
+### Do not repeat
+- The first three assistant steps were tool-call failures, not findings: `shell` rejected
+  as an unknown tool inside `execute`, a bare `search` call rejected, `await import('fs')` /
+  `child_process` -> `SyntaxError: ImportExpression is not supported`. That runtime only
+  allows `tools["namespace"].tool(...)`, no fs or process access; use `shell` outside
+  `execute` or a standalone script.
+- Repeated `run_system_health_check` calls returned identical numbers, not extra evidence.
+- "The proot looks clean" came from a package-manager health check, not a compromise audit
+  — INCONCLUSIVE for the user's actual question.
+## 2026-10-09T08:35:05Z — relayed from Potential hack targeting concern (ses_ee0353b48ffeNhY7lFRIbg2NkS)
+
+### Context for a fresh context
+- Security worry in the dev-lab proot (Samsung SM-S721B host, aarch64 openSUSE Tumbleweed proot). Agent `build`, model `nvidia/nemotron-3-ultra-550b-a55b` (thinking), 3 user turns, 6 assistant rows, 2 idle; window 08:32:25Z -> 08:35:05Z.
+- Nothing in the lab was read or written before this session; all state below comes from the two `suse-linux` MCP calls that succeeded.
+
+### What was asked for
+- T1: "i think im being targeted for a hack" — compromise check of the environment.
+- T2: a named person ("BAAGE siri", `@BAAGEsiri`, unknown to the user) is logged into the YouTube app on the Android device.
+- T3: clarified it is Android-side, not proot, and asked if it relates to a memory sync. Intent shifted from "audit my proot" to "secure a Google/YouTube account showing an unknown session".
+
+### What landed
+- No files, scripts, commits or tags. `/root/.profile` token rotation was *advised*, never read or performed.
+- `get_system_info` / `run_system_health_check` / `analyze_storage`: kernel `6.17.0-PRoot-Distro`, aarch64, hostname `localhost`, uptime 2 min, 7224 MB RAM / ~1395 MB free, 225G disk 42% used, `failed_count: 0`, `total_issues: 0`, 0 updates, 0 orphans, 2/7 repos reachable and healthy. Package DBs `needs_sync: true` (56.6 h old) — staleness, not compromise.
+- Final message was guidance only (sign out devices, 2-step verification, device-admin and "install unknown apps" checks, Knox trip counter, USB-debugging toggle, factory reset as the only sure clean), then an offer to audit `/root/.profile` + the git mirrors the user never answered. Ended `idle`/`succeeded`; one earlier step is `interrupted`.
+
+### Open threads
+- Whether the unknown YouTube session is real or touches the lab: not determinable. No ADB evidence (no `dumpsys account`, Play Protect scan or Knox counter reading).
+- No evidence either way about a hack; the health check covers package/disk/repo state only, not processes, listeners, `.profile` or the mirrors.
+- The "related to memory sync" question was never answered on the record. Suggested but never run: `/root/leak_scan.sh` and a recent-commit check on both mirrors.
+
+### Do not repeat
+- The first three assistant steps were tool-call failures, not findings: `shell` rejected as an unknown tool inside `execute`, a bare `search` call rejected, `await import('fs')` / `child_process` -> `SyntaxError: ImportExpression is not supported`. That runtime only allows `tools["namespace"].tool(...)`, no fs or process access; use `shell` outside `execute` or a standalone script.
+- Repeated `run_system_health_check` calls returned identical numbers, not extra evidence.
+- "The proot looks clean" came from a package-manager health check, not a compromise audit — INCONCLUSIVE for the user's actual question.
+## 2026-10-08T07:51:10Z — relayed from model-probe (ses_ee581729dffeD34W0FfEDmkTHk)
+
+### Context for a fresh context
+- Machine-generated child session of `/root/model_probe.sh` (slug `calm-wolf`, directory `/root`, opencode 2.0.22). Not a human conversation: 1 user turn, 1 assistant row, ~2 s apart.
+- Fired at 07:51:06Z, ~2 min after the last log line `probing 135 model(s)` (07:48:54Z) in `/tmp/model_probe.log`.
+- Prompt was `PROBE_PROMPT` (`/root/model_probe.sh:47`) with the `opencode models` catalog dump appended as context (5353 chars).
+
+### What was asked for
+- Not a human request. `model_probe.sh` asks every discovered model to reply exactly `PROBE-OK-7Q2` (`/root/model_probe.sh:88-114`) so the verdict comes from a live round trip instead of the catalog.
+
+### What landed
+- Nothing. The call failed before any generation: `session_v2.idle_outcome='failed'`, cost 0.0, all four token counters 0, assistant `content: []`, `finish: error`.
+- Model under test `github-copilot/gemini-3.8-flash`; error `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`. Auth-layer rejection, not model quality.
+- Same failure, identical body, in sibling probes `ses_ee581b6c2ffe0RRROsPaggxDrp` (gemini-3.7-flash) and `ses_ee581eb21ffeP0oClulPyG5a8H` (gemini-3.6-flash): github-copilot is dead provider-wide, matching DEFECT-23 in the script header.
+- This verdict was NOT recorded anywhere. `/root/dev-lab-memory/models.json` is still `probed_at 2026-10-08T07:45:55Z`, 11 opencode-provider entries only (9 usable; unusable: `opencode/exo-free` rate-limited, `opencode/ling-3.0-flash-fin-free` upstream endpoint unavailable).
+- No files written, no commits, no tags by this session.
+
+### Open threads
+- The 07:48:54Z full sweep never finished: no `probe complete` line after it and `models.json` was never rewritten. `pgrep -f "model_[p]robe.sh"` returns nothing now, so the parent died mid-sweep; cause not determinable (signal-36 kill, manual stop, or exhausted provider).
+- Per the never-bluff rule that run is INCONCLUSIVE, not "0 usable". Re-running costs 135 live calls; `--providers github-copilot,gitlab` would re-confirm the auth failures far cheaper.
+- Whether `opencode/exo-free` and `opencode/ling-3.0-flash-fin-free` now answer is unverified — both failures were transient upstream errors, not auth.
+
+### Do not repeat
+- `gemini-3.8-flash` is not special; do not re-probe github-copilot gemini variants one at a time. Every copilot probe returns the identical PAT 400.
+- Do not read a 0-token / `content: []` / `idle_outcome='failed'` row as a model that "answered nothing" — there was no response at all, and the verdict must be `unusable` with the raw 400 body preserved.
+- `models.json` holds only the opencode-provider inventory; do not quote it as the full catalog picture.
+
+## 2026-10-09T08:42Z — relayed from model-probe (ses_ee581729dffeD34W0FfEDmkTHk)
+
+**Context for a fresh context**
+- Not a hand-driven task: this is one row of the automated `/root/model_probe.sh` sweep run 2026-10-08 07:44–08:33Z (78 `model-probe` sessions in `session_v2`). Goal: prove catalog-listed models actually answer.
+- Lab state then: 2113 failed model calls already burned by the relay loop inheriting a moving CLI default (`dev-lab-memory/wiki/MODEL-400.md` lines 23–38).
+- Source read read-only: `/root/.local/share/opencode/opencode.db` via python `sqlite3` uri `mode=ro`; live tables `session_v2`, `session_message`, `part`.
+
+**What was asked for**
+- One-shot probe of `github-copilot/gemini-3.8-flash`: prompt `Reply with exactly: PROBE-OK-7Q2`, plus a pasted 5353-char `opencode models` dump in which every model is `listed`.
+
+**What landed**
+- Nothing. `part` count = 0 for this id; assistant row has `content: []`, `finish: error`, `tokens_input=0`, `tokens_output=0`, `cost=0.0`, `idle_outcome=failed`. No files written, no commits, no tool calls.
+- Verified failure: `error.type=provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- Verified pattern: all 38 `github-copilot/*` probes in that window returned the identical 400; 12 `opencode/*-free` probes in the same window returned OK. Already captured in `wiki/MODEL-400.md` line 12, written 2026-10-08 08:15.
+
+**Open threads**
+- Whether `relay_watch.sh` now pins `--model` after this sweep: not determinable from this session.
+- Why Copilot auth fails (400 says PATs are rejected for that endpoint — implies a missing OAuth login) was not investigated here.
+- `opencode/exo-free` (provider.quota) and `gitlab/*` (provider.unknown) failures in the same sweep are noted in MODEL-400.md; root causes not established.
+
+**Do not repeat**
+- Re-probing `github-copilot/*` model-by-model: 38 identical 400s already. Filter at provider level (`/root/model_probe.sh --providers X,Y`).
+- Do not treat `opencode models` `listed`/`active` as "works" — that gap is the entire reason MODEL-400.md exists.
