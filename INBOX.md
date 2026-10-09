@@ -5023,3 +5023,70 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - The 135 `listed` rows in the user turn are model inventory, not entitlement or a work order. The `-` in the nvidia variant column is catalog formatting, not a probe failure.
 - Do not re-run the full sweep on a timer next to the relay loop (cost note in `/root/model_probe.sh`, `MODEL-400.md:65-68`); use `--providers` or `--quick`.
 - Sibling relays of this same batch already carry the sweep-level narrative; this entry only adds the `claude-haiku-4.5` datapoint.
+## 2026-10-09T09:17:26Z — relayed from model-probe (ses_ee5832e1effe9PJaXtv6c7rPqO)
+
+### Context for a fresh context
+- A single-shot probe child, not a work session: `/root/model_probe.sh` `probe_one()` (lines 90-96)
+  runs `opencode run --standalone --auto --model "$model" --title "model-probe" "$PROBE_PROMPT"`,
+  with `PROBE_PROMPT="Reply with exactly: PROBE-OK-7Q2"` (line 47); `usable` = grep stdout (line 100).
+- The lab already answered this class: `dev-lab-memory/wiki/MODEL-400.md` line 12 records
+  17 x `github-copilot/*` as `HTTP 400 - no Copilot auth in this lab`; this re-tests a dead provider.
+- Verified read of `opencode.db` (`mode=ro`): title `model-probe`, dir `/root`, opencode 2.0.22;
+  3 `session_message` rows (user, assistant `finish: error`, idle `failed`); zero `part` rows, so
+  there is no tool-call trail and no outcome beyond the error string.
+
+### What was asked for
+- A liveness probe, nothing more. User text: `"Reply with exactly: PROBE-OK-7Q2"` plus a pasted
+  catalog dump (github-copilot, gitlab/duo-chat, ~60 `nvidia/*`, 11 `opencode/*-free`, all `listed`).
+  Intent: turn a catalog entry into a measurement - prove entitlement with one live call.
+
+### What landed
+- Nothing. No file written, no script changed, no commit, no tag. Zero tool calls.
+- Call failed in 1.14 s: 2026-10-08T07:49:11.507Z -> 07:49:12.643Z. Agent `build`,
+  model `github-copilot/claude-haiku-5.5`, variant `default`.
+- Error verbatim from `session_message.data.error`: type `provider.invalid-request`, status `400`,
+  body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- Same sweep, same second, same 400 body: `ses_ee5833eadffeWe45EDu3cgechf`
+  (`github-copilot/claude-haiku-4.5`, idle 07:49:06Z) and `ses_ee5835196ffevrIs3dLt4Qtf4Q`
+  (`github-copilot/claude-fable-5`, idle 07:49:01Z) both `failed`. Three model IDs, one failure.
+
+### Open threads
+- Why `github-copilot` resolves to a PAT path the endpoint rejects: not determinable from the data.
+- How the parent sweep scored this run (`usable` vs expected-fail): not determinable - no
+  parent-session rows read; the verdict lands in the probe's own log files.
+- Results for the `gitlab/*`, `nvidia/*` and `opencode/*-free` models in that sweep: not determinable.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*`. RECORDED dead in `wiki/MODEL-400.md`; five probes across two
+  sessions now return one identical 400 - marginal signal is zero.
+- Do not read this as a Copilot outage or a per-model defect: byte-identical body across three
+  model IDs. It is one provider/auth path.
+- Do not infer entitlement from a catalog listing (`listed`/`active` = exists, not works; same
+  lesson as DEFECT-17/19/21 in PLAYBOOK). `model-probe` sessions are handoff noise.
+
+## 2026-10-09T09:20Z — relayed from model-probe (ses_ee5835196ffevrIs3dLt4Qtf4Q)
+
+### Context for a fresh context
+- This was not a human work session. It is one child of a `/root/model_probe.sh` run (DEFECT-23): the probe prompt is literal at `/root/model_probe.sh:47` and each model is spawned by `opencode run --standalone --auto --model <id> --title "model-probe"` (`/root/model_probe.sh:96`). 1 user turn, 3 rows in `session_message`.
+- Model under probe: `github-copilot/claude-fable-5` (`session_v2.model`), opencode 2.0.22, directory `/root`.
+- Owner docs for this topic: `/root/dev-lab-memory/wiki/MODEL-400.md` (catalog ≠ entitlement) and the committed inventory `/root/dev-lab-memory/models.json`.
+
+### What was asked for
+- Only: "Reply with exactly: PROBE-OK-7Q2" — a liveness round trip that cannot be faked without reaching the provider. No task, no files.
+
+### What landed
+- Nothing from the model. Assistant row shows `finish=error`, `provider.invalid-request`, HTTP 400: "checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint"; `session_v2.idle_outcome=failed`, cost and all token counters 0.
+- Evidence path: `select data from session_message where session_id='ses_ee5835196ffevrIs3dLt4Qtf4Q'` → assistant row.
+- New datapoint beyond `MODEL-400.md:12` (which records Copilot as "no Copilot auth"): the failure is specifically a **PAT** being rejected by that endpoint, not merely absence of a Copilot subscription.
+- Not landed — the parent 135-model sweep. `/tmp/model_probe.log` ends at `2026-10-08T07:48:54Z probing 135 model(s)` with no `probe complete` line; `models.json` `probed_at` is still `2026-10-08T07:45:55Z` (11 opencode models, 9 usable). No `model_probe` process was alive at relay time (`pgrep -af model_probe`, 2026-10-09T09:20Z).
+
+### Open threads
+- The 135-model run that began 2026-10-08T07:48:54Z has **no recorded outcome** — INCONCLUSIVE, not "failed" and not "finished". Re-run if a full inventory is wanted.
+- `models.json` still holds only the opencode-provider sweep; Copilot/GitLab/NVIDIA verdicts are absent, so the committed inventory under-reports the catalog. `claude-fable-5` is the only Copilot datapoint from this session; the rest of that catalog is **not determinable** here.
+- `MODEL-400.md:12` wording ("no Copilot auth") may deserve a PAT-specific note; deliberately not edited — this relay writes one file only.
+- Which credential opencode actually presents to `github-copilot`: not determinable from the session row.
+
+### Do not repeat
+- Do not read the `opencode models` listing pasted into the user turn as evidence anything works. Its format matches `discover_models()` output in `model_probe.sh`; its provenance inside the message is not determinable, and `MODEL-400.md:121-122` already rules the catalog out as evidence.
+- Do not hand-edit `models.json` or `MODEL-400.md` from a probe child — the probe script owns those writes, and only on a completed run.
+- Re-probing Copilot models one by one is already recorded as a dead end (`MODEL-400.md:100-101`, HTTP 400 for `claude-opus-5.5`). This session reproduced it on `claude-fable-5`; do not spend more turns rediscovering it.
