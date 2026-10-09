@@ -2844,3 +2844,42 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not re-probe `gitlab/duo-chat-*`: listed `active`, answers 403. Catalog ≠ entitlement.
 - Do not read the copilot failures as a fresh outage — 37 in the same sweep, no Copilot auth in this lab.
 - The 12 probe sessions that did succeed were all `opencode/*`, all before 07:48:27Z (two 11-model filtered runs). Do not attribute them to this session.
+
+## 2026-10-08T08:14:43Z — relayed from model-probe (ses_ee56bc9c0ffehQ60avsCVJjMIn)
+
+### Context for a fresh context
+- Machine-read probe row, not interactive work. `select title,time_created from session_v2 where
+  id='ses_ee56bc9c0ffehQ60avsCVJjMIn'` → title `model-probe`, created 2026-10-08T08:14:43.609Z.
+  Rows: 1 user, 1 assistant, 1 system, 1 idle — no follow-up turns.
+- Same probe cluster as `ses_ee56d25fbffeDFLyt43FaTuoER` and `ses_ee56e89f3ffefkTSVqEQ1DKR5J`
+  (both `model-probe`, 1 turn each). Lab state that day is in `dev-lab-memory/wiki/MODEL-400.md`;
+  this session is one data point for it and does not amend it.
+
+### What was asked for
+- A liveness probe of one model: user text was `Reply with exactly: PROBE-OK-7Q2` plus the
+  136-line `opencode models` catalog (137 lines), the standard shape used by `/root/model_probe.sh`.
+- Intent: prove the selected endpoint answers. No lab task was in scope.
+
+### What landed
+- **Nothing landed — the probe failed.** Assistant row `msg_11a943a90001ycecRtUpqUp53n`:
+  `finish: error`, `error.type: provider.unknown`, agent `build`, model
+  `gitlab/duo-chat-gpt-5-codex` (variant `default`), empty `content` array.
+- Error: `Access denied to GitLab AI features (https://gitlab.com)` … `Original error:
+  403 Forbidden`. Idle row `msg_11a959821001AX2wBbnrGkezag` records `outcome: failed`.
+- No reply string, so `PROBE-OK-7Q2` was never echoed. No files, scripts, commits or tags; no
+  path under `/root` touched.
+- Matches the existing MODEL-400.md row "12 × `gitlab/duo-chat-*` → `Access denied to GitLab AI
+  features`" — an independent second instance, not a new finding.
+
+### Open threads
+- Whether `gitlab/duo-chat-gpt-5-codex` ever answered here: not determinable; this is its only
+  recorded call. Sibling probes' outcomes: not determinable (not read).
+- Deliberately unchanged: MODEL-400.md and `models.json` gained no row from this session.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*` expecting a different answer — 12 members already recorded
+  as access-denied, confirmed again here.
+- Do not read the failure as a provider outage or a signal-36 kill: `provider.unknown` + HTTP 403
+  is an entitlement rejection from gitlab.com, not a freeze and not a network fault.
+- Do not treat "listed" in the appended catalog as usable — catalog ≠ entitlement, per MODEL-400.
+  Do not chase the 17 listed Copilot models either (no Copilot auth in this lab).
