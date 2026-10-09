@@ -55,7 +55,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 ## Data-call economics (measured 2026-10-09)
 - F-070 [S] **read locally, never re-derive.** local file read 0.37 ms · trivial adb `echo` 155 ms · `getprop` 176 ms · `pm list packages -3` 219 ms · `dumpsys package` 6.1 s + 12 MB write. One device call is ~500x a local read
 - F-071 [S] `/` is f2fs with `inline_data` + `inline_dentry` + lz4 — small files live in the inode, so the fast metadata tier already exists locally. No external tier needed
-- F-072 [V] the two external USB ntfs3 volumes were mounted **ro** on 2026-10-09 (since unmounted, `sdf` still attached) and `/mnt/media_rw/*` is Permission denied for uid 2000 → unusable as a tier (detail: wiki/METADATA-TIER.md)
+- F-072 [V] two USB disks attached: **80 GB spinning Seagate ST380215** (ntfs3, was mounted `ro`, since unmounted) and a **second SSD Android cannot read** — vold `sgdisk failed to scan disk:8,96`, `size=-1 volumeCount=0`, so it never mounts. Neither is usable as a tier: `ro`, Permission denied for uid 2000, invisible to the proot. **Its size/format are UNVERIFIED** (`dd /dev/block/sdg` denied). Detail: `wiki/USB-DRIVE.md`
 
 ## Load on demand
 - `MEMORY.md` — full history/rules/decisions (89 KB, 52 sections)
