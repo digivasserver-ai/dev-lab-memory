@@ -4427,3 +4427,155 @@ Do not repeat:
   documents.
 - The gap to the last successful probe is batch spacing, not a fix attempt; nothing was retried
   here.
+
+## 2026-10-08T07:50:03Z — relayed from model-probe (ses_ee582631dffe9E25Ms5rrVExTy)
+
+### Context for a fresh context
+- One-shot model probe in `/root` (directory `/root`, opencode 2.0.22, no lab state inspected and
+  no lab file touched).
+- Verified read: `select ... from session_v2 where id='ses_ee582631dffe9E25Ms5rrVExTy'` gives
+  title `model-probe`, model `github-copilot/claude-sonnet-5`, created 2026-10-08T07:50:03Z,
+  updated 07:50:06Z. `session_message` holds 1 user, 1 assistant, 1 idle (outcome `failed`).
+- Background: `/root/dev-lab-memory/wiki/MODEL-400.md` records that catalog listing is not
+  entitlement and that github-copilot models return HTTP 400 in this lab.
+
+### What was asked for
+- Single turn. User text was `"Reply with exactly: PROBE-OK-7Q2"` followed by a large pasted
+  provider/model table (github-copilot, gitlab, nvidia, opencode rows, every row `listed`).
+  Intent: confirm the model under test completes a trivial round trip.
+- Origin of the pasted table (model_probe.sh output vs. manual paste): not determinable from the
+  DB rows.
+
+### What landed
+- Nothing answered. Assistant row: agent `build`, model `github-copilot/claude-sonnet-5`
+  (variant `default`), `finish: error`, empty `content`, zero tool calls, cost 0.
+- Error verbatim: `provider.invalid-request`, HTTP 400, body
+  `checking third-party user token: bad request: Personal Access Tokens are not supported for
+  this endpoint`. Idle outcome `failed` at 07:50:09Z; wall time request→error ~1.8 s.
+- No files written, no scripts changed, no commits or tags. This relay file is the only artifact.
+- No sentinel string was ever produced, so this model's output is unmeasured.
+
+### Open threads
+- `github-copilot/claude-sonnet-5` is listed-but-uncallable here. Whether a non-PAT Copilot auth
+  path exists in this lab is not determinable from this session.
+- Sibling probes in the same batch (`ses_ee5829289ffeYMShbLJo0Hxe83`, `ses_ee582aa9fffeBaqup34BV4Dm0y`)
+  exist per the caller's listing; their outcomes were not read here.
+
+### Do not repeat
+- Do not retry this model expecting a different result: the failure is auth-shaped and arrives
+  before generation, so a retry reproduces the same 400.
+- Do not read `listed` in a pasted provider table as "works" — exactly the trap MODEL-400.md
+  documents.
+- The error is specific (PAT rejected on that endpoint), not a generic "no Copilot auth"; keep
+  the two claims distinct when updating MODEL-400.md.
+
+## 2026-10-09T08:52:30Z — relayed from model-probe (ses_ee5829289ffeYMShbLJo0Hxe83)
+
+### Context for a fresh context
+- One-shot model probe in `/root` (project `cd31f212…`, opencode 2.0.22). No lab state was
+  inspected and no lab file was touched by the session.
+- Verified read: `select title,directory,model,idle_outcome from session_v2 where
+  id='ses_ee5829289ffeYMShbLJo0Hxe83'` → title `model-probe`, directory `/root`, model
+  `github-copilot/claude-sonnet-5.5`, `idle_outcome` `failed`, all token counters 0, cost 0.
+- Sibling in the same batch already relayed as `ses_ee582631dffe9E25Ms5rrVExTy`
+  (INBOX.md, 2026-10-08T07:50:03Z) probed `github-copilot/claude-sonnet-5` and failed the same
+  way. `/root/dev-lab-memory/wiki/MODEL-400.md` already records catalog listing ≠ entitlement.
+
+### What was asked for
+- Single turn. User text was `"Reply with exactly: PROBE-OK-7Q2"` followed by a large pasted
+  provider/model table (github-copilot, gitlab, nvidia, opencode rows — every row `listed`).
+  Intent: confirm the model under test completes a trivial round trip.
+- Whether the table came from `/root/model_probe.sh` (present, 10867 bytes) or a manual paste:
+  not determinable from the DB rows.
+
+### What landed
+- Nothing answered. Assistant row: agent `build`, model `github-copilot/claude-sonnet-5.5`
+  (variant `default`), `finish: error`, `content: []`, zero tool calls.
+- Error verbatim: `provider.invalid-request`, HTTP 400, body `checking third-party user token:
+  bad request: Personal Access Tokens are not supported for this endpoint`. Idle outcome `failed`
+  at 2026-10-08T07:49:55Z; request→error ~1.9 s.
+- No files written, no scripts changed, no commits or tags. This relay file is the only artifact.
+- The sentinel `PROBE-OK-7Q2` was never produced, so this model's output is unmeasured.
+
+### Open threads
+- `github-copilot/claude-sonnet-5.5` is listed-but-uncallable here, matching the `-5` sibling.
+  Whether a non-PAT Copilot auth path exists in this lab is not determinable from this session.
+- The caller's listing also names `ses_ee582aa9fffeBaqup34BV4Dm0y` and
+  `ses_ee582bc0dffepQiDZx47iukmgE` in this batch; their outcomes were not read here.
+
+### Do not repeat
+- Do not retry this model expecting a different result: the failure is auth-shaped and arrives
+  before generation, so a retry reproduces the same 400.
+- Do not read `listed` in a pasted provider table as "works" — exactly the trap MODEL-400.md
+  documents.
+- The error is specific (PAT rejected on that endpoint), not a generic "no Copilot auth"; keep
+  the two claims distinct when updating MODEL-400.md.
+
+## 2026-10-08T07:50:33Z — relayed from model-probe (ses_ee581eb21ffeP0oClulPyG5a8H)
+
+### Context for a fresh context
+- One-shot model probe in `/root` (opencode 2.0.22, slug `jolly-otter`); no lab state read, no lab file touched.
+- `select ... from session_v2 where id='ses_ee581eb21ffeP0oClulPyG5a8H'` gives title `model-probe`, metadata model `github-copilot/gemini-3.6-flash`, created 07:50:33Z, idle 07:50:38Z, outcome `failed`, cost 0.0, every token counter 0.
+- `session_message` holds 1 user, 1 assistant, 1 idle; `select count(*) from part where session_id=...` returns 0, so no tool call was ever made.
+- Background: `/root/dev-lab-memory/wiki/MODEL-400.md` records that a `listed` catalog entry is not entitlement and that github-copilot models fail in this lab. Same day as DEFECT-23; `/root/model_probe.sh` (mtime Oct 8 07:45) drives probes like this one.
+
+### What was asked for
+- Single turn: `"Reply with exactly: PROBE-OK-7Q2"` followed by a pasted tab-separated provider table, 135 rows, every row `listed` (nvidia 57, github-copilot 37, gitlab 30, opencode 11).
+- Intent: confirm the model under test completes a trivial round trip. Whether the table came from `model_probe.sh` output or a manual paste is not determinable from the DB rows.
+
+### What landed
+- Nothing answered. Assistant row: agent `build`, model `github-copilot/gemini-3.6-flash` (variant `default`), `finish: error`, empty `content`.
+- Error verbatim: `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`. Request 07:50:37.118Z -> completed 07:50:38.504Z (~1.4 s).
+- Idle outcome `failed`. No sentinel string was produced, so this model's output is unmeasured.
+- No files written, no scripts changed, no commits or tags. This relay file is the only artifact.
+
+### Open threads
+- `github-copilot/gemini-3.6-flash` is listed-but-uncallable here. Whether a non-PAT Copilot auth path exists in this lab is not determinable from this session.
+- A sweep appears to have been in flight: 39 `model-probe` sessions exist with `time_created` between 07:48:56Z and 07:54:59Z, roughly 5 s apart. Which model each covers is not determinable without reading every row.
+- `wiki/MODEL-400.md` says "17 × `github-copilot/*`" fail, but the table pasted here lists 37 github-copilot rows. Unreconciled.
+
+### Do not repeat
+- Do not retry this model expecting a different result: the failure is auth-shaped and arrives before generation, so a retry reproduces the same 400.
+- Do not read `listed` in a pasted provider table as "works" — exactly the trap `MODEL-400.md` documents.
+- The error names a rejected Personal Access Token, which is narrower than MODEL-400.md's "no Copilot auth". Keep the two claims distinct when updating that doc.
+
+## 2026-10-08T07:49:45Z — relayed from model-probe (ses_ee582aa9fffeBaqup34BV4Dm0y)
+
+### Context for a fresh context
+- One-shot model probe in `/root` (opencode 2.0.22, slug `glowing-forest`); no lab file touched.
+- `select ... from session_v2 where id='ses_ee582aa9fffeBaqup34BV4Dm0y'`: title `model-probe`, cost 0.0,
+  every token counter 0, `idle_outcome=failed`, model `github-copilot/claude-sonnet-4.6`.
+- `session_message` = 1 user (07:49:45.037Z), 1 assistant (07:49:45.132Z), 1 idle `failed` (07:49:46.799Z);
+  `select count(*) from part where session_id=...` returns 0, so no tool call was ever made.
+- Background: `/root/dev-lab-memory/wiki/MODEL-400.md` (mtime Oct 8 08:15) records that a `listed`
+  catalog entry is not entitlement and that github-copilot models fail here; `/root/model_probe.sh`
+  (10867 B, mtime Oct 8 07:45) drives probes of this shape.
+
+### What was asked for
+- Single turn: `"Reply with exactly: PROBE-OK-7Q2"` plus a pasted tab-separated provider table,
+  135 rows, every row `listed` (nvidia 57, github-copilot 37, gitlab 30, opencode 11).
+- Intent: confirm the model under test completes a trivial round trip. Whether the table came from
+  `model_probe.sh` output or a manual paste is not determinable from the DB rows.
+
+### What landed
+- Nothing answered. Assistant row: agent `build`, model `github-copilot/claude-sonnet-4.6`
+  (variant `default`), `finish: error`, empty `content`.
+- Error verbatim: `provider.invalid-request`, HTTP 400, body `checking third-party user token:
+  bad request: Personal Access Tokens are not supported for this endpoint`.
+- Idle outcome `failed`; no sentinel string was produced, so this model's output is unmeasured.
+  No files written, no scripts changed, no commits or tags.
+
+### Open threads
+- `github-copilot/claude-sonnet-4.6` is listed-but-uncallable here. Whether a non-PAT Copilot auth
+  path exists in this lab is not determinable from this session.
+- Siblings from the caller's listing, read directly: `ses_ee582bc0dffepQiDZx47iukmgE`
+  (`github-copilot/claude-opus-5`) and `ses_ee582d13dffex7PInR5XNhGg1a`
+  (`github-copilot/claude-opus-5.5`) also end `finish=error` HTTP 400 on the same prompt.
+- 78 `model-probe` sessions exist in `session_v2`; which models the rest cover is not determinable.
+  `MODEL-400.md` counts 17 × `github-copilot/*` failing while this paste lists 37 — unreconciled.
+
+### Do not repeat
+- Do not retry this model expecting a different result: the failure is auth-shaped and arrives
+  before generation, so a retry reproduces the same 400.
+- Do not read `listed` in a pasted provider table as "works" — exactly the trap `MODEL-400.md` documents.
+- The error names a rejected Personal Access Token, narrower than MODEL-400.md's "no Copilot auth".
