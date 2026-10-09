@@ -1,8 +1,10 @@
 # Android installed apps — live inventory (revision 2)
 
-**Status: VERIFIED 2026-10-09 13:09Z** — counts reproduced twice within 4 minutes on the
-same device with identical results (664 / 479 / 185 / 30), and re-derivable any time with
-one command (below).
+**Status: VERIFIED 2026-10-09 14:16Z** — reproduced live; counts below are from this
+refresh (`/root/list_apps.sh`). This is **revision 2b**: original capture was 13:09Z the
+same day, and revision 2b exists because **10 packages were uninstalled** in between (see
+below). Counts drift by the hour here, so always re-run the command rather than trusting a
+number in any doc.
 
 This is **revision 2** of the app inventory. Revision 1 is `../PACKAGE-INVENTORY.md`: it
 was rebuilt from a 415 KB `dumpsys package` the user pasted on 2026-10-03, and it
@@ -14,10 +16,15 @@ which is the authoritative answer to "what is installed".
 
 | | count | revision 1 (2026-10-03) | delta |
 |---|---|---|---|
-| total, user 0 | **664** | — | — |
+| total, user 0 | **654** (664 before the 2026-10-09 removals) | — | — |
 | system (`-s`) | **479** | — | — |
-| third-party (`-3`) | **185** | 246 from dumpsys / 162 live then | **+23** since Oct 3 |
-| disabled (`-d`) | **30** | — | — |
+| third-party (`-3`) | **175** | 246 from dumpsys / 162 live then | 185 on 2026-10-09 13:09Z, **−10** after the same-day removals |
+| disabled (`-d`) | **29** | — | — |
+
+**2026-10-09 14:16Z — revision 2b.** Ten packages were uninstalled after the 13:09Z capture
+(`alsultan.shell` + nine approved on risk evidence), taking third-party 185 → 175, disabled
+30 → 29, total 664 → 654. See `wiki/android/APP-REGISTRY.md` for the per-package record and
+the function gaps the removals opened.
 
 Third-party carries a `versionCode`; system, user-installed-but-disabled, and the
 third-party/system split are all in the committed snapshot.

@@ -57,10 +57,46 @@ anything whose function the lab neither calls nor audits.
 | LAB-A32 | `com.microsoft.launcher` | 6.2604 | **current HOME/launcher** | HOME intent | 29 granted incl. CONTACTS |
 | LAB-A33 | `com.microsoft.emmx` | 153.0.4234 | **current default browser** | VIEW+http | 36 granted |
 
-### Removed from scope
-| ID | package | why removed | date |
+### Removed from scope — 10 packages uninstalled 2026-10-09 (user-approved)
+| ID | package | why removed | recovered? |
 |---|---|---|---|
-| LAB-X01 | `alsultan.shell` | **Uninstalled on user instruction ("I don't trust it").** Received a `.sh` via VIEW, then demanded the **Pro version** to open a second session, and had already shown `Unauthorized Access!` while `MANAGE_EXTERNAL_STORAGE` was denied — a paywall + an authorization-looking error on the same path is not a trust story | 2026-10-09 |
+| LAB-X01 | `alsultan.shell` | demanded the **Pro version** to open a second session, and had shown `Unauthorized Access!` while `MANAGE_EXTERNAL_STORAGE` was denied — a paywall plus an authorization-looking error on one path | re-download + re-run (Galaxy Store) |
+| LAB-X02 | `com.panruyiapp.android.phone.system.update.check.samsung` | **impersonates a Samsung system component** — classic fake-"system update" pattern | **do not reinstall** |
+| LAB-X03 | `yhaxhr.birgvn.bmwbne` | versionName literally `v3.4.0-spoofed`; opaque name; sideloaded; same versionCode as KernelSU-Next | the spoofed KSU APK is still in "Resources for Dev" |
+| LAB-X04 | `com.lenovo.anyshare.gps` | ShareIt clone (real one is `com.lenovo.anyshare`) with CONTACTS+LOCATION+CAMERA, 33 granted | **function lost** — see gap table below |
+| LAB-X05 | `com.networkapps.casttv.screenmirroring` | screen-mirroring junk, no lab function | **function lost** — see gap table below |
+| LAB-X06 | `onevoucher.flash.com.a1voucher` | flash/voucher pattern app | Play Store — **do not reinstall** |
+| LAB-X07 | `com.dking.crocapp` | flash/voucher pattern app | F-Droid — **do not reinstall** |
+| LAB-X08 | `com.flashbyte` | flash/voucher pattern app | F-Droid — **do not reinstall** |
+| LAB-X09 | `com.monotype.android.font.CodersCrux` | force-stopped font installer, 0 permissions, sideloaded | **font recoverable**: `/sdcard/Download/coders_crux.zip` → `Coder's Crux.ttf` (26,300 B, verified by `unzip -l`) |
+| LAB-X10 | `com.oasisfeng.greenify` | accessibility service that killed background apps mid-run — the likeliest cause of unexplained test failures | **function covered**: LAB-A28 IceBox + LAB-A29 QuickFreeze both installed |
+
+All ten verified uninstalled: `pm uninstall` returned `Success` for each, third-party count
+fell 185 → 175, total 664 → 654, and a re-query for all ten package names returns nothing.
+
+## Function gaps opened by the removals — and what covers them
+
+Raised by the user after the deletions ("could be useful in lab as function"). This is the
+check that should have preceded them: an app is not just a risk, it is also a **function**,
+and deleting it opens a gap unless something else already covers it.
+
+| function that was lost | was provided by | lab utility | covered now by | verdict |
+|---|---|---|---|---|
+| Local file transfer between devices | LAB-X04 Anyshare | **HIGH** | `org.kde.kdeconnect_tp` (LAB-A17) + `me.zhanghai.android.files` (LAB-A25) + adb push/pull | **covered**, and by a vetted app rather than a clone |
+| Screen mirroring / casting | LAB-X05 CastTV | **MEDIUM-HIGH** | `screencap`/`burst`/`screen_record.sh` for stills+recordings; **live video is not covered** | **real gap** — directly affects `wiki/TV-LINK-FLOATING-CONTROLLER.md` |
+| Background app hibernation | LAB-X10 Greenify | LOW (it *caused* failures) | LAB-A28 IceBox + LAB-A29 QuickFreeze | **covered — and the problem is gone** |
+| Coding font in terminal | LAB-X09 CodersCrux | LOW-MEDIUM | `/sdcard/Download/coders_crux.zip` still holds the `.ttf`; install via Settings or `adb push` | **recoverable**, no app needed |
+| Voucher/flash functions | X06/X07/X08 | none | — | no gap |
+
+**The one gap worth acting on is live screen mirroring.** Every still-frame path works
+(`android_ctl.sh shot|burst|record`, `screen_record.sh`, `screen_buffer.sh`), but pushing
+the phone's screen *live* to the TV was the CastTV function and nothing replaces it. That
+matters for the TV-link controller concept, whose open decision was always stills vs live
+video. If live video is wanted, the answer is a cast protocol (Miracast/Chromecast), not
+another store app — and that is a build, not an install.
+
+Rule this establishes: **evaluate the function before the risk.** Deleting on evidence
+alone is how a lab quietly loses a capability it needed.
 
 ## How to read the permission notes
 
