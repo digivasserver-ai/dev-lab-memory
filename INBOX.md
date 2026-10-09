@@ -2657,3 +2657,127 @@ Relayed from session `ses_ee2d2f858ffeaTCTyWt2P6e7Nm` (opencode 2.0.22, model op
   `ses_ee567762effe5J0EIHbQTHI49M` (duo-chat-gpt-6-luna) failed identically.
 - Do not read the pasted `listed` field as "works": catalog status is not a measurement.
 - Nothing was falsified or corrected here; the 403 itself is the only dead end.
+## 2026-10-08 08:22Z — relayed from model-probe (ses_ee565edabffeorNEoT07TBNO0t)
+
+Machine-generated probe session (slug `happy-knight`, dir `/root`, opencode 2.0.22,
+model `gitlab/duo-chat-gpt-6-sol`): one user turn, one assistant row, `idle_outcome: failed`.
+
+### Context for a fresh context
+- The lab was already running the model-entitlement probe `/root/model_probe.sh`
+  (2026-10-08 07:45, DEFECT-23), after the relay loop inherited a moving CLI default
+  and burned 2113 failed model calls across three broken providers.
+- Already on record: `dev-lab-memory/wiki/MODEL-400.md:13` — "12 ×
+  `gitlab/duo-chat-*` → `Access denied to GitLab AI features`". Run inventory:
+  `/root/dev-lab-memory/models.json`.
+
+### What was asked for
+- A mechanical liveness probe, not a task: the literal string `PROBE-OK-7Q2` plus a
+  pasted catalog of every discovered model, each marked `listed` (17 × github-copilot,
+  12 × gitlab/duo-chat, ~60 × nvidia, 11 × opencode `*-free`). No prose, no files.
+
+### What landed
+- Nothing: no tool calls, files, commits or tags; `tokens_*` all 0, `cost` 0.0.
+- VERIFIED: the assistant turn ends `finish: "error"`, `error.type:
+  provider.unknown`, "Access denied to GitLab AI features (https://gitlab.com) …
+  Original error: 403 Forbidden" (`session_message` id `msg_11a9a22b9001WrPONdDYEwXPNj`).
+- VERIFIED: two sibling probes in the same run failed identically —
+  `ses_ee567762effe5J0EIHbQTHI49M` (duo-chat-gpt-6-luna) and
+  `ses_ee568e546ffeTuVJyliA7nvrcu` (duo-chat-gpt-6-astra), same 403 — so the
+  failure covers the whole gitlab/duo-chat-* family, not one model id. Confirms
+  existing RECORDED knowledge; no new finding.
+
+### Open threads
+- Whether Duo entitlement can be restored is not determinable from this session;
+  the 403 is an account/instance-side decision, not a proot fix.
+- Per-model verdicts are absent here (paste carries only `listed`). Whether
+  gitlab/duo-chat-* should leave the probe queue: not determinable.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*` hoping for a pass; three sibling sessions show
+  the 403 is entitlement and consistent, not flaky.
+- Do not read catalog `active`/`listed` as entitlement (DEFECT-23's whole point).
+- Do not spend context on the pasted model list — it is fixture data.
+
+## 2026-10-08T08:19:27Z — relayed from model-probe (ses_ee567762effe5J0EIHbQTHI49M)
+
+Machine-generated entitlement probe (slug `eager-falcon`, dir `/root`, opencode 2.0.22,
+model `gitlab/duo-chat-gpt-6-luna`): 1 user, 1 assistant, 1 idle (`failed`), no tools.
+
+### Context for a fresh context
+- A probe run was already underway: `/root/model_probe.sh` (mtime 2026-10-08 07:45) wrote
+  `/root/dev-lab-memory/models.json` (`probed_at 2026-10-08T07:45:55Z`, 11 models, 9 usable)
+  after DEFECT-23 (`PLAYBOOK.md:501`, marked FIXED) — the relay loop had inherited a moving
+  CLI default model and burned failed calls across three broken providers.
+- This session is item 9 of 78 `model-probe` sessions run 07:44:36Z–08:33:09Z.
+
+### What was asked for
+- A mechanical liveness check, not a task: the literal `PROBE-OK-7Q2`, then a pasted
+  catalog of 135 discovered models, every one marked `listed` — 37 `github-copilot`,
+  30 `gitlab`, 57 `nvidia`, 11 `opencode *-free`. No prose, no files requested.
+
+### What landed
+- Nothing. `content: []`, `tokens_*` all 0, `cost` 0.0, no files/commits/tags. Wall clock
+  ~93 s (created 08:19:27Z, assistant completed 08:20:59Z) — the wait is the 403, not work.
+- VERIFIED: assistant ends `finish: "error"`, `error.type: "provider.unknown"`, "Access
+  denied to GitLab AI features (https://gitlab.com) … 403 Forbidden" (`session_message`).
+- VERIFIED (`session_v2` where `title='model-probe'`): gitlab 26 failed / 26, github-copilot
+  38 failed / 38, opencode 12 succeeded / 2 failed. The only successes are `opencode *-free`.
+- VERIFIED: siblings `ses_ee568fa19ffeWwb9vgY1bBczc2` (duo-chat-gpt-6-1-sol) and
+  `ses_ee568e546ffeTuVJyliA7nvrcu` (duo-chat-gpt-6-astra) failed identically.
+
+### Open threads
+- Duo entitlement is account/instance-side; whether it is recoverable is not determinable here.
+- Coverage gap: `models.json` holds 0 `gitlab`/`github-copilot`/`nvidia` rows, so the
+  30-vs-12 `gitlab` mismatch against `MODEL-400.md:13` ("12 × `gitlab/duo-chat-*`") is
+  unreconciled by the inventory. Whether the catalog paste was truncated: not determinable.
+- Nothing was fixed; the gitlab family is still sitting in the probe queue.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*` — 26/26 identical 403; that is entitlement, not flakiness.
+- Do not read catalog `listed`/`active` as entitlement; that is MODEL-400's whole point.
+- Do not spend context on the pasted catalog; it is fixture data, not a finding.
+- Do not treat a 0-token failed session as a provider result (the DEFECT-23 pattern).
+
+## 2026-10-08T08:17:53Z — relayed from model-probe (ses_ee568e546ffeTuVJyliA7nvrcu)
+
+### Context for a fresh context
+- Lab probes LLM availability via `/root/model_probe.sh`: `opencode run --standalone
+  --auto --model <m> --title "model-probe" "Reply with exactly: PROBE-OK-7Q2"` per model
+  (`model_probe.sh:95-96`, prompt at `:47`), writing `dev-lab-memory/models.json` +
+  `/tmp/model_probe.log`.
+- State at relay: `models.json` (mtime 07:48:27Z) holds only the 11 `opencode/*-free`
+  models from the 07:45:55Z run, 9/11 usable. Log's last line is
+  `2026-10-08T07:48:54Z probing 135 model(s)` — no completion line.
+- This session is one probe of that sweep: `session_v2` row = dir `/root`, opencode
+  2.0.22, agent `build`, model `duo-chat-gpt-6-astra` / provider `gitlab`.
+
+### What was asked for
+- One liveness round trip, reply exactly `PROBE-OK-7Q2`; the user turn adds a dump of
+  ~135 catalog models, all marked `listed`. Intent: measure entitlement, not catalog
+  presence (the point of DEFECT-23).
+
+### What landed
+- Nothing answered. Assistant row: `finish: "error"`, `content: []`,
+  `error.type = provider.unknown`, "Access denied to GitLab AI features",
+  original `403 Forbidden` from gitlab.com. Idle outcome `failed`.
+- DB timing: session 08:17:53.228Z, user turn 08:17:54.066Z, error 08:19:24.690Z
+  (~90 s to fail). No files written, no scripts changed, no commit or tag.
+- `models.json` was NOT updated by this sweep (mtime predates its 07:48:54Z start).
+
+### Open threads
+- All 12 probe sessions created at/after 07:55Z ended `failed`, all on
+  `gitlab/duo-chat-*` (verified by query on `session_v2`).
+- The sweep never logged `probe complete:` and no `model_probe.sh` runs now
+  (`pgrep -af model_probe.sh` = no match). Whether it died (signal 36) or was killed is
+  not determinable from the DB.
+- `models.json` still reflects the 07:45:55Z opencode-only run; those verdicts are
+  unrecovered. `wiki/MODEL-400.md:13` already records the gitlab-duo verdict, so this
+  probe adds no new fact.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*`: 12 already failed 403 in this sweep, documented
+  at `MODEL-400.md:13`.
+- Do not read the `listed` column or `opencode models` output as evidence a model works
+  — that is the error DEFECT-23 was written about.
+- Do not assume this probe session means the probe script worked: the sweep recorded
+  zero verdicts.
