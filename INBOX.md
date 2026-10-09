@@ -2380,3 +2380,77 @@ Relayed from session `ses_ee2d2f858ffeaTCTyWt2P6e7Nm` (opencode 2.0.22, model op
 - `bountyhub-bot` is **not** `bugbounty-lab101` (`DevCop95`); the session asserted that link first, then corrected it. Don't re-derive.
 - Two PLAYBOOK edits failed before the successful one (missing `path` arg, then `oldString` mismatch — read the exact line first).
 - The task prompt also pasted two unrelated session rows (`ses_ee2e08c62ffeGw4sAQOEc2qpgU` requirements.txt install, `ses_ee55aedadffe8Vj6hrP6bLJP0X` model-probe); no work was done on either.
+## 2026-10-09T00:07Z — relayed from Install dependencies from requirements.txt (ses_ee2e08c62ffeGw4sAQOEc2qpgU)
+
+### Context for a fresh context
+- Ran in `/root` on the openSUSE Tumbleweed proot, 2026-10-08T20:06:03Z → 20:15:57Z, ~10 min, 4 user turns. Agent `build`.
+- Turn 1 never reached a model: `provider.auth` 403 *"Key limit exceeded (monthly limit)"* on `openrouter/auto` (`finish: error`, idle `failed`). Session then auto-switched to `openrouter/free`, which answered everything else, cost 0.
+- Python on the box: `/root/bin/python3` is a uv CPython **3.10.21** shim, and it is **PEP 668 externally-managed**. `which uv` → `no uv`. Recorded by `shell` in msg_11d21919c.
+
+### What was asked for
+- Turn 1 `pip install -r requirements.txt`, turn 2 `.` — the target file was never named.
+- Turns 3–4 pivoted entirely: *"take a look at"* `https://github.com/TabbyML/tabby`, then *"is it basicaly a hadecopy of cli"*.
+
+### What landed
+- **No `requirements.txt` exists at `/root`** (verified `ls /root/requirements.txt` → `NO /root/requirements.txt`). Candidates only under `/root/repos/memanto-upstream/` and `/root/ghscan/digivasserver-ai__memanto/` (both dirs confirmed present). Exact file count not determinable — the `glob` output is truncated in the DB row.
+- Installed instead: `trap '' 36; /root/bin/python3 -m pip install --break-system-packages gradio_client` → **gradio_client 2.7.2** plus click 8.5.0, filelock 4.0.12, fsspec 2026.9.0, hf-xet 1.7.0, httpcore2 2.13.1, httpx2 2.13.1, huggingface-hub 2.2.0, packaging 26.3, pyyaml 6.0.3, tomli 2.5.0, tqdm 4.70.1, truststore 0.10.4 into `/root/.local/share/uv/python/cpython-3.10.21-linux-aarch64-gnu/lib/python3.10/site-packages`.
+- Re-verified independently at relay time: `import gradio_client` → `2.7.2`, import path as above. Real, not just a claimed log line.
+- The four console scripts (`tqdm`, `httpx2`, `hf`, `tiny-agents`) landed in that python's `bin/`, which is **not on PATH**.
+- Tabby facts come from one `webfetch` of the GitHub HTML page: 33.9k stars / 1.8k forks, Rust (`Cargo.toml`, `crates/`), `tabbyml/tabby` Docker image, OpenAPI interface, releases v0.27–v0.30, site `tabbyml.com`.
+- No file was written, no script changed, no commit/tag, nothing touched in `/root/dev-lab-memory/`.
+
+### Open threads
+- The stated goal (`-r requirements.txt`) was never satisfied — the install silently became a single named package. If a real requirements file matters, the path is still open.
+- Both PEP 668 bypass (`--break-system-packages`) and the `uv` shim target were decided without a clean answer from the operator; see below.
+- Tabby was never cloned. Licence, CI, client quality and the "not a copy" claim are unverified beyond the marketing page; `clients/` and the `serve` command were mentioned, never inspected.
+- Whether the openrouter monthly key limit is still exhausted: not determinable from this session.
+
+### Do not repeat
+- **`pip` needs `--break-system-packages` here.** The plain `python3 -m pip install gradio_client` was tried first and died with `externally-managed-environment`. Do not re-derive that.
+- **There is no `uv` binary on PATH** even though python3 is the uv shim — `uv pip install` is not an available fallback.
+- **The `question` tool was answered with garbage twice** (first answers parsed as `pip install gradio_client`, later `memory sync and`). Do not read those as operator decisions; the assistant itself flagged them as garbled and then proceeded on a guess. Don't repeat the guess.
+- No signal-36 kill occurred in this session; `trap '' 36` on both pip calls was prophylactic, and neither returned rc=164.
+- The title "Install dependencies from requirements.txt" is misleading — half the session is a Tabby web lookup. Trust the turns, not the title.
+## 2026-10-08T08:34:44Z — relayed from model-probe (ses_ee55aedadffe8Vj6hrP6bLJP0X)
+
+### Context for a fresh context
+- One-shot automated model probe in `/root`, not interactive work. Nothing was read from or
+  written to the lab by this session.
+- Verified read: `select id,title,directory,model,idle_outcome from session_v2 where
+  id='ses_ee55aedadffe8Vj6hrP6bLJP0X'` → title `model-probe`, directory `/root`,
+  model `gitlab/duo-chat-opus-5`, cost 0.0, `idle_outcome=failed`.
+- Messages: 1 user, 1 system, 1 assistant, 1 idle (`failed`). Same DB, sibling probes
+  `ses_ee55e076cffe8mooh62XhOXOlF` (`duo-chat-opus-4-8`) and
+  `ses_ee55f92a0ffen31pmfANf7rn8l` (`duo-chat-opus-4-7`).
+
+### What was asked for
+- Single turn: `Reply with exactly: PROBE-OK-7Q2`, followed by a ~5.3 KB appended listing of
+  provider/model/status rows (`github-copilot/*`, `gitlab/duo-chat-*`, `nvidia/*`,
+  `opencode/*`, all `listed`).
+- Intent: reachability + exact-output check for one catalog entry. No lab task attached.
+
+### What landed
+- Nothing. Assistant row has `content: []`, `finish: error`, agent `build`, model
+  `gitlab/duo-chat-opus-5` (variant `default`).
+- Recorded error: type `provider.unknown`, `403 Forbidden` — "Access denied to GitLab AI
+  features ... GitLab Duo is not enabled ... third-party agents feature is not available".
+  Read from `session_message.data` where `session_id='ses_ee55aedadffe8Vj6hrP6bLJP0X'` and
+  `type='assistant'`.
+- Timing (DB `time_created`): user 2026-10-08T08:33:13.285Z, assistant completed
+  08:34:44.096Z (~91 s before failing).
+- No files, scripts, commits or tags; no path under `/root` written.
+
+### Open threads
+- Cause of the GitLab 403 is **not determinable** from this session data: no repo/config was
+  inspected. Needs a live check of the gitlab provider entitlement (see MODEL-400.md — catalog
+  listing ≠ entitlement).
+- Wider cluster, verified by `select model, idle_outcome from session_v2 where
+  title='model-probe'`: 78 probes, 66 failed — `github-copilot` 38/38 failed, `gitlab` 26/26
+  failed, `opencode` 2 failed + 12 succeeded. So the failure is provider-wide for
+  github-copilot and gitlab, not specific to `duo-chat-opus-5`.
+- Whether those sibling probes were relayed: not determinable here.
+
+### Do not repeat
+- Do not re-run this probe expecting a reply; the endpoint is 403, a retry returns the same.
+- Do not read "model listed in catalog" as "model usable" — this session is the counter-example.
+- Nothing was falsified or corrected in the session, so there are no dead ends beyond the 403.
