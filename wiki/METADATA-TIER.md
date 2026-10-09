@@ -76,6 +76,34 @@ crosses to the device.
 - A single device call is ~500× a local read, so a plan that makes ten device calls to
   answer something a local file already answers is wrong by three orders of magnitude.
 
+## Read AND write (the original question, now answered)
+
+`/root/devspace/scripts/rw_bench.py` — 40 samples, one process, same 4 KB payload for every
+row so they are directly comparable. **Write was missing from the first bench; this is it.**
+
+| operation on local `/` (f2fs) | p50 | vs local read |
+|---|---|---|
+| read 4 KB | **0.386 ms** | 1× |
+| write 4 KB (plain) | **0.380 ms** | 0.98× |
+| write 4 KB (atomic: mkstemp+chmod+rename) | 0.756 ms | 1.96× |
+| read 148 KB | 0.426 ms | 1.1× |
+| write 148 KB (atomic) | 0.979 ms | 2.5× |
+| write 4 MB | 2.218 ms | 5.7× |
+| **adb push 4 KB → device** | **129.8 ms** | **336×** |
+| **adb pull 4 KB ← device** | **198.4 ms** | **513×** |
+
+Write amplification is 1.00–1.02× for every size tested — the filesystem is not silently
+inflating small writes, so "keep the metadata local" costs the bytes you would expect.
+
+**The finding that matters for the original concept:** on this filesystem a write costs
+*the same as a read* (0.98×). So caching metadata locally is free in **both** directions, and
+only crossing to the device costs — 336× to write out, 513× to read back. The atomic-write
+pattern the lab mandates for every generated file costs ~2× a plain write and is still
+sub-millisecond, i.e. **the safety rule is effectively free.**
+
+This was the whole point and the first bench missed it: it measured reads only. The concept
+being tested was read *and* write.
+
 ## Reproduce
 
 ```

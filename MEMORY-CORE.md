@@ -53,7 +53,9 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-062 [V] 10 apps removed 2026-10-09; function-gap analysis in `wiki/android/APP-REGISTRY.md`
 
 ## Data-call economics (measured 2026-10-09)
-- F-070 [S] **read locally, never re-derive.** local file read 0.37 ms · trivial adb `echo` 155 ms · `getprop` 176 ms · `pm list packages -3` 219 ms · `dumpsys package` 6.1 s + 12 MB write. One device call is ~500x a local read
+- F-070 [S] **read locally, never re-derive.** local file read 0.37 ms · trivial adb `echo` 155 ms · `pm list packages -3` 219 ms · `dumpsys package` 6.1 s + 12 MB write
+- F-073 [S] **write costs the same as read** (0.380 ms vs 0.386 ms, 0.98x) and write amplification is 1.00-1.02x — so caching metadata locally is free in BOTH directions. Atomic write (mkstemp+chmod+rename) is 0.756 ms, 1.96x — the safety rule is effectively free
+- F-074 [S] crossing to the device: adb push 130 ms (336x a local read), adb pull 198 ms (513x). Measured by `/root/devspace/scripts/rw_bench.py`
 - F-071 [S] `/` is f2fs with `inline_data` + `inline_dentry` + lz4 — small files live in the inode, so the fast metadata tier already exists locally. No external tier needed
 - F-072 [V] two USB disks attached: **80 GB spinning Seagate ST380215** (ntfs3, was mounted `ro`, since unmounted) and a **second SSD Android cannot read** — vold `sgdisk failed to scan disk:8,96`, `size=-1 volumeCount=0`, so it never mounts. Neither is usable as a tier: `ro`, Permission denied for uid 2000, invisible to the proot. **Its size/format are UNVERIFIED** (`dd /dev/block/sdg` denied). Detail: `wiki/USB-DRIVE.md`
 
