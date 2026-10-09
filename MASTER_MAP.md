@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-09T13:44:32+0000 | host=aarch64 openSUSE Tumbleweed | root=93G/224G (41%)
+Updated: 2026-10-09T13:48:55+0000 | host=aarch64 openSUSE Tumbleweed | root=93G/224G (41%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -72,9 +72,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 1378, pending: n/a uncommitted file(s), 2 unpushed commit(s) vs gitlab/master
+- commits: 1383, pending: 1 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
-- tags: savepoint-20261009_115537 savepoint-20261009_120733 snap-20260930_203248-clean
+- tags: savepoint-20261009_120733 savepoint-20261009_134335 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
