@@ -3378,3 +3378,42 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Don't present the 07:45 `opencode` result (9/11 usable) as covering this run — separate filtered pass; `models.json` was never overwritten.
 - Don't read "0 usable" as "these providers can never work" — one run's HTTP status codes, and an empty/killed batch here is INCONCLUSIVE, not absent.
 - Don't hand-edit `models.json`; `/root/model_probe.sh:224-267` regenerates it (tmp+mv).
+
+## 2026-10-09T07:30Z — relayed from model-probe (ses_ee57f30d3ffeOfkUrpnWMJlRfR)
+
+### Context for a fresh context
+- Probe session created 2026-10-08T07:53:31Z, the day the lab pinned its models:
+  `/root/.config/opencode/opencode.jsonc:16` → `opencode/space-bunny-free`, and
+  `/root/relay_watch.sh:67` `RELAY_MODEL` (DEFECT-23, marked FIXED in `PLAYBOOK.md:501`).
+- Inventory `/root/dev-lab-memory/models.json` (`probed_at` 2026-10-08T07:45:55Z) holds
+  **11 rows, all `opencode/*`** — no `gitlab/*` row, so this session sits outside the sweep.
+
+### What was asked for
+- A connectivity probe, not lab work: user text was `Reply with exactly: PROBE-OK-7Q2`
+  followed by a pasted `opencode models` catalog, every line marked `listed`.
+- Intent was to prove the endpoint answers. Nothing about signal-36, memory or the lab.
+
+### What landed
+- Nothing usable. Assistant `finish: error`, `provider.unknown`, HTTP **403 Forbidden**
+  `Access denied to GitLab AI features`, model `gitlab/duo-chat-fable-5-1`, agent `build`;
+  the `idle` row records `outcome: failed`.
+- Timing from the DB: request 07:53:32.556Z, completed 07:54:56.875Z (~84 s).
+- No files written, no scripts changed, no commits or tags, nothing under `/root` touched.
+- The class of failure is already recorded upstream: `wiki/MODEL-400.md:13` lists
+  12 × `gitlab/duo-chat-*` as `Access denied to GitLab AI features`.
+
+### Open threads
+- `gitlab/*` was never swept by `model_probe.sh` (11 of ~135 catalogued models probed), so
+  the 12-model gitlab claim rests on catalog reading plus this one live 403.
+- Whether GitLab Duo is fixable here (key, plan, third-party agents flag): not determinable
+  from this session or from any file I read.
+- No re-verification was attempted by this session; the 403 is a single 2026-10-08 observation.
+
+### Do not repeat
+- Do not retry `gitlab/duo-chat-*` expecting a different answer — `MODEL-400.md:121` already
+  says the same for Copilot, and "do not chase Copilot" applies with equal force here.
+- Sibling probes `ses_ee57f47d2ffeIjza4yDe1yPhGB` and `ses_ee57f5c40ffe4NQgZUX2WxwsAE`
+  are `github-copilot/mai-code-1.1-flash` / `mai-code-1-flash-picker`, both HTTP 400 on
+  Copilot auth. That is a **different** provider failure — do not merge it with this 403.
+- The pasted catalog is the payload of the probe, not data to store or re-verify.
+- Nothing was falsified or corrected inside this session; no dead ends of its own.
