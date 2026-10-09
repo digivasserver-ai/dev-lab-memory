@@ -3621,3 +3621,73 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not read "listed" in the injected catalog as working — this session is itself the proof.
 - Do not retry the whole 135-model sweep blindly: one call per model, and MODEL-400.md says
   the working inventory is the `opencode/*` set plus `nvidia/z-ai/glm-5.3`.
+
+## 2026-10-08T07:52:59Z — relayed from model-probe (ses_ee57fb12dffeCcgqJbQg35d0T6)
+
+**Context for a fresh context**
+- Throwaway child of the model-probe sweep, not hand-worked: 1 user turn, 0 tool
+  calls, 0 files. `/root/model_probe.sh` (mtime 2026-10-08 07:45) spawns these
+  via `opencode run --standalone --auto --model X` for catalog-vs-entitlement
+  (DEFECT-23, `dev-lab-memory/wiki/MODEL-400.md`).
+- The user turn carries the sweep's standard prompt (`Reply with exactly:
+  PROBE-OK-7Q2`) plus the whole model inventory, which is why it reads as a wall
+  of table rows.
+- Dir `/root`, agent `build`, opencode 2.0.22. Model under test:
+  `github-copilot/grok-4.6` (`session_v2.model`).
+
+**What was asked for**
+- One live round trip against `github-copilot/grok-4.6`: echo the exact token
+  `PROBE-OK-7Q2`. The string's arrival is the measurement; no analysis asked.
+
+**What landed**
+- Nothing. The lone assistant row is `finish: "error"`, `content: []`,
+  `session_v2.idle_outcome = "failed"`.
+- Verbatim failure: `provider.invalid-request`, `HTTP 400`, body `checking
+  third-party user token: bad request: Personal Access Tokens are not supported
+  for this endpoint`.
+- Wall clock 2.0 s (created 1791445979197 → completed 1791445981240, ms epoch
+  = 07:52:59.197Z–07:53:01.240Z); tokens in/out = 0.
+- Fits the existing Copilot finding at `MODEL-400.md` line 12 ("17 × `github-
+  copilot/*` → HTTP 400, no Copilot auth"), but `grok` matches nowhere in that
+  doc, so this specific evidence is recorded nowhere except this relay.
+- No commit, tag or mirror push; no path under `/root` modified by this session.
+
+**Open threads**
+- Whether this 400 is the same auth gap as the other 16, or a distinct
+  PAT-vs-endpoint credential mode, is **not determinable** from this data — the
+  error names a token *type*, not an entitlement.
+- The provider aggregate was not re-derived here; re-read
+  `dev-lab-memory/models.json` rather than assuming this row is the tally.
+
+**Do not repeat**
+- Don't call a `github-copilot/*` model just because `opencode models` lists it
+  `active` — the catalog is not a measurement (the point of `model_probe.sh`).
+- Don't retry this prompt expecting a different outcome: it fails at provider
+  auth before invocation, so no token is spent and no content returns.
+- Don't read the 0-token rows as "answered nothing useful" — they are
+  pre-inference auth rejections.
+## 2026-10-09T08:04Z — relayed from model-probe (ses_ee57fc3abffeigSh3Hnl4yRaJr)
+
+### Context for a fresh context
+- Session row in `session_v2` (`/root/.local/share/opencode/opencode.db`, read-only): directory `/root`, opencode `2.0.22`, slug `hidden-forest`, model `github-copilot/grok-4.5`, created 2026-10-08T07:52:54Z, `time_idle` 07:52:56Z — 2.45 s lifetime, `idle_outcome=failed`.
+- Not a hand-run conversation: it is one probe child spawned by `/root/model_probe.sh` — `/tmp/model_probe.log` line 9 reads `2026-10-08T07:48:54Z probing 135 model(s)`. Its prompt is the fixed canary `Reply with exactly: PROBE-OK-7Q2` plus a pasted `opencode models` catalog listing (~150 rows).
+- Why a 2-second failure matters here: DEFECT-23 / `dev-lab-memory/wiki/MODEL-400.md` — the catalog is not entitlement.
+
+### What was asked for
+- One liveness question, nothing else: does `github-copilot/grok-4.5` actually answer a live round trip, or is it only listed? No repo, no files, no follow-on intent in the data.
+
+### What landed
+- Nothing. 1 user row, 1 assistant row, 0 tool calls, no files touched.
+- VERIFIED from that assistant row: `finish="error"`, `error.type=provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`. The `idle` row records `outcome=failed`.
+- VERIFIED `session_v2`: `cost=0.0` and every token counter 0.
+- Two sibling probes failed identically seconds earlier (same DB, same error body): `ses_ee57feebbffebW13DqHDQTQxjO` = `github-copilot/gpt-6-luna` (07:52:43Z), `ses_ee57fd9c6ffewTSU7m5SHe8b0q` = `github-copilot/gpt-6-sol` (07:52:48Z).
+- This only corroborates the standing MODEL-400.md result (github-copilot/* returns HTTP 400 in this lab). It is a third data point, not a new finding.
+
+### Open threads
+- The 135-model sweep that spawned these three left no completion line in `/tmp/model_probe.log` — last line is the `probing 135 model(s)` start. `dev-lab-memory/models.json` still records only the earlier opencode-provider-only run (`probed_at: 2026-10-08T07:45:55Z`, 11 entries, 9 usable). Whether that sweep died or simply never wrote its output is not determinable from the log: no exit code is recorded. Not asserted as signal 36.
+- So `github-copilot/grok-4.5` is absent from the verified-working list in MODEL-400.md, and this session added nothing to it.
+
+### Do not repeat
+- Do not read `listed` in the pasted catalog as "usable" — this row is a worked counterexample.
+- Do not expect a different answer from re-probing `github-copilot/*`: the error is auth-shaped ("Personal Access Tokens are not supported for this endpoint"), not a quota or transient fault. Note MODEL-400.md words the same failure as "no Copilot auth" without recording the response body; this body is the more precise statement.
+- Do not quote cost, latency or "the model answered" from this session — the call never completed.
