@@ -614,6 +614,18 @@ Fix: build an `id → clone-path` map from the clone's own `SKILL.md` files and 
 Reproduce: `bash /tmp/opencode/drift_check.sh` (by-path) vs `android_skills_sync.sh --check` (by-ID).
 **Numbering note:** this was first written as DEFECT-15, which a concurrent relay session had already used for "6 of 8 background services are dead". Renumbered to DEFECT-17 on sight; the collision is itself the finding — two agent sessions edit this file at the same time, and `memory sync` reporting `rc=0` does not mean the tree was still yours when it committed. VERIFIED 2026-10-07
 
+### DEFECT-24 — the RE toolchain was installed on 2026-10-08, but three docs still said it was absent, one contradicting itself (found 2026-10-09, **FIXED**)
+The user downloaded the reverse-engineering toolchain addition. It was already integrated at the *detail* level — `PLAYBOOK.md` and the inventory table in `wiki/ANDROID-RE-REFERENCES.md` both record jadx 1.5.6 + apktool 3.0.3 installed 2026-10-08 by `/root/fetch_re_tools.sh`, sha256 pinned at install. The *summary* text was never updated, so anything following the documented reading order got the opposite answer from the very page it was sent to:
+- `DEV-PAPERS.md` item 16a — "aapt2/apksigner/keytool/d8 PRESENT; **jadx/apktool/ghidra/frida NOT**"
+- `wiki/ANDROID-RE-REFERENCES.md` → "Gap / opportunity" — "The RE toolchain is **not** installed in this lab", recommending `fetch_re_tools.sh` **as the next step** (the script already existed)
+- same page — "The only missing capability for a full triage is **dex → java/smali**: a jadx or apktool download", ~11 lines below a table listing both tools as installed
+- `wiki/APK-DICTIONARY.md` line 4 — "no aapt/apktool in repos"
+
+Same family as DEFECT-2/3 — a report that is not what it claims — with one twist: the contradiction sat **inside one page**, so cross-checking two docs disagreed only by accident of which half you read.
+
+Live re-verification 2026-10-09, not taken on trust: `/root/fetch_re_tools.sh --verify` → `jadx: present (fe3e12c4…)`, `apktool: present (dbf930b0…)`, smoke `jadx 1.5.6` / `apktool 3.0.3`, **rc=0**. Both wrappers are `exec java …` over plain JVM jars, which is *why* they run on aarch64 at all. All four stale lines corrected; the gap is now recorded CLOSED with **ghidra/frida still explicitly absent**, so the fix does not overclaim in the other direction.
+Reproduce: `/root/fetch_re_tools.sh --verify; echo $?` → `rc=0`; `grep -rn "not installed\|frida NOT\|no aapt" DEV-PAPERS.md wiki/ANDROID-RE-REFERENCES.md wiki/APK-DICTIONARY.md` → no matches. VERIFIED 2026-10-09
+
 
 
 ### Firebase Tools Integration (2026-10-07)

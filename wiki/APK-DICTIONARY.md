@@ -1,8 +1,10 @@
 # APK dictionary (brail dictionary) — on-disk APKs mapped to tool-call housings
 
 Built 2026-10-03 by parsing binary `AndroidManifest.xml` from each APK
-(pure-python AXML parser at `/tmp/axml.py` — no aapt/apktool in repos).
-Cross-check install state with `wiki/PACKAGE-INVENTORY.md`.
+(pure-python AXML parser at `/root/axml.py` — chosen because aapt2/apktool were not
+available then; **apktool 3.0.3 is installed as of 2026-10-08**, so the parser is now a
+fallback rather than the only option). Cross-check install state with
+`wiki/PACKAGE-INVENTORY.md`.
 
 ## Extracted module contents (2026-10-03 17:28)
 

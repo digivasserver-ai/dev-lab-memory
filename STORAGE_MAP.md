@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-09T13:21:17+00:00 | scan_id=414
+Updated: 2026-10-09T13:43:36+00:00 | scan_id=415
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-09T13:21:17+00:00 | scan_id=414
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 93G | 132G | 42% | /sdcard |
 
-## /sdcard/Download (183 entries)
+## /sdcard/Download (186 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -65,6 +65,7 @@ Updated: 2026-10-09T13:21:17+00:00 | scan_id=414
 - aShellYou-v7.4.0-fdroid-release.apk (11490894 bytes, 2026-10-03T19:53:55+00:00)
 - aShellYou-v7.4.0-github-release.apk (13156722 bytes, 2026-10-03T19:08:40+00:00)
 - acc_stmt_1175363_260801-260829.pdf (14017 bytes, 2026-10-03T12:18:40+00:00)
+- alsultan_probe.sh (1302 bytes, 2026-10-09T13:22:57+00:00)
 - alt.null.zone.file (522 bytes, 2026-10-03T20:49:34+00:00)
 - android-studio-rabbit1-linux.tar.gz (1570628738 bytes, 2026-10-01T23:37:04+00:00)
 - android-x86_64-build.yml (1344 bytes, 2026-10-07T00:37:10+00:00)
@@ -196,6 +197,8 @@ Updated: 2026-10-09T13:21:17+00:00 | scan_id=414
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
 - threads.thor_200.apk (3304701 bytes, 2026-10-03T20:25:48+00:00)
+- tprobe.sh (1087 bytes, 2026-10-09T13:34:36+00:00)
+- ui_als.xml (6158 bytes, 2026-10-09T13:30:38+00:00)
 - winbind.zip (333423 bytes, 2026-10-03T20:38:13+00:00)
 - wp1828979.jpg (655685 bytes, 2026-10-02T20:48:37+00:00)
 - wp3988316.png (97259 bytes, 2026-10-02T20:45:53+00:00)
@@ -210,7 +213,7 @@ Updated: 2026-10-09T13:21:17+00:00 | scan_id=414
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_414_20261009_132117.md
+- latest terminal_md: /root/sessions/terminal_415_20261009_134336.md
 - subfolder: /root/sessions/
 
 ## Notes

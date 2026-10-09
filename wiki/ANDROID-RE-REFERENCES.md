@@ -98,14 +98,22 @@ found the hard way: `axml.py` renders a boolean `true` (stored as −1) as the u
 decimal `4294967295`, which reads like garbage; `re_apk.sh` now translates it and notes
 the translation inline.
 
-## Gap / opportunity
+## Gap / opportunity — CLOSED 2026-10-08 (re-verified live 2026-10-09)
 
-- The RE toolchain is **not** installed in this lab. The obvious next step is a
-  `fetch_re_tools.sh` in the style of `/root/fetch_toolchain.sh` / `fetch_gradle.sh`
-  (Termux-aarch64 compatible jars/binaries only, `trap '' 36`, atomic writes).
-- The only missing capability for a full triage is **dex → java/smali**: a jadx or apktool
-  download. Everything before that step already works offline (see the workflow test
-  above). `/root/re_apk.sh` is the entry point.
+- **CLOSED:** the RE toolchain **is** installed. `/root/fetch_re_tools.sh` (in the style of
+  `/root/fetch_toolchain.sh` / `fetch_gradle.sh`: Termux-aarch64 compatible jars only,
+  `trap '' 36`, atomic writes, pinned versions + recorded sha256) put **jadx 1.5.6** and
+  **apktool 3.0.3** in `/root/tools/` with wrappers on PATH. They are plain JVM jars, which
+  is *why* they run on aarch64 at all. Re-verified 2026-10-09:
+  `/root/fetch_re_tools.sh --verify` rc=0 (`jadx 1.5.6`, `apktool 3.0.3`, both sha256
+  match the values pinned at install).
+- **CLOSED:** the dex → java/smali gap is **gone** — `/root/re_apk.sh` gained a decompile
+  step (section 7), so the offline triage is end-to-end from APK to java sources.
+  Still absent: **ghidra** and **frida** (frida is device-side, not a proot concern).
+- The gap that *replaced* it: nothing in this doc's own summary said so until
+  2026-10-09 — the two bullets above sat here stale while the table at the top of this
+  section already listed the tools as installed. A one-line summary and a detail table
+  inside the same page disagreed for a day. See PLAYBOOK (DEFECT entry).
 - **ANSWERED 2026-10-08 by the decompile step:** `storeApiKeySecurely(key)` **stores
   nothing**. It is one `Toast` telling the user to paste the key into `/root/.profile`
   by hand (`echo 'export SERVICE_KEY="<key>"' >> /root/.profile`) — and the caller then
