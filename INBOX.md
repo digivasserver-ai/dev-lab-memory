@@ -3348,3 +3348,33 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not treat a `gitlab/duo-chat-*` entry in the catalog as usable — already a recorded 403,
   not a new incident and not a signal-36 artifact.
 - Do not re-probe these three hoping for a reply; all three failed identically at provider auth.
+
+## 2026-10-09 07:26Z — relayed from model-probe (ses_ee57ddb98ffekHCpI9KDiGEFqV)
+
+### Context for a fresh context
+- Lab was mid-way through a **full-catalog model probe**. `/tmp/model_probe.log` last line is `2026-10-08T07:48:54Z probing 135 model(s)` with **no** `probe complete` line after it.
+- Last committed result is still the earlier provider-filtered pass: `/root/dev-lab-memory/models.json` has `probed_at: 2026-10-08T07:45:55Z`, 11 `opencode/*` models, 9 usable.
+- Session: dir `/root`, title `model-probe`, model `gitlab/duo-chat-fable-5`, created 07:54:59Z, spawned by `/root/model_probe.sh:95-97` (`opencode run --standalone --auto --title "model-probe"`).
+
+### What was asked for
+- Machine-invoked liveness probe, not a human request. `PROBE_PROMPT="Reply with exactly: PROBE-OK-7Q2"` (`/root/model_probe.sh:47`); success = that exact string in output (`:100`).
+- Recorded user turn is that prompt (with a literal leading quote) plus a 135-line TSV catalog: 57 `nvidia`, 37 `github-copilot`, 30 `gitlab`, 11 `opencode`, all `listed`.
+
+### What landed
+- **Nothing.** Assistant row: `content: []`, `finish: "error"`, no tool calls, no files written.
+- Error `provider.unknown`: "Access denied to GitLab AI features (https://gitlab.com) ... 403 Forbidden". Idle row outcome `failed`.
+- Whole run is a wash — query over `session_v2`/`session_message` for sessions created after 07:48:54Z: **63** `model-probe` sessions (37 `github-copilot`, 26 `gitlab`); **62 `error`**, 1 with no assistant row, **zero** returned the probe string. 37/37 copilot = `provider.invalid-request` HTTP 400; 25/26 gitlab = `provider.unknown` 403.
+- Last session 08:33:09Z; `nvidia` (57) and `opencode` (11) were **never reached**.
+
+### Open threads
+- `nvidia` and `opencode` verdicts for the 135-model run: **not determinable** — no sessions, no completion line. Re-running is required; do not infer them from the 07:45 run.
+- Cause of the 37 copilot HTTP 400s (auth vs entitlement vs unknown-model): **not determinable** from the DB. The note inside `models.json` says the catalog lists models this environment cannot authenticate — plausible, unconfirmed here.
+- One orphaned probe temp file survives, `/tmp/mp.ZFuejw` (08:34): 11 retry lines then the same GitLab 403, but for `duo-chat-opus-5` — a **different** model/session.
+- No `model_probe` process alive, so nothing is still writing results.
+- This session's prompt has the catalog appended, which `model_probe.sh:96` does **not** send. Which caller produced that variant is not determinable.
+
+### Do not repeat
+- Don't re-probe `github-copilot/*` or `gitlab/*` expecting different answers: 63 attempts, 0 usable, all with an identical recorded error.
+- Don't present the 07:45 `opencode` result (9/11 usable) as covering this run — separate filtered pass; `models.json` was never overwritten.
+- Don't read "0 usable" as "these providers can never work" — one run's HTTP status codes, and an empty/killed batch here is INCONCLUSIVE, not absent.
+- Don't hand-edit `models.json`; `/root/model_probe.sh:224-267` regenerates it (tmp+mv).
