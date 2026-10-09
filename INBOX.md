@@ -2533,3 +2533,127 @@ Relayed from session `ses_ee2d2f858ffeaTCTyWt2P6e7Nm` (opencode 2.0.22, model op
 - Do not read the `listed` column as "usable" — this session is the counter-example: catalog-listed, endpoint 403.
 - Nothing was falsified or corrected in-session, so the only dead end is the 403 itself.
 - This entry carries no finding the sibling `ses_ee55e076` relay lacks; if you only need the Duo verdict, read that one and skip this batch.
+
+## 2026-10-09T00:17Z — relayed from model-probe (ses_ee5612f12ffeP7nq8sYwHJb71b)
+
+### Context for a fresh context
+- Not human work: one child of the automated sweep in `/root/model_probe.sh`, which runs
+  `opencode run --standalone --auto --model "$model" --title "model-probe" "$PROBE_PROMPT"`.
+  Every such child carries that title and the same prompt.
+- State when it ran (from `/root/.local/share/opencode/opencode.db`, UTC 2026-10-08): a full
+  135-model sweep started 07:48:54Z — the last line of `/tmp/model_probe.log`. This session is one
+  of the 16 gitlab/* probes run 08:10:07Z–08:33:09Z. `/root/dev-lab-memory/models.json` has
+  `probed_at` 2026-10-08T07:45:55Z, lists only the 11 `opencode/*` models, and predates the sweep.
+
+### What was asked for
+- User turn was exactly `Reply with exactly: PROBE-OK-7Q2` (the unguessable token at
+  `/root/model_probe.sh:47`), plus the 135-line `opencode models` catalog appended as text.
+- Intent: prove whether `gitlab/duo-chat-opus-4-6` completes a live round trip. Catalog presence is
+  not entitlement — DEFECT-23, documented in `wiki/MODEL-400.md`.
+
+### What landed
+- Nothing succeeded, and the failure is the result. Assistant row `msg_11a9ee28e001v9npN2VmW22mGQ`:
+  `finish: error`, `content: []`, 0 rows in `part`, cost 0.0, all token counters 0, idle `failed`.
+  Error `provider.unknown`: "Access denied to GitLab AI features (https://gitlab.com) … Original
+  error: 403 Forbidden".
+- Reproduces the row already in `wiki/MODEL-400.md` (gitlab/duo-chat-* listed but not callable);
+  siblings `ses_ee5646f7affewR1Tk2uVEX0kuc` and `ses_ee562d29effenjYKtMKqn2PUQi` failed identically.
+- No file under `/root` written or modified; no commit, no tag.
+
+### Open threads
+- The 135-model sweep never logged completion: `/tmp/model_probe.log` ends at
+  `2026-10-08T07:48:54Z probing 135 model(s)`, models.json mtime still `07:48:27`. Cause of the
+  stop: not determinable from the DB. A leftover `/tmp/mp.ZFuejw` that `probe_one` deletes on
+  normal return, and no live `model_probe.sh` process now, are hints, not a diagnosis.
+- Verdicts for the 16 post-08:10Z sessions exist only as DB rows, unreconciled into `models.json`
+  or `wiki/MODEL-400.md`. Whether the 403 is account-level or instance-level: not determinable.
+
+### Do not repeat
+- Do not read `listed` / `status: active` in `opencode models` as "works": the catalog pasted into
+  this prompt lists 135 models, and the gitlab block alone is ~30 that cannot authenticate.
+- Re-probing `gitlab/duo-chat-*` is equally wasted — 403 is entitlement/auth, not a transient limit
+  (contrast `opencode/exo-free`, "Rate limit exceeded", the one worth retrying). Nor read a
+  `model-probe` title as substantive lab work: sibling gitlab sessions are near-identical.
+
+## 2026-10-09T00:21Z — relayed from model-probe (ses_ee562d29effenjYKtMKqn2PUQi)
+
+### Context for a fresh context
+- One turn of an automated `model-probe` sweep: opencode 2.0.22, cwd `/root`, model
+  `gitlab/duo-chat-opus-4-5`. Created 2026-10-08T08:24:31Z, dead 08:26:10Z.
+- The GitLab provider was already known-bad: `PLAYBOOK.md:503` (DEFECT-23) and
+  `wiki/MODEL-400.md:13` record `gitlab/duo-chat-*` → `Access denied to GitLab AI features`.
+- Harness in place: `/root/model_probe.sh` → `models.json`, log `/tmp/model_probe.log`.
+
+### What was asked for
+- One trivial round trip: `Reply with exactly: PROBE-OK-7Q2`.
+- The prompt also pasted the 5.3 KB model catalog as TSV (`<id>\tlisted\t<col3>`). Col3 is
+  empty on github-copilot/gitlab/opencode rows and `-` on nvidia rows — meaning not determinable.
+
+### What landed
+- Nothing. No files, scripts, commits or tags; no path under `/root` written.
+- `session_v2`: cost 0, tokens_input/output/reasoning all 0.
+- Sole assistant row (`seq 6`, 08:26:10.348Z): agent `build`, `finish: error`, `content: []`,
+  zero tool calls, zero `part` rows. Error `provider.unknown`: "Access denied to GitLab AI
+  features (https://gitlab.com) … Original error: 403 Forbidden".
+- Idle row 08:26:10.846Z, `outcome: failed`.
+
+### Open threads
+- Sweep output never landed: `/tmp/model_probe.log` ends at
+  `2026-10-08T07:48:54Z probing 135 model(s)` with no following `probe complete` (log mtime
+  07:48:54Z; read 2026-10-09T00:21Z). `models.json` still reads
+  `probed_at 2026-10-08T07:45:55Z`, 11 `opencode`-provider rows only (mtime 07:48:27Z).
+  Killed vs. still running: not determinable.
+- Cluster tally (`session_v2 where title='model-probe'`): 78 sessions — 65 error,
+  12 `finish: stop`, 1 with no assistant row. By provider: github-copilot 38, gitlab 26,
+  opencode 14. GitLab side = 25 × `provider.unknown`.
+- Same batch, same 403: `ses_ee5646f7affewR1Tk2uVEX0kuc` (duo-chat-haiku-4-5),
+  `ses_ee565edabffeorNEoT07TBNO0t` (duo-chat-gpt-6-sol).
+
+### Do not repeat
+- Do not re-probe a `gitlab/duo-chat-*` id for entitlement: denied at provider level, already
+  in PLAYBOOK DEFECT-23 and MODEL-400. This session adds no new evidence.
+- Do not read the pasted `listed` field or col3 as "works" — catalog status is not a
+  measurement (DEFECT-23).
+- Nothing was falsified or corrected here; no dead ends beyond the 403 itself.
+
+## 2026-10-09T00:22Z — relayed from model-probe (ses_ee5646f7affewR1Tk2uVEX0kuc)
+
+### Context for a fresh context
+- One turn of an automated `model-probe` sweep: opencode 2.0.22, cwd `/root`, slug `quick-garden`,
+  model `gitlab/duo-chat-haiku-4-5`. Created 2026-10-08T08:22:45Z, dead 08:24:28Z (read
+  2026-10-09T00:22Z).
+- GitLab provider was already known-bad: `PLAYBOOK.md:503` (DEFECT-23) and
+  `dev-lab-memory/wiki/MODEL-400.md:13` record `gitlab/duo-chat-*` → `Access denied to GitLab
+  AI features`. Harness: `/root/model_probe.sh` → `dev-lab-memory/models.json`, log
+  `/tmp/model_probe.log`.
+
+### What was asked for
+- One trivial round trip: `Reply with exactly: PROBE-OK-7Q2`.
+- The prompt also pasted the 5.3 KB model catalog as TSV (`<id>\tlisted\t<col3>`). Col3 empty on
+  github-copilot/gitlab/opencode rows, `-` on nvidia rows — meaning not determinable.
+
+### What landed
+- Nothing. No file under `/root` written or modified; no script change, commit or tag.
+- `session_v2`: cost 0, tokens_input/output/reasoning all 0.
+- Sole assistant row `msg_11a9b9ee1001UTq3hq0TkHWi7J` (08:24:20Z): agent `build`,
+  `finish: error`, `content: []`, zero tool calls. Error `provider.unknown`: "Access denied to
+  GitLab AI features (https://gitlab.com) … Original error: 403 Forbidden".
+- Idle row 08:24:21Z `outcome: failed`. The only system row is a `core/codemode` catalog
+  snapshot, not work.
+
+### Open threads
+- Sweep output still never landed: `/tmp/model_probe.log` ends at
+  `2026-10-08T07:48:54Z probing 135 model(s)` with no `probe complete`; `models.json` still
+  `probed_at 2026-10-08T07:45:55Z`, 11 `opencode`-provider rows, 9 usable, mtime 07:48:27Z. No
+  live `model_probe.sh` process now (`ps -eo pid,comm`). Killed vs. finished: not determinable.
+- 78 `title='model-probe'` sessions: 65 `finish: error`, 12 `stop`, 1 with no assistant row;
+  by provider github-copilot 38, gitlab 26, opencode 14. Verdicts for the post-08:10Z batch live
+  only as DB rows, unreconciled into `models.json` / `MODEL-400.md`. 403 account-level vs
+  instance-level: not determinable.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*`: denied at provider level, already DEFECT-23 / MODEL-400.
+  Same-batch siblings `ses_ee565edabffeorNEoT07TBNO0t` (duo-chat-gpt-6-sol) and
+  `ses_ee567762effe5J0EIHbQTHI49M` (duo-chat-gpt-6-luna) failed identically.
+- Do not read the pasted `listed` field as "works": catalog status is not a measurement.
+- Nothing was falsified or corrected here; the 403 itself is the only dead end.
