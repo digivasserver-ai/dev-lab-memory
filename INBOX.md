@@ -5090,3 +5090,96 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - Do not read the `opencode models` listing pasted into the user turn as evidence anything works. Its format matches `discover_models()` output in `model_probe.sh`; its provenance inside the message is not determinable, and `MODEL-400.md:121-122` already rules the catalog out as evidence.
 - Do not hand-edit `models.json` or `MODEL-400.md` from a probe child — the probe script owns those writes, and only on a completed run.
 - Re-probing Copilot models one by one is already recorded as a dead end (`MODEL-400.md:100-101`, HTTP 400 for `claude-opus-5.5`). This session reproduced it on `claude-fable-5`; do not spend more turns rediscovering it.
+
+## 2026-10-09T09:22:01Z — relayed from Connecting to Agensi MCP and running mcp-audit skill (ses_ee00ccc69ffeqXvCZ9NbOUZ14L)
+
+**Context for a fresh context**
+- The lab already has an MCP-audit business track in the memory repo: `/root/dev-lab-memory/GO-TO-MARKET-MCP-AUDIT.md` (status line still reads ACTIVE, 2026-10-02), with proof assets (public toolkit `digivasserver-ai/mcp-audit-toolkit`, methodology doc, 3 upstream PRs on `chrisjohntapp/suse-mcp`). `INBOX.md` (tab B, 2026-10-04) records that same track as **paused, not cancelled**, frozen at M1+M2 — the two files disagree.
+- `agensi` was already registered before this session: `/root/.config/opencode/opencode.jsonc:157-162`, nested inside a `servers` object under `mcp` (non-standard shape). File mtime 2026-10-09 00:54Z, ~8h before the session began.
+- Session ran on `nvidia/nemotron-3-ultra-550b-a55b`, agent `build`; 2 user turns, 8 assistant rows, cost ≈ $0.053.
+
+**What was asked for**
+- A 5-step script: add agensi MCP (`https://mcp.agensi.io/mcp`), reconnect, `get_skill mcp-audit` + one-line summary, ask the user for their *real* input, `run_skill` with exactly that, then show the result and remaining monthly free runs.
+- Stated guardrail: "Do not make up example input" — 3 free runs/month, 1 per skill, so the run had to use the user's own material.
+
+**What landed**
+- `get_skill` succeeded: `mcp-audit` acts as a live MCP client (schema↔handler drift, TypeError-on-every-call, platform paths, missing binaries) then scans the repo for leaked credentials. Page `https://agensi.io/skills/mcp-audit`, 100 credits, creator "Digivas" (`agensi.io/creators/digivas-server`) — same material as this lab's own SUSE MCP audit.
+- **No files written, no commits, no tags.** Every tool call in `session_message` was `execute` wrapping a single Agensi call; there is no write/edit/shell call anywhere in the session.
+- `run_skill` did **not** execute: `MCP server "https://mcp.agensi.io/mcp" requires a login before it can register a client`. No skill output. Remaining monthly runs are **not determinable** — `my_credits` / `my_free_runs` were never called.
+
+**Open threads**
+- Sign-in was never approved, so steps 4–5 never ran. Whether the failed attempt consumed one of the 3 free runs is **not determinable** — check before spending another.
+- Unreconciled doc conflict noted above: `GO-TO-MARKET-MCP-AUDIT.md` says ACTIVE, `INBOX.md` says paused.
+- `mcp.servers.agensi` nesting is non-standard; tools were live at session start, but whether a reload still registers them is **unverified**.
+
+**Do not repeat**
+- `get_skill` takes `slug`, **not** `skill_slug` (first call failed: `agensi_get_skill: slug: Missing key`). `run_skill` *does* take `skill_slug`. Asymmetric — read each schema.
+- Step 1 was never needed: no config edit was made, the server was already registered and its 20 tools already loaded.
+- Told not to fabricate input, the assistant still ran `run_skill` with the placeholder `"test audit of a sample MCP server"`.
+- The sign-in link `https://agensi.io/auth/mcp?redirect=mcp.agensi.io/mcp` handed to the user has **no tool call behind it** — the error string carried no URL and no further call was made. Treat it as unverified, not as a returned value.
+## 2026-10-08T07:48:56Z — relayed from model-probe (ses_ee583665cfferwL9MgJ3pkIq08)
+
+### Context for a fresh context
+- Probe child, not a work session: spawned by `/root/model_probe.sh` probe mode
+  (`model_probe.sh:95-96`, `opencode run --standalone --auto --model "$model" --title "model-probe"`).
+- Started 2 s after the last line of `/tmp/model_probe.log` — `2026-10-08T07:48:54Z probing 135 model(s)` —
+  so it is child #1 of the full sweep, alphabetically first: `github-copilot/claude-fable-5.1`.
+- Its pasted catalog block holds exactly 135 ids (37 github-copilot, 30 gitlab, 57 nvidia, 11 opencode),
+  matching that 135 — this session carries the sweep's whole target list.
+- VERIFIED read of `session_v2`: title `model-probe`, dir `/root`, slug `hidden-star`, agent `build`,
+  tokens 0/0, cost 0.0, `idle_outcome: failed`, `time_idle` 2026-10-08T07:48:58.391Z.
+
+### What was asked for
+- The stock liveness prompt `"Reply with exactly: PROBE-OK-7Q2"` plus the `opencode models` catalog dump.
+- Intent: only a live round trip proves entitlement; the catalog listing is not evidence.
+
+### What landed
+- Nothing. No file written, no script changed, no commit, no tag; `session_message.data.content` is `[]`.
+- VERIFIED from `session_message.data`: `finish: "error"`, type `provider.invalid-request`, status `400`,
+  body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- Failed fast: assistant msg created 07:48:57.078Z, completed 07:48:58.374Z (~1.3 s), 0 tokens.
+- `/root/dev-lab-memory/models.json` still reads `probed_at: 2026-10-08T07:45:55Z`, 11 models, 9 usable —
+  the earlier `--providers opencode` run, not this sweep.
+
+### Open threads
+- The 135-model sweep this child belonged to is DEAD and never wrote an inventory: `pgrep -af model_probe.sh`
+  returns nothing and `/tmp/model_probe.log` has no `probe complete:` line after 07:48:54. Cause not
+  determinable from session data (signal 36 vs manual kill vs timeout — no parent rows read).
+- Whether to re-run it is unresolved: `wiki/MODEL-400.md:12` already records all `github-copilot/*` as HTTP 400,
+  but the 57 `nvidia/*` and 30 `gitlab/*` verdicts of that sweep were never recorded anywhere.
+- The auth wiring behind the Copilot 400 was not diagnosed here.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` — RECORDED dead at `wiki/MODEL-400.md:12`, and line 121 says
+  "Do not chase Copilot." This child only adds a fourth identical 400.
+- Do not read that 400 as an outage or a per-model defect: the relay of the sibling sweep produced the
+  byte-identical failure across three different model IDs (`/root/relay_out/ses_ee582aa9fffeBaqup34DV4Dm0y.md`).
+- Do not treat the stale `models.json` as "the probe is still running" — fresh pages are not evidence of a
+  running loop (AGENTS.md); `pgrep` shows the process is gone and the atomic `mv` never happened.
+- Title `model-probe` is not substantive work; the entire artifact is one 400.
+## 2026-10-08T07:48:45Z — relayed from g (ses_ee5838ea4ffekqAhphftbv2wMN)
+
+**Context for a fresh context**
+- Observed at relay time 2026-10-09T09:23Z, ~26h after the session ran; the lab state *at* session start is not determinable from the DB (session_message carries no environment snapshot).
+- Memory repo HEAD `7ddfa23` "auto scan 20261009_092117" (VERIFIED: `git -C /root/dev-lab-memory log -1`).
+- `loop_watchdog.sh --status` → **7/8 up**; the 8th slot (watchdog itself) is unsupervised by design. VERIFIED by command above.
+- MASTER_MAP.md written 2026-10-09T09:21:20Z, INBOX.md 09:22:28Z — both fresh.
+
+**What was asked for**
+- One user turn, verbatim: `reply with exactly: PROBE-OK-7Q2`.
+- A model round-trip / instruction-following probe. No lab work requested.
+
+**What landed**
+- Assistant replied exactly `PROBE-OK-7Q2` — no wrapper text, no tool calls (VERIFIED: `session_message` row idx 1, content[].text).
+- Model `z-ai/glm-5.3` via provider `nvidia`, agent `build` (VERIFIED: `session_v2.model` / assistant row `.model`).
+- Cost 0.0; tokens input 62 / output 4 / reasoning 42 / cache read 9728, cache write 0 (VERIFIED: `session_v2.tokens_*`).
+- `idle_outcome = succeeded`, `finish = stop` (VERIFIED: `session_v2.idle_outcome`).
+- Files written, scripts changed, commits, tags: **none**. `session_message` holds exactly 3 rows (user, assistant, idle) and no tool-call parts.
+
+**Open threads**
+- Nothing unfinished. The probe passed, so there is no follow-up work implied by this session.
+- Unverified: whether the exact-match reply was checked by any caller. No verifier row exists in the DB.
+
+**Do not repeat**
+- There are no dead ends to record — the session never forked into a wrong path.
+- Do not treat this session as evidence about lab state, model quality beyond one trivial instruction, or any service health. It touched nothing.
