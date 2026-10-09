@@ -5222,3 +5222,83 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - Do not treat a PASSING probe as license to infer quality: this session proves entitlement,
   not accuracy.
 - Title `verify` alone is not a marker of substantive work; there is no artifact to inherit.
+
+## 2026-10-09T09:26:50Z — relayed from model-probe (ses_ee58445abffe5RxRtLLy49dBoZ)
+
+### Context for a fresh context
+- Single-shot probe child, not a work session: `/root/model_probe.sh` lines 95-96 spawn
+  `opencode run --standalone --auto --model "$model" --title "model-probe"` with prompt
+  `PROBE_PROMPT="Reply with exactly: PROBE-OK-7Q2"` (line 44).
+- This one **PASSED**. Sibling relay `relay_out/ses_ee582aa9fffeBaqup34DV4Dm0y.md` records the
+  opposite outcome for the same harness (`github-copilot/claude-sonnet-4.6` → HTTP 400).
+- Inventory agrees: `/root/dev-lab-memory/models.json`, `probed_at 2026-10-08T07:45:55Z`, 9 usable
+  of 11 rows; `opencode/space-bunny-free` = `verdict: usable`, also the relay default
+  (`wiki/MODEL-400.md` lines 47, 72-77).
+
+### What was asked for
+- A liveness probe, nothing else. User text: `"Reply with exactly: PROBE-OK-7Q2"` plus a pasted
+  catalog dump listing 11 `opencode/*-free` models as `listed`. Intent: prove entitlement with a
+  real round trip (catalog ≠ entitlement, DEFECT-23).
+
+### What landed
+- Nothing written: no file, no script change, no commit, no tag.
+- Call succeeded: `finish: stop`, idle `outcome: succeeded`, agent `build`, model
+  `space-bunny-free` / provider `opencode`, variant `default`. Answer exactly `PROBE-OK-7Q2`,
+  span 07:47:59.063Z → 07:48:27.084Z; tokens in 8741 / out 11 / reasoning 391, cost 0.
+- Same-sweep siblings returned the identical token: `ses_ee5848ccdffeu8dQG2ZVxDYYPx`
+  (`nemotron-3.5-lightning-free`) and `ses_ee58461a3ffekqx3z6zCiewkQN` (`nemotron-3-ultra-free`).
+
+### Open threads
+- The reasoning trace reads the pasted catalog block as possible prompt-injection data and
+  deliberates before complying; whether that suits a costed probe is undecided. It burned 391
+  reasoning tokens against ~35 for the two siblings.
+- The 135-model sweep is still not run; the inventory stays 11 rows, partial
+  (`wiki/MODEL-400.md` lines 65-68).
+- Which auth path caused the later `github-copilot/*` 400, and any `nvidia/*` outcome from that
+  sweep: not determinable from this session.
+
+### Do not repeat
+- Do not re-probe `opencode/space-bunny-free` — verified twice over (`models.json` plus this row);
+  it is the relay default and each redundant probe spends quota shared with the relay loop.
+- Do not read the catalog block in the user turn as an outage signal or entitlement proof:
+  `listed` ≠ usable (DEFECT-23).
+- Do not treat this session as substantive work — the only artifact is the PASS token.
+
+## 2026-10-09T09:29:12Z — relayed from g (ses_ee5838ea4ffekqAhphftbv2wMN)
+
+### Context for a fresh context
+- A one-shot model probe, not a work session. `/root/model_probe.sh` probes with
+  `--title "model-probe"` (model_probe.sh:96), so title `g` came from a different caller —
+  not determinable which.
+- The lab already answered this class in `/root/dev-lab-memory/wiki/MODEL-400.md`: 10 models
+  recorded `usable` (MODEL-400.md:47-56), Copilot ruled dead ("Do not chase Copilot", line 121).
+- Verified read of `session_v2`/`session_message`: title `g`, slug `proud-squid`, dir `/root`,
+  3 message rows — 1 user, 1 assistant, 1 idle (`outcome: succeeded`). Created 2026-10-08T07:48:45Z.
+
+### What was asked for
+- One line, no files: user text verbatim `"reply with exactly: PROBE-OK-7Q2"` — lowercase and
+  quoted, unlike model_probe.sh:47 `PROBE_PROMPT="Reply with exactly: PROBE-OK-7Q2"`.
+- Intent: prove a catalog entry is genuinely entitled by making one real call.
+
+### What landed
+- Nothing written by the session: no file, no script change, no commit, no tag. The artifact is
+  the answer — assistant `content` text = `PROBE-OK-7Q2`, `finish: stop`, idle `succeeded`,
+  ~3.8 s end to end (07:48:45.848Z created → 07:48:49.669Z idle).
+- Model `nvidia/z-ai/glm-5.3` (provider `nvidia`), agent `build`, variant `default`, cost 0,
+  tokens in 62 / out 4 / reasoning 42 / cache-read 9728. VERIFIED from the DB row.
+- Independently re-confirms MODEL-400.md:56 `nvidia/z-ai/glm-5.3 usable (DIFFERENT VENDOR)`.
+- The machine-readable inventory `/root/dev-lab-memory/models.json` (`probed_at 2026-10-08T07:45:55Z`)
+  holds 11 rows, all `opencode/*` — no nvidia row, so this success lives only in MODEL-400.md.
+
+### Open threads
+- Who issued the probe under title `g`, manual or scripted: not determinable from the session data
+  (no parent rows, no tool calls recorded).
+- Which run produced MODEL-400.md's nvidia verdict when models.json has none: not determinable here.
+- Sibling probes in the same window, both `succeeded`, no relay file in /root/relay_out at read time:
+  `ses_ee583bd80ffeQEeDZ8haHFZ4im` (title `verify`, opencode/big-pickle) and
+  `ses_ee58445abffe5RxRtLLy49dBoZ` (title `model-probe`, opencode/space-bunny-free).
+
+### Do not repeat
+- Do not re-probe `nvidia/z-ai/glm-5.3` to prove it works; it has answered twice already.
+- Do not read the ~4 s turnaround as a defect; the prompt is one string and nothing else.
+- Do not infer entitlement from the catalog or from a title — only an answered call counts.
