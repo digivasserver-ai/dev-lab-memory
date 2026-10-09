@@ -3811,3 +3811,73 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - `listed` in the pasted catalog is catalogue presence, not entitlement — do not read it as a working-model list.
 - Do not read the empty assistant `content` as "the model replied empty"; `finish: error` plus the 400 body is the real outcome, and it lives only in the **last** assistant row's `error` field.
 - Do not read the missing `probe complete:` line in `/tmp/model_probe.log` as proof the 135-model sweep crashed.
+
+## 2026-10-08T07:52:27Z — relayed from model-probe (ses_ee5802bdaffe6cFr266tJ2E4qO)
+
+### Context for a fresh context
+- Automated single-shot model probe, directory `/root` (project `cd31f2124f23b5c0556ebda23ab6bff6bdc91712`), opencode v2.0.22, slug `tidy-falcon`, target `github-copilot/gpt-5-mini`, agent `build`. Created 07:52:27Z, idle 07:52:29Z (~2 s), `session_v2.idle_outcome = failed`.
+- Lab state: `/root/dev-lab-memory/models.json` (1982 B, `probed_at` 2026-10-08T07:45:55Z) is from the **opencode-provider-only** run — 11 rows, all provider `opencode`, note "Verdict is from a live probe, not from the catalog". Zero copilot rows.
+- `/tmp/model_probe.log` ends at `2026-10-08T07:48:54Z probing 135 model(s)` with **no** following `probe complete:` line, and `ps -eo pid,comm` shows no `model_probe` process alive (checked 2026-10-09). Whether that sweep exited or was killed is **not determinable**.
+- `dev-lab-memory/wiki/MODEL-400.md` already documents catalog != entitlement; this probe is a further data point, not a new finding.
+
+### What was asked for
+- One user turn: the literal instruction `Reply with exactly: PROBE-OK-7Q2`, with the whole raw `opencode models` listing (github-copilot / gitlab / nvidia / opencode) pasted behind it.
+- Intent: sentinel liveness check of a single model. No repair and no lab change requested.
+
+### What landed
+- **Nothing.** `session_message` holds exactly 3 rows for this session id: 1 user, 1 assistant, 1 idle. No tool calls, no files written, no commits, no tags.
+- The assistant row: `finish: "error"`, `content: []`, model `github-copilot/gpt-5-mini` (variant default).
+- Error: `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- `session_v2.tokens_input` and `tokens_output` are both 0, `cost` 0.0. Failed ~100 ms after the user row.
+
+### Open threads
+- Sibling copilot probes in the same sweep fail byte-identically: `ses_ee5804641ffe9QI8A1IZ1C38go` (gpt-5.6-terra), `ses_ee5805798ffekBzm1g7Nf8JvBS` (gpt-5.6-sol), `ses_ee58017f4ffe5ijUtdi8F90AUt` (gpt-6.1-sol, already relayed into `INBOX.md`).
+- Deliberate non-fix: *why* the copilot credential is rejected is **not determinable** from this data; `MODEL-400.md` was deliberately left unedited — a single-file relay is not the place.
+- Unverified: whether any `github-copilot/*` model is reachable at all in this lab. No copilot row has ever probed successfully.
+- The interrupted 135-model sweep has no recorded outcome and no obvious owner.
+
+### Do not repeat
+- Do not re-probe this model: the 400 is deterministic, not transient, and at least four sessions now share the identical body.
+- `listed` in the pasted catalog is catalogue presence, not entitlement — do not read it as a working-model list.
+- Do not read the empty assistant `content` as "the model replied empty". `finish: error` plus the 400 body is the real outcome, and it lives only in the **last** assistant row's `error` field.
+- Do not read the missing `probe complete:` line in `/tmp/model_probe.log` as proof the 135-model sweep crashed.
+## 2026-10-09T08:18:46Z — relayed from model-probe (ses_ee5804641ffe9QI8A1IZ1C38go)
+
+### Context for a fresh context
+- One probe session inside a full `model_probe.sh` sweep of 135 models started 2026-10-08T07:48:54Z
+  (last line of `/tmp/model_probe.log`); sweep log has **no** `probe complete` line after that.
+- Sweep background: `opencode models` had listed 17 `github-copilot/*` as available but none answer;
+  recorded in `/root/dev-lab-memory/wiki/MODEL-400.md:12` and PLAYBOOK DEFECT-23.
+- Relay loop is not implicated — `relay_watch.sh:67` pins `RELAY_MODEL=opencode/space-bunny-free`
+  and passes `--model` explicitly (`relay_watch.sh:283`); relay sessions were succeeding on 2026-10-09.
+
+### What was asked for
+- Machine probe, no human turn. User text = `"Reply with exactly: PROBE-OK-7Q2"` plus an
+  `opencode models` catalog dump as context. Intent: prove `github-copilot/gpt-5.6-terra` answers.
+
+### What landed
+- Nothing. No files, scripts, commits or tags; assistant `content` was `[]` (zero tool calls).
+- `session_v2` row: title `model-probe`, directory `/root`, version 2.0.22, cost 0.0, all token counts 0,
+  `idle_outcome=failed`. 3 `session_message` rows: 1 user, 1 assistant, 1 idle (outcome `failed`).
+- Created 07:52:21.399Z, idle 07:52:23.973Z (~2.6 s wall).
+- Assistant row: agent `build`, model `github-copilot/gpt-5.6-terra` (variant `default`),
+  `finish=error`, `provider.invalid-request`, HTTP 400, body:
+  `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- Sibling probe sessions `ses_ee580682cffecsdR5qqmuRFot7` (gpt-5.6-luna) and
+  `ses_ee5805798ffekBzm1g7Nf8JvBS` (gpt-5.6-sol) failed with the byte-identical error.
+- `/root/dev-lab-memory/models.json` has `probed_at=2026-10-08T07:45:55Z`, 9/11 opencode models usable —
+  it predates this sweep, so **no** Copilot verdict from this run reached models.json.
+
+### Open threads
+- Whether the 135-model sweep ever completed is not determinable from the data: no `probe complete`
+  line, no `model_probe` process alive (`ps -eo pid,comm`), and `models.json` mtime 07:48:27 < 07:48:54 start.
+- Root cause is auth, not outage (inference from the 400 body, not separately verified): `/root/.profile`
+  exports `GITHUB_TOKEN` (a PAT), `opencode.jsonc` has no `provider` block, and no `auth.json` exists.
+- Copilot probes are a deliberate non-goal per `MODEL-400.md:121`; no fix attempted, none in flight.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` expecting a different answer: all 6 sessions in the 07:52:12–07:52:38
+  cluster and every later copilot probe fail identically. This is a config/auth condition, not a provider outage.
+- Do not chase gitlab/duo-chat-* either — same sweep, same outcome ("Access denied to GitLab AI features").
+- Do not treat this session as evidence about `gpt-5.6-terra` itself; nothing was returned by the model.
+- No corrections were made in this session, so there are no further dead ends to record.
