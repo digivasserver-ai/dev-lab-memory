@@ -3881,3 +3881,45 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not chase gitlab/duo-chat-* either — same sweep, same outcome ("Access denied to GitLab AI features").
 - Do not treat this session as evidence about `gpt-5.6-terra` itself; nothing was returned by the model.
 - No corrections were made in this session, so there are no further dead ends to record.
+
+## 2026-10-09T08:21Z — relayed from model-probe (ses_ee5805798ffekBzm1g7Nf8JvBS)
+
+### Context for a fresh context
+- Autonomous `model-probe` harness run in `/root`, not interactive work. 78 sessions carry
+  the title `model-probe` (`select count(*) from session_v2 where title='model-probe'`).
+- Probe ran 2026-10-08T07:52:16.641Z → 07:52:18.662Z (~2.0 s total, ~1.1 s in the model call).
+- This failure class is already documented in `dev-lab-memory/wiki/MODEL-400.md` — do not
+  read the entry below as a new discovery.
+
+### What was asked for
+- One turn: reply with exactly `PROBE-OK-7Q2`. A 5353-char model listing was attached to the
+  same message (`files: []`, text-only). Intent: prove one specific model answers.
+
+### What landed
+- Nothing landed. Assistant row: agent `build`, model `github-copilot/gpt-5.6-sol`
+  (variant `default`), `content: []`, `finish: error`; `idle` outcome `failed`.
+- Error verbatim: `provider.invalid-request`, HTTP 400 —
+  `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- Zero tool calls, zero files written, no script touched, no commit or tag. `/root` unchanged.
+- Two sibling probes fired the same second with the identical prompt and the identical error:
+  `ses_ee580682cffecsdR5qqmuRFot7` (gpt-5.6-luna) and `ses_ee5809be8ffe3rEEWsER29EAaG` (gpt-5.5).
+  So the 400 is provider-wide for `github-copilot/*`, not specific to gpt-5.6-sol.
+- Sharper cause than MODEL-400.md line 12 records ("no Copilot auth"): the server rejected the
+  *credential type* — a Personal Access Token presented to an endpoint that accepts only Copilot
+  OAuth tokens. Whether a PAT is what the lab's auth store holds: **not determinable** here.
+
+### Open threads
+- The probe harness has no fallback: one 400 and the session ends. MODEL-400.md lines 114-120
+  flags two-provider resilience as deliberately not implemented until the inventory is a full sweep.
+- Whether `gpt-5.6-sol` / `gpt-5.6-luna` / `gpt-5.5` were ever reachable here: not determinable
+  from these rows; all three failed before any model-side processing.
+- Nothing was deliberately left unfixed — this session made no edits to attempt.
+
+### Do not repeat
+- Do not re-probe any `github-copilot/*` model hoping for a different result. MODEL-400.md
+  lines 121-122: "Do not chase Copilot. 17 models listed, none usable without a Copilot
+  subscription or another provider key. Catalog ≠ entitlement."
+- Do not read `listed` in the attached catalog as `usable` — all three siblings in this cluster
+  are the counter-example, same 400.
+- Do not chase the signal-36 / freeze angle for this session: it died on a provider HTTP 400
+  after ~1.1 s, and no local process was killed.
