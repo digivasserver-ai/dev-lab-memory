@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-09T21:05:51+00:00 | scan_id=422
+Updated: 2026-10-09T21:07:25+00:00 | scan_id=423
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 93G | 133G | 42% | / |
+| /dev/block/dm-63 | 225G | 93G | 132G | 42% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-09T21:05:51+00:00 | scan_id=422
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 93G | 133G | 42% | /sdcard |
+| /storage/emulated/0 | 225G | 93G | 132G | 42% | /sdcard |
 
-## /sdcard/Download (188 entries)
+## /sdcard/Download (189 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -195,6 +195,7 @@ Updated: 2026-10-09T21:05:51+00:00 | scan_id=422
 - terminal-backup-20261009_115537.tar.gz (82011190 bytes, 2026-10-09T11:56:41+00:00)
 - terminal-backup-20261009_120733.tar.gz (82240673 bytes, 2026-10-09T12:09:13+00:00)
 - terminal-backup-20261009_134335.tar.gz (84279172 bytes, 2026-10-09T13:44:47+00:00)
+- terminal-backup-20261009_210550.tar.gz (86801157 bytes, 2026-10-09T21:07:16+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
@@ -215,7 +216,7 @@ Updated: 2026-10-09T21:05:51+00:00 | scan_id=422
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_422_20261009_210551.md
+- latest terminal_md: /root/sessions/terminal_423_20261009_210725.md
 - subfolder: /root/sessions/
 
 ## Notes
