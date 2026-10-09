@@ -4274,3 +4274,40 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 **Do not repeat**
 - Re-probing `github-copilot/*` model-by-model: 38 identical 400s already. Filter at provider level (`/root/model_probe.sh --providers X,Y`).
 - Do not treat `opencode models` `listed`/`active` as "works" — that gap is the entire reason MODEL-400.md exists.
+
+## 2026-10-08T07:50:52Z — relayed from model-probe (ses_ee581b6c2ffe0RRROsPaggxDrp)
+
+Context for a fresh context:
+- A one-turn smoke test of an opencode session: send an exact-string prompt and see whether the
+  selected provider/model actually answers. Live model catalog read from
+  /root/.local/share/opencode/opencode.db (mode=ro), table session_message.
+- Sibling `model-probe` sessions from the same run exist (ses_ee581eb21ffeP0oClulPyG5a8H,
+  ses_ee58224b1ffe...) and were NOT examined here.
+
+What was asked for:
+- Prompt was: reply with exactly `PROBE-OK-7Q2`, followed by a pasted model-catalog listing
+  (provider/model/status triples) for github-copilot, gitlab, nvidia and opencode.
+- Intent: confirm end-to-end provider reachability, not a code change.
+
+What landed:
+- Nothing. No files written, no tool calls in the assistant row (content array empty).
+- The single assistant row finished with finish=error, error.type=provider.invalid-request,
+  status 400; model was github-copilot/gemini-3.7-flash, agent `build`.
+  Response body: "checking third-party user token: bad request: Personal Access Tokens are not
+  supported for this endpoint". Verifiable by re-running the session_message query for this id.
+- The trailing `idle` row records outcome "failed".
+- VERIFIED 2026-10-08: catalog listing != usable endpoint. A model can be advertised by
+  `models` and still 400 at call time. Same theme as /root/dev-lab-memory/wiki/MODEL-400.md.
+
+Open threads:
+- No retry on another provider happened in-session; working vs. broken providers for this
+  credential set are not determinable from this session alone.
+- Whether the github-copilot credential needs replacing, or github-copilot should just be
+  treated as unusable, is undecided.
+- Two sibling probe sessions from the same batch are unexamined.
+
+Do not repeat:
+- Do not read model availability from the catalog listing alone; probe with a one-turn call.
+- Do not expect a 400 "Personal Access Tokens are not supported for this endpoint" to be a
+  transient/network fault — it came back instantly and deterministically.
+- Do not look for evidence of completed work in this session; there is none.
