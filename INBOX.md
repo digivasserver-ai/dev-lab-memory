@@ -3142,3 +3142,45 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
   `/proc/*/cmdline` walk self-hit (pid 28014) the same way. `ps -eo pid,comm` is clean —
   no probe process alive.
 - No dead end or correction was recorded in this session.
+
+## 2026-10-08T08:01:33Z — relayed from model-probe (ses_ee577ec22ffew8b5O34FSbvP50)
+
+### Context for a fresh context
+- `/root/model_probe.sh` sweep in flight: 135 catalog models, launched 2026-10-08T07:48:54Z
+  (`/tmp/model_probe.log`, last line, mtime 07:48). Each model = one throwaway
+  `opencode run --standalone --auto --model "$model" --title "model-probe"`.
+- `opencode models` catalog says `listed`/`active`; that is inventory, not entitlement
+  (`dev-lab-memory/wiki/MODEL-400.md:13` already records `gitlab/duo-chat-*` as 403-refused).
+- Session row: dir `/root`, slug `hidden-island`, v2.0.22, agent `build`,
+  model `{"providerID":"gitlab","id":"duo-chat-gpt-5-3-codex"}`.
+
+### What was asked for
+- One-shot liveness probe: echo `PROBE-OK-7Q2` (defined at `/root/model_probe.sh:47`) plus
+  a 135-row tab-separated catalog dump (37 github-copilot, 30 gitlab, 57 nvidia, 11 opencode,
+  every row `listed`).
+- The token is the whole measurement — `model_probe.sh:100` greps stdout for
+  `PROBE-OK-7Q2` to set `verdict usable`. Only a real completion can echo it.
+
+### What landed
+- Nothing on disk. No files, no commits, no tags, no tool calls — `content: []`.
+- Assistant row: `finish "error"`, `error.type "provider.unknown"`,
+  "Access denied to GitLab AI features … 403 Forbidden" (`gitlab.com`).
+- `session_v2`: cost 0.0, tokens 0/0/0, created 08:01:29Z → failed 08:03:03Z (~94 s).
+  Token never emitted → `gitlab/duo-chat-gpt-5-3-codex` is catalog-listed, entitlement-refused.
+- Third rung of a contiguous gitlab ladder: `ses_ee5797b88ffeM1wzQtHqMrnS3w` (gpt-5-2, 07:59:47Z),
+  this one (gpt-5-3-codex, 08:01:29Z), `ses_ee574bee6ffe0k9m9J9M2AKHnN` (gpt-5-4-mini, 08:04:57Z).
+
+### Open threads
+- No `probe complete` line for the 135-model run in `/tmp/model_probe.log` — only
+  `2026-10-08T07:48:54Z probing 135 model(s)`. How it stopped: **not determinable**.
+- `dev-lab-memory/models.json` `probed_at` stays 2026-10-08T07:45:55Z (11 opencode rows only).
+  The 135 results were never ingested, so this 403 is recorded nowhere durable.
+- Whether the sweep finished the remaining queue before dying: **not determinable** from
+  `session_message` for this session alone.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*` hoping for a different verdict — `MODEL-400.md:13` already
+  records the 403, and this is a repeating rung, not a fresh outage. Catalog ≠ entitlement.
+- Do not test probe liveness with `pgrep -af model_probe`; `ps -eo pid,comm` is the clean form
+  (a `/proc/*/cmdline` walk self-hits).
+- No dead end or correction was recorded in this session.
