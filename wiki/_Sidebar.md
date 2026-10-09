@@ -7,3 +7,6 @@
 - [[../SUSE]] — SUSE/openSUSE Linux MCP server (zypper, OBS, wiki, system info)
 - [[OPENSUSE-MCP-LANDSCAPE]] — independent MCP inventory (private, unsent; removed from the public toolkit on request)
 - [[OPENCONTRIBUTIONS]] — draft openSUSE User: profile page + rules for the quiet path
+- [[ADB-AUTOMATION-HANDBOOK]] — proot → Android command reference (app launch, messaging, media, settings, input, permissions, screenshots, file transfer, debugging, intents, playbooks)
+- [[ADB-SHELL-CAPABILITIES]] — uid 2000 capability audit
+- [[AUTOMATION-PLAYBOOK]] — playbook executor v1 + launcher contract

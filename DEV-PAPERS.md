@@ -16,7 +16,8 @@ Read in this order:
 11a. COMMUNITY-FOCUS.md — **THIS WEEK'S AGENDA: community projects that benefit from our knowledge base; K1–K7 knowledge inventory, T1–T5 targets, user/AI split
 12. wiki/POST-TUMBLEWEED.md — Tumbleweed data wiki + build study + extract study
 13. wiki/ADB-SHELL-CAPABILITIES.md — uid 2000 capability audit
-14. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract
+14. wiki/ADB-AUTOMATION-HANDBOOK.md — proot → Android command reference: app launch, messaging, media, settings, input, permissions, screenshots, file transfer, debugging, intents, playbooks
+15. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract
 15. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162)
 16. wiki/APK-DICTIONARY.md — brail dictionary: 20 on-disk APKs → package/version/intents/components
 16a. wiki/ANDROID-RE-REFERENCES.md — **cloned reference repos** (`/root/Awesome-Android-Reverse-Engineering`), how MASTER_MAP.md `## 3b` is generated from `REF_REPOS` in master_map_probe.py, the corrected tool inventory for this proot (aapt2/apksigner/keytool/d8 PRESENT; jadx/apktool/ghidra/frida NOT), and the 2026-10-08 workflow test via `/root/re_apk.sh` on the lab's own APKs
