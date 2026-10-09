@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-09T21:07:25+00:00 | scan_id=423
+Updated: 2026-10-09T21:20:40+00:00 | scan_id=424
 
 ## Disks
 
@@ -45,7 +45,7 @@ Updated: 2026-10-09T21:07:25+00:00 | scan_id=423
 - Michroma.zip (67708 bytes, 2026-10-07T18:44:10+00:00)
 - MinkLauncher-OpenSource-1.apk (15655892 bytes, 2026-10-03T16:51:57+00:00)
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (15142 bytes, 2026-10-09T13:45:01+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (15293 bytes, 2026-10-09T21:07:27+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -216,7 +216,7 @@ Updated: 2026-10-09T21:07:25+00:00 | scan_id=423
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_423_20261009_210725.md
+- latest terminal_md: /root/sessions/terminal_424_20261009_212040.md
 - subfolder: /root/sessions/
 
 ## Notes
