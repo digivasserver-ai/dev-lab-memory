@@ -344,6 +344,7 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - `download.opensuse.org/.../repomd.xml` returns 404 not a timeout = host reachable, wrong path. The zypper failure was a corrupt transfer of one package (file-magic), not connectivity.
 
 ## Android APK builds without Gradle (2026-10-04, pending 3 packages)
+- RE toolchain **installed 2026-10-08, re-verified live 2026-10-09**: `/root/fetch_re_tools.sh --verify` rc=0 → **jadx 1.5.6** + **apktool 3.0.3** (plain JVM jars in `/root/tools/`, wrappers `/root/bin/jadx` `/root/bin/apktool`, sha256 pinned at install). `re_apk.sh` step 7 is now dex→java, so offline triage is end-to-end. Still absent: **ghidra, frida** (frida is device-side). Owner doc `wiki/ANDROID-RE-REFERENCES.md`
 - **REINIT guide: wiki/REINIT.md** - rebuild this lab from a wiped phone or recreated proot, including the 10 invariants that cost the most time to learn. Read it first in a new session.
 - Gradle is unnecessary here: Termux ships **native aarch64** `aapt2` (16.0.0.4), `aapt`, `d8` (37.0.0), `apksigner` (37.0.0). `pkg` refuses to run as root from the proot, so **the user** must run `pkg install aapt2 d8 apksigner openjdk-21`.
 - `/root/build_apk.sh <project>` = kotlinc -jvm-target 17 -> d8 --min-api 26 -> aapt2 link -I android.jar -> inject dex -> apksigner, each stage failing loudly (notably: verifies classes.dex exists, and verifies the signature after signing). Generates its own debug keystore.
