@@ -199,6 +199,12 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Display: 3840x2160 native, override 1920x1080, density 320
 - Role: sideload / display / app-install testing. Lab device only.
 
+## Data-call economics / metadata tier (2026-10-09, user concept)
+- Benchmarked: `wiki/METADATA-TIER.md` + `/root/devspace/scripts/latency_bench.py`. Local read 0.37 ms vs adb `echo` 155 ms (419x), `getprop` 176 ms, `pm list packages -3` 219 ms, `dumpsys package` 6.1 s / 12 MB
+- Rule: **read locally, never re-derive what is already parsed** — commit parsed JSON (`wiki/android/app_audit_20261009.json`, 148 KB, replaced a 12 MB dumpsys)
+- `/` is f2fs `inline_data`/`inline_dentry`/lz4, so small files (MEMORY-CORE 4.4 KB) are stored in the inode — the fast tier already exists; no external drive needed
+- External USB ntfs3 volumes are `ro` and Permission denied for uid 2000 → cannot be a tier
+
 ## App registry + app audit (2026-10-09)
 - **Registry:** `wiki/android/APP-REGISTRY.md` — 33 in-scope apps with IDs LAB-A01..A33, versions read live from the device. Device folder `/sdcard/DevLab-Apps/` (id **DEVLIB-APPS-01**, `APKs/` + `scripts/`); the registry is the catalogue, the folder is the shelf. Rule: nothing is staged/installed without an ID + verdict
 - **Audit:** `/root/devspace/scripts/audit_apps.py` parses one `dumpsys package` (→ `/tmp/opencode/pkgdump.txt`, 12 MB, never committed — the evidence gate blocks it) into `/tmp/opencode/app_audit.json`. 664 stanzas, 184 third-party
