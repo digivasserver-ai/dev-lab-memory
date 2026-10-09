@@ -18,7 +18,7 @@ Read in this order:
 13. wiki/ADB-SHELL-CAPABILITIES.md — uid 2000 capability audit
 14. wiki/ADB-AUTOMATION-HANDBOOK.md — proot → Android command reference: app launch, messaging, media, settings, input, permissions, screenshots, file transfer, debugging, intents, playbooks
 15. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract
-15. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162) — **SUPERSEDED for counts by 15b**
+15c. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162) — **SUPERSEDED for counts by 15b**
 15b. wiki/ANDROID-INSTALLED-APPS.md — **live inventory, revision 2 (VERIFIED 2026-10-09)**: 664 total / 479 system / 185 third-party / 30 disabled from `pm list packages` (PackageManager, not `dumpsys`, which overcounts), device defaults (HOME `com.microsoft.launcher`, IME Gboard, browser Edge, dialer Samsung), third-party grouped into 10 families, 44 uncategorised, committed snapshot in `wiki/android/INSTALLED-APPS-20261009/`, refresh with `/root/list_apps.sh --snapshot ...`. Rules for AI: every package count carries its capture date, names only (no label API), `--show-versionname` does not exist, disabled ≠ uninstalled, root-manager presence ≠ active root. This is the known-variable entry in MEMORY.md
 16. wiki/APK-DICTIONARY.md — brail dictionary: 20 on-disk APKs → package/version/intents/components
 16b. wiki/android/APP-REGISTRY.md — **ID'd registry of the apps in the lab's scope** (LAB-A01..A33, X01 removed): Termux + 6 add-ons, aShellYou, Shizuku, Magisk/APatch/KernelSU, both F-Droid clients, editors, network/launcher/browser — with live versions and the two permission traps (root-manager presence ≠ active root; Greenify's accessibility service kills background apps). Paired with the device folder `/sdcard/DevLab-Apps/` id DEVLIB-APPS-01. Ends with an evidence-tagged removal proposal; nothing is uninstalled without approval
@@ -31,7 +31,7 @@ Read in this order:
 19. wiki/TERMUX-ADB-SAMSUNG.md — Termux/ADB on Samsung
 19a. wiki/SIGNAL-36.md — signal-36 killer: lifetime-vs-rate measurements, repro scripts, and the 2026-10-06 evidence that it is NOT proot (single unreplicated observation — replicate before trusting)
 19b. wiki/PURESHELL-ANDROID.md — Android build + PureShell: the ARM `aapt2` fix, no-NDK JNI, running Linux binaries without proot, device capability probes (KVM/AVF/Knox/storage), and the opencode/Bun-on-Android state
-19a. wiki/android/AI-PONT-TV-DEVICE-PROFILE.md — secondary lab device (Changhong TV, product DVB99OB), NOT main. Main = SM-S721B: live profile /root/device_profile.md, target /root/adb_main.sh, TV target /root/adb_tv.sh
+19c. wiki/android/AI-PONT-TV-DEVICE-PROFILE.md — secondary lab device (Changhong TV, product DVB99OB), NOT main. Main = SM-S721B: live profile /root/device_profile.md, target /root/adb_main.sh, TV target /root/adb_tv.sh
 20. wiki/PUTER-BUILDER-COMPARISON.md — builder comparison
 21. audit.jsonl — every tool call / savepoint, JSONL
 21a. wiki/MODEL-400.md — **which LLM models actually WORK here** (catalog ≠ entitlement), the DEFECT-23 incident (relay inherited a moving CLI default: exo-free → claude-haiku-5.5 → gitlab/duo-chat-gpt-6-1-sol; 2113 failed calls), the verified-working model list, `/root/model_probe.sh` usage, and that tool's own two bugs (stdin-swallowed loop, broken provider filter). Partial inventory: models.json (11 rows, 9/11 usable; full 135-model sweep not run).

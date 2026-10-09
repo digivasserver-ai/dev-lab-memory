@@ -1,6 +1,6 @@
 # App registry — in-scope programs, ID'd
 
-**Lab folder:** `/sdcard/DevLab-Apps/` (id **DEVLIB-APPS-01**) · **Audit data:** `/tmp/opencode/app_audit.json`
+**Lab folder:** `/sdcard/DevLab-Apps/` (id **DEVLIB-APPS-01**) · **Audit data (committed, durable):** `wiki/android/app_audit_20261009.json` — 184 third-party stanzas with permissions, installer, install/update times, versionName and targetSdk. Regenerate with `/root/devspace/scripts/audit_apps.py` (needs a fresh `dumpsys package` → `/tmp/opencode/pkgdump.txt`; the old `/tmp/opencode` copy was cleaned)
 **Status: VERIFIED 2026-10-09** — every version below read from the live device
 (`dumpsys package` parsed by `/root/devspace/scripts/audit_apps.py`), not from memory.
 

@@ -1,0 +1,59 @@
+# MEMORY-CORE — the compressed always-loaded layer
+
+**Built 2026-10-09.** Rule of this file: **one fact per line, tagged, ~60 lines.**
+Anything longer lives in the detail docs and loads on demand. `MEMORY.md` (89 KB,
+52 sections) is **no longer auto-loaded** — it is a reference now, read when a job needs
+the history.
+
+Tags — `[S]` stable (rule or identity, changes rarely) · `[V]` volatile (a number, a
+version, a state that drifts; re-verify with the command on the line before relying on it).
+
+## Identity
+- F-001 [S] host: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (`r12s`), Android 16, inside Termux
+- F-002 [S] phone → `/root/adb_main.sh` (resolves `product:r12s`); wireless IP:port rotates every restart, never hardcode. TV → `/root/adb_tv.sh`
+- F-003 [S] authorisation identity = `ro.product.device` (r12s), **never** the transport
+- F-004 [V] phone Tailscale 100.76.192.70; proot cannot run `tailscaled` (no TUN) — start it in Termux
+
+## Hard rules
+- F-010 [S] **signal 36** (BIONIC_SIGNAL_PROFILER, default TERMINATE): `trap '' 36` first line of every script; exposure = process **count**, not length; batch probes
+- F-011 [S] write atomically (tmp + `os.replace`, chmod 0644) — a kill mid-write truncates a tracked file
+- F-012 [S] never bluff: every claim `VERIFIED`/`RECORDED`/`DEFECT`; an empty or killed probe is **INCONCLUSIVE**, never "zero"
+- F-013 [S] device actions gated by `/root/devscope/devscope.py` (deny-first, no `--force`); widen via `devices.md`
+- F-014 [S] `/root/check_evidence.sh` blocks screenshots/dumpsys/APKs/IMEIs from commits; both sync scripts call it
+- F-015 [S] secrets live in `/root/.profile` + `opencode.jsonc` only; sync aborts a commit on a token-shaped match
+- F-016 [S] memory commits go through the sync scripts (secret + evidence scan), never raw `git push`
+
+## Commands
+- F-020 [S] "memory sync" → `/root/memory_sync.sh` · "save point" → `/root/savepoint.sh` · "master map" → `/root/master_map.sh`
+- F-021 [S] "leak scan" → `/root/leak_scan.sh` · "suse check" → `/root/suse_mcp_check.sh`
+
+## Toolchain
+- F-030 [S] no system python; `/root/bin/python3` is a uv 3.10 shim; java 17 present
+- F-031 [S] the only ARM native gap was `aapt2`, solved via `android.aapt2FromMavenOverride` → Termux aarch64 aapt2
+- F-032 [S] jadx 1.5.6 + apktool 3.0.3 in `/root/tools` (JVM jars — that is why they run on aarch64); `/root/re_apk.sh` is end-to-end. Verify: `/root/fetch_re_tools.sh --verify`
+- F-033 [V] still absent: ghidra, frida
+
+## Device state (re-verify before use)
+- F-040 [V] apps: 654 total / 175 third-party / 29 disabled @2026-10-09 14:16Z — `/root/list_apps.sh`
+- F-041 [V] defaults: HOME `app.murinelauncher` · IME `com.google.android.inputmethod.latin` · browser `com.microsoft.emmx` · dialer Samsung
+- F-042 [V] registry `wiki/android/APP-REGISTRY.md` (LAB-A01..A33); audit data `wiki/android/app_audit_20261009.json`
+- F-043 [V] accessibility services ON: `app.murinelauncher`, `com.asdoi.quicktiles`, `com.symeonchen.wakeupscreen`
+- F-044 [V] three root managers installed (Magisk, APatch, KernelSU-Next) — **presence ≠ active root**
+- F-045 [V] Termux storage granted (`MANAGE_EXTERNAL_STORAGE: allow`); `alsultan.shell` also granted then uninstalled
+
+## Dead ends — do not retry
+- F-050 [S] `alsultan.shell` VIEW intent: demanded the **Pro** version for a 2nd session; uninstalled on user order
+- F-051 [S] `com.termux/.app.RunCommandService`: AM refuses `Requires permission com.termux.permission.RUN_COMMAND` — `allow-external-apps=true` cannot help, the gate is before the app's code
+- F-052 [S] `io.github.swiftstagrime.termuxrunner` holds that permission but exposes no run intent (widget / QS tile / event only)
+- F-053 [S] `com.termux.widget` is not installed; the classic widget entry point does not exist here
+
+## Open
+- F-060 [V] live screen mirroring is uncovered (stills and recordings all work) — affects `wiki/TV-LINK-FLOATING-CONTROLLER.md`
+- F-061 [V] Termux setup script staged in `/sdcard/Download/`, never executed — no working transport
+- F-062 [V] 10 apps removed 2026-10-09; function-gap analysis in `wiki/android/APP-REGISTRY.md`
+
+## Load on demand
+- `MEMORY.md` — full history/rules/decisions (89 KB, 52 sections)
+- `DEV-PAPERS.md` — reading order for all 23 references
+- `MASTER_MAP.md`, `STORAGE_MAP.md`, `sessions/LATEST.md` — generated state
+- `wiki/…` — everything else; 23 registered references
