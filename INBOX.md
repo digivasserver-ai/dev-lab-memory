@@ -3783,3 +3783,31 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not read the pasted catalog in the user turn as a working-model list; every provider in it is unverified here.
 - Do not read the empty assistant `content` as "model replied empty" — `finish: error` plus the 400 body is the real outcome.
 - For the next relay: the outcome lives only in the **last** assistant row's `error` field. `content` is empty on failure, so a content-only read reports a non-event.
+
+## 2026-10-08T07:52:32Z — relayed from model-probe (ses_ee58017f4ffe5ijUtdi8F90AUt)
+
+### Context for a fresh context
+- Automated single-shot model probe in `/root` (project `cd31f2124f23b5c0556ebda23ab6bff6bdc91712`), opencode v2.0.22, target `github-copilot/gpt-6.1-sol`, agent `build`. Created 07:52:32Z, idle 07:52:35Z (~3 s), `session_v2.idle_outcome = failed`.
+- Lab state: `/root/dev-lab-memory/models.json` (1982 B, mtime 2026-10-08 07:48) is from the **opencode-provider-only** run — log line `probe complete: 9/11 usable, across 1 provider(s)`; it holds 0 copilot rows. `dev-lab-memory/wiki/MODEL-400.md` already records catalog != entitlement.
+- `/tmp/model_probe.log` still ends at `2026-10-08T07:48:54Z probing 135 model(s)` with **no** following `probe complete:` line; `ps -eo pid,comm` shows no `model_probe` process alive (checked 2026-10-09T08:13Z). Whether that 135-model sweep exited or was killed is **not determinable**.
+
+### What was asked for
+- One user turn: the literal instruction `Reply with exactly: PROBE-OK-7Q2`, with the entire raw `opencode models` listing (github-copilot / gitlab / nvidia / opencode) pasted in behind it.
+- Intent: sentinel liveness-check of one model. No repair and no lab change requested.
+
+### What landed
+- **Nothing.** `session_message` holds exactly 3 rows for `ses_ee58017f4ffe5ijUtdi8F90AUt`: 1 user, 1 assistant, 1 idle. No tool calls, no files written, no commits or tags.
+- Assistant row `msg_11a7fec9d001w7kUfY2gEKFdZ7`: `finish: "error"`, `content: []`, `cost: null`.
+- Error: `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- `session_v2.tokens_input` and `tokens_output` are both 0. Failed on the first turn, 83 ms after the user row.
+
+### Open threads
+- Sibling probes in the same sweep failed byte-identically: `ses_ee5804641ffe9QI8A1IZ1C38go` (gpt-5.6-terra) and `ses_ee5802bdaffe6cFr266tJ2E4qO` (gpt-5-mini), both `idle_outcome = failed`, same 400 body. The gpt-6-astra probe `ses_ee5800233ffexhGYh1DVkN6jAM` was already relayed into `INBOX.md`.
+- Deliberate non-fix: why the credential is rejected here is **not determinable** from this data; `MODEL-400.md`'s wording was left untouched — a single-file relay is not the place to edit it.
+- Unverified: whether the configured copilot credential is otherwise valid, and whether any `github-copilot/*` model is reachable — no copilot row has ever probed successfully.
+
+### Do not repeat
+- Do not re-probe this model: the 400 is deterministic, not transient, and four sessions now share it.
+- `listed` in the pasted catalog is catalogue presence, not entitlement — do not read it as a working-model list.
+- Do not read the empty assistant `content` as "the model replied empty"; `finish: error` plus the 400 body is the real outcome, and it lives only in the **last** assistant row's `error` field.
+- Do not read the missing `probe complete:` line in `/tmp/model_probe.log` as proof the 135-model sweep crashed.
