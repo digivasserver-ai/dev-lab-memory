@@ -1,5 +1,13 @@
 # Package inventory — from pasted dumpsys
 
+> **Revision 2 exists (2026-10-09): `ANDROID-INSTALLED-APPS.md` + `android/INSTALLED-APPS-20261009/`.**
+> This page is revision 1 and its `dumpsys` source **overcounts**: dumpsys keeps stanzas for
+> uninstalled apps that still hold data, so "246 with `/data/app` codePath" ≠ installed.
+> Live `pm list packages -3` on 2026-10-09 = **185** (this page's own live figure, 162, is
+> dated 2026-10-03). The "default HOME" line below is also stale — the launcher is now
+> `com.microsoft.launcher/.Launcher`. Counts, groups and the refresh command live in
+> revision 2; this page is kept as the historical paste record.
+
 Source: full `dumpsys package` output pasted by the user in the prior session
 ("Integrating Termux additions and F-Droid APKs", 2026-10-03) — 415KB, 7692 lines,
 641 `Package [...]` stanzas, 246 with `/data/app` codePath (third-party incl. stubs).

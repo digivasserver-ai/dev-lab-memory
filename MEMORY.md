@@ -199,6 +199,14 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Display: 3840x2160 native, override 1920x1080, density 320
 - Role: sideload / display / app-install testing. Lab device only.
 
+## Android installed apps — KNOWN VARIABLE (revision 2, VERIFIED 2026-10-09)
+- Full doc: `wiki/ANDROID-INSTALLED-APPS.md`; committed snapshot `wiki/android/INSTALLED-APPS-20261009/`; live copies `/root/devspace/tmp/installed_apps_*.txt`
+- Refresh (one command, rc=0 tested): `/root/list_apps.sh --snapshot /root/dev-lab-memory/wiki/android`
+- Counts 2026-10-09 13:09Z, reproduced twice: total **664**, system 479, third-party **185**, disabled 30. Revision 1 (2026-10-03, dumpsys-based) said 246/162 — it overcounted because dumpsys keeps stanzas for uninstalled apps that still hold data
+- Device defaults (also VERIFIED 2026-10-09): HOME `com.microsoft.launcher/.Launcher`, IME `com.google.android.inputmethod.latin/...LatinIME`, browser for VIEW+http `com.microsoft.emmx/...IntentDispatcher`, dialer `com.samsung.android.dialer/.DialtactsActivity`. The launcher CHANGED since the Oct-3 inventory (was `com.katoaapps.openminilaunch`) — do not assume it
+- Rules: any bare package count must carry its capture date; `pm` has no label API so package names are the only reliable identifier (labels need APK badging → blocked by the evidence gate); `--show-versionname` does not exist on Android 16 here, only `--show-versioncode`; disabled ≠ uninstalled; two root managers coexist (Magisk + APatch + KernelSU-Next) and presence in the list says nothing about which is active
+- Scope caveat: user 0 only. A work profile / Secure Folder would be invisible — INCONCLUSIVE, flagged not resolved
+
 ## "Resources for Dev" folder inventory (2026-10-03)
 - Path: `/sdcard/Download/Resources for Dev/`
 - Contents: APatch_11224 APK, KernelSU_Next_v3.4.0 APKs (spoofed + regular), Loki_v1.apk, arm64_ChromePublic_HEVC APK, zimux-1.4.2.apk, foss-release.apk, Hybrid-Mount-6.2.2.zip, SAN_v2.2.6.zip, devicespooflab-v3.1.zip, KernelSUGrantToast.zip (x2), magisk_install_log

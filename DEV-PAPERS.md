@@ -18,7 +18,8 @@ Read in this order:
 13. wiki/ADB-SHELL-CAPABILITIES.md — uid 2000 capability audit
 14. wiki/ADB-AUTOMATION-HANDBOOK.md — proot → Android command reference: app launch, messaging, media, settings, input, permissions, screenshots, file transfer, debugging, intents, playbooks
 15. wiki/AUTOMATION-PLAYBOOK.md — playbook executor v1 + launcher contract
-15. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162)
+15. wiki/PACKAGE-INVENTORY.md — 246 third-party packages from pasted dumpsys (live: 162) — **SUPERSEDED for counts by 15b**
+15b. wiki/ANDROID-INSTALLED-APPS.md — **live inventory, revision 2 (VERIFIED 2026-10-09)**: 664 total / 479 system / 185 third-party / 30 disabled from `pm list packages` (Not dumpsys, which overcounts), device defaults (HOME `com.microsoft.launcher`, IME Gboard, browser Edge, dialer Samsung), third-party grouped into 10 families, 44 uncategorised, committed snapshot in `wiki/android/INSTALLED-APPS-20261009/`, refresh with `/root/list_apps.sh --snapshot ...`. Rules for AI: every package count carries its capture date, names only (no label API), `--show-versionname` does not exist, disabled ≠ uninstalled, root-manager presence ≠ active root. This is the known-variable entry in MEMORY.md
 16. wiki/APK-DICTIONARY.md — brail dictionary: 20 on-disk APKs → package/version/intents/components
 16a. wiki/ANDROID-RE-REFERENCES.md — **cloned reference repos** (`/root/Awesome-Android-Reverse-Engineering`), how MASTER_MAP.md `## 3b` is generated from `REF_REPOS` in master_map_probe.py, the corrected tool inventory for this proot (aapt2/apksigner/keytool/d8 PRESENT; jadx/apktool/ghidra/frida NOT), and the 2026-10-08 workflow test via `/root/re_apk.sh` on the lab's own APKs
 17. wiki/REINIT.md — rebuild this lab from a wiped phone, incl. the invariants that cost the most time to learn
