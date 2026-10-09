@@ -2883,3 +2883,125 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
   is an entitlement rejection from gitlab.com, not a freeze and not a network fault.
 - Do not treat "listed" in the appended catalog as usable — catalog ≠ entitlement, per MODEL-400.
   Do not chase the 17 listed Copilot models either (no Copilot auth in this lab).
+
+## 2026-10-08T08:13:14Z — relayed from model-probe (ses_ee56d25fbffeDFLyt43FaTuoER)
+
+### Context for a fresh context
+- Machine-read probe row, not interactive work. `session_v2`: title `model-probe`, created
+  2026-10-08T08:13:14.433Z (updated .961Z); rows 1 user, 1 assistant, 1 system, 1 idle, no
+  follow-up turns. One of 78 `model-probe` sessions.
+- Nearest siblings, minutes apart: `ses_ee57009f9ffeHP9cZScZEzWUQe` (luna),
+  `ses_ee56e89f3ffefkTSVqEQ1DKR5J` (sol), `ses_ee56bc9c0ffehQ60avsCVJjMIn` (codex, in
+  INBOX.md). Verdict per `dev-lab-memory/wiki/MODEL-400.md`: only `opencode/*` answers.
+
+### What was asked for
+- One-shot liveness probe of one model: `Reply with exactly: PROBE-OK-7Q2` plus a 135-entry
+  `opencode models` catalog (user text 5353 chars, 136 lines, all `listed`) — `nvidia` 57,
+  `github-copilot` 37, `gitlab` 30, `opencode` 11. `files` empty; no lab task in scope.
+
+### What landed
+- **Nothing landed — the probe failed.** Assistant row: agent `build`, model
+  `gitlab/duo-chat-gpt-5-6-terra` (variant `default`), `finish: error`, `error.type:
+  provider.unknown`, empty `content`; error `Access denied to GitLab AI features
+  (https://gitlab.com)` … `403 Forbidden`; idle row `outcome: failed`. `PROBE-OK-7Q2` was
+  never echoed; no files, scripts, commits or tags touched.
+- The single system row is `Instructions updated: core/codemode` — harness refresh, not lab
+  work. The verdict repeats MODEL-400.md line 13 (`12 × gitlab/duo-chat-* → Access denied`),
+  a known failure class, not a new finding.
+
+### Open threads
+- MODEL-400.md's `12 ×` is stale. VERIFIED 2026-10-09 scanning `session_v2` +
+  `session_message`: 25 `gitlab/duo-chat-*` rows now carry `error.type: provider.unknown`.
+  Left uncorrected on purpose — this relay writes one file only.
+- Same scan cluster-wide: 38 `github-copilot` rows `provider.invalid-request`, 12 `opencode/*`
+  rows `finish: stop` (the only successes), 1 opencode quota, 1 opencode invalid-request.
+  Whether `nvidia`'s 57 entries were ever probed: not determinable, zero such rows here.
+- Whether `duo-chat-gpt-5-6-terra` ever answered: not determinable, one call on record.
+  `ses_ee568fa19ffeWwb9vgY1bBczc2` and `gitlab/duo-chat-gpt-6-1-sol` have no assistant row
+  anywhere here — inconclusive, not evidence (MODEL-400.md line 32 records an older attempt).
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*` expecting an answer — 25 rejections on record, and
+  catalog `listed` ≠ entitlement (MODEL-400.md). `provider.unknown` + 403 is a gitlab.com
+  entitlement rejection, not an outage or a signal-36 kill. Don't chase copilot rows.
+
+## 2026-10-09T00:46:32Z — relayed from model-probe (ses_ee56e89f3ffefkTSVqEQ1DKR5J)
+
+### Context for a fresh context
+- Machine-generated probe, not a hand-driven work session: title `model-probe`, directory
+  `/root`, created 2026-10-08T08:11:43Z, idle 08:13:11Z, `idle_outcome=failed`
+  (verified: `select … from session_v2 where id=…`). One probe of the wide run logged as
+  `2026-10-08T07:48:54Z probing 135 model(s)` in `/tmp/model_probe.log`.
+
+### What was asked for
+- One canned connectivity check from `/root/model_probe.sh`: `opencode run --standalone
+  --auto --model "$model" --title "model-probe" "Reply with exactly: PROBE-OK-7Q2"` (prompt
+  `model_probe.sh:47`, invocation `:95`). The single user turn (5,816 bytes) is that prompt plus
+  the discovery listing (`<provider/model>\tlisted\t`, from `discover_models`, `:77`).
+
+### What landed
+- Nothing on disk: 1 user + 1 assistant + 1 `idle` row, `part` rows = 0, tokens 0, cost 0 —
+  no tool call, no file, no commit, no repo touched.
+- Assistant row: model `gitlab/duo-chat-gpt-5-6-sol`, agent `build`, `content: []`,
+  `finish: error`, `provider.unknown` — 403 Forbidden, "Access denied to GitLab AI features
+  (https://gitlab.com)". `PROBE-OK-7Q2` never came back.
+- The verdict belongs to the parent script's `/root/dev-lab-memory/models.json`, which still
+  carries `probed_at 2026-10-08T07:45:55Z` (11 opencode-provider models, 9 usable) and holds
+  no `gitlab/duo-chat-*` entry. Same 403 from siblings `ses_ee57009f9ffeHP9cZScZEzWUQe`
+  (duo-chat-gpt-5-6-luna) and `ses_ee571b199ffeWDs94VgwL9bqXx` (duo-chat-gpt-5-5).
+- Batch count from my own query over `session_v2`: 78 `model-probe` sessions in
+  07:44:36Z–08:33:09Z — github-copilot 38 failed, gitlab 26 failed, opencode 12 ok / 2 failed.
+
+### Open threads
+- The 135-model run never logged "probe complete" and no `model_probe.sh` process is alive
+  (`pgrep -f model_probe` → empty). Why it stopped: not determinable. `models.json` is
+  therefore not regenerated for the wide batch; the 07:45:55Z verdicts are newest on disk.
+- The probe's own verdict string is not determinable from the DB: the script derives it from
+  `opencode run` stdout (`model_probe.sh:100`), which the DB does not retain. The error row is
+  equivalent evidence of failure.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*` for a different answer — `MODEL-400.md:13` already records
+  "12 × `gitlab/duo-chat-*` | `Access denied to GitLab AI features`", reproduced three times in
+  this window. This re-confirms a known finding, it is not a new one.
+- Do not read `listed` in the probe's catalog block as entitlement; catalog ≠ entitlement is the
+  whole reason `model_probe.sh` exists. No dead end or correction was recorded in this session.
+## 2026-10-08T08:11:40Z — relayed from model-probe (ses_ee57009f9ffeHP9cZScZEzWUQe)
+
+### Context for a fresh context
+- Not human work: one automated cell of the model-liveness sweep driven by
+  `/root/model_probe.sh` (opencode 2.0.22, cwd `/root`, agent `build`, title `model-probe`).
+  Window 2026-10-08T08:10:06Z → 08:11:40Z, ~94 s wall, almost all of it the failing call.
+- This provider failure is already known: `dev-lab-memory/wiki/MODEL-400.md:13` lists
+  12 × `gitlab/duo-chat-*` → "Access denied to GitLab AI features"; the relay itself is
+  pinned off that provider (`relay_watch.sh:67`, `RELAY_MODEL=opencode/space-bunny-free`,
+  DEFECT-23).
+
+### What was asked for
+- One user turn: `Reply with exactly: PROBE-OK-7Q2` — byte-identical to `PROBE_PROMPT` at
+  `/root/model_probe.sh:47` — plus a pasted 135-row model catalog (37 github-copilot,
+  30 gitlab, 57 nvidia, 11 opencode; every row tagged `listed`).
+- Intent: is `gitlab/duo-chat-gpt-5-6-luna` answering. Nothing bespoke.
+
+### What landed
+- Nothing on disk. No files, no commits, no tags. Assistant row: `model.id`
+  `duo-chat-gpt-5-6-luna`, `providerID gitlab`, `finish "error"`,
+  `error.type "provider.unknown"`, `content: []` — GitLab "Access denied to GitLab AI
+  features … 403 Forbidden". The expected `PROBE-OK-7Q2` was never emitted.
+- `session_v2` for this id: cost 0.0, tokens in/out/reasoning 0/0/0,
+  `idle_outcome "failed"`, `resume_attempts 0`. VERIFIED by read-only query of
+  `/root/.local/share/opencode/opencode.db`.
+
+### Open threads
+- This session is noise; the sweep it belonged to is the real thread. The 135-model run
+  logged at 07:48:54Z has still produced no `probe complete` line — `/tmp/model_probe.log`
+  ends there, and `dev-lab-memory/models.json` is still `probed_at 2026-10-08T07:45:55Z`.
+  Sweep results were never ingested. Cause of the stop: **not determinable**.
+- `nvidia/*` (57 of the 135) was never reached; the sweep died at the gitlab→nvidia
+  boundary, so `nvidia/z-ai/glm-5.3` remains unverified by this sweep.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*`: listed `active`, answers 403. Catalog ≠ entitlement.
+- Do not read this as a fresh GitLab outage — it matches the already-documented row and
+  29 sibling gitlab cells in the same sweep.
+- Do not attribute the earlier `9/11 usable` opencode result (07:48:27Z) to this session.
