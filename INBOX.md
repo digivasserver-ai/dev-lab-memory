@@ -2277,3 +2277,34 @@ Do not repeat:
 - `find /root -path "*/opencode*" ...` hit the 120 s tool timeout; scope finds to `/root/.config/opencode` and `/root/.local/share/opencode`.
 - Endpoint guessing under `/api/v4/mcp/` is a dead end: `toolsets`, `groups` and `statistics` all 404. Only the bare `/api/v4/mcp/` path returns the informative 403.
 - One assistant row died mid-stream (`provider.invalid-output`) and the server restarted once; both were survived, so neither is worth re-diagnosing.
+
+## 2026-10-09T00:03:06Z — relayed from Test message (ses_ee33d01b0fferMwRhVgbUCk0TY)
+
+### Context for a fresh context
+- Scattershot session in `/root`, 2026-10-08T18:25Z → 23:44Z: 59 user turns, 144 assistant rows, 107 tool calls (49 shell, 18 write, 13 edit, 9 read, 9 webfetch). Model `nvidia/nemotron-3-ultra-550b-a55b` (thinking). Opened with a successful `/root/devlab_init.sh`.
+- At relay time `loop_watchdog.sh --status` shows `devlab_watch.sh` being restarted by the periodic init loop — service churn was already normal in that window.
+
+### What was asked for
+- Record the device WebView package as a lab component; find + statically triage the phone app that "downloads from web called play" and write behaviour notes on it; read etemaro issue #342, recodehive/recode-website and the huggingface.co layout; research OpenCollective and how to get sponsors; locate and assess an unsolicited recruiter email; then design, build, test and publish a premium developer email-signature generator ("DevCard").
+
+### What landed
+- `dev-lab-memory/MEMORY.md:187` — WebView `com.google.android.webview (153.0.8010.36/801003603)` added to Android device facts (grep-verified).
+- `dev-lab-memory/API_KEYS_INDEX.md` — new key index (added by auto scan `df3278d`); `.config/opencode/opencode.jsonc:94` — `android-re` reference entry.
+- `/root/devcard-signature/` — new repo, single local commit `6d2a64e`, **no remote**: `generate-signature.js`, `templates/*.hbs` + `styles.scss` + partials, `install.sh`, `README.md`, `.github/workflows/signature.yml`, `generate-signature.test.js`, `dist/`, `devcard-gmail-signature.html`. `npm test` re-run at relay: 8 pass / 0 fail.
+- Device triage: `com.perol.asdpl.play.pixivez.libre` ("PixivEz Libre") is the only non-Google package matching "play"; `/root/re_apk.sh /tmp/pixivez.apk` + `pm dump` showed `VIEW` intent-filters for pixiv.net/pixiv.me (http+https) plus a `pixiv://` scheme.
+- Recruiter mail found via IMAP (msg #2324, `camie.bemelmans@icloud.com`, "Software Engineer Opportunity at Fueler"): DKIM/SPF/DMARC all pass — a genuine iCloud send — but personal-domain sender, display-name mismatch, zero specificity → assessed as likely-fake cold outreach. No reply sent.
+- Two savepoints: `savepoint-20261008_205238` → `1282449`, `savepoint-20261008_234412` → `148ad34` (repo head now `148ad34`, both mirrors pushed).
+
+### Open threads
+- `signature.json` still holds placeholders (`identity.name` = "Your Name", `github.username` = "digivas"). The final "updating signature.json now" never ran — that turn aborted at seq 1617 with `{"type":"aborted","message":"Step interrupted"}`.
+- DevCard was never published: `git -C /root/devcard-signature remote -v` is empty. The user's real GitHub handle was established as `romanjeanpierre` but never written to any file. The Gmail signature was never applied either — no browser paste happened and the lab's Gmail access is IMAP-read-only.
+- **Security, needs action:** `API_KEYS_INDEX.md:23` holds a full plaintext healthchecks.io API key, committed at HEAD (`git grep` on HEAD finds 2 hits); `GMAIL.md` holds a plaintext Gmail app password (tracked since `4b417d8`, 2026-10-07 — pre-existing). Values not repeated here. Disposable by policy, but currently in history on both mirrors — consider rotating + scrubbing.
+- `API_KEYS_INDEX.md:79-82` claims the sync-script scan aborts on six secret prefixes. Verified false: the real `PAT` (`github_sync.sh:133`, `gitlab_sync.sh:134`) covers only GitHub/GitLab/HuggingFace/OpenRouter-shaped tokens and named token assignments. The doc drifted from the code and is why the key above committed.
+
+### Do not repeat
+- "Alex Nutting" is not in `dev-lab-memory` — grepping the memory repo is a dead end; the mail only exists in the Gmail mailbox, go straight to IMAP search.
+- `webfetch` of huggingface.co returned `<｜DSML｜ calls>` (seq 345, 405); the layout answer came from prior memory, not the fetch.
+- `GITHUB_TOKEN` is scoped to the lab's own private repos and cannot answer "who is <person> on GitHub".
+- Gmail on Android supports plain-text signatures only; HTML needs Chrome "Desktop site". Established — don't re-derive.
+- Several turns ended empty or aborted (seq 1603–1617): treat an empty assistant row as INCONCLUSIVE and retry, never as "nothing to report".
+- `re_apk.sh` output truncates; for manifest/intent-filter detail go straight to `aapt2 dump` / `pm dump` rather than re-running the full triage.
