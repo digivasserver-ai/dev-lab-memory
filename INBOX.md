@@ -2454,3 +2454,82 @@ Relayed from session `ses_ee2d2f858ffeaTCTyWt2P6e7Nm` (opencode 2.0.22, model op
 - Do not re-run this probe expecting a reply; the endpoint is 403, a retry returns the same.
 - Do not read "model listed in catalog" as "model usable" — this session is the counter-example.
 - Nothing was falsified or corrected in the session, so there are no dead ends beyond the 403.
+## 2026-10-09T00:06:48Z — relayed from Devlab initialization (ses_ee207b999ffeuHEDXga6W4gIJ7)
+
+### Context for a fresh context
+- `/root` workspace, opencode 2.0.22, agent `build`, model `muse-spark-1.3-contributor-free` (opencode, variant `xhigh`). 5 user turns, 22 assistant rows, 4 idle markers, `idle_outcome: succeeded`. Ran 00:02:52Z → 00:06:48Z.
+- DB `/root/.local/share/opencode/opencode.db`, READ-ONLY, read via `python3` sqlite3 `uri mode=ro` (no `sqlite3` CLI). Assistant rows carry a `content` list of `{type: text|reasoning|tool}` — no top-level `text`/`parts`.
+- Repo state (re-verified on relay): `/root/dev-lab-memory` HEAD `9f35143` "auto scan 20261009_001013", tree clean.
+
+### What was asked for
+- Turn 1 "devlab init": run `/root/devlab_init.sh` and report lab state.
+- Turns 2–5 Q&A: "do i have a murge on github" → "that was a bounty" → "hountyhub .dev" → "help me with links to claim" — find out whether a merge had landed/been claimed, then get the exact BountyHub claim links.
+
+### What landed
+- `/root/devlab_init.sh` ran clean; assistant reported loop pid 14232 and relay pid 15134 alive, `map_storage.sh` + `master_map.sh` ok, mega 7391 entries scan_id 349. Session-time script report, not re-verified here.
+- No files written, no commits, no tags. `dev-lab-memory` read-only this session (`DEV-PAPERS.md`, `GITHUB.md`, `MEMORY.md`, `wiki/BUGBOUNTY-LAB101-ASSESSMENT.md`).
+- VERIFIED `gh pr view 1911 --repo moorcheh-ai/memanto --json state,mergedAt`: MERGED 2026-10-01T16:22:19Z, "security: reject non-loopback Host headers on cookie sessions and UI management routes".
+- VERIFIED `gh issue view 1852 --repo moorcheh-ai/memanto`: state OPEN, "[BOUNTY $100] The Memanto Security Challenge: Test Our Defenses".
+- VERIFIED `gh search prs --author digivasserver-ai --state closed --merged`: exactly two merged PRs — `moorcheh-ai/memanto#1911`, `digivasserver-ai/argo-c#1` (own repo).
+- bountyhub.dev HTTP 200 on relay: `/en/sign-in`, `/en/bounties`, `/en/docs/claim-bounty`, `/en/bounty/view/a801141d-.../...memanto-agentic-memory`.
+
+### Open threads
+- No claim was actually made; session ended by handing over links. Submitted? Stripe connected? Creator accepted? — not determinable.
+- That bounty-view slug reads `bounty-dollar100-best-in-class-integration-crewai-memanto-agentic-memory` — a CrewAI-integration bounty, not obviously #1852. bountyhub.dev is client-rendered (no bounty data in served HTML), so UUID → #1852 is not determinable. Confirm in a browser before submitting.
+- Session missed these open authored PRs (`gh search prs --author digivasserver-ai --state open`): `DUpdateSystem/UpgradeAll#529`, `#528`, `DUpdateSystem/UpgradeAll-rules#213`, `chrisjohntapp/suse-mcp#3`, `#2`. Any bounties? not determinable.
+- Reddit megathread URL returned 403 to curl (bot block); link liveness not determinable.
+
+### Do not repeat
+- The first GitHub check was scoped to the private mirror `digivasserver-ai/dev-lab-memory` and answered "No" to "do I have a merge" — wrong for the question, corrected in-session. Real target is `moorcheh-ai/memanto`; start there.
+- `gh search prs --state merged` is invalid (open|closed only); use `--state closed --merged`.
+- Reading `data.parts`/`data.text` returns nothing on this schema; use `data.content[]` or the session looks empty.
+## 2026-10-09T00:12:27Z — relayed from model-probe (ses_ee55e076cffe8mooh62XhOXOlF)
+
+### Context for a fresh context
+- Session row: `select title,directory,version,model,idle_outcome from session_v2 where id='ses_ee55e076cffe8mooh62XhOXOlF'` (DB `/root/.local/share/opencode/opencode.db`, read-only via python sqlite3 `uri mode=ro`) → title `model-probe`, directory `/root`, opencode `2.0.22`, model `{"id":"duo-chat-opus-4-8","providerID":"gitlab"}`, `idle_outcome failed`. Ran 2026-10-08T08:29:46Z → 08:31:20Z.
+- 1 user turn, 1 assistant row, 1 idle row (`outcome: failed`), 1 system row (Code Mode catalog notice). No tool calls anywhere in the session.
+- One of a consecutive batch of `gitlab` Duo probes: `...4-6` (`ses_ee5612f12ffeP7nq8sYwHJb71b`, 08:26:18Z) → `...4-7` (`ses_ee55f92a0ffen31pmfANf7rn8l`, 08:28:04Z) → **this one** `...4-8` (08:29:46Z) → `...5-5` (`ses_ee55c742effeSPwiQu4tc11p9Z`, 08:31:28Z) → `...5` (`ses_ee55aedadffe8Vj6hrP6bLJP0X`, 08:33:09Z).
+
+### What was asked for
+- Liveness probe of one model endpoint, nothing else. User turn: `"Reply with exactly: PROBE-OK-7Q2"` followed by a 135-row TSV catalog dump — every row `<provider/model>\tlisted\t` (third column `-` for the 57 `nvidia/*` rows): github-copilot 37, gitlab 30, nvidia 57, opencode 11.
+- The catalog is input context, not a question. The only actual ask is the exact-string echo.
+
+### What landed
+- Nothing. Assistant row is `finish: error`, `content: []` — no text, no reasoning, no tool call. The string `PROBE-OK-7Q2` was never produced.
+- Error is `provider.unknown`: `Access denied to GitLab AI features (https://gitlab.com) ... 403 Forbidden`. Session died before executing anything.
+- No files written, no scripts changed, no commits or tags. Read-only throughout.
+
+### Open threads
+- Why gitlab Duo is 403 — Duo not enabled on gitlab.com, or the account lacks AI entitlement — is not determinable from session data. `/root/model_probe.sh` (10867 B, modified Oct 8 07:45) is the probe harness; the entitlement side is still unverified.
+- Whether the 4 sibling sessions above were also relayed: not determinable from the relay output dir at this time.
+
+### Do not repeat
+- Do not treat this as a model-quality result. It is an auth/entitlement failure at the provider, identical across all 26 `gitlab` probes; retrying the same model returns the same 403.
+- Do not read the `listed` column as "usable" — this session is the counter-example: catalog-listed, endpoint 403.
+- Verified on relay, `select model, idle_outcome from session_v2 where title='model-probe'`: 78 probes — github-copilot 38/38 failed, gitlab 26/26 failed, opencode 2 failed + 12 succeeded. The failure is provider-wide for github-copilot and gitlab, not model-specific; only `opencode/*` currently answers.
+## 2026-10-09T00:16:30Z — relayed from model-probe (ses_ee55f92a0ffen31pmfANf7rn8l)
+
+### Context for a fresh context
+- Session row: `select title,directory,version,slug,model,idle_outcome from session_v2 where id='ses_ee55f92a0ffen31pmfANf7rn8l'` (DB `/root/.local/share/opencode/opencode.db`, read-only via python sqlite3 `uri mode=ro`; there is no `sqlite3` CLI) → title `model-probe`, directory `/root`, slug `nimble-harbor`, opencode `2.0.22`, model `{"id":"duo-chat-opus-4-7","providerID":"gitlab"}`, `idle_outcome failed`. Created 2026-10-08T08:28:04Z, updated 08:28:06Z, idle 08:29:39Z.
+- 4 rows total: 1 user, 1 assistant, 1 system (Code Mode catalog notice), 1 idle (`outcome: failed`). No tool calls anywhere in the session.
+- `cost 0.0`, `tokens_input 0`, `tokens_output 0` on the session row — nothing was generated.
+- One probe inside a burst of consecutive `gitlab` Duo liveness probes running 08:21:07Z → 08:33:09Z, ending at `duo-chat-opus-5`. Sibling `duo-chat-opus-4-8` (`ses_ee55e076cffe8mooh62XhOXOlF`) is already relayed into INBOX.md; this entry largely repeats it.
+
+### What was asked for
+- Liveness probe of one model endpoint, nothing else. User turn: `"Reply with exactly: PROBE-OK-7Q2"` followed by a 135-row TSV catalog dump (`<provider/model>\tlisted\t`, third column `-` on the 57 nvidia rows) — github-copilot 37, gitlab 30, nvidia 57, opencode 11. The catalog is input context, not a question; the only actual ask is the exact-string echo.
+
+### What landed
+- Nothing. Assistant row is `finish: error`, `content: []` — no text, no reasoning, no tool call. The string `PROBE-OK-7Q2` was never produced.
+- Error is `provider.unknown`: `Access denied to GitLab AI features (https://gitlab.com) ... 403 Forbidden`. The session died before executing anything.
+- No files written, no scripts changed, no commits or tags. Read-only throughout. `/root/model_probe.sh` (10867 B) and `dev-lab-memory/wiki/MODEL-400.md` (5830 B) both carry mtimes *before* this burst (07:45:51Z / 08:15:34Z) — VERIFIED by `stat`, so the probe run changed neither.
+- Re-verified on relay: `select model,idle_outcome from session_v2 where title='model-probe'` → 78 probes: github-copilot 38 failed / 0 succeeded, gitlab 26/26 failed, opencode 12 succeeded + 2 failed. The failure is provider-wide, not model-specific; only `opencode/*` answers.
+
+### Open threads
+- Why gitlab Duo returns 403 — Duo not enabled on gitlab.com vs the account lacking AI entitlement — is not determinable from session data; the provider error text offers three possibilities and confirms none.
+- Whether the remaining sibling gitlab probes get relayed individually: as of this write `/root/relay_out/` held only `ses_ee5974f5affeuYTA8lAJc1zgYr.md` and `ses_eeeb64e4dffeXWTaseiOiaAzm3.md`, so this batch was not represented there.
+
+### Do not repeat
+- Do not retry this model expecting a reply; the endpoint is 403 and a retry returns the same.
+- Do not read the `listed` column as "usable" — this session is the counter-example: catalog-listed, endpoint 403.
+- Nothing was falsified or corrected in-session, so the only dead end is the 403 itself.
+- This entry carries no finding the sibling `ses_ee55e076` relay lacks; if you only need the Duo verdict, read that one and skip this batch.
