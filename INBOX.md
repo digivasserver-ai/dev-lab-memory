@@ -4311,3 +4311,119 @@ Do not repeat:
 - Do not expect a 400 "Personal Access Tokens are not supported for this endpoint" to be a
   transient/network fault — it came back instantly and deterministically.
 - Do not look for evidence of completed work in this session; there is none.
+
+## 2026-10-08T07:50:47Z — relayed from model-probe (ses_ee581b6c2ffe0RRROsPaggxDrp)
+
+### Context for a fresh context
+- Not a hand-driven task: one row of the automated `/root/model_probe.sh` sweep, fired inside the `probing 135 model(s)` run logged 07:48:54Z in `/tmp/model_probe.log`.
+- Opened 2026-10-08T07:50:47Z, finished 07:50:54Z. Directory `/root`, slug `swift-falcon`, `parent_id` null, 1 user turn / 1 assistant row.
+- The lab already documented catalog ≠ entitlement; this is one of the sweep's probe calls, not new investigation.
+
+### What was asked for
+- One-shot liveness probe: prompt `Reply with exactly: PROBE-OK-7Q2`, plus a pasted `opencode models` catalog dump in which every entry reads `listed` (context only, no instruction).
+- Intent: a model counts as usable only if it actually answers, not because the catalog lists it.
+
+### What landed
+- Nothing. `select count(*) from part where session_id='ses_ee581b6c2ffe0RRROsPaggxDrp'` = 0; assistant `content: []`, `finish: error`; `session_v2` cost 0.0, all five token counters 0, `idle_outcome=failed`. No files written, no commits, no tags.
+- Model under test `github-copilot/gemini-3.7-flash` (variant `default`). Failure `error.type=provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint` — an auth-layer refusal, not a model-quality result.
+- Sibling probes `ses_ee581eb21ffeP0oClulPyG5a8H` (gemini-3.6-flash) and `ses_ee58224b1ffeso0KzoaAaj0i5N` (gemini-3.5-flash) failed with the byte-identical body.
+- Already captured provider-wide at `dev-lab-memory/wiki/MODEL-400.md` line 12: 17 × `github-copilot/*` → HTTP 400, no Copilot auth in this lab.
+
+### Open threads
+- The 07:48:54Z 135-model sweep never completed: no `probe complete` line follows it, and `dev-lab-memory/models.json` is still `probed_at 2026-10-08T07:45:55Z`, 11 `opencode`-provider entries (9 usable; unusable: `opencode/exo-free` rate-limited, `opencode/ling-3.0-flash-fin-free` upstream endpoint unavailable).
+- No probe process is live now (`ps -eo pid,args | grep -F model_probe.sh` empty; the `comm=probe` check also finds nothing). Cause of the truncation is not determinable — signal-36 kill, manual stop and exhausted provider all fit.
+- That sweep is therefore INCONCLUSIVE, not "0 usable". Re-running costs 135 live calls; `--providers` filtering confirms far cheaper.
+- Why Copilot auth is missing (400 implies no OAuth login here) was not investigated in this session.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` model-by-model; the identical PAT 400 is already recorded across the whole provider.
+- Do not read 0 tokens / `content: []` / `idle_outcome=failed` as "the model replied nothing" — there was no response at all, so the verdict is `unusable` with the raw 400 body kept.
+- `models.json` holds only the opencode-provider inventory; do not quote it as the full catalog picture.
+
+## 2026-10-08T07:50:38Z — relayed from model-probe (ses_ee581eb21ffeP0oClulPyG5a8H)
+
+### Context for a fresh context
+- Relay fix already landed: `RELAY_MODEL=opencode/space-bunny-free` pinned in
+  `/root/relay_watch.sh` (line 67, passed as `--model` at line 283) plus a global `model` key
+  in `/root/.config/opencode/opencode.jsonc`. See `dev-lab-memory/wiki/MODEL-400.md`.
+- `/tmp/model_probe.log` shows the 11-model `opencode/*` sweep ending `9/11 usable` at
+  07:48:27Z, then at 07:48:54Z a new line `probing 135 model(s)` — a full-catalog sweep that
+  `MODEL-400.md` records as *not* run.
+- Verified read: `select id,title,model,idle_outcome from session_v2 where id='ses_ee581eb21ffeP0oClulPyG5a8H'`
+  → title `model-probe`, model `github-copilot/gemini-3.6-flash`, `idle_outcome=failed`.
+  Messages: 1 user, 1 assistant, 1 idle (`outcome: failed`).
+
+### What was asked for
+- A one-line liveness probe of a single model. The 5353-byte user text starts
+  `Reply with exactly: PROBE-OK-7Q2` (the prompt `model_probe.sh` uses) and continues with a
+  pasted catalog dump (`<provider/model>\tlisted\t-`). Intent: measure whether the model
+  answers, not read the catalog.
+
+### What landed
+- Nothing usable. The one assistant row is `finish: error`, `provider.invalid-request`,
+  HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are
+  not supported for this endpoint`. Same class as `MODEL-400.md`'s "17 × `github-copilot/*`
+  → HTTP 400 — no Copilot auth in this lab".
+- Wall time from the DB: session created 07:50:33.317Z, idle/failed 07:50:38.533Z (~5 s).
+- No files written, no scripts changed, no commits or tags. Nothing under `/root` was
+  touched by this session.
+
+### Open threads
+- Whether the 135-model sweep that started at 07:48:54Z finished, and its usable count:
+  **not determinable** from this session — the log's last line is the start banner and a
+  killed probe leaves no completion line. Check `/tmp/model_probe.log` and
+  `/root/dev-lab-memory/models.json` before repeating `MODEL-400.md`'s "11 rows, partial".
+- This session is one child of a 3-probe cluster spaced ~14.9 s apart, all `github-copilot`,
+  all HTTP 400: `ses_ee582631dffe9E25Ms5rrVExTy` (claude-sonnet-5),
+  `ses_ee58224b1ffeso0KzoaAaj0i5N` (gemini-3.5-flash). Only this one is relayed; the other
+  two had no handoff file in `/root/relay_out/`.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` — the exact failure string is now known and it is an
+  auth/config fault, not an outage. `MODEL-400.md` already rules this out: "Do not chase
+  Copilot".
+- Do not read these as relay-loop regressions. Title `model-probe` + a non-default model is
+  what `opencode run` writes *per probe*, so a failed probe session is expected output of
+  the sweep. Verify `RELAY_MODEL` in `/root/relay_watch.sh` before drawing that conclusion.
+- Do not treat one failed probe as "provider down" — it measured auth, not availability.
+## 2026-10-08T07:50:23Z — relayed from model-probe (ses_ee58224b1ffeso0KzoaAaj0i5N)
+
+### Context for a fresh context
+- One-shot provider probe, ~23 min after the probe cluster relayed in
+  `ses_ee5974f5affeuYTA8lAJc1zgYr` (that one answered). This one did not.
+- Verified read: `session_v2` gives title `model-probe`, created 2026-10-08T07:50:18Z, updated
+  07:50:21Z; `session_message` holds 1 user, 1 assistant, 1 idle (outcome `failed`).
+- Background: `/root/dev-lab-memory/wiki/MODEL-400.md` already records that the model catalog
+  is not entitlement, and that github-copilot models return HTTP 400 in this lab.
+
+### What was asked for
+- Single turn. User text opened with `"Reply with exactly: PROBE-OK-7Q2"`, then pasted a large
+  provider/model + status table (github-copilot, gitlab, nvidia, opencode providers; every row
+  `listed`; third column present but empty on the nvidia rows). Intent: check whether the model
+  under test completes a trivial round trip. Origin of that table: not determinable from the DB.
+
+### What landed
+- Nothing answered. Assistant row: agent `build`, model `github-copilot/gemini-3.5-flash`
+  (variant `default`), `finish: error`, empty content, zero tool calls.
+- Error: `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad
+  request: Personal Access Tokens are not supported for this endpoint`. Idle outcome `failed`;
+  session ended 2026-10-08T07:50:23Z.
+- No files written, no scripts changed, no commits or tags. The only artifact is this relay file.
+- Refines MODEL-400.md: that doc says "no Copilot auth in this lab"; this body is more specific
+  — the credential is a Personal Access Token and the endpoint rejects PATs specifically.
+
+### Open threads
+- github-copilot/gemini-3.5-flash is listed-but-uncallable here. Whether a non-PAT Copilot auth
+  path exists in this lab is not determinable from this session.
+- The `PROBE-OK-7Q2` sentinel was never produced for this model, so its output is unmeasured.
+- Sibling probes in the same batch (`ses_ee582631dffe9E25Ms5rrVExTy` = claude-sonnet-5,
+  `ses_ee5829289ffeYMShbLJo0Hxe83` = claude-sonnet-5.5) carry identical user text and the
+  identical 400 body; relayed separately, and here only what was read directly from their rows.
+
+### Do not repeat
+- Do not re-probe github-copilot/gemini-3.5-flash hoping for a different outcome: the failure is
+  auth-shaped and arrives before generation, so a retry only reproduces the same 400.
+- Do not read `listed` in a pasted provider table as "works" — the exact trap MODEL-400.md
+  documents.
+- The gap to the last successful probe is batch spacing, not a fix attempt; nothing was retried
+  here.
