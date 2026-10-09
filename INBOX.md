@@ -4044,3 +4044,70 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not read catalog status `listed` as `usable`; this session is the counter-example.
 - Do not read the 400 as a signal-36 artefact: it arrived in ~1.9 s with nothing killed locally
   and no local write attempted.
+
+## 2026-10-09T08:33:26Z — relayed from model-probe (ses_ee5811046ffe9du3M1xz1WjrAZ)
+
+### Context for a fresh context
+- `session_v2`: title `model-probe`, slug `curious-panda`, directory `/root`, opencode 2.0.22, no
+  parent/fork, no summary, cost 0.0, all token counters 0. Member of a same-second cluster at 2026-10-08 ~07:51Z.
+- Lab state at start (re-read just now, read-only): `/tmp/model_probe.log` (9 lines) ends
+  `2026-10-08T07:48:54Z probing 135 model(s)` with no following `probe complete`; the line before it is
+  `2026-10-08T07:48:27Z probe complete: 9/11 usable, across 1 provider(s)`.
+- `/root/dev-lab-memory/models.json` still `probed_at: 2026-10-08T07:45:55Z` with 11 models — the earlier
+  opencode-only run. The 135-model sweep never wrote results.
+
+### What was asked for
+- One turn, verbatim: `"Reply with exactly: PROBE-OK-7Q2"` — a liveness check that
+  `github-copilot/gpt-5.4-mini` answers. `files: []`, no lab task requested.
+- The same user message carried a 135-row model catalog (5353 chars), every row status `listed`:
+  nvidia 57, github-copilot 37, gitlab 30, opencode 11.
+
+### What landed
+- Nothing. Assistant row `seq=6`: agent `build`, model `github-copilot/gpt-5.4-mini` (variant `default`),
+  `content: []`, `finish: error`.
+- Error verbatim: `provider.invalid-request`, HTTP 400 —
+  `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- `idle` row `seq=9` outcome `failed`; `session_v2.idle_outcome = failed`; `resume_attempts 0`.
+- DB timing: user `seq=5` 2026-10-08T07:51:29Z, assistant 07:51:30Z → completed 07:51:31Z (~1.2 s wall).
+  Zero tool calls, so nothing under `/root` was written, no script changed, no commit or tag.
+
+### Open threads
+- Whether the 135-model sweep produced results: **not determinable** from this session — the missing
+  `probe complete` line in `/tmp/model_probe.log` is INCONCLUSIVE, not "failed".
+- Which credential type the lab presents to github-copilot: **not determinable**; only the server-side
+  statement is evidenced, the local token type is not in the DB.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*`. Verified sibling failures with byte-identical HTTP 400 (read-only
+  query of `session_message`): `ses_ee58124e8ffeBOSk7VcRYjYjpm` (gpt-5.4),
+  `ses_ee5814484ffehLvpNO619kZyzP` (gpt-5.3-codex), `ses_ee5805798ffekBzm1g7Nf8JvBS` (gpt-5.6-sol),
+  `ses_ee580f3a1ffe1JuIqUGergnEZi` (gpt-5.4-nano). Provider-wide, not model-specific.
+- Do not read catalog status `listed` as `usable`; this session is the counter-example.
+- Do not read the 400 as a signal-36 artefact: it arrived in ~1.2 s with nothing killed locally
+  and no local write attempted.
+
+## 2026-10-08T07:51:24Z — relayed from model-probe (ses_ee58124e8ffeBOSk7VcRYjYjpm)
+
+### Context for a fresh context
+- Read-only from `/root/.local/share/opencode/opencode.db` (`mode=ro`, no sqlite3 CLI). Session row: title `model-probe`, directory `/root`, model `github-copilot/gpt-5.4`, 1 user turn.
+- 3 rows in `session_message`: seq 5 user, seq 6 assistant, seq 9 idle (`outcome: failed`). Cost 0, tokens in/out 0.
+- Lab context: `dev-lab-memory/wiki/MODEL-400.md` already records `github-copilot/*` as catalog-listed but unauthenticated here (HTTP 400). This session is a fresh instance of that.
+
+### What was asked for
+- A single-shot model probe: prompt `Reply with exactly: PROBE-OK-7Q2`, with the full ~135-row model catalog appended (one line per `provider/model`, status `listed`; nvidia rows end `-`).
+- Intent: measure whether `github-copilot/gpt-5.4` actually answers, instead of trusting catalog status.
+
+### What landed
+- Nothing. Assistant `finish: error`, empty content, idle `failed`.
+- Error (`session_message.data` -> `error`): `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- No files written, no commits, no tags from this session.
+- Two sibling probes ~10 s apart failed identically: `ses_ee581729dffeD34W0FfEDmkTHk` (`gemini-3.8-flash`) and `ses_ee5814484ffehLvpNO619kZyzP` (`gpt-5.3-codex`) — same 400.
+
+### Open threads
+- `/tmp/model_probe.log` line 9 reads `2026-10-08T07:48:54Z probing 135 model(s)` with no completion line, and these sessions fall inside that window carrying the same catalog payload. That contradicts MODEL-400.md's "Full 135-model sweep not run". Whether the sweep finished or was killed: not determinable from this session.
+- `/root/dev-lab-memory/models.json` (`probed_at` 07:45:55Z) has 11 rows, all provider `opencode`, 9 `usable`; MODEL-400.md additionally lists `nvidia/z-ai/glm-5.3` as usable. Which is correct: not determinable from this session.
+- Cause of the Copilot PAT rejection not diagnosed here.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` expecting a different answer: three different models, one identical 400, already recorded in MODEL-400.md.
+- Do not treat catalog `status: listed` as working — that is precisely the failure mode this session reproduced.
