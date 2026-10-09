@@ -4579,3 +4579,113 @@ Do not repeat:
   before generation, so a retry reproduces the same 400.
 - Do not read `listed` in a pasted provider table as "works" — exactly the trap `MODEL-400.md` documents.
 - The error names a rejected Personal Access Token, narrower than MODEL-400.md's "no Copilot auth".
+
+## 2026-10-09T08:57:20Z — relayed from model-probe (ses_ee582bc0dffepQiDZx47iukmgE)
+
+### Context for a fresh context
+- Single-shot probe child, not a work session. Parent is `/root/model_probe.sh`
+  (line 95-96: `timeout "$PROBE_TIMEOUT" opencode run --standalone --auto --model "$model" --title "model-probe" "$PROBE_PROMPT"`).
+- Session dir `/root`, opencode 2.0.22. `session_v2.idle_outcome` = `failed`; 3 rows in `session_message`:
+  user, assistant (`finish: error`), idle (`outcome: failed`).
+- The lab already knows this class of failure: `/root/dev-lab-memory/wiki/MODEL-400.md` records
+  `github-copilot/*` as `HTTP 400 — no Copilot auth in this lab`; "Do not chase Copilot."
+
+### What was asked for
+- One liveness probe, nothing else. User text = `PROBE_PROMPT` ("Reply with exactly: PROBE-OK-7Q2")
+  followed by the `opencode models` catalog dump: 135 rows — 37 `github-copilot/*`, 30 `gitlab/duo-chat-*`,
+  57 `nvidia/*`, 11 `opencode/*-free` (verified by counting the tab-separated rows in the user JSON).
+- Intent: turn a catalog "listed" entry into a measured verdict by making a real round trip.
+
+### What landed
+- Nothing durable. No file written, no script changed, no commit, no tag — this session produced no
+  artifact beyond its own DB rows.
+- Failed in ~1.6 s: 2026-10-08T07:49:40.545Z (created) → 07:49:42.132Z (completed). Agent `build`,
+  model `github-copilot/claude-opus-5`, variant `default`.
+- Error verbatim from `session_message.data.error`: type `provider.invalid-request`, status `400`,
+  body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- Identical body from sibling probes `ses_ee582d13dffex7PInR5XNhGg1a` (`claude-opus-5.5`) and `ses_ee582e356ffezdc5L9CCaH0q4D` (`claude-opus-4.8`), verified by reading their assistant rows.
+
+### Open threads
+- The full 135-model sweep has no recorded result. `/tmp/model_probe.log` ends at
+  `2026-10-08T07:48:54Z probing 135 model(s)` with no completion line, and
+  `/root/dev-lab-memory/models.json` is still stamped `probed_at 2026-10-08T07:45:55Z`
+  (11 `opencode/*` models, 9 usable, mtime 07:48:27Z). Whether the sweep was killed or is still
+  writing: not determinable from this session.
+- Copilot auth wiring: cause of the PAT rejection is not determinable from the session data.
+- Verdicts for the remaining `gitlab/*`, `nvidia/*`, `opencode/*` rows of this sweep: not determinable here.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` — already RECORDED dead in `wiki/MODEL-400.md`; three different
+  model IDs returning one identical 400 means it is the provider/auth path (not an outage, not a
+  per-model defect).
+- Do not infer entitlement from `opencode models`: 135 listed, catalog ≠ entitlement
+  (same lesson as DEFECT-17/19/21/23).
+- Title `model-probe` means this session is not substantive work — the only outcome is the 400.
+## 2026-10-09T08:58:58Z — relayed from model-probe (ses_ee582aa9fffeBaqup34BV4Dm0y)
+
+### Context for a fresh context
+- One probe iteration of the 135-model sweep started 2026-10-08T07:48:54Z (`/tmp/model_probe.log`, last
+  line `probing 135 model(s)`), not a work session. `session_v2` + `session_message` hold 3 rows —
+  1 user, 1 assistant (`finish: error`), 1 idle (`outcome: failed`) — cost 0.0, all token counters 0.
+- The lab already answered this class: `wiki/MODEL-400.md:12` records 17 × `github-copilot/*` as
+  `HTTP 400 — no Copilot auth in this lab`; line 121 says "Do not chase Copilot."
+
+### What was asked for
+- A liveness probe and nothing else: user text is exactly `"Reply with exactly: PROBE-OK-7Q2"` then a
+  135-row `model<TAB>listed<TAB>` catalog (37 github-copilot, 30 gitlab, 57 nvidia, 11 opencode).
+
+### What landed
+- Nothing. No file written, no script changed, no commit, no tag.
+- This session: agent `build`, model `github-copilot/claude-sonnet-4.6`, variant `default`, 07:49:45Z →
+  07:49:46Z. Error `provider.invalid-request`, status 400, body `checking third-party user token: bad
+  request: Personal Access Tokens are not supported for this endpoint`. New detail vs MODEL-400.md:
+  the 400 names PAT-vs-endpoint auth, not a bare entitlement gap.
+- 59 `model-probe` sessions exist for the sweep (37 github-copilot + 22 gitlab), 07:48:56→08:26:18Z,
+  **all** `failed`; 21 share this exact 400. It stops mid-`gitlab` at `duo-chat-opus-4-6`, never
+  reaching nvidia or opencode, and no `probe complete:` line follows 07:48:54Z in the log — so
+  `models.json` still holds only the 07:45:55Z run: 11 rows, 9 usable, `opencode/*` only.
+
+### Open threads
+- Why the sweep stopped after 59/135 at 08:26:18Z — cause not determinable (kill vs quota vs hang).
+  Its tmp-then-mv write left no partial file, so nothing was corrupted and nothing was recorded.
+- `nvidia/*` (57) and `opencode/*` (11) verdicts from this sweep: never probed.
+- All four sampled probe children got a byte-identical prompt (sha256 `68797019fff4…`, 5353 bytes):
+  probe prompt + full 135-row catalog. MODEL-400.md:108-112 says the stdin bug was fixed by feeding the
+  loop from a file; this run suggests the child still inherits the catalog on stdin. One re-run settles it.
+- Which auth wiring produces the github-copilot 400: not determined here.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` or `gitlab/duo-chat-*` from this sweep — 59/59 failed on one
+  shared failure mode, already RECORDED in `wiki/MODEL-400.md`.
+- Do not read the 400 as a per-model defect or a Copilot outage: one auth path, 37 model IDs. Nor infer
+  entitlement from `listed`, and do not treat `models.json` as a current inventory — it predates the
+  sweep by design (07:45:55Z). Title `model-probe` is not substantive work; the only artifact is the
+  400, and re-probing it costs quota.
+
+## 2026-10-09T09:01:40Z — relayed from model-probe (ses_ee582d13dffex7PInR5XNhGg1a)
+
+### Context for a fresh context
+- One probe child of the 135-model sweep started 2026-10-08T07:48:54Z. `/tmp/model_probe.log` still ends on `probing 135 model(s)`, no `probe complete:` after it (VERIFIED: `tail -n 6 /tmp/model_probe.log`).
+- FIRST probe session of that sweep (created 07:49:34Z), 24th of 78 `model-probe` sessions. `session_v2`: slug `proud-squid`, `directory=/root`, opencode 2.0.22.
+- 3 `session_message` rows: 1 user, 1 assistant (`finish: error`), 1 idle (`outcome: failed`). Cost 0.0, all token counters 0.
+- Verdict already on file: `dev-lab-memory/wiki/MODEL-400.md:12` — 17 × `github-copilot/*` → `HTTP 400, no Copilot auth in this lab`; line 121 "Do not chase Copilot."
+
+### What was asked for
+- A liveness probe, nothing else. User text is 5353 bytes, sha256 `68797019fff48f9b…`: first line `"Reply with exactly: PROBE-OK-7Q2"`, then a 135-row `model<TAB>listed<TAB>` catalog (57 nvidia, 37 github-copilot, 30 gitlab, 11 opencode).
+
+### What landed
+- Nothing in the lab: no file written, no script changed, no commit, no tag.
+- This session only: agent `build`, model `github-copilot/claude-opus-5.5` variant `default`, 07:49:34Z → 07:49:36Z. Error `provider.invalid-request` / 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- The 135-sweep has now produced 55 probe sessions, 07:49:34Z → 08:33:09Z (29 github-copilot, 25 gitlab), every one `finish: error`. This corrects the 2026-10-09T08:58:58Z relay of `ses_ee582aa9fffeBaqup34DV4Dm0y`, which recorded the sweep as stopped at 59 sessions / 08:26:18Z — it ran on past that point.
+- `nvidia/*` (57) and `opencode/*` (11) are still never reached inside the 135-sweep. The 14 `opencode` probe sessions all predate it (07:44–07:48Z, 12 × `finish: stop`; log line 07:48:27Z reads `probe complete: 9/11 usable`).
+
+### Open threads
+- Why no `probe complete:` follows 07:48:54Z, and why the sweep covers only 54 of 135 models: not determinable from the DB (kill vs quota vs hang).
+- The child still receives the whole 135-row catalog on stdin (sha256 above is byte-identical to the one recorded earlier). `MODEL-400.md:108-112` says feeding the loop from a file fixed that; one re-run settles it.
+- Which auth wiring produces the github-copilot 400 (PAT-vs-endpoint, per the body) is still not determined.
+
+### Do not repeat
+- Do not re-probe `github-copilot/*` or `gitlab/duo-chat-*`: 54/54 in this window failed on known auth paths, already RECORDED in `wiki/MODEL-400.md`.
+- Do not read the 400 as a per-model defect or a Copilot outage: one auth path, 29 model IDs. Do not infer entitlement from `listed`.
+- Do not trust the "sweep stopped at 59" note in the previous relay — stale by ~7 minutes of sweep time.
+- Title `model-probe` is not substantive work; the only artifact is the 400.
