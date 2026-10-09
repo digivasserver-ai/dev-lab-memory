@@ -11,4 +11,5 @@
 - [[ADB-SHELL-CAPABILITIES]] — uid 2000 capability audit
 - [[AUTOMATION-PLAYBOOK]] — playbook executor v1 + launcher contract
 - [[ANDROID-INSTALLED-APPS]] — **live app inventory (revision 2, 2026-10-09)**: 664 total / 185 third-party / 30 disabled from `pm list packages`, device defaults (launcher, IME, browser, dialer), grouped third-party, and the `/root/list_apps.sh` refresh command. Supersedes the dumpsys-based counts in [[PACKAGE-INVENTORY]]
+- [[android/APP-REGISTRY]] — **ID'd registry of the in-scope apps** (LAB-A01..A33): Termux family, aShellYou, Shizuku, Magisk/APatch/KernelSU, F-Droid clients, editors/network/launcher/browser, with live versions and permission traps. Paired with the device folder `/sdcard/DevLab-Apps/` (id DEVLIB-APPS-01). Removal proposal with evidence at the end
 - [[android/INSTALLED-APPS-20261009]] — committed data snapshot: full package lists (all / system / third-party with versionCode / disabled) + summary

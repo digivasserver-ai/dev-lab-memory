@@ -199,6 +199,14 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Display: 3840x2160 native, override 1920x1080, density 320
 - Role: sideload / display / app-install testing. Lab device only.
 
+## App registry + app audit (2026-10-09)
+- **Registry:** `wiki/android/APP-REGISTRY.md` — 33 in-scope apps with IDs LAB-A01..A33, versions read live from the device. Device folder `/sdcard/DevLab-Apps/` (id **DEVLIB-APPS-01**, `APKs/` + `scripts/`); the registry is the catalogue, the folder is the shelf. Rule: nothing is staged/installed without an ID + verdict
+- **Audit:** `/root/devspace/scripts/audit_apps.py` parses one `dumpsys package` (→ `/tmp/opencode/pkgdump.txt`, 12 MB, never committed — the evidence gate blocks it) into `/tmp/opencode/app_audit.json`. 664 stanzas, 184 third-party
+- **Removed:** `alsultan.shell` uninstalled on user instruction (LAB-X01) — it demanded the **Pro version** to open a second session and had shown `Unauthorized Access!` while `MANAGE_EXTERNAL_STORAGE` was denied
+- **Removal proposal, NOT yet approved:** `com.panruyiapp.android.phone.system.update.check.samsung` (impersonates a Samsung system component), `yhaxhr.birgvn.bmwbne` (versionName literally `v3.4.0-spoofed`, sideloaded, same versionCode as KernelSU-Next), `com.lenovo.anyshare.gps` (ShareIt clone with CONTACTS+LOCATION+CAMERA), `com.networkapps.casttv.screenmirroring`, `onevoucher.flash.com.a1voucher`/`com.dking.crocapp`/`com.flashbyte`, `com.monotype.android.font.CodersCrux`. **Nothing uninstalled without explicit approval**
+- **Two traps recorded:** root-manager presence (Magisk + APatch + KernelSU-Next) says nothing about which is *active*; Greenify's accessibility service is ON and kills background apps mid-run
+- **Transports tested and DEAD** (all three, same day): `alsultan.shell` VIEW intent (Pro paywall), `com.termux/.RunCommandService` (`Requires permission com.termux.permission.RUN_COMMAND` — AM blocks before the app's code, so `allow-external-apps=true` cannot help), `termuxrunner` (holds the permission but exposes no "run this" intent — only widget/QS/event triggers)
+
 ## Android installed apps — KNOWN VARIABLE (revision 2, VERIFIED 2026-10-09)
 - Full doc: `wiki/ANDROID-INSTALLED-APPS.md`; committed snapshot `wiki/android/INSTALLED-APPS-20261009/`; live copies `/root/devspace/tmp/installed_apps_*.txt`
 - Refresh (one command, rc=0 tested): `/root/list_apps.sh --snapshot /root/dev-lab-memory/wiki/android`

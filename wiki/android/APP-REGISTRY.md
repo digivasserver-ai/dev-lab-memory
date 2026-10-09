@@ -1,0 +1,102 @@
+# App registry — in-scope programs, ID'd
+
+**Lab folder:** `/sdcard/DevLab-Apps/` (id **DEVLIB-APPS-01**) · **Audit data:** `/tmp/opencode/app_audit.json`
+**Status: VERIFIED 2026-10-09** — every version below read from the live device
+(`dumpsys package` parsed by `/root/devspace/scripts/audit_apps.py`), not from memory.
+
+This is the catalogue the folder refers to. An app is **in scope** when its function is
+one this lab drives, depends on, or audits. Everything else is out of scope by default —
+that is what makes the registry useful as a deletion shortlist.
+
+## Scope definition
+
+1. **Termux base + add-ons** — the proot's host, and every add-on that talks to it.
+2. **On-device shells / automation** — other terminals, runners, widgets, quick tiles.
+3. **Root / privilege managers** — Magisk, APatch, KernelSU, Shizuku.
+4. **Install paths for vetted tools** — the F-Droid clients.
+5. **Utilities the lab's scripts actually call** — file managers, network, VPN, editors.
+
+Not in scope: social, media, games, banking, shopping, fonts, keyboard variations, and
+anything whose function the lab neither calls nor audits.
+
+## Registry
+
+| ID | package | version | function | transport | permission notes |
+|---|---|---|---|---|---|
+| LAB-A01 | `com.termux` | 0.118.3 | Termux terminal; **hosts the proot** | direct — the proot runs *inside* it | 0 granted |
+| LAB-A02 | `com.termux.api` | 0.53.0 | Termux:API — device sensors/clipboard/notifications to shell | `termux-*` commands | 0 granted, **sideloaded**, targetSdk 28 |
+| LAB-A03 | `com.termux.boot` | 0.11.0 | Run scripts at boot | BOOT_COMPLETED receiver | 0 granted |
+| LAB-A04 | `com.termux.gui` | 0.1.6 | Termux:GUI — native windows from shell | `termux-gui` | 0 granted, F-Droid |
+| LAB-A05 | `com.termux.nix` | 0.118.0_v0.3.7_nix | Nix packages inside Termux | shell | 0 granted |
+| LAB-A06 | `com.termux.styling` | 0.32.1 | Terminal colour schemes | shell | 0 granted |
+| LAB-A07 | `com.termux.tasker` | 0.9.0 | Tasker plugin; holds `RUN_COMMAND` | Tasker intent | 0 granted — **Tasker host not installed → inert** |
+| LAB-A08 | `in.hridayan.ashell` | v7.4.0 | aShellYou — on-device ADB shell (Wi-Fi self-pair + Shizuku) | app UI, SEND intent | 13 granted |
+| LAB-A09 | `moe.shizuku.privileged.api` | 13.6.0.r1086 | Shizuku — elevated app-context calls (`rish`) | Shizuku binder | 5 granted |
+| LAB-A10 | `com.topjohnwu.magisk` | 31.0 | Magisk root manager | app UI | 7 granted — **presence ≠ active root** |
+| LAB-A11 | `me.bmax.apatch` | 9a63e0f | APatch root manager | app UI | 2 granted, sideloaded via Files |
+| LAB-A12 | `com.rifsxd.ksunext` | vv3.4.0 | KernelSU-Next root manager | app UI | 1 granted, sideloaded |
+| LAB-A13 | `org.fdroid.fdroid` | 1.23.2 | F-Droid client — vetted install path | repo | 24 granted, targetSdk 30 |
+| LAB-A14 | `com.machiav3lli.fdroid` | 1.3.2 | Droid-ify — F-Droid client (Material You) | repo | 15 granted — **self-updates** (`installer=itself`) |
+| LAB-A15 | `com.tailscale.ipn` | 1.102.4-t3caf7d9 | Tailscale VPN — phone→proot path (`tun0` 100.76.192.70) | VPN service | 10 granted |
+| LAB-A16 | `com.doubleangels.nextdnsmanagement` | 5.5.25 | NextDNS profile control | app UI | 7 granted |
+| LAB-A17 | `org.kde.kdeconnect_tp` | 1.35.17 | KDE Connect — file/clipboard/notification bridge | LAN | 14 granted |
+| LAB-A18 | `org.toshi` | 30.13.0 | Toshi — app inspector (activities/services/permissions/manifest) | app UI | 16 granted — **the on-device RE viewer** |
+| LAB-A19 | `io.github.swiftstagrime.termuxrunner` | 1.8.2 | Widget/QS-tile/event-triggered Termux runs; holds `RUN_COMMAND` | widget / QS tile / receiver | 9 granted — **only external holder reachable, but no "run this" intent** |
+| LAB-A20 | `dev.lab.pureshell` | 0.1.0 | PureShell — Android build lab, runs Linux binaries without proot | shell | 0 granted, **sideloaded** |
+| LAB-A21 | `com.asdoi.quicktiles` | 1.8 | Quick-tiles for shell commands | QS tile | 4 granted |
+| LAB-A22 | `com.foxdebug.acode` | 1.13.2 | Acode — code editor on device | app UI | 7 granted, targetSdk 28 |
+| LAB-A23 | `com.gazlaws.codeboard` | 6.0.3 | CodeBoard — dev keyboard | IME | 1 granted |
+| LAB-A24 | `org.torproject.android` | 17.9.6-RC-1 | Tor Browser — network egress test | app UI | 11 granted |
+| LAB-A25 | `me.zhanghai.android.files` | 1.7.5 | Material Files — file manager with SAF | app UI | 8 granted |
+| LAB-A26 | `de.hohnepeople.keepadb` | 1.8.38 | KeepADB — hold wireless debugging alive | service | 12 granted, F-Droid |
+| LAB-A27 | `com.oasisfeng.greenify` | 5.1.1 | Greenify — background hibernation | accessibility | 12 granted — **accessibility service is ON; kills background apps mid-run** |
+| LAB-A28 | `com.catchingnow.icebox` | 3.30.13 | Freeze apps without uninstalling | app UI | 13 granted |
+| LAB-A29 | `com.giantturtle.quickfreeze` | 1.14 | Freeze apps, Device Admin path | app UI | 7 granted |
+| LAB-A30 | `com.github.android` | 1.279.0 | GitHub client — repo access | app UI | 10 granted |
+| LAB-A31 | `org.mian.gitnex` | 15.0.0 | GitNex — GitLab client | app UI | 9 granted |
+| LAB-A32 | `com.microsoft.launcher` | 6.2604 | **current HOME/launcher** | HOME intent | 29 granted incl. CONTACTS |
+| LAB-A33 | `com.microsoft.emmx` | 153.0.4234 | **current default browser** | VIEW+http | 36 granted |
+
+### Removed from scope
+| ID | package | why removed | date |
+|---|---|---|---|
+| LAB-X01 | `alsultan.shell` | **Uninstalled on user instruction ("I don't trust it").** Received a `.sh` via VIEW, then demanded the **Pro version** to open a second session, and had already shown `Unauthorized Access!` while `MANAGE_EXTERNAL_STORAGE` was denied — a paywall + an authorization-looking error on the same path is not a trust story | 2026-10-09 |
+
+## How to read the permission notes
+
+`granted=N` counts permissions granted at the time of the audit. Two entries matter more
+than the rest:
+
+- **`presence ≠ active root`** (LAB-A10/11/12/19) — three root managers plus a runner.
+  The list says nothing about which one is actually in charge; that is a boot-state
+  question. Never infer privilege from a package.
+- **Greenify's accessibility service is ON** (LAB-A27) — it terminates background apps,
+  and has done so mid-run before. This is the most common reason a device-side test
+  fails for no visible reason.
+
+## Limitations
+
+- **`com.termux.widget` is NOT installed** — the classic widget entry point is absent;
+  `LAB-A19` is the substitute and it holds the permission but exposes no run intent.
+- **Functions are assigned from package identity + permission profile + lab docs**, not
+  from reading each app's UI. Where the function is not certain it is stated as such.
+- This registry lists what is installed, not what is *safe*. The toxic entries are in
+  the removal proposal below, not here.
+
+## Removal proposal (needs approval)
+
+Recorded so the decision is greppable rather than a chat message. Any uninstall happens
+only after explicit approval, one list at a time.
+
+| package | evidence | recommendation |
+|---|---|---|
+| `com.panruyiapp.android.phone.system.update.check.samsung` | **impersonates a Samsung system component**; installed 2026-09-27 from Galaxy Store; 8 permissions; v1.0.6 | **DELETE** — classic fake-"system update" pattern |
+| `yhaxhr.birgvn.bmwbne` | versionName literally `v3.4.0-spoofed`; opaque name; sideloaded via Files 2026-10-03; same versionCode as `com.rifsxd.ksunext` (33294) | **DELETE** — spoofed root tool, untrusted |
+| `com.lenovo.anyshare.gps` | clone of ShareIt (`com.lenovo.anyshare` is the real one) with CONTACTS+LOCATION+CAMERA; 33 granted | **DELETE** — repackaged file-sharer harvesting contacts |
+| `com.networkapps.casttv.screenmirroring` | screen-mirroring junk from Galaxy Store; no lab function | DELETE |
+| `onevoucher.flash.com.a1voucher`, `com.dking.crocapp`, `com.flashbyte` | flash/voucher pattern apps; no lab function | DELETE after confirmation |
+| `com.monotype.android.font.CodersCrux` | force-stopped font, sideloaded, 0 permissions | DELETE (harmless, unused) |
+| `com.espruino.gadgetbridge.banglejs` | SMS+CALLS+CONTACTS — but this is Gadgetbridge's documented behaviour | **KEEP** unless no Bangle watch is paired |
+
+Everything else is either first-party (Samsung/Google/Microsoft), a named F-Droid/Play
+app whose function is known, or banking/crypto the user plainly uses.
