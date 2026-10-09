@@ -2308,3 +2308,75 @@ Do not repeat:
 - Gmail on Android supports plain-text signatures only; HTML needs Chrome "Desktop site". Established — don't re-derive.
 - Several turns ended empty or aborted (seq 1603–1617): treat an empty assistant row as INCONCLUSIVE and retry, never as "nothing to report".
 - `re_apk.sh` output truncates; for manifest/intent-filter detail go straight to `aapt2 dump` / `pm dump` rather than re-running the full triage.
+## 2026-10-09T00:05Z — relayed from Awesome Android Reverse Engineering repo (ses_ee34732ccffetDAx4eCXkRCgI0)
+
+**Context for a fresh context**
+- Lab steady at start: memory repo `/root/dev-lab-memory` mirrored GH+GL, mapper/health loops supervised, phone reachable as `r12s` via `/root/adb_main.sh`. No new infrastructure existed for device-action authorisation or commit-time evidence gating.
+- "Ember" (user's word for the app under test) resolved to `/root/current.apk` — package `dev.digivas.homelab`, source in `/root/apksrc`.
+
+**What was asked for**
+- Add `user1342/Awesome-Android-Reverse-Engineering` to the lab, then "test on ember" (offline APK triage).
+- Rate `DevCop95/bugbounty-lab101`, then "implement the patterns" from it as lab gates.
+- "Apply a fix to the missing piece and the category home" — the absent decompile step, plus a HOME category on the launcher app.
+- Add a Hugging Face remote MCP to `opencode.jsonc`; paste one API token; then "save".
+- New product idea: phone-as-TV floating controller (see-remote-screen + touch), two modes. User then said "leave that", **do not change the API-key storage in `apksrc`**, and "the dev work can proceed".
+
+**What landed**
+- `/root/Awesome-Android-Reverse-Engineering` cloned (https, `ssh` remote added separately); `MASTER_MAP.md` §3b now tracks it automatically (main @ 0ade43d, clean, 0 unpushed) via edits to `master_map_probe.py` / `master_map.sh` (backs: `*.bak-20261008-rerepo`).
+- `/root/re_apk.sh` — 7-step offline triage (aapt2 badging, `/root/axml.py`, apksigner certs, archive layout, dex secret strings, step 7 = jadx dex→java). Owner doc `dev-lab-memory/wiki/ANDROID-RE-REFERENCES.md`.
+- `/root/fetch_re_tools.sh` — pinned jadx downloader; `/root/tools/jadx` + `/root/bin/jadx` installed. apktool still absent, step 7 falls back.
+- `/root/devscope/devscope.py` + `devices.md` + `tests/` (deny-first, identity `ro.product.device`); `/root/android_ctl.sh` gates every subcommand (lines 28–69). Tests pass.
+- `/root/check_evidence.sh` + `/root/devscope/tests/test_check_evidence.sh`; called from `github_sync.sh:361` and `gitlab_sync.sh:362`, with `sweep_tmp_leftovers` clearing signal-36 wreckage. Docs: `wiki/SCOPE-AND-EVIDENCE-GATES.md`.
+- `secret_scan` PAT extended with `hf_…` and `f_…` shapes (`github_sync.sh:141`, `gitlab_sync.sh:134`).
+- `/root/apksrc`: one MAIN+LAUNCHER filter instead of two, `category.HOME` added; `ENCRYPTION_PADDINGS_NONE`→`ENCRYPTION_PADDING_NONE` fixed; rebuilt `/root/homelab-1.1.0.apk`, installed on phone 2026-10-08 22:29. VERIFIED: `adb shell cmd package query-activities -a MAIN -c HOME` lists `dev.digivas.homelab.MainActivity`.
+- New docs: `wiki/BUGBOUNTY-LAB101-ASSESSMENT.md`, `wiki/SCOPE-AND-EVIDENCE-GATES.md`, `wiki/TV-LINK-FLOATING-CONTROLLER.md`; PLAYBOOK/DEV-PAPERS/MEMORY rows.
+- `/root/savepoint.sh` ran: tags `savepoint-20261008_210611`, `savepoint-20261008_234412`. Memory repo clean at relay time, HEAD `7e227d3`.
+- scrcpy spike VERIFIED: server jar run as shell uid via `app_process`, **209 KB of live h.264 over a reverse tunnel**, first NAL start code at offset 92. Phone left clean (no jars, no tunnels, no server).
+
+**Open threads**
+- TV-link controller: only video is proven. Touch/control injection, MediaCodec decode in-app, and the floating overlay are all unbuilt. Three open decisions recorded in `wiki/TV-LINK-FLOATING-CONTROLLER.md`. Session ended mid-step fetching scrcpy `app/src/control_msg.c` to get the control-message layout.
+- `dev-lab-memory/wiki/API_KEYS_INDEX.md` was written by the other tab and may still describe the *old plaintext* key cache. Flagged to the user, **never read**. Verify before anyone relies on it.
+- TV at `192.168.1.12:5555` unreachable 2026-10-08 — INCONCLUSIVE, not absent.
+- jadx jar sha256 recorded in the run log; match against the upstream release is **not determinable** from the session record.
+- APK `versionName` is still `1.0` although the file is named `homelab-1.1.0.apk` — cosmetic mismatch, not fixed.
+
+**Do not repeat**
+- The SSH URL the user pasted does not clone; use https, then add `ssh` as a separate remote.
+- "Ember" appears nowhere on disk or in the phone's package list — it is `/root/current.apk`, don't re-hunt for it.
+- scrcpy spike, four dead ends: reverse-mode socket roles were backwards; `scid` must fit a **signed** int; the abstract socket name must be exactly `scrcpy_<scid>`, not a fixed name; a reused jar path gives stale-ART "Aborted" — re-push the jar each run.
+- The user was explicit: leave the hidden-in-my-way API keys in `apksrc` alone. Do not "tidy" them.
+- `gh api` on this repo intermittently returns an empty body — empty output is INCONCLUSIVE, retry rather than conclude.
+- The spike scripts under `/tmp/scrcpyspike` are scratch, not a deliverable.
+
+## 2026-10-09T00:06Z — relayed from Toolshelf MCP server configuration (ses_ee2d2f858ffeaTCTyWt2P6e7Nm)
+
+Relayed from session `ses_ee2d2f858ffeaTCTyWt2P6e7Nm` (opencode 2.0.22, model openrouter/free, dir `/root`, 6 user turns, 2026-10-08T20:20Z → 20:50Z).
+
+### Context for a fresh context
+- Dev lab proot as usual: no `ssh` binary, no system python (`/root/bin/python3` uv shim), signal 36 in force. PLAYBOOK.md already carried MCP rows (suse-linux).
+- AGENTS.md gained a `devscope` / `ro.product.device = r12s` paragraph mid-session (system notice row) — unrelated to this work.
+
+### What was asked for
+1. Register an MCP server config blob: `{"mcpServers":{"toolshelf":{"type":"url","url":"https://toolshelf.dev/api/mcp"}}}`.
+2. "playbook" → record it in `/root/dev-lab-memory/PLAYBOOK.md`; "what are the functions" → list its tools.
+3. "yes test implications" → probe the endpoint and judge it against lab rules.
+4. `git@github.com:bountyhub-bot/bountyhub-bot.git` → "take a look at the repo and confirm functions".
+
+### What landed
+- `/root/dev-lab-memory/toolshelf_mcp_config.json` (93 B, git-tracked) holds the exact snippet.
+- `PLAYBOOK.md:66-69` — section `### Toolshelf MCP server config (2026-10-08)`, one row, status **VERIFIED 2026-10-08**, with the POST / `Accept: application/json, text/event-stream` reproduction.
+- Endpoint VERIFIED: `initialize` → `serverInfo {name: toolshelf, version 1.0.0}`; `tools/list` → 6 tools (`search_tools`, `get_tool`, `list_categories`, `compare_tools`, `find_alternatives`, `get_trending`). **No auth token required.**
+- `tools/call` returned HTTP 200 / `content-type: text/event-stream` but empty payloads: `list_categories` → `"ToolShelf Categories:\n\n\n\n"`; `search_tools{q:"mcp server",category:"mcp-servers"}` → "No tools found"; `get_trending` → "No tools found".
+- `/tmp/bountyhub-bot` cloned over HTTPS (`trap '' 36`), `main` @ `1d5fb98`, **1 non-.git file: README.md (2520 B)** — no source, no CI, no APK. Its "functions" exist only as README prose: auto-comment on bounty creation, link to bounty details, claim via PR, read-only repo + issue-comment perms.
+
+### Open threads
+- Whether the empty ToolShelf payloads mean an empty catalogue, a param mismatch, or an upstream wall is **not determinable** — no further probe was run.
+- `bountyhub-bot` was **never written to PLAYBOOK.md** (offered at the end, no answer given). `/tmp/bountyhub-bot` is ephemeral.
+- Sync after the PLAYBOOK edits is only inferred from `git log -- PLAYBOOK.md` → `aa486c5 auto scan 20261008_203537`; no explicit "save point" ran in-session.
+
+### Do not repeat
+- `GET https://toolshelf.dev/api/mcp` → 406; JSON-only `Accept` POST → JSON-RPC `-32000 "Client must accept both application/json and text/event-stream"`. It is MCP-over-SSE and needs both Accept types.
+- The pasted SSH URL is unusable here — `command -v ssh` returns nothing. Use `https://github.com/bountyhub-bot/bountyhub-bot.git`.
+- `bountyhub-bot` is **not** `bugbounty-lab101` (`DevCop95`); the session asserted that link first, then corrected it. Don't re-derive.
+- Two PLAYBOOK edits failed before the successful one (missing `path` arg, then `oldString` mismatch — read the exact line first).
+- The task prompt also pasted two unrelated session rows (`ses_ee2e08c62ffeGw4sAQOEc2qpgU` requirements.txt install, `ses_ee55aedadffe8Vj6hrP6bLJP0X` model-probe); no work was done on either.
