@@ -4994,3 +4994,32 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - The 135 `listed` rows in the user turn are the inventory the probe feeds, not a permission list or a work order; the `-` in the nvidia variant column is catalog formatting, not a probe failure.
 - Do not re-run the full sweep on a timer next to the relay loop — cost note at `/root/model_probe.sh` (lines 30-31) and `MODEL-400.md:65-68`; use `--providers` or `--quick`.
 - Sibling relays of this same batch already carry the sweep-level narrative; this entry only adds the `claude-haiku-5.5` datapoint and its two siblings.
+
+## 2026-10-09T09:19:00Z — relayed from model-probe (ses_ee5833eadffeWe45EDu3cgechf)
+
+### Context for a fresh context
+- Not a human task: a probe child spawned by `/root/model_probe.sh`. Session row `session_v2` in `/root/.local/share/opencode/opencode.db`: directory `/root`, created/updated `2026-10-08T07:49:06Z` (both, ~0.5 s apart).
+- It fired ~12 s into the full sweep: last line of `/tmp/model_probe.log` is `2026-10-08T07:48:54Z probing 135 model(s)`, with no `probe complete` after it (the `07:48:27Z probe complete: 9/11 usable` line belongs to the earlier 11-model `opencode` run).
+- Owner docs: `dev-lab-memory/wiki/MODEL-400.md`, inventory `dev-lab-memory/models.json`.
+
+### What was asked for
+- One literal line, `Reply with exactly: PROBE-OK-7Q2` (the `PROBE_PROMPT` in `/root/model_probe.sh`), plus a 5353-byte `opencode models` TSV dump: 135 rows — 37 `github-copilot`, 30 `gitlab`, 57 `nvidia`, 11 `opencode`, every row status `listed`.
+
+### What landed
+- Nothing to the lab: 3 rows in `session_message` (1 `user`, 1 `assistant`, 1 `idle`), 0 rows in `part` — no tool call, no file written, no commit, no tag.
+- Failed in 1.4 s (`created` 07:49:07.080Z -> `completed` 07:49:08.479Z): `finish: error`, `provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`. Model `github-copilot/claude-haiku-4.5`, variant `default`, agent `build`, `content: []`, `idle_outcome: failed`.
+- Immediate siblings in `session_v2`, all the same 400, ~5 s apart: `ses_ee583665cfferwL9MgJ3pkIq08` (claude-fable-5.1, 07:48:56Z), `ses_ee5835196ffevrIs3dLt4Qtf4Q` (claude-fable-5, 07:49:01Z), `ses_ee5832e1effe9PJaXtv6c7rPqO` (claude-haiku-5.5, 07:49:10Z).
+
+### Open threads
+- Sweep is dead and collected nothing — re-verified 2026-10-09T09:18Z: `pgrep -af 'model[_]probe[.]sh'` empty, `/tmp/model_probe.log` still ends at 07:48:54Z. `dev-lab-memory/models.json` still mode 0600, mtime `2026-10-08 07:48`. The ~78 probe results remain uncollected in the session DB.
+- The 57 `nvidia/*` models were never reached by this sweep; `nvidia/z-ai/glm-5.3 usable` in `MODEL-400.md` comes from a separate earlier probe, not this run.
+- Whether the sweep died to signal 36 or was simply interrupted is **not determinable** from the log or the DB.
+- No new PLAYBOOK DEFECT opened; the 38 identical Copilot 400s are a larger evidence block than the 17 cited in `MODEL-400.md`.
+- Which auth path feeds the Copilot token here: not determinable from session data.
+
+### Do not repeat
+- Do not re-probe the Copilot ids: 38 sessions return one endpoint-wide PAT rejection. The fix is a subscription or another provider key, not another probe (`MODEL-400.md:121` already says do not chase Copilot).
+- Do not read the empty assistant `content` as a killed or never-issued call — `finish: error` plus the 400 body is the recorded result.
+- The 135 `listed` rows in the user turn are model inventory, not entitlement or a work order. The `-` in the nvidia variant column is catalog formatting, not a probe failure.
+- Do not re-run the full sweep on a timer next to the relay loop (cost note in `/root/model_probe.sh`, `MODEL-400.md:65-68`); use `--providers` or `--quick`.
+- Sibling relays of this same batch already carry the sweep-level narrative; this entry only adds the `claude-haiku-4.5` datapoint.
