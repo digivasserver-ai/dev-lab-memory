@@ -5183,3 +5183,42 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 **Do not repeat**
 - There are no dead ends to record — the session never forked into a wrong path.
 - Do not treat this session as evidence about lab state, model quality beyond one trivial instruction, or any service health. It touched nothing.
+
+## 2026-10-09T09:25Z — relayed from verify (ses_ee583bd80ffeQEeDZ8haHFZ4im)
+
+### Context for a fresh context
+- Single-shot probe child, not a work session: 1 user turn, 1 assistant turn, 1 idle row,
+  ~0.6 s of model time. No parent session (`parent_id` null), no fork, no worktree.
+- Directory `/root`, opencode `2.0.22`, model `opencode/big-pickle`, agent `build`.
+- The lab already answers this class: `/root/dev-lab-memory/wiki/MODEL-400.md` line 51 lists
+  `opencode/big-pickle` as `usable`, verified by a real call with this same prompt
+  (`Reply with exactly: PROBE-OK-7Q2`, MODEL-400.md line 44). This session re-confirms it.
+
+### What was asked for
+- A liveness probe only. User text verbatim: `reply with exactly: PROBE-OK-7Q2`.
+- Intent: confirm the model genuinely answers, rather than being listed in the catalog.
+
+### What landed
+- Nothing written to disk. No file, no script change, no commit, no tag, no memory-doc edit.
+- Model answered the exact string `PROBE-OK-7Q2` (`session_message` assistant row, `content`
+  text part). `finish: stop`, `rawFinish: stop`, cost `0`, idle `outcome: succeeded`.
+- Tokens: input 1704, output 10, reasoning 8, cache read 8192. Call window
+  2026-10-08T07:48:34.650Z → 07:48:38.724Z (streamed 07:48:38.705Z).
+- Two sibling probes from the same sweep also answered exactly: `ses_ee58461a3ffekqx3z6zCiewkQN`
+  (`opencode/nemotron-3-ultra-free`) and `ses_ee58445abffe5RxRtLLy49dBoZ`
+  (`opencode/space-bunny-free`). All three match MODEL-400.md's `usable` list.
+
+### Open threads
+- Title is `verify`, but `/root/model_probe.sh:96` passes `--title "model-probe"`. The
+  invoker of this run is not determinable from the session data.
+- No parent probe run was read, so whether `model_probe.sh` classified this pass or fail is
+  not determinable here.
+- Model-accuracy and tool-call capability were not exercised (no tool calls, no bash);
+  only string echo was verified.
+
+### Do not repeat
+- Do not re-probe `opencode/big-pickle` for liveness — it is RECORDED usable in
+  `wiki/MODEL-400.md` and this run reproduced the exact expected string.
+- Do not treat a PASSING probe as license to infer quality: this session proves entitlement,
+  not accuracy.
+- Title `verify` alone is not a marker of substantive work; there is no artifact to inherit.
