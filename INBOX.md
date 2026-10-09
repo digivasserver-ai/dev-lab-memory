@@ -2781,3 +2781,66 @@ model `gitlab/duo-chat-gpt-6-luna`): 1 user, 1 assistant, 1 idle (`failed`), no 
   — that is the error DEFECT-23 was written about.
 - Do not assume this probe session means the probe script worked: the sweep recorded
   zero verdicts.
+## 2026-10-08T08:17:47Z — relayed from model-probe (ses_ee568fa19ffeWwb9vgY1bBczc2)
+
+Machine entitlement probe (dir `/root`, opencode 2.0.22, model `gitlab/duo-chat-gpt-6-1-sol`),
+spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
+
+### Context for a fresh context
+- A 135-model sweep was running: `/tmp/model_probe.log` last line is
+  `2026-10-08T07:48:54Z probing 135 model(s)`, with **no** following `probe complete:`.
+- `/root/dev-lab-memory/models.json` still reads `probed_at 2026-10-08T07:45:55Z`, 11 rows,
+  mtime 07:48 — the sweep that spawned this probe wrote nothing. gitlab-duo is already on
+  record: `wiki/MODEL-400.md:13`; DEFECT-23 at `PLAYBOOK.md:502`.
+
+### What was asked for
+- Mechanical liveness check, not a task: user text is the literal `PROBE-OK-7Q2` followed by a
+  pasted catalog of 135 models, all marked `listed` (37 `github-copilot`, 30 `gitlab`,
+  57 `nvidia`, 11 `opencode *-free`). No prose, no files requested.
+
+### What landed
+- Nothing. No files written, no scripts changed, no commit, no tag, no tool calls.
+- VERIFIED (`session_v2`): `cost 0.0`, all `tokens_*` 0, `idle_outcome failed`,
+  `resume_attempts 0`; created 08:17:47.976Z → idle 08:17:49.292Z (**1.316 s**).
+- VERIFIED: `session_message` holds exactly 2 rows — 1 `user`, 1 `idle`
+  (`msg_11a970ceb0016yDTaJ1ZVUkw1a`, `outcome: failed`); `part`, `event`,
+  `session_pending`, `session_inbox` all 0 for this session id.
+- VERIFIED (`select … from session_v2 where title='model-probe'`): item **68 of 78**; cluster
+  totals `github-copilot` 38 failed, `gitlab` 26 failed, `opencode` 12 succeeded / 2 failed.
+
+### Open threads
+- Failure reason here is **not determinable from the DB** — no assistant row was ever
+  persisted. Sibling probes seconds later (`ses_ee568e546ffeTuVJyliA7nvrcu`,
+  `ses_ee567762effe5J0EIHbQTHI49M`) took ~90 s and did record `finish: error`,
+  `error.type provider.unknown`, GitLab 403. Whether the 1.3 s instant fail shares that cause
+  is not determinable; assert neither.
+- The sweep has no completion line and no verdict rows; its end state is not determinable.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*`: 26/26 failed; that is entitlement, not flakiness.
+- Do not read `listed` or `opencode models` output as evidence a model works (DEFECT-23).
+- Do not spend context on the pasted 135-model catalog: fixture data, not a finding.
+- Do not treat a 0-token failed probe as a provider verdict; this one has no assistant row
+  to quote, so it yields only "no answer", nothing finer.
+## 2026-10-09 00:33Z — relayed from model-probe (ses_ee56a6048ffe1uomYGMcUkDZTx)
+
+**Context for a fresh context**
+- Not a human work session: one automated cell of a model-liveness sweep run by `/root/model_probe.sh` (opencode 2.0.22, cwd `/root`, agent `build`). Ran 2026-10-08 08:16:17Z → 08:17:45Z.
+- The lab already had this failure documented: `dev-lab-memory/wiki/MODEL-400.md:13` lists 12 × `gitlab/duo-chat-*` → "Access denied to GitLab AI features", and the relay is already pinned off that provider (`relay_watch.sh:67`, `RELAY_MODEL=opencode/space-bunny-free`, DEFECT-23).
+
+**What was asked for**
+- One user turn: `Reply with exactly: PROBE-OK-7Q2` — byte-identical to `PROBE_PROMPT` at `/root/model_probe.sh:47` — plus a pasted 135-row model catalog. A liveness check of one model; nothing bespoke.
+
+**What landed**
+- Nothing on disk. No commits, no tags. Assistant row `msg_11a95a488001aG7FLuKFXe885f`: `finish:"error"`, `error.type:"provider.unknown"`, GitLab "Access denied to GitLab AI features … 403 Forbidden", `content: []` (no reply emitted).
+- `session_v2` for this id: cost 0.0, tokens 0/0, `idle_outcome="failed"`, model `gitlab/duo-chat-gpt-5-mini`. VERIFIED by read-only query of `/root/.local/share/opencode/opencode.db`.
+
+**Open threads**
+- This session is noise; the sweep it belonged to is the real open thread. The 135-model run logged at 07:48:54Z created only 63 sessions (07:48:56Z→08:33:09Z), **63/63 failed** — 37 github-copilot, 26 gitlab — and then stopped.
+- `/tmp/model_probe.log` ends on `probing 135 model(s)` with no `probe complete` line, and `dev-lab-memory/models.json` is still `probed_at 2026-10-08T07:45:55Z` with 11 opencode models. Sweep results were never ingested. Cause of the stop: **not determinable**.
+- `nvidia/*` was never probed in any of the 78 `model-probe` sessions; the sweep died at the gitlab→nvidia boundary, so `nvidia/z-ai/glm-5.3` — the documented different-vendor fallback — remains unverified by this sweep.
+
+**Do not repeat**
+- Do not re-probe `gitlab/duo-chat-*`: listed `active`, answers 403. Catalog ≠ entitlement.
+- Do not read the copilot failures as a fresh outage — 37 in the same sweep, no Copilot auth in this lab.
+- The 12 probe sessions that did succeed were all `opencode/*`, all before 07:48:27Z (two 11-model filtered runs). Do not attribute them to this session.
