@@ -3269,3 +3269,44 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
   provider returns 403, so a retry only re-confirms the same wall unless entitlement changes.
 - Do not read this as lab work: no system state was inspected, nothing under `/root` was read
   or written, and no evidence-gate or signal-36 concerns were exercised.
+## 2026-10-09T07:18Z — relayed from model-probe (ses_ee57af960ffe2XBXmGGdPe8sTu)
+
+### Context for a fresh context
+- Not a work session: one probe turn inside the 135-model sweep run by `/root/model_probe.sh`
+  (prompt constant `/root/model_probe.sh:47`). Session span from `session_v2`: 2026-10-08T07:58:08Z,
+  both timestamps the same second. Rows: 1 user, 1 assistant, 1 system, 1 idle (`outcome: failed`).
+- The lab already knows gitlab/* models are unusable — `/root/dev-lab-memory/wiki/MODEL-400.md:13`.
+
+### What was asked for
+- Emit exactly `PROBE-OK-7Q2`, i.e. prove the model endpoint really answers. The same user message
+  carried a 135-row `opencode models` catalog dump appended to the prompt: 37 `github-copilot/*`,
+  30 `gitlab/*`, 57 `nvidia/*`, 11 `opencode/*`.
+
+### What landed
+- Nothing landed. The assistant row is `finish: error`, `content: []`, agent `build`, model
+  `gitlab/duo-chat-gpt-5-2-codex` (variant `default`).
+- Error recorded verbatim as type `provider.unknown`: GitLab AI access denied, `403 Forbidden`
+  (gitlab.com). Request 07:59:39Z → completed 07:59:40Z, so it failed at auth, not generation.
+- No files, scripts, commits or tags. No path under `/root` was written by this session.
+- Sibling probes ~2 min earlier failed identically: `ses_ee57c6e4affey1bYbQs2Pepi5v`
+  (`gitlab/duo-chat-gpt-5-1`), `ses_ee57ddb98ffekHCpI9KDiGEFqV` (`gitlab/duo-chat-fable-5`).
+- Relay unaffected: `/root/relay_watch.sh:67` pins `RELAY_MODEL` to `opencode/space-bunny-free`.
+
+### Open threads
+- The 135-model sweep never reported completion. `/tmp/model_probe.log` ends at
+  `2026-10-08T07:48:54Z probing 135 model(s)` with no `probe complete:` line, and
+  `/root/dev-lab-memory/models.json` is still the 11-row `opencode`-only run
+  (`probed_at 2026-10-08T07:45:55Z`). Whether the sweep is still running, died, or was killed is
+  **not determinable** from the DB — no `model_probe.sh` process was alive at relay time.
+- `MODEL-400.md:65` states the full 135 sweep was not run. The log contradicts that; the doc needs
+  updating either way.
+- Count discrepancy worth reconciling: the catalog in this turn holds 37 `github-copilot` and 30
+  `gitlab` rows, while `MODEL-400.md:12-13` says 17 and 12. Not determinable whether those refer to
+  different snapshots or a different counting rule.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-*` expecting a different answer — three sessions here returned
+  the same 403. Entitlement problem, not a transient outage.
+- Do not re-derive "catalog ≠ entitlement"; `MODEL-400.md` already records it with the working list.
+- Do not treat a probe session's existence as evidence the sweep finished — check the
+  `probe complete:` log line and the row count in `models.json`.
