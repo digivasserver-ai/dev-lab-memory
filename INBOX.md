@@ -3691,3 +3691,29 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not read `listed` in the pasted catalog as "usable" — this row is a worked counterexample.
 - Do not expect a different answer from re-probing `github-copilot/*`: the error is auth-shaped ("Personal Access Tokens are not supported for this endpoint"), not a quota or transient fault. Note MODEL-400.md words the same failure as "no Copilot auth" without recording the response body; this body is the more precise statement.
 - Do not quote cost, latency or "the model answered" from this session — the call never completed.
+
+## 2026-10-09T08:06Z — relayed from model-probe (ses_ee57fd9c6ffewTSU7m5SHe8b0q)
+
+### Context for a fresh context
+- `session_v2` row (`/root/.local/share/opencode/opencode.db`, read-only via `uri mode=ro`): directory `/root`, opencode `2.0.22`, slug `stellar-forest`, model `github-copilot/gpt-6-sol`, created 2026-10-08T07:52:48.707Z, `time_idle` 07:52:50.762Z — 2.05 s lifetime, `idle_outcome=failed`.
+- Not a hand-run conversation: a probe child of `/root/model_probe.sh`. `/tmp/model_probe.log` still ends at `2026-10-08T07:48:54Z probing 135 model(s)`. Prompt = the fixed canary `Reply with exactly: PROBE-OK-7Q2` plus a pasted `opencode models` catalog (~150 rows).
+- Standing rule for this kind of row: `dev-lab-memory/wiki/MODEL-400.md` — the catalog is not entitlement.
+
+### What was asked for
+- One liveness question: does `github-copilot/gpt-6-sol` answer a live round trip, or is it only `listed`? No repo, no files, no follow-on intent in the data.
+
+### What landed
+- Nothing. 3 `session_message` rows (1 user, 1 assistant, 1 idle), 0 tool calls, no files touched, no commits or tags.
+- VERIFIED from assistant row `msg_11a802ad3001Irfsn2hsmOcdKn`: `finish="error"`, `error.type=provider.invalid-request`, HTTP 400, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- VERIFIED `session_v2`: `cost=0.0`, all token counters 0 — the rejection is pre-inference, so nothing was spent.
+- Sibling `ses_ee5800233ffexhGYh1DVkN6jAM` (`github-copilot/gpt-6-astra`) failed with the identical body seconds earlier; the already-relayed entry for `ses_ee57fc3abffeigSh3Hnl4yRaJr` (`grok-4.5`) already names this session as a third such point.
+- Only corroborates the standing MODEL-400.md result; no new finding. `gpt-6-sol` stays off the verified-working list.
+
+### Open threads
+- The 135-model sweep left no completion line in `/tmp/model_probe.log`, and `dev-lab-memory/models.json` still records the earlier opencode-only run (`probed_at: 2026-10-08T07:45:55Z`, 11 entries). Whether that sweep died or never wrote its output is not determinable from the log — no exit code is recorded. Not asserted as signal 36.
+- This session re-verifies nothing; confirming any github-copilot model needs a working provider path, not a retry of this prompt.
+
+### Do not repeat
+- Do not read `listed` in the pasted catalog as usable — this row is a worked counterexample.
+- Do not expect a different outcome from re-probing `github-copilot/*`: the error is auth-shaped, not quota or transient.
+- Do not quote cost, latency, or "the model answered" from here — the call never completed.
