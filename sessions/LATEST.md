@@ -1,6 +1,6 @@
-# LATEST scan 400 @ 2026-10-09T09:31:12+00:00
+# LATEST scan 401 @ 2026-10-09T09:58:28+00:00
 
-terminal: /root/sessions/terminal_400_20261009_093112.md
+terminal: /root/sessions/terminal_401_20261009_095828.md
 
 ## disks
 - /: 93G/225G (42%)
