@@ -33,9 +33,12 @@ Two independent costs stack:
 
 ## The external USB answer: no
 
-Two USB volumes are plugged in and visible on the phone
-(`70402EB4402E8148`, `64703A88703A614A`), both `ntfs3` mounted
-**`ro,dirsync,nosuid,nodev,noexec,noatime`**. They cannot host this lab's metadata tier:
+Two USB volumes were plugged in and visible to the phone during the test
+(`70402EB4402E8148`, `64703A88703A614A`), both `ntfs3`, mounted
+**`ro,dirsync,nosuid,nodev,noexec,noatime`**. *Since then both report `unmounted`
+(`sm list-volumes` → `unmounted`, zero `media_rw` mounts left) while the `sdf` block device
+is still present — the drive is attached but Android has released it.* The finding is
+unchanged either way: they cannot host this lab's metadata tier.
 
 - **`ro`** — the lab cannot write to them, so they cannot be a cache.
 - **`/mnt/media_rw/*` is Permission denied** for uid 2000 (the adb shell). They are gated to
@@ -86,6 +89,7 @@ python3 /root/devspace/scripts/latency_bench.py    # ~2 min, 60 samples per row
   dominates anyway.
 - `json.load` measured at "0.0 ms" is a rounding artefact of `perf_counter` at this scale —
   treat it as "an order of magnitude below the 155 ms floor", not as literal zero.
-- The USB drives were probed read-only *as mounted*. A reformat would change that; nothing
+- The USB drives were probed read-only *as mounted on 2026-10-09*, and unmounted later
+  the same day. A reformat would change the `ro`; nothing
   here says NTFS could never be used, only that as they are now they cannot be written
   and cannot even be read by this lab's uid.

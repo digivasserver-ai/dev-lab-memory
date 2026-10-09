@@ -55,7 +55,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 ## Data-call economics (measured 2026-10-09)
 - F-070 [S] **read locally, never re-derive.** local file read 0.37 ms · trivial adb `echo` 155 ms · `getprop` 176 ms · `pm list packages -3` 219 ms · `dumpsys package` 6.1 s + 12 MB write. One device call is ~500x a local read
 - F-071 [S] `/` is f2fs with `inline_data` + `inline_dentry` + lz4 — small files live in the inode, so the fast metadata tier already exists locally. No external tier needed
-- F-072 [V] the two external USB ntfs3 volumes are mounted **ro** and `/mnt/media_rw/*` is Permission denied for uid 2000 → unusable as a tier (detail: wiki/METADATA-TIER.md)
+- F-072 [V] the two external USB ntfs3 volumes were mounted **ro** on 2026-10-09 (since unmounted, `sdf` still attached) and `/mnt/media_rw/*` is Permission denied for uid 2000 → unusable as a tier (detail: wiki/METADATA-TIER.md)
 
 ## Load on demand
 - `MEMORY.md` — full history/rules/decisions (89 KB, 52 sections)
