@@ -3310,3 +3310,41 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not re-derive "catalog ≠ entitlement"; `MODEL-400.md` already records it with the working list.
 - Do not treat a probe session's existence as evidence the sweep finished — check the
   `probe complete:` log line and the row count in `models.json`.
+## 2026-10-08T07:58:05Z — relayed from model-probe (ses_ee57c6e4affey1bYbQs2Pepi5v)
+
+### Context for a fresh context
+- The lab already had the model-entitlement fix in place: `dev-lab-memory/wiki/MODEL-400.md`
+  records `model`/`small_model` keys in `/root/.config/opencode/opencode.jsonc` plus
+  `--model "$RELAY_MODEL"` pinned in `/root/relay_watch.sh`; inventory
+  `dev-lab-memory/models.json` was stamped `probed_at 2026-10-08T07:45:55Z` (11 rows).
+- This session opened 2026-10-08T07:56:32.856Z, ~11 min after that sweep.
+
+### What was asked for
+- A one-turn model smoke test: the prompt demanded an exact literal reply (`PROBE-OK-7Q2`),
+  the same prompt MODEL-400.md credits for its usable/unusable verdicts.
+- The same prompt also carried a pasted catalog table (~120 `provider/model status` rows), so
+  the call was aimed at a named model rather than the default. 1 user turn, no follow-up.
+
+### What landed
+- Nothing. The assistant row has `content: []` and `part` holds 0 rows for this session: no
+  tool calls, no file written, no commit or tag, no path under `/root` touched.
+- `finish: error`, `error.type provider.unknown`, agent `build`, model
+  `gitlab/duo-chat-gpt-5-1` (variant `default`); idle outcome `failed`.
+- Verbatim cause: `Access denied to GitLab AI features (https://gitlab.com) ... Original
+  error: 403 Forbidden`. Wall clock 93 s (created 07:56:32.856Z → completed 07:58:05.855Z).
+- Two siblings ran the same prompt and the same 403: `ses_ee57f30d3ffeOfkUrpnWMJlRfR`
+  (`gitlab/duo-chat-fable-5-1`, 07:53:31Z) and `ses_ee57ddb98ffekHCpI9KDiGEFqV`
+  (`gitlab/duo-chat-fable-5`, 07:54:59Z).
+
+### Open threads
+- These gitlab rows are absent from `dev-lab-memory/models.json`, so whether they were part of
+  a recorded sweep is not determinable from the DB; MODEL-400.md carries them only as the
+  aggregate line `12 × gitlab/duo-chat-* | Access denied to GitLab AI features`.
+- What launched them (manual sweep vs. an unpinned `opencode run`) is not determinable from
+  the DB; titles are `model-probe`, not the relay's own probe label.
+- MODEL-400.md still records the full sweep as unrun for quota cost; that gap is unchanged.
+
+### Do not repeat
+- Do not treat a `gitlab/duo-chat-*` entry in the catalog as usable — already a recorded 403,
+  not a new incident and not a signal-36 artifact.
+- Do not re-probe these three hoping for a reply; all three failed identically at provider auth.
