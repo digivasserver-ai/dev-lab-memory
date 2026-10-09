@@ -3184,3 +3184,88 @@ spawned by `/root/model_probe.sh`. No agent work, no tools, no files requested.
 - Do not test probe liveness with `pgrep -af model_probe`; `ps -eo pid,comm` is the clean form
   (a `/proc/*/cmdline` walk self-hits).
 - No dead end or correction was recorded in this session.
+## 2026-10-09T07:11:01Z — relayed from Devlab initialization (ses_ee207b999ffeuHEDXga6W4gIJ7)
+
+### Context for a fresh context
+- Lab healthy at start: `bash /root/devlab_init.sh` ran clean (MEMORY.md 86K, mapper loop
+  pid 14232, relay pid 15134, mega 7391 entries scan_id 349).
+- `/root/dev-lab-memory` git clean, `master` 0 ahead/0 behind `origin` and `gitlab`.
+- Pre-existing fault still live: `gitlab` MCP → `403 Forbidden - MCP server not enabled for
+  any of your groups` (`opencode mcp list`).
+- 31 user turns / 73 assistant turns / 1 compaction; ended `idle_outcome=succeeded`.
+
+### What was asked for
+- Four threads: run dev-lab init; "do I have a merge on GitHub" (clarified as a BountyHub
+  bounty claim); explain an Agensi.io email offering to list `mcp-audit-toolkit` as a skill;
+  connect the `agensi` MCP server, then price the skill and save the zip to device root.
+
+### What landed
+- Bounty identified: issue `moorcheh-ai/memanto#1852` `[BOUNTY $100] The Memanto Security
+  Challenge` (still OPEN, `gh issue view 1852`) matched to the user's own merged PR
+  `moorcheh-ai/memanto#1911` (`gh pr view 1911`). Claim = Submit Claim with that PR URL;
+  merge alone does not pay, creator Accept or a successful dispute does.
+- Offer partly verified: `digivasserver-ai/mcp-audit-toolkit` 1 star with the described scanner
+  (`gh api repos/.../mcp-audit-toolkit`); agensi.io/sell states 70% keep, free to list. The
+  `65,000+ visitors/mo organic` figure is seller-self-reported — UNVERIFIED.
+- Skill packaged from `/root/mcp-audit-toolkit` → `/root/mcp-audit.zip` (15K, 8 files) and
+  `/root/mcp-audit-skill/`: `SKILL.md`, `scripts/leak_scan.sh`, `scripts/suse_mcp_check.sh`,
+  `references/METHODOLOGY.md`, `references/SAMPLE-AUDIT.md`.
+- MCP registered: `agensi` remote entry at `/root/.config/opencode/opencode.jsonc:158`,
+  ADD_RC=0. No memory-repo commit, no tag.
+
+### Open threads
+- Agensi account never linked: transport connected, but `my_credits`/`my_library`/`my_free_runs`
+  all return `requires a login before it can register a client`. `opencode mcp auth agensi`
+  emitted an `/oauth/authorize?...` URL and the user pasted the server URL instead. Whether a
+  token was stored: **not determinable**.
+- Skill not submitted to agensi.io/dashboard/submit; no price set. Live comparables pulled
+  (direct rival `mcp-server-security-audit` FREE/2 installs; adjacent security skills $25–$195,
+  mostly 0 installs) and free-first-then-$29–49 was proposed. Nothing executed.
+- Whether the BountyHub claim was submitted or accepted: **not determinable** — $100 unpaid.
+- `gitlab` MCP 403 untouched.
+
+### Do not repeat
+- Do not re-check merges on `digivasserver-ai/dev-lab-memory` — 0 PRs by construction; the
+  merged PR is upstream. Use `gh search prs --author digivasserver-ai --state closed --merged`;
+  `--state merged` is rejected as an invalid argument.
+- `opencode mcp list` → `✓ agensi connected` is transport only and never means signed in.
+  Don't keep re-probing `my_credits`; `search_skills` works anonymously and is the right probe.
+- The zip was staged in `/tmp/opencode/mcp-audit*`; that's volatile. Rebuild from
+  `/root/mcp-audit.zip` / `/root/mcp-audit-skill/`.
+- Token-shaped grep hits in the zip are `leak_scan.sh`'s own `glpat-` regexes, not real keys.
+- No fact in this session was falsified then corrected, so no other dead ends to record.
+## 2026-10-08T07:59:47Z — relayed from model-probe (ses_ee5797b88ffeM1wzQtHqMrnS3w)
+
+### Context for a fresh context
+- Auto-generated per-model liveness probe, one opencode session per model, spawned by
+  `/root/model_probe.sh` (`probe_one`: `opencode run --standalone --auto --model "$model"
+  --title "model-probe"`; verdict is `usable` iff `PROBE-OK-7Q2` appears in the output).
+- Run in flight when this session started: `/tmp/model_probe.log` last line reads
+  `2026-10-08T07:48:54Z probing 135 model(s)` with no following `probe complete` line.
+- Target model `gitlab/duo-chat-gpt-5-2` (from `session_v2.model`), opencode 2.0.22,
+  directory `/root`. Sibling probe sessions created 07:56:32Z (`ses_ee57c6e4affey1bYbQs2Pepi5v`)
+  and 07:58:08Z (`ses_ee57af960ffe2XBXmGGdPe8sTu`).
+
+### What was asked for
+- One unguessable round trip: user text was `"Reply with exactly: PROBE-OK-7Q2"`.
+- The same user turn carried the full `opencode models` catalog (github-copilot, gitlab,
+  nvidia and opencode rows all marked `listed`) as probe context.
+
+### What landed
+- Nothing succeeded. The only assistant row has `finish: error`, `error.type=provider.unknown`,
+  message: access denied to GitLab AI features on gitlab.com, original error `403 Forbidden`.
+  `content: []`, cost 0, all token counters 0.
+- Session row records `idle_outcome: failed`; created 07:59:47Z, idle 08:01:21Z (~94 s).
+- No files written, no scripts changed, no commits or tags.
+
+### Open threads
+- Whether the 135-model run completed, and how many models were usable, is not determinable
+  from this session — `/tmp/model_probe.log` carries no verdict line after the 07:48:54Z start.
+- Whether GitLab Duo is unentitled for this lab account versus a transient 403 is not
+  determinable from a single failure; the probe only shows the endpoint answered with an error.
+
+### Do not repeat
+- Do not re-probe `gitlab/duo-chat-gpt-5-2` expecting a model reply: catalog-listed, but the
+  provider returns 403, so a retry only re-confirms the same wall unless entitlement changes.
+- Do not read this as lab work: no system state was inspected, nothing under `/root` was read
+  or written, and no evidence-gate or signal-36 concerns were exercised.
