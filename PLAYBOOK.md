@@ -688,3 +688,19 @@ Error: Not in a Firebase app directory (could not locate firebase.json) to test 
 | Firebase Admin SDK initialization patterns | Documented correct initialization using service accounts or application default credentials for Java backends | VERIFIED 2026-10-07 |
 | FCM REST API implementation | Reviewed and tested FCM v1 REST API endpoints for sending messages from non-Java environments | VERIFIED 2026-10-07 |
 | Firebase Emulator Suite for local testing | Utilized `firebase emulators:start` to test Cloud Functions, Firestore, and Authentication locally | VERIFIED 2026-10-07 |
+
+### HuggingFace: MCP live, Inference Providers credit-blocked (2026-10-10)
+| what | evidence | status |
+|---|---|---|
+| HF token identity | `GET /api/whoami-v2` → 200: user `Digivas7`, fullname Jean-Pierre, id `6a5e9c4eb907a2bedc4bb0ca`, token displayName `Tpolg`, role `fineGrained`, `canPay=false`, `isPro=false` | VERIFIED 2026-10-10 |
+| Token home | `HF_TOKEN` appended to `/root/.profile` (backup `.profile.bak-20261010-hftoken`); outside the git repo | VERIFIED 2026-10-10 |
+| hf-mcp-server MCP | `initialize` → 200 + `mcp-session-id`, serverInfo `huggingface.co/mcp v0.4.28`; `notifications/initialized` → 202; `tools/list` → 200 with 4 tools; `tools/call` `hf_whoami` / `hf_fs ls hf://models/trending` / `hub_repo_search` → 200, no `isError` | VERIFIED 2026-10-10 |
+| Config wiring | `opencode.jsonc` `hf-mcp-server` entry: url `https://huggingface.co/mcp` (`?login` dropped), `headers: {"Authorization": "Bearer {env:HF_TOKEN}"}`; backup `opencode.jsonc.bak-20261010-hfmcp`; parses as JSONC (comments stripped, trailing comma tolerated) | VERIFIED 2026-10-10 |
+| MCP transport gotcha | `tools/list` without the `mcp-session-id` returned by `initialize` → HTTP 400 `{"error":"Session ID required"}`; session must be reused | VERIFIED 2026-10-10 |
+| Anonymous-in-session anomaly | `hf_whoami` via the live opencode session → `status: "anonymous"` while curl with the same token authenticates; `/proc/<server pid>/environ` shows `GITLAB_TOKEN` present but `HF_TOKEN` absent because `.profile` was edited after the server started. Fix = restart opencode; `{env:VAR}` itself is proven by the working `gitlab` entry | VERIFIED 2026-10-10 |
+| Public router catalog | `GET https://router.huggingface.co/v1/models` → 200 **with no token**, 126 models | VERIFIED 2026-10-10 |
+| Inference Providers | `POST /v1/chat/completions` → HTTP **402** "You have no remaining credits" for BOTH a plain ping and a `tools` + `tool_choice=required` call | VERIFIED 2026-10-10 |
+| Function-calling guide | `huggingface/hub-docs` `docs/inference-providers/guides/function-calling.md`: OpenAI-compatible `tools`, `tool_choice` auto/required/named (hub client lacks the named form), `strict` + `additionalProperties:false`, provider pinning via `model="<id>:novita"` | RECORDED 2026-10-10 (not runnable: 402) |
+| Lab prerequisites | `huggingface_hub` PRESENT in proot python; `openai` and `requests` MISSING (`uv run --with openai`) | VERIFIED 2026-10-10 |
+| Probe script | `/root/hf_probe.sh [--mcp]` — identity, catalog, inference ping, tool call, MCP session + tools + whoami; never prints the token; reports INCONCLUSIVE when `HF_TOKEN` is absent rather than "failed" | VERIFIED 2026-10-10 |
+| Secret-scan coverage | `hf_[A-Za-z0-9]{20,}` was ALREADY in `secret_scan`'s PAT in both `github_sync.sh:141` and `gitlab_sync.sh:134` — nothing to add | VERIFIED 2026-10-10 |
