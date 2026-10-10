@@ -5405,3 +5405,79 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - Never judge liveness from `[ -s pidfile ]` (DEFECT-16): stale pidfiles read as alive. Use the watchdog's pattern check or `kill -0 $(cat pidfile)`.
 - `devlab_init.sh` needs a long tool timeout (used 600000 ms) — it sleeps ~40 s while the mapper starts, and `run_step` retries 3× with 5 s sleeps because signal 36 kills ~15% of children.
 - Token `set` / `parked` lines are presence checks; never quote them as proof a credential works.
+
+## 2026-10-10T07:39:48Z — relayed from GTA San Andreas open source APK on GitHub (ses_edba953c4ffeX6zFyC7c4KR9DE)
+
+### Context for a fresh context
+- 5 user turns / 155 assistant rows, 2026-10-10T05:43:42Z → 07:39:48Z, in `/root` on the aarch64 proot. A build/install job on the phone, not a memory-layer job; no supervised service was touched.
+- Overlapped the previous digivas-connect relay (which ran to 07:42:39Z), so both sessions were using `/root/adb_main.sh` and the phone at once.
+
+### What was asked for
+- Find an open-source/adapted GTA San Andreas APK on GitHub.
+- "add the app atvwork" — a typo, no such app; **never answered by the user**, the next turn redirected to a real repo URL.
+- `https://github.com/gta-android/gta-reversed-android` — build this one and install it.
+- "what about the actual build whats available as complete" — separate what is finished from what was only asked about.
+- End with a save point.
+
+### What landed
+- Three candidates triaged, only one viable. `gta-reversed-android` (`com.regta.core`/reGTA, archived Apr 2026) cloned to `/root/gta-reversed-android` (215 MB) but **unbuildable from a clean clone**: `.gitignore` withholds `ReversibleHooks.h`, needed at 4 call sites. SanAndreasUnity 4.0 APK downloaded to `/root/sau/` (72,070,997 B), triaged with `/root/re_apk.sh`: native-code `armeabi-v7a` only; `getprop ro.product.cpu.abilist` = `arm64-v8a` on the S24 FE → correctly rejected.
+- **Winner: SAMP-Mobile** (`kuzia15/SAMP-Mobile`, branch `GTA-2.11`) cloned to `/root/samp-mobile`. `libsamp.so` was compiled from source (298 C++ TUs + opus) — upstream publishes no artifacts for it. Gradle `BUILD SUCCESSFUL in 10m 12s` → `/root/samp-mobile/app/build/outputs/apk/debug/GTA-2.11-debug.apk`, 42,983,355 B, sha256 `4f37a655d2470…`.
+- Installed as `com.gta.game`, label "GTA 2.11", `primaryCpuAbi=arm64-v8a`, minSdk 28 / targetSdk 36 (via `adb shell dumpsys package com.gta.game`).
+- Crash path solved to a real conclusion. The app logs itself to `/storage/emulated/0/GTA/logcat.txt`; it never `mkdir`s, so that dir must pre-exist. After creating it and pushing a generated `settings.ini`, the log advances `Loading settings.. → Settings loaded.` and then stops at `NVFOpen hook | file not found (/storage/emulated/0/GTA/text/american.gxt)` → SIGSEGV in `CText::Load`. **The build is sound; the app is blocked only on proprietary GTA:SA assets.**
+- Preserved before the save point: `/root/sau/GTA-2.11-build/` (3.3 MB: arm64-termux toolchain file, shadowhook prefab shim, `libsamp.so`, `settings.ini`, 4 build logs incl. the 2 failures), `/root/sau/GTA-2.11-record/` (app logcat + ini), and `dev-lab-memory/wiki/GTA-SAMP-ARM64-BUILD.md` (7,678 B, tracked).
+- Save point `savepoint-20261010_074316` verified at commit `7da0745` on both mirrors; tarball `/sdcard/Download/terminal-backup-20261010_074316.tar.gz`, 88,755,073 B, 5,712 files extracted on attempt 1.
+
+### Open threads
+- **Release build never produced** — only `assembleDebug`. The `release` block still carries `ndk { debugSymbolLevel = "FULL" }` and `firebaseCrashlytics { nativeSymbolUploadEnabled = true }`, both of which invoke the x86-64 NDK strip. Needs the same two edits the debug block got, then `assembleRelease`. Consequence today: installed APK is debug-signed, so a differently-signed build cannot update it in place.
+- `savepoint.sh`'s tarball list covers `dev-lab-memory`, `backup`, `storage_map.db` and ops scripts — **not** `/root/sau` or `/root/samp-mobile`. The 43 MB APK and the native tree are on disk but outside the archive. Left unfixed deliberately; options noted were adding paths, MEGA upload, or accept it.
+- The app is installed and **not playable** without user-supplied GTA:SA game data (`/storage/emulated/0/GTA/`). Nothing further was attempted after that point.
+- `atvwork` was never resolved or re-asked.
+
+### Do not repeat
+- The NDK/cmake/ninja host binaries are x86-64 and cannot exec in this proot. Termux aarch64 clang pointed at the NDK's *data* via a custom toolchain file is what works; AGP's `externalNativeBuild` must be bypassed entirely (prebuilt `.so` into `jniLibs/`), and `aapt2FromMavenOverride` covers aapt2.
+- Three build defects, all fixed and written up in `wiki/GTA-SAMP-ARM64-BUILD.md`: (1) two case-only `#include` mismatches — upstream is developed on a case-insensitive FS; (2) `PAGE_SIZE` undeclared because the project pins NDK 26 while NDK 29 aarch64 gates it — use `-D__BIONIC_DEPRECATED_PAGE_SIZE_MACRO`, Android's own opt-in, not `-DPAGE_SIZE=4096`; (3) `-unwindlib=none` broke the `c++_static` link. That third one produced a **false green** in a trivial test (it resolved through shared `libc++.so`); the real build needs `libunwind.a` from the NDK clang resource dir.
+- Do not pass `-DCMAKE_C_FLAGS`/`-DCMAKE_CXX_FLAGS` to override the toolchain — it clobbers `*_FLAGS_INIT` and silently drops `-resource-dir`.
+- Do not symbolize the tombstone frames. `readelf` shows most PCs in symbol-less regions; the app's own `logcat.txt` gave the answer in one read.
+- "Unable to strip the following libraries" from AGP is a red herring — `libsamp.so` is CMake `Release` (`-O3 -DNDEBUG`, no `-g`), so `.symtab` is empty and the 1806 symbols are `.dynsym`, which cannot be removed. Stripping saves ~8 bytes.
+- The phone dropped off ADB mid-session; `endpoint_sync` + autoconnect recovered it (port rotates). Don't hardcode the wireless port.
+
+## 2026-10-09T21:08:40Z — relayed from (untitled) (ses_edd80dc64ffec7Kr3x9r79ZPvB)
+
+### Context for a fresh context
+- Two-second session (created 2026-10-09T21:08:40Z, idle 21:08:43Z). No work happened.
+- Lab state at the time was normal: memory repo commit `d9e496c` "auto scan 20261009_210806"
+  landed 34 s before the session opened (`git -C /root/dev-lab-memory log -1 --before=...`),
+  on top of a `savepoint 20261009_210550 audit` at 21:07:27.
+- This is the same class of empty session already relayed as `ses_ee582aa9fffeBaqup34DV4Dm0y`
+  (`/root/relay_out/ses_ee582aa9fffeBaqup34DV4Dm0y.md`): provider error before any reply.
+
+### What was asked for
+- The entire user turn is the literal string `devlab ijit` — no other text, no attached files
+  (`session_message.data.text`, 1 user row). Intent behind it is not determinable; it reads
+  like a truncated invocation, but nothing in the data confirms a target.
+
+### What landed
+- Nothing. No file written, no script changed, no commit, no tag.
+- Assistant row: `content: []` (zero tool calls, zero text), `finish: error`. Agent `build`,
+  model `big-pickle` / provider `opencode`, variant `default`.
+- Error verbatim from `session_message.data.error`: type `provider.quota`, status `429`,
+  message `Rate limit exceeded. Please try again later.`,
+  body type `FreeUsageLimitError`.
+- `session_v2` counters confirm nothing ran: cost 0.0, tokens input/output/reasoning/cache all 0,
+  `resume_attempts: 0`, `idle_outcome: failed`. Directory `/root`, version 2.0.22.
+
+### Open threads
+- Whether `devlab ijit` was a typo for an existing lab command: not determinable. If it was
+  `Dev-Lab-init` (`/root/devlab_init.sh`), that init did **not** run from this session.
+- Cause and expiry of the `FreeUsageLimitError` for provider `opencode` / model `big-pickle`:
+  not determinable from session data. No probe of other models was done here.
+
+### Do not repeat
+- Do not look for changes from this session — there are none to find; an empty `content` array
+  plus 0 tokens is the whole record.
+- Do not read the 429 as a lab fault or an OpenCode bug. It is a free-tier usage cap on the
+  provider side, returned in 3.2 s before any generation.
+- Do not re-run `devlab ijit` expecting prior context to resume: the session recorded zero
+  tokens, so a resumed run starts cold.
+- Do not count this as a second `MODEL-400.md` datapoint — that file tracks entitlement failures
+  per model; this one is a provider-wide free-usage cap with no model comparison.
