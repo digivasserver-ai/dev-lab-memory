@@ -5661,3 +5661,121 @@ Five threads in order: an "automaton handbook" of proot → Android ADB commands
 - `am broadcast com.termux.api.RUN_COMMAND` is useless here: `result=0`, no stdout in logcat, no `RUN_COMMAND_OUTPUT` file, not even for `echo`. `com.termux.api/com.termux.api.TermuxApiActivity` does not exist (real launcher `.activities.TermuxAPILauncherActivity`). `android_ctl.sh text` + `key KEYCODE_ENTER` does type into Termux but returns nothing readable.
 - Heredocs and nested quotes through `adb shell` break (`/system/bin/sh: no closing quote`, `dirname: missing operand`) — escape `$`.
 - `/data/data/com.termux/files/...` is unreadable from adb shell (uid 2000); `run-as` does not apply to another app's data. Same wall as `wiki/USB-DRIVE.md`.
+
+## 2026-10-08T07:47:52Z — relayed from model-probe (ses_ee58461a3ffekqx3z6zCiewkQN)
+
+### Context for a fresh context
+- A single-shot probe child, not a work session. Title `model-probe`, slug `proud-knight`,
+  directory `/root`, opencode 2.0.22, one user turn, 3 rows in `session_message`.
+- Sibling probe relayed two minutes later (`/root/relay_out/ses_ee582aa9fffeBaqup34DV4Dm0y.md`)
+  is a Copilot 400 failure; this one is the `opencode/*-free` half of the same sweep shape.
+- `wiki/MODEL-400.md` is the owner doc for this class: catalog is not entitlement.
+
+### What was asked for
+- Liveness probe only. User text: `"Reply with exactly: PROBE-OK-7Q2"` followed by 11
+  `opencode/*-free` entries each tagged `listed`.
+- The pasted list matches `MODEL-400.md` line 68 (`--providers opencode`, 11 models) and the
+  probe prompt at line 43, so the script feeds the filtered catalog into the prompt.
+
+### What landed
+- Nothing written. No file, no script change, no commit, no tag. Cost 0.
+- The call succeeded: assistant row `finish: stop`, text exactly `PROBE-OK-7Q2`. Agent `build`,
+  model `opencode/nemotron-3-ultra-free`, variant `default`.
+- 07:47:52.468Z created to 07:47:56.980Z completed (3.5 s), idle outcome `succeeded`.
+  Tokens in 10870 / out 11 / reasoning 34, cache 0.
+- Re-confirms `MODEL-400.md` line 55 (`opencode/nemotron-3-ultra-free usable`) on the same date.
+
+### Open threads
+- Only this one model was actually called. Results for the other 10 listed entries: not
+  determinable from this session.
+- `opencode/exo-free` is listed here but recorded `Rate limit exceeded` (`MODEL-400.md` line 14);
+  `opencode/ling-3.0-flash-fin-free` is listed but absent from the usable list (lines 47-55).
+  Neither has a result in this row set.
+- Parent process: not determinable — `parent_id: None`, `fork_session_id: None`.
+
+### Do not repeat
+- Do not re-probe `opencode/nemotron-3-ultra-free` for this sweep: it answered exactly, in 3.5 s.
+- Do not read the 11 `listed` entries as 11 working models; a status field is not a measurement.
+- `title: model-probe` is not substantive work — the only artifact is the one-shot reply.
+
+## 2026-10-08T07:47:49Z — relayed from model-probe (ses_ee5848ccdffeu8dQG2ZVxDYYPx)
+
+### Context for a fresh context
+- A single-shot probe child, not a work session: one of the 11-model `opencode/*` sweep spawned by
+  `/root/model_probe.sh --providers opencode`. `/tmp/model_probe.log` line 6 (`07:45:55Z probing
+  11 model(s)`) → line 7 (`07:48:27Z probe complete: 9/11 usable`).
+- Verified read of `session_v2`/`session_message`: title `model-probe`, directory `/root`,
+  opencode `2.0.22`, 3 rows — 1 user, 1 assistant, 1 idle (`outcome: succeeded`). No tool calls.
+- Owner doc is `wiki/MODEL-400.md`; this ID is already line 54, `opencode/nemotron-3.5-lightning-free usable`.
+- Sibling probes from the same run, all `finish: stop`: `ses_ee584e6f9ffe918leAQuAQPFJ9`
+  (`mimo-v2.6-flash-free`), `ses_ee584a108ffegnE77fDRzPOivl` (`muse-spark-1.3-contributor-free`),
+  `ses_ee58461a3ffekqx3z6zCiewkQN` (`nemotron-3-ultra-free`, relayed into `INBOX.md`).
+
+### What was asked for
+- Liveness probe only. User text: `"Reply with exactly: PROBE-OK-7Q2"` followed by the 11
+  `opencode/*-free` catalog entries, each tagged `listed`.
+- Intent: turn a catalog listing into a measurement — prove the model is entitled and answers.
+
+### What landed
+- Nothing written. No file, no script change, no commit, no tag. Cost 0.
+- The call succeeded: assistant text is exactly `PROBE-OK-7Q2`, `finish: stop`, agent `build`,
+  model `opencode/nemotron-3.5-lightning-free`, variant `default`.
+- Wall clock: 07:47:40.799Z message created → 07:47:49.424Z reply completed; idle `succeeded`
+  07:47:49.432Z. Tokens in 10873 / out 10 / reasoning 38, cache read 0 write 0.
+- Matches the recorded verdict: `dev-lab-memory/models.json` lists this ID as `verdict: usable`.
+
+### Open threads
+- Only this one model was called here. Results for the other 10 listed entries are not determinable
+  from this session; use the sibling session ids above or `/tmp/model_probe.log`.
+- `/tmp/model_probe.log` line 8 (`07:48:54Z probing 135 model(s)`) has **no** completion line. The
+  full 135-model sweep outcome: not determinable from the log.
+- Parent process not determinable — no parent/fork row read for this session.
+
+### Do not repeat
+- Do not re-probe `opencode/nemotron-3.5-lightning-free` for this sweep: it answered exactly, in ~9 s.
+- Do not read the 11 `listed` entries as 11 working models. Catalog status is not a verdict — in this
+  same sweep `exo-free` failed on rate limit and `ling-3.0-flash-fin-free` on endpoint unavailable
+  (`models.json`), while both were listed.
+- Do not re-investigate the earlier `1/11 usable` run at 07:45:32Z — that is the stdin/heredoc bug
+  already documented and fixed at `MODEL-400.md` lines 108-112.
+- Title `model-probe` is not substantive work — the only artifact is the one-shot reply.
+## 2026-10-10T07:47:38Z — relayed from model-probe (ses_ee584a108ffegnE77fDRzPOivl)
+
+### Context for a fresh context
+- Part of the 07:47Z model-availability sweep: sibling `model-probe` sessions
+  (`ses_ee584e6f9ffe918leAQuAQPFJ9`, `ses_ee5851597ffetroh08Sw4s4QgV`) cover other
+  entries from the same run. Catalog vs verdict is the standing trap:
+  `dev-lab-memory/models.json` records `verdict` separately from `catalog_status: listed`.
+- `MODEL-400.md` (lines 108-112) already documents the earlier stdin/heredoc probe bug.
+
+### What was asked for
+- One-shot liveness probe: reply with exactly `PROBE-OK-7Q2`. No task work, no
+  tool use requested. The prompt appended 11 `opencode/*` ids each marked
+  `listed` as the candidate set for the sweep.
+
+### What landed
+- Nothing written. No file, no script change, no commit, no tag. Cost 0.
+- The call succeeded: assistant text is exactly `PROBE-OK-7Q2`, `finish: stop`,
+  agent `build`, model `opencode/muse-spark-1.3-contributor-free`, variant `default`,
+  no tool calls in the row.
+- Wall clock 07:47:36.500Z user message → 07:47:38.628Z reply completed; idle
+  `succeeded` 07:47:38.635Z. ~2.1 s total.
+- Tokens in 9037 / out 18 / reasoning 24, cache read 2417 write 0
+  (`session_message.data` for this session id).
+- Matches the recorded verdict: `dev-lab-memory/models.json` line 12 lists this id
+  as `catalog_status: listed`, `verdict: usable`.
+
+### Open threads
+- Only this one model was called here. Results for the other 10 listed ids are not
+  determinable from this session — use the sibling ids above or `/tmp/model_probe.log`.
+- Whether the wider 135-model sweep completed: not determinable from this session.
+
+### Do not repeat
+- Do not re-probe `opencode/muse-spark-1.3-contributor-free` for this sweep: exact
+  reply, ~2 s, already recorded usable.
+- Do not read the 11 `listed` entries as 11 working models. Catalog status is not a
+  verdict — in the same sweep `exo-free` failed on rate limit and
+  `ling-3.0-flash-fin-free` on endpoint unavailable (`models.json`).
+- Do not re-investigate the 07:45:32Z `1/11 usable` run; that is the stdin/heredoc
+  bug already fixed and recorded at `MODEL-400.md` lines 108-112.
+- Title `model-probe` is not substantive work — the only artifact is the one-shot reply.
