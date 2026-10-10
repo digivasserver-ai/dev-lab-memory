@@ -5634,3 +5634,30 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 ### Do not repeat
 - Do not read `message`/`part`/`todo` tables for this session: all return 0 rows. The live data is in `session_v2` + `session_message` only.
 - The 16055 input tokens for a one-word greeting are the auto-loaded memory layer, not a task — no work was implied or performed.
+## 2026-10-09T13:46Z — relayed from Devlab initialization (ses_edf7b5809ffeyTs51ZwZo2Ej7m)
+
+### Context for a fresh context
+Lab freshly initialised via `/root/devlab_init.sh`: memory repo intact, mapper + relay loops up, `MASTER_MAP.md` regenerated. Device SM-S721B (Android 16, `product:r12s`) reachable via `/root/adb_main.sh`. Verified-path facts below were re-checked 2026-10-10; everything else is as the session left it.
+
+### What was asked for
+Five threads in order: an "automaton handbook" of proot → Android ADB commands made known to the AI via the memory layer; install podman; set up a Digivas project in the on-device `Dev Folder`; check Termux mirrors; a closing `save point`.
+
+### What landed
+- `dev-lab-memory/wiki/ADB-AUTOMATION-HANDBOOK.md` (19416 bytes) — app launch/intents, input sim, permissions, screenshots, file transfer, logcat, playbook integration. Wired into `dev-lab-memory/DEV-PAPERS.md:19` (item 14) and `wiki/_Sidebar.md:10`.
+- podman 6.1.2 + buildah + skopeo 1.24.0 installed in the proot (`/usr/bin/`). Only skopeo works — `skopeo inspect docker://alpine:latest` returns a digest. `podman run --rm hello-world` still fails: `Error: cannot re-exec process to join the existing user namespace`.
+- `/etc/containers/containers.conf` (userns=host, cgroupfs) and `/etc/containers/storage.conf` (overlay) written Oct 9 12:47/12:51. These did **not** fix podman — the error fires before config is read. Left in place.
+- `savepoint.sh`: tarball `/sdcard/Download/terminal-backup-20261009_134335.tar.gz` (84279172 bytes, 5350 files), commits `a5f5adc`→`732a2c4`, tag `savepoint-20261009_134335` on GitHub `origin` + GitLab `gitlab`.
+
+### Open threads
+- **Podman in Termux never installed, never verified.** Every `com.termux.api.RUN_COMMAND` broadcast returned `result=0` with no output file and no logcat line. Phone-side podman availability: not determinable.
+- `allow-external-apps=true` was appended to Termux `termux.properties` via an `adb shell` redirect; the file is uid-private and a later `cat` returned `Permission denied`. Actual content state: not determinable.
+- "Check all mirrors" was answered by broadcasting `pkg update` into a file that never appeared — unresolved.
+- Digivas `Dev Folder` clang build (`clang $d/$f -o $o/$e -lm -Wall`) never ran; session pivoted to Termux setup.
+- Leftovers on device, never cleaned: `/sdcard/Download/alsultan_probe.sh` (1302 B) and `/sdcard/Download/tprobe.sh` (1087 B), both `u0_a327`.
+
+### Do not repeat
+- Lab is **openSUSE Tumbleweed proot with zypper**, not Fedora. `sudo dnf install -y podman` is a user habit; use `zypper install podman` (already root, no sudo).
+- Do not chase podman/buildah/docker in the proot — all three die at the same userns re-exec, before any config is read.
+- `am broadcast com.termux.api.RUN_COMMAND` is useless here: `result=0`, no stdout in logcat, no `RUN_COMMAND_OUTPUT` file, not even for `echo`. `com.termux.api/com.termux.api.TermuxApiActivity` does not exist (real launcher `.activities.TermuxAPILauncherActivity`). `android_ctl.sh text` + `key KEYCODE_ENTER` does type into Termux but returns nothing readable.
+- Heredocs and nested quotes through `adb shell` break (`/system/bin/sh: no closing quote`, `dirname: missing operand`) — escape `$`.
+- `/data/data/com.termux/files/...` is unreadable from adb shell (uid 2000); `run-as` does not apply to another app's data. Same wall as `wiki/USB-DRIVE.md`.
