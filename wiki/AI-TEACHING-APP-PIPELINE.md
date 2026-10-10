@@ -54,6 +54,8 @@ discover → clone → scope-wire → (brand)copy → build → verify/install
 | 6 | Rendered the launcher glyph at ~40× the canvas (solid pink square) | Sanity-check renders against canvas bounds before showing them; scale bugs are silent in vector XML. |
 | 7 | `pgrep -f "vite preview"` matched my own shell command | Already in `AGENTS.md`: use `ps -eo pid,comm`, not `cmd`/`-f`. |
 | 8 | `sdkmanager "platforms;android-37"` → "Failed to find package" | Probe availability *before* pinning a compileSdk; this lab tops out at android-36, so `libs.versions.toml` was lowered 37→36 for the fork build. |
+| 8b | Lowering compileSdk to 36 broke the build instead: `material-ripple 1.12.0-beta01` *requires* compileSdk ≥ 37 (`checkPrereleaseDebugAarMetadata`, 14 AAR issues) | Don't "fix" a missing SDK by lowering what upstream pins — find the platform. Resolution that worked: the lab's cmdline-tools can't see it because Google's repo XML is v4, but the v4/v3 XMLs both list **`platform-37.2_r01.zip`** (new major.minor scheme, `AndroidVersion.ApiLevel=37.2`). Hand-install it: `curl -sL -o /tmp/platform-37.2.zip https://dl.google.com/android/repository/platform-37.2_r01.zip`, unzip into `$ANDROID_HOME/platforms/android-37.2` — **the zip nests one `android-37.2/` level, move its contents up or AGP won't see it** — then restore `compileSdk = "37"` (AGP 9.x resolves the .2 minor by itself). Note AGP 9.1.1 will *also* auto-install `android-37.0` itself on first run — its downloader speaks the v4 XML. |
+| 8c | `AarResourcesCompilerTransform ... AAPT2 aapt2-9.1.1-14792394-linux Daemon #0: Daemon startup failed` (repeated across `process*DebugResources` and library AAR transforms — media3, biometric, play-services-cast) | **This is the ARM aapt2 barrier, already solved in AGENTS.md and easy to forget in a new project**: the Maven aapt2 for "linux" is x86-64. Fix, per project, in `gradle.properties`: `android.aapt2FromMavenOverride=/data/data/com.termux/files/usr/bin/aapt2` (verified aarch64, `aapt2 version` → 2.20-android-16.0.0_r4). Add it the moment a project fails with "Daemon startup failed", before debugging anything else. |
 | 9 | `re_apk.sh` cert check timed out mid-run and produced no output | A killed probe is INCONCLUSIVE, never "clean" — rerun with a bigger timeout or drop the claim. |
 
 ## 4. The never-bluff rule, operationalised
@@ -79,6 +81,13 @@ cd /root/<repo> && source /root/arm-build-env.sh
 #   pin it: echo "org.gradle.java.installations.paths=<that path>" >> gradle.properties
 #   after env changes: rm -rf .gradle/configuration-cache
 ./gradlew assembleDebug            # add --no-configuration-cache if behaving stale
+
+# compileSdk 37 on this lab (sdkmanager cannot serve android-37; do this once, by hand)
+#   1. curl -sL -o /tmp/platform-37.2.zip \
+#        https://dl.google.com/android/repository/platform-37.2_r01.zip
+#   2. unzip into $ANDROID_HOME/platforms/android-37.2 and move the nested
+#      android-37.2/* contents up one level
+#   3. keep compileSdk = "37" — AGP resolves the 37.2 minor automatically
 
 # npm/vite web build (streamit-family)
 npm install --no-audit --no-fund && npm run build
