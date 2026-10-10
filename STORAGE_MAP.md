@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-10T08:13:30+00:00 | scan_id=438
+Updated: 2026-10-10T08:23:14+00:00 | scan_id=439
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 103G | 122G | 46% | / |
+| /dev/block/dm-63 | 225G | 104G | 121G | 47% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-10-10T08:13:30+00:00 | scan_id=438
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 103G | 122G | 46% | /sdcard |
+| /storage/emulated/0 | 225G | 104G | 121G | 47% | /sdcard |
 
 ## /sdcard/Download (198 entries)
 
@@ -45,7 +45,7 @@ Updated: 2026-10-10T08:13:30+00:00 | scan_id=438
 - Michroma.zip (67708 bytes, 2026-10-07T18:44:10+00:00)
 - MinkLauncher-OpenSource-1.apk (15655892 bytes, 2026-10-03T16:51:57+00:00)
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (15746 bytes, 2026-10-10T07:48:36+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (15897 bytes, 2026-10-10T08:14:10+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
@@ -204,7 +204,7 @@ Updated: 2026-10-10T08:13:30+00:00 | scan_id=438
 - terminal-backup-20261009_231500.tar.gz (88602153 bytes, 2026-10-09T23:16:58+00:00)
 - terminal-backup-20261010_074316.tar.gz (88755073 bytes, 2026-10-10T07:47:52+00:00)
 - terminal-backup-20261010_074317.tar.gz (88755073 bytes, 2026-10-10T07:47:52+00:00)
-- terminal-backup-20261010_080849.tar.gz (88342528 bytes, 2026-10-10T08:13:30+00:00)
+- terminal-backup-20261010_080849.tar.gz (90635156 bytes, 2026-10-10T08:13:34+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
@@ -225,7 +225,7 @@ Updated: 2026-10-10T08:13:30+00:00 | scan_id=438
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_438_20261010_081330.md
+- latest terminal_md: /root/sessions/terminal_439_20261010_082314.md
 - subfolder: /root/sessions/
 
 ## Notes

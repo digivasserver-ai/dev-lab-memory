@@ -5577,3 +5577,60 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - `ping` is broken here: Termux `ping` execs `/system/bin/ping` → "Operation not permitted" (exit 126). `python3 os.system('ping ...')` "worked" only by swallowing that same error; its "host is down" prints were meaningless.
 - `which` is absent (exit 127) — use `command -v`. No nc/telnet/nmap/curl; port probes need `python3 socket`. `grep -r "IP address and port" /root/` also matched a uv-cached Google API discovery JSON — noise.
 - A /24 port scan was emitted twice and aborted mid-tool both times; it never produced results.
+## 2026-10-10T08:20Z — relayed from Greeting (ses_edf4775eeffeZ1HHLeKHfTexpT)
+
+### Context for a fresh context
+- 2026-10-09T12:52Z→15:15Z in `/root`; 37 user turns, 186 assistant rows, `step-5-preview-free` (high).
+- Started clean: `dev-lab-memory` HEAD `c6c7678`, 5 instructions + 19 references, `MEMORY.md` 89.4 KB auto-loading every session (126 KB total) — the "AI fatigue" surface the user named. `/root` = f2fs (`inline_data`, lz4) on dm-63.
+
+### What was asked for
+- Five threads: sync; live app inventory as a refreshable "known variable"; run a pasted Termux setup script **on the device**, not just the proot; audit + delete untrusted apps and build an ID'd registry + device folder; compress the memory layer, then benchmark read **and write** speed against a "metadata tier".
+
+### What landed
+- `/root/list_apps.sh` (+`--snapshot`) → `wiki/ANDROID-INSTALLED-APPS.md` rev 2/2b: **664/479/185/30** before, **654/479/175/29** after removals; snapshot in `wiki/android/INSTALLED-APPS-20261009/`.
+- `devspace/scripts/audit_apps.py` + `/tmp/opencode/app_audit.json` (151 KB); `/sdcard/DevLab-Apps/{APKs,scripts,README.txt}` (DEVLIB-APPS-01); `wiki/android/APP-REGISTRY.md` = 33 apps LAB-A01..A33, versions read live. **10 packages uninstalled** (incl. `alsultan.shell`, `com.oasisfeng.greenify`), each re-verified by re-querying names, not by trusting `Success`.
+- `jadx 1.5.6` + `apktool 3.0.3` re-verified live (`fetch_re_tools.sh --verify` rc=0, sha256 match); three docs still said "not installed", one self-contradicting → **DEFECT-25** in `PLAYBOOK.md`.
+- `MEMORY-CORE.md` created (4.4 KB, 30 one-line facts tagged `[S]`/`[V]`, each `[V]` carries its re-verify command); `MEMORY.md` demoted to `memory-full`. Auto-load **126 KB → 37.9 KB (−70%)**. Backup `opencode.jsonc.bak-20261009-core`.
+- Benchmarks (`devspace/scripts/latency_bench.py`, `rw_bench.py`): local read 0.37 ms · adb `echo` 155 ms · `getprop` 176 ms · `pm list packages -3` 219 ms · `dumpsys package` 6.1 s. 4 KB head-to-head: read 0.386, plain write **0.380 (0.98×)**, atomic write 0.756 (1.96×), adb push 129.8 (336×), pull 198.4 (513×); amplification 1.00–1.02×. As F-070..F-074 in `MEMORY-CORE.md`, detail `wiki/METADATA-TIER.md`.
+- USB identified from vold, not guessed: `label=ST380215 size=80026361856` = Seagate Barracuda 7200.11 80 GB spinning SATA, NTFS, mounted `ro` then unmounted → `wiki/USB-DRIVE.md`.
+- 10× `/root/memory_sync.sh`, all **rc=0**, both mirrors pushed; references 19→**26, missing 0**; 25 unique defect IDs.
+
+### Open threads
+- **Termux setup script never ran** — staged only (`devspace/tmp/{alsultan_probe.sh,tprobe.sh}`). Unexecuted: `termux-setup-storage`, `allow-external-apps=true` in `termux.properties`, `pkg i clang`.
+- **Live screen mirroring lost, unreplaced** (CastTV uninstalled; still-frame paths still fine) — needs a cast-protocol build, not a store app. Touches `wiki/TV-LINK-FLOATING-CONTROLLER.md`.
+- **Three accessibility services still enabled** (`app.murinelauncher` = current launcher, `com.asdoi.quicktiles`, `com.symeonchen.wakeupscreen`) — flagged in `MEMORY.md`, deliberately untouched, user's call.
+- **120 GB SSD unverifiable from here**: vold `size=-1 volumeCount=0`, `sgdisk` failed ×3 on `disk:8,96`, `sdg` gone from `/proc/partitions`, sector-0 `dd` Permission denied for uid 2000. Size and filesystem **not determinable** from the proot; needs a PC. Metadata-tier concept closed negative: both USB volumes `ro` ntfs3, `/mnt/media_rw/*` Permission denied.
+
+### Do not repeat
+- **Device script execution blocked three ways:** `alsultan.shell` is a **freemium gate** ("More Than One Session Feature Only Available In Pro") even with All Files Access granted; `com.termux.RUN_COMMAND` is rejected by AM (`Requires permission com.termux.permission.RUN_COMMAND`, so `allow-external-apps` cannot help); `termuxrunner` has no external run intent. `alsultan.shell` is now uninstalled — don't re-explore.
+- Own benchmark bugs, caught only because output was implausible: `'4 KB'`/`'4 MB'` both hashed to filename `w_4` (two rows, one file); `data` passed as size int → `TypeError`; summary crashed on list/str key mismatch. **An implausible number is the signal** — 4 KB reading slower than 8 KB gave it away.
+- Own analysis bugs: permission filter printed `0 of 184` twice (short vs fully-qualified names; then wrong section name); `350` packages from splitting on `versionCode:` (real 175); an edit replaced the `16a.` heading instead of inserting after it; duplicate numbering `15.`/`19a.`; claimed **DEFECT-24**, already taken.
+- **Tone drift is the reported failure mode.** Substituting verification ("the honest scorecard", "you should not let me try blind") for the experiment asked — the whole USB conversation ran **no write benchmark at all** until called out.
+- Deleting on risk evidence alone loses capability (evaluate function before risk; now in the registry). 47 audit risk candidates were false positives: F-Droid apps score for opaque package names, and F-Droid vets.
+
+## 2026-10-10T08:24Z — relayed from Greeting (ses_edef6582fffevL0b41dAw2vcRY)
+
+### Context for a fresh context
+- 2026-10-09T14:20:43Z→14:21:56Z in `/root`; 1 user turn, 1 assistant row, 1 idle. ~73 s wall.
+- Session row read from `session_v2` (`opencode.db`, uri mode=ro): title `Greeting`, directory `/root`.
+- Fell in the 2026-10-09 afternoon sync window. `dev-lab-memory` HEAD at the time was `9cbfc4f` (`sync 20261009_142122`); that map line read `root=92G/224G (41%)`.
+- `MEMORY-CORE.md` did **not** exist yet — added 18 min later in `e0d428c` (2026-10-09T14:39:08Z), i.e. the auto-load compression happened *after* this session.
+- A *different* session also titled "Greeting" ran the same afternoon, `ses_edf4775eeffeZ1HHLeKHfTexpT` (12:52:07Z) — that is the 5-thread one already relayed into `INBOX.md`. Titles are not unique here.
+
+### What was asked for
+- One word: `"hi"` (`session_message` seq=4, `type=user`). No files, no agents attached.
+- No task. Assistant answered with a greeting and offered the system map; the user sent nothing further.
+
+### What landed
+- Nothing. Zero side effects: no file written, no script touched, no commit or tag, no adb/ADB call, no device action.
+- Assistant row seq=5: agent `build`, model `moonshotai/kimi-k3` (provider `nvidia`, variant `max`), `finish: stop`, cost 0, tokens 16055 in / 100 out / 80 reasoning / cache read 0 write 0.
+- The reply cited `loop_watchdog.sh --status` showing 7 supervised services — that matches `AGENTS.md`; the number was not re-verified in-session.
+- Verified negative: `grep -in kimi /root/dev-lab-memory/wiki/MODEL-400.md` returns nothing, so this model's standing is **not determinable** from the lab's own model record.
+
+### Open threads
+- Nothing left unfinished. The session simply ended after the greeting (`idle` seq=14, `outcome: succeeded`).
+- Only open item worth carrying: a second untitled-to-ID ambiguity — two sessions named "Greeting" on 2026-10-09. Match by session id, never by title.
+
+### Do not repeat
+- Do not read `message`/`part`/`todo` tables for this session: all return 0 rows. The live data is in `session_v2` + `session_message` only.
+- The 16055 input tokens for a one-word greeting are the auto-loaded memory layer, not a task — no work was implied or performed.
