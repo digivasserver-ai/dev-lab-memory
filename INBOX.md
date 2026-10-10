@@ -5379,3 +5379,29 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - Don't drive the app by tap coordinates — the phone's OpenCode TUI keeps reclaiming the foreground, the layout flips to a rail, and `uiautomator dump` never idles. Use `android_ctl.sh app` + `cloudstreamrepo://` deep links.
 - Some screenshots show the relay-loop TUI, not the app — a mis-tap landed in its keyboard. Don't read those as app failures.
 - No cold rebuild needed to verify: the Gradle cache is warm and the last build took ~88s.
+
+## 2026-10-10T08:00:18Z — relayed from DevLab 初始化 (ses_edb2f85b1ffe9KGcmlWHJaaBIs)
+
+### Context for a fresh context
+- 1 user turn / 7 assistant rows, 2026-10-10T07:56:45Z → 08:00:18Z, in `/root` on the aarch64 proot. A pure "Dev-Lab-init" one-word run, not a build job.
+- State on arrival: memory docs present (`MEMORY.md` 91K, `STORAGE_MAP.md` 16K, `sessions/LATEST.md` fresh 07:43), but the mapper loop and relay watcher were **down** and the watchdog had been dead since 2026-10-09 08:39 (~23 h).
+
+### What was asked for
+- Single word "devlab init" → run `/root/devlab_init.sh`, i.e. check memory, ensure the loops, take a fresh local + mega scan, regenerate the master map, check secret env vars. Then report state.
+
+### What landed
+- `/root/devlab_init.sh` ran clean (exit 0): mapper loop **started** pid 19118, relay watcher **started** pid 21669, `[map_storage.sh] ok (try 1)` → scan_id **434**, `master_map: wrote /root/MASTER_MAP.md` (07:59:11Z), `mega mapped: 7391 entries, scan_id=434, total_size=1360337137`. Env checks: `GITLAB_TOKEN: set`, `GITHUB_TOKEN: set`, `nutstore: parked` — presence checks only, not validity.
+- Real fix: `loop_watchdog.sh --status` said `pidfile present but pid 12785 is DEAD` and **4/8 up**. Nothing supervises the watchdog (MASTER_MAP §9 issue 6), so the four down services had no restarter. Started by hand with `setsid setsid nohup /root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &` → watchdog pid 28189, all four restarted, **8/8 up, supervision gap: none**.
+- No new files, no script edits, no commits/tags, no save point. Only regenerated artifacts: `MASTER_MAP.md`, `STORAGE_MAP.md`, `sessions/LATEST.md`, and rows in `storage_map.db`.
+
+### Open threads
+- **1 unpushed commit** vs `gitlab/master` in the memory repo (reported from the session's final read of the map; not re-verified here). A "save point" would sync it.
+- MASTER_MAP §6b still shows `instructions: n/a (JSONDecodeError)` and `always-on: n/a (JSONDecodeError)` for `/root/.config/opencode/opencode.jsonc` — the memory-integration self-check cannot parse the config. INCONCLUSIVE, **not** "no instructions configured". Unfixed.
+- The watchdog is still unsupervised: a cold boot leaves it dead again (`boot_tasks.sh` starts only the mapper). Expect the same 4/8 finding after the next reboot until that is addressed.
+- Whether services stayed up after 08:00:18Z is not determinable from this session.
+
+### Do not repeat
+- Do not re-run `devlab_init.sh` to "fix" a 4/8 status — check `loop_watchdog.sh --status` first; a low count usually means the watchdog is dead, not the services.
+- Never judge liveness from `[ -s pidfile ]` (DEFECT-16): stale pidfiles read as alive. Use the watchdog's pattern check or `kill -0 $(cat pidfile)`.
+- `devlab_init.sh` needs a long tool timeout (used 600000 ms) — it sleeps ~40 s while the mapper starts, and `run_step` retries 3× with 5 s sleeps because signal 36 kills ~15% of children.
+- Token `set` / `parked` lines are presence checks; never quote them as proof a credential works.
