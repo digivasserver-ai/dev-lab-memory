@@ -40,6 +40,22 @@ Lab prerequisites, measured: `huggingface_hub` **installed** in the proot; `open
 
 An account-level action the AI must not take: buy pre-paid credits or subscribe to PRO. Note `canPay=false` on this account — adding a payment method is the prior step. Until then every inference call returns 402 and no amount of script work changes that.
 
+**Free-tier facts, VERIFIED 2026-10-10 via `hf_fs` on `hf://docs/inference-providers/pricing.md`** (the live doc, not recollection):
+
+| Account | Monthly credits | Spendable on | Pay-as-you-go |
+|---|---|---|---|
+| **Free** | **None** | — | yes, but a credits purchase is required first |
+| PRO | $2.00 | all HF compute services | yes |
+| Team/Enterprise | $2.00 per seat | all HF compute services | yes |
+
+- PRO credits are general-purpose **compute credits**: Inference Providers, Inference Endpoints, upgraded Spaces/ZeroGPU hardware, Jobs.
+- HF charges the provider's own rates with **no markup**; usage breakdown at `huggingface.co/settings/inference-providers/overview`, billing at `/settings/billing`.
+- **Custom Provider Key** is the only path that skips HF billing entirely: you register a provider key (Together, Novita, …) in HF settings or in `InferenceClient`, HF still routes the call and swaps the auth, and the provider bills you directly. Code stays unchanged — you still pass the HF token. Included credits do not apply (moot here).
+- `hf-inference` (the old "Inference API (serverless)") is billed by compute time × hardware price past your credits, and since July 2025 is mostly CPU work — embeddings, text-ranking, text-classification, small historical LLMs (BERT/GPT-2). It is **not** a free chat route.
+- Team/Enterprise can centralise billing with an `X-HF-Bill-To: <org>` header or `bill_to=` client param.
+
+Net for this lab: there is no free chat-inference tier, so a 402 is the expected steady state until the user either subscribes to PRO ($2/mo, which also buys $2 of credits) or wires a custom provider key.
+
 ## 5. Reproduce
 
 ```bash
