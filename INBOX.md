@@ -5548,3 +5548,32 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - Android toybox `sort` has no `-h` — use `du -sk` and sort numerically.
 - Clearing caches on the A05 achieves nothing: total cache was 49 MB.
 - GitLab printing "up to date, nothing new" during `memory_sync.sh` was a false negative from stale remote-tracking refs, not a current remote.
+## 2026-10-10T08:15Z — relayed from Device pairing 192.168.1.16:44645 (ses_edd9d94f2ffeZ1CoDP7Ttxu8wj)
+
+### Context for a fresh context
+- Ran 2026-10-09T20:37:17Z→21:04:45Z in `/root`, agent `build`, model `nvidia/nemotron-3-super-120b-a12b` (thinking). 8 user / 63 assistant / 5 idle, 208428 in / 5824 out / 9558 reasoning / 2018528 cache-read, cost 0.0537, `idle_outcome: interrupted`. Three assistant rows ended `finish: error, "Step interrupted"` — their work is INCONCLUSIVE.
+- The lab phone was already off the ADB bus when this started: `/root/adb_main.sh devices` → `no r12s (R5CY63RDARF) transport found`; `adb devices -l` empty; `/root/adb_endpoint.txt` still held stale `192.168.1.23:44373` and `adb connect` on it returned Connection refused.
+- Same evening as the A05 friend-phone session `ses_ede5133a1ffem3oY1Mn8GRjrXZ`, whose relay entry is already in `INBOX.md`.
+
+### What was asked for
+- 8 turns, all fragments or one-word commands: four pastes of the form `<6 digits>IP address and port 192.168.1.16:<port>` (44645, 35723, 35445, 45499), "thie is my friends", "memory sync", "connect", "...".
+- Read: the user was reading the Android wireless-debugging pairing screen off a friend's phone and wanted it paired, then used the standard lab word commands.
+
+### What landed
+- One real side effect: `/root/memory_sync.sh` (turn 6), rc=0 at 2026-10-09T21:02 — map refreshed (`Updated: 2026-10-09T21:02:00+0000 | host=aarch64 openSUSE Tumbleweed | root=92G/224G (41%)`), instructions 5 / references 26 / missing 0, all 12 canonical files ok, 25 unique defect ids, two audit-only pushes gh `e21c2b5..334edbf` and `334edbf..b073851` (each `audit.jsonl | 1 +`; both verified present with `git cat-file -t`).
+- Nothing written by this session: `ls /root/relay_out/` held only the 3 pre-existing entries, and `ses_edd9d94f2ffeZ1CoDP7Ttxu8wj.md` returned "File not found" mid-session (seq=390). No script changed, no tag.
+- No adb connection ever established. `python3 socket.connect_ex` on 192.168.1.16: 44645 = 111 refused; 35723 = 0 once, then 111; 35445 = 0; 45499 = 0. `adb connect` failed on all four ("failed to connect").
+- Best actual finding: the open ports speak TLS. Raw `s.send(b'HOST:version\r\n')` on 35445 and 45499 both returned `b'\x15\x03\x01\x00\x02\x02F'` — a TLS alert record, content type 0x15, record version TLS 1.0, fatal(2)/handshake_failure(0x46). No banner on connect, no HTTP answer.
+- Identity of 192.168.1.16: not determinable — no `getprop` ever ran, no shell ever landed on it.
+
+### Open threads
+- Pairing never happened. The 6-digit codes (630256, 704223, 275382, 705218) were never fed to `adb pair`; the correct next step is `adb pair 192.168.1.16:<pairing-port> <code>` on the port the phone is currently showing, not `adb connect` to the connect port.
+- Verified now, 2026-10-10: `connect_ex` to 192.168.1.16 on 44645/35723/35445/45499 returns 11 (EAGAIN), not 111 — host off or filtering. The port state above is a 2026-10-09T20:37–21:04 snapshot only.
+- The lab phone (SM-S721B) is still absent from the ADB bus — same open thread as the A05 relay entry. Repo reads `master...gitlab/master [ahead 2]`; this session pushed nothing to GitLab.
+
+### Do not repeat
+- The assistant's central claim was wrong: it told the user those pastes were status lines emitted by an OpenCode relay session, citing `opencode session list` and a relay log line. Nothing supports that — the strings are the user's own pastes in `/root/.local/state/opencode/prompt-history.jsonl`, and no relay subcommand exists (`opencode relay --help` prints the generic top-level help).
+- Those fragments are the Android "pair device with pairing code" dialog, not lab output: a 6-digit code, "IP address and port x:y", then the "Paired devices" button and "<<Cancel". Hypothesis from the string shape only — never confirmed against the device.
+- `ping` is broken here: Termux `ping` execs `/system/bin/ping` → "Operation not permitted" (exit 126). `python3 os.system('ping ...')` "worked" only by swallowing that same error; its "host is down" prints were meaningless.
+- `which` is absent (exit 127) — use `command -v`. No nc/telnet/nmap/curl; port probes need `python3 socket`. `grep -r "IP address and port" /root/` also matched a uv-cached Google API discovery JSON — noise.
+- A /24 port scan was emitted twice and aborted mid-tool both times; it never produced results.
