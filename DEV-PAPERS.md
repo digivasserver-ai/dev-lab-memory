@@ -55,7 +55,7 @@ Read in this order:
 - suse-linux (local, enabled): suse-ops-server 22 tools over zypper/OBS/wiki. See SUSE.md.
 - gitlab (remote, enabled): https://gitlab.com/api/v4/mcp, toolsets=all, Bearer env token.
 - nutstore (local, disabled): parked — auth 401 and the client cannot start headless.
-- hf-mcp-server (remote, enabled 2026-10-08): https://huggingface.co/mcp?login — **registered but not yet usable**: a bare JSON-RPC `initialize` gets HTTP 401 + `www-authenticate: Bearer resource_metadata=...`, so a Bearer token is mandatory and none exists in this lab. Headless OAuth IS possible (HF advertises `/oauth/register`, device-code grant, PKCE S256) if we want a helper script. Detail in MEMORY.md.
+- hf-mcp-server (remote, enabled): https://huggingface.co/mcp with `Authorization: Bearer {env:HF_TOKEN}` — **VERIFIED WORKING 2026-10-10** (initialize 200, 4 tools: hf_whoami / hub_repo_search / hub_repo_details / hf_fs; live tool calls OK). Token `HF_TOKEN` lives in `/root/.profile`. caveats: the MCP transport is stateful (reuse `mcp-session-id`), and the same entry read `anonymous` in a session whose server predated the `.profile` edit. Inference Providers on the same account are **402 no credits**, so the function-calling guide is documented, not exercised. Detail in `wiki/HF-INFERENCE.md`; probe `/root/hf_probe.sh`.
 
 ## Status (2026-09-30 22:3xZ)
 - SUSE MCP live: `hostname` package installed, `/usr/local/bin/uptime` shim added (procps ships none in this proot).

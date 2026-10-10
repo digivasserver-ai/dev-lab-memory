@@ -28,6 +28,7 @@ source /root/.profile   # loads all keys into env
 | **Mega.nz Password** | `MEGA_PASSWORD` | `/root/.profile` | `mega_cli.py`, `map_mega.py` | **Redacted in memory** |
 | **GitLab Token** | `GITLAB_TOKEN` | `/root/.profile` | `gitlab_sync.sh`, `glab` CLI | **Redacted in memory** |
 | **GitHub Token** | `GITHUB_TOKEN` | `/root/.profile` | `github_sync.sh`, `gh` CLI | **Redacted in memory** |
+| **HuggingFace** | `HF_TOKEN` | `/root/.profile` + `wiki/HF-INFERENCE.md` | `hf-mcp-server` MCP, `/root/hf_probe.sh` | **Redacted in memory**; fineGrained, user `Digivas7`, `canPay=false` |
 | **Nutstore Password** | `NUTSTORE_PASS` | `/root/.config/opencode/opencode.jsonc` | Nutstore client (parked) | **Redacted** |
 | **Generic Service Key** | `SERVICE_KEY` | `/root/.profile` | Webhook runner Bearer auth | `API-KEY-12345` (placeholder) |
 | **Tailscale** | — | Device-level (not in proot) | Tailscale IP: `100.76.192.70` | Proot cannot run `tailscaled` |
@@ -56,6 +57,7 @@ curl -H "Authorization: Bearer $SERVICE_KEY" http://127.0.0.1:8322/trigger/scrip
 | `/root/.profile` | **All runtime keys** (source this at runtime) |
 | `/root/dev-lab-memory/GMAIL.md` | `GMAIL_APP_PASSWORD`, `GMAIL_USER` |
 | `/root/dev-lab-memory/wiki/TYPESAFE-AI.md` | `LANGSMITH_API_KEY` |
+| `/root/dev-lab-memory/wiki/HF-INFERENCE.md` | `HF_TOKEN` (redacted), MCP + Inference Providers status |
 | `/root/dev-lab-memory/INTEGRATED.md` | Summary table (lines 159-161) |
 | `/root/dev-lab-memory/MEMORY.md` | Credentials section (line 208) |
 | `/root/dev-lab-memory/CREDENTIALS.md` | Swap/runbook procedure |
@@ -77,7 +79,7 @@ curl -H "Authorization: Bearer $SERVICE_KEY" http://127.0.0.1:8322/trigger/scrip
 ## Secret Scan (pre-commit guard)
 
 Both `github_sync.sh` and `gitlab_sync.sh` run a secret scan before commit.  
-Patterns that abort commit: `sk-or-`, `hcw_`, `lsv2_pt_`, `ghp_`, `glpat_`, `nlzy kjqc`, `API-KEY-`.
+Patterns that abort commit: `sk-or-`, `hcw_`, `lsv2_pt_`, `ghp_`, `glpat_`, `nlzy kjqc`, `API-KEY-`, `hf_`.
 
 **If you add a new key:** Add its prefix to the scan patterns in both sync scripts.
 
