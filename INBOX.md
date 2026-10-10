@@ -5481,3 +5481,32 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
   tokens, so a resumed run starts cold.
 - Do not count this as a second `MODEL-400.md` datapoint — that file tracks entitlement failures
   per model; this one is a provider-wide free-usage cap with no model comparison.
+## 2026-10-09T21:08:38Z — relayed from (untitled) (ses_edd83739effe3o1Jo3zhlltpx1)
+
+### Context for a fresh context
+- Lab steady mid-cycle. `MASTER_MAP.md` header read in-session: `Updated: 2026-10-09T21:08:06+0000 | host=aarch64 openSUSE Tumbleweed | root=92G/224G (41%)`.
+- `storage_map.db` per `MASTER_MAP.md` §4: scans 48, disks 432, files 20677, mega_files 2546634; last local scan 423 @ 2026-10-09T21:07:25Z.
+- Memory repo `/root/dev-lab-memory` on master → origin/master, 1432 commits, tags incl. `savepoint-20261009_210550`.
+- Mapper loop alive pid 14375 (`MASTER_MAP.md` §2, pidfile `/tmp/map_storage_loop.pid`); session directory `/root`, agent `build`.
+- Session size: 2 user rows, 5 assistant rows, 24179 in / 326 out tokens, cost 0.0 (`session_v2`).
+
+### What was asked for
+- Both user turns are byte-identical: `"devlab init "`. Intent: the AGENTS.md one-word "Dev-Lab-init" command → run `/root/devlab_init.sh`.
+
+### What landed
+- `/root/devlab_init.sh` run once, exit 0, timeout 300000, **every step ok on try 1** — no signal-36 retries needed.
+  - `map_storage.sh` ok (try 1) → `scan done rc=0`; `master_map.sh` ok (try 1) → wrote `/root/MASTER_MAP.md`; `map_mega.py` ok (try 1) → `7391 entries, scan_id=423, total_size=1360337137`.
+  - loop alive pid=14375, relay alive pid=17767; checks: GITLAB_TOKEN set, GITHUB_TOKEN set, nutstore parked.
+- Orientation read afterwards: `/root/dev-lab-memory/DEV-PAPERS.md` (74 lines), `/root/MASTER_MAP.md` (116 lines).
+- Nothing written, no script changed, no commit, no tag. No memory-repo file touched.
+
+### Open threads
+- **The `opencode.jsonc` JSONDecodeError in `MASTER_MAP.md` §6b (lines 81-83) is a false positive, not broken memory wiring — verified here after the session, not by it.** Cause: `/root/master_map_probe.py:223` strips only full-line `//` comments then calls `json.loads`; `/root/.config/opencode/opencode.jsonc` (14004 bytes, 218 lines) carries a **trailing comma at line 216 col 3** that strict JSON rejects. Adding a trailing-comma strip makes the same text parse OK. One-line tolerance in the probe, or drop the comma.
+- `1 unpushed commit vs origin/master` (`MASTER_MAP.md` §6 line 75) was flagged and never investigated — unverified.
+- `loop_watchdog.sh --status` (the N/7 liveness check) was announced and never run.
+- Nutstore still parked (auth 401, headless) — pre-existing `MASTER_MAP.md` §9 item 1, untouched.
+
+### Do not repeat
+- Turn 1 died on a **model entitlement error, not a lab fault**: `ling-3.0-flash-fin-free` returned `provider.invalid-request` / HTTP 400 `"Upstream request failed: Model is unavailable."` at 21:05:51Z, session went `idle/failed`. A `model-switched` row moved it to `ling-3.1-flash-free` and the identical message then worked. When a turn dies instantly with 400, check the model before the lab (`/root/dev-lab-memory/wiki/MODEL-400.md`).
+- The last assistant row (`finish: stop`) ends with a `shell` command emitted as **text, never executed** — no such tool call exists in `session_message`. Nothing after it ran; treat its claims as unverified.
+- `master_map.sh` is only the renderer; every probed value, including the jsonc parse, comes from `/root/master_map_probe.py`. Grepping only `master_map.sh` finds the JSONDecodeError text but not its cause.

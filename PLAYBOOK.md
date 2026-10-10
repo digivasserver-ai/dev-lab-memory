@@ -626,6 +626,34 @@ Same family as DEFECT-2/3 — a report that is not what it claims — with one t
 Live re-verification 2026-10-09, not taken on trust: `/root/fetch_re_tools.sh --verify` → `jadx: present (fe3e12c4…)`, `apktool: present (dbf930b0…)`, smoke `jadx 1.5.6` / `apktool 3.0.3`, **rc=0**. Both wrappers are `exec java …` over plain JVM jars, which is *why* they run on aarch64 at all. All four stale lines corrected; the gap is now recorded CLOSED with **ghidra/frida still explicitly absent**, so the fix does not overclaim in the other direction.
 Reproduce: `/root/fetch_re_tools.sh --verify; echo $?` → `rc=0`; `grep -rn "not installed\|frida NOT\|no aapt" DEV-PAPERS.md wiki/ANDROID-RE-REFERENCES.md wiki/APK-DICTIONARY.md` → no matches. VERIFIED 2026-10-09
 
+### DEFECT-26 — `MASTER_MAP.md` §6b reported the opencode config as unparseable while `memory_sync.sh` read the same file fine (found 2026-10-10, **OPEN**)
+Two scripts parse `/root/.config/opencode/opencode.jsonc` with **different JSONC rules**, so the map and the integrity check disagreed about the same bytes:
+- `master_map_probe.py:223` — `json.loads(re.sub(r"^\s*//.*$", "", raw, flags=re.M))` — strips `//` line comments **only**
+- `memory_sync.sh:56-57` — same comment strip **plus** `re.sub(r",(\s*[}\]])", r"\1", raw)` for trailing commas
+
+The config contains exactly **one** trailing comma, so the probe raised `JSONDecodeError: Illegal trailing comma before end of object: line 214 column 6 (char 12312)`, its `except Exception` fell through to `emit(k, "n/a (%s)" % type(e).__name__)` for all four keys, and `MASTER_MAP.md` §6b printed `instructions: n/a (JSONDecodeError) | n/a` / `always-on: n/a (JSONDecodeError)` / `on-demand: n/a (JSONDecodeError)` — while `memory_sync.sh` on the same file reported `instructions: 5  references: 32  missing: 0`.
+
+Why it matters beyond cosmetics: `n/a (JSONDecodeError)` reads exactly like the never-bluff rule's **INCONCLUSIVE**, so a reader must stop and re-check. Instead the correct values were one substitution away and were sitting in the map's own integrity check. It also inverted the trust order — the cheap display said "unknown", the authoritative verifier said "fine, 5 and 32, nothing missing".
+
+Same family as DEFECT-2/3 and DEFECT-25 (a report that is not what it claims), but the tell is that **two readers of one file disagreed and neither flagged it**: nothing cross-checks §6b against the `memory_sync` line.
+
+**Fix (one line, not yet applied):** make the probe use the same two substitutions as `memory_sync.sh` — add `raw = re.sub(r",(\s*[}\]])", r"\1", raw)` after line 223, or better, extract one shared `load_jsonc()` helper so the two cannot drift again. Do **not** "fix" it by deleting the trailing comma from the config: that hides the divergence instead of removing the second parser.
+
+Reproduce: `/root/.local/share/uv/python/cpython-3.14-linux-aarch64-gnu/bin/python3.14 -c "import json,re;raw=open('/root/.config/opencode/opencode.jsonc').read();json.loads(re.sub(r'^\s*//.*$','',raw,flags=re.M))"` → `JSONDecodeError`; add the trailing-comma sub before `json.loads` → `OK`. VERIFIED 2026-10-10 (probe output captured in `/tmp/opencode/cfgparse.py`)
+
+
+### Session 2026-10-10 — watchdog was dead for ~23 h, and 8 sessions were stranded by the old relay model (VERIFIED 2026-10-10)
+"Dev-Lab-init" found `loop_watchdog.sh --status` reporting `pidfile present but pid 12785 is DEAD` with **4/8 up**, last log line `2026-10-09T08:39Z` — i.e. the unsupervised 8th service (MASTER_MAP §9 issue 6) had died the previous morning and nothing noticed for a day. Restarted by hand with `setsid setsid nohup … --daemon`; the four strays came back and it reported **8/8 up, supervision gap: none** (pid 28189). Confirms issue 6 is not theoretical: it is the *default* failure mode after a cold boot, because `boot_tasks.sh` still starts only the mapper.
+
+The 8 rows in `relay_quarantine.tsv` (fails #4 and #6, all dated 2026-10-08) are **not** a live blockage and were never starvation — both plausible readings were wrong, and checking beat assuming:
+- **not blocking**: `relay_pick.py:75` only holds a row while `until > now`, and every `until` had expired ~2 days earlier, so `held` was empty
+- **not starved**: the `coalesce(title,'') not like 'relay %'` filter cuts 3788 idle sessions to **177** real candidates, well under the `limit 1000` the code comments defend against exactly this (they sit at the tail of a `time_updated desc` order, nothing more)
+- **actual cause**: `agent rc=1 entry=absent` → `/tmp/relay_agent/<sid>.log` → `Error: Provider request failed with HTTP 400` from `build · claude-haiku-5.5`. That is DEFECT-23's broken provider, already fixed by pinning `RELAY_MODEL=opencode/space-bunny-free`; these 8 were simply never re-queued after the fix.
+
+All 8 still exist in `session_v2` and are real sessions (`Morning greeting` 89 turns, `ADB pairing 192.168.1.24:42899 code 873522` 10, `Update OpenCode` 21, …). Cleared the 8 stale rows (backup `relay_quarantine.tsv.bak-20261010-quarclear`) so a future retry starts at the 60 s step instead of the 3600 s cap. Verified no `skipped as quarantined` line appears after `2026-10-08T16:36:31Z`, and the relay relayed normally at 08:00:49 / 08:02:23 / 08:04:13 / 08:05:35Z.
+
+Reproduce: `wc -l /root/relay_quarantine.tsv` → `0`; `/root/loop_watchdog.sh --status` → `8/8 up`. VERIFIED 2026-10-10
+
 
 
 ### Firebase Tools Integration (2026-10-07)
