@@ -1,0 +1,61 @@
+<KeyMapFileData>
+  <Item ApkName="com.activision.callofduty.shooter">
+    <StartInfo StartTimes="0" ModeID="0" EnableGameKeyDT="0" EnableSwitchViewLockMethod="0"/>
+    <KeyMapMode ModeID="13" Name="Team competition" Level="0" CompatModeID="0">
+      <KeyMapSolution SolutionName="MP - 16:9" InputType="1" SilentUpdate="0">
+        <KeyMapping ItemName="Right Mouse Button" Point_X="0.874219" Point_Y="0.541667" Description="Aim" AsciiCode="-2" ShowOnLockAsciiCode="192">
+          <SwitchOperation Description="Aim" EnableSwitch="Sniper" Point_X="0.874219" Point_Y="0.541667"/>
+          <SwitchOperation Description="Cancel Aim" EnableSwitch="Sniper2" Point_X="0.874219" Point_Y="0.541667"/>
+        </KeyMapping>
+        <KeyMapping ItemName="Tab" Point_X="0.049219" Point_Y="0.084722" Description="Combat performance panel" AsciiCode="9"/>
+        <KeyMapping ItemName="Escape" Point_X="0.765625" Point_Y="0.050000" Description="Settings" AsciiCode="27"/>
+        <KeyMapping ItemName="Space" Point_X="0.958008" Point_Y="0.675347" Description="Jump" AsciiCode="32"/>
+        <KeyMapping ItemName="1" Point_X="0.494531" Point_Y="0.876389" Description="Switch to weapon 1" AsciiCode="49"/>
+        <KeyMapping ItemName="2" Point_X="0.618750" Point_Y="0.883333" Description="Switch to weapon 2" AsciiCode="50"/>
+        <KeyMapping ItemName="3" Point_X="0.406250" Point_Y="0.880556" Description="Scorestreak 1" AsciiCode="51"/>
+        <KeyMapping ItemName="4" Point_X="0.350781" Point_Y="0.884722" Description="Scorestreak 2" AsciiCode="52"/>
+        <KeyMapping ItemName="5" Point_X="0.290625" Point_Y="0.893056" Description="Scorestreak 3" AsciiCode="53"/>
+        <KeyMapping ItemName="6" Point_X="0.353906" Point_Y="0.788889" Description="Scorestreak 4" AsciiCode="54"/>
+        <KeyMapping ItemName="7" Point_X="0.353906" Point_Y="0.788889" Description="Scorestreak 5" AsciiCode="55"/>
+        <KeyMapping ItemName="B" Point_X="0.671303" Point_Y="0.678385" Description="Detonate C4" AsciiCode="66"/>
+        <KeyMapping ItemName="C" Point_X="0.852539" Point_Y="0.918403" Description="Crouch" AsciiCode="67">
+          <SwitchOperation Description="Slide" EnableSwitch="Roll" Point_X="0.852539" Point_Y="0.918403"/>
+        </KeyMapping>
+        <KeyMapping ItemName="E" Point_X="0.458594" Point_Y="0.694444" Description="Defuse bomb" AsciiCode="69"/>
+        <KeyMapping ItemName="F" Point_X="0.175000" Point_Y="0.386111" Description="Cancel Grenade" AsciiCode="70" NoDelete="1" SpecialFunc="1002"/>
+        <KeyMapping ItemName="G" Point_X="0.700000" Point_Y="0.893056" Description="Grenade" AsciiCode="71"/>
+        <KeyMapping ItemName="H" Point_X="0.668945" Point_Y="0.607639" Description="Shop" AsciiCode="72"/>
+        <KeyMapping ItemName="M" Point_X="0.970313" Point_Y="0.062500" Description="Map" AsciiCode="77"/>
+        <KeyMapping ItemName="Q" Point_X="0.680469" Point_Y="0.822222" Description="Switch grenade" AsciiCode="81"/>
+        <KeyMapping ItemName="R" Point_X="0.756836" Point_Y="0.824653" Description="Reload" AsciiCode="82">
+          <SwitchOperation Description="Reload" EnableSwitch="Reload" Point_X="0.770963" Point_Y="0.866022"/>
+        </KeyMapping>
+        <KeyMapping ItemName="V" Point_X="0.758594" Point_Y="0.644444" Description="Knife" AsciiCode="86" MiniVisiable="true"/>
+        <KeyMapping ItemName="Z" Point_X="0.951562" Point_Y="0.825000" Description="Prone" AsciiCode="90">
+          <SwitchOperation Description="Prone" EnableSwitch="Fall" Point_X="0.967057" Point_Y="0.940104"/>
+        </KeyMapping>
+        <KeyMapping ItemName="Y" Point_X="0.767969" Point_Y="0.220833" Description="Voice" AsciiCode="89"/>
+        <KeyMapping ItemName="F4" Point_X="0.722656" Point_Y="0.045833" Description="Emoji" AsciiCode="115"/>
+        <KeyMapping ItemName="=" Point_X="0.769531" Point_Y="0.315278" Description="Auto run" AsciiCode="187"/>
+        <KeyMappingEx ItemName="WASD" Point_X="0.156489" Point_Y="0.769022" Description="Move"
+            Type="CrossKey" UP_AsciiCode="87" DOWN_AsciiCode="83" LEFT_AsciiCode="65" RIGHT_AsciiCode="68"
+            Offset="0.070258" ShiftOffset="0.100000" Speed="0.000000"/>
+        <KeyMappingEx ItemName="Left Mouse Button" Point_X="0.060937" Point_Y="0.519444" Description="Fire"
+            Type="LClick" AutoActive="1" LOCK_AsciiCode="17">
+          <SwitchOperation Description="Fire" EnableSwitch="Reload" Point_X="0.060937" Point_Y="0.519444"/>
+        </KeyMappingEx>
+        <KeyMappingEx ItemName="Control" Point_X="0.661719" Point_Y="0.369444" Description="Lock cursor"
+            Type="RClick" Offset="0.450000" MouseResetTime="500" Sensi_X="1.000000" Sensi_Y="1.000000" Raw="1" AutoActive="1"/>
+        <KeyMappingEx ItemName="X" Point_X="0.867969" Point_Y="0.318056" Description="Mark"
+            Type="KeyMove" Offset="0.490000" Click_X="0.867969" Click_Y="0.318056" Click_Offset="0.450000"
+            Cancel_X="-0.911133" Cancel_Y="-0.277778" ReleaseNow="0" NeedPressed="1" Speed="0.000000"
+            Sensi_X="1.000000" Sensi_Y="1.000000"/>
+        <KeyMappingEx ItemName="Middle Mouse Button" Point_X="0.618750" Point_Y="0.883333" Description="Switch weapon"
+            Type="WheelClick" Click_X="0.494531" Click_Y="0.876389"/>
+        <KeyMappingEx ItemName="T" Point_X="0.767188" Point_Y="0.138889" Description="Microphone" Type="MultiPoint" AsciiCode="84"/>
+        <KeyMappingEx ItemName="F2" Point_X="0.818750" Point_Y="0.313889" Description="Speak quickly" Type="MultiPoint" AsciiCode="113"/>
+        <KeyMappingEx ItemName="F3" Point_X="0.818750" Point_Y="0.313889" Description="Speak quickly" Type="MultiPoint" AsciiCode="114"/>
+      </KeyMapSolution>
+    </KeyMapMode>
+  </Item>
+</KeyMapFileData>

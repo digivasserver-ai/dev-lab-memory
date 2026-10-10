@@ -5779,3 +5779,44 @@ Five threads in order: an "automaton handbook" of proot → Android ADB commands
 - Do not re-investigate the 07:45:32Z `1/11 usable` run; that is the stdin/heredoc
   bug already fixed and recorded at `MODEL-400.md` lines 108-112.
 - Title `model-probe` is not substantive work — the only artifact is the one-shot reply.
+
+## 2026-10-10T08:48:02Z — relayed from model-probe (ses_ee584e6f9ffe918leAQuAQPFJ9)
+
+### Context for a fresh context
+- One of the 2026-10-08 07:47Z model-availability sweep sessions. Siblings in the same
+  batch: `ses_ee584a108ffegnE77fDRzPOivl` (already in INBOX.md — that one was
+  `muse-spark-1.3-contributor-free`), `ses_ee5851597ffetroh08Sw4s4QgV`,
+  `ses_ee5858df8ffeqVKNONcxAIAded`.
+
+### What was asked for
+- One-shot liveness probe: reply with exactly `PROBE-OK-7Q2`. No task work, no tool
+  use requested. Prompt appended 11 `opencode/*` ids each marked `listed` as candidates.
+
+### What landed
+- Nothing written. No file, no script change, no commit, no tag. Cost 0.
+- The call succeeded: assistant text is exactly `PROBE-OK-7Q2`, `finish: stop`
+  (rawFinish `stop`), agent `build`, model `opencode/mimo-v2.6-flash-free`, variant
+  `default`, no tool calls (3 rows total: user, assistant, idle `succeeded`).
+- Wall clock 2026-10-08 07:47:26.851Z user → 07:47:32.239Z assistant updated; idle
+  `succeeded` 07:47:32.262Z. ~5.4 s total.
+- Tokens in 5688 / out 10 / reasoning 18, cache read 4352 write 0
+  (`session_message.data` for this id).
+- Matches the recorded verdict: `dev-lab-memory/models.json` line 11 lists this id
+  as `catalog_status: listed`, `verdict: usable`, empty `reason`; `wiki/MODEL-400.md`
+  line 53 also lists it `usable`. Catalog vs verdict is the standing trap.
+
+### Open threads
+- Only this one model was called here. Results for the other 10 listed ids are not
+  determinable from this session — use the sibling ids above or `/tmp/model_probe.log`.
+- Whether the wider 135-model sweep completed: not determinable from this session
+  (`MODEL-400.md` line 65 records it as not run).
+
+### Do not repeat
+- Do not re-probe `opencode/mimo-v2.6-flash-free` for this sweep: exact reply, ~5 s,
+  already recorded usable in both `models.json` and `MODEL-400.md`.
+- Do not read the 11 `listed` entries as 11 working models — in the same sweep
+  `exo-free` failed on rate limit and `ling-3.0-flash-fin-free` on endpoint
+  unavailable (`models.json`).
+- Do not re-investigate the 07:45:32Z `1/11 usable` run; that is the stdin/heredoc bug
+  already fixed and recorded at `MODEL-400.md` lines 108-112.
+- Title `model-probe` is not substantive work — the only artifact is the one-shot reply.
