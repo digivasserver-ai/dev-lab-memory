@@ -5510,3 +5510,41 @@ Not a human task. This is a probe child session spawned by `/root/model_probe.sh
 - Turn 1 died on a **model entitlement error, not a lab fault**: `ling-3.0-flash-fin-free` returned `provider.invalid-request` / HTTP 400 `"Upstream request failed: Model is unavailable."` at 21:05:51Z, session went `idle/failed`. A `model-switched` row moved it to `ling-3.1-flash-free` and the identical message then worked. When a turn dies instantly with 400, check the model before the lab (`/root/dev-lab-memory/wiki/MODEL-400.md`).
 - The last assistant row (`finish: stop`) ends with a `shell` command emitted as **text, never executed** — no such tool call exists in `session_message`. Nothing after it ran; treat its claims as unverified.
 - `master_map.sh` is only the renderer; every probed value, including the jsonc parse, comes from `/root/master_map_probe.py`. Grepping only `master_map.sh` finds the JSONDecodeError text but not its cause.
+## 2026-10-10T08:13Z — relayed from IP 192.168.124 code 414061 pair (ses_ede5133a1ffem3oY1Mn8GRjrXZ)
+
+### Context for a fresh context
+- Ran 2026-10-09T17:21Z→21:05Z in `/root`, agent `build`; models `opencode/step-5-preview-free` then `nvidia/nemotron-3-super-120b-a12b` after one `model-switched` row. 28 user / 120 assistant / 16 idle rows, 693902 in / 32518 out tokens, cost 0.0144 (`session_v2`).
+- Lab was steady and mid-cycle: memory repo on `master`, savepoint tag `savepoint-20261009_210550`, lab phone reachable over wireless TLS via `/root/adb_main.sh` (resolves by `product:r12s`).
+- Turns 1–8 were garbled ADB-pairing fragments (missing IP octet, out-of-range port) before the real target emerged: a **second, third-party device**.
+
+### What was asked for
+- Pair a friend's Android over wireless ADB, then diagnose and fix his "memory card".
+- Then: swap/zram report, RAM cleanup + reboot, change the background-process setting, remove the device; find a safe open-source movie app; "digivas connect" branding; verify a `libshizuku.so` path; end on "save".
+
+### What landed
+- Friend phone paired/connected: Galaxy A05 `SM-A055F` at 192.168.1.24 as `adb-R94X91215WP-b10DC4._adb-tls-connect._tcp` (`/root/adb_main.sh pair 192.168.1.24:46171 414061`).
+- Its `/data` was 99% full (843 MB free). `pm clear com.community.oneroom` + `rm -rf /sdcard/Android/data/com.community.oneroom/*` → 6.7 GB free; manifest of the 28 deleted files → `/tmp/opencode/oneroom_cleanup.log`.
+- SD card was corrupt FAT32 mounted `ro,errors=remount-ro`, 306 junk files in `LOST.DIR`. `sm unmount/mount public:179,1` (fsck) fixed it until the reboot relocked it; `sm format public:179,1` → new UUID `2163-1B25`, writable, 100 MB `dd` test with 3 matching md5s at 19 MB/s.
+- `settings put global|secure background_process_limit 0` (verified persisted across reboot), `pm trim-caches 2G`, 21 background apps stopped, device rebooted, then `adb disconnect adb-R94X91215WP-…`.
+- New script `/root/appsize_report.py` (1781 bytes, still on disk) — ranks app sizes from `dumpsys diskstats`, because `/data/data` is unreadable without root.
+- Lab phone `libshizuku.so` (`moe.shizuku.privileged.api` v13.6.0.r1086) pulled to `/tmp/opencode/shizuku/`: on-device md5 **matched** the copy in `base.apk`, `apksigner` verified v2 sig `CN=Rikka`, deps only bionic + `BIND_NOW`/`PIE`, **zero network symbols**. `shizuku_server` confirmed at **uid 2000 (shell), not root** via `/proc/14683/status`.
+- `/root/devlab_init.sh`, `/root/memory_sync.sh`, `/root/savepoint.sh` run; savepoint gave HEAD `946ba687`, tag `savepoint-20261009_210550` on both mirrors, backup `/sdcard/Download/terminal-backup-20261009_210550.tar.gz` (85 MB, 5576 files). Repo has since moved on to `ed32b84`.
+
+### Open threads
+- **The mirror divergence is not written up.** The evidence gate blocked the GitLab push (`temp-leftover sessions/terminal_307_20261008_160753.md.tmp.10450`) while GitHub hit a *different* phantom index entry; GitLab sat 3 commits behind until `memory_sync.sh` repaired it. Offered as the next PLAYBOOK defect (last numbered is DEFECT-26) — never answered, never filed.
+- mDNS surfaced a **third, unidentified device**: `adb-G99GLO0CHOD00138042 _adb._tcp 192.168.1.12:5555` — legacy non-TLS ADB, unauthenticated by design. Never identified or followed up.
+- Offered and never done: enumerate which installed apps hold the Shizuku permission (the real risk surface), the A05 security audit, and a durable close-out of the friend phone (connect → disable wireless debugging → unpair).
+- At session end `adb devices` was **empty** — the lab phone had dropped off (no mDNS, no ARP, 192.168.1.23 ports closed). Cause not determinable from the data; the session explicitly did not claim to have caused it, and it was not re-verified afterwards.
+- On the A05: `com.community.oneroom` still installed (user said leave it; it will re-download), `com.micro.play.bill` ~5.4 GB of internal app data never identified, 12 GB camera roll still on internal storage, 3.7 GB card too small to help.
+- "DigiVas Connect" ended as a Question tool call only — no product, brand, or decision recorded.
+
+### Do not repeat
+- Port `461717` is out of range; the real one was `46171`. The first IP `192.168.124.x` was a typo — the device is `192.168.1.24`.
+- The user read the phone's notification as "it can write to sd". It says **"Can't write to SD card"** — that notification was the conclusive evidence, and it was misread in both directions.
+- The first `libshizuku.so` md5 comparison said MISMATCH — that was a failed `unzip` at a guessed path. The real in-APK path is `lib/arm64-v8a/`, not `lib/arm64/`. INCONCLUSIVE, not tampering.
+- "IPs" flagged in `classes.dex` were X.509/CMS OID constants, not endpoints.
+- `ls /data/app/~~*/…` reports "No such file": `/data/app` is Permission denied for the shell uid. Use `pm path <pkg>` or the exact path.
+- `adb shell <path>.so` is not a runnable command. Pull the file and analyse locally with `readelf`/`nm`/`strings`.
+- Android toybox `sort` has no `-h` — use `du -sk` and sort numerically.
+- Clearing caches on the A05 achieves nothing: total cache was 49 MB.
+- GitLab printing "up to date, nothing new" during `memory_sync.sh` was a false negative from stale remote-tracking refs, not a current remote.
