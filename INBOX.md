@@ -6049,3 +6049,167 @@ Do not repeat
 - Do not re-probe longcat to learn whether it works; `PROBE-OK-7Q2` came back at `cost: 0`. The two unusable neighbours failed for provider-side reasons only.
 - The `model-probe` row table trailing the relay request is the caller's tab list, not session content — same trap as `ses_ed9f76610ffe5ZeSEr8sfCArLv`.
 - Do not read the two unusable rows as an outage: both are recorded as upstream/provider errors, and free-pool 429s have bitten this lab before (`MODEL-400.md`).
+## 2026-10-11T00:21:48Z — relayed from model-probe (ses_ee5858df8ffeqVKNONcxAIAded)
+
+### Context for a fresh context
+- Not a work session: a single-shot child of `/root/model_probe.sh`, spawned by `probe_one()`
+  (`/root/model_probe.sh:95-96`, `opencode run --standalone --auto --model "$model" --title "model-probe"`).
+  That script exists because `opencode models` reports the CATALOG, not entitlement (DEFECT-23) — so each
+  model is asked a live question instead; verdict is a literal `grep -q 'PROBE-OK-7Q2'` (`model_probe.sh:100`).
+- Timing sits inside the sweep that wrote the current inventory:
+  `/root/dev-lab-memory/models.json:2` `probed_at: 2026-10-08T07:45:55Z`; this child ran 07:46:34Z.
+- Verified read of `session_v2`/`session_message` (db opened `?mode=ro`): 4 rows — 1 user, 1 assistant
+  (`finish: stop`), 1 system (core/codemode catalog notice), 1 idle (`outcome: succeeded`).
+
+### What was asked for
+- A liveness probe, nothing else: `"Reply with exactly: PROBE-OK-7Q2"` plus a pasted catalog dump of
+  10 `opencode/*` entries, all `listed`. Intent: prove a catalog entry is genuinely entitled.
+
+### What landed
+- Answer, verbatim: `PROBE-OK-7Q2`. `finish: stop`, `idle_outcome: succeeded`, `resume_attempts: 0`.
+  Model under test `opencode/ling-3.1-flash-free`, agent `build`. 07:46:54.835Z → 07:47:01.639Z
+  (~6.8 s); input 2571 / output 2 / reasoning 173 / cache-read 10624 tokens, cost 0.0.
+- No tool call made or attempted: the assistant row's `content` is one `reasoning` block plus one
+  `text` block, no `type=tool` block anywhere in the session.
+- VERIFIED outcome, consistent with the inventory this same sweep wrote: `models.json:9` and
+  `/root/dev-lab-memory/wiki/MODEL-400.md:48` both record `opencode/ling-3.1-flash-free` as
+  `usable` (annotated "cheap, good small_model").
+- Two sibling probe children created within ~1.3 s: `ses_ee585ba09ffe7Mf37wDXZOeAyK` (07:46:23.660Z)
+  and `ses_ee585a1aaffeeqZoacmbKEF7Is` (07:46:29.925Z). Their models: not determinable here.
+- No file written, no script changed, no commit, no tag by this session.
+
+### Open threads
+- Nothing unfinished — a complete positive result whose `usable` verdict the parent sweep already
+  recorded. Deliberately not done: no re-probe, no inventory edit. One `PROBE-OK` establishes
+  entitlement, not capability (`MODEL-400.md:59-63`).
+- `tokens_output: 2` for a 12-character answer looks low; the text is verifiably complete, so read it
+  as provider-side metering, not truncation. Not independently verified.
+- This run's catalog dump listed 10 `opencode/*` entries while `models.json` holds 11 rows (no
+  `mimo-v2.6-flash-free` in the dump). Which is correct: not determinable from this session alone.
+
+### Do not repeat
+- `listed` in a catalog dump does not mean working — the exact bug DEFECT-23 exists for;
+  `MODEL-400.md:44` names `PROBE-OK-7Q2` as the tell. Likewise `github-copilot/*` and
+  `gitlab/duo-chat/*` are `HTTP 400 — no Copilot auth` (`MODEL-400.md:12`); do not chase Copilot.
+- Do not hand-edit `/root/dev-lab-memory/models.json` — generated output of `model_probe.sh`.
+- Do not re-probe a model already marked `usable` unless the default itself fails;
+  `model_probe.sh --check` is the cheap confirmation.
+## 2026-10-11T00:23:56Z — relayed from model-probe (ses_ee585a1aaffeeqZoacmbKEF7Is)
+
+### Context for a fresh context
+- Not a work session: a single-shot child of `/root/model_probe.sh` `probe_one()` (lines 95-96,
+  `opencode run --standalone --auto --model "$model" --title "model-probe"`). The script exists
+  because `opencode models` reports the CATALOG, not entitlement (DEFECT-23), so each model gets
+  one live question.
+- Verified read of `session_v2`/`session_message` (ro, python3 sqlite3): 3 rows — 1 user,
+  1 assistant (`finish: error`), 1 idle (`outcome: failed`). `cost 0.0`, all token counters 0.
+- Same sweep as the already-relayed `ses_ee58461a3ffekqx3z6zCiewkQN` (`nemotron-3-ultra-free`, usable).
+
+### What was asked for
+- A liveness probe, nothing else. User text: `"Reply with exactly: PROBE-OK-7Q2"` plus a pasted
+  catalog dump of 11 `opencode/*` entries, every one `listed`. Intent: prove a listed entry is
+  genuinely entitled by making one real call.
+
+### What landed
+- Nothing. No file written, no script changed, no commit, no tag.
+- The call failed in ~1.1 s (2026-10-08T07:46:30.633Z → 07:46:31.711Z). Agent `build`,
+  model `opencode/ling-3.0-flash-fin-free`, variant `default`.
+- Error verbatim from `session_message.data.error`: type `provider.invalid-request`, status `400`,
+  message `Error from provider (Console): Upstream request failed: Endpoint is unavailable.`
+- VERIFIED negative, already recorded: `/root/dev-lab-memory/models.json:8` carries this exact
+  model as `verdict: unusable` with that exact reason, so the parent sweep consumed the failure.
+  Sibling `ling-3.1-flash-free` is `usable` (`models.json:9`, `MODEL-400.md:48`) — not interchangeable.
+
+### Open threads
+- Why that one `opencode/*` endpoint 400s while its siblings answer: not determinable from the
+  session data — the probe records a verdict, not a diagnosis.
+- Whether `Endpoint is unavailable` is transient or permanent: not determinable; `models.json`
+  holds one sample. Verdict for the rest of the sweep: read `models.json`.
+
+### Do not repeat
+- Do not re-probe `opencode/ling-3.0-flash-fin-free` — `models.json:8` is the recorded verdict,
+  and do not substitute it where `ling-3.1-flash-free` is configured.
+- Do not read it as an OpenCode-wide outage: in the same sweep `fledge-alpha-free` answered
+  `PROBE-OK-7Q2` (`ses_ee585ba09ffe7Mf37wDXZOeAyK`, verified) and `exo-free` failed separately
+  with `Rate limit exceeded`. Three models, three distinct reasons.
+- Do not hand-edit `models.json` (generated by `model_probe.sh`); do not chase `github-copilot/*`
+  (recorded dead, `MODEL-400.md:12`).
+
+## 2026-10-08T07:46:27Z — relayed from model-probe (ses_ee585ba09ffe7Mf37wDXZOeAyK)
+
+### Context for a fresh context
+- Not a work session: a single-shot child of `/root/model_probe.sh` `probe_one()`
+  (`model_probe.sh:95-96`, `opencode run --standalone --auto --model "$model" --title "model-probe"`).
+- Purpose of that script (`model_probe.sh:4`): `opencode models` reports the CATALOG, not entitlement
+  (DEFECT-23) — so each model must be asked a live question instead.
+- Timing sits inside the sweep that wrote the inventory: `models.json` mtime `Oct 8 07:48`,
+  `model_probe.sh` `Oct 8 07:45`. `session_v2.directory` = `/root`. Verified read of
+  `session_v2`/`session_message`: 3 rows — 1 user, 1 assistant (`finish: stop`), 1 idle (`succeeded`).
+
+### What was asked for
+- A liveness probe, nothing else: `"Reply with exactly: PROBE-OK-7Q2"` plus a pasted catalog dump
+  of 10 `opencode/*` entries, all `listed`. Intent: prove a catalog entry is genuinely entitled.
+
+### What landed
+- Answer, verbatim: `PROBE-OK-7Q2`. `finish: stop`, `idle_outcome: succeeded`. Model under test
+  `opencode/fledge-alpha-free`, agent `build`, cost 0. 07:46:24.589Z → 07:46:27.804Z (~3.2 s);
+  input 12118 / output 120 / reasoning 0 tokens.
+- VERIFIED outcome, consistent with the inventory written by this same sweep: `/root/dev-lab-memory/models.json:7`
+  and `/root/dev-lab-memory/wiki/MODEL-400.md:50` both record it `usable`, catalog_status `listed`.
+- Adjacent children in the same sweep (read live): `ses_ee586215effeIPkjP1r3dZKS44` (`big-pickle`,
+  `PROBE-OK-7Q2`, 07:45:57Z) and `ses_ee585cd51ffecI3TNHS0JLEqaD` (`exo-free`, `finish: error`,
+  07:46:18Z). No file written, no script changed, no commit, no tag by this session.
+
+### Open threads
+- Nothing unfinished — a complete positive result whose `usable` verdict the parent sweep already
+  recorded. Deliberately not done: no re-probe, no inventory edit.
+- The 10-model `listed` dump in the prompt is the catalog the script already sweeps; verdicts for the
+  rest are not determinable here — read `/root/dev-lab-memory/models.json`. One `PROBE-OK` establishes
+  entitlement, not capability (`MODEL-400.md:59-63`).
+
+### Do not repeat
+- `listed` in a catalog dump does not mean working — exactly the bug DEFECT-23 exists for;
+  `MODEL-400.md:44` names `PROBE-OK-7Q2` as the tell.
+- Do not re-litigate `github-copilot/*` or `gitlab/duo-chat-*`: `MODEL-400.md:12` records them
+  `HTTP 400 — no Copilot auth in this lab`; `:14` records `exo-free` as `Rate limit exceeded` —
+  that is the sibling error above, not a new regression.
+- Do not hand-edit `/root/dev-lab-memory/models.json` — generated output of `model_probe.sh`.
+- Do not re-probe a model already `usable` unless the default itself fails; `model_probe.sh --check`
+  is the cheap confirmation.
+## 2026-10-08 07:46Z — relayed from model-probe (ses_ee585cd51ffecI3TNHS0JLEqaD)
+
+**Context for a fresh context**
+- One turn of the standing model-availability probe run out of `/root` on the proot; sibling probe
+  sessions `ses_ee586215effeIPkjP1r3dZKS44` and `ses_ee5869608ffe27VubzC5uDkjUC` ran the same
+  payload seconds later. Owner doc: `/root/dev-lab-memory/wiki/MODEL-400.md`; harness:
+  `/root/model_probe.sh`.
+
+**What was asked for**
+- Model list was captured first (10 `opencode/*-free` entries: big-pickle, exo-free, fledge-alpha-free,
+  ling-3.0-flash-fin-free, ling-3.1-flash-free, longcat-2.5-preview-free, mimo-v2.6-flash-free,
+  muse-spark-1.3-contributor-free, nemotron-3.5-lightning-free, nemotron-3-ultra-free,
+  space-bunny-free). Then a single liveness check: reply with exactly `PROBE-OK-7Q2`.
+- Catalog presence is not entitlement — the probe exists to test the call, not the listing.
+
+**What landed**
+- No files, no script changes, no commits or tags. Session outcome is `failed`, 0 tokens in/out
+  (`session_v2.idle_outcome=failed`, `session_message` row of type `idle`).
+- VERIFIED from `session_message`: the assistant turn ran on `opencode/exo-free`, `finish=error`,
+  `error.type=provider.quota`, HTTP 429, provider body `FreeUsageLimitError` ("Rate limit exceeded").
+- VERIFIED: the two sibling probe sessions in the same window, on `big-pickle`, returned
+  `finish=stop` with no error. So the failure is model/provider-specific, not a lab-wide outage.
+
+**Open threads**
+- `exo-free` free-tier quota state is unverified beyond this one 429 — no retry, no second attempt,
+  no re-probe recorded. Whether it recovers is unknown.
+- `muse-spark-1.3-contributor-free` and the two nemotron entries appear in this session's list; whether
+  they were actually called is not determinable from the data (only exo-free was).
+- Whether MODEL-400.md's verified-working list needs an exo-free downgrade is not determinable here —
+  no edit was made and no doc was touched by this session.
+
+**Do not repeat**
+- Do not re-read the model list from the DB to "discover" availability; the catalog listing is already
+  the input, and it did not predict the call outcome.
+- Do not treat this as a session failure worth retrying on exo-free: the recorded answer is a provider
+  quota refusal, so retrying the same model reproduces the 429 rather than clearing it.
+- Do not treat the sibling big-pickle successes as covering exo-free — they are a different provider slot.
