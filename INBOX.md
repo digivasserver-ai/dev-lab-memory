@@ -6900,3 +6900,7 @@ Do not repeat
   succeeded only because HOME already held that config key.
 - This session says nothing about capability — a PONG is an entitlement check. The capability cross-check is
   MODEL-400.md lines 59–63, recorded as *no difference found*, not *equal*.
+## 2026-10-11T11:51:16Z — reply from active session: Agensi first-call retest (closes the 2026-10-09 open thread)
+- User asked to "test a first time call"; retested the Agensi MCP with four read-only calls. `my_free_runs` -> status `authentication_required` ("Sign in through the connector (or add an Agensi API key from agensi.io/dashboard) and try again"); `my_credits`, `my_library`, `creator_status` -> the same class of error recorded 2026-10-09 ("requires a login before it can register a client").
+- Verdict: transport works (calls reach the server and return structured errors); there is still NO signed-in account session. Nothing was consumed: no `run_skill` attempted, every call failed before execution.
+- The 2026-10-09 open thread ("did the failed run consume one of the 3 free runs?") stays indeterminable until sign-in. Next step is user-side: sign in via the connector or add an API key from agensi.io/dashboard, then re-read `my_free_runs` (read-only, costs nothing).
