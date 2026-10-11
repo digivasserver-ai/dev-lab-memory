@@ -6698,3 +6698,45 @@ Do not repeat
 - Do not re-probe `space-bunny-free` / provider `opencode` on the strength of this entry alone — the two
   later `authprobe` failures are the caveat, and their cause is still unknown.
 - Do not try to replay this from a transcript; there is none beyond the single stored text row.
+
+## 2026-10-08T07:30:40Z — relayed from bare-default-test2 (ses_ee5942ccaffe7Xl9FpnQ3SlxdJ)
+
+### Context for a fresh context
+- One-turn connectivity probe; no lab state was inspected or changed. Session
+  `directory` = `/root`, opencode `version` 2.0.22, slug `cosmic-rocket`, `parent_id` NULL
+  (not a fork).
+- Verified read: `session_v2` row for `ses_ee5942ccaffe7Xl9FpnQ3SlxdJ` → title
+  `bare-default-test2`, cost 0.0, tokens 9517 in / 5 out / 487 cache-read, 3 messages
+  (1 user, 1 assistant, 1 idle).
+- Same probe cluster as `ses_ee5944e80ffeZNPs2mI0CfcrgG` (`bare-default-test`, created
+  2026-10-08T07:30:28Z) and `ses_ee5974f5affeuYTA8lAJc1zgYr` (`p`, 07:27:11Z) — both
+  confirmed by reading their `session_v2` rows directly, not inferred from the titles.
+- The memory layer is far newer than this session (`MEMORY.md` mtime 2026-10-10T18:58Z,
+  `PLAYBOOK.md` 23:17:16Z): read this as a connectivity record, not as lab state.
+
+### What was asked for
+- User text: `"reply with exactly: PONG2"` (single turn, no files attached).
+- Intent was to confirm the default endpoint answers correctly; the `2` distinguishes it
+  from the earlier PONG probe. Nothing about the dev lab itself.
+
+### What landed
+- Assistant replied exactly `PONG2`, `finish: stop`, agent `build`, model
+  `opencode/space-bunny-free`, cost 0.
+- DB timing: session created 2026-10-08T07:30:36.956Z, assistant completed 07:30:40.963Z,
+  idle 07:30:40.986Z (`outcome: succeeded`) — ~4 s wall.
+- No files written, no scripts changed, no commits or tags. No path under `/root` was
+  touched by this session.
+
+### Open threads
+- None. The probe closed on the first turn and the session went idle `succeeded`
+  (`resume_attempts` 0, `time_archived` NULL).
+- Whether the `default` model variant was actually exercised: not determinable — this
+  row records no variant field, unlike sibling `p`, which records `variant: default`.
+- Session summary fields (`summary_files`/`summary_diffs`/`summary_additions`) are all
+  NULL, so opencode itself recorded no diff to carry forward.
+
+### Do not repeat
+- Do not re-run the PONG2 round trip expecting more signal; it answered in one turn.
+- Do not treat the titles `bare-default-test`, `bare-default-test2`, `p` as work items —
+  they are auto-generated probe labels in the same cluster.
+- Nothing was falsified or corrected here: no dead ends to carry into the next context.
