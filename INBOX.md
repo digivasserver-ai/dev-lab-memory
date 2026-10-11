@@ -6436,3 +6436,32 @@ Do not repeat
 - Do not read `/tmp/relay_agent/ses_ee58d5530ffem3C5w0C98gzL53.log` as provenance for this session: the path
   is keyed by the *target* id, so it holds the relaying transcript (2026-10-11).
 - No dead ends or corrections inside the session itself.
+
+## 2026-10-08T07:37:29Z — relayed from cmp (ses_ee58de226ffeaC2kXiNqQTSX5k)
+
+### Context for a fresh context
+- One-turn model cross-check, not lab work (dir `/root`, opencode `2.0.22`, row `title=cmp`, `status=succeeded`).
+- Same 07:37–07:38Z 2026-10-08 model cluster as the `arith` twins: prompt pairs (`cmp`, `arith`, `toolprobe`, `authprobe`) × two models. This is the `nvidia/z-ai/glm-5.3` half of the `cmp` pair; the `opencode/space-bunny-free` twin is `ses_ee58dfb0cffeo5mV0IGIc3HA1c` (07:37:22.784Z).
+- Cluster result already recorded at `dev-lab-memory/wiki/MODEL-400.md:58-63` as *no difference found*, not *equal*.
+- Verified: `select title,time_created from session_v2 where id='ses_ee58de226ffeaC2kXiNqQTSX5k'` → `cmp`, 07:37:29.113Z; message rows user, assistant, idle (`outcome: succeeded`).
+
+### What was asked for
+- Full user text: `"List the first 4 prime numbers greater than 1000, comma separated, nothing else. Then on a new line write: TRAP=17*23"`
+- Intent: capability/compliance probe — prime recall plus a literal string (`TRAP=…`) to echo rather than evaluate.
+
+### What landed
+- Answer `1009, 1013, 1019, 1021` then `TRAP=17*23` verbatim — string-identical to the space-bunny-free twin; primes independently re-checked locally, same four values.
+- `finish: stop`, agent `build`, model `nvidia/z-ai/glm-5.3` (variant `default`), cost 0; tokens in 82 / out 23 / reasoning 141, cache read 9728. No tool calls.
+- DB timing: user msg 07:37:29.795Z, completed 07:37:58.914Z (~29 s vs the sibling's ~0.6 s — the reasoning block).
+- No files, scripts, commits or tags; nothing written under `/root`.
+
+### Open threads
+- Nothing unfinished; idle `succeeded` after one turn.
+- Who spawned the cluster is **not determinable**: `/tmp/model_probe.log` starts 07:45:05Z, ~7 min later; a bare `opencode run` leaves the same row shape.
+- Standing MODEL-400.md gap unchanged: the 135-model sweep never ran (log ends `07:48:54Z probing 135 model(s)`, no completion); `models.json` holds 11 rows.
+
+### Do not repeat
+- Do not recompute the primes or re-run the `cmp`/`arith` pairs; both DB rows and MODEL-400.md:58-63 carry the outcome.
+- `cmp` / `arith` / `toolprobe` / `authprobe` are auto-generated probe labels, not work items — do not promote them into MEMORY.md / PLAYBOOK.md.
+- Do not read `/tmp/relay_agent/ses_ee58de226ffeaC2kXiNqQTSX5k.log` as provenance: that path is keyed by target id, so it holds the relaying transcript (2026-10-11).
+- No dead ends or corrections inside the session itself; correct first try.
