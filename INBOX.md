@@ -6740,3 +6740,42 @@ Do not repeat
 - Do not treat the titles `bare-default-test`, `bare-default-test2`, `p` as work items —
   they are auto-generated probe labels in the same cluster.
 - Nothing was falsified or corrected here: no dead ends to carry into the next context.
+## 2026-10-08T07:30:30Z — relayed from bare-default-test (ses_ee5944e80ffeZNPs2mI0CfcrgG)
+
+### Context for a fresh context
+- Bare model-probe cluster in `/root`, 2026-10-08T07:29–07:31Z, opencode 2.0.22. No lab state was
+  read or changed; nothing in the memory layer was touched.
+- Verified read: `select id,title,time_created,directory from session_v2 where
+  id='ses_ee5944e80ffeZNPs2mI0CfcrgG'` → title `bare-default-test`, directory `/root`,
+  slug `nimble-meadow`, cost 0.0. `select count(*) from part where session_id=<same>` → 0
+  (no tool calls at all, so no file could have been written by this session).
+
+### What was asked for
+- One turn, user text exactly: `"reply with exactly: PONG"` (the outer quotes are part of
+  the stored text).
+- Intent was a one-token liveness check of the default/bare model path — nothing else.
+
+### What landed
+- Assistant replied exactly `PONG`. Row data: `finish: stop`, `rawFinish: stop`, agent
+  `build`, model id `space-bunny-free` / providerID `opencode`, cost 0, tokens input 1 /
+  output 4 / reasoning 0 / cache read 10002 / cache write 0. No variant field is present in
+  the stored model object.
+- Outcome row `succeeded`; session `idle_outcome: succeeded`, `resume_attempts: 0`.
+- Timing: session created 07:30:28.174Z, user msg 07:30:29.041Z, assistant completed
+  07:30:30.836Z, idle 07:30:30.848Z → ~1.8 s wall (VERIFIED from `time_*` in `session_v2`).
+- No files written, no scripts changed, no commits, no tags. This entry is the only
+  artifact the session produced.
+
+### Open threads
+- None from this session itself.
+- Whether this probe was checking a specific config/credential change is **not determinable** —
+  no config file, diff or note was recorded in the session, and the title is an auto-generated
+  probe label.
+
+### Do not repeat
+- The identical PONG round trip already passed in sibling probes `bare-default-test2`
+  (PONG2) and `bare-model-probe` (PONG3); re-running it yields no new signal.
+- Sibling `cfgdefault` (ses_ee594eb23ffeRlUe64oopOBGkB) failed with `provider.invalid-request`,
+  HTTP 400, github-copilot / claude-haiku-5.5 — endpoint rejects personal access tokens for
+  that path. Do not "fix" this by adding a token; that path is a known dead end.
+- Nothing was falsified or corrected here, so no other dead ends to record.
