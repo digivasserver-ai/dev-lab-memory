@@ -6320,3 +6320,119 @@ Do not repeat
   and annotated at `/root/model_probe.sh:212-221` and in MODEL-400.md.
 - Do not read a `listed` / `active` catalog line as evidence a model works, and do not re-run the
   `--check` negative test for confidence; it has already done its job.
+
+## 2026-10-08T07:44:37Z — relayed from model-probe (ses_ee5875c96ffeSGS1EegXgs6kDP)
+
+### Context for a fresh context
+- One-shot probe inside the 2026-10-08 `model_probe.sh` sweep cluster (DEFECT-23 work, see
+  `dev-lab-memory/wiki/MODEL-400.md`). Sibling probes from the same run:
+  `ses_ee58d5530ffem3C5w0C98gzL53`, `ses_ee58d3c9fffeEF6XJuSqrUA61a` (both titled `arith`).
+- Verified read: `session_v2` → title `model-probe`, created 2026-10-08T07:44:37.469Z;
+  exactly 3 `session_message` rows — 1 user, 1 assistant, 1 idle.
+
+### What was asked for
+- Single user turn, verbatim: `"Reply with exactly: PROBE-OK-7Q2"` — the fixed canary prompt
+  `model_probe.sh` sends to every candidate model (`MODEL-400.md:44`). Intent: prove the
+  endpoint returns a live round trip, nothing else.
+
+### What landed
+- Assistant replied exactly `PROBE-OK-7Q2`; `finish: stop`, agent `build`, model
+  `opencode/space-bunny-free` (variant `default`), cost 0, tokens in 9522 / out 10.
+- DB timing: completed 2026-10-08T07:44:39.926Z (~2.5 s wall). Idle row
+  `outcome: succeeded`. Verdict **usable**, carried into `/root/dev-lab-memory/models.json`
+  (row `opencode/space-bunny-free`, `probed_at: 2026-10-08T07:45:55Z`).
+- No files, scripts, commits or tags touched by this session; a read-only probe row in the DB.
+
+### Open threads
+- Which probe *invocation* spawned this session is not determinable: `/tmp/model_probe.log`
+  starts at 07:45:05Z, ~28 s after this session finished, so this row predates the logged run.
+- `/tmp/model_probe.log` last line is `07:48:54Z probing 135 model(s)` with no matching
+  "probe complete" — the full sweep is **inconclusive**, not failed. `models.json` holds only
+  11 rows and `MODEL-400.md:65-68` already records the sweep as not run.
+- `opencode/exo-free` and `opencode/ling-3.0-flash-fin-free` are recorded `unusable`
+  (rate limit / upstream endpoint error). Both look transient and were never re-probed —
+  treat as unconfirmed.
+
+### Do not repeat
+- Do not re-run this probe expecting more signal — one canary turn is the whole design.
+- Do not treat title `model-probe` or the sibling `arith` titles as work items; they are
+  auto-generated labels from `model_probe.sh`'s per-model invocations.
+- Do not use the catalog (`opencode models`) as evidence of entitlement — that was the exact
+  defect this cluster exists to correct (`MODEL-400.md:40-44`).
+- Nothing was falsified or corrected inside this session; no dead ends to record.
+## 2026-10-08T07:38:11Z — relayed from arith (ses_ee58d3c9fffeEF6XJuSqrUA61a)
+
+### Context for a fresh context
+- One-turn model probe, not lab work. It is the last of a 3-session cross-check cluster created
+  2026-10-08T07:37:29Z–07:38:11Z: `ses_ee58de226ffeaC2kXiNqQTSX5k` (cmp, glm-5.3),
+  `ses_ee58d5530ffem3C5w0C98gzL53` (arith, space-bunny-free), then this one.
+- That cluster is the capability cross-check recorded in `dev-lab-memory/wiki/MODEL-400.md`
+  ("primes after 1000, `17*23` … all identical answers") — the prompt matches that doc verbatim.
+- Verified read: `select id,title,time_created from session_v2 where id='ses_ee58d3c9fffeEF6XJuSqrUA61a'`
+  → title `arith`, created 1791445091482. Messages: 1 user, 1 assistant, 1 idle (`outcome: succeeded`).
+
+### What was asked for
+- Full user text: `"Compute 17*23. Reply with only the number."`
+- Intent: a single arithmetic turn to confirm the model under test answers correctly. Nothing else.
+
+### What landed
+- Assistant replied `391` (correct), `finish: stop`, agent `build`, model `nvidia/z-ai/glm-5.3`
+  (variant `default`), cost 0, tokens in 61 / out 3 / reasoning 31.
+- DB timing: user msg 07:38:12.209Z, completed 07:38:18.830Z (~6.6 s wall, mostly reasoning).
+- No tool calls, no files, no scripts, no commits, no tags — nothing under `/root` was written.
+- Ran on glm-5.3, i.e. the *alternate vendor* in MODEL-400.md, not the pinned relay default
+  `RELAY_MODEL=opencode/space-bunny-free` (PLAYBOOK.md DEFECT-23). Consistent with a manual
+  cross-check, but see "not determinable" below.
+
+### Open threads
+- Nothing unfinished; the session went idle `succeeded` after one turn.
+- Whether it came from `/root/model_probe.sh` or a hand-typed `opencode run` is **not
+  determinable** — both produce the same user-message shape in `session_message`.
+- MODEL-400.md scores this cluster as "no difference found", explicitly *not* "equal"; the full
+  135-model sweep was never run (11 rows only). This session adds an identical answer, nothing more.
+
+### Do not repeat
+- Do not recompute `17*23`: all three cluster sessions and MODEL-400.md already have it.
+- `arith` and `cmp` are auto-generated probe labels, not work items — do not promote this
+  session into MEMORY.md / PLAYBOOK.md or treat it as a lab task.
+- No dead ends and no corrections in this session.
+
+## 2026-10-08T07:38:05Z — relayed from arith (ses_ee58d5530ffem3C5w0C98gzL53)
+
+### Context for a fresh context
+- One-turn model cross-check, not lab work (dir `/root`, opencode `2.0.22`).
+- Half of a 4-session cluster run 07:37:22.784Z–07:38:12.044Z: two prompt pairs
+  (`cmp` = primes>1000 + `TRAP=17*23`; `arith` = `17*23`) × two models
+  (`opencode/space-bunny-free`, `nvidia/z-ai/glm-5.3`); the `arith` glm-5.3 twin is
+  `ses_ee58d3c9fffeEF6XJuSqrUA61a`. That cluster is the cross-check recorded at
+  `dev-lab-memory/wiki/MODEL-400.md:59-63` ("all identical answers … recorded as
+  *no difference found*, not *equal*").
+- Verified read: `select title,time_created from session_v2 where id='ses_ee58d5530ffem3C5w0C98gzL53'`
+  → `arith`, 1791445085279; message rows user, assistant, idle (`outcome: succeeded`).
+
+### What was asked for
+- Full user text: `"Compute 17*23. Reply with only the number."`
+- Intent: one arithmetic turn confirming the model under test answers correctly.
+
+### What landed
+- Assistant replied `391` (correct), `finish: stop`, agent `build`, model
+  `opencode/space-bunny-free` (variant `default`), cost 0; tokens in 8603 / out 4.
+- DB timing: user msg 07:38:05.937Z, completed 07:38:09.675Z (~3.7 s wall).
+- Same answer as the glm-5.3 twin — consistent with MODEL-400.md, no new signal.
+- No tool calls, files, scripts, commits or tags; nothing under `/root` written.
+
+### Open threads
+- Nothing unfinished; idle `succeeded` after one turn.
+- Who spawned it is **not determinable**: `/tmp/model_probe.log` starts 07:45:05Z,
+  ~7 min after this cluster, and a bare `opencode run` leaves the same row shape.
+- Standing MODEL-400.md gap unchanged: the 135-model sweep never ran — the log ends
+  at `07:48:54Z probing 135 model(s)` with no completion; `models.json` holds 11 rows.
+
+### Do not repeat
+- Do not recompute `17*23` or re-run the `cmp`/`arith` pairs; 4 rows + MODEL-400.md
+  already carry the result.
+- `arith` / `cmp` are auto-generated probe labels, not work items — do not promote
+  this into MEMORY.md / PLAYBOOK.md or treat it as a lab task.
+- Do not read `/tmp/relay_agent/ses_ee58d5530ffem3C5w0C98gzL53.log` as provenance for this session: the path
+  is keyed by the *target* id, so it holds the relaying transcript (2026-10-11).
+- No dead ends or corrections inside the session itself.
