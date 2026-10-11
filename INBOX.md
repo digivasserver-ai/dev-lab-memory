@@ -6280,3 +6280,43 @@ Do not repeat
 - Do not re-derive the "1/11 usable" oddity from scratch: MODEL-400.md lines 108-112 already
   explain it — `opencode run` reads stdin and swallowed the rest of the model list, so only the
   first model was probed; fixed by feeding the list from a file.
+## 2026-10-08T07:44:47Z — relayed from model-probe (ses_ee587332effe0pEv8kNOFGfH3V)
+
+### Context for a fresh context
+- Machine-generated probe child, not human work: `probe_one()` (`/root/model_probe.sh:93-96`) spawns
+  each cell as `opencode run --standalone --auto --model "$model" --title "model-probe" "$PROBE_PROMPT"`.
+  Only 3 `session_message` rows exist (user / assistant / idle).
+- Lab state: "catalog != entitlement" (DEFECT-23) was the open question. `wiki/MODEL-400.md`
+  (2026-10-08) lists 17 `github-copilot/*` models as `active` and every one unauthenticated.
+  `opencode.jsonc:16` now pins `"model": "opencode/space-bunny-free"`; the key was absent before.
+
+### What was asked for
+- Echo an unguessable token verbatim. User turn text is exactly `"Reply with exactly: PROBE-OK-7Q2"`
+  (`/root/model_probe.sh:48`) — no model list residue in this cell, unlike its siblings.
+- Read as the **negative control**: prove `--check` actually fails, by aiming it at a model that
+  cannot authenticate. `--check` is deliberately narrow (`/root/model_probe.sh:118`).
+
+### What landed
+- FAIL, as designed. Assistant row `msg_11a78d1ac0011A9htkWwMQPX73`: `claude-opus-5.5` /
+  `github-copilot`, `finish: error`, `content: []`, `provider.invalid-request`, HTTP 400 —
+  "Personal Access Tokens are not supported for this endpoint". `idle` row
+  `msg_11a78d6e3001afhZf1qveJ8Ss3` is `outcome: failed`.
+- Timings from those rows: request 07:44:47.978Z, completed 07:44:49.366Z (~1.4 s). It fails fast on
+  auth rejection, so it is not a timeout and not a rate limit.
+- No file written by this session: `--check` returns before probe mode writes the inventory
+  (`/root/model_probe.sh:168-171`). `models.json` carries `probed_at 2026-10-08T07:45:55Z`, 11
+  `opencode/*` rows only, commits `defd727` / `122ba9c` — the 07:45 sweep, not this run.
+
+### Open threads
+- `/tmp/model_probe.log:9` ends `2026-10-08T07:48:54Z probing 135 model(s)` with no `probe
+  complete`: the full sweep never recorded an outcome, killed vs running **not determinable**.
+- Whether this cell came from `--check` (`MODEL-400.md:100`) or from the probe loop is **not
+  determinable** — the DB stores no argv; the `--check` reading fits the script but is not proven.
+
+### Do not repeat
+- Do not chase Copilot auth or re-probe `github-copilot/*`; MODEL-400.md:121-122 records it as a
+  dead end. The HTTP 400 is missing auth, not a provider outage.
+- Do not re-derive the probe's stdin/heredoc bug or the `--providers` comma-regex bug; both fixed
+  and annotated at `/root/model_probe.sh:212-221` and in MODEL-400.md.
+- Do not read a `listed` / `active` catalog line as evidence a model works, and do not re-run the
+  `--check` negative test for confidence; it has already done its job.
