@@ -6239,3 +6239,44 @@ Do not repeat
 - Sibling `ses_ee587332effe0pEv8kNOFGfH3V` (claude-opus-5.5 / github-copilot, 07:44:48Z) already failed as the deliberate negative test of `--check`: HTTP 400, "Personal Access Tokens are not supported for this endpoint", `idle=failed`. That is no Copilot auth, not a provider outage — don't re-investigate.
 - Sibling `ses_ee5869608ffe27VubzC5uDkjUC` (07:44:52Z) is the pre-fix run whose user turn lists only 10 models (big-pickle already consumed) — the documented heredoc/stdin bug, fixed and recorded in `MODEL-400.md`. Don't redo the diagnosis.
 - Don't fall back to "assume the configured model works" when discovery fails; that assumption hid DEFECT-23 (`model_probe.sh:75-76`).
+## 2026-10-08T07:45:27Z — relayed from model-probe (ses_ee5869608ffe27VubzC5uDkjUC)
+
+### Context for a fresh context
+- This is a machine-generated probe child, not human work: `/root/model_probe.sh` line 95-96 spawns
+  each probe as `opencode run --standalone --auto --model "$model" --title "model-probe" "$PROBE_PROMPT"`,
+  which is why the title is `model-probe` and the DB holds only 3 message rows.
+- Lab state: the `opencode models` catalog vs. actual entitlement gap was the open question.
+  `wiki/MODEL-400.md` (2026-10-08) records 17 `github-copilot/*` + 12 `gitlab/duo-chat-*` models
+  listed `active` and all failing at call time.
+- Sibling probes from the same burst, verified by reading their `session_message` rows:
+  `ses_ee5875c96ffeSGS1EegXgs6kDP` = `opencode/space-bunny-free` → replied the token;
+  `ses_ee587332effe0pEv8kNOFGfH3V` = `github-copilot/claude-opus-5.5` → empty text, `finish: error`.
+
+### What was asked for
+- Echo an unguessable token back verbatim. Prompt in the DB: `"Reply with exactly: PROBE-OK-7Q2"`
+  plus a listing of 10 `opencode/*` models marked `listed`. The token cannot be guessed without a
+  real provider response (`/root/model_probe.sh` lines 45-47).
+
+### What landed
+- Assistant replied exactly `PROBE-OK-7Q2`, `finish: stop`, agent `build`, model
+  `opencode/big-pickle` (variant `default`), cost 0, input 5669 / output 10 / cache-read 4352.
+- Outcome row `idle` = `succeeded`. Request 07:45:28.083Z, completed 07:45:32.130Z (~4.0 s wall).
+- `/root/dev-lab-memory/models.json` carries `{"id": "opencode/big-pickle", … "verdict": "usable"}`,
+  committed in `defd727` (auto scan 20261008_075219). No file was written by this session.
+
+### Open threads
+- That `usable` row cannot be attributed to *this* run: models.json mtime is 07:48:27Z, from the
+  later 9/11 sweep, not the 07:45:25Z run this session belongs to.
+- `/tmp/model_probe.log` line `2026-10-08T07:45:32Z probe complete: 1/11 usable` falls inside this
+  session's window, so this probe is likely that run's single usable model — inference, not proof.
+  Which of the other 10 failed, and why, is **not determinable** from this session.
+- Relay fallback to a second provider is still unbuilt: MODEL-400.md records `nvidia/z-ai/glm-5.3`
+  working, but the two-provider fallback is a deliberate non-fix pending a full sweep.
+
+### Do not repeat
+- Do not re-run the token round trip for signal; it is a liveness check and it passed.
+- Do not read a model-list line in a prompt as evidence the model works. `catalog_status: listed`
+  and `verdict: usable` are separate fields precisely because the catalog lies here.
+- Do not re-derive the "1/11 usable" oddity from scratch: MODEL-400.md lines 108-112 already
+  explain it — `opencode run` reads stdin and swallowed the rest of the model list, so only the
+  first model was probed; fixed by feeding the list from a file.
