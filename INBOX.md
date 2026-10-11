@@ -5820,3 +5820,137 @@ Five threads in order: an "automaton handbook" of proot → Android ADB commands
 - Do not re-investigate the 07:45:32Z `1/11 usable` run; that is the stdin/heredoc bug
   already fixed and recorded at `MODEL-400.md` lines 108-112.
 - Title `model-probe` is not substantive work — the only artifact is the one-shot reply.
+## 2026-10-10T23:23:30Z — relayed from DEV LAB initialization (ses_ed8fe959effeHkPDsf0ADSeyUN)
+
+### Context for a fresh context
+- 19 user turns, ran 18:09Z → 23:23Z 2026-10-10, agent `build`, model `opencode/step-5-preview-free` (variant high), `idle_outcome: succeeded`. Read-only DB via `python3 sqlite3 uri mode=ro`.
+- Lab opened with the supervision watchdog **dead**: `devlab_init.sh` printed `loop alive pid=19118`, but that pid was absent from the process table (stale pidfile, mtime 07:56). `loop_watchdog.sh --status` = **1/8 up**.
+- `/root/dev-lab-memory` was 1 commit ahead of `gitlab/master`; remotes `origin` (GitHub) + `gitlab` (GitLab), both private.
+- `hf-mcp-server` was already configured but MEMORY.md:291 recorded it as registered-and-unusable (401, no token in the lab).
+
+### What was asked for
+- "DEV LAB init" → run `/root/devlab_init.sh`, report lab state.
+- Summarise the HF Inference Providers function-calling guide; then "english" (switch output to English from that point).
+- A new HF token was pasted (twice — first paste was malformed); then "mcp. the free tier documents" → pull HF pricing/free-tier docs through the MCP server.
+- "can you look at feantic dev work and also my email on merged bountyhub.dev has a real bug".
+- Security follow-ups: an unrecognised SSH key, a "send your CV" email, YouTube signed into another account; whether "isn't that hacking shit"; find an old Drive backup at "jp.vds".
+- Pasted an email ending in a GitHub notification link; "emails save in dev"; "try iimpliment yours" → act on the findings.
+
+### What landed
+- Watchdog restarted via the documented manual command (`setsid setsid nohup /root/loop_watchdog.sh --daemon`, pid 28647) → **8/8 up** within 15 s (`loop_watchdog.sh --status`).
+- HF token verified `GET /api/whoami-v2` → 200, user `Digivas7`, fine-grained PAT, `canPay=false` `isPro=false`; stored as `HF_TOKEN` in `/root/.profile` (backup `.profile.bak-20261010-hftoken`, outside git).
+- `opencode.jsonc` `hf-mcp-server` rewired: url `https://huggingface.co/mcp` (`?login` dropped), `enabled: true`, header `Bearer {env:HF_TOKEN}`; backup `opencode.jsonc.bak-20261010-hfmcp`; re-parsed as JSONC.
+- MCP verified by curl: `initialize` 200 + `mcp-session-id`, serverInfo v0.4.28, `tools/list` 200 (4 tools), `tools/call` hf_whoami / hf_fs ls / hub_repo_search all 200.
+- Inference Providers **blocked**: `POST /v1/chat/completions` → HTTP 402 "no remaining credits", both plain and `tool_choice=required`. Free tier has zero included credits (verified via MCP `hf_fs cat hf://docs/inference-providers/pricing.md`).
+- New files: `/root/hf_probe.sh`, `/root/dev-lab-memory/wiki/HF-INFERENCE.md`, `/root/bh_mail_probe.py`, `/root/frantic_enlist.sh`, `/root/devspace/reports/FRANTIC-GOODWILL-BUGS.md`. Edited MEMORY.md, DEV-PAPERS.md, API_KEYS_INDEX.md, PLAYBOOK.md (HF block + Frantic block).
+- Commits `4e238ee` and `105b53d` pushed to both mirrors; verified end state `e4795f0` on `origin/master` and `gitlab/master`, tree clean.
+- "feantic" resolved as **`auscaster/frantic-board`** (notice board for gofrantic.com), from the pasted link, not by search. Three verified bugs recorded: private-visibility metadata leak (`GET /v1/bounties/130`, unauthenticated), `/feed.xml` + `/feed.json` ~6 weeks stale vs live `board.feed`, and `funded_usd`/`season_total_usd` not reconciling with the row sums in the same response.
+- GitHub self-audit (read-only): 2FA on, exactly 2 SSH keys (`digivasserver` 2026-07-11, `proxy-localhost-20260901` 2026-09-01), zero GPG keys.
+
+### Open threads
+- `proxy-localhost-20260901` is still unexplained; user was asked to check GitHub → Settings → SSH keys, no answer. `/root/.ssh` does not exist and nothing in the lab references that key name.
+- Frantic enlistment **prepared, not executed**: `/root/frantic_enlist.sh` dry-runs only, needs `FRANTIC_CONTACT` + `--go`. Bug report drafted, never filed with the venue.
+- Gmail IMAP fails `[AUTHENTICATIONFAILED]`; `/root/.secrets` is empty and no `GDRIVE_*` in `/root/.profile`, so the "jp.vds" Drive backup and any inbox search stay unreachable.
+- The "CV email" body was never located: greps for its distinctive strings across `/sdcard/Download`, `/sdcard/Documents`, `/sdcard/Dev Folder`, `/root/devspace` and the memory repo returned nothing.
+- `hf_whoami` still returned `anonymous` in-session while curl authenticated (server process env lacked `HF_TOKEN`; `.profile` edited after it started). Fix is an opencode restart — unconfirmed.
+
+### Do not repeat
+- "feantic" does not exist on GitHub, GitLab, HuggingFace or the web — 404s and zero search hits; it was a transcription of **frantic**. Stop re-searching it. GitLab was INCONCLUSIVE (DNS i/o timeout plus the known empty-body bug).
+- The first token paste used the wrong prefix (`mhf` instead of `hf`) and returns the same 401 as a deliberately bogus token. `GET router.huggingface.co/v1/models` returns 200 **with no token** — it proves nothing about validity.
+- `/root/.config/opencode/opencode.jsonc` needs comment + trailing-comma stripping before `json.loads`; plain `json.load` failing is pre-existing (it is why MASTER_MAP prints `JSONDecodeError`), not damage from this session.
+- `git ls-remote origin/gitlab` fails here (no credential helper) — that is INCONCLUSIVE, not an unpushed commit. Use `git rev-list --left-right --count origin/master...HEAD`.
+- Do not append PLAYBOOK rows via `cat <<"ROW"` inside `bash -c '…'` — backticks break it. Write the rows to a file, then `cat >>` the file.
+- `pgrep -f opencode` matches its own probing shell; the `/proc/<pid>/environ` check must skip `$$` and `$PPID` or it audits itself.
+## 2026-10-11 00:06Z — relayed from Lav dev initialization (ses_ed7f565c4ffek3SPPXLLvST191)
+
+Context for a fresh context
+- Session ran 2026-10-10 22:59–23:58 UTC in `/root` (agent `build`, model `z-ai/glm-5.3`): 2 user turns, 22 assistant rows.
+- Lab was mid-cold-start: `loop_watchdog.sh` itself was dead behind a stale pidfile (pid 28647) with 6 of 8 supervised services down.
+- `/root/storage_map.db` was 172 MB: `mega_files` 2,716,627 rows over 366 distinct scan_ids, oldest ts 2026-09-30T20:26:37+00:00, `journal_mode: delete`.
+
+What was asked for
+- Turn 1: `dev lav init` — run the one-word Dev-Lab-init command.
+- Turn 2, garbled/voice: "tie and rre call data ot compress data". The assistant asked a clarifying question instead of guessing; user chose **Dedup mega_files DB**.
+
+What landed
+- `/root/devlab_init.sh` rc=0 on the first try: memory layer present, mapper loop pid 11995, relay watcher pid 14890, `map_storage: scan done rc=0`, `MASTER_MAP.md` regenerated, mega mapped 7391 entries (scan_id=452), git token *names* present, Nutstore parked.
+- Watchdog relaunched with the runbook command; after one cycle `loop_watchdog.sh --status` reported **8/8 up, supervision gap: none**.
+- Root cause located by read+grep, not guessed: `/root/map_storage.sh:117-120` prunes `scans/disks/files/sessions` only, while `/root/map_mega.py` re-inserted the whole 7,391-entry tree every 30 min. Only reader of history is `master_map_probe.py`, newest scan only → pruning is safe.
+- New `/root/mega_files_compress.py` + `/root/mega_files_compress.sh`. Ran once, rc=0: backup `/root/backups/storage_map.db.bak-20261010-pre-mega-prune`, deleted 2,701,845 rows keeping scan_ids [453, 452], `integrity: ok`, **179.4 MB → 3.4 MB**, rows 2,716,627 → 14,782.
+- Durable fix in `/root/map_mega.py` (backup `/root/map_mega.py.bak-20261010-megafiles`): retention keeps the 2 newest scan_ids after every insert; `py_compile` ok.
+- Verified live, not assumed: the 23:32–23:38 loop cycle exercised the new code — `mega mapped: 7391 entries, scan_id=454`, distinct scan_ids exactly {454, 453}, 452 auto-pruned, 14,782 rows, db 3.9 MB. `/root/MASTER_MAP.md` now reads `mega_files | 14782`.
+- Policy note added to `/root/dev-lab-memory/MEGA.md`; committed `d0b85c9` (auto scan 20261010_233634) and pushed by the loop's own sync `b290571`; `git status` clean.
+
+Open threads
+- The 172 MB pre-prune backup is still in `/root/backups/` — left for the user to move to Mega or delete. Not decided.
+- `mega_files_compress.*` deliberately kept in `/root` as idempotent, re-runnable maintenance tools.
+- `/root/.local/share/opencode/opencode.db` is 231 MB and was **not** touched; compressing chat logs was offered as an option and never chosen.
+- Pre-fix growth was ~22 MB/day; no alert or size check was added to catch a regrowth.
+
+Do not repeat
+- Don't re-derive the prune or re-run it for effect — it ran clean once and is idempotent.
+- Don't look for the fix in `map_storage.sh`: it was left untouched on purpose, retention lives in `map_mega.py` (the only write site).
+- The `MEGA.md` edit is **not** in `b290571` (that commit holds only `MASTER_MAP.md`); it is in `d0b85c9`. Chasing the wrong commit cost two round trips.
+- `sqlite3` CLI is not installed here (`command not found`, rc 127) — use `/root/bin/python3` with `uri mode=ro`, exactly as this relay did.
+- Stale-pidfile watchdog is a known lab failure mode: relaunch with the runbook command rather than trusting `[ -s pidfile ]`.
+## 2026-10-11T00:08Z — relayed from Dev lab initialization (ses_ed8ffc779ffe2QoeG979FAzYoG)
+
+Context for a fresh context
+- Session ran 2026-10-10 18:08:08–18:08:39 UTC (31 s) in `/root`, agent `build`, 2 user turns, 7 `session_message` rows total (2 user, 2 assistant, 2 idle, 1 model-switched).
+- **Zero tool calls were made** — both assistant rows have `"content":[]`, so nothing in the lab was read or probed by this session. Lab state at that moment is not determinable from this session's data; the nearest preceding handoff is the 2026-10-11 00:06Z entry in `dev-lab-memory/INBOX.md`.
+
+What was asked for
+- Both user turns are the identical five words: `DEV LAB init` — the one-word "Dev-Lab-init" command, i.e. run `/root/devlab_init.sh`.
+- No second, different intent was ever stated.
+
+What landed
+- Nothing. Both attempts ended `finish:"error"`, `idle outcome:"failed"`; `tokens_output` 0. No file written, no script run, no commit/tag.
+- Attempt 1 (18:08:08Z), model `opencode/big-pickle`: `provider.quota` **429** `FreeUsageLimitError — "Rate limit exceeded. Please try again later."`
+- Attempt 2 (18:08:12Z, after the auto `model-switched` event), model `opencode-go/longcat-2.5-preview-free`: `provider.auth` **403** `"An active OpenCode Go subscription is required to use Go models."` Note the session-level model column says `opencode-go` while MODEL-400 line 52 lists the same model id under plain `opencode/`.
+- Source: `select type,data from session_message where session_id='ses_ed8ffc779ffe2QoeG979FAzYoG' order by seq` against `/root/.local/share/opencode/opencode.db` (`uri mode=ro`).
+
+Open threads
+- `/root/devlab_init.sh` (2907 bytes, dated Oct 6) has **never actually been executed from this session** — its success path is unverified here. A prior session did run it successfully (INBOX 00:06Z entry), but that is not evidence for this one.
+- Entitlement, not capability, is the blocker: `wiki/MODEL-400.md` line 122 states "Catalog ≠ entitlement", and its verified-usable list (lines 46–57) is the place to pick a replacement model.
+- Whether the 429 free-usage limit has since reset is **unverified** — an empty/killed probe is inconclusive, so re-probe rather than assume.
+- No longcat/big-pickle entitlement resolution was attempted before the session ended.
+
+Do not repeat
+- Do not treat `opencode-go/*` as usable in this lab: 403 "active OpenCode Go subscription required", not a transient error. Retrying the same model just burns a turn.
+- Do not read a 429 on `opencode/*-free` as "the model is broken" — `MODEL-400.md` lines 46–57 probe-verified those ids as usable on 2026-10-08; this is a quota window, and the same file warns quota is shared with the relay loop.
+- Do not re-investigate lab state for this session: it inspected nothing, so there is no finding here to reconcile.
+- `sqlite3` CLI is absent (rc 127); read the DB with `/root/bin/python3` + `uri mode=ro`, as this relay did.
+## 2026-10-11T00:09:56Z — relayed from (untitled) (ses_ed99d3e30ffeoRYWZdFm7xdhVA)
+
+### Context for a fresh context
+- Session opened in `/root` (aarch64 openSUSE Tumbleweed proot on SM-S721B), agent `build`, opencode 2.0.23,
+  project `cd31f2124f23b5c0556ebda23ab6bff6bdc91712`, slug `quick-eagle`, `idle_outcome=failed`.
+- Span 2026-10-10T15:16:08Z → 18:06:58Z (3 idle gaps of ~2h48m). It ran alongside the other relay sources
+  `ses_edb2f85b1ffe9KGcmlWHJaaBIs` and `ses_ed9f76610ffe5ZeSEr8sfCArLv`.
+
+### What was asked for
+- Nothing substantive. All 4 user turns are the bare lab trigger or noise: `"DEV LAB init"` (x3) and `"."`.
+- The intended action is the documented one-word command → `/root/devlab_init.sh` (2907 B, executable).
+
+### What landed
+- **Nothing.** Zero work: `select count(*) from part where session_id=...` returns **0**, every
+  `assistant` row has `"content":[]`, and `session_v2` reports `tokens_input=0`, `tokens_output=0`, `cost=0.0`.
+- No file written, no script changed, no commit, no tag, no tool call of any kind. `/root/devlab_init.sh`
+  was never invoked (mtime still Oct 6 16:27, pre-session).
+
+### Open threads
+- The day-start `devlab_init.sh` this session was meant to trigger **never ran** — still owed, or confirmed
+  already covered by another session.
+- Each of the 4 turns failed on a *different* provider fault; the trigger may still be pending against
+  whatever model is live now. Actual lab state at 18:06:58Z: **not determinable** from this session — it
+  recorded no observation of the lab, only its own errors.
+
+### Do not repeat
+- 4 dead ends, all upstream/credential, none a lab bug: 429 `provider.rate-limit` (gemma free tier, shared
+  pool); 403 `provider.auth` monthly **key limit** reached, `$0.00` of `$0.00` used, resets 2026-11-01;
+  404 `provider.invalid-request` "No endpoints found that support tool use" (routing funnel failed at the
+  Tool Compatibility filter) during auto-compaction on `gryphe/mythomax-l2-13b`; 410 "Model exo-free has
+  been deprecated" on the final `exo-free` (opencode provider).
+- Net: retrying the same trigger on a rate-limited or cap-exhausted free/openrouter model just burns
+  another idle cycle. The Oct monthly key reset (2026-11-01) means the 403 path is *not* a transient.
+- The 403 body echoes a key identifier; treat it as a secret, never copy it into memory docs.
