@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-11T14:43:20+0000 | host=aarch64 openSUSE Tumbleweed | root=109G/224G (48%)
+Updated: 2026-10-11T15:14:19+0000 | host=aarch64 openSUSE Tumbleweed | root=109G/224G (49%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -26,12 +26,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-10-06 16:27:00 |
 | map_mega.py | `/root/map_mega.py` | 2026-10-10 23:32:37 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
-| savepoint.sh | `/root/savepoint.sh` | 2026-10-06 16:27:01 |
+| savepoint.sh | `/root/savepoint.sh` | 2026-10-11 15:07:55 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-10-08 20:53:23 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-08 20:53:23 |
 | master_map.sh | `/root/master_map.sh` | 2026-10-11 11:50:36 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-10-07 23:37:45 |
-| devlab_init.sh | `/root/devlab_init.sh` | 2026-10-06 16:27:00 |
+| devlab_init.sh | `/root/devlab_init.sh` | 2026-10-11 15:07:55 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 22743 |
+| files | 22779 |
 | sessions | 48 |
 | mega_files | 14782 |
 
-- last local scan: 475 @ 2026-10-11T14:42:27+00:00
-- last mega scan: 474 @ 2026-10-11T13:32:14+00:00
+- last local scan: 476 @ 2026-10-11T15:13:49+00:00
+- last mega scan: 475 @ 2026-10-11T14:43:48+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,7 +72,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 1589, pending: n/a uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 1592, pending: n/a uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261010_080849 savepoint-20261011_111019 snap-20260930_203248-clean
 
