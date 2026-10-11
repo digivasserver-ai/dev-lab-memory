@@ -6213,3 +6213,29 @@ Do not repeat
 - Do not treat this as a session failure worth retrying on exo-free: the recorded answer is a provider
   quota refusal, so retrying the same model reproduces the 429 rather than clearing it.
 - Do not treat the sibling big-pickle successes as covering exo-free — they are a different provider slot.
+## 2026-10-08 07:46Z — relayed from model-probe (ses_ee586215effeIPkjP1r3dZKS44)
+
+**Context for a fresh context**
+- One turn, 19 s wall clock (07:45:57Z → 07:46:16Z, `session_v2.time_created/time_updated`). Not standalone work — one probe cell of the 11-model `opencode` sweep driven by `/root/model_probe.sh` (mtime 2026-10-08 07:45). Owner doc: `dev-lab-memory/wiki/MODEL-400.md`.
+- At the time 11 `opencode/*` models existed and all were merely `listed` (`/tmp/model_probe.log`, 07:45:25Z `provider filter: opencode -> 11 model(s)`).
+
+**What was asked for**
+- Prompt verbatim: `Reply with exactly: PROBE-OK-7Q2`, issued by `probe_one()` (`/root/model_probe.sh:47,95-96`) as `opencode run --standalone --auto --model opencode/big-pickle --title model-probe`.
+- Intent: prove by a real call — not from the catalog — that `opencode/big-pickle` answers in this lab (catalog ≠ entitlement).
+
+**What landed**
+- PASS. Assistant row `msg_11a79e351001p842rOIUTfd0rv` returned exactly `PROBE-OK-7Q2`, `finish=stop`, cost 0, 9773 in / 10 out / 36 reasoning / 256 cache read; `session_message` type=`idle` outcome `succeeded`.
+- That answer is row 1 of `/root/dev-lab-memory/models.json` (`probed_at 2026-10-08T07:45:55Z`, 11 rows): `opencode/big-pickle -> usable`, and it is the `usable` line in `MODEL-400.md` §"What was verified to work (2026-10-08)".
+- Run total: `probe complete: 9/11 usable` (07:48:27Z). Both failures are rate limits recorded in models.json (`exo-free`, `ling-3.0-flash-fin-free`), not config bugs.
+- No files written by this session; models.json commit/tag state not determinable from the DB (git not consulted).
+
+**Open threads**
+- `/tmp/model_probe.log` ends at `2026-10-08T07:48:54Z probing 135 model(s)` with no completion line, and models.json still holds the 11-row 07:45:55 run — the full sweep never landed. Why (killed vs still running) is not determinable from the log.
+- The probe prompt is still not just the probe: this session's user turn contains the prompt **plus all 11 discovered `…\tlisted` lines**, although `model_probe.sh:212-221` claims a file redirection makes the list unreadable by the child (`probe_one` passes no stdin redirect, so the child inherits the loop's fd). Verdict is unaffected; the mechanism is unverified and `MODEL-400.md` does not record the residue.
+- Otherwise nothing open — single probe cell, no follow-on work.
+
+**Do not repeat**
+- Don't re-probe `opencode/big-pickle`; it answered. One cell cost 19 s of the quota the relay loop shares (`model_probe.sh --providers opencode` = 11 models ≈ 2.5 min).
+- Sibling `ses_ee587332effe0pEv8kNOFGfH3V` (claude-opus-5.5 / github-copilot, 07:44:48Z) already failed as the deliberate negative test of `--check`: HTTP 400, "Personal Access Tokens are not supported for this endpoint", `idle=failed`. That is no Copilot auth, not a provider outage — don't re-investigate.
+- Sibling `ses_ee5869608ffe27VubzC5uDkjUC` (07:44:52Z) is the pre-fix run whose user turn lists only 10 models (big-pickle already consumed) — the documented heredoc/stdin bug, fixed and recorded in `MODEL-400.md`. Don't redo the diagnosis.
+- Don't fall back to "assume the configured model works" when discovery fails; that assumption hid DEFECT-23 (`model_probe.sh:75-76`).
