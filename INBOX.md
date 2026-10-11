@@ -6779,3 +6779,124 @@ Do not repeat
   HTTP 400, github-copilot / claude-haiku-5.5 — endpoint rejects personal access tokens for
   that path. Do not "fix" this by adding a token; that path is a known dead end.
 - Nothing was falsified or corrected here, so no other dead ends to record.
+
+## 2026-10-11T01:48Z — relayed from p (ses_ee5974f5affeuYTA8lAJc1zgYr)
+
+### Context for a fresh context
+- A single-shot model-probe child, not a work session: 1 user turn, 0 tool calls, cost `0.0`
+  (`session_v2`: dir `/root`, model `opencode/space-bunny-free`, agent `build`, 2026-10-08T07:27:11Z, ended 07:27:13Z).
+- Ran inside a ~3-minute burst of sibling probes on 2026-10-08 07:26–07:29Z, all with the identical
+  prompt `"reply with exactly: PONG"`: `probe model`, `probe opencode/space-bunny-free`, `probe opencode/exo-free`,
+  `p` on `ling-3.1-flash-free`, and `cfgdefault`. Read via
+  `select type,seq,data from session_message where session_id=… order by seq`.
+- The lab had already classified these models in `/root/dev-lab-memory/wiki/MODEL-400.md` (58 lines);
+  this session is one more confirmation data point for line 47, not new ground.
+
+### What was asked for
+- Emit exactly `PONG` and nothing else — a liveness/entitlement probe, not a task. No lab state touched.
+
+### What landed
+- Nothing written to disk. The only assistant content is the text `PONG`, `finish: stop`, and the trailing
+  `idle` row has `outcome: succeeded` (i.e. it answered).
+- Token accounting for this call: input 1, output 4, reasoning 0, cache read 10002, cache write 0.
+- Verified in the same burst: `probe opencode/space-bunny-free` also answered PONG (succeeded);
+  `probe opencode/exo-free` failed `provider.quota` 429 `FreeUsageLimitError`; `probe model` and `cfgdefault`
+  (no explicit `--model`) both failed `provider.invalid-request` HTTP 400, body
+  `checking third-party user token: bad request: Personal Access Tokens are n…` — i.e. a bare run without an
+  explicit model fell through to a non-working provider.
+
+### Open threads
+- The launching command/script is **not determinable** — no launcher row exists in the DB and nothing on disk
+  greps for `PONG`. Note `/root/model_probe.sh` lines 91–96 use a *different* prompt
+  (`PROBE-OK-7Q2`) and force `--title "model-probe"`, so these `PONG`/short-title sessions were not
+  produced by that script.
+- The truncated 400 body in `probe model` / `cfgdefault` was not chased further; the full text is not recorded.
+
+### Do not repeat
+- Do not treat `opencode run` without an explicit `--model` as safe here: two of the burst's own probes
+  (`probe model`, `cfgdefault`) died 400 on a third-party PAT check. `MODEL-400.md` line 76 already records the
+  fix (`"model"`/`"small_model"` in `/root/.config/opencode/opencode.jsonc`, read via `HOME` not `XDG_CONFIG_HOME`).
+- Do not re-probe `opencode/exo-free` expecting success — 429 rate limit is the recorded outcome
+  (`MODEL-400.md` line 14). Re-probing burns shared quota for a known answer.
+- This session produced no evidence about model *capability*: a 4-token `PONG` is an entitlement check only,
+  not a quality comparison (see the "no difference found" caveat at `MODEL-400.md` line ~61).
+## 2026-10-11T01:56Z — relayed from probe opencode/exo-free (ses_ee597b768ffelaH4UdiBL8D3KQ)
+
+### Context for a fresh context
+- A single-shot model-probe child, not a work session: 1 user turn, 0 tool calls, `cost 0.0`, all
+  token counters 0 (`session_v2`: dir `/root`, model `opencode/exo-free`, agent `build`, opencode
+  2.0.22, 2026-10-08T07:26:44Z, idle 07:26:46Z, `idle_outcome: failed`).
+- One of a ~4-minute burst of sibling `PONG` probes on 2026-10-08 07:26–07:29Z, all with the identical
+  prompt. Read via `select type,data from session_message where session_id=… order by rowid` on
+  `/root/.local/share/opencode/opencode.db` (mode=ro, python3 sqlite3).
+
+### What was asked for
+- Emit exactly `PONG` and nothing else — an entitlement/liveness probe, not a task. No lab state
+  was touched; the user turn carried `files: []`.
+
+### What landed
+- Nothing written to disk. The single assistant row has `content: []`, `finish: "error"`,
+  `error.type: provider.quota`, `status: 429`, body `FreeUsageLimitError` / "Rate limit exceeded.
+  Please try again later." Trailing `idle` row: `outcome: failed`.
+- Matches `MODEL-400.md` line 14 and PLAYBOOK.md DEFECT-18/20 (relay livelock on this exact rate
+  limit; Oct 7 loop header read `build · exo-free -> rate limited`).
+- Sibling burst re-verified live: `probe opencode/space-bunny-free` and `p` answered `PONG`;
+  `probe model` and `cfgdefault` (no explicit `--model`) failed 400 `provider.invalid-request`
+  on a third-party PAT check.
+
+### Open threads
+- The launching command/script is **not determinable** — no launcher row in the DB and nothing on
+  disk greps for `PONG`. `/root/model_probe.sh` uses a different prompt (`PROBE-OK-7Q2`) and forces
+  `--title "model-probe"` (MODEL-400.md ~line 28), so these sessions were not produced by it.
+- Whether the 429 is a hard free-tier cap or a transient window is **not determinable** here:
+  one sample, no retry history.
+
+### Do not repeat
+- Do not re-probe `opencode/exo-free` expecting success — 429 quota is the recorded outcome
+  (MODEL-400.md line 14; PLAYBOOK.md DEFECT-18/20). Re-probing burns shared quota for a known answer.
+- Do not treat a bare `opencode run` (no `--model`) as safe here: `probe model` and `cfgdefault` in
+  the same burst died 400 on a PAT check. Fix already recorded at MODEL-400.md line 72 (`"model"` /
+  `"small_model"` in `/root/.config/opencode/opencode.jsonc`, read via `HOME`, not `XDG_CONFIG_HOME`).
+- `/root/relay_watch.sh` line 67 pins `RELAY_MODEL=opencode/space-bunny-free`; do not "helpfully"
+  drop that pin — DEFECT-18/20 exist precisely because an unpinned loop inherited a bad default.
+- This session says nothing about model capability — a PONG is an entitlement check only, not a
+  quality comparison (see the "no difference found" caveat at MODEL-400.md ~line 58).
+## 2026-10-11T02:06Z — relayed from probe opencode/space-bunny-free (ses_ee597c942ffe0c1PEwLUsis5ce)
+
+### Context for a fresh context
+- Single-shot model-probe child on the aarch64 Tumbleweed proot (SM-S721B, Android 16), directory `/root`,
+  opencode 2.0.22, agent `build`, model `opencode/space-bunny-free`. Created 2026-10-08T07:26:40Z, idle 07:26:42Z
+  — a 2.8 s turn. Read from `/root/.local/share/opencode/opencode.db` (`session_v2` / `session_message`, mode=ro).
+- Member of a ~5-minute hand-run probe burst 2026-10-08 07:26–07:31Z (`probe model`, `probe opencode/exo-free`,
+  two `p`, `cfgdefault`, three `bare-*-test`) that produced `dev-lab-memory/wiki/MODEL-400.md`.
+
+### What was asked for
+- `reply with exactly: PONG` (1 user turn, `files: []`). An entitlement/liveness check for the relay's default
+  model — not a task. No lab state was touched.
+
+### What landed
+- `PONG`, nothing else. Assistant row: `finish: "stop"`, `rawFinish: "stop"`, no `error` field; trailing `idle`
+  row `outcome: succeeded`. `cost 0.0`, tokens in 8598 / out 4 / reasoning 0, cache read 1405, write 0.
+- Zero tool calls: the `part` table has 0 rows for this session, so there is nothing to replay. No file written.
+- Confirms the recorded relay default: `wiki/MODEL-400.md` line 47 (`opencode/space-bunny-free  usable
+  (relay default)`) and line 76 (`with key → build · space-bunny-free, answered PONG`) — this session IS that
+  line-76 evidence. Pin held at `/root/relay_watch.sh` line 67 (`RELAY_MODEL="${RELAY_MODEL:-opencode/space-bunny-free}"`).
+
+### Open threads
+- The exact launching command is **not determinable** — no launcher row in the DB. `/root/model_probe.sh` uses a
+  different prompt (`PROBE-OK-7Q2`) and forces `--title "model-probe"` (MODEL-400.md ~line 88), so this was
+  typed by hand, not produced by that script.
+- Says nothing about model capability or quota headroom: one 4-output-token call. Quota state after this probe is
+  **not determinable** here.
+
+### Do not repeat
+- Do not re-run this probe to "confirm" the relay model — MODEL-400.md line 47 and line 76 already record it,
+  and each call burns quota shared with the relay loop.
+- Do not drop the `RELAY_MODEL` pin in `relay_watch.sh` line 67. The sibling `probe model` (ses_ee597ec9…) and
+  `cfgdefault` (ses_ee594eb23…) in the same burst failed 400 `provider.invalid-request` on a third-party PAT check
+  because no model was pinned; the `model`/`small_model` keys in `/root/.config/opencode/opencode.jsonc` are the
+  fallback (read via `HOME`, not `XDG_CONFIG_HOME`). PLAYBOOK DEFECT-18/20.
+- Do not treat a bare `opencode run` (no `--model`) as equivalent: the three `bare-*-test` sessions at 07:30–07:31
+  succeeded only because HOME already held that config key.
+- This session says nothing about capability — a PONG is an entitlement check. The capability cross-check is
+  MODEL-400.md lines 59–63, recorded as *no difference found*, not *equal*.
