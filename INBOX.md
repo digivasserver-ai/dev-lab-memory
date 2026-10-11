@@ -6580,3 +6580,45 @@ Do not repeat
 - `/tmp/relay_agent/ses_ee58fb822ffeIfk5xCLz5LYx0e.log` is keyed by target id, so it holds this relay's transcript, not the probe's provenance.
 - `authprobe` / `cmp` / `arith` / `toolprobe` / `model-probe` are auto-generated probe labels, not work items; do not promote into MEMORY.md / PLAYBOOK.md.
 - No dead ends or corrections inside the session — correct on the first and only turn.
+
+## 2026-10-11T01:39:30Z — relayed from authprobe (ses_ee5923bd2ffeDOCkMVz4AAlNtv)
+
+### Context for a fresh context
+- Single-shot connectivity probe, not a work session. Part of a tight `authprobe` cluster at
+  2026-10-08T07:32–07:37Z, interleaved with `relay` and `cfgdefault`/`bare-default-test` rows
+  in `session_v2`.
+- That cluster is the model-entitlement work in `/root/dev-lab-memory/wiki/MODEL-400.md`
+  (lines 40-57) and PLAYBOOK.md:505 (the `opencode.jsonc` model/`small_model` fix, whose A/B
+  used a bare `opencode run` answered `PONG`).
+- Verified: `session_v2` title `authprobe`; `session_message` = 1 user, 1 assistant
+  (`finish: stop`), 1 idle (`outcome: succeeded`).
+
+### What was asked for
+- User text, verbatim: `"reply with exactly: PONG"` — one turn, no files, no attachments.
+- Intent: prove the selected model answers a real call (catalog listing != entitlement).
+
+### What landed
+- Assistant replied exactly `PONG`, `finish: stop`, agent `build`, model
+  `opencode/muse-spark-1.3-contributor-free` (variant `default`).
+- From `session_message.time_created`: request 2026-10-08T07:32:44.856Z, completed
+  07:32:51.848Z (~7.0 s). Tokens `input 8896 / output 12 / reasoning 7 / cache read 2417`,
+  `cost 0`.
+- No files, scripts, commits or tags. `select count(*) from part where message_id in (...)`
+  = 0: the message carried no tool calls, so nothing under `/root` was touched.
+
+### Open threads
+- The spawning script is not determinable: `grep -rIl authprobe /root --include=*.sh
+  --include=*.py --include=*.md` hits nothing outside `relay_out`, and
+  `/root/model_probe.sh` line 96 titles children `model-probe` with a different prompt.
+- Other cluster members not read here. Observed while orienting: `opencode/space-bunny-free`,
+  `ling-3.1-flash-free`, `fledge-alpha-free`, `nvidia/z-ai/glm-5.3` succeeded;
+  `gitlab/duo-chat-opus-5-5` and `github-copilot/claude-opus-5.5` failed. Full sweep: not
+  determinable from this session alone.
+
+### Do not repeat
+- Do not re-run PONG for this model — already listed usable, MODEL-400.md line 49.
+- Do not read the failed siblings as a new outage: `github-copilot/*` is already RECORDED
+  dead ("no Copilot auth in this lab", MODEL-400.md line 12).
+- Do not infer entitlement from a catalog listing; that is what this probe class tests
+  (MODEL-400.md lines 5, 35-38).
+- Title `authprobe` is an auto-generated label; the only artifact is the `PONG` reply.
