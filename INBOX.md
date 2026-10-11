@@ -6522,3 +6522,32 @@ Do not repeat
 - Do not read `tokens_* 0` as evidence the request never left the client — the 400 came back from the provider, so it was sent.
 - `authprobe` / `cmp` / `arith` / `toolprobe` / `model-probe` are auto-generated probe labels, not work items; do not promote this row into MEMORY.md / PLAYBOOK.md.
 - No dead ends or corrections inside the session itself — it failed on the first and only turn.
+## 2026-10-08T07:35:36Z — relayed from authprobe (ses_ee58f9a97ffeDisyMef4U1oaFk)
+
+### Context for a fresh context
+- Not a work session: one-shot liveness/auth probe in `/root` (slug `stellar-wolf`, opencode `2.0.22`, `parent_id`/`workspace_id` NULL). Nothing in the memory layer was read or written, no lab script ran, no repo touched.
+- `session_v2`: created 07:35:36.444Z, updated 07:35:37.522Z, `time_idle` 07:37:10.512Z, `idle_outcome=failed`, model `gitlab/duo-chat-opus-5-5` (variant `default`).
+- Part of the 07:32–07:38Z 2026-10-08 probe cluster: 8 `authprobe` rows in `session_v2`, 6 succeeded (4× `opencode/*`, 2× `nvidia/*`), 2 failed — this row and `github-copilot/claude-opus-5.5`.
+- Verified read of `session_message`: exactly 4 rows (user, assistant, system catalog notice, idle); legacy `message`/`part`/`session_pending`/`session_inbox`/`todo` and `event` all count 0 for this id.
+
+### What was asked for
+- One user turn, verbatim: `"reply with exactly: PONG"`, `files: []`. Intent: confirm the selected provider answers at all.
+
+### What landed
+- Nothing landed, no tokens produced. Assistant row: `content: []`, `finish: error`, agent `build`; 07:37:10.062Z → 07:37:10.505Z (~0.44 s).
+- Recorded failure, verbatim: `error.type=provider.unknown`, message `Access denied to GitLab AI features (https://gitlab.com)`, original error `403 Forbidden`.
+- All `session_v2` counters zero (`cost` 0.0, every `tokens_*` 0, `resume_attempts` 0) — zeroed because nothing was billed. No files, scripts, commits or tags.
+
+### Open threads
+- Outcome is already in the lab: `dev-lab-memory/wiki/MODEL-400.md:13` lists 12 × `gitlab/duo-chat-*` as `Access denied to GitLab AI features`. This row adds no new fact.
+- This id is already named in `dev-lab-memory/INBOX.md:1563` and `:6517` as a comparison row in other entries' "Open threads"; it has no entry of its own anywhere.
+- Who spawned the 07:32–07:38Z cluster is **not determinable**: `/tmp/model_probe.log` starts 07:45:05Z, ~10 min after this row, and logs `provider filter: opencode,nvidia`.
+- Whether GitLab Duo is or could be entitled for this account is not determinable from session data; treat it as config/entitlement state, never as a transient outage.
+
+### Do not repeat
+- Do not re-run this probe or re-test `gitlab/duo-chat-*` — `MODEL-400.md:8-21`: catalog ≠ entitlement.
+- Do not re-report the 403 as a provider outage; it is an access rejection.
+- Do not read `tokens_* 0` as "the request never left the client" — the 403 came back from the provider.
+- Do not treat `/tmp/relay_agent/<target-id>.log` as this session's provenance: it is keyed by target id, so it holds the relaying transcript.
+- `authprobe` / `cmp` / `arith` / `toolprobe` are auto-generated probe labels, not work items; do not promote into MEMORY.md / PLAYBOOK.md.
+- No dead ends or corrections inside the session — it failed on its first and only turn.
