@@ -6551,3 +6551,32 @@ Do not repeat
 - Do not treat `/tmp/relay_agent/<target-id>.log` as this session's provenance: it is keyed by target id, so it holds the relaying transcript.
 - `authprobe` / `cmp` / `arith` / `toolprobe` are auto-generated probe labels, not work items; do not promote into MEMORY.md / PLAYBOOK.md.
 - No dead ends or corrections inside the session — it failed on its first and only turn.
+
+## 2026-10-11T01:33Z — relayed from authprobe (ses_ee58fb822ffeIfk5xCLz5LYx0e)
+
+### Context for a fresh context
+- Not a work session: one-shot liveness/auth probe in `/root` (slug `mighty-canyon`, opencode `2.0.22`, project `cd31f212`, `parent_id`/`workspace_id`/`fork_session_id`/`share_url` NULL). No memory-layer read or write, no lab script ran, no repo touched.
+- `session_v2`: created 2026-10-08T07:35:28.902Z, updated 07:35:29.935Z, `time_idle` 07:35:34.509Z, `idle_outcome=succeeded`, model `nvidia/z-ai/glm-5.3` (variant `default`).
+- Row 6 of 8 in the 07:32:33–07:37:12Z `authprobe` cluster, all `directory=/root`. Counted by `idle_outcome`: 6 succeeded (4x `opencode/*`, 2x `nvidia/*`), 2 failed (`gitlab/duo-chat-opus-5-5`, `github-copilot/claude-opus-5.5`).
+- Verified read of `session_message`: exactly 3 rows (user, assistant, idle). Legacy `message`/`part`/`session_pending`/`session_inbox`/`todo`/`session_share` all count 0 for this id.
+
+### What was asked for
+- One user turn, verbatim `"reply with exactly: PONG"`, `files: []`, no system part. Intent: confirm the pinned model/provider answers at all. Nothing else was asked.
+
+### What landed
+- Assistant row: content = one reasoning block + text `PONG`; `finish: stop`, `rawFinish: stop`, agent `build`; 07:35:30.140Z to 07:35:34.500Z (~4.4 s), single attempt, no retry or resume (`resume_attempts` 0).
+- Counters: `cost` 0.0, `tokens_input` 9784, `tokens_output` 0, `tokens_reasoning` 37, `tokens_cache_read`/`_write` 0, all `summary_*` NULL. No files, scripts, commits or tags.
+- Row is a live confirmation of two existing lab claims: `dev-lab-memory/wiki/MODEL-400.md:56` lists `nvidia/z-ai/glm-5.3` usable (different vendor), and `MODEL-400.md:116` makes the two-provider-resilience point. Adds no new fact about the model itself.
+
+### Open threads
+- This id has no INBOX.md entry of its own; it is cited only as a comparison row at `dev-lab-memory/INBOX.md:1562` and `:6517`. This file is the missing entry.
+- `tokens_output` reads 0 although a text part exists — the counter under-reports; do not read 0 as "no answer".
+- `idle_outcome` is a last-outcome field, not a first-outcome one: sibling `ses_ee59203b8ffe3RB6iEJWc2MmqF` (`nvidia/deepseek-v4.1-flash`) also shows `succeeded`, but its assistant row at 09:46:29Z is a later resumed retry after an original `finish: error` — so "6 of 8 succeeded" counts retries, not first attempts.
+- Not determinable: what spawned the cluster. `/tmp/model_probe.log` starts 07:45:05Z, ~10 min after the last row, and `/root/dev-lab-memory/models.json` (`probed_at` 07:45:55Z, 11 rows) holds no nvidia entry, so neither is its source.
+
+### Do not repeat
+- Do not re-probe `nvidia/z-ai/glm-5.3` for liveness — already twice confirmed live (`MODEL-400.md:56` plus this row).
+- Do not read the sibling `gitlab`/`github-copilot` failures as an nvidia or provider outage: an nvidia row answered 8 seconds before the failed gitlab one (`INBOX.md:6517`).
+- `/tmp/relay_agent/ses_ee58fb822ffeIfk5xCLz5LYx0e.log` is keyed by target id, so it holds this relay's transcript, not the probe's provenance.
+- `authprobe` / `cmp` / `arith` / `toolprobe` / `model-probe` are auto-generated probe labels, not work items; do not promote into MEMORY.md / PLAYBOOK.md.
+- No dead ends or corrections inside the session — correct on the first and only turn.
