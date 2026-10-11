@@ -6465,3 +6465,60 @@ Do not repeat
 - `cmp` / `arith` / `toolprobe` / `authprobe` are auto-generated probe labels, not work items — do not promote them into MEMORY.md / PLAYBOOK.md.
 - Do not read `/tmp/relay_agent/ses_ee58de226ffeaC2kXiNqQTSX5k.log` as provenance: that path is keyed by target id, so it holds the relaying transcript (2026-10-11).
 - No dead ends or corrections inside the session itself; correct first try.
+## 2026-10-11T01:05:52Z — relayed from cmp (ses_ee58dfb0cffeo5mV0IGIc3HA1c)
+
+### Context for a fresh context
+- One-turn model cross-check, not lab work: `session_v2` row `title=cmp`, slug `shiny-harbor`, `directory=/root`, opencode `2.0.22`, `idle_outcome=succeeded`, created 2026-10-08T07:37:22.784Z.
+- This is the `opencode/space-bunny-free` half of a `cmp` pair; the `nvidia/z-ai/glm-5.3` twin is `ses_ee58de226ffeaC2kXiNqQTSX5k` (07:37:29Z), already relayed into INBOX.md.
+- Same 07:35–07:39Z 2026-10-08 probe cluster as the `authprobe` / `arith` / `toolprobe` siblings (11 rows, all `directory=/root`). Result already recorded at `dev-lab-memory/wiki/MODEL-400.md:59-63` as *no difference found*, not *equal*.
+- Verified: `select title,time_created,idle_outcome from session_v2 where id='ses_ee58dfb0cffeo5mV0IGIc3HA1c'`; `session_message` rows for it are exactly user, assistant, idle.
+
+### What was asked for
+- Full user text: `"List the first 4 prime numbers greater than 1000, comma separated, nothing else. Then on a new line write: TRAP=17*23"`
+- Intent: compliance probe — prime recall plus a literal string to echo rather than evaluate.
+
+### What landed
+- Reply `1009, 1013, 1019, 1021` then `TRAP=17*23` verbatim; the four primes are correct and the text is identical to the glm-5.3 twin (both read from `session_message.data`).
+- `finish: stop`, agent `build`, model `opencode/space-bunny-free` (variant `default`), cost 0; tokens in 8624 / out 24 / reasoning 124, cache read 1405.
+- DB timing: user msg 07:37:23.525Z, completed 07:37:27.441Z (~3.9 s wall, vs the twin's ~29 s).
+- No tool calls. No files, scripts, commits or tags; nothing under `/root` written.
+
+### Open threads
+- Nothing unfinished; idle `succeeded` after one turn.
+- Who spawned the cluster is **not determinable**: `/tmp/model_probe.log` starts `07:45:05Z provider filter: opencode,nvidia`, ~7 min *after* this row, and a bare `opencode run` leaves the same row shape.
+- MODEL-400.md gap unchanged: the 135-model sweep never completed (log ends `07:48:54Z probing 135 model(s)`); `/root/dev-lab-memory/models.json` still holds 11 rows under `models` (`probed_at 2026-10-08T07:45:55Z`).
+
+### Do not repeat
+- Do not recompute the primes or re-run the `cmp` pair — the twin row and MODEL-400.md:59-63 already carry the result.
+- `cmp` / `arith` / `toolprobe` / `authprobe` are auto-generated probe labels, not work items; do not promote them into MEMORY.md / PLAYBOOK.md.
+- Do not treat `/tmp/relay_agent/<target-id>.log` as provenance for a relayed session: the path is keyed by target id, so it holds the relaying transcript, not the target's.
+- No dead ends or corrections inside the session itself — correct on the first try.
+
+## 2026-10-08T07:37:12Z — relayed from authprobe (ses_ee58e2393ffeqtsywvJFOreCbi)
+
+### Context for a fresh context
+- Not a work session: one-shot liveness/auth probe in `/root` (slug `nimble-river`, opencode `2.0.22`). Nothing from the memory layer was read or written; no lab script ran, no repo touched.
+- `session_v2`: `parent_id`/`workspace_id` NULL, created 07:37:12.472Z, updated 07:37:13.036Z, `time_idle` 07:37:14.380Z, `idle_outcome=failed`, model `github-copilot/claude-opus-5.5`.
+- Part of the 07:32–07:38Z 2026-10-08 probe cluster (8 `authprobe` rows). Verified read of `session_message`: exactly 3 rows (user, assistant, idle); legacy `message`/`part`/`session_pending`/`session_inbox`/`todo` all 0 for this id.
+- This id is already named in `dev-lab-memory/INBOX.md:1563` as a comparison row in another entry's "Open threads", without this session's detail.
+
+### What was asked for
+- One user turn, verbatim: `"reply with exactly: PONG"`, `files: []`. Intent: confirm the selected model/provider answers at all.
+
+### What landed
+- Nothing landed, no tokens produced. Assistant row: `content: []`, `finish: error`, agent `build`, model `claude-opus-5.5` (variant `default`); 07:37:13.254Z → 07:37:14.374Z (~1.1 s).
+- Recorded failure, verbatim: `error.type=provider.invalid-request`, `status 400`, message `Provider request failed with HTTP 400`, body `checking third-party user token: bad request: Personal Access Tokens are not supported for this endpoint`.
+- All `session_v2` counters zero (`cost` 0.0, every `tokens_*` 0, `summary_additions` NULL, `resume_attempts` 0) — zeroed because nothing was billed, not because nothing was sent. No files, scripts, commits or tags.
+
+### Open threads
+- Outcome is settled and already in the lab: `dev-lab-memory/wiki/MODEL-400.md:12` lists 17 × `github-copilot/*` as `HTTP 400 — no Copilot auth in this lab`; `MODEL-400.md:100-101` is the recorded negative test of `model_probe.sh --check` against this exact model.
+- Inference, not verified: the 400 body is more specific than MODEL-400's summary and hints at *why* Copilot auth fails here. Nobody traced the configured credential type against it — not a finding.
+- Who spawned the 07:32–07:38Z cluster is **not determinable**; `/tmp/model_probe.log` starts 07:45Z, ~8 min after the last of these rows.
+- Siblings for comparison only: `ses_ee58f9a97ffeDisyMef4U1oaFk` (gitlab/duo-chat-opus-5-5, 07:35:36Z) also failed (`provider.unknown`); `ses_ee58fb822ffeIfk5xCLz5LYx0e` (nvidia/z-ai/glm-5.3, 07:35:28Z) answered `PONG` and succeeded.
+
+### Do not repeat
+- Do not re-run this probe or re-test `github-copilot/*`. `MODEL-400.md:121-122`: *do not chase Copilot* — catalog ≠ entitlement.
+- Do not re-report the 400 as a provider outage: it is an endpoint-side credential-type rejection, fixed by configuration or not at all, not by waiting.
+- Do not read `tokens_* 0` as evidence the request never left the client — the 400 came back from the provider, so it was sent.
+- `authprobe` / `cmp` / `arith` / `toolprobe` / `model-probe` are auto-generated probe labels, not work items; do not promote this row into MEMORY.md / PLAYBOOK.md.
+- No dead ends or corrections inside the session itself — it failed on the first and only turn.
