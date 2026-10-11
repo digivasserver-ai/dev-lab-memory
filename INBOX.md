@@ -5954,3 +5954,98 @@ Do not repeat
 - Net: retrying the same trigger on a rate-limited or cap-exhausted free/openrouter model just burns
   another idle cycle. The Oct monthly key reset (2026-11-01) means the 403 path is *not* a transient.
 - The 403 body echoes a key identifier; treat it as a secret, never copy it into memory docs.
+## 2026-10-11T00:11Z — relayed from DevLab 初始化 (ses_edb2f85b1ffe9KGcmlWHJaaBIs)
+
+### Context for a fresh context
+- Lab was mid-flight, not down: `/root/loop_watchdog.sh --status` showed 4/8 up, and the watchdog's own pidfile was stale (pid 12785 dead, ~23 h). Nothing supervises it.
+- Two other things compete for the phone: a Termux window and a second opencode session (webhook-runner work). Taps landed on the wrong window more than once.
+- `relay_quarantine.tsv` held 8 rows, all already expired, so they were not actually blocking anything.
+
+### What was asked for
+- Turns 1–4: `devlab init`, `mem sync`, `close all`, "save the contributed database to lab" — routine lab bring-up and save.
+- Turn 5 onward (the bulk): make BT mouse + keyboard drive **Call of Duty Mobile** end-to-end, without a ban. Anti-cheat risk was the user's own first concern.
+
+### What landed
+- `/root/devlab_init.sh`: mapper loop (pid 19118) and relay_watch (pid 21669) started — both were down; scan_id 434; `MASTER_MAP.md` regenerated; 8/8 up after the watchdog was restarted by hand.
+- **DEFECT-26 added to `PLAYBOOK.md`** (OPEN): `master_map_probe.py:223` strips `//` comments but not trailing commas; `memory_sync.sh:56-57` does both. `opencode.jsonc` has exactly one trailing comma (line 214). Reproduced with a standalone parser — probe path throws `JSONDecodeError`, memory_sync path reports `instructions: 5 references: 32 missing: 0`. Two readers of one file disagreed and neither flagged it.
+- `/root/savepoint.sh` first aborted on the evidence gate (`sessions/terminal_144_20261004_183532.md.tmp.20227`) — transient; the file was gone and DEFECT-26 was already in the committed tree (`git show ed32b84:PLAYBOOK.md | grep -c DEFECT-26` = 1). Tag `savepoint-20261010_080849` went out before the branch and briefly dangled; both mirrors converged at `e32d9b4`.
+- Relay quarantine cleared (8 rows), backup `/root/relay_quarantine.tsv.bak-20261010-quarclear`. Their cause: relay ran `opencode run` without `--model`, inherited `claude-haiku-5.5`, HTTP 400. `RELAY_MODEL` is now `opencode/space-bunny-free`.
+- **Key unlock**: `/dev/uinput` is `crw-rw---- uhid:uhid`, and shell is in group `3011(uhid)` — uid 2000 can open it RDWR. No root needed. Root itself is **not** active (`su: inaccessible`); Shizuku runs as `shell`.
+- Built `/root/dev-lab-memory/wiki/cod/vgp-virtual-gamepad.c` (git-tracked): BT keyboard `event10` + mouse `event9` → uinput `/dev/input/event11`. Android reports `Sources: KEYBOARD | GAMEPAD | JOYSTICK`, name `Xbox Wireless Controller` vid `045e` pid `02ea`.
+- **WASD proven end to end** from real captures: raw keyboard `KEY_W` ×2 → bridge `ABS_Y` ×2; mouse → `ABS_RX` ×86 / `ABS_RY` ×77. Build with Termux clang, not glibc: `/data/data/com.termux/files/usr/bin/clang`.
+- Saved `/root/dev-lab-memory/wiki/cod/gameloop-keymap-COD-mobile.xml` (official Gameloop keymap, coordinates converted to 2340×1080) and `vgp-test-inject.c`. All three files are tracked in git.
+- Installed Octopus 7.2.8 (`com.chaozhuo.gameassistant`, developer cert CN=Xie ZhenYu, V2 intact) and KeySync 1.41-beta (`com.devoid.keysync`, sha256 matches the maintainer's published digest, arm64-v8a, targetSdk 35).
+
+### Open threads
+- Session ended on `provider.quota` 429 with COD's headset-icon panel screenshotted but never interpreted. That screenshot is the immediate next step.
+- **Nothing is proven working inside an actual COD match.** Every check so far is "the pieces exist and are connected".
+- `vgp` dies when the adb session ends (alive ~12:57, absent at 16:56; binary survived, process didn't). No diagnosis, no supervisor, no autostart.
+- COD Settings → CONTROLS contains only the touch layout editor. No controller section found — likely because COD gates it on a paired controller.
+- Unverified risk: `vgp` is a HID device with `bluetoothAddress=<not set>`. If COD's "Connect Controller" routes through the Bluetooth manager it will never see this pad.
+- The corrected Xbox mapping (RT = fire via `ABS_RZ`, LT = ADS; `BTN_SOUTH` freed from fire) was written and rebuilt but never re-tested.
+- KeySync was abandoned mid-configuration and is still installed alongside `vgp`. Turn 3's "close all" was never resolved — init restarted services.
+
+### Do not repeat
+- **Octopus 7.2.8 declares no Shizuku permission.** `pm grant` was a silent no-op. Its injection is a proprietary `StubService`, not accessibility.
+- **Do not use OpenMapper** (`kinou-p/android-open-mapper` v1.2.3): gamepad-only, no mouse, and it ships RAA keep-alive / vertical anti-recoil — an outright anti-cheat ban risk.
+- **Two routes are dead ends.** APK-patch: COD is Unity + IL2CPP, input handling lives in `libil2cpp.so`, re-signing forces an uninstall (user already fell back). Keyboard: COD Mobile has *no* keyboard support — not "blocked", never implemented; Activision's help centre and scrcpy issue #841 (rom1v) agree. Only gamepads work, which is why the virtual pad is the right target.
+- APKPure and APKMirror both return 403 to lab `curl`. Don't spoof a user-agent; GitHub releases + published SHA-256 is the better provenance path anyway.
+- A capture from a dead bridge is a **missing** result, not a negative one. This was misread once (`kb.txt` = 0 lines read as "no keys pressed" when the bridge had already died).
+- Shell can *read* input devices but SELinux `input_device` blocks *writing* them — so `inject` cannot self-test; it needs a real finger on the key.
+- `grep -iE 'cod'` over the app list matches "keyboard", "amazon", "second". Use the precise package pattern.
+- An earlier INBOX claim that `JSONDecodeError` meant a broken opencode config is **wrong** and was retracted — the config is fine, `master_map.sh`'s reader is the defect.
+
+## 2026-10-11T00:14:13Z — relayed from (untitled) (ses_ed9f76610ffe5ZeSEr8sfCArLv)
+
+### Context for a fresh context
+- VERIFIED 2026-10-11 by read-only query of `/root/.local/share/opencode/opencode.db` (`mode=ro`, tables `session_v2` / `session_message`): 3 rows total — 1 `user`, 1 `assistant`, 1 `idle`. `session_v2.title` is NULL, hence untitled.
+- Session `time_created` 2026-10-10T13:37:40.496Z; the assistant + idle rows only appear at 13:39:32–13:39:34Z. `time_updated` still reads 13:37:40.496Z.
+- Same class as the short single-turn relays already in `/root/relay_out/` (e.g. `ses_ee5851597ffetroh08Sw4s4QgV`): a throwaway child session, not a work session.
+
+### What was asked for
+- The entire user turn is the literal text `"."` — `files: []`, `agents: []`. There is no task in it.
+- Intent: **not determinable**. A bare period is equally consistent with a stray keystroke, a liveness smoke test, or a truncated paste; the row data cannot separate those.
+
+### What landed
+- **Nothing.** The assistant row's `content` array is empty — zero tool calls, zero files written, no script changed, no commit, no tag. `idle.outcome` = `failed`.
+- The one event, VERIFIED: `assistant.model` = `google/gemma-4-26b-a4b-it:free` (provider `openrouter`, variant `thinking`), agent `build`, `finish: error`, `error.type` = `provider.rate-limit`, HTTP **429**, `provider_error_code` 429, `provider_name` "Google AI Studio", `is_byok: false`, `limit_source` `upstream_provider_shared_pool`. No response text was ever produced. (Error body summarised, not pasted.)
+- Token counts: not determinable — the assistant row carries no usage/cost block.
+- Latency shape is the only mildly interesting fact: ~111.5 s from `user.time.created` (13:37:40.760Z) to `assistant.time.created` (13:39:32.251Z), then 2.15 s to the 429. Whole session 113.94 s, nearly all of it a pre-error stall.
+- The model is **not** in the lab's probe inventory: `grep -i gemma /root/dev-lab-memory/wiki/MODEL-400.md` and `/root/dev-lab-memory/models.json` both return nothing. The harness that generates that inventory is `/root/model_probe.sh` (present, 10867 bytes, not observed to run for this session).
+
+### Open threads
+- Whether the 429 is transient (retry, add a key, or reroute provider per the upstream remedy) or a standing state of the shared free pool: not determinable from a single row.
+- Why the pre-error stall ran ~111 s before the provider answered at all — nothing in this session's data explains it.
+- This is **not** a model-probe: title is NULL rather than `model-probe`, and the prompt is not the `PROBE-OK-7Q2` string the inventory sweep uses. It therefore does not update `models.json` and is not a probe datapoint for this model.
+
+### Do not repeat
+- Do not re-probe `google/gemma-4-26b-a4b-it:free` expecting this session to supply a verdict — there is no verdict, only a 429.
+- Do not read it as a provider outage. `MODEL-400.md` §"How it bit us" records 2113 failed calls burned before a model was ever pinned; one untitled 429 on an unpinned free model is that exact symptom.
+- Do not treat the `model-probe` row table that accompanied the relay request as session content — that is the caller's tab list, not data from this session.
+## 2026-10-11T00:19:33Z — relayed from model-probe (ses_ee5851597ffetroh08Sw4s4QgV)
+
+### Context for a fresh context
+- VERIFIED by read-only query of `/root/.local/share/opencode/opencode.db` (`mode=ro`, tables `session_v2` / `session_message`): 3 rows — 1 `user`, 1 `assistant`, 1 `idle`. No tool calls at all. Directory `/root`, opencode 2.0.22, agent `build`.
+- Not a work session. It is one child process of the `/root/model_probe.sh` inventory sweep, and it ran **2026-10-08**, not today.
+- The sibling `model-probe` rows trailing the relay request (created 07:46:29Z and 07:46:34Z, 31 s and 5 s before this one) are the same batch.
+
+### What was asked for
+- A one-model probe round-trip for `opencode/longcat-2.5-preview-free`. The assistant row's `model` field confirms the requested model was honoured, not the configured default.
+- User turn = `model_probe.sh`'s `PROBE_PROMPT` (`"Reply with exactly: PROBE-OK-7Q2"`, line 47) followed by the 11-row discovery listing, one line per target model, each `listed` with an empty third field.
+
+### What landed
+- Assistant replied with exactly `PROBE-OK-7Q2`, nothing else. `finish: stop`, `cost: 0`, `idle.outcome: succeeded`; tokens in 6713 / out 11 / reasoning 40 / cache read 3200. Whole session 5.5 s (07:47:05.681Z → 07:47:11.210Z).
+- `model_probe.sh:100` scores a response `usable` precisely by grepping for `PROBE-OK-7Q2`. That string is the verdict, so this session is the live evidence behind `opencode/longcat-2.5-preview-free  usable` in `/root/dev-lab-memory/models.json`.
+- Batch context from `/tmp/model_probe.log`: `07:45:55Z probing 11 model(s)` → `07:48:27Z probe complete: 9/11 usable`. `models.json` `probed_at` = `2026-10-08T07:45:55Z`, matching that run's start. The two failures were `exo-free` (provider rate limit) and `ling-3.0-flash-fin-free` (upstream request failed) — neither is this session.
+- Result was consumed into `/root/dev-lab-memory/wiki/MODEL-400.md`, which lists longcat as usable. No other file written, no commit, no tag.
+
+### Open threads
+- Why the prompt carried the target listing: the on-disk `model_probe.sh` (mtime 2026-10-08 07:45, before the run) passes only `"$PROBE_PROMPT"` at line 96 and never interpolates `$targets` into the prompt. Cause **not determinable** from the session or the script — do not assume a quoting accident.
+- `/tmp/model_probe.log` ends at `07:48:54Z probing 135 model(s)` with no completion line, and it lives in `/tmp`. Whether that full-catalog sweep finished, and with what verdict, is unrecorded here.
+- `models.json` still reads 9/11. If the 135-model sweep did produce results, they never reached the inventory or `MODEL-400.md`.
+
+### Do not repeat
+- Do not treat this as a new finding — the verdict was banked on 2026-10-08. `grep longcat /root/dev-lab-memory/models.json` already returns the row.
+- Do not re-probe longcat to learn whether it works; `PROBE-OK-7Q2` came back at `cost: 0`. The two unusable neighbours failed for provider-side reasons only.
+- The `model-probe` row table trailing the relay request is the caller's tab list, not session content — same trap as `ses_ed9f76610ffe5ZeSEr8sfCArLv`.
+- Do not read the two unusable rows as an outage: both are recorded as upstream/provider errors, and free-pool 429s have bitten this lab before (`MODEL-400.md`).
