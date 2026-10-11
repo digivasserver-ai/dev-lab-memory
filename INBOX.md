@@ -6622,3 +6622,79 @@ Do not repeat
 - Do not infer entitlement from a catalog listing; that is what this probe class tests
   (MODEL-400.md lines 5, 35-38).
 - Title `authprobe` is an auto-generated label; the only artifact is the `PONG` reply.
+## 2026-10-11T01:41Z — relayed from authprobe (ses_ee59250e2ffeAnRHpCH3swowBq)
+
+### Context for a fresh context
+- Nothing about the lab was read or touched. The session ran in `/root` on opencode 2.0.22,
+  slug `happy-moon`, no parent/fork, 3 rows in `session_message` (1 user, 1 assistant,
+  1 idle outcome `succeeded`).
+- It belongs to the 2026-10-08T07:30–07:33Z probe cluster, the same burst as
+  `ses_ee5942ccaffe7Xl9FpnQ3SlxdJ` ("bare-default-test2", prompt `PONG2`) and
+  `ses_ee59265d0ffelVCwPiYGObNVSF` (same title `authprobe`, prompt `PONG`).
+
+### What was asked for
+- One turn, verbatim: `"reply with exactly: PONG"`.
+- Intent: confirm the model endpoint still authenticates and answers. Nothing else was
+  requested — no lab task, no file, no investigation.
+
+### What landed
+- Assistant replied exactly `PONG`; `finish: stop`, `rawFinish: stop`, agent `build`,
+  variant `default`, cost 0.
+- **Model is `opencode/ling-3.1-flash-free`** (from `session_v2.model` and the assistant
+  row's `model` field) — the differentiator here, since the sibling
+  `ses_ee59265d0ffelVCwPiYGObNVSF` used `opencode/space-bunny-free` for the same prompt.
+- Tokens: input 41, output 4, reasoning 14, cache-read 10624.
+- Timing (from `time.created`/`time.completed`): user 07:32:39.684Z, assistant completed
+  07:32:42.092Z, idle 07:32:42.103Z — ~2.4 s wall.
+- No files written, no scripts changed, no commits or tags. Nothing under `/root` was
+  created or modified by this session.
+
+### Open threads
+- None. The probe closed in one turn; the session went idle `succeeded`.
+- Whether this was a deliberate model-entitlement sweep or a one-off is **not determinable**
+  from the DB — no files, no memory-doc edits and no notes tie it to a recorded plan.
+- Cross-check point, not a defect: `opencode/ling-3.1-flash-free` is already recorded as
+  `usable` in `dev-lab-memory/wiki/MODEL-400.md` (line 48), so this probe corroborates that
+  row rather than adding to it.
+
+### Do not repeat
+- Do not re-run the PONG round trip hoping for more signal; the question was answered in
+  the first turn.
+- Do not treat the title `authprobe` as a lab work item — it is an auto-generated probe
+  label, and the sibling session carries the identical title.
+- Nothing was falsified or corrected in this session, so there are no dead ends to record.
+## 2026-10-11T01:42:31Z — relayed from authprobe (ses_ee59265d0ffelVCwPiYGObNVSF)
+
+### Context for a fresh context
+- A throwaway connectivity/auth smoke test run from `/root`, not a lab work session. Session created
+  2026-10-08T07:32:33Z, last updated 07:32:34Z — 881 ms total lifetime, opencode 2.0.22, agent `build`.
+- Lab state at that moment: memory repo `dev-lab-memory` HEAD was `b0e88c9` ("audit github_sync",
+  2026-10-08T07:23:43Z, read via `git log --until=2026-10-08T07:32:33Z`); auto-scan/sync cycles were running
+  on their normal ~2-20 min cadence. Nothing about this session appears in any commit.
+
+### What was asked for
+- One line, verbatim: `"reply with exactly: PONG"` — no files attached (`files: []`). The name `authprobe`
+  says the intent was to confirm the free model endpoint answers at all, not to change anything.
+
+### What landed
+- Nothing in the lab. Zero tool calls: the single assistant row's `content` is one part, type `text`
+  (`select data from session_message ... and type='assistant'`, via python3 sqlite3 uri mode=ro).
+- The reply was exactly `PONG`, `finish: stop`, `rawFinish: stop`, `cost: 0`, tokens input 1 / output 4 /
+  cache read 10002, stream 1791444754385 -> 1791444756694 ms (~2.3 s).
+- The trailing `idle` row carries `outcome: succeeded`.
+- It is one of a cohort of 8 sessions titled `authprobe`, all with the identical user string
+  (`select id,title,time_created from session_v2 where title='authprobe'`): 5 at 07:32:33-07:32:58Z
+  succeeded (this one is the first of them), and `ses_ee58f9a97ffeDisyMef4U1oaFk` (07:35:36Z) plus
+  `ses_ee58e2393ffeqtsywvJFOreCbi` (07:37:12Z) carry `outcome: failed`. Two earlier probes
+  `bare-default-test` / `bare-default-test2` (07:30:28Z / 07:30:36Z) answered PONG / PONG2.
+
+### Open threads
+- Why the last two authprobe sessions in that cohort failed is **not determinable** — the `idle` row records
+  `failed` but carries no error field, and no assistant row was stored to inspect. Deliberately not chased.
+- No open thread from this session itself; it was self-contained and finished in under a second.
+
+### Do not repeat
+- Do not treat this session as work needing a redo: it is a completed pass, not a failure.
+- Do not re-probe `space-bunny-free` / provider `opencode` on the strength of this entry alone — the two
+  later `authprobe` failures are the caveat, and their cause is still unknown.
+- Do not try to replay this from a transcript; there is none beyond the single stored text row.
