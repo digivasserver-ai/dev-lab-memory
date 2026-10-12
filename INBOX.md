@@ -7031,3 +7031,84 @@ Do not repeat
 - `mega.py` is not importable from `/root/bin/python3` (`ModuleNotFoundError`) — use `uv run --with mega.py --python 3.10`. A 42M upload blows the 120s tool timeout: background it, then poll the log, don't re-run.
 - A Mega password was pasted literally into a `python -c` command while debugging; it now sits in this session log. `/root/.profile` is the credential home.
 - `session_rename` / `tools.opencode.session_rename` is unavailable here ("No tool named … is currently available"); ~25 probing calls achieved nothing. Don't retry.
+
+## 2026-10-12T00:10:00Z — relayed from ADB pairing 192.168.1.24:42899 (code redacted) (ses_ee82a531effeGxvr2HBXDBqem3)
+
+### Context for a fresh context
+- Main phone (SM-S721B, r12s, serial R5CY63RDARF) is wireless-only, so the transport rotates. Paired fresh with
+  `adb pair 192.168.1.24:42899`; it surfaced as `adb-R5CY63RDARF-AZMGra._adb-tls-connect._tcp`. Bare `adb` worked
+  all session because that mDNS name resolves — `/root/adb_main.sh` was never used. Model switched twice; the
+  first turn died on `provider.quota` 429. Lab itself healthy: init, memory_sync, savepoint all rc=0.
+
+### What was asked for
+- (1) Pair ADB using the pasted code. (2) `devlab init` / `memory sync`. (3) Find the "coder" TTF in emulated
+  Downloads and apply it to Android. (4) Find a Samsung font-changing APK, then an open-source one. (5) Install
+  both. (6) `save point`.
+
+### What landed
+- Lab ops only: `/root/devlab_init.sh` (mega 7389 entries scan_id=237, tokens set, nutstore parked),
+  `/root/memory_sync.sh` (gh `e4831dc..5db3298`, gl up to date), `/root/savepoint.sh` twice —
+  `savepoint-20261007_203122`→`53936d5`, `savepoint-20261007_203332`→`985690f` (both confirmed by
+  `git rev-parse`), tarball `/sdcard/Download/terminal-backup-20261007_203332.tar.gz`, audit rows `result:ok`.
+- On device `/sdcard/OhMyFont/CFI/{ur,ub,ir,ib}.ttf` (26300 B each, copies of `Coder's Crux.ttf`) — re-read live
+  2026-10-12, still there. Naming matches CFI's own contract (`README.md` inside the module zip).
+- **The font is NOT applied.** The pushed ZIP is the repo *source* archive: `unzip -l` shows
+  `custom_font_installer-master/META-INF/...`, one level too deep for Magisk to flash. The flashable module is
+  `custom_font_installer-master/release/CFI.zip` (35721 B) inside it.
+
+### Open threads
+- Fontster never installed (`pm list packages | grep fontster` → empty). Magisk app present
+  (`com.topjohnwu.magisk`) but root is not: `adb shell id` = uid 2000, no `su`, `ro.magisk` empty, `/data/adb`
+  permission denied. Re-checked 2026-10-12: `mount | grep -i magisk` → empty, so no overlay, no flashed module.
+  Whether the user rooted/flashed on-device is **not determinable** from this session.
+- No `/root/devscope/devscope.py` gate before any `adb shell` state change (mkdir/cp/rm under /sdcard). Deny-first,
+  no `--force` — authorise first next time.
+
+### Do not repeat
+- **Apostrophes in filenames break `adb shell cp`** (three quoting failures through the adb hop); only
+  `adb shell "cat <src> > <dst>"` as one double-quoted remote command worked. Rename host-side instead.
+- `which` does not exist here (rc 127) — use `command -v`. Python has no `requests`; `urllib.request` with an
+  explicit `User-Agent` works. `websearch`/`webfetch` and `curl -Ls api.github.com/.../releases/latest` both
+  returned nothing; `archive/refs/heads/<branch>.zip` is the fallback that actually downloaded.
+- `devlab_init.sh` and `savepoint.sh` need large explicit tool timeouts (120 ms / 120 s both tripped). The 120 s
+  savepoint "timeout" was benign tail latency, not failure — re-ran at 300 s, completed.
+
+## 2026-10-07T19:49:33Z — relayed from Webhook server port 8322 configuration (ses_ee843a9ccffegAd6X7tGHQvUD3)
+
+Relay read read-only from /root/.local/share/opencode/opencode.db (`session_v2`/`session_message`):
+1 user turn, 45 assistant rows, 18:59:41Z → 19:49:33Z. The pasted Bearer token is not reproduced.
+
+**Context for a fresh context**
+- User pasted an "Enable webhook server" screen: port 8322, LAN `0.0.0.0`, Bearer auth,
+  endpoints `GET /trigger/script/{code}` and `GET /trigger/automation/{code}`. Intent only implicit.
+- `/root` is not a git repo; this session made no commit, no tag, no memory-doc edit.
+
+**What landed**
+- `/root/webhook_server.py` (2337 B, mtime 2026-10-07 19:48) — stdlib `http.server`, `HOST="0.0.0.0"`,
+  `PORT=8322`, token hardcoded line 12; started via `nohup … > /root/webhook_server.log 2>&1 &`.
+- Auth, 401-without-token, and `?token=` paths each exercised with urllib and passed.
+- **The endpoints are echo stubs**: `webhook_server.py:34,38` return `{"status":"ok",…}` — no
+  subprocess, no code lookup. Nothing is ever executed.
+- VERIFIED 2026-10-12 by this relay: it is **not running** — no webhook process in `ps -eo pid,comm,args`,
+  `connect_ex(('127.0.0.1',8322))` → 111 ECONNREFUSED, log 0 bytes.
+- Superseded the same evening: the real runner `/root/webhook-runner/server.py` (mtime 21:45, ~1h later)
+  owns this design — same port, same two endpoints, same Bearer-or-`?token=` auth, but it *does* exec
+  `scripts/` (6) and `automations/` (2) and appends to `runs.jsonl` (17 rows). Env overrides
+  `WEBHOOK_HOST/PORT/TOKEN` at `server.py:43-45`, same token as inline default. Read its README first.
+
+**Open threads**
+- Neither server is supervised — `nohup` from an opencode shell does not survive; nothing holds 8322 now.
+  `webhook-runner/start.sh` exists but has no `boot_tasks.sh` / `loop_watchdog.sh` registration.
+- Token is a plaintext default in two files under `/root`; `leak_scan.sh` and the sync scripts'
+  `secret_scan` are token-shaped matchers. Keep both files out of any commit.
+- `webhook-runner/server.log` shows repeated `GET /health` → 401 from 127.0.0.1: some poller calls
+  without the token. Caller not determinable from the data.
+
+**Do not repeat**
+- ~30 of 45 assistant rows were blind greps that all came back empty except the session's own prompt
+  history in the DB: `grep -r 8322 /root`, `-r webhook`, `-r "LAN Access"`, `-r "Authorization: Bearer"`,
+  `-r "Enable webhook server"`, plus `find -exec grep -l` sweeps. That UI text is in no file on disk.
+- `grep` tool rejected `pattern: 8322` — `pattern` must be a JSON string; quote it.
+- Four "Server restarted, continue where left off" injections; the agent re-ran the same broad greps each time.
+- Already ruled out, do not re-read for this task: `devspace/consciousness/README.md`, `devspace/STATUS.md`,
+  `devspace/scripts/token_watchdog.py`, `.config/opencode/*`, https://opencode.ai/docs/server/.
