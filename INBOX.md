@@ -7112,3 +7112,45 @@ Relay read read-only from /root/.local/share/opencode/opencode.db (`session_v2`/
 - Four "Server restarted, continue where left off" injections; the agent re-ran the same broad greps each time.
 - Already ruled out, do not re-read for this task: `devspace/consciousness/README.md`, `devspace/STATUS.md`,
   `devspace/scripts/token_watchdog.py`, `.config/opencode/*`, https://opencode.ai/docs/server/.
+
+## 2026-10-07T18:59Z — relayed from Update OpenCode (ses_ee8ebaba5ffeZXYxhKFfpttIA0)
+
+Read-only relay of `ses_ee8ebaba5ffeZXYxhKFfpttIA0` (slug `crisp-island`, dir `/root`, 2026-10-07T15:56Z → 18:59Z, 21 user turns, `idle_outcome=interrupted`). Only 45 tool calls (43 shell, 1 skill, 1 read) — **no file was written or edited**; no git repo, MEMORY/PLAYBOOK/MASTER_MAP or INBOX.md was touched.
+
+### Context for a fresh context
+
+- Lab = aarch64 openSUSE Tumbleweed proot on a Samsung SM-S721B / Galaxy S24 FE, kernel `6.1.157-android14-11 aarch64` (`/root/device_profile.md`). `uname -m` → `aarch64`.
+- opencode started at **v2.0.18**, an RPM at `/usr/bin/opencode` (`opencode-2.0.18-1.1.aarch64`) — not a curl/npm install.
+- Two proot containers already existed: `tumbleweed` (the lab) and `leap`, plus a **stale `archlinux.lock`** from an install that had died. No `archlinux` container had ever been created.
+
+### What was asked for
+
+1. `update opencode` — the only real task; everything else was Q&A.
+2. Distro shopping: is Tumbleweed a good choice, can Arch + Tumbleweed coexist, can Leap packages work inside Tumbleweed, then `renove leap`, `leave arc`, `arch build`.
+3. How to install a **custom image** into proot-distro.
+4. Whether to root the SM-S721B given banking-app / tap-to-pay concerns, whether the Knox e-fuse can be tricked, and what a maintained Play-Integrity wrapper would cost.
+5. Two loose ends: `ws://127.0.0.1:4869` and `can you set fornt to Coder' sCrux`.
+
+### What landed
+
+- **opencode update landed via zypper**: `rpm -q --last opentui` → `opentui-0.5.14-1.1.aarch64` installed **2026-10-07 15:59:51 UTC**, during this session, matching the reported 2.0.18 → **2.0.22**. `opencode upgrade` had refused ("installed from a package").
+- State has since moved: `opencode --version` → **v2.0.23**; `rpm -q opencode` → `opencode-2.0.23-1.1.aarch64` installed 2026-10-09 23:51 UTC (a later bump, **not** this session).
+- **leap container removed by hand**, verified at relay time: `ls /data/data/com.termux/files/usr/var/lib/proot-distro/containers/` → `tumbleweed` only; `.../locks/` → `tumbleweed.lock` only. Removed `containers/leap`, `locks/leap.lock`, `sessions/2331.json`, cached manifest `cache/oci_manifests/665e700287c418ae.json`, orphaned `oci_layers` blobs, plus stale locks `archlinux.lock` / `Tumbleweed.lock` / `tumblewe.lock` after `kill -0` proved pids 22212 / 23969 / 6440 dead. No commits or tags.
+
+### Open threads
+
+- **`ws://127.0.0.1:4869` unresolved.** No hits from `grep -rn 4869 /root/dev-lab-memory/` nor `grep -rn '4869' /root/ --include=*.sh --include=*.json --include=*.py`. Asked twice what to test; answered only `.` and `yes`.
+- **`Coder's Crux` unresolved.** Greps over `/root/devspace/` and `/root/dev-lab-memory/` found nothing; `/root/dev-lab-memory/wiki/PUTER-BUILDER-COMPARISON.md` was read and lacks it. Last turn aborted.
+- **`arch build` / custom image planned, not done.** No `archlinux` container exists. Route given: `proot-distro install /path/to/rootfs.tar.xz` from **Termux**, needing a flattened rootfs (a single-layer Docker tar will not work). Image path/format still unknown.
+- **Device specs never answered.** `uname -a` + `cat /root/device_profile.md` ran, but no text answer was recorded — the user typed `.`.
+- Root-vs-Knox is **advice only, no decision recorded**; no boot/root action was taken.
+- Session crossed three models with two 429 quota errors and several `Step interrupted` aborts; the tail is much thinner than the head.
+
+### Do not repeat
+
+- **`proot-distro` cannot be run from inside the proot** — it refuses on a `/proc/self/status` TracerPid check in `/data/data/com.termux/files/usr/lib/python3.14/site-packages/proot_distro/cli.py`. Env-unsetting does not help; removal was done by editing `containers/`, `locks/`, `sessions/` directly.
+- **Don't use `opencode upgrade`** for an RPM install — use `zypper update opencode`.
+- **Don't mix Leap packages into Tumbleweed**; use the `leap` rootfs instead.
+- **Knox warranty bit cannot be tricked** — one-time-programmable cell, no software workaround, relock included. Banking/Google Wallet fail via Play Integrity (patchable); Samsung Wallet, Secure Folder, Samsung Health Knox features and Samsung Pass are permanently gone once burned. Don't re-argue this.
+- **`du -sh` on the whole `proot-distro` var dir timed out** (120 s) — bytes reclaimed are **not determinable**.
+- The manual `rm -rf` + layer-cleanup command returned status `error` (interrupted mid-run); trust it only because of the *later* directory listings, not its own status.
