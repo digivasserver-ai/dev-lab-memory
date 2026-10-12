@@ -7154,3 +7154,109 @@ Read-only relay of `ses_ee8ebaba5ffeZXYxhKFfpttIA0` (slug `crisp-island`, dir `/
 - **Knox warranty bit cannot be tricked** — one-time-programmable cell, no software workaround, relock included. Banking/Google Wallet fail via Play Integrity (patchable); Samsung Wallet, Secure Folder, Samsung Health Knox features and Samsung Pass are permanently gone once burned. Don't re-argue this.
 - **`du -sh` on the whole `proot-distro` var dir timed out** (120 s) — bytes reclaimed are **not determinable**.
 - The manual `rm -rf` + layer-cleanup command returned status `error` (interrupted mid-run); trust it only because of the *later* directory listings, not its own status.
+## 2026-10-12T00:18Z — relayed from (untitled) (ses_ee8c94c8dffeY7JPWkUI4sLSNs)
+
+Read-only relay from `/root/.local/share/opencode/opencode.db` (`session_message`). Slug `cosmic-island`,
+dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` NULL, `idle_outcome=interrupted`.
+
+### Context for a fresh context
+
+- Ran on opencode **2.0.22** (`session_v2.version`), agent `build`, model `gitlab/duo-chat-gpt-5-codex`
+  — ~40 min *after* the zypper bump to `opentui-0.5.14-1.1.aarch64`, so the post-update binary
+  is confirmed running sessions.
+- Row facts: `cost=0.0`, all five token counters `0`, `resume_attempts=0`, no parent/fork/workspace.
+
+### What was asked for
+
+- One user turn, entire text `test` (71-byte JSON, empty `files`/`agents`). No task, no path,
+  no follow-up: a post-upgrade connect/transport smoke test, not work.
+
+### What landed
+
+- **Nothing.** `select count(*) from part where session_id='ses_ee8c94c8dffeY7JPWkUI4sLSNs'` → **0**:
+  no tool call, no shell command, no file write anywhere in the record.
+- The one assistant row has `content: []` — invoked, emitted nothing, then interrupted.
+  `summary_files`/`summary_diffs` NULL, so no diff was ever computed. No commit, tag, or git op.
+- The lab was in no special state for this; the session never touched `/root` or the memory repo.
+
+### Open threads
+
+- **Interrupt cause not determinable from the data** — the `idle` row carries only
+  `{"outcome": "interrupted"}`, no error or provider status. `event` rows for this id not inspected.
+- Whether 0.0 cost + 0 tokens + empty content after a 2.3 s turn is *repeatable* (consistent with
+  a provider-side failure on `gitlab/duo-chat-gpt-5-codex`) is **not determinable** from one sample;
+  needs a second occurrence before it counts as a defect.
+- Nothing to carry forward. Do not resume this session id.
+
+### Do not repeat
+
+- Do not hunt for a result here — the DB is genuinely empty (0 parts, `content: []`, 0 tokens);
+  re-querying returns the same three rows (`user`, `assistant`, `idle`).
+- Siblings `ses_eebd2ad9fffemslYVXCtyl4WCl` ("Quick test") and `ses_eeaf6e6e4ffe6YMKdIZnsoH0da`
+  ("Morning greeting") are different sessions, not covered here.
+- The 2.0.18 → 2.0.22 upgrade is already relayed under `ses_ee8ebaba5ffeZXYxhKFfpttIA0`.
+## 2026-10-12T00:19:00Z — relayed from Morning greeting (ses_eeaf6e6e4ffe6YMKdIZnsoH0da)
+
+### Context for a fresh context
+- 2026-10-07, ~3h15m wall clock, 89 user turns in `/root` (aarch64 openSUSE Tumbleweed proot on SM-S721B/r12s).
+- Opened with `/root/devlab_init.sh` then `/root/memory_sync.sh` — both ran clean at 06:30–06:31Z, both mirrors pushed; then read MASTER_MAP.md / MEMORY.md / DEV-PAPERS.md / STORAGE_MAP.md / sessions/LATEST.md to re-learn the architecture. Whole session was spent on the Termux GUI launcher `dev.digivas.homelab` (source `/root/apksrc`, built by `/root/build_apk.sh`, no Gradle).
+
+### What was asked for
+- Add two functions to the launcher GUI: a **connector list** (things already known/available in the lab) and a **safe API-key paste**, reachable by arrow-key navigation (down opens, left/right move, centre selects, up closes).
+- Then: make it actually *interactive* (touch, not just display), register real connectors, and let the AI use a stored key as a tool-calling connector — concretely "can you read mail". Ended with two save points.
+
+### What landed
+- `/root/build_apk.sh`: aapt2 link `--I`→`-I`; and the real fix — kotlin-stdlib jar passed to `d8` as an **input file**, not `--lib` (still at `/root/build_apk.sh:53`). Root cause of ~12 rebuild/install cycles chasing `NoClassDefFoundError: kotlin/collections/CollectionsKt`; classes.dex 23,720 B → 2,298,356 B. Old script kept at `/root/build_apk.sh.backup`.
+- `LabState.kt` probe list grew 5 → 16 (re-verified by grep today): + mega storage, github sync, gitlab sync, memory sync, suse mcp, devlab init, savepoint, gmail, gmail oauth, gmail imap, cloudflare.
+- `MainActivity.kt` + `AndroidManifest.xml`: options menu (DPAD_DOWN/LEFT/RIGHT/CENTER/UP) **plus** a visible touch "⚙ Options Menu" button; items List Connectors, Add/Configure/Test Connector, Add API Key, View API Key, Read Gmail, Apply Config, Refresh All. Storage permissions added. Keys persisted to `getExternalFilesDir(null)` → `/sdcard/Android/data/dev.digivas.homelab/files/api_keys.conf` (read back via `adb shell cat`, verified in-session).
+- Gmail IMAP verified **from a shell only**: `imaplib` login printed `connected`, and a real INBOX message was fetched (`python3 -c` sourcing `/root/.profile`, seq ~3082/3226).
+- `/root/dev-lab-memory/GMAIL.md` written (1209 B, still on disk) + one Gmail line inserted into `/root/dev-lab-memory/README.md`.
+- Savepoints: `savepoint-20261007_090743` → `a610839`, `savepoint-20261007_093740` → `925ca1d`, each a 37 MB tarball in `/sdcard/Download/`, branches pushed to GitHub + GitLab.
+
+### Open threads
+- **LIVE LEAK, unfixed.** `dev-lab-memory/GMAIL.md` holds the raw Gmail App Password in plaintext (regex-checked today) and is git-tracked at HEAD (added `4b417d8`), so it is in **both mirror histories**. The repo's `secret_scan` did not stop it. Rotate that App Password and rewrite GMAIL.md to name only the `/root/.profile` env vars. `/root/.profile` also carries the same secret under two names (`GMAIL_APP_PASSWORD` and `SERVICE_KEY`).
+- The launcher wrote the key in **plaintext** at the end of this session. The "Keystore AES/GCM encrypted" wording in `MainActivity.kt` is from **2026-10-08**, not this session.
+- The `gmail imap` probe **inside the app** was never verified: an Android process never inherits `/root/.profile`, so the probe has no credentials. App-side result not determinable.
+- "Read Gmail" in the menu does not read mail — `MainActivity.kt:471` comment says it stopped reading `api_keys.conf`. In-app behaviour not determinable.
+- ADB dropped 09:25–09:32Z (`device not found`); the final key-file verification never ran. Session ends on a savepoint, not a verification.
+- `Add Connector` is in-memory only (lost on app restart). The cloudflare probe (`pgrep -f cloudflared`) was added blind — no `/root/.cloudflared` was ever found.
+- Both savepoints logged `tag push rc=1 … tag already exists in the remote`; branch pushes were fine and the tag was force-updated. Not diagnosed.
+
+### Do not repeat
+- **Never bare `adb`** — the whole session used `adb install/uninstall/logcat/am start` against an unspecified device, bypassing `/root/adb_main.sh` (two devices share the bus) and the `/root/devscope` gate. `monkey -p … LAUNCHER` errored repeatedly; `adb shell am start -n dev.digivas.homelab/.MainActivity` is what worked.
+- `./savepoint.sh` blows the 120 s tool timeout — use `timeout 600 /root/savepoint.sh 2>&1 | tail -20`.
+- `apksigner` failed until a debug keystore was generated (alias `androiddebugkey`, now at `/root/apksrc/build/debug.keystore`); do not regenerate it. `android.jar` lives at `/data/data/com.termux/files/home/toolchain/android-platforms/android.jar`, not `/usr/lib64/jvm` — `/root/tc_env.sh` has the working env.
+- Do not re-litigate that the app cannot write `/root` (uid 2000); it also cannot read its own internal storage back over adb (not debuggable).
+- Don't re-diagnose `NoClassDefFoundError` for `kotlin.*` — fixed. Gmail needs the 16-char App Password (2FA on), not the account password — already proven.
+- The assistant repeatedly answered "I can't see your screen / can't verify". Run a real probe (`adb shell cat`, `adb logcat -d`) instead of asking the user to confirm.
+## 2026-10-07T04:06:21Z — relayed from Quick test (ses_eebd2ad9fffemslYVXCtyl4WCl)
+
+### Context for a fresh context
+- 17 user turns, ~1h42m wall clock, 2026-10-07T02:24Z→04:06Z, dir `/root`, agent `build`, opencode 2.0.18, session status `succeeded`. Title "Quick test" is meaningless — the session is really "reposition the public profile, then hunt for income".
+- Lab opened healthy: `devlab_init.sh` clean (mapper loop pid 26136, relay pid 28297, `map_storage.sh` rc=0, Mega scan_id=223 / 7389 entries, tokens set, Nutstore parked). `memory_sync.sh` clean (instructions 5, references 14, missing 0, all 12 canonical files ok, GitHub `d73196c..8224ec7`, GitLab already current).
+
+### What was asked for
+- "update my github page to represent recent work" / "my github still looks at my mpc work and i want it to highlit ai and kotlin" → refocus the profile on AI + Kotlin/Android instead of MCP/SRE.
+- Assess `git@github.com:samolego/Canta.git` as a contribution target, clone it locally, read the dev notes.
+- Then the money thread, escalating: sponsored → grant → "even $10 a day" → paid learning programmes → freelance dev → "any platform that will pay for development". User picked **money soon** over grant-writing when offered the choice.
+
+### What landed
+- `/root/portfolio/profile-readme/README.md` rewritten, commit `9592889` "Focus profile on AI and Kotlin Android work" (15 insertions / 63 deletions), pushed `ce5b59e..9592889` to `digivasserver-ai/digivasserver-ai` main. Re-verified today: `git -C /root/portfolio/profile-readme log -1` = `9592889`, in sync with `origin/main`.
+- GitHub bio PATCHed to "AI systems + Kotlin/Android. Agent memory, security, reproducible builds, and no-root device tooling." — re-verified today with `gh api users/digivasserver-ai --jq .bio`.
+- `samolego/Canta` cloned to `/root/devspace/Canta` at `cc518a6806c4a99e8003339012f1c84fdff94a3e`, clean `master`. Confirmed today. Evidence gathered for a first PR target: **issue #355**, false-uninstall-success; maintainer `samolego` agrees an error should be shown (`gh api repos/samolego/Canta/issues/355/comments`).
+- `/root/dev-lab-memory/wiki/grants-2026-11.md` corrected, commit `6cb53b0` "Correct CodeSupply eligibility and payout timeline": NLnet CodeSupply is **not** residence-neutral (EU dimension required, first-stage knock-out), assessment is 3–5 months post-deadline, **no upfront payment**. Deadline 3 Nov 2026, €5,000–€50,000.
+- Income research delivered as chat answers only — **nothing written to the memory repo**: Freelancer.com Android feed (live jobs confirmed), SA learnerships (one advert read via `careersportal.co.za` stating R5,000/month — in-session read, not re-verified today), sayouth.mobi (18–34, SA ID), Opire (bounty board showed $0.00 available).
+
+### Open threads
+- **No Canta contribution exists.** `gh api 'search/issues?q=repo:samolego/Canta+author:digivasserver-ai'` returns `total_count 0` — no fork, no branch, no PR. Issue #355 analysis only.
+- **No income was earned and no grant was submitted.** Zero dollars moved; the sponsorship goal is unaddressed beyond the profile change. Whether any listed platform actually pays out for this user is **not determinable** from the session — no signup, no task, no payout.
+- `auscaster/frantic-board` (turn 16) was never resolved — 6 searches, all empty, then a clarifying question the user never answered.
+- Turn 13 ("yes vheck") got a clarifying question instead of an action; that round produced nothing.
+- `github_sync.sh --push` returned `WARNING: tag push rc=1 … tag already exists in the remote`; branch pushes were fine. Recurs across sessions, still undiagnosed.
+- GitHub profile repos still cannot be pinned programmatically — GraphQL introspection found only `pinEnvironment`/`pinIssue`/`pinIssueComment`, no `pinRepository`. Deliberate non-fix.
+
+### Do not repeat
+- **`websearch` returned "No search results found" for every single query in this session** (provider `firecrawl`) while `webfetch` worked fine. Do not burn turns retrying search — go straight to `webfetch` on known URLs.
+- `webfetch` is blocked by **403** on fiverr.com, upwork.com and upwork.com/freelance-jobs/kotlin — do not retry. 404 on `algora.io/bounties`, `nlnet.nl/oisrestack`, `labour.gov.za/DOL/learnerships`, `fieldagent.net/countries`. It cannot render PDFs (`YES` practice note).
+- Do not re-prove the profile rewrite or the grants-doc correction — both are committed and verified. Do not re-derive that Canta is a good fit; that is settled.
+- Do not sell NLnet CodeSupply as near-term income. It is a 3–5 month, post-milestone track with a European-dimension gate.
