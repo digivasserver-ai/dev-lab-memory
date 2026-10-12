@@ -6904,3 +6904,70 @@ Do not repeat
 - User asked to "test a first time call"; retested the Agensi MCP with four read-only calls. `my_free_runs` -> status `authentication_required` ("Sign in through the connector (or add an Agensi API key from agensi.io/dashboard) and try again"); `my_credits`, `my_library`, `creator_status` -> the same class of error recorded 2026-10-09 ("requires a login before it can register a client").
 - Verdict: transport works (calls reach the server and return structured errors); there is still NO signed-in account session. Nothing was consumed: no `run_skill` attempted, every call failed before execution.
 - The 2026-10-09 open thread ("did the failed run consume one of the 3 free runs?") stays indeterminable until sign-in. Next step is user-side: sign in via the connector or add an API key from agensi.io/dashboard, then re-read `my_free_runs` (read-only, costs nothing).
+
+## 2026-10-12T00:00:20Z — relayed from Devlab initialization (ses_ed43d1a64ffe9hSD2Fa62rKiC0)
+
+### Context for a fresh context
+- Routine `devlab_init.sh` start of day on the aarch64 openSUSE Tumbleweed proot (SM-S721B, Android 16). Lab arrived
+  healthy: memory files present, mapper + relay loops alive, watchdog running, both git tokens set, Nutstore parked.
+- One user turn only ("devlab init"), one model (step-5-preview-free, variant high). No files edited, no commits made.
+
+### What was asked for
+- Run the lab's standard init: memory check, ensure the service stack, fresh local + Mega scan, regenerate
+  MASTER_MAP.md, env checks — then report state. No other intent was expressed.
+
+### What landed
+- `/root/devlab_init.sh` run as `bash -c 'trap "" 36; /root/devlab_init.sh 2>&1; echo "EXIT=$?"'`, EXIT=0 on the
+  first try, no retries. Log: `loop alive pid=9532`, `relay alive pid=9659`,
+  `devlab_ensure_stack: watchdog alive - nothing to do` (16:19:24Z), `[map_storage.sh] ok (try 1)`,
+  `[master_map.sh] ok (try 1)`, `[map_mega.py] ok (try 1)`.
+- Regenerated `/root/MASTER_MAP.md` (2026-10-11T16:19:59Z); `STORAGE_MAP.md` + `sessions/LATEST.md` already fresh 16:16.
+- Verified DB state (`/root/storage_map.db`, MASTER_MAP §4): scans 48, disks 432, files 22991, mega_files 14782; last
+  local scan 484 @ 16:19:25Z, last mega scan 483 @ 16:18:10Z. `map_mega.py` mapped 7391 entries, scan_id=484,
+  total_size 1360337137 B (~1.36 GB).
+- Supervision ladder confirmed intact: the watchdog is supervised from outside proot by Termux
+  `~/devlab_keepalive.sh` (`~/.termux/boot/10-devlab`, 5-min pattern check) via `/root/devlab_ensure_stack.sh`.
+- Read `/root/dev-lab-memory/DEV-PAPERS.md` + `/root/MASTER_MAP.md` for orientation; reported root disk 109G/224G (49%).
+
+### Open threads
+- Nothing half-done; the user gave no follow-up and the session ended `stop` after the report.
+- At 16:19Z the memory repo had **1 unpushed commit vs `gitlab/master`** (1617 commits) — devlab_init does not push.
+  Whether it is still outstanding is **not determinable** from this session; check git state in
+  `/root/dev-lab-memory` or run `memory_sync.sh`.
+- Pre-existing and untouched here: the adb transport was down 2026-10-11, so the device-side phantom-process/battery
+  mitigation for the watchdog (MASTER_MAP §9.6) remains pending.
+- `DEV-PAPERS.md` line 45 still says "Mega 7494 entries" while the live mapping is 7391 — stale doc figure, not fixed.
+
+### Do not repeat
+- No dead ends: the only waste was deliberating the run mode. Proven call for this script is foreground
+  `bash -c 'trap "" 36; /root/devlab_init.sh 2>&1; echo "EXIT=$?"'` with `timeout: 600000`; it finished in well under a
+  minute at rc=0.
+- Do not reuse the chat summary's mega line verbatim — it credited "scan 483 @ 16:18:10" (the previous mega scan) while
+  this run itself created scan_id 484. Cite `/root/storage_map.db` or MASTER_MAP §4 instead.
+## 2026-10-11T16:04:20Z — relayed from Lav dev initialization (ses_ed7f565c4ffek3SPPXLLvST191)
+
+### Context for a fresh context
+- Ran 2026-10-10T22:59Z → 2026-10-11T16:04Z. Start state: `devlab_init.sh` green, but the watchdog itself was dead (stale pidfile) with 6 of 8 supervised services down; `storage_map.db` was 172 MB / 2.7M `mega_files` rows.
+- Four threads: compress lab data; savepoint + test; close two open issues (Agensi "first time call", the unsupervised watchdog); then a user-requested "fine comb" over notes/wikis plus a PLAYBOOK TODO list.
+
+### What was asked for
+- Compress/tidy lab data; "save and test"; "test a first time call"; "see what you can do on the last issue"; add the open threads to the PLAYBOOK as TODOs and fine-comb the lab so it fits its function.
+- User turns 7–21 were stray keyboard mash ("99…", "999…//") with no instruction — 15 of 23 turns carry no request.
+
+### What landed
+- `mega_files` root cause: `map_mega.py` re-inserted the full 7,391-entry Mega tree per scan, and `map_storage.sh`'s 48-scan retention prune never covered `mega_files`. One-shot `/root/mega_files_compress.sh`+`.py`: 2,701,845 rows deleted, 179.4 MB → 3.4 MB, `integrity_check: ok`, backup `/root/backups/storage_map.db.bak-20261010-pre-mega-prune`. Durable fix sits in `/root/map_mega.py` before its commit (keeps 2 newest scan_ids) — re-checked live: 14,782 rows, 4.1 MB, exactly 2 scan_ids `{506,504}`.
+- Watchdog supervision moved outside proot: new `/root/devlab_ensure_stack.sh` + Termux `~/devlab_keepalive.sh` (5-min pattern check, wake-lock re-arm), wired into `.termux/boot/10-devlab`, plus new Termux `~/.bashrc` and `~/.profile`. `boot_tasks.sh` and `devlab_init.sh` now call ensure_stack (init verified: "watchdog alive").
+- Fine comb: `savepoint.sh` tar extended to the supervision layer + Termux files; `android_ctl.sh` gained gated `devconf get|put` (`max_phantom_processes` → 2147483647, rc=0); `master_map_probe.py` JSONC trailing-comma bug fixed, so MASTER_MAP §6b now reads 5 always-on instructions + 32 references instead of `n/a`.
+- Docs: `MEGA.md` retention note (`VERIFIED 2026-10-11`), PLAYBOOK §1 row + new `## 5. TODO` (8 open threads), one appended INBOX.md reply (Agensi). Savepoint `savepoint-20261011_160800` → `3f710fd` = HEAD = both mirrors; tarball 43 MB / 6,446 files. Backups kept: `map_mega.py.bak-20261010-megafiles` and six `*.bak-20261011*`.
+
+### Open threads
+- **Overnight-kill root cause: INCONCLUSIVE.** Logcat had rotated past the ~03:00Z wipe (earliest match 16:40), and `settings_enable_monitor_phantom_procs` / `max_phantom_processes` are `null` on this ROM, so the settings-based mitigation does not exist here. Termux is already in the deviceidle whitelist with `RUN_ANY_IN_BACKGROUND` allow.
+- `max_phantom_processes` reboot persistence unverified. Agensi still unauthenticated (needs user sign-in; free-run balance not determinable). Also open in PLAYBOOK §5: 172 MB pre-prune backup disposition, unreconciled GO-TO-MARKET vs INBOX status, INBOX.md 6,900+ lines archival policy, dead-man alerting unverified, and the whole-Termux-app-kill gap, which has no in-lab fix.
+
+### Do not repeat
+- The mega_files fix does NOT belong in `map_storage.sh`; `map_mega.py` is the only write site, so putting it in the sensitive core script achieves nothing.
+- `master_map_probe.py` already stripped full-line `//` comments — the parse failure was a **trailing comma** at `opencode.jsonc` line 227.
+- Agensi: all four read-only calls return `authentication_required`; no run was burned. Never call `run_skill` blind.
+- Nested `proot-distro login` from inside proot is refused by design, so any outer watcher must live in Termux.
+- The GitLab "evidence gate failure" in the final savepoint was a stale Oct-5 `sessions/*.tmp.*` that `sweep_tmp_leftovers()` had already removed; a plain re-sync passed. Not a fault to debug.
+- Batched `git rev-parse --short A B C` misreads as failure on multiple args; call it once per ref.
