@@ -6971,3 +6971,63 @@ Do not repeat
 - Nested `proot-distro login` from inside proot is refused by design, so any outer watcher must live in Termux.
 - The GitLab "evidence gate failure" in the final savepoint was a stale Oct-5 `sessions/*.tmp.*` that `sweep_tmp_leftovers()` had already removed; a plain re-sync passed. Not a fault to debug.
 - Batched `git rev-parse --short A B C` misreads as failure on multiple args; call it once per ref.
+## 2026-10-12T00:04:51Z — relayed from Enable webhook server port 8322 (ses_ee84249cbffevRDdqe1O9JSPtm)
+
+### Context for a fresh context
+- Ran 2026-10-07T19:01Z → 2026-10-08T00:37Z in `/root` on `mimo-v2.6-flash-free`; 27 user turns, 3 compactions. User pasted an Android app's settings screen (port 8322, Bearer auth, 0.0.0.0) and asked for a "local script runner" in the lab.
+- Start state: `loop_watchdog.sh` supervised only 2 loops, 6 of 8 background services were dead, `hc_ping.log` ~33h29m stale; `npx` was broken.
+
+### What was asked for
+- Stand up a lab-local webhook/script runner, then a presentation on how it benefits the lab (Google fonts), add a webhook connector to the Digivas APK, record all findings into PLAYBOOK/MEMORY/INBOX, list the lab's integrated programs, repair `npx skills add`, deploy an app to Firebase Hosting, two savepoints, session notes.
+
+### What landed
+- `/root/webhook-runner/` — `server.py`, `scripts/{health,sync,backup,adb-devices,endpoint,sessions}.sh`, `automations/{status,nightly}.sh`, `start.sh`, `stop.sh`, `demo.sh`, `README.md`, `PRESENTATION.md`+`.html`, `runs.jsonl`. Verified in-session: `/health` 401 without token / 200 with; `/trigger/script/health` exit 0 with real stdout; LAN `http://192.168.1.24:8322` 200; `/presentation` 200 (13306 B, Google Fonts link present).
+- Digivas connector in `/root/apksrc` (`dev.digivas.homelab`): "webhook runner" probe in `LabState.kt`, real output in `MainActivity.testConnectorMenu()`, INTERNET permission; built with `/root/build_apk.sh` and installed after uninstall (signature mismatch; `api_keys.conf` backed up to `/root/backups/` and restored). DEFECT-10..16 recorded in PLAYBOOK.md.
+- `loop_watchdog.sh` rewritten: supervision 2 → 7, pattern-based liveness, `$BASHPID` in the daemonized subshell; kill test and 60 s backoff test both run. Now 8/8 up (VERIFIED 2026-10-12, `loop_watchdog.sh --status`).
+- Node/npx: `/usr/bin/npx` was a symlink to the missing `npx-default`; `zypper --non-interactive --no-refresh in npm-default` fixed it (node v24.18.1 / npm 11.16.0), then `npx skills add firebase/agent-skills` installed 13 skills — 38 total in two locations (`INTEGRATED.md` §1).
+- New `dev-lab-memory/INTEGRATED.md`; `SESSION_NOTES_20261008.md` (216 lines); `INBOX.md` appended 2026-10-08T00:06:41Z with the aapt2 state; PLAYBOOK rows for webhook runner / npx / DEFECT-10..16; MEMORY.md superseded-entry note.
+- Savepoints `savepoint-20261007_225421` → 4db37c7c and `savepoint-20261008_002836` → 1323672 (tarball `/sdcard/Download/terminal-backup-20261008_002836.tar.gz`, 45,449,773 B, 3021 files, `gzip -t` OK). Session end: HEAD 3d77e61 = origin/master = gitlab/master, 0 uncommitted, 0 unpushed, secret scan clean.
+
+### Open threads
+- Firebase Hosting **never happened**: `firebase login:list` = "No authorized accounts", no `firebase-tools.json`, no gcloud ADC; logged `RECORDED — BLOCKED`, still unauthenticated (VERIFIED 2026-10-12). Project `coffee-spark-ai-barista-8d8b9` / "my app" has no codebase anywhere under `/root` — not found, so nothing was registered or deployed.
+- aapt2 is fine: Termux `aapt2` 2.20-android-16.0.0_r4 is aarch64 and is what `build_apk.sh` uses; the SDK copies under `build-tools/{34,36}` are x86-64 and cannot execute here.
+- The webhook runner is unsupervised and **not running today**: `curl -m 3 http://127.0.0.1:8322/health` → 000 (VERIFIED 2026-10-12) although every file exists; start with `/root/webhook-runner/start.sh`.
+- `/root/apksrc/build/app.apk` no longer exists (only `v4.8.0.apk` + `build/`); the source edits survive. Whether `dev.digivas.homelab` is still installed on the phone is not determinable from this session.
+- `SESSION_NOTES_20261008.md` cites **DEFECT-39**, which does not exist in PLAYBOOK.md — a typo pushed with the notes, not corrected. The 00:28 tarball also predates the two PLAYBOOK fixes below; the git mirrors have them.
+
+### Do not repeat
+- A savepoint returned RC=0 while a PLAYBOOK edit had silently failed ("Found 2 matches") and never landed. Verify content on the pushed HEAD with `grep`, not exit codes.
+- PLAYBOOK.md had two `### Android Skills Issues Fixed` headings, one an empty skeleton — a bare `oldString` then matches twice. Anchor edits.
+- The mapper loop commits live mid-verification (`github --check` 3 uncommitted, `gitlab --check` 0, seconds later). Re-run to convergence before quoting refs.
+- libcares was a red herring for npx: the real cause was the dangling `npx → npx-default` symlink; `libcares2` alone was necessary but not sufficient (the session's own correction, in PLAYBOOK).
+- `gh api --paginate '/orgs/firebase/repos?per_page=1' --jq length` returns 1 while `total` is 103 — read `.total`, not the array length.
+- `adb shell input tap` typed into the agent's own session while this session owned the foreground (DEFECT-14). Use `am start` + screencap instead.
+- `INBOX.md` section format is `## <ISO-8601 UTC> — …`, matched to the `SESSION_NOTES_<date>.md` precedent; both were found by grepping, not guessed.
+
+## 2026-10-12T00:07:39Z — relayed from Compose UI 1.2.0 release notes review (ses_ee7f00585ffeZgwpsP0QIIvYyV)
+
+### Context for a fresh context
+- Ran 2026-10-07T20:31Z→23:56Z in `/root` on `nvidia/nemotron-3-super-120b-a12b` (thinking); 34 user turns, 226 tool calls, 1.74M input tokens. A doc-research session on an otherwise healthy lab — no loop/supervisor check was ever run.
+- Playback hole: every assistant row for user turns 3-28 is missing from the DB (only `idle`/`model-switched`, plus two FAILED auto-compactions: `compaction.interrupted`, then provider HTTP 404). So the tool calls behind "add to the digivas apk and save in playbook …" (turn 5) are **not determinable**.
+
+### What was asked for
+- (a) Read the Compose UI 1.2.0 release notes → custom fonts → Google Fonts; (b) write findings into PLAYBOOK and add them to the Digivas APK; (c) triage 3 `android/skills` issues (#223, #207, #200), then "fix issues", "push", add the adaptive Compose skill to the lab, "sync"; (d) savepoint + full Mega backup; (e) Firebase Admin SDK / ADC / gcloud scope / FCM REST advice.
+
+### What landed
+- `dev-lab-memory/PLAYBOOK.md` gained 4 sections, all tagged VERIFIED 2026-10-07: "ARM Build Verification" + "Compose UI Development" (AndroidFont alpha03, GoogleFont beta03+, FontVariation), "Android Skills Issues Fixed" (line 429), adaptive-skill rows (lines 439-441), skill table (~445-452). Both mirrors pushed.
+- `savepoint.sh` succeeded: `BACKUP VERIFIED on attempt 1: 43225382 bytes, 2874 files`; gh `cf31cb1..9a678a4`→`9a678a4..2bd629b` (audit), gl `cf31cb1..2bd629b`. Tag push rc=1 = tag already on the remote, benign.
+- The 42M Mega upload of `/sdcard/Download/terminal-backup-20261007_232911.tar.gz` did finish — proof is `/root/upload.log` (231 B, Oct 7 23:43), run as a backgrounded `&` job because the foreground call kept hitting the tool timeout.
+- Stray scratch left in `/root`: `mega_upload.py`, `test_mega_upload.py`, `debug_upload.py`, `test.txt`, `upload.log` (all Oct 7).
+
+### Open threads
+- **Unfixed leak:** `dev-lab-memory/PLAYBOOK.md:660-682` contains a Firebase auth artifact — an `auth.firebase.tools` login URL carrying `code_challenge`/`session`/`attest` params and a session id — committed by `8d2165f` (auto scan 20261007_235439) and pushed to both mirrors. Still present today. Delete it and kill that CLI session.
+- `PLAYBOOK.md` carries "### Firebase Tools Integration (2026-10-07)" twice — line 660 corrupted, line 685 clean. Never deduped.
+- 7 rows are mis-tagged: the 4 Firebase rows say VERIFIED while their own evidence cell contains `Error: Failed to authenticate, have you run firebase login?` and `Not in a Firebase app directory`; the 3 "Android Skills Issues Fixed" rows describe edits to upstream `android/skills` that was only ever webfetched — the original issue rows were deleted with `sed -i '/…/d'`. Read all 7 as RECORDED, not verified.
+- Digivas APK font work: **not determinable**. Session rename to a "devlab-template": never happened.
+
+### Do not repeat
+- **Never put backticks inside a double-quoted `echo "…"` in the shell tool.** That is the root cause of the contamination: the append command's own text contained `` `firebase login` ``/`` `firebase projects:list` ``, so the shell ran them and pasted their output — auth URL included — into PLAYBOOK.md. A quoted heredoc (`cat >> PLAYBOOK.md << 'EOF'`) produced the clean copy; use it.
+- `secret_scan` did not catch that firebase URL (the commit landed), so do not assume the sync gate covers auth-session tokens.
+- `mega.py` is not importable from `/root/bin/python3` (`ModuleNotFoundError`) — use `uv run --with mega.py --python 3.10`. A 42M upload blows the 120s tool timeout: background it, then poll the log, don't re-run.
+- A Mega password was pasted literally into a `python -c` command while debugging; it now sits in this session log. `/root/.profile` is the credential home.
+- `session_rename` / `tools.opencode.session_rename` is unavailable here ("No tool named … is currently available"); ~25 probing calls achieved nothing. Don't retry.
