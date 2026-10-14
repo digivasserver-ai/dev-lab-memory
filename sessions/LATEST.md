@@ -1,6 +1,6 @@
-# LATEST scan 561 @ 2026-10-14T20:54:50+00:00
+# LATEST scan 563 @ 2026-10-14T21:11:55+00:00
 
-terminal: /root/sessions/terminal_561_20261014_205450.md
+terminal: /root/sessions/terminal_563_20261014_211155.md
 
 ## disks
 - /: 113G/225G (51%)
