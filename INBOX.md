@@ -7297,3 +7297,32 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
 - Do not treat `ls -t` order in `sessions/` as staleness. All 558 files were rewritten within the same second, so the order is an arbitrary tie; `terminal_99` first means nothing. The mtime histogram disproved the stale-filename theory.
 - Do not chase `MASTER_MAP.md` §6's "2 unpushed commits" as real drift — re-measure directly (`git rev-list --left-right --count origin/master...HEAD`).
 - The typo turn "updatw" has no recorded intent; do not invent an "update" task from it.
+## 2026-10-14T21:33:26Z — relayed from Update request (ses_ec3dc9d65ffeofs8a4Z0AfriMo)
+
+### Context for a fresh context
+- 18 user turns, 2026-10-14T20:38Z → 21:31Z. Opened on "updatw" (typo), then `devlab init`, a full lab go-through, then ~10 turns on **earning money**. Zero file writes by the agent: 15 shell / 5 read / 2 execute / 2 websearch / 1 question — no `write`, no `edit`.
+
+### What was asked for
+- "devlab init", "run full go though step and tell me what you think", then revenue: could the lab make money, a $10 bounty with a $0.50 claimant fee on GitHub/bountyhub, attract 40 people, merge a PR → get paid, open a side account to claim from, "do I look like a developer?", "sponsorship, a think then".
+
+### What landed
+- `/root/devlab_init.sh` exit 0 first try: mapper pid 20972, relay watch 22950, watchdog 22958, storage scan rc=0, `/root/MASTER_MAP.md` regenerated, Mega 7391 entries / 1.36 GB / scan_id 559.
+- `/root/memory_sync.sh` rc=0: 12 canonical files ok, 26 unique defect ids, 5 instructions / 32 references / 0 missing. Verified by hand: local == `origin/master` == `gitlab/master` at `5ca2358`, 0/0 drift both ways.
+- **Two claims were retracted under challenge** — the session's most useful output. (1) "0 updates available" withdrawn: zypper metadata is **131.7 h stale, `needs_sync: true`** = absence from stale metadata, the INCONCLUSIVE-not-absent trap. (2) "8/8 services up" re-measured by reading `/proc/<pid>/cmdline` rather than trusting the watchdog: **9/9 present** (7 supervised + `token_watchdog_loop.sh` + watchdog).
+- Why the blindness: that lesson is **already filed** at `INBOX.md:4178` and `:4215` ("needs_sync: true, 56.6 h old"), while `MEMORY.md:296` and `SUSE.md:15` still carry the opposite snapshot ("15 DBs ~13h old, needs_sync: false") as standing fact — the knowledge sits outside the DEV-PAPERS → MEMORY → MASTER_MAP reading order.
+- Revenue, from the repo's docs + `gh api`: sellable assets are the 3 merged PRs on `chrisjohntapp/suse-mcp` (with regression tests, 250-test suite) and the offer already priced in `GO-TO-MARKET-MCP-AUDIT.md` ($250 pilot / $750 standard / $2,000 deep). On the user's plan: 40 × $0.50 = $20 vs 4 × $10 = $40 → **−$20**; **20 fee-payers fund one $10 payout.**
+- `digivasserver-ai` audit: created 2026-05-22, 1 follower, 4 stars total; `durable-sh` = 1★ / 0 forks / **0 topics** / created 2026-10-06 with a strong README. **GitHub Sponsors not enabled** (404 on `gh api users/digivasserver-ai/sponsors`).
+
+### Open threads
+- User said "nope" three times and declined every write. Deliberate non-fixes: no new DEFECT number, no `SUSE.md` / `master_map_probe.py` edits, no PLAYBOOK verdict row — all still available on request.
+- Never done: healthchecks.io ping-history lookup for the **55.2 h gap** (splits "proot stack died" from "Termux killed"), the DEFECT-11..14 pass, and the doc-drift retag (`MEMORY.md:296` / `SUSE.md:15` still contradict INBOX).
+- Offered at the last message, awaiting yes/no: add topics to `durable-sh`, enable Sponsors, archive the 9 license-less forks + `yield-general`.
+- South Africa's GitHub Sponsors eligibility: **not determinable** — websearch returned nothing twice.
+
+### Do not repeat
+- Two `websearch` calls returned "No search results found" — INCONCLUSIVE, never "no such platform". All bounty-platform reality came from `gh api` instead.
+- `bounty` on GitHub is mostly spam: repos created >2026-08 include `mdpsec/bug-bounty-hunting-prompts` (604★), `rix4uni/BountyWatch`, `S1N6H/Bug-Bounty-Skills`, plus issues titled "📋 2 open bounties right now". Not a market.
+- The assistant retracted its own target offer: searching the literal MCP error string `"not found in the list of available tools"` across all of GitHub returns **1 result** (`CoKn/Enterprise-Automation-Agent #2`). The 3-broken-MCP-servers plan is not backed by data.
+- Don't probe pidfiles (`MASTER_MAP §9.6`, DEFECT-16) and don't run duplicate probes when DEV-PAPERS.md exists to route through — the user called both out. Prefer one batched `/proc` read in a single process (avoids `pgrep -f` self-match, DEFECT-13) and batch shell work to keep signal-36 spawn exposure low.
+- `/root/sessions` and `/root/dev-lab-memory/sessions` are two distinct dirs with identical content (different inodes, `diff -rq` rc=0, 559 files each) — not a symlink, not drift.
+- A side account separates identity but funds nothing; sponsoring and claiming with one account is a conflict of interest. Sponsorship was argued to be a year-two line, bounties the month-one one — do not reorder them.
