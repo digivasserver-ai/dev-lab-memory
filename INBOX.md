@@ -7260,3 +7260,40 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
 - `webfetch` is blocked by **403** on fiverr.com, upwork.com and upwork.com/freelance-jobs/kotlin — do not retry. 404 on `algora.io/bounties`, `nlnet.nl/oisrestack`, `labour.gov.za/DOL/learnerships`, `fieldagent.net/countries`. It cannot render PDFs (`YES` practice note).
 - Do not re-prove the profile rewrite or the grants-doc correction — both are committed and verified. Do not re-derive that Canta is a good fit; that is settled.
 - Do not sell NLnet CodeSupply as near-term income. It is a 3–5 month, post-milestone track with a European-dimension gate.
+
+## 2026-10-14 20:45Z — relayed from Update request (ses_ec3dc9d65ffeofs8a4Z0AfriMo)
+
+### Context for a fresh context
+
+- Lab was **dark**, not broken: mapper loop, relay watch **and the watchdog itself** were all absent at session start; only `devlab_init.sh` revived them.
+- Memory layer intact — `/root/dev-lab-memory/MEMORY.md` 91K, `/root/STORAGE_MAP.md` 17K, `/root/sessions/LATEST.md`; mirrors at rest on the last 2026-10-12 commit, nothing pending.
+
+### What was asked for
+
+- Turn 1 "updatw" — unparseable typo; agent asked which update was meant, never answered.
+- Turn 2 "devlab init" → run the one-word command `/root/devlab_init.sh`.
+- Turn 3 "run full go though step and tell me what you think" → a full verification pass over the stack plus an assessment.
+
+### What landed
+
+- `/root/devlab_init.sh` exit 0, every step on try 1 (log `/tmp/opencode/devlab_init.log`): mapper pid 20972, relay pid 22950, watchdog started by `devlab_ensure_stack.sh` pid 22958; `map_storage.sh` rc=0; `MASTER_MAP.md` regenerated; `map_mega.py` 7391 entries, scan_id 559, 1,360,337,137 bytes.
+- That scan's own sync committed and pushed both mirrors (`sync 20261014_204219` + `audit github_sync` in `/root/dev-lab-memory/audit.jsonl`).
+- Read-only pass, from its own probes: `loop_watchdog.sh --status` → **8/8** up; memory repo clean, `HEAD == origin/master == gitlab/master` (0/0 drift both); zypper dry run → **0** pending updates; SUSE MCP 11/11 healthy; 25 global + 25 project android skills matching; disk 113G/225G (51%); no tmp leftovers.
+- Biggest finding: **851 rows in `audit.jsonl` jump `2026-10-12T13:29Z → 2026-10-14T20:42Z`** — a ~55 h dark period, the longest in the file (all others ≤16 h). No message reached the operator.
+- Doc drift confirmed: `PLAYBOOK.md` DEFECT-26 is still headed **OPEN**, but the symptom no longer reproduces — `master_map_probe.py:224-227` strips trailing commas and `MASTER_MAP.md:81` now prints `instructions: 5 always-on | 32 on-demand references`.
+- **No file was written or edited by this session and no commit/tag was made by hand** — every write came from the init script's own sync path.
+
+### Open threads
+
+- Session ended on a question, unanswered: start with **(1)** proving healthchecks.io actually delivers (a 55 h outage was silent; `hc_loop.sh` is up by pattern but `/tmp/hc_loop.pid` does not exist), or **(2)** DEFECT-11's `healthy` predicate (false-green card). **Neither was started.**
+- DEFECT-11..14 (found 2026-10-07) still OPEN, untouched 7 days: false-green storage card; two cards that can never work (launcher uid cannot read `/root`); `start.sh` `pkill -f` self-kill; `input tap` landing in a live agent terminal. Decision needed — fix or park with a reason.
+- Retag DEFECT-26 FIXED and drop the phantom "2 unpushed commits" line from `MASTER_MAP.md` §6 — it generates *before* the sync that pushes, so the drift it reports always evaporates. Not done.
+- Root cause of the 55 h dark period is still unproven; the 03:00 logcat evidence is gone to rotation.
+- Minor, untouched: `INBOX.md` is 7262 lines and relay-appends forever (pre-existing TODO); `/root/sessions` is a real copy of `dev-lab-memory/sessions` (558 `terminal_*.md` each + `LATEST.md`, different inodes, `diff` clean), so every scan writes the whole set twice — the `cp` path AGENTS.md flags as signal-36 exposure.
+
+### Do not repeat
+
+- Do not read a missing `started_at` column as a defect: `storage_map.db` `scans` is `id, ts` only. The session's first query errored there and correctly labelled it its own mistake.
+- Do not treat `ls -t` order in `sessions/` as staleness. All 558 files were rewritten within the same second, so the order is an arbitrary tie; `terminal_99` first means nothing. The mtime histogram disproved the stale-filename theory.
+- Do not chase `MASTER_MAP.md` §6's "2 unpushed commits" as real drift — re-measure directly (`git rev-list --left-right --count origin/master...HEAD`).
+- The typo turn "updatw" has no recorded intent; do not invent an "update" task from it.
