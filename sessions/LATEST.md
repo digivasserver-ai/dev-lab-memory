@@ -1,9 +1,9 @@
-# LATEST scan 565 @ 2026-10-14T21:42:34+00:00
+# LATEST scan 566 @ 2026-10-15T19:26:35+00:00
 
-terminal: /root/sessions/terminal_565_20261014_214234.md
+terminal: /root/sessions/terminal_566_20261015_192635.md
 
 ## disks
-- /: 113G/225G (51%)
+- /: 111G/225G (50%)
 - /dev: 2.4M/2.7G (1%)
 - /linkerconfig/ld.config.txt: 1.2M/3.4G (1%)
 - /vendor: 1.3G/1.3G (100%)
@@ -11,7 +11,7 @@ terminal: /root/sessions/terminal_565_20261014_214234.md
 - /product: 1.5G/1.5G (100%)
 - /odm: 692K/692K (100%)
 - /apex: 28K/3.4G (1%)
-- /sdcard: 113G/225G (51%)
+- /sdcard: 111G/225G (50%)
 
 ## .deb
 - nautilus_nutstore_amd64-1.deb (63728)
