@@ -7375,3 +7375,29 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
 - Two falsified theories from the zero-window hunt: **not** a WAL-mode stale read (read-only and read-write connections returned the same stale `max(time_created)`), and **not** a seconds-vs-milliseconds unit bug (comparison is consistently ms).
 - The 20:05–20:15 window-chase was mostly honest idle windows: token rows flush one step after the step being watched, so a window never catches its own in-flight turn. `mode=ro` on opencode.db is fine and sees live rows — the live table is `session_message`, not `message`/`part`.
 - "No Orbot installed" was **RECORDED from a 6-day-old snapshot**, not verified; the user has Orbot. Refresh via `/root/list_apps.sh` before asserting what is on the phone. `devlab init` also self-healed the unpushed commit (auto-push during the scan).
+
+## 2026-10-15T22:45:01Z — relayed from Memory sync (ses_ebe42f79fffe35QC5brBa3RNOK)
+
+### Context for a fresh context
+- aarch64 openSUSE Tumbleweed proot on SM-S721B / r12s, working dir `/root`, agent `build`, model `deepseek-v4.1-flash-free` (variant max). Session lived 31 s (22:44:30Z → idle 22:45:01Z), cost 0.0, 17,235 in / 213 out / 80 reasoning / 18,304 cache-read.
+- Lab state at that moment, from the script's own probe: root 112G of 224G (50%), MASTER_MAP regenerated 2026-10-15T22:44:32+0000. Continues the thread whose 20:51Z relay entry recorded ADB down (`/root/adb_main.sh devices` → no r12s transport) — this session touched no device or ADB state, so that is **not determinable** from this data.
+
+### What was asked for
+- One user turn, the literal text `mem sync` — the AGENTS.md one-word command for "memory sync". Intent: run `/root/memory_sync.sh` and report. No question, no clarification, no second turn.
+
+### What landed
+- One `shell` call: `/root/memory_sync.sh` (timeout 300000), stored `status: completed`, `executed: false`, `metadata.exit: 0` — the run took ~27 s and **completed cleanly**, not the truncated mid-call state seen in the earlier init relays.
+- Script output, verbatim: `-- map --` MASTER_MAP updated 22:44:32Z; `-- config -- instructions: 5  references: 32  missing: 0`; all **12 canonical files ok** (MEMORY.md, MASTER_MAP.md, DEV-PAPERS.md, STORAGE_MAP.md, CREDENTIALS.md, GITHUB.md, GITLAB.md, MEGA.md, SPIDER_MAP.md, README.md, audit.jsonl, sessions/LATEST.md); `-- defect numbering -- 27 defect entries, all ids unique` (consistent with DEFECT-27 being the last one filed in the 20:51Z entry — no duplicates, no renumbering).
+- Mirrors: GitHub pushed **twice**, `b6a67e0..e9c8684` then `e9c8684..03b8fc0`, both `master -> master`. GitLab reported `up to date, nothing new` on **both** checks.
+- Session side: nothing else. No files authored, no hand commit, no INBOX/MEMORY/PLAYBOOK edit.
+
+### Open threads
+- **The assistant's closing summary overstates the GitLab result.** It says GitLab "second push landed while checking, then synced", but the stored script output shows `gl: up to date, nothing new` twice. The observed GitLab behaviour is *no push was needed*, not *a second push landed*. The two GitHub pushes are real; the GitLab sync story is an inference, not evidence.
+- **Master is now ahead of gitlab/master by 2** (verified read-only at relay time: `git -C /root/dev-lab-memory status -sb` → `## master...gitlab/master [ahead 2]`, `log --oneline -3` → `57e8cb5 sync 20261015_224711`, `4f94f97 auto scan 20261015_224659`, `03b8fc0 sync`). Post-session commits from the supervised loops, not from this session; GitLab will catch up on the next `gitlab_sync.sh`.
+- Why GitHub was pushed twice in one run (master_map writes MASTER_MAP.md mid-run, then the audit append lands after the first push) is a known-benign ordering artifact, **not explained here**.
+
+### Do not repeat
+- Do not re-run `memory_sync.sh` to "confirm" it: the output above is the completed run, exit 0. Re-running only adds another pair of pushes.
+- Session 1 turn = the whole job. There is no hidden second request and no unanswered question — unlike the 20:51Z forks, nothing was left mid-flight.
+- `session_message.data` is **flat JSON** (`text` for user rows, `content` for assistant rows), not the `parts[]` wrapper — the obvious `data->parts` read returns nothing and looks like an empty session. Tool payload lives at `content[].state.input` / `state.content[].text`.
+- DEFECT-27's two `token_watchdog.py` bugs (legacy `message`/`part` tables; `time_created`-only filter) are already fixed and verified. Do not re-hunt the zero-window mystery.
