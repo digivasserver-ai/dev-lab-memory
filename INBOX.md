@@ -7349,3 +7349,29 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
 - Do not read "no assistant reply" as "init failed" — the session was cut ~4 s in, mid-call. Verify init via `/tmp/devlab_init.*.out` and `/tmp/devlab_watch.log`, not via the transcript.
 - `/tmp/devlab_init.out` (dated Oct 6) is stale; current per-step output is in the `.label.out` files, and `/tmp/devlab_watch.init.out` is the watchdog's own copy of the same run.
 - The init `-- checks --` block only reports env-presence (set/set), never values; nothing secret leaks there.
+
+## 2026-10-15T20:51:39Z — relayed from DevLab initialization (fork #1) (ses_ebeaf4995ffebE5EiiRBOKCVpT)
+
+### Context for a fresh context
+- Day-start `devlab_init.sh` on the aarch64 openSUSE Tumbleweed proot (SM-S721B / r12s, Android 16). This fork interleaved with its parent (row order in `session_message` is shuffled); intent is readable from the 9 user turns alone.
+- Opening state: memory files present, mapper pid 26517 / relay pid 29024, **watchdog absent → restarted** (init echoed pid 29029, daemon logged 29079), local scan rc=1 on try 1 (signal 36) then scan_id 569, mega map 7391 entries / 1.36 GB, master map regenerated 19:28:52 (root 111G of 224G, 49%). Nutstore parked.
+
+### What was asked for
+- Sequence: `devlab init` → `debug` → `save` → `all systems up` → F-Droid proxy error → `memory sync` → `.` → protoprimer issue link → `i have orbot`. Mostly lab health; the tail is device-side F-Droid/Orbot help.
+
+### What landed
+- **DEFECT-27 found, fixed, VERIFIED** (`/root/dev-lab-memory/PLAYBOOK.md`, now 27 unique DEFECT ids). The token watchdog had been blind since creation: **3570 consecutive `max_total=0` windows from 2026-10-08, never one real reading.** Two stacked bugs in `/root/devspace/scripts/token_watchdog.py`: (1) `fetch()` read the abandoned legacy `message`/`part` tables (last written Oct 3) while the live server writes `session_message`; (2) the WHERE clause filtered on `time_created` alone, but assistant rows are physically written at step *completion* with `time_created` backdated to step start, so any step completing inside a window was structurally invisible — fixed by also matching `time_updated`. v2 tokens carry no `total`; it is derived as `input+output+reasoning+cache.read+cache.write`. Backup at `scripts/token_watchdog.py.bak-20261015`; patch confirmed present in the file.
+- Verified live, not just by replay: first non-zero window 20:15:37 `max_total=64383`; 20:41:45 `ALERT: max_total=73594`; still streaming at relay time (`/tmp/token_watchdog_loop.log` 20:51:10 `max_total=98776`).
+- `memory_sync.sh` rc=0, both mirrors pushed. Savepoint: backup 51,135,589 B / 7662 files, both mirrors converged at `2f2eb10` (verified `git -C /root/dev-lab-memory log --oneline -1`), tag `savepoint-20261015_203652`, tarball `/sdcard/Download/terminal-backup-20261015_203652.tar.gz` (49M). `git status` clean, `master...gitlab/master` no drift. "All systems up" check: 8/8 services, watchdog pid 29079, scans 574 @ 20:28:55 / 573 @ 20:23:18.
+
+### Open threads
+- **ADB still down** — re-verified at relay time: `/root/adb_main.sh devices` → `no r12s (R5CY63RDARF) transport found`. Transport rotated, autoconnect has not re-paired. This is what blocked live verification of the F-Droid fix.
+- F-Droid `failed to connect to /127.0.0.1 (port 9050)` diagnosed only from outside: proxy set to Orbot's SOCKS port, refused → Orbot not running / background-killed / port remapped. Fixes offered (HTTP Proxy → None, or start Orbot). **Never verified on-device** — the 9050 listener was never checked. Left with the user.
+- protoprimer issue #143 (`AddShellDriverSh`, $75 bounty, competing PR #144): assistant asked what was wanted (implement / explain / other) and **got no answer**. Nothing cloned, nothing started.
+- ALERT noise is a deliberate non-decision: `TOKEN_OVER=5000` (`/root/token_watchdog_loop.sh:24`) against steps running 40K–370K tokens ⇒ ALERT on nearly every active window. Knob flagged, not changed. `token_watchdog_loop` pid drifted 30497 → 22162, assumed supervised self-heal, **not explained**. Nutstore still unusable headless (401).
+
+### Do not repeat
+- Two `token_watchdog_loop.sh` processes is a **false positive** — `OUTFILE=$(python3 ...)` forks a command-substitution subshell of the same script per window. Watchdog "pid churn" 29029 → 29079 is **also cosmetic**: init echoed the pre-`setsid` wrapper pid, the daemon logged its own. One start, not two. Both cleared — don't re-investigate.
+- Two falsified theories from the zero-window hunt: **not** a WAL-mode stale read (read-only and read-write connections returned the same stale `max(time_created)`), and **not** a seconds-vs-milliseconds unit bug (comparison is consistently ms).
+- The 20:05–20:15 window-chase was mostly honest idle windows: token rows flush one step after the step being watched, so a window never catches its own in-flight turn. `mode=ro` on opencode.db is fine and sees live rows — the live table is `session_message`, not `message`/`part`.
+- "No Orbot installed" was **RECORDED from a 6-day-old snapshot**, not verified; the user has Orbot. Refresh via `/root/list_apps.sh` before asserting what is on the phone. `devlab init` also self-healed the unpushed commit (auto-push during the scan).
