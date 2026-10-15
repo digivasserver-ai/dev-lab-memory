@@ -89,3 +89,11 @@ RAM, 224G `/data` at 33%, 1080x2340 @450dpi, arm64-v8a, Android 16. This TV is
 - Board: changi
 - Fingerprints: oboni/DVB99OB/changi:14/UKNV.260504.001/15339957:user/release-keys
 - Verified boot: green, release-keys
+
+## USB mass storage (VERIFIED 2026-10-16)
+- Only storage device seen so far: `Alcor Micro / Mass Storage Device` (058f:1234). vold cannot parse
+  its partition table (`sgdisk failed to scan /dev/block/vold/disk:8,0`, exit 8) → unmountable,
+  `size=-1 label=Generic`. /dev/block/sda root-only; sysfs SELinux-denied; `adb root` denied.
+- Both TV file managers embed `com.github.mjdev` libaums (userspace mass-storage driver); File Manager +
+  (com.alphainventor.filemanager) holds USB permission (uid 10097) but showed no USB tile for this drive.
+- File Manager "Access from network" FTP exposes internal storage only. Details: `wiki/ANDROID-USB-BRIDGE.md`.

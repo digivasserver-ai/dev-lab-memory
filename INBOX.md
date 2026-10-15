@@ -7401,3 +7401,29 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
 - Session 1 turn = the whole job. There is no hidden second request and no unanswered question — unlike the 20:51Z forks, nothing was left mid-flight.
 - `session_message.data` is **flat JSON** (`text` for user rows, `content` for assistant rows), not the `parts[]` wrapper — the obvious `data->parts` read returns nothing and looks like an empty session. Tool payload lives at `content[].state.input` / `state.content[].text`.
 - DEFECT-27's two `token_watchdog.py` bugs (legacy `message`/`part` tables; `time_created`-only filter) are already fixed and verified. Do not re-hunt the zero-window mystery.
+
+## 2026-10-16T00:20Z — relayed from opencode TV/USB session (manual handoff at 80% context)
+
+### Context for a fresh context
+- Same lab (aarch64 openSUSE proot on r12s). Session: `mem sync` → "connect to TV" → "test ashell" (aShellYou launched on TV, focus OK) → user: "3 storage devices connected [to TV] but nothing pulling" → FTP/SSH/"scrapy" probes → user frames the direction: bridge Android↔storage gap, "terminal link as good as a PC" → 80% wrap.
+- Watchdog at wrap: `token_watchdog_loop.sh` ×2 + `token_watchdog.py` running (×2 = known-benign dup, see 22:45Z entry).
+
+### VERIFIED 2026-10-15 23:00Z → 2026-10-16 00:20Z
+- **TV storage**: only storage device to enumerate: `Alcor Micro / Mass Storage Device` (058f:1234, /dev/bus/usb/002/004, attach 01:22:55 SAST via keyboard swap). vold `sgdisk failed to scan /dev/block/vold/disk:8,0` (exit 8 ×3) → 0 volumes → unmountable; `DiskInfo{disk:8,0} flags=ADOPTABLE|USB size=-1 label=Generic` — same signature as phone mystery SSD (2026-10-09, disk:8,96). Raw read impossible: /dev/block/sda `brw------- root root`; sysfs SELinux-denied; `adb root` denied BOTH devices (production builds).
+- **TV file managers embed a userspace USB driver**: both `com.alphainventor.filemanager` ("File Manager +") and `com.cxinventor.file.explorer` dex-contain `com.github.mjdev` libaums (`mjdev`, `UsbFile`, `bulkTransfer`, `claimInterface`, `Fat32`, `CSW`). alphaInventor holds USB permission for the Alcor drive (uid 10097). Home screen showed NO USB tile for this drive.
+- **File Manager FTP** ("Access from network", banner "File Manager ready"): works on 192.168.1.12:1069; exposes ONLY internal storage root `device`; `/storage`, `/mnt`, `/sdcard`, `..` refused. Currently STOPPED (1069 refused). Creds on TV screen — **not stored in this repo**.
+- **TV ports**: 5555 adb; 8443 TLS (unnamed); 9000 (accepts, empty). No SSH. adb shell (uid 2000) is the access — SSH unnecessary.
+- **proot toolkit**: zypper has testdisk/photorec/qphotorec 7.2, gnu_ddrescue, ntfs-3g 2026.7.7, mtools, exfatprogs; fuse3 installed but `/dev/fuse` Permission denied → no FUSE in proot.
+- **Prior art**: libaums Apache-2.0 (SCSI+FAT32+httpserver module); EtchDroid GPL-3.0 write-only, no HDD/SSD/hub. The unbroken read→toolchain→write→integration loop is the open gap.
+- **Artifact written**: `wiki/ANDROID-USB-BRIDGE.md` (concept + method + phases + limits + experiments).
+- TV screenshots + pulled APKs in `/tmp/opencode/` (NOT committed; evidence gate). exec-out PNGs from the TV carry a wrapper prefix line ("Init wrapper sys mutex successful. Pid:…") — strip to `\x89PNG` before parsing.
+
+### Open threads for next session
+1. MJDEV UI path: where does File Manager +'s libaums browsing live (UsbAttachActivity fired on attach)? Home tiles didn't show it.
+2. Restart "Access from network" with a drive attached → re-list FTP root → check for USB roots.
+3. User to try the other 2 drives one at a time in the keyboard's (known-good) port; `tv_usb_watch.sh` (30-min watcher from 23:31Z; log `/tmp/opencode/tv-usb-watch.log`) covers the meantime.
+4. Bridge prototype: sector-0 read of the Alcor drive → first-ever view of its partition table.
+5. When P2 starts: `zypper in testdisk photorec gnu_ddrescue ntfs-3g mtools exfatprogs`.
+
+### Do not repeat
+- No `adb root` retries; no raw-dd-as-shell retries; FTP will not show USB while vold can't mount; don't commit APKs/screenshots (evidence gate); don't store FTP creds in the repo.
