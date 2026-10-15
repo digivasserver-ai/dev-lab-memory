@@ -32,6 +32,14 @@ moment and will drift.
 - UID 2000(shell), not root. No `su`.
 - Product string: DVB99OB (so `adb devices -l` shows `product:DVB99OB`)
 
+## Wireless ADB pairing (2026-10-15)
+- User calls this set the "Omega Android TV"; the device self-reports `ro.product.manufacturer=Changhong`, `ro.product.model=AI PONT`, `ro.product.device=DVB99OB`, `ro.product.name=changi` — same physical TV as the profile above (serial G99GLO0CHOD00138042, the pairing GUID confirmed it). VERIFIED 2026-10-15
+- Paired over wireless debugging: `adb pair 192.168.1.12:36755 <pairing code>` -> `Successfully paired to 192.168.1.12:36755 [guid=adb-G99GLO0CHOD00138042-IConDf]`. **Never store the pairing code in this repo** (one-time, expires).
+- `adb connect 192.168.1.12:36755` **fails** ("failed to connect", entry shows `offline`): that port is the pair target only. Pairing itself makes adb auto-discover the TV over mDNS, and it appears as `adb-G99GLO0CHOD00138042-IConDf._adb-tls-connect._tcp  device`.
+- The serial alone is NOT a valid `-s` target for an mDNS device (`device 'G99GLO0CHOD00138042' not found`); use the mDNS name or the fixed transport. The guid suffix changes on re-pair.
+- After pairing, `adb connect 192.168.1.12:5555` still works, so the TV is reachable by BOTH transports; `/root/adb_tv.sh` (fixed 5555) is unaffected.
+- Scope entries added 2026-10-15 in `/root/devscope/devices.md` for: `192.168.1.12:36755` (pair-only, rotates) and the mDNS name (read+state; re-add after re-pairing). `## Authorised destructive` still lists the phone `r12s` only — the TV is NOT destructive-authorised.
+
 ## Apps (3rd party, user)
 - 9 user apps: Anydesk, Betapix Pluginstream TV, WebView Dev, aShellYou (in.hridayan.ashell), TCL Browser, VLC, Google Videos, WADB, File Manager
 
