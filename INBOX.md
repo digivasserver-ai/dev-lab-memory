@@ -7427,3 +7427,31 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
 
 ### Do not repeat
 - No `adb root` retries; no raw-dd-as-shell retries; FTP will not show USB while vold can't mount; don't commit APKs/screenshots (evidence gate); don't store FTP creds in the repo.
+## 2026-10-15T23:50:31Z — relayed from Memory sync (ses_ebe0b58d4ffe8xF2uXVGbh823j)
+
+### Context for a fresh context
+- Span 2026-10-15 23:45Z → 23:50Z, dir `/root`, 3 user turns: `mem sync` → "check last session md" → "can you proceed".
+- Committed `dev-lab-memory/SESSION_INDEX.md` was from 2026-10-06T13:21:45Z: 18 sessions / 508 lines / 35 KB, newest entry "Subagent context isolation". No shell script runs `/root/session_index.py` (grep over `*.sh` in /root → only `knollage.sh` mentions it), so it is manual-only and went 9 days stale.
+
+### What was asked for
+- Run the memory sync, then show the latest session md, then ("can you proceed") diagnose the stale index and regenerate it.
+
+### What landed
+- Turn 1, `/root/memory_sync.sh` rc=0: MASTER_MAP 23:45:21Z; `-- config --` 5 instructions / 32 references / 0 missing; 12/12 canonical files; 27 defect entries, IDs unique; GitHub pushed twice (`a6a90b7..d2cda6f`, `d2cda6f..e9c9d5a`), GitLab "up to date, nothing new" ×2. Mirror state independently verified: local, `gh api repos/digivasserver-ai/dev-lab-memory/branches/master` and `glab api .../commits/master` all at `e9c9d5a`.
+- Root cause VERIFIED: `session_index.py --print` → 4043 sessions / 2,470,227 bytes. `relay_watch.sh` runs one `opencode run --title "relay <id>"` per idle terminal; **3848** rows are `relay ` sessions = 2.2 MB of that dump.
+- Patched `/root/session_index.py` (backup `/root/session_index.py.bak-20261015`): `render(..., include_relays=False)` drops titles starting with `relay `, the header *reports* the excluded count, new `--include-relays` flag, docstring paragraph at lines 36-43. `py_compile` ok; `--print` → 195 sessions, 3848 excluded, 163,983 bytes / 3914 lines.
+- Regenerated in place: `dev-lab-memory/SESSION_INDEX.md` 163,984 bytes, mtime 23:50:09Z, header "sessions found: **195** (relay_watch.sh pump sessions excluded: 3849; --include-relays to keep them)". Totals table: 195 sessions, 11621 assistant calls, 90,912,155 input tokens. Date buckets continuous 2026-09-30 → 2026-10-15 (none on Oct 12-13); 121 sessions start Oct 08.
+- Previews kept out of the repo: `/tmp/opencode/si_preview.md` (2.4 MB) and `si_filtered.md`.
+
+### Open threads
+- The final `/root/memory_sync.sh` (launched 23:50:12Z) was **still running** when the session ended — commit/push of the regenerated index is NOT verified. At relay time `git -C /root/dev-lab-memory status -sb` → `## master...gitlab/master [ahead 1]` with ` M SESSION_INDEX.md`, ` M MASTER_MAP.md`; last commit `f858106 auto scan 20261015_235000` (supervised loop, not this session). Re-check before assuming it landed.
+- `secret_scan` / `check_evidence.sh` have not yet run over the new 164 KB index; the script's own redaction is claimed but unverified. (A loose 32+ char grep returns 11 hits — that is session ids/hashes, not a secret finding; the sync gate is the real test.)
+- Nothing wires `session_index.py` into any loop or sync script — the staleness *cause* is still unfixed; regeneration stays manual.
+- Turn 2 only listed `sessions/` (LATEST.md = scan 586 @ 23:42:04Z, `terminal_586_20261015_234204.md`); no conclusion drawn about which "last session md" was meant.
+
+### Do not repeat
+- Do not re-run `memory_sync.sh` to "confirm" turn 1 — mirrors were verified at `e9c9d5a` via both forge APIs.
+- `session_message.data` is flat JSON (`text` on user rows, `content` on assistant rows); a `data->parts` read returns nothing and looks like an empty session.
+- Session titles are auto-derived: cloudstream / digivas-connect / teaching-pipeline work does not appear by name. Validate coverage by date buckets, not by keyword grepping titles.
+- In-session classifier bug worth not repeating: splitting on `"\n## "` eats the prefix and strips 3 chars off every title ("relay ses_" → "ay ses_"). Use `re.split(r"(?m)^## ", text)`.
+- Relay-session volume is pump output, not lost human history — do not treat the 4043 row count as unread work.
