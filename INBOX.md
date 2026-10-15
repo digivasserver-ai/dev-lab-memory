@@ -7326,3 +7326,26 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
 - Don't probe pidfiles (`MASTER_MAP §9.6`, DEFECT-16) and don't run duplicate probes when DEV-PAPERS.md exists to route through — the user called both out. Prefer one batched `/proc` read in a single process (avoids `pgrep -f` self-match, DEFECT-13) and batch shell work to keep signal-36 spawn exposure low.
 - `/root/sessions` and `/root/dev-lab-memory/sessions` are two distinct dirs with identical content (different inodes, `diff -rq` rc=0, 559 files each) — not a symlink, not drift.
 - A side account separates identity but funds nothing; sponsoring and claiming with one account is a conflict of interest. Sponsorship was argued to be a year-two line, bounties the month-one one — do not reorder them.
+## 2026-10-15T19:29Z — relayed from DevLab initialization (ses_ebef83970ffenpqfZYJDBvY781)
+
+### Context for a fresh context
+- 1 user turn, session lived ~4 s (created 19:26:31Z, last update 19:26:34Z). opencode 2.0.23, slug `shiny-knight`, cwd `/root`, agent `build`, model `opencode/step-5-preview-free` (variant high). Tokens 21 in / 4 out / 1 reasoning / 512 cache-read — it never got past its first tool call.
+- The lab underneath it was live, not cold: `devlab_watch` (re)started 19:27:29Z pid 30107 and its pass committed + pushed the memory repo `ac3c434..122f971` (`/tmp/devlab_watch.log`, 19:28:28Z).
+
+### What was asked for
+- The literal one-word command `devlab init` → `/root/devlab_init.sh` (AGENTS.md maps "Dev-Lab-init" to that script). Intent: bring the stack up, run a storage scan, regenerate MASTER_MAP, sync memory.
+- No question asked, no second turn, no clarification asked or answered.
+
+### What landed
+- Session side: nothing. The only assistant row is one reasoning part + one `shell` call to `/root/devlab_init.sh` (timeout 300000) whose stored state is `status: running`, `executed: false` — no output part, no completion. The outcome of that call is **not determinable** from the DB.
+- Lab side, independent of the session: a Dev-Lab-init run finished 19:28:20Z — `scan 569` → `/root/sessions/terminal_569_20261015_192813.md`, `map_storage: scan done rc=0`, `master_map: wrote /root/MASTER_MAP.md`, `mega mapped: 7391 entries, scan_id=569, total_size=1360337137` (`/tmp/devlab_init.*.out`, `/tmp/devlab_watch.init.out`).
+- Same pass: 19:28:28Z `github_sync ok ac3c434..122f971`, 19:28:32Z gitlab `up to date, nothing new`, 19:28:33Z `hc_ping ok`, "converged after pass" (`/tmp/devlab_watch.log`).
+
+### Open threads
+- The completed run is attributed by `/tmp/devlab_watch.log` to `devlab_watch` ("work needed: running init"), not to the session's own invocation. Whether the session's call also completed — i.e. whether that init ran twice — is not determinable: `run_step` writes fixed paths (`/tmp/devlab_init.$label.out`, devlab_init.sh:16), so the later run overwrote the earlier evidence.
+- Nothing from this session reached INBOX/MEMORY/PLAYBOOK; the agent authored no commit.
+
+### Do not repeat
+- Do not read "no assistant reply" as "init failed" — the session was cut ~4 s in, mid-call. Verify init via `/tmp/devlab_init.*.out` and `/tmp/devlab_watch.log`, not via the transcript.
+- `/tmp/devlab_init.out` (dated Oct 6) is stale; current per-step output is in the `.label.out` files, and `/tmp/devlab_watch.init.out` is the watchdog's own copy of the same run.
+- The init `-- checks --` block only reports env-presence (set/set), never values; nothing secret leaks there.
