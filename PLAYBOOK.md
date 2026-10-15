@@ -642,6 +642,16 @@ Same family as DEFECT-2/3 and DEFECT-25 (a report that is not what it claims), b
 
 Reproduce: `/root/.local/share/uv/python/cpython-3.14-linux-aarch64-gnu/bin/python3.14 -c "import json,re;raw=open('/root/.config/opencode/opencode.jsonc').read();json.loads(re.sub(r'^\s*//.*$','',raw,flags=re.M))"` → `JSONDecodeError`; add the trailing-comma sub before `json.loads` → `OK`. VERIFIED 2026-10-10 (probe output captured in `/tmp/opencode/cfgparse.py`)
 
+### DEFECT-27 — token watchdog blind since creation: read two abandoned tables, then filtered on the wrong column (found 2026-10-15, **FIXED** same day)
+`/root/token_watchdog_loop.sh` logged `max_total=0` for **3570 consecutive windows from 2026-10-08 16:48Z** (never a single non-zero value), while `session_v2`/`session_message` show thousands of live token rows in the same period. Two stacked causes in `/root/devspace/scripts/token_watchdog.py`:
+
+1. **Wrong tables.** `fetch()` queried the legacy `message` + `part` tables. The live opencode server writes `session_message` (types assistant/user/system/…, `data{time,content,tokens}`); the legacy tables were last written **2026-10-03**, so every `where time_created > since_ms` matched nothing and `events` stayed empty — no error, just 0, which is the never-bluff rule's "empty probe is INCONCLUSIVE" read as "zero usage".
+2. **Structural invisibility even after the table fix.** Assistant rows are physically INSERTED at step *completion* with `time_created` backdated to step start, so a step completing inside a window always has `time_created <` window start: `where time_created > since` can never match it. Fixed with `where time_created > ? or coalesce(time_updated, 0) > ?` — `time_updated` is bumped on the physical write.
+
+Also derived: the live `data.tokens` has **no `total` field** (v2 dropped it); total = input+output+reasoning+cache.read+cache.write, verified against legacy rows (610+62+0+372572 = 373244, the legacy `total`).
+
+**Verification:** 10-min historical replay of the new fetch found 11 token rows, max_total 44480; first live window after the column fix logged `max_total=64383 ... ALERT: max_total=64383 exceeds 5000` (20:15:37Z), matching an independent probe exactly. Backup: `/root/devspace/scripts/token_watchdog.py.bak-20261015`. Note the loop's `2>&1 | grep '"max_total"'` hides tracebacks from its own log — a python crash would have printed `max_total=?`, a silent 0 would not; instrument the jsonl output when in doubt. VERIFIED 2026-10-15
+
 
 ### Session 2026-10-10 — watchdog was dead for ~23 h, and 8 sessions were stranded by the old relay model (VERIFIED 2026-10-10)
 "Dev-Lab-init" found `loop_watchdog.sh --status` reporting `pidfile present but pid 12785 is DEAD` with **4/8 up**, last log line `2026-10-09T08:39Z` — i.e. the unsupervised 8th service (MASTER_MAP §9 issue 6) had died the previous morning and nothing noticed for a day. Restarted by hand with `setsid setsid nohup … --daemon`; the four strays came back and it reported **8/8 up, supervision gap: none** (pid 28189). Confirms issue 6 is not theoretical: it is the *default* failure mode after a cold boot, because `boot_tasks.sh` still starts only the mapper.
