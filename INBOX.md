@@ -7707,3 +7707,44 @@ Do not repeat:
 - ADB was down all session (wireless IP:port rotates), so no browser/drive-the-phone automation was possible — stop re-trying `am start` until `adb_main.sh` resolves.
 - The assistant refused `bash <(curl -sSL …/setup_adc.sh)`; keep refusing.
 - Antigravity doc samples using `vertex=True` / `your-gcp-project` cannot run here — no `gcloud`, no ADC.
+
+## 2026-10-16T11:32:32Z — relayed from Gradle wrapper version conflict 9.4.1 vs 9.8.0 (ses_ebd788a78ffe56TjNHhfdAo3hz)
+
+### Context for a fresh context
+- Span 2026-10-16T02:25Z → 11:28Z, dir `/root`, 106 user turns. The title is only opencode's auto-label: the first user turn is
+  pasted terminal text about the Gradle wrapper, and **no Gradle work happened in this session**.
+- At start: Agensi MCP registered but unauthenticated (`opencode.jsonc:221`; every tool said "requires a login"); `/root/.secrets/`
+  empty — no Google OAuth client on the box. A second tab ("Memory sync") was building `/root/usb-bridge`.
+
+### What was asked for
+- Connect Agensi and use it; judge what in the dev lab is shippable as a marketplace product; price new listings at $1.49 and
+  publish the genuinely niche ones; then make Gmail/Drive work. Side quests: Antigravity SDK, SerpAPI, YouTube, Developer
+  Connect. Ended on "savepoint".
+
+### What landed
+- Agensi connected: `opencode mcp auth agensi` → `opencode mcp list` shows `✓ agensi connected`; account **Digivas**, creator_mode
+  on, payouts connected.
+- Two $1.49 listings now **live** and security_status approved (verified today via `agensi my_skills`): *PureShell — Android Shell
+  Without Root* (03:53Z) and *Signal-36 — Android Profiler Kill Fix* (06:58Z).
+- Four packages, each `grep`-secret-scanned before submission: `/root/pocket-dev-lab-skill` (4 files), `/root/pureshell-skill` (5),
+  `/root/signal36-skill` (5), `/root/gta-samp-skill` (5).
+- Antigravity SDK in `/root/antigravity-venv` (0.1.22); `Agent.chat` reached Gemini and returned a server-side error, not a crash.
+- Workspace MCP cloned to `/root/google-workspace-mcp` (upstream `7897304`) + `/root/google-workspace-mcp-venv`; client JSON copied
+  `/sdcard/Download/` → `/root/.secrets/gdrive_client.json` (0600); new `/root/google_setup.sh` (+x).
+- SerpAPI live: HTTP 200, "Search: Success", real organic results for `q=openai`; AI Overview block empty/None.
+- Savepoint landed: `audit.jsonl` 2026-10-16T11:28:31Z `savepoint` ok → `/sdcard/Download/terminal-backup-20261016_112831.tar.gz`.
+
+### Open threads
+- **Google OAuth never completed.** One blocker: the "Tumbleweed" consent screen is Internal, blocking the personal
+  account. `gdrive_cli.py auth`, Workspace MCP, Vertex, gcloud and YouTube all bottom out there (no gcloud, no ADC); the
+  "Gemini API not enabled" claim was never re-verified — **not determinable**. Workspace MCP is installed but never launched.
+- `/root/gta-samp-skill` left as a local draft on purpose ("leave the GTA"); `mcp-audit` still `security_status: "fail"`.
+  `/root/homelab-1.1.0.apk` identified, no work done.
+
+### Do not repeat
+- Don't re-walk gcloud / ADC / OAuth-Playground / YouTube / Developer Connect — same consent-screen wall; the AI Assistant
+  is not an ADC path either.
+- `execute` sandbox has no `require`, no fs, no `shell` — read files with `read` and inline into `submit_skill`.
+  `opencode.db`: no sqlite3 CLI, no `role`/`m` columns; use `session_v2`/`session_message`, column `data`, `file:...?mode=ro`.
+- `/root/mcp-audit-toolkit/leak_scan.sh` never finished (shell died during an opencode restart), so a manual `grep` stood in
+  — don't call it a pass. `adb_main.sh` gave `no r12s transport found`, so no on-device automation. Keys pasted in chat: don't reuse.
