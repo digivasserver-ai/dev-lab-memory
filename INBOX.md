@@ -7599,3 +7599,41 @@ Do not repeat:
 - Fresh pages on disk are not evidence a loop is running; use `/root/loop_watchdog.sh --status` (pattern-based pgrep) as the liveness check.
 - `mega_files` row count in MASTER_MAP §4 is cumulative, so it exceeding this scan's 7391 entries is not a discrepancy.
 - Don't re-run init just to get a status report: it takes ~2.5 min and advances the scan id.
+
+## 2026-10-16T09:12:14Z — relayed from Gradle wrapper version conflict 9.4.1 vs 9.8.0 (ses_ebd788a78ffe56TjNHhfdAo3hz)
+
+Context for a fresh context:
+- Session ran 2026-10-16T02:25Z–09:07Z, 57 user turns. Title comes from the first pasted terminal fragment; the real body of work was Agensi packaging, not Gradle.
+- Memory layer healthy on entry: last savepoint `2026-10-16T03:53:58Z` result ok, 1968 commits on `master`, GitHub + GitLab mirrors auto-pushing after each scan.
+- Agensi MCP server was already present in `/root/.config/opencode/opencode.jsonc` (mcp.agensi.io) with tools loaded but returning 401 "requires a login".
+
+What was asked for:
+- Authenticate Agensi MCP, then use it to find/buy agent skills (with an explicit "never buy without asking" rule).
+- Judge whether the dev lab is shippable as an Agensi product, package the genuinely niche parts as skills, price everything at $1.49, and publish.
+- Get the GTA-SAMP build "up and running", then "upload the rest".
+- Gmail/Google Workspace resync; finally `pip install google-antigravity` and "set up google".
+
+What landed:
+- Agensi authenticated: `opencode mcp auth agensi` → `opencode mcp list` shows connected; `creator_status` = Digivas (creator on, payouts connected); `my_credits` balance $0.
+- Four sanitized skill packages on disk (counts VERIFIED by directory listing): `/root/pocket-dev-lab-skill/` 4 files 9866 B, `/root/pureshell-skill/` 5 files 13375 B, `/root/signal36-skill/` 5 files 11426 B, `/root/gta-samp-skill/` 5 files 14650 B. Each sanitized by a manual grep for token patterns after `/root/mcp-audit-toolkit/leak_scan.sh` runs were repeatedly interrupted.
+- Two skills submitted for review (submit_skill returned status "submitted"): PureShell → agensi.io/skills/pureshell-android-shell-without-root, Signal-36 → agensi.io/skills/signal-36-android-profiler-kill-fix. Both priced $1.49.
+- `/root/antigravity-venv/` created with `google-antigravity` 0.1.22 (VERIFIED: dist-info METADATA + `google/antigravity/__init__.py` in site-packages); core imports OK.
+- Antigravity agent run reached Gemini and authenticated with the user-pasted key, then failed `403 PERMISSION_DENIED` — the Gemini API is not enabled on the attached GCP project. SDK path itself is proven working.
+- No commits, tags or memory-repo edits in this session — zero git commands were run.
+
+Open threads:
+- Gemini API enablement is a user-side console action; the Antigravity agent has never completed a real response. Also: the Google API key was pasted in chat and the assistant advised rotating it — rotation is not confirmed done.
+- Agensi review outcome for the two submitted skills is not determinable from this session (no `my_skills` check after submit).
+- `mcp-audit` left untouched at $20 with `security_status: "fail"` and 0 installs; no Agensi MCP tool can edit a live listing's price, so the $1.49 change needs the web dashboard.
+- `/root/pocket-dev-lab-skill/` and `/root/gta-samp-skill/` are drafts on disk that were deliberately never submitted.
+- Gmail/Drive still unauthenticated: VERIFIED absent `/root/.secrets/gdrive_client.json` and `/root/.secrets/gdrive_token.json`. The only on-device copy is AES/GCM Keystore-encrypted at `/sdcard/Android/data/dev.digivas.homelab/files/api_keys.conf` and is not decryptable from the proot.
+
+Do not repeat:
+- Don't re-add the Agensi MCP server; it was already configured. Only OAuth was missing — `opencode mcp auth agensi` fixes it.
+- `execute` (Code Mode) has no filesystem and no `require`. To submit a skill you must `read` the files first and inline the content into the `submit_skill` call; a `require('fs')` attempt failed with ReferenceError.
+- The "shared transcript" the user meant was the *other* opencode tab ("Memory sync"), which was building the USB Bridge app.
+- Gradle 9.4.1-vs-9.8.0 was answered in the first reply (bump `gradle-wrapper.properties` or run system `gradle`); nothing in the session acted on it.
+- `gcloud` is not installed and there is no ADC — the Vertex AI path is blocked; don't re-probe it.
+- `/root/gdrive/gdrive_cli.py` + `/root/gdrive/venv` already work; the only blocker is the missing OAuth client JSON. Don't rebuild the tool.
+- The Gemini 403 is an API-enablement problem, not a key or SDK problem — don't re-test the SDK.
+- Server restarts mid-session (the "major update") killed several shell calls; some `write` calls returned a null path and had to be re-issued one file at a time.
