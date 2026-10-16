@@ -7529,3 +7529,73 @@ dir `/root`, created 2026-10-07T16:33:43Z, idle 6 s later at 16:33:49Z, `title` 
   config bug; the same "requires a login" error will return until login completes.
 - Turn 1's Gradle text is noise copied from another tab — do not treat it as this session's task or re-investigate
   the wrapper conflict from here.
+
+## 2026-10-16T07:11:42Z — relayed from Gradle wrapper version conflict 9.4.1 vs 9.8.0 (ses_ebd788a78ffe56TjNHhfdAo3hz)
+
+Span 2026-10-16T02:25:36Z → 07:07:17Z, 39 user turns, 114 assistant rows, model nvidia/nemotron-3.5-super-vl-120b-a12b, cost 0.0.
+Two earlier partial relays of this same session sit in INBOX.md (lines 7458, 7493) covering only turns 1-3; this entry supersedes them.
+
+### Context for a fresh context
+- The Agensi MCP server was already registered (`/root/.config/opencode/opencode.jsonc`, `type: remote` → `https://mcp.agensi.io/mcp`) but unauthenticated; every tool call rejected with "requires a login before it can register a client".
+- Memory repo was healthy and auto-syncing through the window (`/root/dev-lab-memory/audit.jsonl`): savepoint `2026-10-16T03:53:58Z` ok, `github_sync` `03:56:50Z` ok, 1968 commits on `master`, 195 indexed sessions.
+- The session title is a misnomer: the Gradle 9.4.1-vs-9.8.0 wrapper conflict was TUI text pasted from another tab in turn 1. Nothing in this session touched it.
+
+### What was asked for
+- Complete the Agensi OAuth connection, then judge what in the lab is shippable, price everything at $1.49, and publish the genuinely niche parts as Agensi skills.
+- "Upload the rest", then Gmail/Drive API integration for the lab.
+
+### What landed
+- **Agensi authenticated**: `opencode mcp auth agensi` backgrounded to `/tmp/agensi_auth.log`, user approved in browser; `opencode mcp list` → `✓ agensi connected`. VERIFIED via `creator_status`: display_name Digivas, creator_mode true, payouts_connected true, `balance_usd: 0`.
+- Existing listing read: `mcp-audit` live since 2026-10-09, $20, `security_status: "fail"`, 0 installs.
+- **Four skill packages written to disk**, each secret-scanned before submission: `/root/pureshell-skill/` (5 files), `/root/signal36-skill/` (5 files), `/root/gta-samp-skill/` (5 files), `/root/pocket-dev-lab-skill/` (4 files).
+- **Two skills submitted to Agensi**, both $1.49 one-time, 5 files each, pending review: `https://agensi.io/skills/pureshell-android-shell-without-root` and `https://agensi.io/skills/signal-36-android-profiler-kill-fix`.
+- Pricing survey, 157 unique skills over 5 sort orders: cheapest paid = $1.00 (two listings, both 0 installs); cheapest with real volume = $2.49 (32 installs). $1.49 prices under the paid floor deliberately.
+- Gmail/Drive findings, all VERIFIED: `/root/gdrive/gdrive_cli.py` + `/root/gdrive/venv` (CPython 3.11) exist and implement `gmail-list`/`gmail-cat`/`gmail-find` on `gmail.users.messages.*` with scope `gmail.readonly`. `/root/.secrets/` is **empty** — no `gdrive_client.json`, no token, no `GDRIVE_*` in `/root/.profile`.
+- No commit, tag, or push; nothing in `/root/dev-lab-memory` was edited by this session.
+
+### Open threads
+- Agensi review outcome (24-48h) for the two submitted skills: not determinable from this session.
+- `mcp-audit` still shows `security_status: "fail"`; its $12 deal was due to expire 2026-10-16 09:10 UTC reverting to $20 (deadline now passed, state unverified).
+- No Agensi tool can change the price of a live listing (17 tools; `update_skill` takes only version/changelog/files) — an `mcp-audit` price edit is a manual dashboard action only. Never performed.
+- `/root/pocket-dev-lab-skill/` and `/root/gta-samp-skill/` were drafted but **never submitted** (GTA one deliberately, at the user's instruction).
+- Gmail remains blocked. Per the user's last turn, credentials live in the Homelab app at `/storage/emulated/0/Android/data/dev.digivas.homelab/files/api_keys.conf`, AES/GCM encrypted with a Keystore-held key, not decryptable by `loadApikey()`. Waiting on the user for a fresh OAuth client JSON at `/root/.secrets/gdrive_client.json`.
+- Why the Homelab app cannot decrypt its own key file: not determinable from this session.
+
+### Do not repeat
+- Do not re-add or re-configure the Agensi MCP server — it is registered *and* authenticated; `creator_status`/`my_skills` now answer.
+- Code Mode `execute` has no filesystem and no `require` — `ReferenceError: Unknown identifier 'require'` three times in this session. Read files with the read tool and inline the text into `submit_skill`.
+- `leak_scan.sh` never completed: four attempts died mid-command and the pass fell back to a manual `grep -rniE` scan. A run interrupted by a restart is INCONCLUSIVE, not a clean scan.
+- The shell was interrupted repeatedly (`Step interrupted`, one `provider.invalid-output`) throughout this window — environmental, not a script bug. File writes made just before an interruption did survive (`find` after restart confirmed the skill files intact).
+- Never buy a skill without explicit approval — none was bought, credits stayed at 0.
+- Do not re-hunt for OAuth client secrets. INBOX.md line 855 already records the finding; `/root/.secrets/` is empty and the answer is unchanged.
+- Do not ask the user for the decrypted Homelab key — it is unreachable by design.
+## 2026-10-16T07:05:47Z — relayed from Devlab initialization (ses_ebc7806c0ffeirmka2wurcJ4sy)
+
+Context for a fresh context:
+- One user turn, `devlab init`, resolved through the one-word command table in /root/AGENTS.md to /root/devlab_init.sh. Agent `build`, model deepseek-v4.1-flash-free.
+- Lab state at start (from /root/MASTER_MAP.md read in-session): memory repo /root/dev-lab-memory, 1976 commits, branch master -> gitlab/master, 1 uncommitted file + 1 unpushed commit vs gitlab/master.
+- The loop watchdog was **absent** at init time; the init script started it (pid 17876).
+
+What was asked for:
+- Run the Dev-Lab-init routine. Nothing else was requested and no follow-up work was commissioned.
+
+What landed:
+- `/root/devlab_init.sh` ran clean, exit 0. Memory files present (MEMORY.md 91K, /root/STORAGE_MAP.md and /root/sessions/LATEST.md dated Oct 16 03:53); mapper loop started pid=15334, relay watcher pid=17866, watchdog started pid 17876.
+- Fresh local scan **#602** (`map_storage.sh` ok on try 1, rc=0); mega map 7391 entries / 1,360,337,137 bytes under scan_id 602.
+- /root/MASTER_MAP.md regenerated 2026-10-16T07:07:37+0000; host aarch64 openSUSE Tumbleweed, root 113G/224G (50%).
+- Checks reported: GITLAB_TOKEN set, GITHUB_TOKEN set, nutstore parked.
+- `/root/loop_watchdog.sh --status` -> **8/8 up, supervision gap: none**; its log shows it restarted the periodic init loop (pid 19514) and the token watchdog loop (pid 20245) and removed a stale /tmp/token_watchdog_loop.pid.
+- No files edited, no commits or tags made by the session itself.
+
+Open threads:
+- 1 uncommitted file + 1 unpushed commit vs gitlab/master left as found; "save point" or "memory sync" would clear it — neither was run.
+- Supervisor count is now 8 while the status output header still says 7 (AGENTS.md also documents 7). Doc/script drift, unaddressed.
+- Nutstore still parked (auth 401 + no X display) — MASTER_MAP.md §9.
+- Signal 36 losses on ~10-15% of short-lived processes, root cause unverified (MASTER_MAP.md §9).
+- Device-side supervision gap (Termux killed) unresolved; phantom-process mitigation pending.
+
+Do not repeat:
+- Don't hand-roll the init steps — /root/devlab_init.sh already covers memory check, stack ensure, scan, master map, mega map and env checks, with its own retry.
+- Fresh pages on disk are not evidence a loop is running; use `/root/loop_watchdog.sh --status` (pattern-based pgrep) as the liveness check.
+- `mega_files` row count in MASTER_MAP §4 is cumulative, so it exceeding this scan's 7391 entries is not a discrepancy.
+- Don't re-run init just to get a status report: it takes ~2.5 min and advances the scan id.
