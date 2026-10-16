@@ -7637,3 +7637,38 @@ Do not repeat:
 - `/root/gdrive/gdrive_cli.py` + `/root/gdrive/venv` already work; the only blocker is the missing OAuth client JSON. Don't rebuild the tool.
 - The Gemini 403 is an API-enablement problem, not a key or SDK problem — don't re-test the SDK.
 - Server restarts mid-session (the "major update") killed several shell calls; some `write` calls returned a null path and had to be re-issued one file at a time.
+## 2026-10-16T09:55Z — relayed from Gradle wrapper version conflict 9.4.1 vs 9.8.0 (ses_ebd788a78ffe56TjNHhfdAo3hz)
+
+Context for a fresh context:
+- 75 user turns / 178 assistant rows. The title is a paste of another tab's TUI; it does NOT describe this session (which was: Agensi MCP sign-in -> skill packaging -> Google/Gemini setup).
+- The 2026-10-10 INBOX entry left "Agensi account never linked — not determinable" open. This session closes that thread and starts the lab's product pipeline.
+- Lab healthy at start: MASTER_MAP regenerated 02:57Z, savepoint 03:53Z ok, github_sync 03:56Z ok, 1968 commits on master, both mirrors auto-pushing.
+
+What was asked for:
+- Connect the Agensi MCP, judge what in the dev lab is shippable as Agensi products, price everything at $1.49, package the genuinely niche assets, then get Gmail/Google Workspace up.
+- Ran out of turns mid-OAuth-authorization; the "just automate this" thread is unfinished.
+
+What landed:
+- Agensi signed in as creator `Digivas`: `opencode mcp auth agensi` + browser approval -> `my_credits` balance $0, `creator_status` ok (payouts connected, free + paid publishing).
+- Four sanitized skill packages written and verified on disk: `/root/pocket-dev-lab-skill/` (4 files), `/root/pureshell-skill/`, `/root/signal36-skill/`, `/root/gta-samp-skill/` (5 files each).
+- Two submitted with `submit_skill confirm:true` at $1.49: PureShell (slug `pureshell-android-shell-without-root`) and Signal-36 (`signal-36-android-profiler-kill-fix`). Review outcome never checked — not determinable from this session.
+- `gta-samp-android-build` left as an unsubmitted draft on purpose ("leave the GTA").
+- `/root/google_setup.sh` written + chmod +x — but broken, see open threads.
+- `/root/antigravity-venv/` built, `google-antigravity` 0.1.22 + `google-genai` installed; import and API round-trip verified, blocked far-end by `403 PERMISSION_DENIED / SERVICE_DISABLED` (Gemini API not enabled on the user's Cloud project).
+- `/root/.secrets/gdrive_client.json` now exists (copied from `/sdcard/Download`, chmod 600); `/root/.secrets/gdrive_token.json` does NOT exist — consent was never granted.
+
+Open threads:
+- Gmail/Drive/Calendar still unauthenticated. In-session diagnosis: consent screen in "Internal" mode rejects the personal account; fix = switch to External or add a test user. UNVERIFIED.
+- `google_setup.sh` defect: its grep expects host `/o/oauth2/v2/auth`, `gdrive_cli.py` emits `/o/oauth2/auth`, so it exits 1 with "Could not extract authorization URL".
+- Three exposed secrets, none rotated or verified: a Gemini API key pasted into chat and passed on the command line; the OAuth client-secret JSON echoed into the transcript by a `cat` in that same command; and the Gmail app password already in `dev-lab-memory/GMAIL.md`, quoted in chat.
+- Skill packages live outside the memory repo, so no git mirror and no savepoint covers them.
+- `mcp-audit` untouched per user instruction: still $20, still `security_status: "fail"`.
+- Agensi MCP cannot edit a live listing's price (dashboard only) — checked against all 17 tools.
+- `dev.digivas.homelab` (`/root/homelab-1.1.0.apk`) investigated only, no action taken.
+
+Do not repeat:
+- `pip install` into `/root/bin/python3` is refused (PEP 668, uv-managed) — make a venv.
+- The `execute` sandbox has no filesystem and no `require`; `submit_skill` needs inline content.
+- `google-antigravity` 0.1.22 exports no `LocalConnectionStrategy`; upstream snippets are stale.
+- `gdrive_cli.py auth-url` prints an inspection-only URL (redirect_uri `127.0.0.1:0`); only `gdrive_cli.py auth` opens a real loopback listener.
+- No Gradle file was touched. Advice given only: point `gradle-wrapper.properties` at 9.8.0, or run `gradle` directly instead of `./gradlew`.
