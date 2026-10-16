@@ -7672,3 +7672,38 @@ Do not repeat:
 - `google-antigravity` 0.1.22 exports no `LocalConnectionStrategy`; upstream snippets are stale.
 - `gdrive_cli.py auth-url` prints an inspection-only URL (redirect_uri `127.0.0.1:0`); only `gdrive_cli.py auth` opens a real loopback listener.
 - No Gradle file was touched. Advice given only: point `gradle-wrapper.properties` at 9.8.0, or run `gradle` directly instead of `./gradlew`.
+## 2026-10-16T10:55Z — relayed from Gradle wrapper version conflict 9.4.1 vs 9.8.0 (ses_ebd788a78ffe56TjNHhfdAo3hz)
+
+### Context for a fresh context
+- The title is a **pasted TUI fragment from the other tab** ("Memory sync"), not this session's subject — it was turn 1 of 91 user turns. This session is productization + Google Workspace, 2026-10-16 02:25→10:50 UTC, model `nvidia/nemotron-3.5-super-vl-120b-a12b`.
+- Lab was healthy and idle: memory repo clean (`git -C /root/dev-lab-memory status --porcelain` empty, still empty after the session), `audit.jsonl` shows `github_sync ok` every ~19 min (last 10:54:14Z).
+- Session record has **no tool outputs at all** — `execute` results are not persisted in `session_message`, only assistant prose. Every "it worked" below is either assistant-reported or independently re-checked now.
+
+### What was asked for
+- Authenticate to the Agensi MCP marketplace (`https://mcp.agensi.io/mcp`) and use its skills on demand; never spend without asking.
+- Price the whole dev lab **at $1.49** and publish its "truly niche" assets as Agensi products.
+- Finally unblock Google Workspace / Gmail / Drive access ("I've been trying this for 5 months"), then clone `taylorwilsdon/google_workspace_mcp`.
+
+### What landed
+- Agensi signed in: `opencode mcp auth agensi` → `/tmp/agensi_auth.log` ends `◆ Connected to agensi` (VERIFIED in-file, mtime 02:37). Assistant then reported `my_credits` = $0, `creator_status` = Digivas/creator on — reported, not re-checkable from the DB.
+- Two skills submitted for real (`confirm: true` present in the execute blocks at `session_message` rowids 30323 PureShell and 30376 Signal-36), both $1.49. Slug `pureshell-android-shell-without-root` + skill id `f3a7e9d0-…` and an `agensi.io/skill…` listing URL are assistant-reported only.
+- Local skill packages exist on disk: `/root/pureshell-skill`, `/root/signal36-skill`, `/root/gta-samp-skill`, `/root/pocket-dev-lab-skill` (each `SKILL.md` + `references/`). **GTA-SAMP and Pocket-Dev-Lab were never submitted** — GTA per your "leave the GTA" order, Pocket-Dev-Lab simply abandoned.
+- `/root/google_setup.sh` written (2128 B, 09:21, executable); `/root/.secrets/gdrive_client.json` (412 B, 0600, 09:54) copied from the newer of two `/sdcard/Download/client_secret_*.json`.
+- `/root/antigravity-venv` has `google-antigravity` 0.1.22 + upgraded `google-genai`; imports verified and a real key authenticated — the call then failed because **the Gemini API is disabled on GCP project 19567723801** (assistant-reported 400).
+- `/root/google-workspace-mcp` cloned successfully; `/root/google-workspace-mcp-venv` venv exists. Whether `pip install -e` finished is **not determinable** — the last tool call of the session is still `status: running`.
+- No commits, no tags, no memory-repo edits by this session.
+
+### Open threads
+- The actual titled conflict is untouched and belongs to the other tab: `/root/digivas-connect/gradle/wrapper/gradle-wrapper.properties` still pins `gradle-9.4.1-bin.zip` while `/root/arm-build-env.sh:15` puts `gradle-9.8.0` on PATH.
+- Gmail/Drive OAuth is blocked on one console click only you can make: consent screen "Tumbleweed" is **Internal-only**, which refuses the personal Gmail. It was explained at least six times. The working alternative already exists — `/root/dev-lab-memory/GMAIL.md:6` records app-password IMAP auth tested `connected` on `imap.gmail.com:993`. Gmail is not actually broken; only the OAuth path is.
+- **This session DB is credential-bearing.** Pasted in chat and passed inline to `shell`: a Gemini API key, an Aliyun AccessKey, OAuth Playground auth codes + a refresh token, a Gmail app password, an OAuth client secret. Nothing was written into `/root/.profile`, but all of it is in `opencode.db` and possibly shell logs. Rotation was advised and not confirmed — do not quote strings out of this session.
+- Antigravity: key valid, API disabled in the project — one enable-click away from working.
+- Agensi submissions unverified on Agensi's side. Re-check with `creator_status` / a listing lookup before treating either skill as published.
+
+### Do not repeat
+- `/root/mcp-audit-toolkit/leak_scan.sh --target DIR --quiet [--no-shape]` errored 4× on the non-git skill dirs with no output stored (cause not determinable, though `--target` is documented for git repos at `leak_scan.sh:20`). What actually ran was a manual `grep -rniE "ghp_|glpat-|AKIA|MEGA_|…" DIR`; don't re-try the flag variants.
+- `opencode mcp list` → `✓ agensi connected` is transport only and never means signed in (already noted in `INBOX.md`). Real proof is `my_credits`/`creator_status` returning data.
+- Google OAuth Playground links and auth codes are a dead end here: they mint `cloud-platform` scope, not Gmail/Drive.
+- ADB was down all session (wireless IP:port rotates), so no browser/drive-the-phone automation was possible — stop re-trying `am start` until `adb_main.sh` resolves.
+- The assistant refused `bash <(curl -sSL …/setup_adc.sh)`; keep refusing.
+- Antigravity doc samples using `vertex=True` / `your-gcp-project` cannot run here — no `gcloud`, no ADC.
