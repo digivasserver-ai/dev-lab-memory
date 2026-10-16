@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-16T14:53:52+00:00 | scan_id=626
+Updated: 2026-10-16T15:12:32+00:00 | scan_id=628
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 115G | 110G | 51% | / |
+| /dev/block/dm-63 | 225G | 115G | 110G | 52% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-10-16T14:53:52+00:00 | scan_id=626
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 115G | 110G | 51% | /sdcard |
+| /storage/emulated/0 | 225G | 115G | 110G | 52% | /sdcard |
 
 ## /sdcard/Download (227 entries)
 
@@ -254,7 +254,7 @@ Updated: 2026-10-16T14:53:52+00:00 | scan_id=626
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_626_20261016_145352.md
+- latest terminal_md: /root/sessions/terminal_628_20261016_151232.md
 - subfolder: /root/sessions/
 
 ## Notes

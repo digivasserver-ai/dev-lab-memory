@@ -7841,3 +7841,15 @@ Do not repeat:
 - The first `adb connect 192.168.1.16:46497` aborted with "Tool execution interrupted" but had actually succeeded; the retry answered `already connected`.
 - The legacy `_adb._tcp` service at `192.168.1.12:5555` in that mDNS list is the TV (`/root/adb_tv.sh`), not the new phone.
 - DB read recipe that worked: `python3` + `sqlite3` `file:…?mode=ro`, tables `session_v2`/`session_message`, JSON in column `data`, user text = top-level `text` key. The Code Mode `execute` sandbox has no fs or shell.
+## 2026-10-16 ~17:10Z — relayed from Device pairing 192.168.1.16:46213 (this session)
+
+### Landed (VERIFIED this session unless noted)
+- `com.digivas.connect.debug` v4.8.0 (vc 68) installed on the friend's phone (`adb install -r`, exit 0). APK: `/root/digivas-connect/app/build/outputs/apk/stable/debug/app-stable-debug.apk`.
+- **Repo registered via the `cloudstreamrepo://` deep link** (`am start -a VIEW -d "cloudstreamrepo://raw.githubusercontent.com/recloudstream/extensions/master/repo.json"`): `run-as cat shared_prefs/rebuild_preference.xml` shows `REPOSITORIES_KEY` = `[{"iconUrl":"","name":"Cloudstream providers repository","url":"https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json"}]`. Provider list inside (checked live via gh api on `recloudstream/extensions`): Dailymotion, InternetArchive, Invidious, Twitch, YouTube — the documented-legal set. This is ROUNDED from the 2026-10-10 S24-FE session state ("5 plugin(s)").
+- "comfohs" = **config file** (user picked when asked). Config mechanics if a rerun needs it: prefs file `rebuild_preference.xml`, key `REPOSITORIES_KEY`, JSON array of `{iconUrl,name,url}`; deep-link handler MainActivity.kt:339 does `str.replaceFirst("cloudstreamrepo","https")` → pass `cloudstreamrepo://raw.githubusercontent.com/...` (NO embedded https://).
+- `/root/devscope/devices.md` widened: BW65SAR07663 + the rotating .16 transport now documented (friend's phone, polite-usage rule).
+
+### NOT done / open
+- First-run walkthrough incomplete: app was parked on the language screen when the friend took the phone back (foreground = com.firsttouchgames.dls7, DLS 7, mid-game). The 5 plugins are NOT yet installed — they install from Settings → Extensions (repo is already listed). Deliberately stopped; user said "you have the floor" → stop while owner is using the phone.
+- Notification permission prompt was never answered.
+- Transport `192.168.1.16:46497` — re-resolve via `adb mdns services` next time; rotates on every debug toggle.
