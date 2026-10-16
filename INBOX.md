@@ -7748,3 +7748,96 @@ Do not repeat:
   `opencode.db`: no sqlite3 CLI, no `role`/`m` columns; use `session_v2`/`session_message`, column `data`, `file:...?mode=ro`.
 - `/root/mcp-audit-toolkit/leak_scan.sh` never finished (shell died during an opencode restart), so a manual `grep` stood in
   — don't call it a pass. `adb_main.sh` gave `no r12s transport found`, so no on-device automation. Keys pasted in chat: don't reuse.
+## 2026-10-16T14:49:18Z — relayed from Device pairing 192.168.1.16:46213 (ses_ebad56ff3ffe3bl5fawuirtepc)
+
+### Context for a fresh context
+- Lab phone SM-S721B (`r12s`, serial R5CY63RDARF) is reachable through `/root/adb_main.sh`; per AGENTS.md, device actions are gated deny-first by `/root/devscope/devscope.py` + `/root/devscope/devices.md`, and every ADB endpoint rotates so nothing may be hardcoded.
+- This session pulled a **second, third-party Android device** (a friend's phone) onto the lab ADB bus. Nothing in the lab changed: no script edit, no memory-repo edit, no commit or tag.
+- Whole session ran on agent `build` / model `glm-5.3-flash-free` (provider `opencode`); 2 user turns, 7 assistant rows, last one empty.
+
+### What was asked for
+- Turn 1 was OCR garbage off the Android "Pair device with pairing code" dialog — code `223071`, endpoint `192.168.1.16:46213`. Intent: pair that device to the proot ADB server.
+- Turn 2: the device just paired is the user's **friend's phone**; he had already been sent a **Digivas Connect** streaming build and wants it set up there "with comfohs and repos".
+- "comfohs" was never clarified. Readings floated in-reasoning: Compose / configs / extension repos. The user never picked one.
+
+### What landed
+- `adb pair 192.168.1.16:46213 223071` → exit 0, `Successfully paired to 192.168.1.16:46213 [guid=adb-BW65SAR07663-Sd9Dfr]` (VERIFIED, re-run in-session). New serial **BW65SAR07663**.
+- `adb mdns services` (VERIFIED) → `adb-BW65SAR07663-Sd9Dfr _adb-tls-connect 192.168.1.16:46497`; `adb-R5CY63RDARF-AZMGra _adb-tls-connect 192.168.1.23:34091` (lab phone, now on .23 while `adb_main.sh`'s comment still says .15); legacy unencrypted `adb-G99GLO0CHOD00138042 _adb._tcp 192.168.1.12:5555` (guessed TV — **not determinable**).
+- `adb connect 192.168.1.16:46497 && adb devices -l` → `product:Wildfire_E8_Plus model:Wildfire_E8_Plus`.
+- Friend's device getprops (VERIFIED): Android **15**, SDK **35**, `ro.product.cpu.abi` **arm64-v8a**, abilist **arm64-v8a only** — single ABI, matters for APK variant choice.
+- **No file written anywhere. Nothing installed on the friend's phone.** `glob /root digivas-connect/**/*.apk` → "No files found".
+- Session dies mid-task: final assistant row has empty `content` and `retry.attempt: 2`, `provider.rate-limit — upstream model is overloaded`.
+
+### Open threads
+- Digivas Connect is **not** installed or configured on the friend's phone. One call settles whether it is already there: `adb -s 192.168.1.16:46497 shell pm list packages | grep digivas`.
+- "comfohs and repos" unresolved — ask before acting. The session's reasoning leaned toward *content-provider repos* and deliberately did not source any unprompted; upstream `recloudstream/cloudstream` ships no content and asks that no illegal extensions be built.
+- Where the APK lives in the lab is unknown. "No files found" from that glob is **not** proof of absence — the pattern may simply miss the real Gradle output dir (e.g. `app/build/outputs/apk/<variant>/*.apk`).
+- The friend's phone is an **undocumented device**: no `adb_friend.sh` counterpart to `adb_main.sh`/`adb_tv.sh` exists, and whether serial BW65SAR07663 / `Wildfire_E8_Plus` appears in `/root/devscope/devices.md` is **not determinable** from this session. Per AGENTS.md that means automation against it is denied until the scope file is widened — edit the scope file, never a flag.
+- "HTC Wildfire E8 Plus" was the assistant's label from `ro.product.model=Wildfire_E8_Plus` only; `ro.product.manufacturer` actually reads `Fortune Ship`. Vendor name unverified.
+
+### Do not repeat
+- Don't re-read `/root/adb_main.sh` or grep `pair` — no pairing helper exists in the lab; pairing was done ad hoc and already succeeded. The pairing code/port were single-use and are long expired.
+- Don't re-derive the connect endpoint: 46497 came from `adb mdns services` and rotates like the lab phone's port.
+- The first `adb connect` was **aborted by the user**, not failed — the next call returned "already connected". Don't read the abort as a broken transport.
+- This session proves nothing about where the TV is, nor that the friend device is safe to automate against.
+## 2026-10-16T14:50Z — relayed from Device pairing 192.168.1.16:46213 (ses_ebad56ff3ffe3bl5fawuirtepc)
+
+### Context for a fresh context
+- Short 6-minute session (14:43–14:49Z), directory `/root`, opencode 2.0.26, agent `build`, model glm-5.3-flash-free. 2 user turns, zero lab files changed.
+- The lab phone (SM-S721B, serial `R5CY63RDARF`, product `r12s`) was live at `192.168.1.23:34091` — the IP had rotated, exactly the hazard documented in `/root/adb_main.sh` lines 4-7.
+- `adb mdns services` advertised three transports: the main phone (tls-connect, 192.168.1.23:34091), an unpaired device at 192.168.1.16:46497, and a legacy unencrypted `_adb._tcp` at 192.168.1.12:5555.
+
+### What was asked for
+- Turn 1: a garbled screenshot OCR of Android's "Pair device with pairing code" dialog — a 6-digit code plus endpoint 192.168.1.16:46213 (code deliberately not repeated here: it is dialog-scoped and already expired).
+- Turn 2: the newly paired device is the user's friend's Android phone; he had built and sent him the Digivas Connect streaming app and wants it set up on it ("with comfohs and repos" = configs and repos).
+
+### What landed
+- `adb pair 192.168.1.16:46213 <code>` exit 0 — "Successfully paired". Trust now persists in this adb server.
+- Persistent transport from mDNS: `192.168.1.16:46497`. `adb connect` exit 0; `adb devices -l` → `product:Wildfire_E8_Plus model:Wildfire_E8_Plus device:Wildfire_E8_Plus transport_id:21`.
+- Props via `adb -s 192.168.1.16:46497 shell getprop`: release **15**, sdk **35**, `ro.product.cpu.abi` arm64-v8a, abilist arm64-v8a, `ro.product.manufacturer` "Fortune Ship".
+- APK located: `/root/digivas-connect/app/build/outputs/apk/stable/debug/app-stable-debug.apk` (via `find /root/digivas-connect -name '*.apk'`, exit 0; `ls` of `app/build/outputs` shows `apk/`, `logs/`).
+- No install, no file writes, no commits/tags, no repo edits — the session made zero write/edit tool calls.
+
+### Open threads
+- **The app was never installed.** No `adb install` appears anywhere in the session; the final action was locating the APK. Obvious next step, still UNVERIFIED: `adb -s 192.168.1.16:46497 install -r /root/digivas-connect/app/build/outputs/apk/stable/debug/app-stable-debug.apk`.
+- The second request — configuring the app's config + extension repos on the friend's device — was never started.
+- Variant/signing unexamined: `app/build/outputs` holds only a `stable`/`debug` APK; whether that is the right artifact to ship, and which keystore signed it, is not determinable from this session.
+- The 192.168.1.12:5555 legacy service was assumed to be the lab TV; never confirmed here.
+- Whether to keep the friend's device trusted in this adb server afterwards is undecided.
+
+### Do not repeat
+- Do not re-pair or ask the user for a fresh code — pairing already succeeded. Port 46213 is dead; use 192.168.1.16:46497.
+- The APK is **not** missing. Two `glob` probes (`digivas-connect/**/*.apk`, `**/dotu*/*.apk`) returned "No files found" as a false negative; plain `find` located it. Do not rebuild on the strength of that glob.
+- Never select "any device present": four transports were live. Target `192.168.1.16:46497` or `product:Wildfire_E8_Plus`.
+- The first `adb connect` (seq 42) failed only because the user's message interrupted the tool call ("Tool execution interrupted") — not a pairing or network fault.
+- "HTC" is NOT verified. It was inferred from product/model strings; `ro.product.manufacturer` returns "Fortune Ship". Do not repeat "HTC" as fact.
+- Session ended on a provider rate limit ("upstream model is overloaded", retry attempt 2 at 14:48:52Z). On resume, re-check `adb devices -l` first — wireless-debugging ports rotate on reboot.
+## 2026-10-16T14:50:10Z — relayed from Device pairing 192.168.1.16:46213 (ses_ebad56ff3ffe3bl5fawuirtepc)
+
+### Context for a fresh context
+- Span 14:43:00Z → 14:46:17Z, dir `/root`, 2 user turns, agent `build` on `glm-5.3-flash-free`. Session ended `interrupted` with an empty last assistant row (`seq=84`) — it stops mid-setup, nothing half-written.
+- User turn 1 was OCR garbage off a screenshot of the Android "Pair new device / Pair device with pairing code" dialog; intent was only readable from turn 2.
+- ADB state at start: the main phone `r12s` (SM-S721B, serial `R5CY63RDARF`) had rotated to **192.168.1.23:34091**, so no hardcoded transport was valid. The TV (`192.168.1.12:5555`) was **not** in `adb devices` at that moment.
+
+### What was asked for
+- Pair a second Android phone over wireless debugging, then set up the Digivas Connect app already sent to that friend — configs plus provider repos. The token the user typed as "comfohs" was never disambiguated (the session guessed "configs"): **not determinable**.
+
+### What landed
+- `adb pair 192.168.1.16:46213 <6-digit code>` → `Successfully paired … [guid=adb-BW65SAR07663-Sd9Dfr]` (session tool output, VERIFIED 2026-10-16). Serial `BW65SAR07663` was unknown to the lab.
+- `adb mdns services` yielded the connect port for the new device: **192.168.1.16:46497**. Pairing port and connect port are different; the pair port was already dead by then.
+- `adb devices -l` shows three transports: `192.168.1.16:46497` `product/model:Wildfire_E8_Plus`, plus the two r12s entries. Re-ran live at 14:52Z — the friend device is **still connected**, so the pairing held.
+- Friend device facts via `adb -s 192.168.1.16:46497 shell getprop …`: Android **15**, SDK **35**, ABI **arm64-v8a** only, `ro.product.manufacturer` = **Fortune Ship**.
+- No files written, no commits, no tags, no APK installed, no memory-repo edit.
+
+### Open threads
+- **The app was never installed and no repo/config was added.** Candidate is `/root/digivas-connect/app/build/outputs/apk/stable/debug/app-stable-debug.apk` (95 814 221 B, built 2026-10-10T06:31Z, arm64-v8a matches the device).
+- The friend's phone is **out of scope** for the lab's device gate: `grep -E '1\.16|BW65SAR|Wildfire' /root/devscope/devices.md` returns nothing, and that deny-first gate has no `--force`. Installing on a third party's device needs a deliberate entry there first, not just adb reachability.
+- Which provider repos to add, and what "comfohs" meant: both unverified.
+- Transport `192.168.1.16:46497` will rotate like the phone's; expect another `adb pair` round.
+
+### Do not repeat
+- The session's own `glob digivas-connect/**/*.apk` returned "No files found" while `find /root/digivas-connect -name '*.apk'` shows the APK above — that glob was a false negative.
+- The assistant called the device an "HTC Wildfire E8 Plus". `ro.product.manufacturer` is `Fortune Ship`; only `ro.product.model`/`device` read `Wildfire_E8_Plus`. Do not repeat the HTC attribution.
+- The first `adb connect 192.168.1.16:46497` aborted with "Tool execution interrupted" but had actually succeeded; the retry answered `already connected`.
+- The legacy `_adb._tcp` service at `192.168.1.12:5555` in that mDNS list is the TV (`/root/adb_tv.sh`), not the new phone.
+- DB read recipe that worked: `python3` + `sqlite3` `file:…?mode=ro`, tables `session_v2`/`session_message`, JSON in column `data`, user text = top-level `text` key. The Code Mode `execute` sandbox has no fs or shell.
