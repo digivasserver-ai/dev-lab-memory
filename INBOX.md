@@ -7992,3 +7992,33 @@ Do not repeat:
 - Do not treat a fresh OAuth client as the fix for `org_internal`: the new client carries the same project number, so it inherits the same consent-screen setting. The consent screen is the thing to change.
 - `blob:` URLs pasted from the phone browser cannot be fetched from the proot; pull the file from `/sdcard/Download` over ADB instead — that is how the client JSON was actually obtained.
 - Do not re-derive the skill inventory from scratch: `PLAYBOOK.md:485-486` and `INBOX.md:7956` already record it, and `android_skills_sync.sh --check` is the read-only way to answer "are they up".
+
+## 2026-10-17T23:17Z — relayed from devlab initialization (ses_eb3d7d7c9ffesiJ0nRT0Lig0aE)
+
+### Context for a fresh context
+- One user turn ("devlab init"), 10 assistant rows, session `ses_eb3d7d7c9ffesiJ0nRT0Lig0aE` in `/root`, agent `build`, model `hyper/kimi-k2-thinking`, ~2m36s wall (23:17:43Z → 23:20:18Z), final outcome `succeeded`.
+- Lab state on entry: `/root/.profile` present; `GITLAB_TOKEN`/`GITHUB_TOKEN`/`MEGA_PASSWORD` all resolve when `.profile` is sourced. Nothing else was inspected first.
+- Three stale pidfiles sat in `/tmp` while the processes behind them were gone: `loop_watchdog.pid`=17926 (Oct 16), `map_storage_loop.pid`=10791, `relay_watch.pid`=12804 — all three confirmed DEAD by `kill -0` before the init ran.
+
+### What was asked for
+- Nothing beyond the one-word command: run the `Dev-Lab-init` lifecycle (`/root/devlab_init.sh`) to bring the lab up and re-scan.
+- The script was read first, then run once. No scope change, no user pushback, no follow-up question.
+
+### What landed
+- `/root/devlab_init.sh` run end-to-end, exit 0, output `== init done ==`. All three heavy steps passed on try 1 (`[map_storage.sh] ok (try 1)`, `[master_map.sh] ok (try 1)`, `[map_mega.py] ok (try 1)`).
+- Services started by the run: `map_storage_loop` pid=20859, `relay_watch` pid=22034; `devlab_ensure_stack` reported `watchdog alive - nothing to do`.
+- Scans: `master_map: wrote /root/MASTER_MAP.md`; `map_storage: scan done rc=0`; `mega mapped: 7391 entries, scan_id=654, total_size=1360337137` (~1.36 GB).
+- Verified after the fact by re-reading the filesystem: `MASTER_MAP.md` mtime 2026-10-17T23:19:56Z, `STORAGE_MAP.md` mtime 23:18:54Z, `MEMORY.md` untouched at 2026-10-10T18:58:44Z. Live `ps -eo pid,args` now shows pids 20859 / 21437 (`loop_watchdog.sh --daemon`) / 22034 alive.
+- `nutstore: parked` — deliberate, not a failure. No file, script, commit or tag was authored or changed by hand in this session.
+
+### Open threads
+- The live watchdog runs as pid **21437**, but `/tmp/loop_watchdog.pid` still holds the dead 17926 from Oct 16 — the pidfile was never refreshed. Classic DEFECT-16 shape; nothing supervises the watchdog itself.
+- Six supervised services (`hc_loop`, `endpoint_sync`, `autoconnect`, `inbox_watch`, `devlab_watch`, `token_watchdog_loop`) were never checked in this session; `loop_watchdog.sh --status` (`N/7 up`) is still the cheap unanswered question.
+- `MEMORY.md` dates from 2026-10-10 — no init touches it, so it is only as current as the last edit.
+- Whether the MEGA row count/bytes reconcile with the `mega_files` table in `/root/storage_map.db` (scan_id=654) was not checked.
+
+### Do not repeat
+- Do not re-derive lab state from scratch: `MASTER_MAP.md`, `STORAGE_MAP.md` and `sessions/LATEST.md` were all rewritten minutes before this handoff; read them first.
+- Do not read credential presence with `grep -E '^(GITLAB_TOKEN|...)' /root/.profile` — that returned no output and cost two turns. `.profile` does not export them as plain `NAME=` lines; `. /root/.profile` then test `${VAR:+set}` is the working form, and never print the values.
+- Do not trust `comm` for these service names in `ps -eo pid,comm`; `map_storage_loop.sh` truncates at 15 chars and reads as absent. Use `ps -eo pid,args`.
+- Do not treat a non-empty pidfile as a live service (pidfiles here were stale *and* the live watchdog has no fresh one) — liveness is `pgrep -f` on the launch path, per AGENTS.md.
