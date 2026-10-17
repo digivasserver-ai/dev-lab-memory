@@ -7886,3 +7886,70 @@ Do not repeat:
 
 - Do not retry `zai-org/GLM-4.7-Flash` or `xingchen-agi/xing4.0-29b-a4b:free` in this window expecting a different result — one failed on billing/quota, the other on a shared upstream pool. Relevant to the working-model list in `dev-lab-memory/wiki/MODEL-400.md`.
 - Do not re-read `MASTER_MAP.md` / `DEV-PAPERS.md` expecting change: nothing regenerated them during the session.
+## 2026-10-17T02:30Z — relayed from Greeting (ses_eb856fef0ffe6bq0EmMfN7gGpr)
+
+**Context for a fresh context**
+
+- Window 2026-10-17T02:20:20Z → 02:30:09Z (~10 min), dir `/root`, agent `build`, 3 user turns / 11 assistant rows. Read via python `sqlite3` (`uri mode=ro`) on `/root/.local/share/opencode/opencode.db`.
+- Model chain: `nvidia/nemotron-3.5-super-vl-120b-a12b` (variant `thinking`) answered all three turns.
+- Lab state on arrival: the whole service stack was DOWN. First `/root/loop_watchdog.sh --status` reported **0/8 up** and `/tmp/loop_watchdog.pid` holding a dead pid (17926). No loop/relay/watchdog process was visible under `ps -eo pid,comm`.
+
+**What was asked for**
+
+- Three escalating one-liners: `hi` → "get a feel of the space" → "run local scripts". Orientation first, then a hands-on smoke test of the local ops scripts. Not a work item on any repo.
+
+**What landed**
+
+- **No files created or edited, no commits, no tags.** All 11 tool calls were `read` or `shell` — zero write/edit calls in the whole session.
+- Ran `/root/devlab_init.sh` → exit 0: mapper loop started (pid 10791), relay started (pid 12804), `map_storage.sh` scan `rc=0`, `/root/MASTER_MAP.md` rewritten, Mega mapped (7391 entries, `scan_id=645`, 1360337137 bytes), both git token variables reported *set* (names only, no values read), nutstore parked.
+- Ran `/root/check_evidence.sh /root/dev-lab-memory` → `evidence gate: clean (729 file(s) scanned)`, `rc=0`.
+- Reads only: `/root/MASTER_MAP.md`, `/root/dev-lab-memory/DEV-PAPERS.md`, `/root/devlab_init.sh`.
+
+**Open threads**
+
+- Still **2/8 up** after init + a 35 s wait: DOWN are healthchecks heartbeat, endpoint receiver, adb autoconnect, inbox watcher, periodic init loop, token watchdog loop.
+- Watchdog process pid 21437 (`setsid nohup /root/loop_watchdog.sh --daemon`, ppid 1) exists, but `/tmp/loop_watchdog.out` is empty and its pidfile still names dead pid 17926 — it does not appear to be cycling. Root cause not determinable from this session; it was deliberately not dug into further.
+- The watchdog's own last-5-log-lines were all timestamped 2026-10-16 — nothing written since, so the "restarted within 30s" message was not honoured.
+- `memory_sync.sh`, `leak_scan.sh`, `savepoint.sh` and the GitHub/GitLab syncs were never run, so nothing here was pushed to the mirrors.
+
+**Do not repeat**
+
+- Do not trust `/tmp/loop_watchdog.pid` — DEFECT-16 in one bite: pidfile said DEAD while the daemon was alive, and `devlab_ensure_stack.sh` printed "watchdog alive - nothing to do" while `--status` called the same watchdog dead. Use the pattern check, never the pidfile.
+- Do not spend another 35 s re-polling `--status`; the gap did not close. Investigate `--daemon` mode instead.
+- Do not "simplify" `devlab_init.sh`'s `run_step` retry into a command substitution or subshell — the parent-shell retry is deliberate (signal 36, MEMORY.md invariant 10).
+- Do not expect `MASTER_MAP.md` to be untouched next time: this session's init rewrote it, so its timestamp now reflects 2026-10-17T02:27Z, not the 2026-10-16T18:13Z value older notes quote.
+## 2026-10-17T02:56:18Z — relayed from Test message (ses_eb8393dfdffeP26nPD7vJleGCI)
+
+### Context for a fresh context
+- This session inherited nothing: its sole user turn is the literal string `test`
+  (`session_message` row `msg_147c6c21c001lzasapl4KOr8Qk`, top-level `text` = "test"). Nothing else was requested or inherited.
+- Lab state, from the only two read-only probes the session ran (`/root/loop_watchdog.sh --status`, both exit 0):
+  - proot had just cold-booted — `uptime` = `0.12 up 0 days, 00:02`; host clock `Sat Oct 17 02:53:07 AM UTC 2026`.
+  - `loop_watchdog: pidfile present but pid 17926 is DEAD`
+  - pattern check: storage mapper loop up (pid 10791), relay watcher up (pid 12804); healthchecks heartbeat,
+    endpoint receiver, adb autoconnect, inbox watcher, periodic init loop, token watchdog loop all DOWN —
+    `2/8 up, supervision gap: 6 service(s) will be restarted within 30s`.
+
+### What was asked for
+- A liveness check. The assistant chose to spend two tool calls on a service snapshot and then reported "Session is live."
+
+### What landed
+- **No artifacts.** No write/edit/git command appears in any of the 3 assistant rows; both tool calls were
+  read-only (`date; uptime; /root/loop_watchdog.sh --status 2>&1 | tail -3`, then the same with `| head -15`).
+  So no file, commit or tag resulted from this session.
+- Session metadata (from `session_v2`): directory `/root`, slug `lucky-comet`, agent `build`, model
+  `hyper/qwen3.8-27b` variant high, opencode 2.0.26, cost 0.0159. Rows: 1 user + 3 assistant + 1 `idle`
+  (`outcome: succeeded`), span 2026-10-17T02:52:50Z → 02:53:24Z.
+
+### Open threads
+- The 6 services reported DOWN were **reported, never re-verified**: `--status` was read once and never re-run
+  after the watchdog's 30s restart window, so whether they came up is **not determinable** from this session.
+- **Doc/count discrepancy, not a verified defect:** `loop_watchdog.sh --status` printed 8 service rows and `2/8 up`,
+  while `/root/AGENTS.md` documents 7 supervised services and an `N/7 up` line. Which count is current is
+  **not determinable** here.
+
+### Do not repeat
+- `loop_watchdog.sh --status` prints its service summary **before** the log tail, so `| tail -3` yields only log
+  lines — that burned the session's extra tool call; use `| head -15`.
+- Do not treat one `--status` snapshot, or "pages are fresh", as proof a loop is running. Liveness is
+  pattern-based (`pgrep -f`), never pidfile — the stale-dead pid 17926 in the output above is that exact trap.
