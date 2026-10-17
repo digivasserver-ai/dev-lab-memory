@@ -479,6 +479,13 @@ The section above records upstream *availability* only. This session is what mad
 | Provenance note lives **next to** each skills dir (`ANDROID-SKILLS.md`), never inside it | a root-level `*.md` inside a skills dir is registered by OpenCode as a flat skill, so an in-dir `SOURCE.md` would add a junk skill with ID `SOURCE` | VERIFIED 2026-10-07 |
 | Refresh command: `/root/devspace/scripts/android_skills_sync.sh [--check\|--update\|--global-only\|--project-only\|--from-clone]`, every external step retried 3× under `trap '' 36` | `--check` → `25 installed, 1 differ, 0 absent from clone`, nothing written | VERIFIED 2026-10-07 |
 
+### Android skills everything-update (2026-10-17)
+| what | evidence | status |
+|---|---|---|
+| Everything-update: CLI binary `1.0.16500706 → 1.0.16625370`; clone `42dc227 → 5bda39f` (5 commits); `android skills update --all` refreshed the 25; **5 new skills added** (`android-for-cars-parked-apps`, `litert-runtime`, `jetpack-compose-performance`, `glance-canonical-layouts`, `wear-widgets`); sync re-mirrored the project copy | `android --version` → `1.0.16625370`; clone head → `5bda39f`; `--check` → `30 installed, 3 differ, 0 absent from clone`, `project copy verified: 30/30 identical` | VERIFIED 2026-10-17 |
+| **`android skills add` writes into TWO roots** — the opencode global root AND `/root/.agents/skills` (which already holds the firebase set, now 18 ids there). The 5 new ids therefore exist in 3 roots and the cross-root audit flags `COLLISION (3+ roots)`; content is byte-identical per skill, so the shadow is benign | `diff -rq` global vs `.agents` for all 5 → identical | VERIFIED 2026-10-17 |
+| The CLI's update channel trails upstream main on file purges: global `adaptive` still has `references/.../compose/tooling/debug.md`, global `android-profiler` still has `guiding_principles.md` + `hints/subsystems/` — all deleted in upstream `5bda39f`. CLI remains canonical, differences informational | `diff -rq` → `Only in /root/.config/...` for those paths; `android-cli` diff is the known rewrapped variant | VERIFIED 2026-10-17 |
+
 ### Android emulator: the CLI works, the emulator cannot run (2026-10-07)
 | what | evidence | status |
 |---|---|---|

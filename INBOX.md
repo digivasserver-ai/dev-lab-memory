@@ -7953,3 +7953,7 @@ Do not repeat:
   lines — that burned the session's extra tool call; use `| head -15`.
 - Do not treat one `--status` snapshot, or "pages are fresh", as proof a loop is running. Liveness is
   pattern-based (`pgrep -f`), never pidfile — the stale-dead pid 17926 in the output above is that exact trap.
+## 2026-10-17 — android skills everything-update
+- Everything per user choice: CLI `1.0.16500706 → 1.0.16625370`; clone `42dc227 → 5bda39f` (5 commits); `android skills update --all` refreshed the 25; added 5 new: android-for-cars-parked-apps, litert-runtime, jetpack-compose-performance, glance-canonical-layouts, wear-widgets.
+- End state: global 30 / project 31 (frantic). `--check`: 30 installed, 3 differ from clone (android-cli rewrapped by design; adaptive + android-profiler keep legacy refs upstream main purged — CLI channel is canonical, left as-is), 0 absent.
+- Gotcha: `android skills add` ALSO writes /root/.agents/skills → the 5 new ids exist in 3 roots; `--check` reports COLLISION (3+ roots) for them; contents byte-identical, verified benign 2026-10-17.
