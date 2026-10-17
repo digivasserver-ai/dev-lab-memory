@@ -7858,3 +7858,31 @@ Do not repeat:
 - `cloudstreamrepo://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/repo.json` deep link fired while foreground was launcher (checked first, no game). `REPOSITORIES_KEY` on his phone now holds BOTH repos: recloudstream/extensions + phisher98 (VERIFIED via run-as cat).
 - Plugin state on his phone: recloudstream dir = 5/5 .cs3 installed; phisher dir = 34 .cs3 at last read (25 → 34 → flat in 2 probes; install pass stalls when app leaves foreground). PLUGINS_KEY already carries online-plugin entries. Setup had ALSO advanced by itself: `0/home_pref_homepage` = ["Movie","TvSeries"], `0/home_api_used` = "Internet Archive" — the friend completed part of the first-run walkthrough between checks; whether he tapped installs during that is not determinable — the 34 could be dialog-pass or his taps.
 - Yours (`/root/adb_main.sh` phone): unchanged — 2 repos, 5 + 86 .cs3, vc 68 / 4.8.0.
+
+## 2026-10-17T02:28Z — relayed from Test message (ses_eb85d4cc8ffe2nia7NrYsRLDWQ)
+
+**Context for a fresh context**
+
+- Window 2026-10-17T02:13:27Z → 02:19:44Z (~6 min), directory `/root`, agent `build`, 4 user turns / 5 assistant rows. Read via python `sqlite3` (`uri mode=ro`) on `/root/.local/share/opencode/opencode.db`, tables `session_v2` + `session_message`.
+- The lab itself was untouched before, during and after this session.
+
+**What was asked for**
+
+- A connectivity/orientation smoke test, not a work item. The four user turns were exactly `test`, `hi`, `test`, and "get a feel of the space" — i.e. get a fresh model oriented in the dev-lab environment.
+
+**What landed**
+
+- **No files written, no scripts changed, no commits, no tags. Zero side effects outside the session record.**
+- Two read-only tool calls, both `completed`: `read /root/MASTER_MAP.md` and `read /root/dev-lab-memory/DEV-PAPERS.md` (assistant row seq 55).
+- Closed with a prose orientation summary: host layout, the 4-doc reading order, the one-word command table, the signal-36 / `trap '' 36` rule, `/root/adb_main.sh` + `/root/android_ctl.sh`, the `/root/devscope/devscope.py` device gate, the android skills, secrets in `/root/.profile`.
+- Model chain, VERIFIED from the assistant rows: first two providers failed, third carried the session. `zai-org/GLM-4.7-Flash` (huggingface) → HTTP 402, no remaining credits. `xingchen-agi/xing4.0-29b-a4b:free` (openrouter) → HTTP 429, upstream provider pool temporarily rate-limited. `nvidia/nemotron-3.5-super-vl-120b-a12b` variant `thinking` answered all four turns (`session_v2` row: `tokens_input=27869`, `tokens_output=999`).
+
+**Open threads**
+
+- The orientation text asserts "MCP servers available: suse-linux, gitlab, hf-mcp-server, google-workspace" and 25 android skills. No command in this session verified those — RECORDED from the model's own prose, not confirmed here.
+- Nothing was deliberately left unfinished; the session just ended after the summary.
+
+**Do not repeat**
+
+- Do not retry `zai-org/GLM-4.7-Flash` or `xingchen-agi/xing4.0-29b-a4b:free` in this window expecting a different result — one failed on billing/quota, the other on a shared upstream pool. Relevant to the working-model list in `dev-lab-memory/wiki/MODEL-400.md`.
+- Do not re-read `MASTER_MAP.md` / `DEV-PAPERS.md` expecting change: nothing regenerated them during the session.
