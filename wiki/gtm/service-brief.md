@@ -59,4 +59,4 @@ Adaptable per scope — no fixed list.
 
 ## Contact
 
-divivas.server@gmail.com — send the server repo or endpoint and we will scope it in one reply.
+digivas.server@gmail.com — send the server repo or endpoint and we will scope it in one reply.

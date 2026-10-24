@@ -1,6 +1,6 @@
 # MEMORY — long-term facts (AI continuous memory)
 
-Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-audit revenue → GO-TO-MARKET-MCP-AUDIT.md
+Updated: 2026-10-07 00:5xZ | owner: digivas.server@gmail.com | SOLE FOCUS: MCP-audit revenue → GO-TO-MARKET-MCP-AUDIT.md
 
 ## LATEST ACHIEVEMENTS (2026-10-06/07)
 
@@ -230,7 +230,7 @@ Updated: 2026-10-07 00:5xZ | owner: divivas.server@gmail.com | SOLE FOCUS: MCP-a
 - **Verdict**: All root-exploration tools. Phone has no root, locked bootloader, no Magisk. These are dead ends on this device.
 
 ## Credentials (refs only, secrets in opencode.jsonc / .profile)
-- NUTSTORE_USER=divivas.server@gmail.com, NUTSTORE_PASS in opencode.jsonc (401 — needs app password; parked anyway)
+- NUTSTORE_USER=divivas.server@gmail.com, NUTSTORE_PASS in opencode.jsonc (401 — needs app password; parked anyway). NOTE 2026-10-24: this spelling differs from the account email `digivas.server@gmail.com` by one letter — if Nutstore is ever revived, check the username first, a wrong login also returns 401.
 - GITLAB_TOKEN / GITHUB_USER / GITHUB_TOKEN / MEGA_EMAIL / MEGA_PASSWORD in /root/.profile
 - Both sync scripts push via GIT_ASKPASS, so tokens never land in git config, remotes, or disk
 

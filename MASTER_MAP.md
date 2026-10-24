@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-24T21:15:17+0000 | host=aarch64 openSUSE Tumbleweed | root=118G/224G (53%)
+Updated: 2026-10-24T21:29:53+0000 | host=aarch64 openSUSE Tumbleweed | root=118G/224G (53%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -22,18 +22,18 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 | component | path | state |
 |---|---|---|
-| map_storage.sh | `/root/map_storage.sh` | 2026-10-06 13:38:54 |
+| map_storage.sh | `/root/map_storage.sh` | 2026-10-24 21:24:35 |
 | map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-10-06 16:27:00 |
 | map_mega.py | `/root/map_mega.py` | 2026-10-10 23:32:37 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
-| savepoint.sh | `/root/savepoint.sh` | 2026-10-11 15:07:55 |
-| github_sync.sh | `/root/github_sync.sh` | 2026-10-08 20:53:23 |
-| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-08 20:53:23 |
+| savepoint.sh | `/root/savepoint.sh` | 2026-10-24 21:24:35 |
+| github_sync.sh | `/root/github_sync.sh` | 2026-10-24 21:24:34 |
+| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-24 21:24:35 |
 | master_map.sh | `/root/master_map.sh` | 2026-10-11 11:50:36 |
-| memory_sync.sh | `/root/memory_sync.sh` | 2026-10-07 23:37:45 |
+| memory_sync.sh | `/root/memory_sync.sh` | 2026-10-24 21:24:35 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-10-11 15:07:55 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
-| scrub_history.sh | `/root/scrub_history.sh` | 2026-10-01 00:20:08 |
+| scrub_history.sh | `/root/scrub_history.sh` | 2026-10-24 21:24:35 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
 | storage_map.db | `/root/storage_map.db` | 4448256 bytes |
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 25594 |
+| files | 25608 |
 | sessions | 48 |
 | mega_files | 14782 |
 
-- last local scan: 714 @ 2026-10-24T21:13:01+00:00
-- last mega scan: 713 @ 2026-10-24T20:50:59+00:00
+- last local scan: 715 @ 2026-10-24T21:29:27+00:00
+- last mega scan: 714 @ 2026-10-24T21:15:52+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,7 +72,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 2275, pending: n/a uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 2277, pending: 4 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261017_120704 savepoint-20261024_204926 snap-20260930_203248-clean
 
