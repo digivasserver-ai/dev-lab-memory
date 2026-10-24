@@ -664,12 +664,19 @@ Same family as DEFECT-2/3 — a report that is not what it claims — with one t
 Live re-verification 2026-10-09, not taken on trust: `/root/fetch_re_tools.sh --verify` → `jadx: present (fe3e12c4…)`, `apktool: present (dbf930b0…)`, smoke `jadx 1.5.6` / `apktool 3.0.3`, **rc=0**. Both wrappers are `exec java …` over plain JVM jars, which is *why* they run on aarch64 at all. All four stale lines corrected; the gap is now recorded CLOSED with **ghidra/frida still explicitly absent**, so the fix does not overclaim in the other direction.
 Reproduce: `/root/fetch_re_tools.sh --verify; echo $?` → `rc=0`; `grep -rn "not installed\|frida NOT\|no aapt" DEV-PAPERS.md wiki/ANDROID-RE-REFERENCES.md wiki/APK-DICTIONARY.md` → no matches. VERIFIED 2026-10-09
 
-### DEFECT-26 — `MASTER_MAP.md` §6b reported the opencode config as unparseable while `memory_sync.sh` read the same file fine (found 2026-10-10, **OPEN**)
+### DEFECT-26 — `MASTER_MAP.md` §6b reported the opencode config as unparseable while `memory_sync.sh` read the same file fine (found 2026-10-10, **FIXED 2026-10-11**; the row's status was itself stale and was corrected 2026-10-24)
 Two scripts parse `/root/.config/opencode/opencode.jsonc` with **different JSONC rules**, so the map and the integrity check disagreed about the same bytes:
 - `master_map_probe.py:223` — `json.loads(re.sub(r"^\s*//.*$", "", raw, flags=re.M))` — strips `//` line comments **only**
 - `memory_sync.sh:56-57` — same comment strip **plus** `re.sub(r",(\s*[}\]])", r"\1", raw)` for trailing commas
 
 The config contains exactly **one** trailing comma, so the probe raised `JSONDecodeError: Illegal trailing comma before end of object: line 214 column 6 (char 12312)`, its `except Exception` fell through to `emit(k, "n/a (%s)" % type(e).__name__)` for all four keys, and `MASTER_MAP.md` §6b printed `instructions: n/a (JSONDecodeError) | n/a` / `always-on: n/a (JSONDecodeError)` / `on-demand: n/a (JSONDecodeError)` — while `memory_sync.sh` on the same file reported `instructions: 5  references: 32  missing: 0`.
+
+**Verified fixed 2026-10-24 (this row said OPEN for 14 days after the fix):**
+- `master_map_probe.py:238-245` now strips `//` comments **and** trailing commas before `}`/`]`, with a comment naming the 2026-10-11 finding.
+- Reproduced both rules against the live config: comments-only **fails** (`Expecting property name enclosed in double quotes: line 242`), comments+trailing-comma **succeeds** (`instructions=5 references=32`) — which is exactly `memory_sync.sh`'s answer.
+- `MASTER_MAP.md` §6b now prints `instructions: 5 always-on | 32 on-demand references`, not `n/a (JSONDecodeError)`.
+
+The lesson here is not the parse. It is that **a fixed defect can stay marked OPEN for two weeks because nothing re-checked the row**, and the row is the only thing a future reader sees. Same family as DEFECT-40: a stale doc is indistinguishable from a live problem.
 
 Why it matters beyond cosmetics: `n/a (JSONDecodeError)` reads exactly like the never-bluff rule's **INCONCLUSIVE**, so a reader must stop and re-check. Instead the correct values were one substitution away and were sitting in the map's own integrity check. It also inverted the trust order — the cheap display said "unknown", the authoritative verifier said "fine, 5 and 32, nothing missing".
 
