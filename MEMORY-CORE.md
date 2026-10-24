@@ -28,7 +28,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-021 [S] "leak scan" → `/root/leak_scan.sh` · "suse check" → `/root/suse_mcp_check.sh`
 
 ## Toolchain
-- F-030 [S] no system python; `/root/bin/python3` is a uv 3.10 shim; java 17 present
+- F-030 [V] **2026-10-24: a system python now exists** — `/usr/bin/python3` = 3.13.16, installed with the opencode 2.0.32/nodejs24 upgrade. `PATH` still resolves `python3` → `/root/bin/python3` (uv 3.10.21 shim), which is what every script uses; the old "no system python" rule is stale. java 17 present
 - F-031 [S] the only ARM native gap was `aapt2`, solved via `android.aapt2FromMavenOverride` → Termux aarch64 aapt2
 - F-032 [S] jadx 1.5.6 + apktool 3.0.3 in `/root/tools` (JVM jars — that is why they run on aarch64); `/root/re_apk.sh` is end-to-end. Verify: `/root/fetch_re_tools.sh --verify`
 - F-033 [V] still absent: ghidra, frida
