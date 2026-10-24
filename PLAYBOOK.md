@@ -392,7 +392,7 @@ Discovered while restarting the watchdog under DEFECT-15 — the fix exposed a s
 
 **DEFECT-13 recurred in this same session.** I ran `pkill -f 'loop_watchdog.sh --daemon'` and it killed **my own shell**, because the literal pattern was present in my own command line — even though this file already documents that hazard. The bracket form (`loop_watch[d]og`) does *not* save you either if the same command also contains the plain literal elsewhere; the reliable discriminator is `ps -eo ppid,args | awk '$2==1'`, which a `setsid` orphan has and the asking shell does not. **SELF-INFlicted, not fixed — pattern remains live.** DEFECT 2026-10-07
 
-### DEFECT-17 — the generated map counted itself as pending work, so the page always said "pending: 1" (found 2026-10-24, **FIXED 2026-10-24**)
+### DEFECT-40 — the generated map counted itself as pending work, so the page always said "pending: 1" (found 2026-10-24, **FIXED 2026-10-24**)
 
 Found while refreshing the map after savepoint `savepoint-20261024_213353` (HEAD 3d43572, working tree clean).
 
@@ -419,6 +419,8 @@ else:
 **Recorded verified:** only the generated page dirty → `pendfiles 0` · `touch PROBE_DIRTY.tmp` → `pendfiles 1` (real dirt still counted) · regenerated page reads `pending: 0 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master`. **FIXED.** DEFECT 2026-10-24
 
 **Lesson.** The empty-result rule cuts both ways. "Empty means no answer" is only true for commands whose success is non-empty; for `status --porcelain` a blanket falsy-check converts *clean* into *unknown*. And never slice a porcelain line by fixed offset after a `.strip()` — split the status letter off instead.
+
+**Numbering note.** This was first written as `DEFECT-17` and renumbered to `DEFECT-40` on sight, because `DEFECT-17` is already the 2026-10-07 drift-check defect — the one `wiki/MODEL-400.md` and three INBOX entries still cite by number. The old number was therefore left untouched and this entry moved instead. The collision is itself the finding and is documented under the numbering note of the 2026-10-07 entry below. VERIFIED 2026-10-24
 
 ---
 
