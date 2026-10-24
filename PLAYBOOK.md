@@ -392,6 +392,34 @@ Discovered while restarting the watchdog under DEFECT-15 — the fix exposed a s
 
 **DEFECT-13 recurred in this same session.** I ran `pkill -f 'loop_watchdog.sh --daemon'` and it killed **my own shell**, because the literal pattern was present in my own command line — even though this file already documents that hazard. The bracket form (`loop_watch[d]og`) does *not* save you either if the same command also contains the plain literal elsewhere; the reliable discriminator is `ps -eo ppid,args | awk '$2==1'`, which a `setsid` orphan has and the asking shell does not. **SELF-INFlicted, not fixed — pattern remains live.** DEFECT 2026-10-07
 
+### DEFECT-17 — the generated map counted itself as pending work, so the page always said "pending: 1" (found 2026-10-24, **FIXED 2026-10-24**)
+
+Found while refreshing the map after savepoint `savepoint-20261024_213353` (HEAD 3d43572, working tree clean).
+
+- Before: line 75 read `pending: n/a uncommitted file(s)` — on a **clean** tree.
+- After the first correction: `pending: 1 uncommitted file(s)`; `git -C dev-lab-memory status --porcelain` showed exactly ` M MASTER_MAP.md` — the page the generator had just written. The map was reporting itself as work in progress.
+
+Two bugs in one block of `master_map_probe.py`:
+
+1. **Empty read as unknown.** `git(..., want_empty=True)` returns `""` for a successful empty result, and the caller's `if st and not st.startswith("INCONCLUSIVE")` treated *any* falsy value as "no answer", so `emit()` turned `""` into `n/a`. For `git status --porcelain`, empty **is** the answer: a clean tree is a real `0`, not INCONCLUSIVE.
+2. **`.strip()` destroyed the porcelain prefix.** `git()` does `r.stdout.strip()`, which removes the leading space of the fixed-width `XY PATH` field. `l[3:]` therefore cut the path to `ASTER_MAP.md`, and the self-exclusion filter silently never matched.
+
+**Fix:**
+```python
+if st == "":
+    emit("pendfiles", 0)                 # clean tree is a real zero
+elif st.startswith("INCONCLUSIVE"):
+    emit("pendfiles", st)
+else:
+    dirty = [l for l in st.splitlines() if l.strip()]
+    dirty = [l for l in dirty if l.split(maxsplit=1)[-1].strip() != "MASTER_MAP.md"]
+    emit("pendfiles", len(dirty))
+```
+
+**Recorded verified:** only the generated page dirty → `pendfiles 0` · `touch PROBE_DIRTY.tmp` → `pendfiles 1` (real dirt still counted) · regenerated page reads `pending: 0 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master`. **FIXED.** DEFECT 2026-10-24
+
+**Lesson.** The empty-result rule cuts both ways. "Empty means no answer" is only true for commands whose success is non-empty; for `status --porcelain` a blanket falsy-check converts *clean* into *unknown*. And never slice a porcelain line by fixed offset after a `.strip()` — split the status letter off instead.
+
 ---
 
 ## Maintenance
