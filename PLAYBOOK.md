@@ -780,3 +780,54 @@ Everything unresolved discussed across the 2026-10-10/11 sessions (mega_files pr
 - [ ] **Dead-man alerting unverified:** `hc_loop.sh` heartbeats healthchecks.io, but nothing confirms an alert actually reaches the user when the whole stack dies overnight (the 03:00 wipe was silent). Check the check's grace period and email/telegram channel.
 - [ ] **Whole-Termux-app kill gap (no in-lab fix):** the keepalive lives inside the Termux app; if Android kills Termux itself, only an OS boot, opening Termux (`~/.bashrc` hook), or a manual start recovers. Revisit at the next phone/ROM change.
 - [x] 2026-10-11 (done same day, kept for the record): `devlab_init.sh` now ensures the watchdog (was mapper+relay only); `savepoint.sh` tar now includes the whole supervision layer + Termux-side keepalive/boot hooks; `master_map_probe.py` now parses the JSONC config (trailing-comma strip) so section 6b shows the real 5 always-on files + 31 references instead of `n/a (JSONDecodeError)`.
+
+### DEFECT-41 — the watchdog wedges spinning on every proot interruption, and pattern-based liveness cannot see it (found 2026-10-24, OPEN)
+
+Four instances of `loop_watchdog.sh --daemon` inside a single session, all launched the documented way
+(`setsid setsid nohup /root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &`):
+
+| pid | started | observed state | log last write |
+|---|---|---|---|
+| 24202 | 22:18 | state=R, 0 children, 0 fds past stdio, ~2s CPU total | 22:20:19, then silent 32 min |
+| 30619 | 22:58 | state=R, 0 children | 22:58:56, silent 3 min |
+| 8415 | 23:05 | state=S healthy, 8/8 up | 23:06:58, then killed by a restart |
+| 11172 | 23:27 | state=R, 0 children, **508 CPU ticks in 5s** | 23:30:56, silent |
+
+Symptom progression is identical each time: a healthy first pass (3–6 services restarted), then the loop
+stops logging and stops spawning children while the process stays alive and burns CPU.
+`/proc/PID/syscall` reads `running` — it is not blocked in `sleep`.
+
+Ruled out by experiment, not assumption:
+- `sleep 30` in a plain `setsid nohup` bash loop ran two clean cycles with no error, so **`sleep` is not the
+  trigger**. The `sleep: write error: Function not implemented` line in `/tmp/loop_watchdog.out` is a
+  symptom, not the cause.
+- No `sleep` redefinition or alias exists in `/root/.profile` or `/root/.profile.d/*.sh`; there is no
+  `sleep` wrapper in `/root/bin` or `/root/.local/bin`.
+- A `bash -x` traced copy of the script ran one full cycle correctly — backoff check, stale-pidfile
+  cleanup, `log_message`, `setsid nohup`, `sleep 3`. **The loop logic is sound.**
+
+Correlation with the cause: every wedge, and the one clean-then-dead run, lands within a minute of an
+opencode server restart. Those restarts kill all proot processes mid-cycle; the watchdog shell survives
+but stops sleeping and stops logging, and spins. 4/4 instances.
+
+**Why this is a new failure class, not just another flaky loop.** Liveness is detected by PATTERN
+(`pgrep -f` on the launch path) deliberately, because three supervised services have no pidfile at all.
+A wedged process still matches the pattern, so:
+- `loop_watchdog.sh --status` prints `RUNNING pid=11172` while the watchdog is useless;
+- the Termux-side `~/devlab_keepalive.sh` is also pattern-based, so it sees it alive and never restarts it;
+- services silently decay to 2/8 and stay there.
+
+This is the mirror of DEFECT-16, which proved a pidfile can claim live while the process is dead. Here the
+*pattern* claims live while the process is wedged. **No check in this lab can distinguish "supervising"
+from "spinning".**
+
+Same family, seen live today: a manual relaunch bypasses the duplicate guard and leaves TWO watchdogs
+running at once (7963 + 9913). Consolidated by killing both with explicit PIDs — `pkill -f loop_watchdog`
+is unusable here, it matches the operator's own command line (DEFECT-13).
+
+**Lesson.** A supervisor's own health cannot be tested by the mechanism it uses on its children, when that
+mechanism is a substring match against a frozen command line. The fix is a heartbeat: write `date +%s` to
+`/tmp/loop_watchdog.heartbeat` each cycle and treat the watchdog as dead when that timestamp is older than
+2 x `CHECK_INTERVAL`. Pattern liveness stays correct for the pidfile-less services; only the watchdog gets
+the stricter check. Wiring the heartbeat into the Termux keepalive gives the outside-proot actor a way to
+tell live from wedged.
