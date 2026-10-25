@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-25T14:33:25+00:00 | scan_id=786
+Updated: 2026-10-25T14:54:17+00:00 | scan_id=787
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-25T14:33:25+00:00 | scan_id=786
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 122G | 103G | 55% | /sdcard |
 
-## /sdcard/Download (256 entries)
+## /sdcard/Download (257 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -61,7 +61,7 @@ Updated: 2026-10-25T14:33:25+00:00 | scan_id=786
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
 - My Billing Account_Reports, 2026-10-01 — 2026-10-31.csv (243 bytes, 2026-10-16T09:27:27+00:00)
 - Notice_of_Intention_to_Defend_Final_202683_16124_2026.08.03.18.13.pdf (286850 bytes, 2026-10-14T06:44:09+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (19672 bytes, 2026-10-25T14:24:57+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (19823 bytes, 2026-10-25T14:36:08+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
@@ -260,6 +260,7 @@ Updated: 2026-10-25T14:33:25+00:00 | scan_id=786
 - terminal-backup-20261025_134051.tar.gz (70515288 bytes, 2026-10-25T13:42:52+00:00)
 - terminal-backup-20261025_141631.tar.gz (70618319 bytes, 2026-10-25T14:19:07+00:00)
 - terminal-backup-20261025_142115.tar.gz (70754575 bytes, 2026-10-25T14:24:32+00:00)
+- terminal-backup-20261025_143325.tar.gz (70856533 bytes, 2026-10-25T14:35:32+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
@@ -283,7 +284,7 @@ Updated: 2026-10-25T14:33:25+00:00 | scan_id=786
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_786_20261025_143325.md
+- latest terminal_md: /root/sessions/terminal_787_20261025_145417.md
 - subfolder: /root/sessions/
 
 ## Notes
