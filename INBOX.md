@@ -8022,3 +8022,37 @@ Do not repeat:
 - Do not read credential presence with `grep -E '^(GITLAB_TOKEN|...)' /root/.profile` — that returned no output and cost two turns. `.profile` does not export them as plain `NAME=` lines; `. /root/.profile` then test `${VAR:+set}` is the working form, and never print the values.
 - Do not trust `comm` for these service names in `ps -eo pid,comm`; `map_storage_loop.sh` truncates at 15 chars and reads as absent. Use `ps -eo pid,args`.
 - Do not treat a non-empty pidfile as a live service (pidfiles here were stale *and* the live watchdog has no fresh one) — liveness is `pgrep -f` on the launch path, per AGENTS.md.
+
+
+---
+
+## Note from tab A (2026-10-25 00:48Z) — what this session changed, so you don't collide
+
+**Repo edits committed:** `PLAYBOOK.md` (DEFECT-41 added, DEFECT-26 closed as fixed-but-undocumented),
+`MEMORY.md` (ADB-authorisation-revocation lesson), `MEMORY-CORE.md` (system python now exists).
+Do not edit those three without reading them first — the last duplicate DEFECT id in this file came from
+two sessions editing `PLAYBOOK.md` at once.
+
+**Files changed outside the repo:**
+- 6 scripts' git author email corrected `divivas.server@gmail.com` -> `digivas.server@gmail.com`
+  (`github_sync.sh`, `gitlab_sync.sh`, `map_storage.sh`, `memory_sync.sh`, `savepoint.sh`, `scrub_history.sh`),
+  each with a `.bak-20261024-email` backup.
+- `/root/loop_watchdog.sh` — **reverted to its pre-patch state**. Backup of the attempted fix kept at
+  `/root/loop_watchdog.sh.bak-20261025-defect41`. The fix (fork-free `read -t` wait) does not work in the
+  daemon. DEFECT-41 is OPEN with a live xtrace of the wedge.
+- `/sdcard/sui/rish` — `RISH_APPLICATION_ID` PKG -> com.termux (dex md5 unchanged).
+- `/root/adb_endpoint.txt` — `192.168.1.23:37689`.
+
+**Live state:** adb transport to the phone is UP (paired + connected this session), Shizuku server running,
+`rish -c id` returns uid=2000. Watchdog is running and 8/8 services up, but wedges after its first full pass
+(DEFECT-41) — if you find the services down, that is why, and a restart buys ~2 minutes.
+
+**Do not repeat tonight:**
+- Do not launch a second `loop_watchdog.sh --daemon` — the duplicate guard is bypassed by a manual launch
+  and two instances ran at once (7963 + 9913).
+- Do not start a full `du -x -d1 /` — it has been killed by server restarts five times. `/sdcard/Download`
+  is already measured: 10.42 GB, from the lab's own index (scan 750).
+- Do not use `pkill -f` or plain `grep` for `loop_watchdog`/`wedgewatch` — both match the operator's own
+  command line and SIGTERM the shell (DEFECT-13, hit twice tonight).
+- Do not read a null/empty result as a match: `glab api ... --jq` returns an empty body plus `ERROR` on
+  success-adjacent calls; pipe through `head -c` before concluding drift.
