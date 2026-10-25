@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-25T05:33:27+00:00 | scan_id=766
+Updated: 2026-10-25T09:59:51+00:00 | scan_id=767
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 118G | 108G | 53% | / |
+| /dev/block/dm-63 | 225G | 118G | 107G | 53% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-25T05:33:27+00:00 | scan_id=766
 | /product | 1.5G | 1.5G | 0 | 100% | /product |
 | /odm | 692K | 692K | 0 | 100% | /odm |
 | /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 118G | 108G | 53% | /sdcard |
+| /storage/emulated/0 | 225G | 118G | 107G | 53% | /sdcard |
 
-## /sdcard/Download (240 entries)
+## /sdcard/Download (242 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -256,6 +256,8 @@ Updated: 2026-10-25T05:33:27+00:00 | scan_id=766
 - wp1828979.jpg (655685 bytes, 2026-10-02T20:48:37+00:00)
 - wp3988316.png (97259 bytes, 2026-10-02T20:45:53+00:00)
 - wp3988338.jpg (33168 bytes, 2026-10-02T20:46:29+00:00)
+- xxxxxxx4667 (1).pdf (55207 bytes, 2026-10-25T08:14:30+00:00)
+- xxxxxxx4667.pdf (55207 bytes, 2026-10-25T08:14:30+00:00)
 - xxxxxxx9045.pdf (48166 bytes, 2026-10-17T02:31:08+00:00)
 - zoho-cliq-admin-handbook.pdf (2076436 bytes, 2026-09-27T16:18:19+00:00)
 
@@ -267,7 +269,7 @@ Updated: 2026-10-25T05:33:27+00:00 | scan_id=766
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_766_20261025_053327.md
+- latest terminal_md: /root/sessions/terminal_767_20261025_095951.md
 - subfolder: /root/sessions/
 
 ## Notes
