@@ -12,7 +12,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-001 [S] host: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (`r12s`), Android 16, inside Termux
 - F-002 [S] phone → `/root/adb_main.sh` (resolves `product:r12s`); wireless IP:port rotates every restart, never hardcode. TV → `/root/adb_tv.sh`
 - F-003 [S] authorisation identity = `ro.product.device` (r12s), **never** the transport
-- F-004 [V] phone Tailscale 100.76.192.70; proot cannot run `tailscaled` (no TUN) — start it in Termux
+- F-004 [V] phone Tailscale 100.76.192.70. **CORRECTED 2026-10-25:** the proot *can* run `tailscaled` — `--tun=userspace-networking` brings the WireGuard device up without any TUN device (verified: engine started, enumerated wlan0/rmnet17/tun1, status `Logged out`). The old "cannot run tailscaled (no TUN)" was true only of kernel-tun mode. Termux starting it is a choice, no longer a necessity
 
 ## Hard rules
 - F-010 [S] **signal 36** (BIONIC_SIGNAL_PROFILER, default TERMINATE): `trap '' 36` first line of every script; exposure = process **count**, not length; batch probes
