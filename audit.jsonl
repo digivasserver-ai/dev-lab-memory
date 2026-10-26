@@ -1,4 +1,4 @@
-{"event":"playbook_end","playbook":"lab-health-check","failed":false,"steps":0,"ts":"2026-10-26T20:36:32Z"}
+{"event":"playbook_end","playbook":"full-system-check","failed":false,"steps":0,"ts":"2026-10-26T20:55:47Z"}
 {"ts":"2026-09-30T18:41:04Z","agent":"opencode","action":"audit_init","target":"/","result":"nutstore_401_auth_failed","note":"full access granted, starting audit log"}
 {"ts":"2026-09-30T18:41:04Z","agent":"opencode","action":"db_search","target":".deb","result":"2 files: nautilus_nutstore_amd64.deb(64386), nautilus_nutstore_amd64-1.deb(63728)","scan_id":4}
 {"ts":"2026-09-30T18:43:35Z","agent":"opencode","action":"terminal_backup","target":"/sdcard/Download/terminal-backup-20260930_184313.tar.gz","result":"ok"}
