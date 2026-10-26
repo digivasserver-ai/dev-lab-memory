@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-26T12:59:32+00:00 | scan_id=804
+Updated: 2026-10-26T13:20:10+00:00 | scan_id=805
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 133G | 92G | 60% | / |
+| /dev/block/dm-72 | 225G | 133G | 92G | 59% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-26T12:59:32+00:00 | scan_id=804
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 133G | 92G | 60% | /sdcard |
+| /storage/emulated/0 | 225G | 133G | 92G | 59% | /sdcard |
 
-## /sdcard/Download (263 entries)
+## /sdcard/Download (264 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -94,6 +94,7 @@ Updated: 2026-10-26T12:59:32+00:00 | scan_id=804
 - alt.null.zone.file (522 bytes, 2026-10-03T20:49:34+00:00)
 - android-studio-rabbit1-linux.tar.gz (1570628738 bytes, 2026-10-01T23:37:04+00:00)
 - android-x86_64-build.yml (1344 bytes, 2026-10-07T00:37:10+00:00)
+- app-release-1.apk (1843241 bytes, 2026-10-26T13:11:04+00:00)
 - app-release.apk (3332301 bytes, 2026-10-24T14:18:50+00:00)
 - article-codex-task-manager.jpg (1008288 bytes, 2026-10-02T20:51:27+00:00)
 - blockdns (3452 bytes, 2026-10-03T20:40:41+00:00)
@@ -290,7 +291,7 @@ Updated: 2026-10-26T12:59:32+00:00 | scan_id=804
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_804_20261026_125932.md
+- latest terminal_md: /root/sessions/terminal_805_20261026_132010.md
 - subfolder: /root/sessions/
 
 ## Notes
