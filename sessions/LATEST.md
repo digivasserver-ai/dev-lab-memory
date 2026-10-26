@@ -1,6 +1,6 @@
-# LATEST scan 802 @ 2026-10-26T12:44:48+00:00
+# LATEST scan 804 @ 2026-10-26T12:59:32+00:00
 
-terminal: /root/sessions/terminal_802_20261026_124448.md
+terminal: /root/sessions/terminal_804_20261026_125932.md
 
 ## disks
 - /: 133G/225G (60%)
