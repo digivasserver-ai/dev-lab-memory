@@ -1,22 +1,22 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-25T14:54:17+00:00 | scan_id=787
+Updated: 2026-10-26T06:17:22+00:00 | scan_id=789
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-63 | 225G | 122G | 103G | 55% | / |
+| /dev/block/dm-72 | 225G | 127G | 98G | 57% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
-| /linkerconfig/ld.config.txt | 3.4G | 1.2M | 3.4G | 1% | /linkerconfig/ld.config.txt |
+| /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
-| /product | 1.5G | 1.5G | 0 | 100% | /product |
-| /odm | 692K | 692K | 0 | 100% | /odm |
-| /apex | 3.4G | 28K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 122G | 103G | 55% | /sdcard |
+| /product | 1.6G | 1.6G | 0 | 100% | /product |
+| /odm | 676K | 676K | 0 | 100% | /odm |
+| /apex | 3.4G | 32K | 3.4G | 1% | /apex |
+| /storage/emulated/0 | 225G | 127G | 98G | 57% | /sdcard |
 
-## /sdcard/Download (257 entries)
+## /sdcard/Download (263 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -54,14 +54,17 @@ Updated: 2026-10-25T14:54:17+00:00 | scan_id=787
 - M679_PROOF_OF_SERVICE_NOTICE_OF_BAR_202697_101953_2026.09.07.12.20.pdf (664681 bytes, 2026-10-14T06:42:41+00:00)
 - MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
 - MP_16_9.txt (55526 bytes, 2026-10-10T09:47:05+00:00)
+- Magisk-30.7(30700).apk (11613864 bytes, 2026-10-25T15:50:46+00:00)
+- Magisk-31.1(31100).apk (37034525 bytes, 2026-10-25T15:54:04+00:00)
 - Magisk-v30.7.apk (11613864 bytes, 2026-10-03T01:59:30+00:00)
+- Magisk-v31.0-legacy.apk (11606088 bytes, 2026-10-25T15:51:53+00:00)
 - Michroma (3452 bytes, 2026-10-07T19:00:21+00:00)
 - Michroma.zip (67708 bytes, 2026-10-07T18:44:10+00:00)
 - MinkLauncher-OpenSource-1.apk (15655892 bytes, 2026-10-03T16:51:57+00:00)
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
 - My Billing Account_Reports, 2026-10-01 — 2026-10-31.csv (243 bytes, 2026-10-16T09:27:27+00:00)
 - Notice_of_Intention_to_Defend_Final_202683_16124_2026.08.03.18.13.pdf (286850 bytes, 2026-10-14T06:44:09+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (19823 bytes, 2026-10-25T14:36:08+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (19974 bytes, 2026-10-25T14:58:38+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
@@ -134,6 +137,8 @@ Updated: 2026-10-25T14:54:17+00:00 | scan_id=787
 - magisk-enable-blurs.zip (15929 bytes, 2026-10-04T22:25:09+00:00)
 - magisk_install_log_2026-10-03T04.30.12.log (99 bytes, 2026-10-03T02:30:13+00:00)
 - magisk_install_log_2026-10-07T22.10.11.log (232 bytes, 2026-10-07T20:10:11+00:00)
+- magisk_install_log_2026-10-25T17.50.01.log (99 bytes, 2026-10-25T15:50:02+00:00)
+- magisk_install_log_2026-10-25T17.54.23.log (94 bytes, 2026-10-25T15:54:23+00:00)
 - me.zhanghai.android.files_40.apk (10944578 bytes, 2026-10-01T16:05:26+00:00)
 - modal-android-developers.jpg (606681 bytes, 2026-10-01T23:20:53+00:00)
 - murine_backup_2026-10-05.rat (2555 bytes, 2026-10-04T22:27:08+00:00)
@@ -261,6 +266,7 @@ Updated: 2026-10-25T14:54:17+00:00 | scan_id=787
 - terminal-backup-20261025_141631.tar.gz (70618319 bytes, 2026-10-25T14:19:07+00:00)
 - terminal-backup-20261025_142115.tar.gz (70754575 bytes, 2026-10-25T14:24:32+00:00)
 - terminal-backup-20261025_143325.tar.gz (70856533 bytes, 2026-10-25T14:35:32+00:00)
+- terminal-backup-20261025_145415.tar.gz (71027968 bytes, 2026-10-25T14:58:03+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
@@ -284,7 +290,7 @@ Updated: 2026-10-25T14:54:17+00:00 | scan_id=787
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_787_20261025_145417.md
+- latest terminal_md: /root/sessions/terminal_789_20261026_061722.md
 - subfolder: /root/sessions/
 
 ## Notes
