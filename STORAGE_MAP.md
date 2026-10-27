@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-27T12:55:34+00:00 | scan_id=828
+Updated: 2026-10-27T13:16:33+00:00 | scan_id=829
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-27T12:55:34+00:00 | scan_id=828
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 150G | 75G | 67% | /sdcard |
 
-## /sdcard/Download (283 entries)
+## /sdcard/Download (285 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -47,6 +47,8 @@ Updated: 2026-10-27T12:55:34+00:00 | scan_id=828
 - Let J Van Der Schyff vs Easybet f (1).pdf (406484 bytes, 2026-09-18T21:02:13+00:00)
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
+- M679-7-day.todo (1505 bytes, 2026-10-27T13:14:15+00:00)
+- M679-hearing.ics (763 bytes, 2026-10-27T13:12:09+00:00)
 - M679_-_Annexure_C_7d4730d7-dc19-4287-ae1e-4338e6c79a77_2026.10.07.14.55 (1).pdf (380258 bytes, 2026-10-14T06:45:25+00:00)
 - M679_-_Annexure_C_7d4730d7-dc19-4287-ae1e-4338e6c79a77_2026.10.07.14.55.pdf (380258 bytes, 2026-10-14T06:41:03+00:00)
 - M679_-_Notice_of_Application_for_Summary_Judgement_e2c7df65-0545-49c7-88d7-3d76051d3939_2026.10.06.11.12 (1).pdf (798977 bytes, 2026-10-14T06:45:32+00:00)
@@ -310,7 +312,7 @@ Updated: 2026-10-27T12:55:34+00:00 | scan_id=828
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_828_20261027_125534.md
+- latest terminal_md: /root/sessions/terminal_829_20261027_131633.md
 - subfolder: /root/sessions/
 
 ## Notes
