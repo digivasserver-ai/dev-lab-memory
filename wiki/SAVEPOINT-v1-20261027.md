@@ -2,7 +2,7 @@
 
 **Lab:** openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 16, aarch64  
 **Save Point ID:** SP-20261027-v1  
-**Status:** Operational — Phase 1 complete, Phase 2 planned, Both Tracks active
+**Status:** Operational — Phase 1 complete, Phase 2 in progress (blocked: needs domain + cloud token), Both Tracks active
 
 ---
 
