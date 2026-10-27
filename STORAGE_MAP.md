@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-27T07:36:32+00:00 | scan_id=818
+Updated: 2026-10-27T08:09:14+00:00 | scan_id=819
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 149G | 76G | 67% | / |
+| /dev/block/dm-72 | 225G | 150G | 76G | 67% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-27T07:36:32+00:00 | scan_id=818
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 149G | 76G | 67% | /sdcard |
+| /storage/emulated/0 | 225G | 150G | 76G | 67% | /sdcard |
 
-## /sdcard/Download (281 entries)
+## /sdcard/Download (283 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -165,6 +165,8 @@ Updated: 2026-10-27T07:36:32+00:00 | scan_id=818
 - pypy3.6-7.2.0-linux_x86_64-portable.tar.bz2 (34328624 bytes, 2026-09-29T20:09:45+00:00)
 - rethink-69-arm64-v8a.apk (31680073 bytes, 2026-10-03T21:00:07+00:00)
 - rwb (4000000 bytes, 2026-10-09T15:06:11+00:00)
+- schema-input.json (3371 bytes, 2026-10-27T07:56:47+00:00)
+- schema-output.json (1899 bytes, 2026-10-27T07:56:49+00:00)
 - shizuku-v13.7.0-thedjchi-1.apk (3653986 bytes, 2026-10-02T19:09:09+00:00)
 - shizuku-v13.7.0-thedjchi.apk (3653986 bytes, 2026-10-02T17:53:53+00:00)
 - sponsor_pytconf26_100126.pdf (1543167 bytes, 2026-10-07T22:06:56+00:00)
@@ -308,7 +310,7 @@ Updated: 2026-10-27T07:36:32+00:00 | scan_id=818
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_818_20261027_073632.md
+- latest terminal_md: /root/sessions/terminal_819_20261027_080914.md
 - subfolder: /root/sessions/
 
 ## Notes
