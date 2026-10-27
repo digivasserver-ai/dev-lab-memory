@@ -2,7 +2,7 @@
 
 **Lab:** openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 16, aarch64  
 **Save Point ID:** SP-20261027-v1  
-**Status:** Operational — Phase 1 complete, Phase 2 planned
+**Status:** Operational — Phase 1 complete, Phase 2 planned, Both Tracks active
 
 ---
 
@@ -102,24 +102,28 @@ nohup lab-sentinel >/tmp/lab-sentinel-stdout.log 2>&1 &
 ## 5. Both Tracks: RenderScript + Rust Image Processing
 
 ### Track A: Android RenderScript APK Analysis
-**Repo:** https://github.com/android/renderscript-samples (BasicRenderScript)
+**Target Repo:** https://github.com/android/renderscript-samples (BasicRenderScript)
 
 | Status | Detail |
 |--------|--------|
-| Clone | Not yet completed (network timeout in proot) |
+| GitHub clone | ❌ BLOCKED — DNS cannot resolve github.com (network restriction in proot) |
+| Local APK analysis | ✅ Working — analyzed `Unexpected-Keyboard-release.apk` with `/root/re_apk.sh` |
 | APK tools available | `apktool`, `jadx`, `re_apk.sh` at `/root/` |
 | Execution | ❌ Cannot run Android APKs inside openSUSE proot |
-| Analysis | ✅ Can decompile/inspect APK with `jadx` / `re_apk.sh` |
+| Analysis | ✅ Can decompile/inspect APKs with `jadx` / `re_apk.sh` |
+| Sample APK analyzed | `Unexpected-Keyboard-release.apk` (juloo.keyboard2 v2.1.0, arm64-v8a + others) |
 
 ### Track B: Rust Image Processing (lab-native)
-**Project:** `/root/rust-tools/imgproc/` (scaffold created)
+**Project:** `/root/rust-tools/imgproc/` — BUILD COMPLETE
 
 | Status | Detail |
 |--------|--------|
-| Cargo.toml | Not yet written |
-| Target | `aarch64-unknown-linux-gnu` |
-| Dependencies | `image` crate for resize/convert |
-| Build | `cargo build --release` with `RUSTFLAGS="-C link-arg=-fuse-ld=bfd"` |
+| Binary | `/usr/local/bin/imgproc` (5.6 MB, aarch64 release) |
+| Source | `/root/rust-tools/imgproc/` (Cargo.toml, src/main.rs) |
+| Dependencies | `image` crate v0.25 |
+| Build flags | `RUSTFLAGS="-C link-arg=-fuse-ld=bfd"` (lld incompatible in proot) |
+| Tested | ✅ Resized 736×1299 JPEG → 400×300; 1080×1920 JPEG → 200×200 |
+| Usage | `imgproc <input.jpg> <output.jpg> [width] [height]` |
 
 ---
 
@@ -166,8 +170,13 @@ nohup lab-sentinel >/tmp/lab-sentinel-stdout.log 2>&1 &
 /root/.vimrc                         # Vim config for web dev
 /root/.bashrc                        # Added web-* aliases
 /dev-lab-memory/wiki/JOBCARD-LANMAIL-PHASE1.md  # Phase 1 jobcard
+/usr/local/bin/imgproc               # Rust image resize tool (5.6 MB)
+/root/rust-tools/imgproc/            # Rust imgproc source (Cargo.toml, src/main.rs)
+/tmp/test_resized.jpg                # Test output (400x300)
+/tmp/test2.jpg                       # Test output (200x200)
+/dev-lab-memory/wiki/SAVEPOINT-v1-20261027.md  # This save point
 ```
 
 ---
 
-**Save point complete.** All systems operational on LAN. Ready for Phase 2 when you are.
+**Save point v1.0 complete.** All systems operational on LAN. Both Rust tools built and tested. RenderScript GitHub clone blocked by DNS — local APK analysis working instead. Ready for Phase 2 when you are.
