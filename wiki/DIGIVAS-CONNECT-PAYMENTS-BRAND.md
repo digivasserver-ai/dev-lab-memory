@@ -5,7 +5,7 @@
 **Locked identity lines:** *"1 Voucher that does it all."* · *"Universal voucher merchant."*
 
 > This document supersedes the palette rationale for the **payments** scope. The sibling
-> *Digivas Connect Streaming* (the CloudStream rebrand, `com.digivas.confirm`) keeps its own
+> *Digivas Connect Streaming* (the CloudStream rebrand) keeps its own
 > identity — same house, different product. Two products, one palette family, one signal colour.
 
 ---
