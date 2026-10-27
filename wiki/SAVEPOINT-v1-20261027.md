@@ -207,7 +207,47 @@ nohup cloudflared tunnel run --token <YOUR-TOKEN> >/tmp/cloudflared.log 2>&1 &
 
 ---
 
-## 9. Files Created This Session
+## 9. GitHub Scaffolding (COMMITTED LOCALLY — PUSH BLOCKED)
+
+**Repo:** `/root/devlab-digivas-connect/`  
+**Commit:** `8847fec` — Initial scaffolding: Digivas Connect web platform  
+**Remote:** `https://github.com/digivasserver-ai/digivas-connect.git` — **does not exist yet**
+
+### Files committed locally (12 files, 1594 insertions)
+| File | Purpose |
+|------|---------|
+| `README.md` | Project overview + deploy instructions |
+| `package.json` | Node metadata + npm scripts |
+| `.gitignore` | Ignore node_modules, APKs, keystores, logs |
+| `LICENSE` | GPL-3.0 (CloudStream fork) |
+| `docs/SCAFFOLDING.md` | Directory layout + next steps |
+| `src/data/catalog.json` | Product catalog JSON |
+| `src/pages/index.html` | Landing page |
+| `src/pages/1voucher.html` | Unified dashboard |
+| `src/pages/vouchers.html` | Voucher store |
+| `src/pages/travel.html` | Bus booking |
+| `src/pages/funds.html` | Load funds |
+| `src/pages/merchant.html` | Merchant portal |
+
+### Push blocker
+```bash
+remote: Repository not found.
+fatal: repository 'https://github.com/digivasserver-ai/digivas-connect.git/' not found
+```
+
+### Action needed (you)
+1. Create the repo at: https://github.com/digivasserver-ai/digivas-connect.git
+2. Then run:
+```bash
+cd /root/devlab-digivas-connect
+git push -u origin main
+```
+
+**Note:** The 95 MB APK is gitignored (`*.apk` in `.gitignore`) and won't be pushed. Use Git LFS or add it explicitly if needed.
+
+---
+
+## 10. Files Created This Session
 
 ```
 /usr/local/bin/lab-sentinel          # Rust service monitor binary
@@ -235,4 +275,4 @@ nohup cloudflared tunnel run --token <YOUR-TOKEN> >/tmp/cloudflared.log 2>&1 &
 
 ---
 
-**Save point v1.0 complete.** Phase 1 operational on LAN. Phase 2 blocked waiting for domain purchase + Cloudflare tunnel token. All lab-side infrastructure ready.
+**Save point v1.0 complete.** Phase 1 operational on LAN. Phase 2 website built + GitHub scaffolding committed locally. Blocked waiting for: (1) domain purchase + Cloudflare tunnel token for public access, (2) GitHub repo creation at digivasserver-ai/digivas-connect.git to push the commit. All lab-side infrastructure ready.
