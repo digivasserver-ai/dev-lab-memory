@@ -2,7 +2,7 @@
 
 **Lab:** openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 16, aarch64  
 **Save Point ID:** SP-20261027-v1  
-**Status:** Operational — Phase 1 complete, Phase 2 in progress (blocked: needs domain + cloud token), Both Tracks active
+**Status:** Operational — Phase 1 complete, Phase 2 website built (blocked: needs domain + cloud token for public access), Both Tracks active
 
 ---
 
@@ -142,17 +142,72 @@ nohup lab-sentinel >/tmp/lab-sentinel-stdout.log 2>&1 &
 
 ---
 
-## 7. Next Steps (Phase 2 / Phase 3)
+## 7. Phase 2 — Public Website (BUILT — BLOCKED on domain + cloud token)
 
-1. **Phase 2 — Public website:** Buy custom domain (~$10–15/yr), set up Cloudflare Tunnel (`cloudflared`), point domain → tunnel → phone port 80
-2. **Phase 3 — Internet email:** Add VPS relay (~$3–5/month) with public IP + PTR for SMTP inbound/outbound
-3. **Complete RenderScript analysis:** Clone repo, decompile APK with `jadx`/`re_apk.sh`
-4. **Complete Rust imgproc:** Write Cargo.toml + main.rs, build image resize tool
-5. **External storage:** Move mailboxes to SD card (`/sdcard/`) for persistence
+### Website Pages Built
+| Page | Path | Purpose |
+|------|------|---------|
+| Home | `/srv/www/index.html` | Landing page with service grid + APK download |
+| 1Voucher Dashboard | `/srv/www/1voucher.html` | Unified voucher + bank + travel + funds |
+| Voucher Store | `/srv/www/vouchers.html` | Individual voucher purchase with amount entry |
+| Bus Booking | `/srv/www/travel.html` | Location/destination/date/passengers search |
+| Load Funds | `/srv/www/funds.html` | Ozow Instant EFT + wallet balance |
+| Merchant Portal | `/srv/www/merchant.html` | Universal voucher redemption (DVC-0042) |
+| APK Download | `/srv/www/downloads/digivas-connect-debug.apk` | 95 MB debug build |
+| Catalog Data | `/srv/www/data/catalog.json` | Product catalog JSON |
+
+### Catalog: voucher brands
+Betway Bucks, Hollywood Bets, OTT Voucher, Bet.co.za, LottoStar, BluVoucher, Marshalls World of Sport, TabGold, YesPlay, Steam, Uber, Easyload Voucher, 1Voucher
+
+### Catalog: bank cash-out
+Nedbank Cashout, Std Bank Money
+
+### Catalog: travel
+Bus Booking (location, destination, departure date, adults/children/infants)
+
+### Catalog: load funds
+Ozow Instant EFT (phone for SMS link, amount), Add to Balance
+
+### Blocked — Needs Your Action
+| Step | What's needed |
+|------|--------------|
+| Buy domain | ~$10–15/year (Namecheap, Cloudflare, Porkbun, etc.) |
+| Add to Cloudflare | Account + nameserver update at registrar |
+| Create tunnel | Cloudflare Zero Trust dashboard → Tunnels → create tunnel → copy token |
+| Run tunnel | `cloudflared tunnel run --token <YOUR_TOKEN>` (headless) |
+
+### Tunnel config template (ready for your token)
+```bash
+mkdir -p ~/.cloudflared
+cat > ~/.cloudflared/config.yml <<EOF
+tunnel: <YOUR-TUNNEL-UUID>
+credentials-file: ~/.cloudflared/<YOUR-TUNNEL-UUID>.json
+
+ingress:
+  - hostname: yourdomain.com
+    service: http://127.0.0.1:80
+  - hostname: downloads.yourdomain.com
+    service: http://127.0.0.1:80
+  - service: http_status:404
+EOF
+
+trap '' 36
+nohup cloudflared tunnel run --token <YOUR-TOKEN> >/tmp/cloudflared.log 2>&1 &
+```
 
 ---
 
-## 8. Files Created This Session
+## 8. Digivas Connect APK Build Status
+
+| Item | Status |
+|------|--------|
+| Debug APK | ✅ `/root/digivas-connect/app/build/outputs/apk/stable/debug/app-stable-debug.apk` (95 MB) |
+| Release APK | ❌ Needs signing keystore (`SIGNING_KEY_*` env vars) |
+| Gradle build | ⚠️ Times out — signal 36 kills JVM processes |
+
+---
+
+## 9. Files Created This Session
 
 ```
 /usr/local/bin/lab-sentinel          # Rust service monitor binary
@@ -161,22 +216,23 @@ nohup lab-sentinel >/tmp/lab-sentinel-stdout.log 2>&1 &
 /root/lanmail/imap_server.py         # Python IMAP server (port 1143)
 /etc/caddy/Caddyfile                 # Caddy website config
 /srv/www/                            # Live website root
-/root/webdev/web-new.sh              # Project scaffold creator
-/root/webdev/web-deploy.sh           # Deploy to live site
-/root/webdev/web-serve.sh            # Local preview server
-/root/webdev/web-watch.sh            # Auto-deploy watcher
-/root/webdev/web-render.sh           # Basic static renderer
-/root/webdev/projects/mysite/        # First website project
-/root/.vimrc                         # Vim config for web dev
-/root/.bashrc                        # Added web-* aliases
+/srv/www/index.html                  # Landing page + service grid
+/srv/www/1voucher.html               # Unified dashboard (voucher+bank+travel+funds)
+/srv/www/vouchers.html               # Individual voucher purchase
+/srv/www/travel.html                 # Bus booking search
+/srv/www/funds.html                  # Ozow Instant EFT + wallet balance
+/srv/www/merchant.html               # Universal voucher merchant portal
+/srv/www/downloads/                  # APK download directory
+/srv/www/downloads/index.html        # Digivas Connect download page
+/srv/www/downloads/digivas-connect-debug.apk  # APK (95 MB)
+/srv/www/data/catalog.json           # Product catalog JSON
+/root/webdev/web-*.sh                # Web dev toolbox scripts
+/root/rust-tools/imgproc/            # Rust image processor
+/usr/local/bin/imgproc               # Built imgproc binary
 /dev-lab-memory/wiki/JOBCARD-LANMAIL-PHASE1.md  # Phase 1 jobcard
-/usr/local/bin/imgproc               # Rust image resize tool (5.6 MB)
-/root/rust-tools/imgproc/            # Rust imgproc source (Cargo.toml, src/main.rs)
-/tmp/test_resized.jpg                # Test output (400x300)
-/tmp/test2.jpg                       # Test output (200x200)
 /dev-lab-memory/wiki/SAVEPOINT-v1-20261027.md  # This save point
 ```
 
 ---
 
-**Save point v1.0 complete.** All systems operational on LAN. Both Rust tools built and tested. RenderScript GitHub clone blocked by DNS — local APK analysis working instead. Ready for Phase 2 when you are.
+**Save point v1.0 complete.** Phase 1 operational on LAN. Phase 2 blocked waiting for domain purchase + Cloudflare tunnel token. All lab-side infrastructure ready.
