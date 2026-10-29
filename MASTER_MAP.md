@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-29T16:22:05+0000 | host=aarch64 openSUSE Tumbleweed | root=152G/224G (68%)
+Updated: 2026-10-29T16:24:30+0000 | host=aarch64 openSUSE Tumbleweed | root=152G/224G (68%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -29,14 +29,14 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | savepoint.sh | `/root/savepoint.sh` | 2026-10-24 21:24:35 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-10-24 21:24:34 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-24 21:24:35 |
-| master_map.sh | `/root/master_map.sh` | 2026-10-11 11:50:36 |
+| master_map.sh | `/root/master_map.sh` | 2026-10-29 16:23:49 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-10-24 21:24:35 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-10-11 15:07:55 |
 | leak_scan.sh | `/root/leak_scan.sh` | 2026-10-01 01:04:02 |
 | scrub_history.sh | `/root/scrub_history.sh` | 2026-10-24 21:24:35 |
 | suse_mcp_check.sh | `/root/suse_mcp_check.sh` | 2026-09-30 23:08:03 |
 | opensuse_setup.sh | `/root/opensuse_setup.sh` | 2026-10-01 01:43:17 |
-| storage_map.db | `/root/storage_map.db` | 5136384 bytes |
+| storage_map.db | `/root/storage_map.db` | 5156864 bytes |
 | MASTER_MAP.md | `/root/MASTER_MAP.md` | this file |
 | Nutstore client | `/root/.nutstore/dist` | parked (no X display; JRE/SWT cannot start) |
 
@@ -58,7 +58,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | mega_files | 14782 |
 
 - last local scan: 846 @ 2026-10-29T16:20:08+00:00
-- last mega scan: 844 @ 2026-10-29T15:26:48+00:00
+- last mega scan: 846 @ 2026-10-29T16:22:17+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,7 +72,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 2592, pending: 0 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 2595, pending: 2 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261027_205821 savepoint-20261027_233950 snap-20260930_203248-clean
 
@@ -112,5 +112,5 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 3. chmod 600 is NOT enforced in this proot (nobody can read a 600 root file) — credentials are free/disposable by policy, so CREDENTIALS.md is a swap runbook, not a defence plan.
 4. Anything pasted in chat is kept in opencode.db / opencode.log (not scrubbed while opencode runs). Acceptable for disposable keys.
 5. Signal 36 (SIGRTMIN+2, exit 164) still kills ~10-15% of processes living >~20ms, plateauing past ~200ms; root cause UNVERIFIED. Exposure = spawn COUNT, not process length (measured: 60 spawns => 99.97% chance of a kill per run). Retry in the parent shell, write atomically, never read an empty probe as a match. Measurements: wiki/SIGNAL-36.md.
-6. SUPERVISION: `loop_watchdog.sh` covers 7 of 8 long-lived services (mapper, relay, hc_loop, endpoint receiver, autoconnect, inbox_watch, devlab_watch), detected by PATTERN (`pgrep -f` on the launch path) with per-service backoff so a dead-on-arrival service cannot storm. Extended 2026-10-07 under PLAYBOOK DEFECT-15/16, after six were found dead. **The 8th (the watchdog itself) is supervised since 2026-10-11 from OUTSIDE proot:** Termux-side `~/devlab_keepalive.sh` (started by `~/.termux/boot/10-devlab` at OS boot, re-armed by `~/.bashrc` on every interactive Termux shell) checks every 5 min by pattern and re-enters proot via `/root/devlab_ensure_stack.sh` to restart the watchdog, which restores all 8 services; it also re-arms the wake lock each cycle (`termux-wake-lock` fails from inside proot, rc=126). `boot_tasks.sh` now ensures the watchdog at boot instead of only the mapper. Residual gap: if the whole Termux app is killed, only an OS boot, opening Termux, or a manual start recovers; device-side mitigation (phantom-process/battery settings via adb) is pending since the adb transport was down 2026-10-11. Check the stack with `loop_watchdog.sh --status`, which lists every service's state in one pass. Liveness must never be tested with `[ -s pidfile ]` — a stale pidfile is non-empty while its process is dead, and DEFECT-16 showed a pidfile can be deleted while its process lives on. Use `kill -0 $(cat pidfile)` or the watchdog's pattern check. `screen_buffer.sh` is an on-demand capture tool and must stay UNSUPERVISED — supervising it would start permanent device-side screencaps.
+6. SUPERVISION: `loop_watchdog.sh` covers 10 long-lived services (mapper, relay, hc_loop, endpoint receiver, autoconnect, inbox_watch, devlab_watch, token_watchdog_loop, whatsapp bridge, whatsapp feed), detected by PATTERN (`pgrep -f` on the launch path) with per-service backoff so a dead-on-arrival service cannot storm. Extended 2026-10-07 under PLAYBOOK DEFECT-15/16, after six were found dead. **The watchdog itself is supervised since 2026-10-11 from OUTSIDE proot:** Termux-side `~/devlab_keepalive.sh` (started by `~/.termux/boot/10-devlab` at OS boot, re-armed by `~/.bashrc` on every interactive Termux shell) checks every 5 min by pattern and re-enters proot via `/root/devlab_ensure_stack.sh` to restart the watchdog, which restores all 10 services; it also re-arms the wake lock each cycle (`termux-wake-lock` fails from inside proot, rc=126). `boot_tasks.sh` now ensures the watchdog at boot instead of only the mapper. Residual gap: if the whole Termux app is killed, only an OS boot, opening Termux, or a manual start recovers; device-side mitigation (phantom-process/battery settings via adb) is pending since the adb transport was down 2026-10-11. Check the stack with `loop_watchdog.sh --status`, which lists every service's state in one pass. Liveness must never be tested with `[ -s pidfile ]` — a stale pidfile is non-empty while its process is dead, and DEFECT-16 showed a pidfile can be deleted while its process lives on. Use `kill -0 $(cat pidfile)` or the watchdog's pattern check. `screen_buffer.sh` is an on-demand capture tool and must stay UNSUPERVISED — supervising it would start permanent device-side screencaps.
 7. `glab api --jq` intermittently returns an empty body plus a bare ERROR string, and `gh api git/ref/heads/master` 404s on a private repo. Per the empty-result rule both are INCONCLUSIVE, not DRIFT: use `glab api ... | head -c` and `gh api repos/OWNER/REPO/branches/master --jq .commit.sha`.
