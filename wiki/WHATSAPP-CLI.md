@@ -61,6 +61,14 @@ SQLite needs CGO + `sqlite_fts5`; `gcc` and libc headers are present in this pro
    `whatsmeow.GetLatestVersion` (scrapes web.whatsapp.com), caches the result in
    `store/wa-version` for 12 h, and honours `WA_VERSION=2.3000.NNNNNNNNNN` as an
    override. Cache observed: `2.3000.1052228158`.
+3. **`serve` bridge** — `internal/cli/serve.go` (new file, not upstream).
+   Reason: every CLI command opens its own websocket, so nothing can hold one
+   connection and still serve reads/sends concurrently. `serve` owns the single
+   companion connection and exposes `GET /health`, `GET /messages`,
+   `GET /events` (SSE) and `POST /send`. Outbound sends are written back to
+   `messages.db` (upstream's send path never persisted them). The bearer token
+   is read from `bridge-token` next to `store/` when `--token` and
+   `WA_BRIDGE_TOKEN` are both unset, so a supervisor can start it with no env.
 
 ## Linked state (VERIFIED 2026-10-29T15:59Z)
 
