@@ -32,6 +32,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-031 [S] the only ARM native gap was `aapt2`, solved via `android.aapt2FromMavenOverride` → Termux aarch64 aapt2
 - F-032 [S] jadx 1.5.6 + apktool 3.0.3 in `/root/tools` (JVM jars — that is why they run on aarch64); `/root/re_apk.sh` is end-to-end. Verify: `/root/fetch_re_tools.sh --verify`
 - F-033 [V] still absent: ghidra, frida
+- F-034 [V] WhatsApp Business 27641725210 linked via patched `whatsapp-cli`: `whatsapp serve` bridge on 127.0.0.1:8787 (Bearer token file) + `/root/whatsapp_feed.py` injects inbound into an OpenCode session as untrusted data; both supervised, 10/10. Detail `wiki/WHATSAPP-CLI.md`
 
 ## Device state (re-verify before use)
 - F-040 [V] apps: 654 total / 175 third-party / 29 disabled @2026-10-09 14:16Z — `/root/list_apps.sh`

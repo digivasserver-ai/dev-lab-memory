@@ -47,6 +47,14 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Implemented loop watchdog supervision for background processes | Created /root/loop_watchdog.sh to monitor and restart map_storage_loop.sh and relay_watch.sh, addressing DEFECT-39 | VERIFIED 2026-10-06 |
 | Implemented outer keepalive layer for the watchdog itself (issue 6) | After the 2026-10-11 overnight wipe (all 8 services + watchdog dead ~03:00, found 11:17, revived by hand), added `/root/devlab_ensure_stack.sh` (in-proot revive entry: pattern check + watchdog start), Termux-side `~/devlab_keepalive.sh` (5-min pattern check from OUTSIDE proot — proot processes are visible without a PID namespace; re-arms `termux-wake-lock` every cycle since it fails from inside proot, rc=126), `boot_tasks.sh` watchdog ensure at boot, `10-devlab` + new `~/.bashrc`/`~/.profile` hooks. Live-verified: Termux pgrep sees the proot watchdog (pid 9519), `--once` no-ops cleanly, boot chain reads correct. The revive path (`proot-distro login`) is not testable from inside a proot session (nesting refused) but is byte-identical to the `10-devlab` boot line that works at every OS boot | VERIFIED 2026-10-11 |
 
+### WhatsApp bridge + live feed (2026-10-29)
+| what | evidence | status |
+|---|---|---|
+| **`whatsapp serve`** — one process owns the single companion connection and exposes a token-authenticated HTTP API (`/health`, `/messages`, `/events` SSE, `/send`); outbound sends are persisted to the mirror, which upstream's send path never did | `POST /send` → id `3EB0930C266903DAAB7065`, row `1275` with `is_from_me=1`; `/health` 401 without token, 200 with it; bridge restart mid-poll → one `bridge unavailable` then recovery | VERIFIED 2026-10-29 |
+| **Live feed** — `/root/whatsapp_feed.py` polls by rowid and injects inbound into an OpenCode session as untrusted data, with a mute file and a 5-attempt skip | synthetic row `1277` injected in ~1 s; three real inbound messages (16:28:10Z, 16:29:03Z, 16:30:05Z) delivered live; mute/drop path implemented but **not yet exercised** | VERIFIED (injection) / RECORDED (mute) 2026-10-29 |
+| **Supervision** — bridge + feed are services 9-10 of `loop_watchdog.sh`; the bridge falls back to its token file so no environment is needed; `master_map.sh` issue 6 now says 10 services | `--status` = **10/10 up**; a full watchdog restart brought all 10 up in one pass | VERIFIED 2026-10-29 |
+| **DEFECT-13 class repeated twice**: killing the bridge by pattern killed the operator shell instead | `pkill -f 'whatsapp serve'` and `ps -eo args \| awk '/[w]hatsapp serve/'` both matched the shell whose own command line contained the launch string; the bridge survived both times and had to be stopped by explicit PID | VERIFIED 2026-10-29 |
+
 ### Memory layer
 | what | evidence | status |
 |---|---|---|
