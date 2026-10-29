@@ -838,3 +838,21 @@ mechanism is a substring match against a frozen command line. The fix is a heart
 2 x `CHECK_INTERVAL`. Pattern liveness stays correct for the pidfile-less services; only the watchdog gets
 the stricter check. Wiring the heartbeat into the Termux keepalive gives the outside-proot actor a way to
 tell live from wedged.
+
+**2026-10-29 recurrence — dead for ~3 days, and a STOPPED ancestor wrapper satisfied the liveness pattern (VERIFIED).**
+`loop_watchdog.sh --status` reported `pidfile present but pid 11578 is DEAD` and `2/8 up`. Pid 11578 was the
+daemon logged as started `2026-10-26T12:26:16Z`; `/tmp/loop_watchdog.log` has no entry after `13:17` that day,
+so supervision stopped there and nothing restarted the six services for three days.
+`devlab_ensure_stack.sh` still printed `watchdog alive - nothing to do` during `devlab_init.sh`, because its
+check is `pgrep -f "loop_watchdog.sh --daemon"` and that matched pid **10155** — `setsid nohup
+/root/loop_watchdog.sh --daemon`, **state `t` (stopped), no children, 1 h old**, `/tmp/loop_watchdog.out`
+empty, and no `loop_watchdog started` line to its name. The wrapper's argv matched; the daemon behind it had
+never run. This is DEFECT-41's blind spot with a new tell: the pattern can be satisfied by a **stopped
+ancestor wrapper**, not only by a live-but-wedged script — and `t` state is invisible to `pgrep`.
+Repair (VERIFIED 2026-10-29T15:24Z): `kill -9 10155`; `rm -f /tmp/loop_watchdog.pid`; `setsid setsid nohup
+/root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &`; after 45 s `--status` printed
+`RUNNING pid=20008`, **8/8 up, supervision gap: none**, and the log shows the six restarts.
+Cause of the 2026-10-26 death and of the stopped wrapper are UNVERIFIED. The heartbeat fix above is still
+unimplemented, so `devlab_ensure_stack` cannot distinguish "daemon running" from "stopped ancestor whose
+argv contains the name". A cheap interim check is `kill -0 $(cat /tmp/loop_watchdog.pid)` plus process state
+(`ps -o stat= -p PID` must not be `T`/`t`) — pattern match alone is not evidence.
