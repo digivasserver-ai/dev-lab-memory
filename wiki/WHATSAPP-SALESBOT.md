@@ -121,3 +121,34 @@ run it through a real bash (`setsid setsid nohup ... &`) or with
 **Next steps in the agreed build order:** reply path needs the admin allow-list
 number + a user-authorized first send; then catalog admin commands; then the
 guided order flow; LLM parser model resolved from MODEL-400 at wiring time.
+
+**2026-10-30 (later) — v1 flow engine, reply path BUILT but GUARDED-OFF
+(VERIFIED offline).**
+
+- `salesbot.py` v1 rewritten shaped by `wiki/WHATSAPP-BOT-BENCHMARKS.md`:
+  bare-`hi` numbered text menu (digits accepted), guided order flow
+  (items → parse → cart → delivery/collection → address → YES-confirm),
+  `2) catalog` / `3) my order status` as first-class, admin allow-list with
+  `price`/`stock`/`orders`/`pending`, owner-notify on "talk to owner",
+  **group chats `@g.us` ignored** (learned from the live traffic being mostly
+  a group), chat-state persisted in `chat_state` (restart-safe carts).
+- **Outbound gate:** `replies_enabled: false` (config default). Every reply
+  is rendered in `/tmp/salesbot.log` as `DRY send` and recorded in the
+  `outbound` table with mode=dry — zero real side effects. Bridge `POST
+  /send` code path exists and is exercised only when the flag flips true ON
+  OWNER INSTRUCTION.
+- `--selftest` added: runs the whole flow offline against a throwaway DB —
+  **PASS (12 assertions)**: menu, empty catalog, order start, unpriced cart,
+  collection, confirm, order #1 saved, status, admin `price`, priced cart
+  R750, fulfil, priced order. Group/self messages both filtered.
+- Bugs the selftest caught and fixed same-hour: global menu digits (`2`/`3`)
+  were eating mid-flow answers (state machine re-ordered: flow answers first,
+  global commands only outside a flow); selftest reused the customer JID as
+  admin (separated); `fails` list initialised as int; f-string backslash
+  (py 3.10 shim) — all fixed and re-passed.
+- The real `salesbot.db` migrations: v0-created tables get v1 columns via
+  PRAGMA-checked `ALTER TABLE` (`sender`, `fulfil`, `address` on `orders`) +
+  new `chat_state`/`outbound` tables.
+- Deployment rotated cleanly: daemon SIGTERMed by explicit PID (proc
+  cmdline-scan, zero pattern-kill), watchdog relaunched → **11/11 up**, v1
+  running, cursor intact at 1339, `replies_enabled=False` (logged at startup).
