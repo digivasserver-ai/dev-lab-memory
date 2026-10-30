@@ -1,7 +1,8 @@
 # WHATSAPP-SALESBOT — autonomous WhatsApp sales bot
 
-**Status: CONCEPT 2026-10-30.** Scope confirmed by the user in-session.
-Nothing is built yet; this page is the design record and build order.
+**Status: v0 listener LIVE 2026-10-30 (see Build progress).** Scope confirmed by
+the user in-session. The design record and build order live here; replies and
+the order flow are NOT built yet.
 
 ## Scope (user-confirmed 2026-10-30)
 
@@ -74,7 +75,7 @@ whatsapp serve :8787  <--Bearer-->  salesbot.py (supervised, poll by rowid, own 
 | 1 | Admin allow-list number(s) | set from user input on first live test |
 | 2 | Initial catalog source | empty; owner populates via admin commands from WhatsApp |
 | 3 | Stock semantics | track stock, announce availability only when stock is known |
-| 4 | Watchdog wiring | loop_watchdog.sh service #11 (pattern `/root/salesbot/salesbot.py`) |
+| 4 | Watchdog wiring | **wired 2026-10-30** — service #11, pattern `/root/salesbot/salesbot.py`, 11/11 up (VERIFIED) |
 | 5 | LLM parser model | resolved from MODEL-400 verified list at wiring time |
 
 ## Build order (each step runnable + verifiable)
@@ -88,3 +89,35 @@ whatsapp serve :8787  <--Bearer-->  salesbot.py (supervised, poll by rowid, own 
 5. LLM parsing tier from MODEL-400 candidates; keep deterministic fallback.
 6. THEN reconsider the deferred app links (invoicing, payment status push) on
    top of a working order record.
+
+## Build progress (work log)
+
+**2026-10-30 — v0 skeleton + supervision (VERIFIED).**
+
+- `/root/salesbot/` = `salesbot.py` (+ `config.json`, `salesbot.db` on first
+  run). Stdlib-only, my own `/tmp/salesbot.log`, SIG_IGN on signal 36
+  in-process (`sig36=ignored` seen at startup).
+- `salesbot.py --once` VERIFIED: cursor initialised at bridge rowid **1339**
+  — no history replay — and `rows=0` (nothing new at that instant). `--status`
+  works (`cursor=… inbound_rows=… pause=…`).
+- Schema created ahead of the flow: `meta`, `inbound`, `catalog`, `orders`,
+  `order_items`. Cursor lives in `meta` (survives restarts); message row and
+  cursor advance in one transaction.
+- Watchdog service #11 wired in `loop_watchdog.sh` SVC_TABLE
+  (pattern `/root/salesbot/salesbot.py`, launch
+  `/root/bin/python3 /root/salesbot/salesbot.py`, 60 s restart gap).
+  Watch restarted by explicit PID (no pattern kill), adopted the stale
+  pidfile, and brought salesbot up: **`--status` = 11/11 up** (VERIFIED
+  2026-10-30T14:52Z).
+- Log-only: no `POST /send` anywhere in v0. Nothing has been sent.
+
+**Lesson from the watchdog restart:** relaunching it from python with
+`shell=False` turned the documented `>/tmp/...` and `&` into literal argv, so
+`setsid` handed the script a bogus argument and the daemon never started —
+the stack sat headless for one status gap. The launch line is shell syntax;
+run it through a real bash (`setsid setsid nohup ... &`) or with
+`shell=True`. Keep this next to trap #7 (never pattern-kill the watchdog/bridge).
+
+**Next steps in the agreed build order:** reply path needs the admin allow-list
+number + a user-authorized first send; then catalog admin commands; then the
+guided order flow; LLM parser model resolved from MODEL-400 at wiring time.
