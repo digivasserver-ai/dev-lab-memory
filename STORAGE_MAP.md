@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-30T00:56:51+00:00 | scan_id=878
+Updated: 2026-10-30T01:29:03+00:00 | scan_id=879
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 154G | 71G | 69% | / |
+| /dev/block/dm-72 | 225G | 155G | 71G | 69% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-30T00:56:51+00:00 | scan_id=878
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 154G | 71G | 69% | /sdcard |
+| /storage/emulated/0 | 225G | 155G | 71G | 69% | /sdcard |
 
-## /sdcard/Download (295 entries)
+## /sdcard/Download (298 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -26,6 +26,7 @@ Updated: 2026-10-30T00:56:51+00:00 | scan_id=878
 - 6a95768b-59a1-41bc-b7cf-ab9d7ee26504.jpeg (37282 bytes, 2026-10-26T15:00:38+00:00)
 - 7f2bf1af10bc4af63278a9d9003f4bec.mp4 (1791762 bytes, 2026-10-26T15:13:08+00:00)
 - 956R_75674562_956R82787.pdf (584863 bytes, 2026-10-24T20:33:49+00:00)
+- ACFrOgDmkpBvGczgfkTyFsAAZVIKCS2PD90Qjf0nR85anKw1tUB9rT-VfA4YjqS47wPaOzFdfKTvniLF99mvcusIhACLXsjfTs_VsTsjl6lgZlGyXyeXMfP8HOQSH3336zZHJR7gxzBsMId2S9XhBODaVJUvqZ6ZYgDDY1-LXUSSKtak1zzvJ0aYE_GxQys=.pdf (42323 bytes, 2026-10-30T01:15:11+00:00)
 - API Keys - AIHubMix.mht (1402309 bytes, 2026-10-08T12:15:25+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - Antigravity IDE.dmg (220730696 bytes, 2026-10-16T08:59:37+00:00)
@@ -39,11 +40,13 @@ Updated: 2026-10-30T00:56:51+00:00 | scan_id=878
 - Canva AI Image Oct 1, 2026, 6_20_57 PM.jpg (107300 bytes, 2026-10-01T16:21:21+00:00)
 - Canva AI Image Oct 1, 2026, 6_21_29 PM.jpg (93451 bytes, 2026-10-01T16:21:53+00:00)
 - Canva AI Image Oct 1, 2026, 6_21_53 PM.jpg (68782 bytes, 2026-10-01T16:22:17+00:00)
+- CoR15_1_A_9450409570.pdf (125031 bytes, 2026-10-30T01:08:50+00:00)
 - DefaultRemoteOffice.zip (25367751 bytes, 2026-09-27T13:49:36+00:00)
 - Devlab Branding and Images (3452 bytes, 2026-10-27T23:45:08+00:00)
 - Digivas Software branding asset set.zip (14402949 bytes, 2026-10-01T16:26:43+00:00)
 - F-Droid.apk (12426276 bytes, 2026-09-28T07:24:53+00:00)
 - F-Droid.apk.UNKNOWN-20MB (20142067 bytes, 2026-09-27T08:31:28+00:00)
+- GoTyme Proof of Account_20261030_030718.pdf (28992 bytes, 2026-10-30T01:07:35+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs (1).mht (951246 bytes, 2026-10-29T16:38:24+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs (2).mht (1329415 bytes, 2026-10-29T16:39:03+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs.mht (3374827 bytes, 2026-10-06T22:24:10+00:00)
@@ -322,7 +325,7 @@ Updated: 2026-10-30T00:56:51+00:00 | scan_id=878
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_878_20261030_005651.md
+- latest terminal_md: /root/sessions/terminal_879_20261030_012903.md
 - subfolder: /root/sessions/
 
 ## Notes
