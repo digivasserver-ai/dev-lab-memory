@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-30T06:31:58+00:00 | scan_id=899
+Updated: 2026-10-30T07:03:54+00:00 | scan_id=900
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-30T06:31:58+00:00 | scan_id=899
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 157G | 68G | 70% | /sdcard |
 
-## /sdcard/Download (299 entries)
+## /sdcard/Download (302 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -78,6 +78,7 @@ Updated: 2026-10-30T06:31:58+00:00 | scan_id=899
 - My Billing Account_Reports, 2026-10-01 — 2026-10-31.csv (243 bytes, 2026-10-16T09:27:27+00:00)
 - Notice_of_Intention_to_Defend_Final_202683_16124_2026.08.03.18.13.pdf (286850 bytes, 2026-10-14T06:44:09+00:00)
 - Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (21786 bytes, 2026-10-30T05:18:52+00:00)
+- OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
@@ -86,6 +87,7 @@ Updated: 2026-10-30T06:31:58+00:00 | scan_id=899
 - POC_3__Cover_Email_202672_7132_2026.07.02.09.13.pdf (352719 bytes, 2026-10-14T06:45:46+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
+- Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
 - Resources for Dev (3452 bytes, 2026-10-03T17:31:02+00:00)
 - RetroArch.apk (202194571 bytes, 2026-10-26T19:16:35+00:00)
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
@@ -125,6 +127,7 @@ Updated: 2026-10-30T06:31:58+00:00 | scan_id=899
 - custom_font_installer.zip (71685 bytes, 2026-10-07T20:08:01+00:00)
 - dcg11-25-annexure-s.pdf (118858 bytes, 2026-10-25T14:27:00+00:00)
 - deepseek_html_20261010_680ff1.html (140 bytes, 2026-10-10T07:53:43+00:00)
+- defendants_plea__2__d8b7e979-a5fc-4597-90f5-d51e9f6c21fb_2026106_9810_2026.10.06.11.08-1.pdf (251628 bytes, 2026-10-30T06:59:43+00:00)
 - defendants_plea__2__d8b7e979-a5fc-4597-90f5-d51e9f6c21fb_2026106_9810_2026.10.06.11.08.pdf (251628 bytes, 2026-10-14T06:42:58+00:00)
 - devlab-backup-20261003_171600.tar.gz (1275467 bytes, 2026-10-03T17:16:07+00:00)
 - devlab-backup-20261003_220248.tar.gz (1388807 bytes, 2026-10-03T22:02:52+00:00)
@@ -326,7 +329,7 @@ Updated: 2026-10-30T06:31:58+00:00 | scan_id=899
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_899_20261030_063158.md
+- latest terminal_md: /root/sessions/terminal_900_20261030_070354.md
 - subfolder: /root/sessions/
 
 ## Notes
