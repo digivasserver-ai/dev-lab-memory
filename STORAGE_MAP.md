@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-31T20:15:59+00:00 | scan_id=989
+Updated: 2026-10-31T20:22:31+00:00 | scan_id=990
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-10-31T20:15:59+00:00 | scan_id=989
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 160G | 65G | 72% | /sdcard |
 
-## /sdcard/Download (226 entries)
+## /sdcard/Download (227 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -91,6 +91,7 @@ Updated: 2026-10-31T20:15:59+00:00 | scan_id=989
 - Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
 - Resources for Dev (3452 bytes, 2026-10-03T17:31:02+00:00)
 - RetroArch.apk (202194571 bytes, 2026-10-26T19:16:35+00:00)
+- Samsung Galaxy S24 Specifications.pdf (114741 bytes, 2026-10-31T20:18:25+00:00)
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
 - ShizuWall-4.6.4.apk (16371238 bytes, 2026-10-03T02:29:50+00:00)
 - Termux_GUI logcat (1).txt (435387 bytes, 2026-10-03T02:21:36+00:00)
@@ -253,7 +254,7 @@ Updated: 2026-10-31T20:15:59+00:00 | scan_id=989
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_989_20261031_201559.md
+- latest terminal_md: /root/sessions/terminal_990_20261031_202231.md
 - subfolder: /root/sessions/
 
 ## Notes
