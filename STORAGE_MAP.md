@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-31T17:17:09+00:00 | scan_id=972
+Updated: 2026-10-31T17:24:18+00:00 | scan_id=973
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 163G | 62G | 73% | / |
+| /dev/block/dm-72 | 225G | 160G | 65G | 72% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-10-31T17:17:09+00:00 | scan_id=972
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 163G | 62G | 73% | /sdcard |
+| /storage/emulated/0 | 225G | 160G | 65G | 72% | /sdcard |
 
-## /sdcard/Download (305 entries)
+## /sdcard/Download (226 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -192,85 +192,6 @@ Updated: 2026-10-31T17:17:09+00:00 | scan_id=972
 - sui-riru-v13.5.1-release.zip (1066493 bytes, 2026-10-02T22:58:48+00:00)
 - sui-zygisk-v13.5.1-release (3452 bytes, 2026-10-03T01:28:35+00:00)
 - sui-zygisk-v13.5.1-release.zip (1070639 bytes, 2026-10-03T01:28:25+00:00)
-- terminal-backup-20260930_184313.tar.gz (28304 bytes, 2026-09-30T18:43:35+00:00)
-- terminal-backup-20260930_192048.tar.gz (58753 bytes, 2026-09-30T19:20:49+00:00)
-- terminal-backup-20260930_203248.tar.gz (423633 bytes, 2026-09-30T20:32:48+00:00)
-- terminal-backup-20260930_203732.tar.gz (562023 bytes, 2026-09-30T20:37:32+00:00)
-- terminal-backup-20260930_205504.tar.gz (732274 bytes, 2026-09-30T20:55:15+00:00)
-- terminal-backup-20260930_205550.tar.gz (906693 bytes, 2026-09-30T20:56:02+00:00)
-- terminal-backup-20260930_205949.tar.gz (1387558 bytes, 2026-09-30T21:00:03+00:00)
-- terminal-backup-20260930_230847.tar.gz (2591122 bytes, 2026-09-30T23:09:03+00:00)
-- terminal-backup-20260930_231531.tar.gz (2769173 bytes, 2026-09-30T23:15:48+00:00)
-- terminal-backup-20260930_231658.tar.gz (2941806 bytes, 2026-09-30T23:17:12+00:00)
-- terminal-backup-20261001_004327.tar.gz (3458092 bytes, 2026-10-01T00:43:43+00:00)
-- terminal-backup-20261001_012826.tar.gz (3844609 bytes, 2026-10-01T01:28:49+00:00)
-- terminal-backup-20261001_014403.tar.gz (4203890 bytes, 2026-10-01T01:44:17+00:00)
-- terminal-backup-20261001_175811.tar.gz (9278056 bytes, 2026-10-01T17:58:28+00:00)
-- terminal-backup-20261002_003802.tar.gz (11613643 bytes, 2026-10-02T00:38:25+00:00)
-- terminal-backup-20261002_072745.tar.gz (13306270 bytes, 2026-10-02T07:28:03+00:00)
-- terminal-backup-20261002_080751.tar.gz (13480290 bytes, 2026-10-02T08:08:07+00:00)
-- terminal-backup-20261003_015816.tar.gz (15218914 bytes, 2026-10-03T02:23:46+00:00)
-- terminal-backup-20261003_063251.tar.gz (15272154 bytes, 2026-10-03T06:32:57+00:00)
-- terminal-backup-20261003_104459.tar.gz (15871277 bytes, 2026-10-03T10:45:16+00:00)
-- terminal-backup-20261003_150105.tar.gz (17008537 bytes, 2026-10-03T15:01:12+00:00)
-- terminal-backup-20261003_163145.tar.gz (1572864 bytes, 2026-10-03T16:31:59+00:00)
-- terminal-backup-20261003_171050.tar.gz (350254 bytes, 2026-10-03T17:10:53+00:00)
-- terminal-backup-20261003_185220.tar.gz (17448276 bytes, 2026-10-03T18:52:28+00:00)
-- terminal-backup-20261003_201442.tar.gz (17460095 bytes, 2026-10-03T20:14:51+00:00)
-- terminal-backup-20261003_211705.tar.gz (17487369 bytes, 2026-10-03T21:17:18+00:00)
-- terminal-backup-20261003_231812.tar.gz (17502890 bytes, 2026-10-03T23:18:17+00:00)
-- terminal-backup-20261003_233346.tar.gz (17511284 bytes, 2026-10-03T23:33:51+00:00)
-- terminal-backup-20261003_234138.tar.gz (17521111 bytes, 2026-10-03T23:41:43+00:00)
-- terminal-backup-20261004_130107.tar.gz (18629997 bytes, 2026-10-04T13:02:27+00:00)
-- terminal-backup-20261004_173630.tar.gz (19896954 bytes, 2026-10-04T17:37:08+00:00)
-- terminal-backup-20261004_183530.tar.gz (0 bytes, 2026-10-04T18:36:01+00:00)
-- terminal-backup-20261004_184420.tar.gz (20774850 bytes, 2026-10-04T18:45:07+00:00)
-- terminal-backup-20261005_172432.tar.gz (23548002 bytes, 2026-10-05T17:24:52+00:00)
-- terminal-backup-20261006_121247.tar.gz (24552443 bytes, 2026-10-06T12:13:12+00:00)
-- terminal-backup-20261006_121532.tar.gz (24757459 bytes, 2026-10-06T12:16:12+00:00)
-- terminal-backup-20261006_131219.tar.gz (0 bytes, 2026-10-06T13:12:44+00:00)
-- terminal-backup-20261006_193658.tar.gz (31287374 bytes, 2026-10-06T19:37:38+00:00)
-- terminal-backup-20261007_003651.tar.gz (34247277 bytes, 2026-10-07T00:37:54+00:00)
-- terminal-backup-20261007_004700.tar.gz (34471301 bytes, 2026-10-07T00:47:54+00:00)
-- terminal-backup-20261007_011816.tar.gz (35016158 bytes, 2026-10-07T01:18:54+00:00)
-- terminal-backup-20261007_013016.tar.gz (35253539 bytes, 2026-10-07T01:30:56+00:00)
-- terminal-backup-20261007_021204.tar.gz (35726439 bytes, 2026-10-07T02:13:34+00:00)
-- terminal-backup-20261007_090540.tar.gz (38244093 bytes, 2026-10-07T09:07:16+00:00)
-- terminal-backup-20261007_090743.tar.gz (38446820 bytes, 2026-10-07T09:09:23+00:00)
-- terminal-backup-20261007_093740.tar.gz (38678581 bytes, 2026-10-07T09:38:26+00:00)
-- terminal-backup-20261007_203122.tar.gz (39460497 bytes, 2026-10-07T20:32:29+00:00)
-- terminal-backup-20261007_203332.tar.gz (39689209 bytes, 2026-10-07T20:34:29+00:00)
-- terminal-backup-20261007_225421.tar.gz (41772519 bytes, 2026-10-07T22:55:02+00:00)
-- terminal-backup-20261007_232911.tar.gz (43225382 bytes, 2026-10-07T23:29:58+00:00)
-- terminal-backup-20261008_002836.tar.gz (45449773 bytes, 2026-10-08T00:29:18+00:00)
-- terminal-backup-20261008_003018.tar.gz (45911515 bytes, 2026-10-08T00:30:56+00:00)
-- terminal-backup-20261008_085652.tar.gz (50964958 bytes, 2026-10-08T08:57:53+00:00)
-- terminal-backup-20261008_102834.tar.gz (52415047 bytes, 2026-10-08T10:29:16+00:00)
-- terminal-backup-20261008_113111.tar.gz (53307117 bytes, 2026-10-08T11:31:58+00:00)
-- terminal-backup-20261008_113313.tar.gz (53542387 bytes, 2026-10-08T11:34:02+00:00)
-- terminal-backup-20261008_124808.tar.gz (54362928 bytes, 2026-10-08T12:49:19+00:00)
-- terminal-backup-20261008_132137.tar.gz (54804385 bytes, 2026-10-08T13:22:51+00:00)
-- terminal-backup-20261008_150327.tar.gz (55756929 bytes, 2026-10-08T15:04:52+00:00)
-- terminal-backup-20261008_171908.tar.gz (57759117 bytes, 2026-10-08T17:20:40+00:00)
-- terminal-backup-20261008_182053.tar.gz (58570344 bytes, 2026-10-08T18:21:51+00:00)
-- terminal-backup-20261008_205238.tar.gz (63284519 bytes, 2026-10-08T20:54:06+00:00)
-- terminal-backup-20261008_210611.tar.gz (63853521 bytes, 2026-10-08T21:07:40+00:00)
-- terminal-backup-20261008_234412.tar.gz (65680760 bytes, 2026-10-08T23:45:10+00:00)
-- terminal-backup-20261009_115537.tar.gz (82011190 bytes, 2026-10-09T11:56:41+00:00)
-- terminal-backup-20261009_120733.tar.gz (82240673 bytes, 2026-10-09T12:09:13+00:00)
-- terminal-backup-20261009_134335.tar.gz (84279172 bytes, 2026-10-09T13:44:47+00:00)
-- terminal-backup-20261009_210550.tar.gz (86801157 bytes, 2026-10-09T21:07:16+00:00)
-- terminal-backup-20261009_231500.tar.gz (88602153 bytes, 2026-10-09T23:16:58+00:00)
-- terminal-backup-20261010_074316.tar.gz (88755073 bytes, 2026-10-10T07:47:52+00:00)
-- terminal-backup-20261010_074317.tar.gz (88755073 bytes, 2026-10-10T07:47:52+00:00)
-- terminal-backup-20261010_080849.tar.gz (90635156 bytes, 2026-10-10T08:13:34+00:00)
-- terminal-backup-20261011_111019.tar.gz (41874726 bytes, 2026-10-11T11:11:43+00:00)
-- terminal-backup-20261011_160800.tar.gz (43097601 bytes, 2026-10-11T16:10:45+00:00)
-- terminal-backup-20261015_203652.tar.gz (51135589 bytes, 2026-10-15T20:38:00+00:00)
-- terminal-backup-20261016_035358.tar.gz (54639917 bytes, 2026-10-16T03:55:45+00:00)
-- terminal-backup-20261016_112831.tar.gz (56907547 bytes, 2026-10-16T11:31:34+00:00)
-- terminal-backup-20261016_161929.tar.gz (59177230 bytes, 2026-10-16T16:20:47+00:00)
-- terminal-backup-20261017_120704.tar.gz (61042304 bytes, 2026-10-17T12:15:23+00:00)
 - terminal-backup-20261024_204926.tar.gz (65621810 bytes, 2026-10-24T20:51:12+00:00)
 - terminal-backup-20261024_213353.tar.gz (66018916 bytes, 2026-10-24T21:36:06+00:00)
 - terminal-backup-20261024_214942.tar.gz (66551109 bytes, 2026-10-24T21:51:45+00:00)
@@ -332,7 +253,7 @@ Updated: 2026-10-31T17:17:09+00:00 | scan_id=972
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_972_20261031_171709.md
+- latest terminal_md: /root/sessions/terminal_973_20261031_172418.md
 - subfolder: /root/sessions/
 
 ## Notes
