@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-10-31T04:53:04+0000 | host=aarch64 openSUSE Tumbleweed | root=156G/224G (70%)
+Updated: 2026-10-31T10:02:34+0000 | host=aarch64 openSUSE Tumbleweed | root=161G/224G (72%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -10,7 +10,7 @@ Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. 
 
 ## 2. Data flow
 ```
-map_storage_loop.sh (30min, pid 6206, pidfile /tmp/map_storage_loop.pid)
+map_storage_loop.sh (30min, pid 3562, pidfile /tmp/map_storage_loop.pid)
   |-- map_storage.sh   -> df/ps/who/history -> storage_map.db -> STORAGE_MAP.md + sessions/terminal_<scan>.md
   |-- map_mega.py      -> Mega tree        -> storage_map.db:mega_files
   |-- master_map.sh    -> this page
@@ -26,7 +26,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-10-06 16:27:00 |
 | map_mega.py | `/root/map_mega.py` | 2026-10-10 23:32:37 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
-| savepoint.sh | `/root/savepoint.sh` | 2026-10-29 16:32:12 |
+| savepoint.sh | `/root/savepoint.sh` | 2026-10-31 06:27:27 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-10-24 21:24:34 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-10-24 21:24:35 |
 | master_map.sh | `/root/master_map.sh` | 2026-10-29 16:23:49 |
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 35698 |
+| files | 35783 |
 | sessions | 48 |
 | mega_files | 14782 |
 
-- last local scan: 924 @ 2026-10-30T16:25:39+00:00
-- last mega scan: 924 @ 2026-10-30T16:30:08+00:00
+- last local scan: 929 @ 2026-10-31T10:00:28+00:00
+- last mega scan: 925 @ 2026-10-31T06:35:58+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,9 +72,9 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 2833, pending: 3 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
+- commits: 2837, pending: 2 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
-- tags: savepoint-20261029_230952 savepoint-20261030_051609 snap-20260930_203248-clean
+- tags: savepoint-20261030_051609 savepoint-20261031_063423 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
