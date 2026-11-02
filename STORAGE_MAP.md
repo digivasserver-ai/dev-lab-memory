@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-02T20:51:51+00:00 | scan_id=1012
+Updated: 2026-11-02T21:05:28+00:00 | scan_id=1013
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 165G | 60G | 74% | / |
+| /dev/block/dm-72 | 225G | 166G | 59G | 74% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-11-02T20:51:51+00:00 | scan_id=1012
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 36K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 165G | 60G | 74% | /sdcard |
+| /storage/emulated/0 | 225G | 166G | 59G | 74% | /sdcard |
 
 ## /sdcard/Download (237 entries)
 
@@ -59,7 +59,7 @@ Updated: 2026-11-02T20:51:51+00:00 | scan_id=1012
 - Leonardo.Ai App - Generate AI Images, Videos & Designs.mht (3374827 bytes, 2026-10-06T22:24:10+00:00)
 - Let J Van Der Schyff vs Easybet f (1).pdf (406484 bytes, 2026-09-18T21:02:13+00:00)
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
-- Lovekiss___-_Chudai._____6A5HC6.mp4 (112197281 bytes, 2026-11-02T20:51:48+00:00)
+- Lovekiss___-_Chudai._____6A5HC6.mp4 (183618785 bytes, 2026-11-02T21:04:21+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
 - M679-7-day.todo (1505 bytes, 2026-10-27T13:14:15+00:00)
 - M679-hearing.ics (763 bytes, 2026-10-27T13:12:09+00:00)
@@ -264,7 +264,7 @@ Updated: 2026-11-02T20:51:51+00:00 | scan_id=1012
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1012_20261102_205151.md
+- latest terminal_md: /root/sessions/terminal_1013_20261102_210528.md
 - subfolder: /root/sessions/
 
 ## Notes
