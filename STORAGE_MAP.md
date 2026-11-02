@@ -1,24 +1,25 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-10-31T22:22:10+00:00 | scan_id=1002
+Updated: 2026-11-02T20:00:22+00:00 | scan_id=1003
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 159G | 66G | 71% | / |
+| /dev/block/dm-72 | 225G | 165G | 60G | 74% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
-| /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 159G | 66G | 71% | /sdcard |
+| /apex | 3.4G | 36K | 3.4G | 1% | /apex |
+| /storage/emulated/0 | 225G | 165G | 60G | 74% | /sdcard |
 
-## /sdcard/Download (227 entries)
+## /sdcard/Download (230 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
+- .pending-1794161906-ssstwitter.com_1793557106195.mp4 (15763926 bytes, 2026-11-01T18:22:51+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - 008cfccb28423c7cb0ad812deb98e3dc.jpg (72808 bytes, 2026-10-26T15:11:30+00:00)
 - 276dafbab66c6fb873777739812d803e_720w.mp4 (2355356 bytes, 2026-10-26T15:15:59+00:00)
@@ -47,6 +48,7 @@ Updated: 2026-10-31T22:22:10+00:00 | scan_id=1002
 - F-Droid.apk (12426276 bytes, 2026-09-28T07:24:53+00:00)
 - F-Droid.apk.UNKNOWN-20MB (20142067 bytes, 2026-09-27T08:31:28+00:00)
 - GoTyme Proof of Account_20261030_030718.pdf (28992 bytes, 2026-10-30T01:07:35+00:00)
+- Hollywoodbets.apk (44969720 bytes, 2026-11-01T03:33:20+00:00)
 - ID OF JP_2026730_13139.pdf (321456 bytes, 2026-10-30T07:06:56+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs (1).mht (951246 bytes, 2026-10-29T16:38:24+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs (2).mht (1329415 bytes, 2026-10-29T16:39:03+00:00)
@@ -116,6 +118,7 @@ Updated: 2026-10-31T22:22:10+00:00 | scan_id=1002
 - android-x86_64-build.yml (1344 bytes, 2026-10-07T00:37:10+00:00)
 - app-release-1.apk (1843241 bytes, 2026-10-26T13:11:04+00:00)
 - app-release.apk (3332301 bytes, 2026-10-24T14:18:50+00:00)
+- app_google_release_a75779359e.apk (7107438 bytes, 2026-11-01T17:28:44+00:00)
 - article-codex-task-manager.jpg (1008288 bytes, 2026-10-02T20:51:27+00:00)
 - blockdns (3452 bytes, 2026-10-03T20:40:41+00:00)
 - blockdns.zip (34363 bytes, 2026-10-03T20:39:55+00:00)
@@ -254,7 +257,7 @@ Updated: 2026-10-31T22:22:10+00:00 | scan_id=1002
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1002_20261031_222210.md
+- latest terminal_md: /root/sessions/terminal_1003_20261102_200022.md
 - subfolder: /root/sessions/
 
 ## Notes
