@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-04T17:02:56+00:00 | scan_id=1025
+Updated: 2026-11-04T17:11:49+00:00 | scan_id=1027
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-04T17:02:56+00:00 | scan_id=1025
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 166G | 59G | 74% | /sdcard |
 
-## /sdcard/Download (236 entries)
+## /sdcard/Download (237 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1794401458-3298 - Pro Evolution Soccer 2014 (Europe) (Es,Pt).7z (47222127 bytes, 2026-11-04T14:26:45+00:00)
@@ -84,7 +84,7 @@ Updated: 2026-11-04T17:02:56+00:00 | scan_id=1025
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
 - My Billing Account_Reports, 2026-10-01 — 2026-10-31.csv (243 bytes, 2026-10-16T09:27:27+00:00)
 - Notice_of_Intention_to_Defend_Final_202683_16124_2026.08.03.18.13.pdf (286850 bytes, 2026-10-14T06:44:09+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (21937 bytes, 2026-10-31T06:36:47+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (22088 bytes, 2026-11-04T17:06:04+00:00)
 - OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
@@ -240,6 +240,7 @@ Updated: 2026-11-04T17:02:56+00:00 | scan_id=1025
 - terminal-backup-20261029_230952.tar.gz (76604317 bytes, 2026-10-29T23:12:58+00:00)
 - terminal-backup-20261030_051609.tar.gz (77625281 bytes, 2026-10-30T05:18:35+00:00)
 - terminal-backup-20261031_063423.tar.gz (79692757 bytes, 2026-10-31T06:36:20+00:00)
+- terminal-backup-20261104_170255.tar.gz (84244455 bytes, 2026-11-04T17:05:40+00:00)
 - termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
@@ -263,7 +264,7 @@ Updated: 2026-11-04T17:02:56+00:00 | scan_id=1025
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1025_20261104_170256.md
+- latest terminal_md: /root/sessions/terminal_1027_20261104_171149.md
 - subfolder: /root/sessions/
 
 ## Notes
