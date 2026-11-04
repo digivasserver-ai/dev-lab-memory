@@ -11,6 +11,12 @@ negotiates DisplayPort Alt Mode, so its HDMI port is either a non-video path
 or reboot would have helped — this is a **DEFECT** in the accessory, not a
 configuration problem.
 
+**Caveat added 2026-11-04:** "the cable is healthy" here means it proved **USB 2.0
+data + VBUS** — enough to enumerate the hub and the NIC. It never proved the
+**SuperSpeed pairs** that DP Alt Mode rides on, so a plain USB 2.0 cable would
+reproduce every observation on this page with no dock fault at all. See the
+addendum at the end.
+
 ## Evidence (all re-runnable, all live on the phone)
 
 | # | what was checked | command / result | tag |
@@ -91,3 +97,35 @@ spec source (web search was 402-unavailable in this lab; it came from
 third-party compatibility sites and Samsung's S-line adapter documentation).
 The diagnosis does not depend on it: the dock is proven never to request video,
 so no amount of phone capability was being exercised.
+
+## Addendum 2026-11-04 — the dock *is* DP Alt Mode, so the cable is back in scope
+
+The board is silkscreened **K60 / CS5366 / GL3510 / RTL8153B / V1.1 / 240508**
+(supplied by the user):
+
+| chip | what it is | consequence |
+|---|---|---|
+| **CS5366** (Capstone) | USB-C DP Alt Mode → HDMI 4K@60 | the dock **is** a genuine DP-Alt-Mode video path — the "non-video bridge" reading above is **wrong** |
+| **GL3510** (Genesys) | USB 3.1 Gen 1 hub | it wants two SuperSpeed lanes for USB 3, so video runs **2-lane DP** over the same four high-speed pairs |
+| **RTL8153B** (Realtek) | gigabit Ethernet | it enumerates over **USB 2.0** too — which is why the dock can look alive on a cable that cannot carry video |
+
+Revised ranking, all three still untested on hardware:
+
+1. **Cable has no SuperSpeed lanes (USB 2.0).** Explains every row in this doc
+   with no dock fault. Tell: Ethernet negotiates ~250–330 Mbps, not ~940.
+2. **Dock CC/ESD fault.** DP Alt Mode and PD both negotiate over CC1/CC2. Tell:
+   a charger in the dock's PD-in port does not fast-charge the phone.
+3. **Phone has no DP out.** Device-side tell: **Settings → Connected devices →
+   "Samsung DeX"** present or absent.
+
+Generic PC advice that does **not** apply to this host: `dmesg`, `journalctl`,
+`fwupdmgr`, Wayland, MST. `dmesg` is Permission denied for the shell uid here.
+"EDID read errors" cannot be the cause either — there is no AUX channel until
+alt mode is negotiated, and the connector stayed `disabled` with empty EDID
+throughout.
+
+To settle it: `/root/hdmi_probe4.sh` reports `port0.0` presence and
+`card1-DP-1` state in one adb round trip. **Blocked 2026-11-04 on ADB** — the
+phone rejects this client's key (connect fails at the TLS handshake on wlan0,
+loopback and rmnet; only `_adb-tls-connect._tcp` advertises, no pairing
+service), so a pairing code is required before it can run.
