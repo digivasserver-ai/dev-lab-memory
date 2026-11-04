@@ -1,25 +1,27 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-02T22:49:19+00:00 | scan_id=1022
+Updated: 2026-11-04T16:47:01+00:00 | scan_id=1024
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 166G | 59G | 74% | / |
+| /dev/block/dm-72 | 225G | 167G | 58G | 75% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
-| /apex | 3.4G | 36K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 166G | 59G | 74% | /sdcard |
+| /apex | 3.4G | 32K | 3.4G | 1% | /apex |
+| /storage/emulated/0 | 225G | 167G | 58G | 75% | /sdcard |
 
-## /sdcard/Download (237 entries)
+## /sdcard/Download (236 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
-- .pending-1794161906-ssstwitter.com_1793557106195.mp4 (15763926 bytes, 2026-11-01T18:22:51+00:00)
+- .pending-1794401458-3298 - Pro Evolution Soccer 2014 (Europe) (Es,Pt).7z (47222127 bytes, 2026-11-04T14:26:45+00:00)
+- .pending-1794401770-FIFA Soccer 12.zip.7z (6717440 bytes, 2026-11-04T14:26:45+00:00)
+- .pending-1794401859-50 Cent_ Bulletproof - G-Unit Edition.zip.7z (8622080 bytes, 2026-11-04T14:26:45+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - 008cfccb28423c7cb0ad812deb98e3dc.jpg (72808 bytes, 2026-10-26T15:11:30+00:00)
 - 276dafbab66c6fb873777739812d803e_720w.mp4 (2355356 bytes, 2026-10-26T15:15:59+00:00)
@@ -33,7 +35,6 @@ Updated: 2026-11-02T22:49:19+00:00 | scan_id=1022
 - Antigravity IDE.dmg (220730696 bytes, 2026-10-16T08:59:37+00:00)
 - AutoPie-v0.19.2-beta-aarch64.apk (79465257 bytes, 2026-10-02T23:57:35+00:00)
 - BaddieHub_-_VdbGZZ.mp4 (162222843 bytes, 2026-11-02T20:35:57+00:00)
-- Bella_Milla_-_uux7PV.mp4 (14715439 bytes, 2026-11-02T20:28:40+00:00)
 - Black_Hotwife_-_Hotel_room_sex_with_a_tinder_date_while_Hubby_works_brks9r.mp4 (7581955 bytes, 2026-11-02T20:40:32+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
@@ -48,7 +49,6 @@ Updated: 2026-11-02T22:49:19+00:00 | scan_id=1022
 - DefaultRemoteOffice.zip (25367751 bytes, 2026-09-27T13:49:36+00:00)
 - Devlab Branding and Images (3452 bytes, 2026-10-27T23:45:08+00:00)
 - Digivas Software branding asset set.zip (14402949 bytes, 2026-10-01T16:26:43+00:00)
-- Exclusive_-_mNu6iv.mp4 (41146755 bytes, 2026-11-02T20:44:14+00:00)
 - F-Droid.apk (12426276 bytes, 2026-09-28T07:24:53+00:00)
 - F-Droid.apk.UNKNOWN-20MB (20142067 bytes, 2026-09-27T08:31:28+00:00)
 - GoTyme Proof of Account_20261030_030718.pdf (28992 bytes, 2026-10-30T01:07:35+00:00)
@@ -59,7 +59,6 @@ Updated: 2026-11-02T22:49:19+00:00 | scan_id=1022
 - Leonardo.Ai App - Generate AI Images, Videos & Designs.mht (3374827 bytes, 2026-10-06T22:24:10+00:00)
 - Let J Van Der Schyff vs Easybet f (1).pdf (406484 bytes, 2026-09-18T21:02:13+00:00)
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
-- Lovekiss___-_Chudai._____6A5HC6.mp4 (183618785 bytes, 2026-11-02T21:04:21+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
 - M679-7-day.todo (1505 bytes, 2026-10-27T13:14:15+00:00)
 - M679-hearing.ics (763 bytes, 2026-10-27T13:12:09+00:00)
@@ -101,7 +100,6 @@ Updated: 2026-11-02T22:49:19+00:00 | scan_id=1022
 - Samsung Galaxy S24 Specifications.pdf (114741 bytes, 2026-10-31T20:18:25+00:00)
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
 - ShizuWall-4.6.4.apk (16371238 bytes, 2026-10-03T02:29:50+00:00)
-- Spicy_Teens_-_gR3AUR.mp4 (19270701 bytes, 2026-11-02T20:44:49+00:00)
 - Termux_GUI logcat (1).txt (435387 bytes, 2026-10-03T02:21:36+00:00)
 - Termux_GUI logcat (2).txt (1897796 bytes, 2026-10-07T07:08:45+00:00)
 - Termux_GUI logcat (3).txt (47815 bytes, 2026-10-07T06:55:15+00:00)
@@ -112,6 +110,7 @@ Updated: 2026-11-02T22:49:19+00:00 | scan_id=1022
 - Untitled document.pdf (31014 bytes, 2026-10-02T00:24:57+00:00)
 - UpdateStar.msi (46567424 bytes, 2026-09-30T20:11:37+00:00)
 - Van Der Schyff evidence.pdf (91301 bytes, 2026-09-18T14:13:26+00:00)
+- WWE SmackDown! vs. RAW 2010 featuring ECW (USA).zip (76440703 bytes, 2026-11-04T13:01:15+00:00)
 - WhatsApp Image 2025-09-06 at 16.42.57_233a0458.jpg (190613 bytes, 2025-09-06T14:43:05+00:00)
 - Wun_Of_One_-_wlg7NL.mp4 (46631560 bytes, 2026-11-02T20:40:10+00:00)
 - X (3452 bytes, 2026-10-01T12:27:24+00:00)
@@ -264,7 +263,7 @@ Updated: 2026-11-02T22:49:19+00:00 | scan_id=1022
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1022_20261102_224919.md
+- latest terminal_md: /root/sessions/terminal_1024_20261104_164701.md
 - subfolder: /root/sessions/
 
 ## Notes
