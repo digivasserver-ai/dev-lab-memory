@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-05T11:26:09+00:00 | scan_id=1081
+Updated: 2026-11-05T11:40:27+00:00 | scan_id=1082
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 168G | 58G | 75% | / |
+| /dev/block/dm-72 | 225G | 168G | 57G | 75% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,11 +14,12 @@ Updated: 2026-11-05T11:26:09+00:00 | scan_id=1081
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 168G | 58G | 75% | /sdcard |
+| /storage/emulated/0 | 225G | 168G | 57G | 75% | /sdcard |
 
-## /sdcard/Download (234 entries)
+## /sdcard/Download (235 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
+- .pending-1794482996-chromeos_16868.5.0_reven_recovery_dev-channel_RevenMPKeys-v11.bin.zip (429672232 bytes, 2026-11-05T11:38:13+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - 008cfccb28423c7cb0ad812deb98e3dc.jpg (72808 bytes, 2026-10-26T15:11:30+00:00)
 - 276dafbab66c6fb873777739812d803e_720w.mp4 (2355356 bytes, 2026-10-26T15:15:59+00:00)
@@ -261,7 +262,7 @@ Updated: 2026-11-05T11:26:09+00:00 | scan_id=1081
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1081_20261105_112609.md
+- latest terminal_md: /root/sessions/terminal_1082_20261105_114027.md
 - subfolder: /root/sessions/
 
 ## Notes
