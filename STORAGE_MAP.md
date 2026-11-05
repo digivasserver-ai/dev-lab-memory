@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
+Updated: 2026-11-05T17:45:48+00:00 | scan_id=1095
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 167G | 58G | 75% | / |
+| /dev/block/dm-72 | 225G | 173G | 52G | 77% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,12 +14,11 @@ Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 167G | 58G | 75% | /sdcard |
+| /storage/emulated/0 | 225G | 173G | 52G | 77% | /sdcard |
 
-## /sdcard/Download (235 entries)
+## /sdcard/Download (240 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
-- .pending-1794482996-chromeos_16868.5.0_reven_recovery_dev-channel_RevenMPKeys-v11.bin.zip (205570039 bytes, 2026-11-05T12:01:13+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - 008cfccb28423c7cb0ad812deb98e3dc.jpg (72808 bytes, 2026-10-26T15:11:30+00:00)
 - 276dafbab66c6fb873777739812d803e_720w.mp4 (2355356 bytes, 2026-10-26T15:15:59+00:00)
@@ -52,6 +51,10 @@ Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
 - GoTyme Proof of Account_20261030_030718.pdf (28992 bytes, 2026-10-30T01:07:35+00:00)
 - Hollywoodbets.apk (44969720 bytes, 2026-11-01T03:33:20+00:00)
 - ID OF JP_2026730_13139.pdf (321456 bytes, 2026-10-30T07:06:56+00:00)
+- Komi-Store-1.9.4-windows-portable (3452 bytes, 2026-11-05T15:34:37+00:00)
+- Komi-Store-1.9.4-windows-portable.zip (195780071 bytes, 2026-11-05T15:34:24+00:00)
+- Komi-Store-1.9.4.apk (44754752 bytes, 2026-11-05T15:36:10+00:00)
+- Launcher314-backup.json (2767 bytes, 2026-11-05T15:15:48+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs (1).mht (951246 bytes, 2026-10-29T16:38:24+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs (2).mht (1329415 bytes, 2026-10-29T16:39:03+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs.mht (3374827 bytes, 2026-10-06T22:24:10+00:00)
@@ -86,6 +89,7 @@ Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
 - OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
+- OpenClaw-2026.10.10.dmg (581304654 bytes, 2026-11-05T15:52:29+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
 - POC_1_-_JP_VAN_DER_SCHYFF_202672_71213_2026.07.02.09.12.pdf (1826692 bytes, 2026-10-14T06:46:01+00:00)
 - POC_2_20260508_Letter_to_Van_der_Schyff_202672_71232_2026.07.02.09.12.pdf (353251 bytes, 2026-10-14T06:45:52+00:00)
@@ -125,6 +129,7 @@ Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
 - article-codex-task-manager.jpg (1008288 bytes, 2026-10-02T20:51:27+00:00)
 - blockdns (3452 bytes, 2026-10-03T20:40:41+00:00)
 - blockdns.zip (34363 bytes, 2026-10-03T20:39:55+00:00)
+- chromeos_16868.5.0_reven_recovery_dev-channel_RevenMPKeys-v11.bin.zip (1357486009 bytes, 2026-11-05T16:10:22+00:00)
 - client_secret_19567723801-gffm2t6ao03kcqbrmhpke0k4fctm0cvq.apps.googleusercontent.com.json (412 bytes, 2026-10-16T09:38:52+00:00)
 - client_secret_19567723801-jptgvuc1u2dlrmlvfar15kmjbq9do8f2.apps.googleusercontent.com.json (412 bytes, 2026-10-16T09:53:15+00:00)
 - client_secret_19567723801-tni6b301ijr4394mdgl1hp0e2hpgppoo.apps.googleusercontent.com.json (412 bytes, 2026-10-17T06:58:35+00:00)
@@ -163,6 +168,7 @@ Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
 - images (2).jpeg (31013 bytes, 2026-10-06T22:13:51+00:00)
 - images (3).jpeg (43743 bytes, 2026-10-06T22:14:04+00:00)
 - images.jpeg (32871 bytes, 2026-10-06T22:13:32+00:00)
+- komi-store-1.9.4-1-x86_64.pkg.tar.zst (190682567 bytes, 2026-11-05T15:34:00+00:00)
 - limbo-android-arm-6.0.1-qemu-5.1.0.apk (32874828 bytes, 2026-10-26T20:06:13+00:00)
 - magisk-enable-blurs (3452 bytes, 2026-10-04T22:25:15+00:00)
 - magisk-enable-blurs.zip (15929 bytes, 2026-10-04T22:25:09+00:00)
@@ -191,7 +197,6 @@ Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
 - shizuku-v13.7.0-thedjchi-1.apk (3653986 bytes, 2026-10-02T19:09:09+00:00)
 - shizuku-v13.7.0-thedjchi.apk (3653986 bytes, 2026-10-02T17:53:53+00:00)
 - sponsor_pytconf26_100126.pdf (1543167 bytes, 2026-10-07T22:06:56+00:00)
-- sprite_coder (3452 bytes, 2026-10-07T18:32:52+00:00)
 - sprite_coder (1) (3452 bytes, 2026-10-07T18:32:41+00:00)
 - sprite_coder (2) (3452 bytes, 2026-10-07T18:32:43+00:00)
 - sprite_coder.zip (71330 bytes, 2026-10-07T18:31:42+00:00)
@@ -262,7 +267,7 @@ Updated: 2026-11-05T13:46:00+00:00 | scan_id=1093
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1093_20261105_134600.md
+- latest terminal_md: /root/sessions/terminal_1095_20261105_174548.md
 - subfolder: /root/sessions/
 
 ## Notes
