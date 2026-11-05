@@ -329,7 +329,8 @@ with *“Use only on a trusted private network.”*.
 
 ### 5.6 RPC method namespace (`defpackage/k13.java`)
 
-The wire protocol is an explicit method enum — ~190 methods. Highlights:
+The wire protocol is an explicit method enum — **394 distinct method names** (counted from
+`k13.java`: 394 unique `lowercase.dot` literals). Highlights:
 
 ```
 connect                      last-heartbeat / set-heartbeats / wake
