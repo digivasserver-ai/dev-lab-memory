@@ -1,0 +1,461 @@
+# GEMINI OVERLAY + OPENCLAW — Static Reverse-Engineering Report
+
+**Date:** 2026-11-05 · **Device:** SM-S721B (`r12s`, Android 17 / SDK 37) · **Host:** aarch64 openSUSE proot
+
+Evidence tags used throughout: **VERIFIED** = re-run on this device / read out of the
+artifact with the named tool · **RECORDED** = second-hand from a doc · **DEFECT** = a
+known-bad thing we hit · an empty or killed probe is **INCONCLUSIVE**, never "absent".
+
+---
+
+## 0. Scope and method
+
+Three APK families were pulled from the device and analysed offline:
+
+| target | package | version | build | APK set pulled | size |
+|---|---|---|---|---|---|
+| A — Gemini shell | `com.google.android.apps.bard` | 1.0.995038376 (345) | compileSdk 37 | base + 3 splits | 4.9 MB base |
+| B — Velvet / Robin | `com.google.android.googlequicksearchbox` | 17.70.11.ve.arm64 (301827586) | system app | base + 4 splits | 249.4 MB base |
+| C — OpenClaw node | `ai.openclaw.app` | 2026.8.2 (2026080201) | compileSdk 37 | base only | 34.9 MB |
+
+Tools used (all pre-existing in the lab, nothing downloaded):
+`/root/re_apk.sh` (offline triage) · `aapt2 dump badging` · `/root/axml.py` (manifest parser) ·
+`apksigner --print-certs` · **jadx 1.5.6** (`/root/bin/jadx`) · **apktool 3.0.3** ·
+`/root/re_velvet_scan.py` (raw-dex string scan) · python-driven ADB probes.
+
+Working copies: `/root/re_apk/{openclaw,gemini,velvet}/` ·
+jadx trees: `/root/re_src/openclaw/sources/` (9 770 `.java`) and
+`/tmp/re_apk.base.apk.jadx/sources/` (Gemini shell, 7 765 files) ·
+triage reports: `/root/re_apk/openclaw_triage.md`, `/root/re_apk/gemini_triage.md`.
+
+**DEFECT (tooling):** the first OpenClaw jadx run was killed by a server restart at ~98 %.
+The tree is usable (9 770 files) but a few classes are only partially decompiled —
+notably `defpackage/jg6.l()` ("Method dump skipped"), which is why the secure-prefs
+factory had to be resolved from `te2.java` instead of from the lambda body.
+**DEFECT (tooling):** `re_apk.sh --out <dir>` is broken — its argument parser appends the
+output path as another APK to triage. Redirect stdout instead.
+
+---
+
+## 1. Device ground truth (VERIFIED 2026-11-05)
+
+```
+cmd role get-role-holders android.app.role.ASSISTANT
+  -> com.google.android.googlequicksearchbox          # Velvet owns the ASSISTANT role
+
+settings get secure assistant
+  -> com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService
+
+cmd package query-activities -a android.intent.action.ASSIST
+  -> 6 activities; Velvet's GoogleAppImplicitActionAssistGatewayInternal isDefault=true
+
+appops get com.google.android.googlequicksearchbox SYSTEM_ALERT_WINDOW
+  -> SYSTEM_ALERT_WINDOW: allow; time=+11d5h27m41s856ms ago
+
+dumpsys package com.google.android.googlequicksearchbox
+  -> versionName=17.70.11.ve.arm64
+  -> flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ... LARGE_HEAP ]
+  -> holds android.permission.SYSTEM_ALERT_WINDOW
+```
+
+**Interpretation.** The "Gemini digital assistant overlay" on this phone is **not** the
+`com.google.android.apps.bard` app. It is the **Robin** surface inside Velvet
+(`com.google.android.googlequicksearchbox`), which is a pre-installed **system** app with
+the ASSISTANT role, the `BIND_VOICE_INTERACTION` service, and an **allowed**
+`SYSTEM_ALERT_WINDOW` app-op (it is allowed to draw over other apps).
+
+---
+
+## 2. Target A — the Gemini *shell* app (`com.google.android.apps.bard`)
+
+**VERIFIED.** It is a thin launcher/webview wrapper, not the assistant.
+
+* **9 app classes only.** The base APK is 4.9 MB / 3 dex; the app's own package is
+  `com.google.android.apps.bard.shellapp` + `…bard.widget`. Everything else is
+  Play-Core / Glance / Phenotype / GMS boilerplate.
+* **3 permissions only:** `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `GET_PACKAGE_SIZE`.
+* **It opens a URL, not a native assistant.**
+  `BardEntryPointActivity.java:449` → `https://bard.google.com/android?source=bardshell`
+  (`RobinWidgetEntryPointActivity.java:291` adds `&feature=<x>`; the Visual-Interpreter
+  shortcut uses `&feature=accessibility_vi`).
+* **Deep-link gate** (`BardEntryPointActivity.java:345`): the host must be exactly
+  `gemini.google.com`, the query must contain `redirect=home`, and the URI must contain
+  **neither `@` nor `\`** — i.e. it deliberately refuses userinfo-style and backslash
+  tricks before routing the URI onward.
+* **Only “real” Gemini experience entry points:**
+  `RobinWidgetEntryPointActivity` (launcher widget) and `RobinToolBarAppWidgetReceiver`
+  (`APPWIDGET_UPDATE`, `LOCALE_CHANGED`).
+* **Disabled-by-default surfaces:** `RememberThisShareTargetActivity` (enabled=false),
+  `VisualInterpreterShortcutActivity` (enabled=false), `InAppReviewActivity` (exported,
+  action `…bard.action.SHOW_IN_APP_REVIEW`), `LicenseMenuActivity` (exported),
+  `PlayCoreDialogWrapperActivity`.
+* Error path points users to `https://gemini.google.com/` and
+  `https://support.google.com/gemini/?p=gemini_app_requirements`.
+
+**Conclusion.** Target A is a 5 MB stub whose whole job is to hand the user to a
+web-delivered Gemini. It has essentially no attack surface of its own and **no
+overlay**. Everything interesting about “the Gemini overlay” is in Target B.
+
+---
+
+## 3. Target B — Velvet / **Robin** (the real Gemini overlay stack)
+
+**VERIFIED** from the Velvet manifest (`/root/re_velvet_manifest.py`) and raw dex strings.
+Internal codename for the Gemini assistant surface is **Robin**.
+
+### 3.1 The three processes
+
+| process | role |
+|---|---|
+| `:interactor` | `GsaVoiceInteractionService` (exported, `BIND_VOICE_INTERACTION`, action `android.service.voice.VoiceInteractionService`) + `NgaVoiceInteractionSessionService` |
+| `:search` | the bulk: Robin UI, conversation mode, input activities, services |
+| `:assistant` / `:googleapp` | `RobinKitAppFunctionService`, `RobinKitGrpcService`, `DrawerOverlayService` |
+
+### 3.2 The overlay mechanism — three distinct things
+
+1. **`com.google.android.apps.gsa.nowoverlayservice.DrawerOverlayService`**
+   (exported, process `:googleapp`) declares the action
+   **`com.android.launcher3.WINDOW_OVERLAY`** — this is the modern **Launcher3 overlay
+   slot** protocol (the launcher hosts a third-party overlay window, historically the
+   Google search bar). Velvet is a *provider* of that slot.
+2. **`…assistant.surfaces.voice.ui.host.activity.appembeddingactivity.FragmentHostAppEmbeddingOverlayActivity`**
+   also declares `com.android.launcher3.WINDOW_OVERLAY` — the *host* side.
+3. **`…surfaces.voice.robin.ui.floaty.activity.FloatyActivity`** (exported=**false**,
+   process `:search`) is Robin's **floating overlay** — the “floaty” pill/panel that
+   floats above the current app while the assistant works. Its helper services
+   (`LiveTranslationService`) and the `RobinRouterArgs$Floaty$*` args in
+   `com.google.android.apps.search.assistant.surfaces.voice.robin` confirm the design.
+
+### 3.3 Other Robin surfaces worth knowing
+
+| component | exported | note |
+|---|---|---|
+| `robin.main.MainActivity` | false | Robin’s main UI |
+| `robin.launcher.RobinEntryPointActivity` | true, **enabled=false** | currently off |
+| `robin.ui.conversationmode.service.ConversationService` / `LiveService` | false | live conversation |
+| `robin.ui.conversationmode.screenshare.impl.ScreenShareService` + `ScreenshareStartupActivity` | false | screen sharing into Gemini |
+| `robin.execution.features.deviceactions.screenshot.ScreenshotActionReceiver` | false | screenshot → Gemini actions (EDIT/DELETE) |
+| `robin.robinkit.appfunctions.RobinKitAppFunctionService` | true, `BIND_APP_FUNCTION_SERVICE` | Android **AppFunctions** surface for agents |
+| `robin.robinkit.service.RobinKitGrpcService` | true, **no permission** | gRPC service, `:assistant` process |
+| `robin.ivy.agsa.crossprocess.IvyBridgeService` | true, **no permission** | cross-process bridge |
+| `robin.car.ui.dashboard.DashboardService`, `robin.car.ui.voiceplate.VoicePlateService` | true | Car/Auto surfaces, guarded by `com.google.android.projection.gearhead.permission.START_PROJECTED_ACTIVITY` |
+| `robin.wear.WdlTriggerListener` | true | Wear trigger listener |
+| `robin.ui.settings.search.SettingsSearchIndexablesProvider` | true, `READ_SEARCH_INDEXABLES` | searchable settings |
+| `gsa.assistant.settings.search.AssistantSettingsProvider` | true, `READ_SEARCH_INDEXABLES` | searchable assistant settings |
+| `gsa.assistant.handoff.AssistantHandoffActivity` / `BrowserReturnActivity` | true | browser↔assistant handoff |
+| `deeplinks…gateway.impl.GeminiGatewayActivity` | true (alias) | Samsung `com.samsung.android.intent.action.AI_ASSIST` gateway |
+| `deeplinks…gateway.impl.MainAssistantDeeplinkAnimated` | true (alias) | action `…googlequicksearchbox.action.ANDROID_SETTINGS_GEMINI` |
+| `robin.push.SyncNotificationDismissReceiver` | false | notification sync |
+
+### 3.4 Strings that pin the backend down
+
+`robinfrontend-pa.sandbox.googleapis.com` (the sandbox frontend host),
+`https://gemini.google.com/app/`, and the device-feature gate
+`com.google.android.feature.GEMINI_INTELLIGENCE_EXPERIENCE`. The overlay permission flow
+is the stock one: `canDrawOverlays` +
+`android.settings.action.MANAGE_OVERLAY_PERMISSION`.
+
+### 3.5 Threat notes (VERIFIED manifest facts)
+
+* `SYSTEM_ALERT_WINDOW` is **allowed** → Velvet can render on top of any app. That is
+  the overlay itself; it is also the classic tap-jacking / overlay-phishing primitive.
+* `RobinKitGrpcService` and `IvyBridgeService` are exported **without a permission**.
+  Their internal validation is not visible in the manifest — treat them as an
+  unverified-but-unprotected surface.
+* The assistant can **read and act on notifications** (Robin notification entrypoints),
+  **take screenshots** and **screen-share** — i.e. it can read the content of any app the
+  user shows it.
+* Velvet is a **system app signed by Google**; `UPDATED_SYSTEM_APP`, so its behaviour can
+  change by OTA without Play Store review. It is also the component that owns the
+  `ASSISTANT` role, so it is the highest-privilege voice surface on the device.
+
+---
+
+## 4. Target C — OpenClaw node (`ai.openclaw.app`)
+
+### 4.1 Identity (VERIFIED)
+
+`versionName=2026.8.2`, `versionCode=2026080201`, `compileSdkVersion=37`,
+label **“OpenClaw Node”**, native libs for arm64-v8a / armeabi-v7a / x86 / x86_64.
+Signer: `CN=OpenClaw Upload, O=OpenClaw`
+APK SHA-256 `80dbc62315ea216dd6e8a7060735a866ddc464a48ed50fef29ff0550468b9a63`.
+
+### 4.2 Permission surface (VERIFIED from `aapt2 dump badging`)
+
+SMS (`SEND_SMS`, `READ_SMS`) · call log · contacts R/W · calendar R/W · camera ·
+`RECORD_AUDIO` · `ACCESS_BACKGROUND_LOCATION` + fine/coarse · `READ_MEDIA_IMAGES` ·
+`ACTIVITY_RECOGNITION` · `NEARBY_WIFI_DEVICES` · `WAKE_LOCK` ·
+`FOREGROUND_SERVICE{,_MICROPHONE,_LOCATION,_CONNECTED_DEVICE}` · `POST_NOTIFICATIONS`.
+
+This is a **very** broad surface: it is a device-agent (“node”) that can read messages,
+call history, contacts and calendars, and can talk to the network at will.
+
+### 4.3 Component surface (VERIFIED from the manifest)
+
+| component | exported | enabled | note |
+|---|---|---|---|
+| `MainActivity` | **true** | true | actions `MAIN`, `ASSIST`, `SEND`, `SEND_MULTIPLE` → OpenClaw registers as an **ASSIST handler** and a **share target** |
+| `OpenClawAccessibilityService` | true (platform-mandated) | **false** | `BIND_ACCESSIBILITY_SERVICE`; user must enable it manually |
+| `AccessibilityDevActivity` | **true** | **false** | dev entry, currently off |
+| `WearProxyListenerService` | **true** | true | actions `com.google.android.gms.wearable.MESSAGE_RECEIVED` / `CHANNEL_EVENT` — **no manifest permission guard** |
+| `BluetoothValidationActivity` | true | true | requires `android.permission.BLUETOOTH_PRIVILEGED` (signature) → unreachable for normal apps |
+| `ProfileInstallReceiver` | true | true | requires `android.permission.DUMP` (signature) |
+| `NodeForegroundService` | false | true | long-running node service |
+| `DeviceNotificationListenerService` | false | true | `BIND_NOTIFICATION_LISTENER_SERVICE` — **not** exported |
+| `ConversationReplyReceiver` / `ConversationNotificationLaunchActivity` | false | true | notification quick-reply plumbing |
+| `FileProvider` / `MultiInstanceInvalidationService` / Room / GMS | false | — | standard |
+
+The **only** realistically reachable exported surface is `MainActivity` (deep links /
+share / ASSIST) and `WearProxyListenerService` (unguarded wearable actions — worth a
+follow-up check of whether it validates the caller).
+
+### 4.4 What the app is (from its own strings)
+
+An Android **node** for the OpenClaw agent platform. It connects to an **OpenClaw
+Gateway** (desktop/CLI host) and exposes device capabilities to it: chat, voice,
+camera, notifications, location, SMS/contacts/calendar actions, plus a home-screen
+assistant and Wear proxying. The app’s own diagnostic text (`df9.java:60`) documents
+the whole connection contract:
+
+> public routes require `wss://` or Tailscale Serve; `ws://` is allowed for localhost,
+> `.local` hosts, the Android emulator, and private LAN IPs
+
+and the operator commands:
+
+```
+openclaw devices list
+openclaw qr --json          # generate the pairing QR / setup code
+openclaw nodes status
+openclaw devices approve <requestId>
+openclaw nodes approve
+```
+
+Pairing flow: app connects → gateway shows a *pending device* → the operator approves it
+on the gateway host.
+
+---
+
+## 5. OpenClaw gateway protocol (VERIFIED from decompiled source)
+
+### 5.1 Transport
+
+`defpackage/i43.java` (class `OpenClawGateway`, `this.u = "OpenClawGateway"`).
+
+```
+ws(s)://<host>:<port><contextPath>
+```
+
+* Scheme: `wss` when the endpoint has TLS enabled, otherwise `ws` (`i43.java:203-210`).
+* **The path is the context path and defaults to empty ⇒ the gateway lives at the
+  **root** `/`**, there is no `/ws` suffix (`h47.c()` strips/normalises the path;
+  `h03.j` = contextPath, default `""`).
+* Host/port are rendered by `g53.f(port, host)` → `host:port`.
+* Endpoint model `h03` = `GatewayEndpoint(stableId, name, host, port, lanHost,
+  tailnetDns, gatewayPort, tlsEnabled, tlsFingerprintSha256, contextPath)`.
+* Default port **18789**; for `*.ts.net` (Tailscale) with TLS the default is **443**
+  (`nx2.java:40`).
+
+### 5.2 The `connect` frame
+
+`i43.java:1160-1360`. Fields:
+
+| key | value |
+|---|---|
+| `id` | `openclaw-android` |
+| `displayName` | node display name (defaults to `Settings.Global.device_name`) |
+| `version` | app version |
+| `platform` | `android` |
+| `mode` | node mode |
+| `instanceId` | per-install UUID (`node.instanceId`) |
+| `deviceFamily` / `model` | `Android` / `Build.MODEL` |
+| `role` | `node` or `operator` |
+| `scopes` | scope list (see below) |
+| `auth` | token / bootstrapToken / password |
+| `device` | device identity incl. `deviceId`, `publicKey` |
+| `locale`, `userAgent` | locale tag + UA string |
+
+`i43.f(role, scopes)`:
+* `role = node` → **no operator scopes** (`bd2.X`).
+* `role = operator` → filtered to
+  `operator.admin`, `operator.approvals`, `operator.questions`, `operator.read`,
+  `operator.talk.secrets`, `operator.write`.
+
+### 5.3 Setup code / QR payload
+
+`defpackage/nx2.java` (decoder) + `defpackage/h53.java` (`GatewaySetupCode`):
+
+```
+oc-pair://<base64url(JSON)>
+```
+
+* Prefix `oc-pair://` is stripped (`nx2.java:57`); bare base64url also accepted.
+* base64url → standard base64 (`-`→`+`, `_`→`/`, pad with `=`).
+* Decoded JSON keys: **`url`**, **`bootstrapToken`**, **`token`**, **`password`**.
+* `url` is required (empty ⇒ invalid). It may be a full `http(s)://host:port` or a bare
+  host; port defaults to `18789` (443 for `*.ts.net` + TLS).
+
+This is exactly what `openclaw qr --json` / `openclaw qr` produces. **That is the
+missing piece for the phone: the app needs a URL plus a token, and the QR payload
+carries both.**
+
+### 5.4 Authentication model
+
+Error strings taken from the app (`df9.java`, `f53.java`):
+
+| code | meaning |
+|---|---|
+| `AUTH_TOKEN_NOT_CONFIGURED` | no token set up on the gateway side |
+| `AUTH_TOKEN_MISSING` | client sent none |
+| `AUTH_TOKEN_MISMATCH` | token wrong |
+| `AUTH_PASSWORD_MISSING` | password required but absent |
+| `AUTH_BOOTSTRAP_TOKEN_INVALID` | one-time bootstrap token rejected/expired |
+| `AUTH_DEVICE_TOKEN_MISMATCH` | a *paired device* token mismatch |
+
+`GatewayConnectAuth(token, bootstrapToken, password)` (`xz4.java`).
+Bootstrap token is a **one-shot** credential (`vx2.java` marks `bootstrapToken` as
+single-use), exchanged by the gateway for a long-lived device token.
+
+### 5.5 TLS model — TOFU fingerprint pinning
+
+`GatewayEndpoint.tlsFingerprintSha256` + a UI prompt (“Trust this gateway?”) =
+**trust-on-first-use certificate pinning**. The fingerprint is persisted per endpoint
+under `gateway.tls.<stableId>`. A changed certificate therefore requires the user to
+re-trust — good design, but it also means the **first connection is the vulnerable one**
+and a hostile LAN can still win the TOFU race.
+
+Transport policy (`nx2.c/d`, `ff9`): non-loopback/public hosts produce
+*“Secure connection is required for this host.”*; `ws://` to a private LAN is allowed
+with *“Use only on a trusted private network.”*.
+
+### 5.6 RPC method namespace (`defpackage/k13.java`)
+
+The wire protocol is an explicit method enum — ~190 methods. Highlights:
+
+```
+connect                      last-heartbeat / set-heartbeats / wake
+sessions.create|send|abort|patch|describe|delete|reset|compact|fork|rewind
+sessions.subscribe|sessions.messages.subscribe|unsubscribe
+sessions.groups.*            sessions.compaction.*|sessions.branches.*
+node.pair.list|approve|reject|remove
+device.pair.list|approve|reject|remove      device.token.rotate|revoke
+device.pair.setupCode                        gateway.identity.get
+gateway.restart.preflight|request            gateway.suspend.prepare|status|resume
+node.invoke|node.invoke.progress|node.invoke.result
+```
+
+Frame types are Kotlin-serializable classes with stable names (found in dex strings):
+`openclaw.app.gateway.GatewayRequestFrame`, `GatewayResponseFrame`,
+`GatewayEventFrame`, `GatewayProtocolError`, `GatewayNodeInvokeRequest`,
+`PersistedDeviceAuthMetadata`, `PersistedGatewayRegistry`,
+`openclaw.app.gateway.DeviceIdentity`.
+
+### 5.7 Local storage of credentials (VERIFIED)
+
+Two SharedPreferences files (the `openclaw.node.secure` one is a real
+`EncryptedSharedPreferences` — obfuscated androidx.security crypto, `te2.java`/`se2.java`,
+AES keyset in the Android Keystore, **AAD = the file name `openclaw.node.secure`**):
+
+| store | key | content | protection |
+|---|---|---|---|
+| `openclaw.node` (plain) | `node.instanceId`, `node.displayName` | identity | plain |
+| `openclaw.node` (plain) | `gateway.manual.{enabled,host,port,tls}` | manual endpoint | plain |
+| `openclaw.node` (plain) | `gateway.registry` | discovered endpoints | plain |
+| `openclaw.node` (plain) | `gateway.customHeaders.<id>` | **custom HTTP headers — may carry secrets** | plain |
+| `openclaw.node` (plain) | `gateway.tls.<id>` | TLS fingerprint | plain (public value) |
+| `openclaw.node` (plain) | `notifications.forwarding.*` | forwarding config | plain |
+| **`openclaw.node.secure` (encrypted)** | **`gateway.credentials.<id>`** | `GatewayCredentials(token, bootstrapToken, password)` as JSON | **Keystore-encrypted** |
+
+`GatewayCredentials` = `xx2.java` (kotlinx-serialized: `token`, `bootstrapToken`,
+`password`).
+
+**Observation (VERIFIED):** the *token* is encrypted at rest, but the **custom-headers**
+blob and the endpoint registry live in plain preferences. If a user puts an
+`Authorization:` header in “custom headers”, it is stored in cleartext inside the app’s
+private data dir. Minor hygiene issue, not a remote vulnerability.
+
+### 5.8 Local data model (VERIFIED, SQLDelight)
+
+Tables: `cached_sessions`, `cached_messages`, `cached_gateway_owners`,
+`composer_send_admissions`, `outbox_commands`, `outbox_attachments`,
+`outbox_attachment_chunks`, `client_state_metadata`, `gateway_removals`.
+All keyed by `gatewayId` / `agentId` / `sessionKey` — i.e. **the app caches full
+conversation transcripts locally** (role + `textPartsJson` + timestamps). No encryption
+mention for this DB was found in the strings — treat it as plaintext-at-rest unless
+proved otherwise.
+
+---
+
+## 6. Side by side
+
+| | **Gemini shell** (`apps.bard`) | **Velvet / Robin** (`googlequicksearchbox`) | **OpenClaw node** (`ai.openclaw.app`) |
+|---|---|---|---|
+| size (base) | 4.9 MB | 249 MB | 34.9 MB |
+| kind | web-launcher stub | the real assistant + overlay | device agent for OpenClaw |
+| own code | 9 classes | 14 dex / ~116 MB | obfuscated, 9 770 jadx files |
+| overlay | none | `FloatyActivity` + Launcher3 `WINDOW_OVERLAY` slot | none (assistant activity) |
+| privileges | 3 benign perms | system app, ASSISTANT role, `SYSTEM_ALERT_WINDOW` allowed, notif listener, screenshot/screen-share | SMS/call-log/contacts/calendar/camera/mic/background-location |
+| network | none of its own (web app does the work) | `robinfrontend-pa.sandbox.googleapis.com` | **WebSocket to an OpenClaw Gateway** (`ws(s)://host:18789/<contextPath>`) |
+| auth | Google account | Google account | token / bootstrap token / password + device-token pairing + TOFU TLS pinning |
+| data at rest | — | — | credentials **Keystore-encrypted** (`openclaw.node.secure`); transcripts cached plaintext in SQLDelight |
+| attack surface | negligible | exported `RobinKitGrpcService` / `IvyBridgeService` without permission; overlay = tap-jacking primitive | exported `MainActivity` (ASSIST/SEND deep links); exported `WearProxyListenerService` with no permission guard |
+
+---
+
+## 7. How to actually use them (actionable)
+
+### OpenClaw → gateway
+
+1. On the **gateway host** (desktop/CLI):
+   ```bash
+   openclaw qr --json          # or: openclaw qr  → prints/scans an oc-pair:// code
+   openclaw devices list       # see the pending node
+   openclaw devices approve <requestId>
+   ```
+2. In the app: **Setup gateway** → paste the `oc-pair://…` code, or fill
+   **host** + **port 18789** + **token** manually.
+   Defaults baked into the app: host `127.0.0.1`, port `18789`.
+3. **There is currently no listener on `127.0.0.1:18789` on this phone** — “Test
+   connection” fails by design until a gateway runs (e.g. inside the Termux proot) or a
+   reachable host/token is supplied.
+4. Localhost from the phone means the phone itself; to reach a desktop gateway use the
+   LAN IP (plain `ws://` allowed on private IPs) or Tailscale (`*.ts.net` ⇒ `wss://`, 443).
+
+### Gemini overlay
+
+* Trigger: long-press Home / assistant gesture → Velvet’s `GsaVoiceInteractionService`
+  (`settings secure assistant` confirms the binding).
+* The floating overlay is Robin’s `FloatyActivity`; it needs the
+  `SYSTEM_ALERT_WINDOW` app-op (already `allow` on this device).
+* Samsung’s `com.samsung.android.intent.action.AI_ASSIST` intent routes into
+  Velvet’s `GeminiGatewayActivity` alias.
+
+---
+
+## 8. Open items (not verified / next probes)
+
+1. **INCONCLUSIVE** — whether `WearProxyListenerService` (OpenClaw) validates the caller
+   of its exported wearable actions. Needs a runtime probe, not a manifest read.
+2. **INCONCLUSIVE** — whether Velvet’s SQLDelight-equivalent caches are plaintext;
+   Velvet was only string-scanned, not decompiled (249 MB / 14 dex was too expensive
+   for this pass).
+3. **INCONCLUSIVE** — internal validation of Velvet’s exported `RobinKitGrpcService`
+   and `IvyBridgeService`.
+4. **TODO** — dynamic instrumentation (Frida) is still **not installed** on this proot
+   (see `wiki/ANDROID-RE-REFERENCES.md`), so all of the above is static + manifest
+   evidence only.
+5. **TODO** — OpenClaw `j43`/`jg6` partial decompile: re-run jadx on the two classes
+   that jadx could not dump (`jg6.l()`), if a stricter run is wanted.
+
+## 9. File map
+
+| path | what |
+|---|---|
+| `/root/re_apk/openclaw/base.apk` | OpenClaw APK under analysis |
+| `/root/re_apk/gemini/base.apk` + 3 splits | Gemini shell APK set |
+| `/root/re_apk/velvet/base.apk` + 4 splits | Velvet APK set (249 MB) |
+| `/root/re_apk/openclaw_triage.md` | OpenClaw triage (980 lines) |
+| `/root/re_apk/gemini_triage.md` | Gemini triage (1 406 lines) |
+| `/root/re_src/openclaw/sources/defpackage/` | jadx output — key files: `i43.java` (WS client), `nx2.java` (setup-code decoder), `k13.java` (method enum), `lg6.java` (settings/credentials store), `te2.java`/`se2.java` (encrypted prefs), `h03.java` (endpoint model), `df9.java` (embedded diagnostics) |
+| `/tmp/re_apk.base.apk.jadx/sources/` | Gemini shell jadx output |
+| `/root/re_velvet_manifest.py`, `/root/re_velvet_scan.py` | Velvet manifest/strings scanners |
+| `/root/re_who_overlay.py`, `/root/re_both_probe.py`, `/root/re_both_pull.py` | device-side probes |

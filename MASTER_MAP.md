@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-11-05T20:15:21+0000 | host=aarch64 openSUSE Tumbleweed | root=191G/224G (85%)
+Updated: 2026-11-05T21:50:53+0000 | host=aarch64 openSUSE Tumbleweed | root=191G/224G (85%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -58,7 +58,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | mega_files | 14782 |
 
 - last local scan: 1100 @ 2026-11-05T20:10:08+00:00
-- last mega scan: 1100 @ 2026-11-05T20:15:02+00:00
+- last mega scan: 1100 @ 2026-11-05T20:15:35+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,15 +72,15 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 3166, pending: 0 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
+- commits: 3168, pending: 2 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261104_191536 savepoint-20261105_174547 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
-- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 34 on-demand references
+- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 35 on-demand references
 - always-on: MEMORY-CORE.md | MASTER_MAP.md | DEV-PAPERS.md | STORAGE_MAP.md | LATEST.md
-- on-demand: android-ai-dev-wiki, android-installed-apps, android-re, android-re-references, android-skills, api-keys, app-registry, cloudstream, consciousness, credentials, dev-papers, digivas-connect, github, gitlab, installed-apps-snapshot, knollage, master-map, mega, memory, memory-full, metadata-tier, model-400, playbook, post-tumbleweed, prompt-header, python-android-gui, session-index, streamit, suse-linux, teaching-app-pipeline, typesafe-ai, usb-c-hdmi-no-video, usb-drive, whatsapp-cli
+- on-demand: android-ai-dev-wiki, android-installed-apps, android-re, android-re-references, android-skills, api-keys, app-registry, cloudstream, consciousness, credentials, dev-papers, digivas-connect, gemini-overlay-openclaw-re, github, gitlab, installed-apps-snapshot, knollage, master-map, mega, memory, memory-full, metadata-tier, model-400, playbook, post-tumbleweed, prompt-header, python-android-gui, session-index, streamit, suse-linux, teaching-app-pipeline, typesafe-ai, usb-c-hdmi-no-video, usb-drive, whatsapp-cli
 - integrity check: /root/memory_sync.sh (memory sync) - verifies every path exists, pushes both mirrors, logs an audit line
 
 ## 7. Secrets (never in git)
