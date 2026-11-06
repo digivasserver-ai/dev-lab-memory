@@ -115,16 +115,30 @@ Internal codename for the Gemini assistant surface is **Robin**.
 
 1. **`com.google.android.apps.gsa.nowoverlayservice.DrawerOverlayService`**
    (exported, process `:googleapp`) declares the action
-   **`com.android.launcher3.WINDOW_OVERLAY`** — this is the modern **Launcher3 overlay
+   **`com.android.launcher3.WINDOW_OVERLAY`** — the modern **Launcher3 overlay
    slot** protocol (the launcher hosts a third-party overlay window, historically the
    Google search bar). Velvet is a *provider* of that slot.
-2. **`…assistant.surfaces.voice.ui.host.activity.appembeddingactivity.FragmentHostAppEmbeddingOverlayActivity`**
-   also declares `com.android.launcher3.WINDOW_OVERLAY` — the *host* side.
+   **CORRECTION (runtime-verified 2026-11-06):** this service's filter carries the
+   action but **no `android.intent.category.DEFAULT`**, so it is *not* matched by an
+   implicit intent — `cmd package query-services -a com.android.launcher3.WINDOW_OVERLAY`
+   returns **“No services found”**. It is reachable only by an explicit component intent.
+2. **The real slot handler is `com.google.android.apps.search.googleapp.launcher.minusone.activity.MinusOneActivity`**
+   (the “minus one” = the search/assistant slot). Runtime query:
+   `cmd package query-activities -a com.android.launcher3.WINDOW_OVERLAY` →
+   **1 activity**, `exported=true`, `isDefault=true`,
+   `permission=android.permission.SYSTEM_APPLICATION_OVERLAY`, process `:googleapp`.
+   (`FragmentHostAppEmbeddingOverlayActivity` also declares the action but is
+   `exported=false`, so it is the in-app host side only.)
 3. **`…surfaces.voice.robin.ui.floaty.activity.FloatyActivity`** (exported=**false**,
-   process `:search`) is Robin's **floating overlay** — the “floaty” pill/panel that
+   process `:search`) is Robin’s **floating overlay** — the “floaty” panel that
    floats above the current app while the assistant works. Its helper services
    (`LiveTranslationService`) and the `RobinRouterArgs$Floaty$*` args in
    `com.google.android.apps.search.assistant.surfaces.voice.robin` confirm the design.
+   **CORRECTION (runtime-verified 2026-11-06):** it is **not** a
+   `TYPE_APPLICATION_OVERLAY` window. It is a **transparent `BASE_APPLICATION`
+   activity window** (`ty=BASE_APPLICATION fmt=TRANSPARENT`, requested `1080×2340`)
+   that draws the small floating panel inside a full-screen transparent surface and
+   takes over the system bars (`mSystemUiControllingWindow`).
 
 ### 3.3 Other Robin surfaces worth knowing
 
@@ -168,6 +182,11 @@ is the stock one: `canDrawOverlays` +
 * Velvet is a **system app signed by Google**; `UPDATED_SYSTEM_APP`, so its behaviour can
   change by OTA without Play Store review. It is also the component that owns the
   `ASSISTANT` role, so it is the highest-privilege voice surface on the device.
+* Runtime fact: Velvet runs as **uid 10285** with
+  `seinfo=default:privapp:targetSdkVersion=37:partition=product` — a **privileged**
+  system app (`privapp`), split across `:search`, `:interactor`, `:assistant`,
+  `:googleapp` processes, with `android.ext.iam` app-functions framework on the
+  class path (`/system_ext/framework/com.android.extensions.appfunctions.jar`).
 
 ---
 
@@ -255,6 +274,42 @@ ws(s)://<host>:<port><contextPath>
 * Default port **18789**; for `*.ts.net` (Tailscale) with TLS the default is **443**
   (`nx2.java:40`).
 
+**VERIFIED ON THE WIRE (2026-11-06).** A mock gateway (`/root/re_val_ws_mock.py`) was
+listening on the phone’s own loopback and the real app connected to it. Captured
+upgrade request:
+
+```
+GET / HTTP/1.1
+Host: 127.0.0.1:18789
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Extensions: permessage-deflate
+User-Agent: okhttp/5.5.0
+```
+
+→ the **path really is `/`** (no `/ws`), the client is **OkHttp 5.5.0**, and it
+requests `permessage-deflate`. The app connects from inside the device: the proot
+shares Android’s loopback, so a gateway bound to `127.0.0.1:18789` in the proot is
+reachable by the app without any `adb reverse`.
+
+**The gateway speaks first (VERIFIED 2026-11-06).** After the 101 the app sends
+**no frame at all** and closes the socket after ~2 s, retrying in a ~2 s loop. The
+reason is in the code: the server must first emit a **challenge event**.
+
+```
+server → client : {"type":"event","event":"connect.challenge",
+                   "payload":{"nonce":"<hex>","ts":1700000000000}}
+client → server : {"type":"request","id":"…","method":"connect","params":{…}}
+server → client : {"type":"response","id":"…","ok":true,"payload":{…}}
+```
+
+Evidence: `i43.java:556` (`kp3.e(str3, "connect.challenge")`) reads the payload keys
+**`nonce`** and **`ts`**; `defpackage/u33.java` is literally
+`ConnectChallenge(nonce=…, issuedAtMs=…)`. Frame envelopes are kotlinx-serialised:
+`GatewayRequestFrame(type,id,method,params,traceparent)`,
+`GatewayResponseFrame(type,id,ok,payload,error)`,
+`GatewayEventFrame(type,event,payload,seq,stateVersion)`.
+
 ### 5.2 The `connect` frame
 
 `i43.java:1160-1360`. Fields:
@@ -270,6 +325,9 @@ ws(s)://<host>:<port><contextPath>
 | `deviceFamily` / `model` | `Android` / `Build.MODEL` |
 | `role` | `node` or `operator` |
 | `scopes` | scope list (see below) |
+| `caps` | capability list (`rx2Var.c`) |
+| `commands` | supported command list (`rx2Var.d`) |
+| `permissions` | map of granted permissions (`rx2Var.e`) |
 | `auth` | token / bootstrapToken / password |
 | `device` | device identity incl. `deviceId`, `publicKey` |
 | `locale`, `userAgent` | locale tag + UA string |
@@ -315,7 +373,7 @@ Error strings taken from the app (`df9.java`, `f53.java`):
 Bootstrap token is a **one-shot** credential (`vx2.java` marks `bootstrapToken` as
 single-use), exchanged by the gateway for a long-lived device token.
 
-### 5.5 TLS model — TOFU fingerprint pinning
+### 5.5 TLS model — TOFU fingerprint pinning (exact algorithm)
 
 `GatewayEndpoint.tlsFingerprintSha256` + a UI prompt (“Trust this gateway?”) =
 **trust-on-first-use certificate pinning**. The fingerprint is persisted per endpoint
@@ -323,9 +381,29 @@ under `gateway.tls.<stableId>`. A changed certificate therefore requires the use
 re-trust — good design, but it also means the **first connection is the vulnerable one**
 and a hostile LAN can still win the TOFU race.
 
-Transport policy (`nx2.c/d`, `ff9`): non-loopback/public hosts produce
-*“Secure connection is required for this host.”*; `ws://` to a private LAN is allowed
-with *“Use only on a trusted private network.”*.
+**Exact algorithm (VERIFIED from source, `defpackage/i63.java` + `defpackage/g63.java`):**
+
+* `i63.i(byte[])` = `MessageDigest.getInstance("SHA-256").digest(bytes)` rendered as
+  **lowercase hex, no separators** (`String.format("%02x", …)`).
+* `g63.checkServerTrusted()` hashes **`cert[0].getEncoded()`** — the **DER bytes of the
+  leaf certificate** (not the public key). So the pin is the classic
+  `openssl x509 -fingerprint -sha256` value **without the colons and lower-cased**:
+  `openssl x509 -outform DER | sha256sum` == the app’s format exactly.
+* No pin stored → the default trust manager runs and the observed fingerprint is
+  **recorded** (TOFU). Pin stored but different → `CertificateException("gateway TLS
+  fingerprint mismatch")`. Pin stored but empty → `"invalid gateway TLS fingerprint"`.
+* **`HostnameVerifier` is disabled**: `defpackage/f63.java` is
+  `verify(...) { return true; }`. Pinning therefore *replaces* CA validation — a
+  trusted fingerprint is accepted for **any hostname**, and a self-signed certificate
+  is accepted once pinned. Worth remembering when reading a “secure” badge.
+* Transport policy (`nx2.c/d`, `ff9`): non-loopback/public hosts produce
+  *“Secure connection is required for this host.”*; `ws://` to a private LAN is allowed
+  with *“Use only on a trusted private network.”*.
+* **Runtime confirmation (2026-11-06):** the app really does show a
+  **“Trust this gateway?”** dialog with a **“SHA-256 fingerprint”** field
+  (“The gateway certificate could not be read automatically. Paste the SHA-256
+  fingerprint…”) plus **Cancel / Trust**, and it appears as soon as a TLS gateway
+  cannot be validated automatically.
 
 ### 5.6 RPC method namespace (`defpackage/k13.java`)
 
@@ -414,10 +492,17 @@ proved otherwise.
    ```
 2. In the app: **Setup gateway** → paste the `oc-pair://…` code, or fill
    **host** + **port 18789** + **token** manually.
-   Defaults baked into the app: host `127.0.0.1`, port `18789`.
+   Code defaults baked into the app: host `127.0.0.1`, port `18789`
+   (dex literals `127.0.0.1` ×1, `18789` ×1). The **Manual setup** screen has:
+   *Gateway URL* · *port* · *Token* (“Paste a shared Gateway token or operator-issued
+   token”) · *Password* (optional) · *Connection security* (**Unencrypted** /
+   **Secure (TLS)**) · **Test connection**.
+   The gateway must first send a `connect.challenge` nonce (see §5.1) — a silent
+   server gets closed on.
 3. **There is currently no listener on `127.0.0.1:18789` on this phone** — “Test
    connection” fails by design until a gateway runs (e.g. inside the Termux proot) or a
-   reachable host/token is supplied.
+   reachable host/token is supplied. A mock gateway that speaks the protocol is
+   `/root/re_val_ws_mock.py` (see §7b).
 4. Localhost from the phone means the phone itself; to reach a desktop gateway use the
    LAN IP (plain `ws://` allowed on private IPs) or Tailscale (`*.ts.net` ⇒ `wss://`, 443).
 
@@ -431,6 +516,45 @@ proved otherwise.
   Velvet’s `GeminiGatewayActivity` alias.
 
 ---
+
+## 7b. Runtime validation log (VERIFIED 2026-11-06)
+
+Everything above was static. This section is what the **live phone** actually did.
+
+Tools built for the validation (all in the lab, no new downloads):
+`/root/re_val_overlay.py` + `.sh` (overlay capture) · `/root/re_val_ws_mock.py`
+(minimal RFC6455 mock gateway, optional TLS) · `/root/re_val_ui.py`
+(uiautomator helpers) · `/root/openclaw_drive.py` (drives the app’s setup screen) ·
+`/root/re_val_tls/` (self-signed cert + key). Raw evidence in
+`/root/re_val_overlay/` (dumps + screenshots) and `/root/re_val_ws_mock.log`.
+
+| # | claim | verdict | evidence |
+|---|---|---|---|
+| V1 | ASSIST opens **Velvet**, not the Bard shell | **VERIFIED** | `input keyevent KEYCODE_ASSIST` → `topResumedActivity=…com.google.android.googlequicksearchbox/…robin.ui.floaty.activity.FloatyActivity` |
+| V2 | The overlay is **Robin’s FloatyActivity** | **VERIFIED** | same record + `mCurrentFocus`/`mFocusedWindow` = FloatyActivity; SurfaceFlinger layer `…FloatyActivity#22088`; screenshot shows the **“Ask Gemini”** pill + **“Share screen with Live”** chip drawn over Termux |
+| V3 | The floaty is a floating surface, not a full-screen app | **VERIFIED (mechanism refined)** | window `ty=BASE_APPLICATION fmt=TRANSPARENT`, requested `1080×2340`, `mSystemUiControllingWindow=FloatyActivity` → a transparent full-screen surface drawing a small panel; **not** `TYPE_APPLICATION_OVERLAY` |
+| V4 | Velvet may draw over other apps | **VERIFIED** | `appops get com.google.android.googlequicksearchbox SYSTEM_ALERT_WINDOW` → `allow` |
+| V5 | The Launcher3 overlay slot is Velvet’s | **VERIFIED (handler corrected)** | `cmd package query-activities -a com.android.launcher3.WINDOW_OVERLAY` → 1 activity: **`…launcher.minusone.activity.MinusOneActivity`**, permission `android.permission.SYSTEM_APPLICATION_OVERLAY`. The service variant (`DrawerOverlayService`) has **no DEFAULT category** → `query-services` → “No services found” |
+| V6 | Gateway lives at the **root path** | **VERIFIED** | captured upgrade request `GET / HTTP/1.1`, `Host: 127.0.0.1:18789`, `User-Agent: okhttp/5.5.0`, `Sec-WebSocket-Extensions: permessage-deflate` |
+| V7 | A gateway on the phone’s own loopback is reachable | **VERIFIED** | mock bound to `127.0.0.1:18789` in the proot was hit by the app (proot shares Android’s loopback; no `adb reverse` needed) |
+| V8 | The **gateway speaks first** (nonce challenge) | **VERIFIED** | app sent **no frame** and closed after ~2 s, retrying every ~2 s, while the mock stayed silent; code: `i43.java:556` `connect.challenge` + `u33.java` `ConnectChallenge(nonce, issuedAtMs)` |
+| V9 | TOFU fingerprint UI exists | **VERIFIED** | dialog “Trust this gateway?” / “SHA-256 fingerprint” / Cancel / Trust captured on screen + in the uiautomator tree |
+| V10 | Fingerprint = SHA-256 of the DER leaf cert, lowercase hex | **VERIFIED from source** | `i63.i()` + `g63.checkServerTrusted()`; cross-checked against `openssl x509 -outform DER \| sha256sum` |
+| V11 | The app’s setup form shape | **VERIFIED** | Gateway URL / port / Token / Password / Connection security (**Unencrypted \| Secure (TLS)**) / **Test connection**; the URL field was **prefilled `129.0.0.1`** — *not* the code default `127.0.0.1` (the dex contains no `129.0.0.1` literal, so this is persisted `gateway.manual.host` state, i.e. a human typo, not a shipped default) |
+| V12 | The `connect` request frame contents | **INCONCLUSIVE** | the challenge+response round trip needs the phone **unlocked**; the run stopped at the PIN lock screen (see §8) |
+
+**Traps hit during validation (worth keeping):**
+* `uiautomator dump` **fails silently** while an overlay/animation is up — the *old*
+  file stays on the device and you read a **stale hierarchy** (we got Gmail’s UI and
+  nearly believed it). Delete the file first, check the dump’s own output, retry.
+* The app is **suspended** by Android 17 when the screen is off; `am start` then shows
+  `SuspendedAppDcActivity` and the process never comes up. Wake the screen first.
+* `pkill -f ws_mock.py` **matches its own shell command line** and kills the caller.
+  Kill by PID from `ps -eo pid,args`.
+* The phone’s screen timeout was temporarily raised from 30 s to 30 min for the run and
+  **restored to 30000 ms** afterwards.
+* The device has a **PIN lock** (`locksettings get-disabled` → false): UI automation
+  stops dead once it locks.
 
 ## 8. Open items (not verified / next probes)
 
@@ -446,6 +570,17 @@ proved otherwise.
    evidence only.
 5. **TODO** — OpenClaw `j43`/`jg6` partial decompile: re-run jadx on the two classes
    that jadx could not dump (`jg6.l()`), if a stricter run is wanted.
+6. **TODO (blocked on the owner)** — capture the real `connect` **request frame**: the
+   mock must answer the `connect.challenge` nonce, which needs the app in the
+   foreground, i.e. the **phone unlocked**. Recipe is ready:
+   ```bash
+   /root/bin/python3 /root/re_val_ws_mock.py --port 18789 --challenge --reply ok
+   # then in the app: Manual setup -> 127.0.0.1 / 18789 / token -> Test connection
+   ```
+   For the TLS variant add `--tls-cert /root/re_val_tls/cert.pem --tls-key
+   /root/re_val_tls/key.pem` and paste the fingerprint
+   `06eb3ff8abd92198f9e951dacae02c6ea2afc1e6c8a501168451bac0aab2328e`
+   (lowercase hex, no colons) when the “Trust this gateway?” dialog appears.
 
 ## 9. File map
 
@@ -460,3 +595,8 @@ proved otherwise.
 | `/tmp/re_apk.base.apk.jadx/sources/` | Gemini shell jadx output |
 | `/root/re_velvet_manifest.py`, `/root/re_velvet_scan.py` | Velvet manifest/strings scanners |
 | `/root/re_who_overlay.py`, `/root/re_both_probe.py`, `/root/re_both_pull.py` | device-side probes |
+| `/root/re_val_overlay.py` / `.sh` | runtime overlay capture (activity + window + SurfaceFlinger + screenshot) |
+| `/root/re_val_ws_mock.py` | mock OpenClaw gateway (RFC6455, optional TLS, `--challenge` to issue the nonce) |
+| `/root/re_val_ui.py`, `/root/openclaw_drive.py` | uiautomator helpers + app-driving script for the setup screen |
+| `/root/re_val_tls/` | self-signed cert/key + its SHA-256 fingerprint used for the trust-dialog test |
+| `/root/re_val_overlay/` | raw evidence (dumps + PNGs) from the validation run |
