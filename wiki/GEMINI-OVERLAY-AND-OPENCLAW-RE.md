@@ -671,6 +671,15 @@ Tools built for the validation (all in the lab, no new downloads):
 | V15 | Post-connect session bootstrap | **VERIFIED** | 15 distinct RPCs within ~1 s of a successful `connect` (`sessions.describe`, `node.list`, `chat.history`, `config.get`, `health`, `exec.approval.list`, `sessions.list`, …) — full list in §5.2 |
 | V16 | The TOFU pin is enforced, not advisory | **VERIFIED** | pinned cert A → handshake ok; different self-signed cert B → **every** handshake refused with `SSLV3_ALERT_CERTIFICATE_UNKNOWN` and no plain-`ws://` fallback |
 
+**State left on the phone (2026-11-06).** The OpenClaw app now holds one **test
+endpoint**: host `127.0.0.1`, port `18789`, token `VALTOKEN123`, TLS on, pinned to the
+throwaway test certificate `06eb3ff8abd9…`. No mock gateway is left listening (the
+listeners were stopped after the run), so the app’s connect attempts simply fail —
+harmless. It is a dead entry the owner can delete in the app’s gateway list. The pin
+is stored **per endpoint id** (`gateway.tls.<stableId>`), so a *real* gateway added
+later via a setup code gets its own fingerprint and is unaffected. The screen timeout
+was restored to its original `30000` ms.
+
 **Traps hit during validation (worth keeping):**
 * `uiautomator dump` **fails silently** while an overlay/animation is up — the *old*
   file stays on the device and you read a **stale hierarchy** (we got Gmail’s UI and
