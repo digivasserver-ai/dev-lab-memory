@@ -1,10 +1,15 @@
-# GEMINI OVERLAY + OPENCLAW — Static Reverse-Engineering Report
+# GEMINI OVERLAY + OPENCLAW — Reverse-Engineering Report (static **+ runtime-validated**)
 
-**Date:** 2026-11-05 · **Device:** SM-S721B (`r12s`, Android 17 / SDK 37) · **Host:** aarch64 openSUSE proot
+**Date:** 2026-11-05 (static) · **2026-11-06 (runtime validation on the live phone)** · **Device:** SM-S721B (`r12s`, Android 17 / SDK 37) · **Host:** aarch64 openSUSE proot
 
 Evidence tags used throughout: **VERIFIED** = re-run on this device / read out of the
 artifact with the named tool · **RECORDED** = second-hand from a doc · **DEFECT** = a
 known-bad thing we hit · an empty or killed probe is **INCONCLUSIVE**, never "absent".
+
+> **§7b is the runtime-validation log** — the live-phone half of this report. Where the
+> runtime contradicted the static reading, the static text was corrected in place and
+> marked (e.g. the floaty window type, the Launcher3 slot handler, the `req`/`res`
+> envelope strings, the `connect.challenge` nonce handshake).
 
 ---
 
@@ -294,13 +299,15 @@ reachable by the app without any `adb reverse`.
 
 **The gateway speaks first (VERIFIED 2026-11-06).** After the 101 the app sends
 **no frame at all** and closes the socket after ~2 s, retrying in a ~2 s loop. The
-reason is in the code: the server must first emit a **challenge event**.
+reason is in the code: the server must first emit a **challenge event**. Full
+round trip, captured live:
 
 ```
 server → client : {"type":"event","event":"connect.challenge",
                    "payload":{"nonce":"<hex>","ts":1700000000000}}
-client → server : {"type":"request","id":"…","method":"connect","params":{…}}
-server → client : {"type":"response","id":"…","ok":true,"payload":{…}}
+client → server : {"type":"req","id":"<uuid>","method":"connect","params":{…}}
+server → client : {"type":"res","id":"<same uuid>","ok":true,"payload":{…}}
+client → server : {"type":"req","method":"sessions.describe",…}   ← 15 more RPCs
 ```
 
 Evidence: `i43.java:556` (`kp3.e(str3, "connect.challenge")`) reads the payload keys
@@ -310,33 +317,122 @@ Evidence: `i43.java:556` (`kp3.e(str3, "connect.challenge")`) reads the payload 
 `GatewayResponseFrame(type,id,ok,payload,error)`,
 `GatewayEventFrame(type,event,payload,seq,stateVersion)`.
 
-### 5.2 The `connect` frame
+> **Envelope `type` strings are SHORT — `req`, `res`, `event`** (confirmed on the wire
+> and in `j33.java:18` → `"req"`, `p33.java:18` → `"res"`, `p03.java:18` → `"event"`).
+> A gateway that replies `{"type":"response"}` is **silently ignored**: the client
+> keeps retrying `connect` until its 12 s timeout. This was the one thing that made
+> our mock look broken.
 
-`i43.java:1160-1360`. Fields:
+**What the client does with the nonce:** it signs it. The `connect` frame carries
+`device.nonce` (= the server’s nonce), `device.signature` (64-byte base64url) and
+`device.signedAt` — proof-of-possession with the device key. The nonce, the signature
+and `signedAt` change on every attempt; `device.id` and `device.publicKey` do not.
 
-| key | value |
-|---|---|
-| `id` | `openclaw-android` |
-| `displayName` | node display name (defaults to `Settings.Global.device_name`) |
-| `version` | app version |
-| `platform` | `android` |
-| `mode` | node mode |
-| `instanceId` | per-install UUID (`node.instanceId`) |
-| `deviceFamily` / `model` | `Android` / `Build.MODEL` |
-| `role` | `node` or `operator` |
-| `scopes` | scope list (see below) |
-| `caps` | capability list (`rx2Var.c`) |
-| `commands` | supported command list (`rx2Var.d`) |
-| `permissions` | map of granted permissions (`rx2Var.e`) |
-| `auth` | token / bootstrapToken / password |
-| `device` | device identity incl. `deviceId`, `publicKey` |
-| `locale`, `userAgent` | locale tag + UA string |
+### 5.2 The `connect` frame — **captured live** (VERIFIED 2026-11-06)
 
-`i43.f(role, scopes)`:
+Static map (`i43.java:1160-1360`) → then the **real frame off the wire**. Verbatim
+capture (mock gateway → `/root/re_val_overlay/ws_mock_final.log`):
+
+```json
+{
+  "type": "req",
+  "id": "a1437517-fbbf-4733-bff9-75f94b7c5a74",
+  "method": "connect",
+  "params": {
+    "minProtocol": 3,
+    "maxProtocol": 4,
+    "client": {
+      "id": "openclaw-android",
+      "displayName": "Digivas.server's S24 FE",
+      "version": "2026.8.2",
+      "platform": "android",
+      "mode": "ui",
+      "instanceId": "23cef479-8927-4d67-842d-e563a8c343e7",
+      "deviceFamily": "Android",
+      "modelIdentifier": "samsung SM-S721B"
+    },
+    "caps": ["agent-kind", "inline-widgets", "usage-refreshing"],
+    "role": "operator",
+    "scopes": ["operator.admin", "operator.approvals", "operator.questions",
+               "operator.read", "operator.talk.secrets", "operator.write"],
+    "auth": { "token": "VALTOKEN123" },
+    "device": {
+      "id": "eb63c81c3f16542463234c5cb0b86dbcc7e822f1456df4…",
+      "publicKey": "P_KeLUqSLO2v_xAD9rCWIY0JkAvY-VDPU0uchGodYYY",
+      "signature": "immSvsFzInDhJmCWsmdY9mAn6jJBqWFV4aeOAB9aA0gRFZx…",
+      "signedAt": 1793951568282,
+      "nonce": "9392854ee9effcdbe602fbf548f4c9e0"
+    },
+    "locale": "en-ZA",
+    "userAgent": "OpenClawAndroid/2026.8.2 (Android 17; SDK 37)"
+  }
+}
+```
+
+Field notes (all now runtime-confirmed):
+
+| key | value | note |
+|---|---|---|
+| `type` | **`req`** | **not** `"request"` — `j33.java:18` defaults to `"req"` |
+| `id` | UUID | per-request id; the server echoes it in the `res` |
+| `method` | `connect` | |
+| `params.minProtocol` / `maxProtocol` | **3 / 4** | protocol version negotiation |
+| `client.id` | `openclaw-android` | |
+| `client.displayName` | `Settings.Global.device_name` | “Digivas.server’s S24 FE” |
+| `client.version` | `2026.8.2` | |
+| `client.mode` | `ui` **or** `node` | two distinct connect variants (below) |
+| `client.instanceId` | per-install UUID | stable across reconnects |
+| `client.deviceFamily` / `modelIdentifier` | `Android` / `samsung SM-S721B` | `Build.MODEL` |
+| `caps` | `agent-kind`, `inline-widgets`, `usage-refreshing` | |
+| `role` | `operator` / `node` | |
+| `scopes` | the six `operator.*` scopes | **omitted entirely** when `role = node` |
+| `commands` / `permissions` | present **only** in the node variant | node advertises its commands + granted permissions |
+| `auth` | `{ "token": … }` | only the token was sent; `bootstrapToken`/`password` are optional |
+| `device.id` | 32-byte hex | **stable device identity** (identical across reconnects) |
+| `device.publicKey` | 32-byte base64url | Ed25519-style public key |
+| `device.signature` | 64-byte base64url | **signed over the challenge nonce** → proof of possession |
+| `device.signedAt` | epoch ms | |
+| `device.nonce` | echoes the server’s challenge nonce | **the nonce is replayed into the frame** |
+| `locale` | `en-ZA` | device locale |
+| `userAgent` | `OpenClawAndroid/2026.8.2 (Android 17; SDK 37)` | |
+
+**Two variants observed on the wire:**
+
+* **operator / UI mode** (984 B) — `role:"operator"`, `client.mode:"ui"`, all six
+  `operator.*` scopes (including `operator.admin` and `operator.talk.secrets`),
+  `caps` present, **no** `commands`/`permissions`.
+* **node mode** (1586 B) — `role:"node"`, `client.mode:"node"`, **no scopes**, and it
+  additionally advertises **`commands`** + **`permissions`**. (Field-level capture only;
+  the raw log line was overwritten by the next mock restart.)
+
+`i43.f(role, scopes)` is therefore confirmed:
 * `role = node` → **no operator scopes** (`bd2.X`).
 * `role = operator` → filtered to
   `operator.admin`, `operator.approvals`, `operator.questions`, `operator.read`,
   `operator.talk.secrets`, `operator.write`.
+
+**Post-connect burst (VERIFIED).** Once the server answered `connect` with
+`{"type":"res","id":…,"ok":true,"payload":{}}` the app immediately fired 15 distinct
+RPCs (in ~1 s), which is the real shape of the session bootstrap:
+
+```
+sessions.describe {"key":"agent:main:node-eb63c81c3f16…"}
+sessions.subscribe
+node.list            question.list
+sessions.observer.visibility {"visible":false}
+chat.history         {"sessionKey":"agent:main:node-eb63c81c3f16…","agentId":"main"}
+config.get           sessions.branches.list
+users.prefs.get      {"keys":["ui.accent"]}
+health               voicewake.get
+chat.metadata        {"agentId":"main"}
+exec.approval.list   sessions.list {"includeGlobal":true,…,"limit":50}
+```
+
+Note the **session key embeds the device id** (`agent:main:node-eb63c81c3f16…`) — the
+same 64-hex identity that appears in `device.id`.
+
+**Timeout:** with the challenge sent but no `res`, the client closed the socket after
+**~12 s** — exactly the `12000L` timeout in `i43.java:1339`.
 
 ### 5.3 Setup code / QR payload
 
@@ -398,7 +494,23 @@ and a hostile LAN can still win the TOFU race.
   is accepted once pinned. Worth remembering when reading a “secure” badge.
 * Transport policy (`nx2.c/d`, `ff9`): non-loopback/public hosts produce
   *“Secure connection is required for this host.”*; `ws://` to a private LAN is allowed
-  with *“Use only on a trusted private network.”*.
+  with *“Use only on a trusted private network.”*
+
+**Runtime proof that the pin is real and enforced (VERIFIED 2026-11-06).** With a
+self-signed certificate and the mock answering the `connect.challenge`:
+
+| test | mock certificate | result |
+|---|---|---|
+| 1 | cert **A** (`06eb3ff8abd9…`), **not yet pinned** | client aborts the handshake — `SSLV3_ALERT_CERTIFICATE_UNKNOWN` — and falls back to plain `ws://`; the app then shows the **“Trust this gateway?”** dialog |
+| 2 | cert **A**, fingerprint **pasted** by the user | `TLS handshake ok` → challenge → `connect` → 15 follow-up RPCs. **The lowercase-hex, no-colon SHA-256 of the DER leaf was accepted exactly as `openssl x509 -outform DER \| sha256sum` prints it** |
+| 3 | cert **B** (`2c2d94199f2c…`), a *different* self-signed cert | **every** handshake fails with `SSLV3_ALERT_CERTIFICATE_UNKNOWN` and the app does **not** fall back to plain `ws://` — the pinned fingerprint is enforced |
+
+Raw logs: `/root/re_val_overlay/ws_mock_pinned_certA.log`,
+`ws_mock_wrong_cert_rejected.log`, `ws_mock_final.log`.
+
+⇒ The TOFU pin is **not** advisory: once pinned, a swapped certificate is refused at
+the TLS layer, and because `f63` disables hostname verification the accepted
+certificate is trusted for **any** hostname the user typed.
 * **Runtime confirmation (2026-11-06):** the app really does show a
   **“Trust this gateway?”** dialog with a **“SHA-256 fingerprint”** field
   (“The gateway certificate could not be read automatically. Paste the SHA-256
@@ -502,9 +614,21 @@ proved otherwise.
 3. **There is currently no listener on `127.0.0.1:18789` on this phone** — “Test
    connection” fails by design until a gateway runs (e.g. inside the Termux proot) or a
    reachable host/token is supplied. A mock gateway that speaks the protocol is
-   `/root/re_val_ws_mock.py` (see §7b).
+   `/root/re_val_ws_mock.py` (see §7b); it now reproduces a full session:
+   ```bash
+   /root/bin/python3 /root/re_val_ws_mock.py --port 18789 --challenge --reply ok
+   ```
 4. Localhost from the phone means the phone itself; to reach a desktop gateway use the
    LAN IP (plain `ws://` allowed on private IPs) or Tailscale (`*.ts.net` ⇒ `wss://`, 443).
+5. **Writing a gateway from scratch?** Minimum viable sequence (all VERIFIED on the
+   wire):
+   1. accept the WebSocket upgrade at **`/`**;
+   2. send `{"type":"event","event":"connect.challenge","payload":{"nonce":"<hex>","ts":<ms>}}`;
+   3. expect `{"type":"req","method":"connect",…}` — verify `params.device.signature`
+      against `params.device.nonce` + the device public key;
+   4. answer `{"type":"res","id":"<same id>","ok":true,"payload":{…}}` — the type string
+      must be **`res`**;
+   5. expect the 15 bootstrap RPCs of §5.2 and answer each with its own `res`.
 
 ### Gemini overlay
 
@@ -539,9 +663,13 @@ Tools built for the validation (all in the lab, no new downloads):
 | V7 | A gateway on the phone’s own loopback is reachable | **VERIFIED** | mock bound to `127.0.0.1:18789` in the proot was hit by the app (proot shares Android’s loopback; no `adb reverse` needed) |
 | V8 | The **gateway speaks first** (nonce challenge) | **VERIFIED** | app sent **no frame** and closed after ~2 s, retrying every ~2 s, while the mock stayed silent; code: `i43.java:556` `connect.challenge` + `u33.java` `ConnectChallenge(nonce, issuedAtMs)` |
 | V9 | TOFU fingerprint UI exists | **VERIFIED** | dialog “Trust this gateway?” / “SHA-256 fingerprint” / Cancel / Trust captured on screen + in the uiautomator tree |
-| V10 | Fingerprint = SHA-256 of the DER leaf cert, lowercase hex | **VERIFIED from source** | `i63.i()` + `g63.checkServerTrusted()`; cross-checked against `openssl x509 -outform DER \| sha256sum` |
+| V10 | Fingerprint = SHA-256 of the DER leaf cert, lowercase hex | **VERIFIED — source *and* runtime** | `i63.i()` + `g63.checkServerTrusted()`; the app **accepted** the pasted lowercase-hex/no-colon value and completed the TLS session, and **refused** a second certificate with a different fingerprint (see §5.5) |
 | V11 | The app’s setup form shape | **VERIFIED** | Gateway URL / port / Token / Password / Connection security (**Unencrypted \| Secure (TLS)**) / **Test connection**; the URL field was **prefilled `129.0.0.1`** — *not* the code default `127.0.0.1` (the dex contains no `129.0.0.1` literal, so this is persisted `gateway.manual.host` state, i.e. a human typo, not a shipped default) |
-| V12 | The `connect` request frame contents | **INCONCLUSIVE** | the challenge+response round trip needs the phone **unlocked**; the run stopped at the PIN lock screen (see §8) |
+| V12 | The `connect` request frame contents | **VERIFIED — captured live** | full frame in §5.2 (984 B operator/UI variant, 1586 B node variant): `minProtocol 3 / maxProtocol 4`, client id `openclaw-android`, `role`+`scopes`, `auth.token`, signed `device` block, `locale en-ZA` |
+| V13 | Envelope type strings | **VERIFIED** | client sends `"type":"req"`; server must answer `"res"`. `"response"` is ignored → the client retries `connect` until its 12 s timeout |
+| V14 | The client signs the challenge nonce | **VERIFIED** | `device.nonce` == the nonce the server sent, `device.signature` = 64-byte base64url, `device.signedAt` = ms epoch — all three change per attempt while `device.id`/`publicKey` stay constant |
+| V15 | Post-connect session bootstrap | **VERIFIED** | 15 distinct RPCs within ~1 s of a successful `connect` (`sessions.describe`, `node.list`, `chat.history`, `config.get`, `health`, `exec.approval.list`, `sessions.list`, …) — full list in §5.2 |
+| V16 | The TOFU pin is enforced, not advisory | **VERIFIED** | pinned cert A → handshake ok; different self-signed cert B → **every** handshake refused with `SSLV3_ALERT_CERTIFICATE_UNKNOWN` and no plain-`ws://` fallback |
 
 **Traps hit during validation (worth keeping):**
 * `uiautomator dump` **fails silently** while an overlay/animation is up — the *old*
@@ -554,7 +682,17 @@ Tools built for the validation (all in the lab, no new downloads):
 * The phone’s screen timeout was temporarily raised from 30 s to 30 min for the run and
   **restored to 30000 ms** afterwards.
 * The device has a **PIN lock** (`locksettings get-disabled` → false): UI automation
-  stops dead once it locks.
+  stops dead once it locks. (The final run succeeded once the owner had unlocked it.)
+* **A mock that replies `{"type":"response"}` is silently ignored.** The envelope types
+  are `req` / `res` / `event`. Symptom: the app retries `connect` every couple of
+  seconds forever and looks like it “doesn’t see the server”.
+* **Truncating the mock log on restart destroys evidence.** The node-mode connect was
+  captured field-by-field but its verbatim JSON was lost when the mock was restarted
+  for the TLS test — the operator/UI variant survived in
+  `ws_mock_final.log` only because that copy was taken *before* the next restart.
+  Copy the log to `/root/re_val_overlay/` **before** restarting the mock.
+* `bounds` in a uiautomator dump is `"[x1,y1][x2,y2]"` — naive `.replace("[", ",")` +
+  `.split(",")` yields empty strings and crashes; use a regex.
 
 ## 8. Open items (not verified / next probes)
 
@@ -566,21 +704,28 @@ Tools built for the validation (all in the lab, no new downloads):
 3. **INCONCLUSIVE** — internal validation of Velvet’s exported `RobinKitGrpcService`
    and `IvyBridgeService`.
 4. **TODO** — dynamic instrumentation (Frida) is still **not installed** on this proot
-   (see `wiki/ANDROID-RE-REFERENCES.md`), so all of the above is static + manifest
-   evidence only.
+   (see `wiki/ANDROID-RE-REFERENCES.md`), so all of the above is static + manifest +
+   black-box runtime evidence — no in-process instrumentation.
 5. **TODO** — OpenClaw `j43`/`jg6` partial decompile: re-run jadx on the two classes
    that jadx could not dump (`jg6.l()`), if a stricter run is wanted.
-6. **TODO (blocked on the owner)** — capture the real `connect` **request frame**: the
-   mock must answer the `connect.challenge` nonce, which needs the app in the
-   foreground, i.e. the **phone unlocked**. Recipe is ready:
+6. **DONE (2026-11-06)** — the real `connect` **request frame** was captured, together
+   with the nonce signature, the post-connect RPC burst and the TOFU-pin enforcement
+   tests (§5.2, §5.5, §7b). Recipe for a repeat:
    ```bash
-   /root/bin/python3 /root/re_val_ws_mock.py --port 18789 --challenge --reply ok
-   # then in the app: Manual setup -> 127.0.0.1 / 18789 / token -> Test connection
+   /root/bin/python3 /root/re_val_ws_mock.py --port 18789 --challenge --reply ok \
+       --tls-cert /root/re_val_tls/cert.pem --tls-key /root/re_val_tls/key.pem
+   # in the app: Manual setup -> 127.0.0.1 / 18789 / token -> Test connection
+   # TLS variant: paste the fingerprint when the dialog appears
+   #   06eb3ff8abd92198f9e951dacae02c6ea2afc1e6c8a501168451bac0aab2328e
    ```
-   For the TLS variant add `--tls-cert /root/re_val_tls/cert.pem --tls-key
-   /root/re_val_tls/key.pem` and paste the fingerprint
-   `06eb3ff8abd92198f9e951dacae02c6ea2afc1e6c8a501168451bac0aab2328e`
-   (lowercase hex, no colons) when the “Trust this gateway?” dialog appears.
+7. **TODO (small)** — re-capture the **node-mode** `connect` frame verbatim (1586 B
+   variant, `role:"node"`, adds `commands` + `permissions`). Its field list was
+   captured but the raw line was lost when the mock log was truncated for the TLS
+   test; copy the log before restarting the mock.
+8. **TODO (small)** — a gateway that returns a **real** `res` payload instead of `{}`
+   (e.g. the server’s protocol/permissions payload) would show which fields the app
+   actually requires after `connect`; our generic `{"ok":true,"payload":{}}` was
+   accepted and the client proceeded to the 15 follow-up RPCs.
 
 ## 9. File map
 
@@ -598,5 +743,8 @@ Tools built for the validation (all in the lab, no new downloads):
 | `/root/re_val_overlay.py` / `.sh` | runtime overlay capture (activity + window + SurfaceFlinger + screenshot) |
 | `/root/re_val_ws_mock.py` | mock OpenClaw gateway (RFC6455, optional TLS, `--challenge` to issue the nonce) |
 | `/root/re_val_ui.py`, `/root/openclaw_drive.py` | uiautomator helpers + app-driving script for the setup screen |
-| `/root/re_val_tls/` | self-signed cert/key + its SHA-256 fingerprint used for the trust-dialog test |
+| `/root/re_val_tls/` | self-signed cert/key + its SHA-256 fingerprint used for the trust-dialog test (cert A = pinned, cert B = the wrong-cert rejection test) |
+| `/root/re_val_overlay/ws_mock_final.log` | **the successful session**: upgrade request → challenge → `connect` → 15 follow-up RPCs |
+| `/root/re_val_overlay/ws_mock_pinned_certA.log` | TLS with the **pinned** certificate → handshake ok |
+| `/root/re_val_overlay/ws_mock_wrong_cert_rejected.log` | TLS with a **different** certificate → every handshake refused (`certificate unknown`) |
 | `/root/re_val_overlay/` | raw evidence (dumps + PNGs) from the validation run |
