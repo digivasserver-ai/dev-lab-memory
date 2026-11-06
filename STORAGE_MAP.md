@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-06T15:13:19+00:00 | scan_id=1121
+Updated: 2026-11-06T19:30:27+00:00 | scan_id=1122
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-06T15:13:19+00:00 | scan_id=1121
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 187G | 38G | 84% | /sdcard |
 
-## /sdcard/Download (243 entries)
+## /sdcard/Download (244 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1794568005-MediEvil - Resurrection (USA).7z (105163 bytes, 2026-11-06T11:14:18+00:00)
@@ -96,6 +96,7 @@ Updated: 2026-11-06T15:13:19+00:00 | scan_id=1121
 - POC_3__Cover_Email_202672_7132_2026.07.02.09.13.pdf (352719 bytes, 2026-10-14T06:45:46+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
 - POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
+- Parts to Purpose NPC - Official Letterhead Collection.pdf (171667 bytes, 2026-11-06T15:40:00+00:00)
 - Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
 - Resources for Dev (3452 bytes, 2026-10-03T17:31:02+00:00)
 - RetroArch.apk (202194571 bytes, 2026-10-26T19:16:35+00:00)
@@ -270,7 +271,7 @@ Updated: 2026-11-06T15:13:19+00:00 | scan_id=1121
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1121_20261106_151319.md
+- latest terminal_md: /root/sessions/terminal_1122_20261106_193027.md
 - subfolder: /root/sessions/
 
 ## Notes
