@@ -706,6 +706,101 @@ that value** — the owner changed it.
 * `bounds` in a uiautomator dump is `"[x1,y1][x2,y2]"` — naive `.replace("[", ",")` +
   `.split(",")` yields empty strings and crashes; use a regex.
 
+## 7c. Real OpenClaw gateway — end-to-end pairing (VERIFIED 2026-11-06)
+
+**This closes the owner's question: yes, a real link exists.** The phone app
+(`ai.openclaw.app`) is **paired and approved** as `node, operator` on a real
+OpenClaw gateway running in this proot — not only against the mock.
+
+### 7c.1 The real gateway in this lab
+
+| item | value |
+|---|---|
+| install | npm `openclaw@2026.11.1`, Node 24.21.0, 643 MB in `/root/openclaw-gw` |
+| state | isolated `HOME=/root/openclaw-gw/home` (keeps it out of the user's own `~/.openclaw`) |
+| listen | `127.0.0.1:18789` (loopback only) — the proot and the app share the Android loopback, so no `adb reverse` is needed |
+| auth | `--auth token --token <shared token>` (plain `ws://`, no TLS) |
+| boot | **240 s** with a lean env (was **45 min** with the full plugin/sidecar path) |
+
+**PROOT PATCH (lab-local, 10 dist files):** the gateway refused to start with
+`GatewayLockNamespaceError: cannot verify Gateway ownership from this process
+(different PID namespace)` because proot-distro has no `/proc/self/ns/pid`, so
+`readGatewayLockProcessNamespace()` returns null and the lock is classified
+"unknown". The patched files return a stable synthetic namespace instead.
+
+**Lean boot env** (`/root/openclaw-gw/gw_supervise.sh`): `OPENCLAW_DISABLE_BUNDLED_PLUGINS=1`,
+`OPENCLAW_SKIP_CHANNELS/CRON/BROWSER_CONTROL_SERVER/CANVAS_HOST/PROVIDERS/STARTUP_MODEL_PREWARM/GMAIL_WATCHER=1`,
+`OPENCLAW_DISABLE_BONJOUR=1`, `OPENCLAW_NO_AUTO_UPDATE=1`,
+`NODE_OPTIONS=--max-old-space-size=768` (this proot has ~2 GB free and the
+gateway is the heaviest node process in the lab).
+
+### 7c.2 Three failure modes that each caused a restart loop (RECORDED, now documented)
+
+1. **The gateway renames its process title.** It shows as `openclaw` while
+   booting and `openclaw-gateway` once running. A kill driven by
+   `ps … | grep "openclaw.mjs gateway"` therefore **silently missed**, leaving
+   the *old* token in force while the log said "gateway restarted".
+   Use `ps -eo pid,comm | awk '$2 ~ /^openclaw/ {print $1}'`.
+2. **A supervisor holds its variables in memory** (bash reads the script once).
+   Editing the supervisor's token and killing only the gateway keeps the old
+   token — restart the *supervisor* itself.
+3. **A listening socket is not proof of health.** A stale child worker can hold
+   port 18789 while the main process is gone, so the supervisor must check the
+   process *and* the port, with a boot grace period (~3 min) before it decides
+   a live-but-silent instance is dead.
+
+Also: **the whole proot restarts** (several times in one session), which wipes
+every detached child — the supervisor, the gateway and all 13 supervised lab
+services. After a proot restart: re-start `/root/loop_watchdog.sh --daemon`
+(status should read `13/13 up`) and the gateway supervisor.
+
+### 7c.3 The pairing flow that works (VERIFIED)
+
+1. **Setup code** — `openclaw qr --json --no-ascii --token <T> --url http://127.0.0.1:18789`
+   returns `setupCode` = base64url of
+   `{"url":"ws://127.0.0.1:18789","bootstrapToken":"…","expiresAtMs":…}`.
+   Note: in `auth=token` mode the payload always carries a **one-shot
+   `bootstrapToken`**, never the shared token itself — matching §5.3.
+2. **Manual setup** — the app's *Manual setup* form (host `127.0.0.1`, port
+   `18789`, token) + **Test connection** is the path that works. The gateway
+   token must equal the phone's token **exactly**; the first three attempts
+   were rejected by the real server with `reason=token_mismatch`.
+3. **Paired** — the app then shows
+   *"Gateway paired — Your phone is paired with Home Gateway. Continue to finish node access."*
+4. **Approve node access** — the app shows *"Approve node access"* and the
+   command `openclaw nodes approve <requestId>`; run it on the gateway host.
+5. **Verified on the gateway side** — `openclaw nodes list` →
+   **`Pending: 0 · Paired: 1`**, node `Digivas.server's S24 FE`,
+   device id `eb63c81c3f16542463234c5cb0b86dbcc7c747b43c9a4bd44307e822f1456df4`,
+   roles **`node, operator`**, scopes `operator.admin`, `operator.approvals`,
+   `operator.questions`, `operator.read`, `operator.talk.secrets`,
+   `operator.write`.
+6. **Live traffic** — the real server then serves the app's RPC set:
+   `node.list`, `device.pair.list`, `sessions.subscribe`, `question.list`,
+   `chat.history`, `sessions.branches.list`, `node.event`, `progressCard.get`,
+   `config.get` — the same namespace the mock had to serve.
+
+### 7c.4 What the real server confirms about the static RE (VERIFIED)
+
+The real gateway's own `ws` log independently confirms the decompiled model:
+
+* it reports the phone **twice**, once per role:
+  `client=Digivas.server's S24 FE ui v2026.8.2 role=operator scopes=6 … device=yes`
+  and `… node v2026.8.2 role=node scopes=0 … device=yes` — the app really opens
+  **two connections, one operator and one node**, exactly as the two captured
+  `connect`-frame variants predicted (§5.2);
+* its error vocabulary is the one the app renders verbatim:
+  `unauthorized: gateway token mismatch (provide gateway auth token)`,
+  `AUTH_TOKEN_MISMATCH`, "Next step: retry_with_device_token";
+* the app's *"Saved authentication is invalid. Re-authenticate or reset this
+  gateway connection."* is what the client shows when the server invalidates a
+  stored credential — the gateway log at that moment reads
+  `cause=unauthorized phase=auth_credentials_received`;
+* it enforces the **same transport contract** the mock had to satisfy:
+  `GET /` on the root path (not `/ws`), `Host: 127.0.0.1:18789`,
+  `User-Agent: okhttp/5.5.0`, and the **gateway speaks first** with
+  `connect.challenge`.
+
 ## 8. Open items (not verified / next probes)
 
 1. **INCONCLUSIVE** — whether `WearProxyListenerService` (OpenClaw) validates the caller
@@ -730,14 +825,20 @@ that value** — the owner changed it.
    # TLS variant: paste the fingerprint when the dialog appears
    #   06eb3ff8abd92198f9e951dacae02c6ea2afc1e6c8a501168451bac0aab2328e
    ```
-7. **TODO (small)** — re-capture the **node-mode** `connect` frame verbatim (1586 B
-   variant, `role:"node"`, adds `commands` + `permissions`). Its field list was
-   captured but the raw line was lost when the mock log was truncated for the TLS
-   test; copy the log before restarting the mock.
-8. **TODO (small)** — a gateway that returns a **real** `res` payload instead of `{}`
-   (e.g. the server’s protocol/permissions payload) would show which fields the app
-   actually requires after `connect`; our generic `{"ok":true,"payload":{}}` was
-   accepted and the client proceeded to the 15 follow-up RPCs.
+7. **PARTLY DONE (2026-11-06)** — the **node-mode** `connect` frame (1586 B
+   variant, `role:"node"`, adds `commands` + `permissions`) was captured
+   field-by-field, but its raw line was lost when the mock log was truncated
+   for the TLS test. The **real** gateway now confirms the node role exists
+   (it logs the phone as `role=node scopes=0 device=yes` and pairs it as a
+   node — §7c.3/§7c.4); what is still missing is the *verbatim* node-mode
+   JSON, which only the mock can echo. Copy the log before restarting the mock.
+8. **DONE (2026-11-06)** — the real gateway answers with its **real** `res`
+   payloads (`chat.history bytes=2399`, `node.list bytes=2225`,
+   `device.pair.list bytes=2947`, `config.get bytes=5212`), so the app clearly
+   accepts the server's genuine protocol payloads and proceeds to pairing
+   (§7c.3). The mock's generic `{"ok":true,"payload":{}}` was sufficient for
+   the protocol walk, but the real payloads are what the app's screens are
+   actually built for.
 
 ## 9. File map
 
@@ -760,3 +861,8 @@ that value** — the owner changed it.
 | `/root/re_val_overlay/ws_mock_pinned_certA.log` | TLS with the **pinned** certificate → handshake ok |
 | `/root/re_val_overlay/ws_mock_wrong_cert_rejected.log` | TLS with a **different** certificate → every handshake refused (`certificate unknown`) |
 | `/root/re_val_overlay/` | raw evidence (dumps + PNGs) from the validation run |
+| `/root/openclaw-gw/` | **the REAL gateway** — npm `openclaw@2026.11.1` install (PROOT PATCH in 10 dist files), isolated `HOME=/root/openclaw-gw/home`, supervisor `gw_supervise.sh` (§7c) |
+| `/root/openclaw-gw/gw_supervise.sh` | keeps the real gateway alive; lean-boot env + the three process-title/token traps documented in §7c.2 |
+| `/root/pair_real_gateway.py` | drives the phone app to the live gateway: Manual setup → fill host/port/token → Test connection → print the gateway's diagnostic |
+| `/root/test_real_connection.py` | earlier, simpler "tap Test connection and report" driver |
+| `/tmp/openclaw-gw.log` | the real gateway's live log (ws auth lines, RPC traffic, `node.list`/`device.pair.list` responses) |
