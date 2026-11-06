@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-06T10:01:58+00:00 | scan_id=1105
+Updated: 2026-11-06T10:36:49+00:00 | scan_id=1107
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 185G | 40G | 83% | / |
+| /dev/block/dm-72 | 225G | 187G | 38G | 84% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-06T10:01:58+00:00 | scan_id=1105
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 185G | 40G | 83% | /sdcard |
+| /storage/emulated/0 | 225G | 187G | 38G | 84% | /sdcard |
 
-## /sdcard/Download (243 entries)
+## /sdcard/Download (244 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -89,6 +89,7 @@ Updated: 2026-11-06T10:01:58+00:00 | scan_id=1105
 - OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
+- OpenClaw-2026.10.10-amd64.AppImage (188049912 bytes, 2026-11-06T10:09:40+00:00)
 - OpenClaw-2026.10.10.dmg (581304654 bytes, 2026-11-05T15:52:29+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
 - POC_1_-_JP_VAN_DER_SCHYFF_202672_71213_2026.07.02.09.12.pdf (1826692 bytes, 2026-10-14T06:46:01+00:00)
@@ -270,7 +271,7 @@ Updated: 2026-11-06T10:01:58+00:00 | scan_id=1105
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1105_20261106_100158.md
+- latest terminal_md: /root/sessions/terminal_1107_20261106_103649.md
 - subfolder: /root/sessions/
 
 ## Notes
