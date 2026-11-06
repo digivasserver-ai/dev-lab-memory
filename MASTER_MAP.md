@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-11-06T15:23:44+0000 | host=aarch64 openSUSE Tumbleweed | root=187G/224G (83%)
+Updated: 2026-11-06T20:03:25+0000 | host=aarch64 openSUSE Tumbleweed | root=187G/224G (83%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -10,7 +10,7 @@ Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. 
 
 ## 2. Data flow
 ```
-map_storage_loop.sh (30min, pid 26364, pidfile /tmp/map_storage_loop.pid)
+map_storage_loop.sh (30min, pid 7274, pidfile /tmp/map_storage_loop.pid)
   |-- map_storage.sh   -> df/ps/who/history -> storage_map.db -> STORAGE_MAP.md + sessions/terminal_<scan>.md
   |-- map_mega.py      -> Mega tree        -> storage_map.db:mega_files
   |-- master_map.sh    -> this page
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 32804 |
+| files | 33013 |
 | sessions | 48 |
 | mega_files | 14782 |
 
-- last local scan: 1121 @ 2026-11-06T15:13:19+00:00
-- last mega scan: 1121 @ 2026-11-06T15:18:42+00:00
+- last local scan: 1125 @ 2026-11-06T20:02:47+00:00
+- last mega scan: 1123 @ 2026-11-06T19:41:47+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -71,10 +71,10 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 ## 6. Memory repo (git)
 
 - path: /root/dev-lab-memory
-- branch: master -> origin/master
-- commits: 3238, pending: 0 uncommitted file(s), 0 unpushed commit(s) vs origin/master
+- branch: master -> gitlab/master
+- commits: 3247, pending: 2 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
-- tags: savepoint-20261104_191536 savepoint-20261105_174547 snap-20260930_203248-clean
+- tags: savepoint-20261106_193026 savepoint-20261106_193810 snap-20260930_203248-clean
 
 ## 6b. Memory integration (what the AI loads)
 
