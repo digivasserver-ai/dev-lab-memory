@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-06T11:18:04+00:00 | scan_id=1109
+Updated: 2026-11-06T12:36:51+00:00 | scan_id=1112
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 186G | 39G | 83% | / |
+| /dev/block/dm-72 | 225G | 186G | 40G | 83% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-06T11:18:04+00:00 | scan_id=1109
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 186G | 39G | 83% | /sdcard |
+| /storage/emulated/0 | 225G | 186G | 40G | 83% | /sdcard |
 
-## /sdcard/Download (245 entries)
+## /sdcard/Download (242 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1794568005-MediEvil - Resurrection (USA).7z (105163 bytes, 2026-11-06T11:14:18+00:00)
@@ -32,8 +32,6 @@ Updated: 2026-11-06T11:18:04+00:00 | scan_id=1109
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - Antigravity IDE.dmg (220730696 bytes, 2026-10-16T08:59:37+00:00)
 - AutoPie-v0.19.2-beta-aarch64.apk (79465257 bytes, 2026-10-02T23:57:35+00:00)
-- BaddieHub_-_VdbGZZ.mp4 (162222843 bytes, 2026-11-02T20:35:57+00:00)
-- Black_Hotwife_-_Hotel_room_sex_with_a_tinder_date_while_Hubby_works_brks9r.mp4 (7581955 bytes, 2026-11-02T20:40:32+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
 - CamScanner 2026-02-27 23.58.pdf (1599525 bytes, 2026-10-07T09:41:03+00:00)
@@ -115,7 +113,6 @@ Updated: 2026-11-06T11:18:04+00:00 | scan_id=1109
 - UpdateStar.msi (46567424 bytes, 2026-09-30T20:11:37+00:00)
 - Van Der Schyff evidence.pdf (91301 bytes, 2026-09-18T14:13:26+00:00)
 - WhatsApp Image 2025-09-06 at 16.42.57_233a0458.jpg (190613 bytes, 2025-09-06T14:43:05+00:00)
-- Wun_Of_One_-_wlg7NL.mp4 (46631560 bytes, 2026-11-02T20:40:10+00:00)
 - X (3452 bytes, 2026-10-01T12:27:24+00:00)
 - aShellYou-v7.4.0-fdroid-release.apk (11490894 bytes, 2026-10-03T19:53:55+00:00)
 - aShellYou-v7.4.0-github-release.apk (13156722 bytes, 2026-10-03T19:08:40+00:00)
@@ -272,7 +269,7 @@ Updated: 2026-11-06T11:18:04+00:00 | scan_id=1109
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1109_20261106_111804.md
+- latest terminal_md: /root/sessions/terminal_1112_20261106_123651.md
 - subfolder: /root/sessions/
 
 ## Notes
