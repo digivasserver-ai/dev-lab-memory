@@ -678,7 +678,9 @@ listeners were stopped after the run), so the app’s connect attempts simply fa
 harmless. It is a dead entry the owner can delete in the app’s gateway list. The pin
 is stored **per endpoint id** (`gateway.tls.<stableId>`), so a *real* gateway added
 later via a setup code gets its own fingerprint and is unaffected. The screen timeout
-was restored to its original `30000` ms.
+was raised from 30 s to 30 min during the first run and **restored to `30000` ms**
+immediately afterwards; it reads `600000` ms now, and **no script in this lab sets
+that value** — the owner changed it.
 
 **Traps hit during validation (worth keeping):**
 * `uiautomator dump` **fails silently** while an overlay/animation is up — the *old*
@@ -689,7 +691,8 @@ was restored to its original `30000` ms.
 * `pkill -f ws_mock.py` **matches its own shell command line** and kills the caller.
   Kill by PID from `ps -eo pid,args`.
 * The phone’s screen timeout was temporarily raised from 30 s to 30 min for the run and
-  **restored to 30000 ms** afterwards.
+  **restored to 30000 ms** afterwards (it reads `600000` ms now — not a value any of
+  our scripts sets; the owner changed it).
 * The device has a **PIN lock** (`locksettings get-disabled` → false): UI automation
   stops dead once it locks. (The final run succeeded once the owner had unlocked it.)
 * **A mock that replies `{"type":"response"}` is silently ignored.** The envelope types
