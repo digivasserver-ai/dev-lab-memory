@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-06T14:31:34+00:00 | scan_id=1119
+Updated: 2026-11-06T15:13:19+00:00 | scan_id=1121
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-06T14:31:34+00:00 | scan_id=1119
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 187G | 38G | 84% | /sdcard |
 
-## /sdcard/Download (242 entries)
+## /sdcard/Download (243 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1794568005-MediEvil - Resurrection (USA).7z (105163 bytes, 2026-11-06T11:14:18+00:00)
@@ -102,6 +102,7 @@ Updated: 2026-11-06T14:31:34+00:00 | scan_id=1119
 - Samsung Galaxy S24 Specifications.pdf (114741 bytes, 2026-10-31T20:18:25+00:00)
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
 - ShizuWall-4.6.4.apk (16371238 bytes, 2026-10-03T02:29:50+00:00)
+- Step_by_step_guide_Non_Profit_companyCOR_15.1C_without_members_with_a_Short_Standard_MOI_registration_v0.1.pdf (1816160 bytes, 2026-11-06T14:36:11+00:00)
 - Termux_GUI logcat (1).txt (435387 bytes, 2026-10-03T02:21:36+00:00)
 - Termux_GUI logcat (2).txt (1897796 bytes, 2026-10-07T07:08:45+00:00)
 - Termux_GUI logcat (3).txt (47815 bytes, 2026-10-07T06:55:15+00:00)
@@ -269,7 +270,7 @@ Updated: 2026-11-06T14:31:34+00:00 | scan_id=1119
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1119_20261106_143134.md
+- latest terminal_md: /root/sessions/terminal_1121_20261106_151319.md
 - subfolder: /root/sessions/
 
 ## Notes
