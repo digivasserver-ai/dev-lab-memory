@@ -33,6 +33,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-032 [S] jadx 1.5.6 + apktool 3.0.3 in `/root/tools` (JVM jars — that is why they run on aarch64); `/root/re_apk.sh` is end-to-end. Verify: `/root/fetch_re_tools.sh --verify`
 - F-033 [V] still absent: ghidra, frida
 - F-034 [V] WhatsApp Business 27641725210 linked via patched `whatsapp-cli`: `whatsapp serve` bridge on 127.0.0.1:8787 (Bearer token file) + `/root/whatsapp_feed.py` injects inbound into an OpenCode session as untrusted data; both supervised, 10/10. Detail `wiki/WHATSAPP-CLI.md`
+- F-035 [V] **OpenClaw chat works (VERIFIED 2026-11-07)**: gateway LOCAL at `ws://127.0.0.1:18789` (this proot), only inference remote (`nvidia-api/nvidia/nemotron-3.5-bolt-e4b`). Talk to it with `/root/oc-chat` (interactive) or `/root/oc-chat "msg"`; `/root/oc` = CLI wrapper. Traps: 10 s CLI handshake ceiling (`OPENCLAW_HANDSHAKE_TIMEOUT_MS`), `nodes list` own 10 s default, and a running watchdog daemon keeps its old `SVC_TABLE` — restart it after editing the table. Detail `wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` §7c.5–7c.9
 
 ## Device state (re-verify before use)
 - F-040 [V] apps: 654 total / 175 third-party / 29 disabled @2026-10-09 14:16Z — `/root/list_apps.sh`
