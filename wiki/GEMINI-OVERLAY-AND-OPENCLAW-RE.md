@@ -886,6 +886,29 @@ supervisor → daemon logged `openclaw gateway DOWN … - restarting` and
 - OpenClaw `2026.11.1` (`4ffdd20`) with the PROOT PATCH in 10 dist files for the
   missing `/proc/self/ns/pid`.
 
+### 7c.10 Phone-app chat — VERIFIED 2026-11-07 (no fix needed)
+
+The `ai.openclaw.app` client chats to this gateway directly. Evidence from the
+gateway log and the agent transcript for the boot at 12:46:
+
+- the app holds **one** WebSocket (`conn=1fe265d9…`) and sends through it:
+  `chat.metadata`, `chat.history`, `chat.send` — all `✓` (2–7 s each);
+- `chat.send` run ids carry the prefix **`android-notification-reply-…`**, i.e.
+  the app also drives turns from a notification's reply action, not only from
+  its own UI;
+- the transcript proves both directions: user *"Open openclaw chat"* (13:02:59)
+  → assistant reply (13:03:23); user *"What's your purpose the ?"* (13:04:12) →
+  assistant reply (13:04:28 — *"My purpose, as C-3PO …"*);
+- **app and terminal share one conversation**: both use session
+  `93fcda25-8310-4fee-ade4-80aa865ae8b0` / `agent:dev:main`, stored in
+  `…/agents/dev/agent/openclaw-agent.sqlite` (`transcript_events`,
+  `event_json` per row). So a `/root/oc-chat` turn continues what the phone
+  started, and vice versa — use `/new` in `oc-chat` to fork a separate key.
+
+Reading the conversation offline (no phone interaction) is a read-only sqlite
+query on `openclaw-agent.sqlite` → `transcript_events` ordered by `created_at`
+(epoch **ms**), with `message_role` = user/assistant/toolResult.
+
 ## 8. Open items (not verified / next probes)
 
 1. **INCONCLUSIVE** — whether `WearProxyListenerService` (OpenClaw) validates the caller
