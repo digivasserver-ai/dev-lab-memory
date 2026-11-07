@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
+Updated: 2026-11-07T19:33:49+00:00 | scan_id=1195
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 185G | 40G | 83% | / |
+| /dev/block/dm-72 | 225G | 157G | 68G | 70% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 185G | 40G | 83% | /sdcard |
+| /storage/emulated/0 | 225G | 157G | 68G | 70% | /sdcard |
 
-## /sdcard/Download (247 entries)
+## /sdcard/Download (194 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1794568005-MediEvil - Resurrection (USA).7z (105163 bytes, 2026-11-06T11:14:18+00:00)
@@ -30,7 +30,6 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - ACFrOgDmkpBvGczgfkTyFsAAZVIKCS2PD90Qjf0nR85anKw1tUB9rT-VfA4YjqS47wPaOzFdfKTvniLF99mvcusIhACLXsjfTs_VsTsjl6lgZlGyXyeXMfP8HOQSH3336zZHJR7gxzBsMId2S9XhBODaVJUvqZ6ZYgDDY1-LXUSSKtak1zzvJ0aYE_GxQys=.pdf (42323 bytes, 2026-10-30T01:15:11+00:00)
 - API Keys - AIHubMix.mht (1402309 bytes, 2026-10-08T12:15:25+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
-- Antigravity IDE.dmg (220730696 bytes, 2026-10-16T08:59:37+00:00)
 - AutoPie-v0.19.2-beta-aarch64.apk (79465257 bytes, 2026-10-02T23:57:35+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
@@ -51,7 +50,6 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - Hollywoodbets.apk (44969720 bytes, 2026-11-01T03:33:20+00:00)
 - ID OF JP_2026730_13139.pdf (321456 bytes, 2026-10-30T07:06:56+00:00)
 - Komi-Store-1.9.4-windows-portable (3452 bytes, 2026-11-05T15:34:37+00:00)
-- Komi-Store-1.9.4-windows-portable.zip (195780071 bytes, 2026-11-05T15:34:24+00:00)
 - Komi-Store-1.9.4.apk (44754752 bytes, 2026-11-05T15:36:10+00:00)
 - Launcher314-backup.json (2767 bytes, 2026-11-05T15:15:48+00:00)
 - Leonardo.Ai App - Generate AI Images, Videos & Designs (1).mht (951246 bytes, 2026-10-29T16:38:24+00:00)
@@ -74,13 +72,11 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - M679_PROOF_OF_SERVICE_NOTICE_OF_BAR_202697_101953_2026.09.07.12.20.pdf (664681 bytes, 2026-10-14T06:42:41+00:00)
 - MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
 - MP_16_9.txt (55526 bytes, 2026-10-10T09:47:05+00:00)
-- Magisk-30.7(30700).apk (11613864 bytes, 2026-10-25T15:50:46+00:00)
 - Magisk-31.1(31100).apk (10679283 bytes, 2026-10-31T09:33:02+00:00)
 - Magisk-v30.7.apk (11613864 bytes, 2026-10-03T01:59:30+00:00)
 - Magisk-v31.0-legacy.apk (11606088 bytes, 2026-10-25T15:51:53+00:00)
 - Michroma (3452 bytes, 2026-10-07T19:00:21+00:00)
 - Michroma.zip (67708 bytes, 2026-10-07T18:44:10+00:00)
-- MinkLauncher-OpenSource-1.apk (15655892 bytes, 2026-10-03T16:51:57+00:00)
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
 - My Billing Account_Reports, 2026-10-01 — 2026-10-31.csv (243 bytes, 2026-10-16T09:27:27+00:00)
 - Notice_of_Intention_to_Defend_Final_202683_16124_2026.08.03.18.13.pdf (286850 bytes, 2026-10-14T06:44:09+00:00)
@@ -88,18 +84,14 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
-- OpenClaw-2026.10.10-amd64.AppImage (188049912 bytes, 2026-11-06T10:09:40+00:00)
-- OpenClaw-2026.10.10.dmg (581304654 bytes, 2026-11-05T15:52:29+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
 - POC_1_-_JP_VAN_DER_SCHYFF_202672_71213_2026.07.02.09.12.pdf (1826692 bytes, 2026-10-14T06:46:01+00:00)
 - POC_2_20260508_Letter_to_Van_der_Schyff_202672_71232_2026.07.02.09.12.pdf (353251 bytes, 2026-10-14T06:45:52+00:00)
 - POC_3__Cover_Email_202672_7132_2026.07.02.09.13.pdf (352719 bytes, 2026-10-14T06:45:46+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-09-30T20:21:12+00:00)
-- POST-TUMBLEWEED.tar (4966307840 bytes, 2026-09-30T20:21:30+00:00)
 - Parts to Purpose NPC - Official Letterhead Collection.pdf (171667 bytes, 2026-11-06T15:40:00+00:00)
 - Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
 - Resources for Dev (3452 bytes, 2026-10-03T17:31:02+00:00)
-- RetroArch.apk (202194571 bytes, 2026-10-26T19:16:35+00:00)
 - Samsung Galaxy S24 Specifications.pdf (114741 bytes, 2026-10-31T20:18:25+00:00)
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
 - ShizuWall-4.6.4.apk (16371238 bytes, 2026-10-03T02:29:50+00:00)
@@ -122,7 +114,6 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - ai-agents-library-ai-skills-index-2026-09.csv (18679 bytes, 2026-10-16T10:45:07+00:00)
 - alsultan_probe.sh (1302 bytes, 2026-10-09T13:22:57+00:00)
 - alt.null.zone.file (522 bytes, 2026-10-03T20:49:34+00:00)
-- android-studio-rabbit1-linux.tar.gz (1570628738 bytes, 2026-10-01T23:37:04+00:00)
 - android-x86_64-build.yml (1344 bytes, 2026-10-07T00:37:10+00:00)
 - app-normal.apk (34993433 bytes, 2026-11-07T17:18:25+00:00)
 - app-release-1.apk (1843241 bytes, 2026-10-26T13:11:04+00:00)
@@ -131,8 +122,6 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - article-codex-task-manager.jpg (1008288 bytes, 2026-10-02T20:51:27+00:00)
 - blockdns (3452 bytes, 2026-10-03T20:40:41+00:00)
 - blockdns.zip (34363 bytes, 2026-10-03T20:39:55+00:00)
-- chromeos_16868.5.0_reven_recovery_dev-channel_RevenMPKeys-v11.bin (3452 bytes, 2026-11-05T17:48:24+00:00)
-- chromeos_16868.5.0_reven_recovery_dev-channel_RevenMPKeys-v11.bin (1) (3452 bytes, 2026-11-05T18:41:12+00:00)
 - chromeos_16868.5.0_reven_recovery_dev-channel_RevenMPKeys-v11.bin.zip (1357486009 bytes, 2026-11-05T16:10:22+00:00)
 - client_secret_19567723801-gffm2t6ao03kcqbrmhpke0k4fctm0cvq.apps.googleusercontent.com.json (412 bytes, 2026-10-16T09:38:52+00:00)
 - client_secret_19567723801-jptgvuc1u2dlrmlvfar15kmjbq9do8f2.apps.googleusercontent.com.json (412 bytes, 2026-10-16T09:53:15+00:00)
@@ -172,7 +161,6 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - images (2).jpeg (31013 bytes, 2026-10-06T22:13:51+00:00)
 - images (3).jpeg (43743 bytes, 2026-10-06T22:14:04+00:00)
 - images.jpeg (32871 bytes, 2026-10-06T22:13:32+00:00)
-- komi-store-1.9.4-1-x86_64.pkg.tar.zst (190682567 bytes, 2026-11-05T15:34:00+00:00)
 - limbo-android-arm-6.0.1-qemu-5.1.0.apk (32874828 bytes, 2026-10-26T20:06:13+00:00)
 - magisk-enable-blurs (3452 bytes, 2026-10-04T22:25:15+00:00)
 - magisk-enable-blurs.zip (15929 bytes, 2026-10-04T22:25:09+00:00)
@@ -208,50 +196,9 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 - sui-riru-v13.5.1-release.zip (1066493 bytes, 2026-10-02T22:58:48+00:00)
 - sui-zygisk-v13.5.1-release (3452 bytes, 2026-10-03T01:28:35+00:00)
 - sui-zygisk-v13.5.1-release.zip (1070639 bytes, 2026-10-03T01:28:25+00:00)
-- terminal-backup-20261024_204926.tar.gz (65621810 bytes, 2026-10-24T20:51:12+00:00)
-- terminal-backup-20261024_213353.tar.gz (66018916 bytes, 2026-10-24T21:36:06+00:00)
-- terminal-backup-20261024_214942.tar.gz (66551109 bytes, 2026-10-24T21:51:45+00:00)
-- terminal-backup-20261024_223342.tar.gz (67029002 bytes, 2026-10-24T22:36:01+00:00)
-- terminal-backup-20261024_233455.tar.gz (67295459 bytes, 2026-10-24T23:37:24+00:00)
-- terminal-backup-20261025_003420.tar.gz (68059377 bytes, 2026-10-25T00:36:08+00:00)
-- terminal-backup-20261025_031301.tar.gz (22282240 bytes, 2026-10-25T03:14:35+00:00)
-- terminal-backup-20261025_095949.tar.gz (69314267 bytes, 2026-10-25T10:01:46+00:00)
-- terminal-backup-20261025_110707.tar.gz (69587927 bytes, 2026-10-25T11:08:48+00:00)
-- terminal-backup-20261025_112201.tar.gz (69692882 bytes, 2026-10-25T11:23:18+00:00)
-- terminal-backup-20261025_113803.tar.gz (69804821 bytes, 2026-10-25T11:39:28+00:00)
-- terminal-backup-20261025_114909.tar.gz (69901734 bytes, 2026-10-25T11:51:52+00:00)
-- terminal-backup-20261025_121605.tar.gz (70010394 bytes, 2026-10-25T12:17:50+00:00)
-- terminal-backup-20261025_122052.tar.gz (70106280 bytes, 2026-10-25T12:22:16+00:00)
-- terminal-backup-20261025_122818.tar.gz (70206054 bytes, 2026-10-25T12:30:12+00:00)
-- terminal-backup-20261025_130306.tar.gz (70311726 bytes, 2026-10-25T13:06:13+00:00)
-- terminal-backup-20261025_133022.tar.gz (70416183 bytes, 2026-10-25T13:33:11+00:00)
-- terminal-backup-20261025_134051.tar.gz (70515288 bytes, 2026-10-25T13:42:52+00:00)
-- terminal-backup-20261025_141631.tar.gz (70618319 bytes, 2026-10-25T14:19:07+00:00)
-- terminal-backup-20261025_142115.tar.gz (70754575 bytes, 2026-10-25T14:24:32+00:00)
-- terminal-backup-20261025_143325.tar.gz (70856533 bytes, 2026-10-25T14:35:32+00:00)
-- terminal-backup-20261025_145415.tar.gz (71027968 bytes, 2026-10-25T14:58:03+00:00)
-- terminal-backup-20261026_152038.tar.gz (72781586 bytes, 2026-10-26T15:23:25+00:00)
-- terminal-backup-20261026_160914.tar.gz (72879603 bytes, 2026-10-26T16:11:55+00:00)
-- terminal-backup-20261026_184450.tar.gz (72989857 bytes, 2026-10-26T18:46:38+00:00)
-- terminal-backup-20261026_185235.tar.gz (73092950 bytes, 2026-10-26T18:54:49+00:00)
-- terminal-backup-20261026_201549.tar.gz (73197015 bytes, 2026-10-26T20:17:23+00:00)
-- terminal-backup-20261026_203701.tar.gz (73290994 bytes, 2026-10-26T20:41:07+00:00)
-- terminal-backup-20261026_205554.tar.gz (73321857 bytes, 2026-10-26T20:59:56+00:00)
-- terminal-backup-20261026_214408.tar.gz (73364187 bytes, 2026-10-26T21:46:45+00:00)
-- terminal-backup-20261027_205618.tar.gz (66846720 bytes, 2026-10-27T20:58:18+00:00)
-- terminal-backup-20261027_205821.tar.gz (74652702 bytes, 2026-10-27T21:00:19+00:00)
-- terminal-backup-20261027_233950.tar.gz (74702866 bytes, 2026-10-27T23:41:40+00:00)
-- terminal-backup-20261029_163324.tar.gz (75366038 bytes, 2026-10-29T16:37:30+00:00)
-- terminal-backup-20261029_175301.tar.gz (75632236 bytes, 2026-10-29T17:55:32+00:00)
-- terminal-backup-20261029_230952.tar.gz (76604317 bytes, 2026-10-29T23:12:58+00:00)
-- terminal-backup-20261030_051609.tar.gz (77625281 bytes, 2026-10-30T05:18:35+00:00)
-- terminal-backup-20261031_063423.tar.gz (79692757 bytes, 2026-10-31T06:36:20+00:00)
-- terminal-backup-20261104_170255.tar.gz (84244455 bytes, 2026-11-04T17:05:40+00:00)
-- terminal-backup-20261104_191536.tar.gz (84647628 bytes, 2026-11-04T19:17:52+00:00)
 - terminal-backup-20261105_174547.tar.gz (87287549 bytes, 2026-11-05T17:49:33+00:00)
 - terminal-backup-20261106_193026.tar.gz (88819090 bytes, 2026-11-06T19:32:44+00:00)
 - terminal-backup-20261106_193810.tar.gz (88878025 bytes, 2026-11-06T19:42:45+00:00)
-- termux-app_v0.118.3+github-debug_universal.apk (117775723 bytes, 2026-09-29T15:59:42+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
 - threads.thor_200.apk (3304701 bytes, 2026-10-03T20:25:48+00:00)
@@ -274,7 +221,7 @@ Updated: 2026-11-07T18:49:40+00:00 | scan_id=1193
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1193_20261107_184940.md
+- latest terminal_md: /root/sessions/terminal_1195_20261107_193349.md
 - subfolder: /root/sessions/
 
 ## Notes
