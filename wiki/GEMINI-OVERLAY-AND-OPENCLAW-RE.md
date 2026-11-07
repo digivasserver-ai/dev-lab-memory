@@ -812,6 +812,80 @@ The real gateway's own `ws` log independently confirms the decompiled model:
   `User-Agent: okhttp/5.5.0`, and the **gateway speaks first** with
   `connect.challenge`.
 
+### 7c.5 Chat turns — VERIFIED 2026-11-07
+
+**Chat works.** A real agent turn completed end-to-end through the gateway:
+`openclaw agent --message "Reply with exactly: LINK OK" --json` →
+`"status": "ok"`, `"summary": "completed"`, `payloads[0].text = "LINK OK"`,
+`executionTrace.winnerProvider = "nvidia-api"`,
+`winnerModel = "nvidia/nemotron-3.5-bolt-e4b"`, `attempts[0].result = "success"`,
+20.5 s. A second turn through the wrapper returned `"TERMINAL CHAT OK"`, and a
+third answered a lab question correctly (*"aarch64 openSUSE Tumbleweed proot
+inside a Samsung SM-S721B … the gateway is local at ws://127.0.0.1:18789"*).
+
+### 7c.6 Three bugs that each looked like "no model" (VERIFIED 2026-11-07)
+
+1. **Double provider prefix.** `models.providers.<id>.models[].id` is the model
+   id sent upstream, while the *reference* is `<providerId>/<modelId>`. NVIDIA's
+   own id already starts with `nvidia/`, so a provider keyed `nvidia` produced
+   `nvidia/nvidia/nemotron-3.5-bolt-e4b` — visible in the gateway's own startup
+   line `[gateway] agent model: nvidia/nvidia/…` — and every call targeted a
+   model that does not exist. Fix: key the provider `nvidia-api` and keep the
+   model id verbatim → `nvidia-api/nvidia/nemotron-3.5-bolt-e4b`.
+2. **Phantom `authInheritance`.** `agents.defaults.authInheritance.agentId` was
+   `"main"` while the only configured agent is `dev`. The gateway logged
+   `user profile resolution failed`, `request handler failed: Error: Gateway
+   requester profile changed`, `chat.metadata … UNAVAILABLE` and finally
+   `Auth profile read requested an uncaptured shared owner` (thrown from
+   `dist/store-*.mjs` when `sharedContext` is null). Removing the stale key fixed
+   the profile resolution; the agent turn then ran.
+3. **A 10 s handshake ceiling.** `dist/call-*.mjs` sets
+   `defaultTimeoutMs = … > 1e4 ? … : 1e4`, i.e. **10 000 ms** unless
+   `OPENCLAW_HANDSHAKE_TIMEOUT_MS` is set. This proot needs 10–22 s per RPC
+   (`config.get` 10 s, `chat.history` 22 s), so every CLI command died with
+   `gateway timeout after 10000ms` **while the gateway was healthy and
+   `nodes list` worked**. `/root/oc` now exports
+   `OPENCLAW_HANDSHAKE_TIMEOUT_MS=180000`.
+
+### 7c.7 What is local and what is not
+
+- **Local:** the gateway (`ws://127.0.0.1:18789`, loopback only), the WebSocket
+  protocol, pairing, session store and chat history
+  (`~/.openclaw/state/openclaw.sqlite`), the agent workspace
+  (`~/.openclaw/workspace-dev/AGENTS.md|USER.md|SOUL.md`), and every tool call.
+- **Remote:** only model inference — provider `nvidia-api` →
+  `https://integrate.api.nvidia.com/v1`, model `nvidia/nemotron-3.5-bolt-e4b`.
+  There is no OpenClaw cloud service in this path; with no network the gateway
+  still answers but the model call fails.
+
+### 7c.8 Operator surface (VERIFIED 2026-11-07)
+
+| command | what it does |
+|---|---|
+| `/root/oc-chat` | interactive chat; `/new` fresh session, `/model` show/set, `/session`, `/status`, `/exit` |
+| `/root/oc-chat "msg"` | one-shot turn (prints only the reply) |
+| `/root/oc <args>` | the OpenClaw CLI with the right `HOME`, token and handshake timeout |
+| `/root/loop_watchdog.sh --status` | 14/14 services, including `openclaw gateway` |
+
+**Supervision trap (VERIFIED, cost ~30 min):** after adding a service to
+`loop_watchdog.sh`, a **running** daemon keeps the old in-memory `SVC_TABLE` — so
+`--status` (a fresh process) reports the new service while the daemon never acts
+on it, and a killed gateway stays dead indefinitely. Restart the daemon after
+editing the table. Verified end-to-end afterwards: kill -9 of gateway and
+supervisor → daemon logged `openclaw gateway DOWN … - restarting` and
+`restarted OK (pid 24604)` within 13 s.
+
+### 7c.9 Dead ends on the model side (VERIFIED 2026-11-07)
+
+- Provider `nvidia-api`, model `nvidia/nemotron-3.5-bolt-e4b`: **works**.
+- Most other NVIDIA catalog models return `404 … Not found for account`;
+  `deepseek-ai/deepseek-v4.1-flash` times out.
+- OpenRouter: key authenticated (424 models) but capped at **$0.00/month** →
+  `403 Key limit exceeded (monthly limit)`, resets 2026-12-01.
+- `OPENCODE_API_KEY` → `403 error code: 1010`.
+- OpenClaw `2026.11.1` (`4ffdd20`) with the PROOT PATCH in 10 dist files for the
+  missing `/proc/self/ns/pid`.
+
 ## 8. Open items (not verified / next probes)
 
 1. **INCONCLUSIVE** — whether `WearProxyListenerService` (OpenClaw) validates the caller
