@@ -907,6 +907,30 @@ gateway log and the agent transcript for the boot at 12:46:
 
 Reading the conversation offline (no phone interaction) is a read-only sqlite
 query on `openclaw-agent.sqlite` → `transcript_events` ordered by `created_at`
+### 7c.11 Speed anatomy (VERIFIED 2026-11-07)
+
+The model itself is fast (~0.8 s), but OpenClaw gateway preparation takes ~11 s.
+
+| Stage | Latency (approx) |
+|---|---|
+| session-resource-loader | 3.0 s |
+| model-dispatch | 2.3 s |
+| bootstrap-context | 1.3 s |
+| agent-session | 1.1 s |
+| system-prompt | 0.6 s |
+| core-plugin-tools | 0.6 s |
+| workspace-sandbox | 0.6 s |
+| Others (tools, history, prompt) | < 0.5 s |
+
+Optimization target: reducing `session-resource-loader` and `model-dispatch` overhead.
+
+### 7c.12 Lab memory wiring (VERIFIED 2026-11-07)
+
+The agent's workspace is wired to the long-term memory repo via a symlink:
+`./lab` $\rightarrow$ `/root/dev-lab-memory`
+
+**The 2026-11-07 Defect:**
+The agent previously reported "10 services" because the `MASTER_MAP.md` and `AGENTS.md` files were hard-coded with stale numbers. This caused the agent to hallucinate/parrot incorrect state. This was fixed by making the service count and names **derived** from the live `loop_watchdog.sh` SVC_TABLE in `master_map.sh`.
 (epoch **ms**), with `message_role` = user/assistant/toolResult.
 
 ## 8. Open items (not verified / next probes)
@@ -974,3 +998,28 @@ query on `openclaw-agent.sqlite` → `transcript_events` ordered by `created_at`
 | `/root/pair_real_gateway.py` | drives the phone app to the live gateway: Manual setup → fill host/port/token → Test connection → print the gateway's diagnostic |
 | `/root/test_real_connection.py` | earlier, simpler "tap Test connection and report" driver |
 | `/tmp/openclaw-gw.log` | the real gateway's live log (ws auth lines, RPC traffic, `node.list`/`device.pair.list` responses) |
+
+### 7c.11 Speed anatomy (VERIFIED 2026-11-07)
+
+The model itself is fast (~0.8 s), but OpenClaw gateway preparation takes ~11 s.
+
+| Stage | Latency (approx) |
+|---|---|
+| session-resource-loader | 3.0 s |
+| model-dispatch | 2.3 s |
+| bootstrap-context | 1.3 s |
+| agent-session | 1.1 s |
+| system-prompt | 0.6 s |
+| core-plugin-tools | 0.6 s |
+| workspace-sandbox | 0.6 s |
+| Others (tools, history, prompt) | < 0.5 s |
+
+Optimization target: reducing `session-resource-loader` and `model-dispatch` overhead.
+
+### 7c.12 Lab memory wiring (VERIFIED 2026-11-07)
+
+The agent's workspace is wired to the long-term memory repo via a symlink:
+`./lab` $\rightarrow$ `/root/dev-lab-memory`
+
+**The 2026-11-07 Defect:**
+The agent previously reported "10 services" because the `MASTER_MAP.md` and `AGENTS.md` files were hard-coded with stale numbers. This caused the agent to hallucinate/parrot incorrect state. This was fixed by making the service count and names **derived** from the live `loop_watchdog.sh` SVC_TABLE in `master_map.sh`.
