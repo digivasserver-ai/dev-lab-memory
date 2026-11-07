@@ -748,6 +748,17 @@ gateway is the heaviest node process in the lab).
    port 18789 while the main process is gone, so the supervisor must check the
    process *and* the port, with a boot grace period (~3 min) before it decides
    a live-but-silent instance is dead.
+4. **A dead instance's lock file outlives a proot restart** (VERIFIED 2026-11-07).
+   The state dir is on disk, so `$HOME/.openclaw/tmp/openclaw-0/*.lock` survives
+   and still names the old pid. Because the PROOT PATCH makes the lock's
+   `processNamespace` **synthetic and therefore stable across restarts**, the new
+   instance accepts that lock as a live owner and logs
+   `waiting for Gateway state ownership held by another OpenClaw process, up to 300 s`
+   — repeating forever, one restart at a time. Observed: two lock files both
+   `{"pid":327,...}`, pid 327 gone, port never opened in 7 min. Fix: remove a
+   lock **only** when its pid is dead or its `comm` does not start with
+   `openclaw` (a live OpenClaw owner must still be respected). This is now
+   `clear_stale_lock()` in `gw_supervise.sh`, run before every start.
 
 Also: **the whole proot restarts** (several times in one session), which wipes
 every detached child — the supervisor, the gateway and all 13 supervised lab
