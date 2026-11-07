@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-07T17:08:05+00:00 | scan_id=1189
+Updated: 2026-11-07T17:42:31+00:00 | scan_id=1190
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 186G | 39G | 83% | / |
+| /dev/block/dm-72 | 225G | 185G | 40G | 83% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-07T17:08:05+00:00 | scan_id=1189
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 186G | 39G | 83% | /sdcard |
+| /storage/emulated/0 | 225G | 185G | 40G | 83% | /sdcard |
 
-## /sdcard/Download (246 entries)
+## /sdcard/Download (247 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1794568005-MediEvil - Resurrection (USA).7z (105163 bytes, 2026-11-06T11:14:18+00:00)
@@ -124,6 +124,7 @@ Updated: 2026-11-07T17:08:05+00:00 | scan_id=1189
 - alt.null.zone.file (522 bytes, 2026-10-03T20:49:34+00:00)
 - android-studio-rabbit1-linux.tar.gz (1570628738 bytes, 2026-10-01T23:37:04+00:00)
 - android-x86_64-build.yml (1344 bytes, 2026-10-07T00:37:10+00:00)
+- app-normal.apk (34993433 bytes, 2026-11-07T17:18:25+00:00)
 - app-release-1.apk (1843241 bytes, 2026-10-26T13:11:04+00:00)
 - app-release.apk (3332301 bytes, 2026-10-24T14:18:50+00:00)
 - app_google_release_a75779359e.apk (7107438 bytes, 2026-11-01T17:28:44+00:00)
@@ -273,7 +274,7 @@ Updated: 2026-11-07T17:08:05+00:00 | scan_id=1189
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1189_20261107_170805.md
+- latest terminal_md: /root/sessions/terminal_1190_20261107_174231.md
 - subfolder: /root/sessions/
 
 ## Notes
