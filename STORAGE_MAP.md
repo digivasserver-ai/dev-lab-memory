@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-08T04:31:16+00:00 | scan_id=1209
+Updated: 2026-11-08T05:10:24+00:00 | scan_id=1211
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 156G | 69G | 70% | / |
+| /dev/block/dm-72 | 225G | 158G | 67G | 71% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,13 +14,11 @@ Updated: 2026-11-08T04:31:16+00:00 | scan_id=1209
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 156G | 69G | 70% | /sdcard |
+| /storage/emulated/0 | 225G | 158G | 67G | 71% | /sdcard |
 
-## /sdcard/Download (197 entries)
+## /sdcard/Download (196 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
-- .pending-1794715268-Dragon Ball Z - Shin Budokai 2 (Europe).cso (198440882 bytes, 2026-11-08T04:03:22+00:00)
-- .pending-1794715754-star-wars-kotor-mod-1.0.43_an1.com.apk (1107214030 bytes, 2026-11-08T04:31:16+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - 008cfccb28423c7cb0ad812deb98e3dc.jpg (72808 bytes, 2026-10-26T15:11:30+00:00)
 - 276dafbab66c6fb873777739812d803e_720w.mp4 (2355356 bytes, 2026-10-26T15:15:59+00:00)
@@ -194,6 +192,7 @@ Updated: 2026-11-08T04:31:16+00:00 | scan_id=1209
 - sprite_coder (1) (3452 bytes, 2026-10-07T18:32:41+00:00)
 - sprite_coder (2) (3452 bytes, 2026-10-07T18:32:43+00:00)
 - sprite_coder.zip (71330 bytes, 2026-10-07T18:31:42+00:00)
+- star-wars-kotor-mod-1.0.43_an1.com.apk (2609795551 bytes, 2026-11-08T04:52:18+00:00)
 - sui-riru-v13.5.1-release (3452 bytes, 2026-10-02T22:59:07+00:00)
 - sui-riru-v13.5.1-release.zip (1066493 bytes, 2026-10-02T22:58:48+00:00)
 - sui-zygisk-v13.5.1-release (3452 bytes, 2026-10-03T01:28:35+00:00)
@@ -224,7 +223,7 @@ Updated: 2026-11-08T04:31:16+00:00 | scan_id=1209
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1209_20261108_043116.md
+- latest terminal_md: /root/sessions/terminal_1211_20261108_051024.md
 - subfolder: /root/sessions/
 
 ## Notes
