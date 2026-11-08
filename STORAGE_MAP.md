@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-08T01:30:19+00:00 | scan_id=1200
+Updated: 2026-11-08T02:05:44+00:00 | scan_id=1202
 
 ## Disks
 
@@ -16,11 +16,9 @@ Updated: 2026-11-08T01:30:19+00:00 | scan_id=1200
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 158G | 67G | 71% | /sdcard |
 
-## /sdcard/Download (196 entries)
+## /sdcard/Download (194 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
-- .pending-1794696670-FIFA Soccer 11.zip.7z (10719232 bytes, 2026-11-08T01:28:55+00:00)
-- .pending-1794696780-Sims 2, The - Dr. Dominic no Inbou (Japan).zip (290816 bytes, 2026-11-08T01:29:06+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - 008cfccb28423c7cb0ad812deb98e3dc.jpg (72808 bytes, 2026-10-26T15:11:30+00:00)
 - 276dafbab66c6fb873777739812d803e_720w.mp4 (2355356 bytes, 2026-10-26T15:15:59+00:00)
@@ -223,7 +221,7 @@ Updated: 2026-11-08T01:30:19+00:00 | scan_id=1200
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1200_20261108_013019.md
+- latest terminal_md: /root/sessions/terminal_1202_20261108_020544.md
 - subfolder: /root/sessions/
 
 ## Notes
