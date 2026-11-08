@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-08T02:38:19+00:00 | scan_id=1203
+Updated: 2026-11-08T03:14:08+00:00 | scan_id=1204
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 158G | 67G | 71% | / |
+| /dev/block/dm-72 | 225G | 154G | 72G | 69% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-08T02:38:19+00:00 | scan_id=1203
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 158G | 67G | 71% | /sdcard |
+| /storage/emulated/0 | 225G | 154G | 72G | 69% | /sdcard |
 
-## /sdcard/Download (194 entries)
+## /sdcard/Download (195 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -71,7 +71,7 @@ Updated: 2026-11-08T02:38:19+00:00 | scan_id=1203
 - M679_PROOF_OF_SERVICE_NOTICE_OF_BAR_202697_101953_2026.09.07.12.20.pdf (664681 bytes, 2026-10-14T06:42:41+00:00)
 - MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
 - MP_16_9.txt (55526 bytes, 2026-10-10T09:47:05+00:00)
-- Magisk-31.1(31100).apk (10679283 bytes, 2026-10-31T09:33:02+00:00)
+- Magisk-31.1(31100).apk (10679283 bytes, 2026-11-08T03:03:07+00:00)
 - Magisk-v30.7.apk (11613864 bytes, 2026-10-03T01:59:30+00:00)
 - Magisk-v31.0-legacy.apk (11606088 bytes, 2026-10-25T15:51:53+00:00)
 - Michroma (3452 bytes, 2026-10-07T19:00:21+00:00)
@@ -100,6 +100,7 @@ Updated: 2026-11-08T02:38:19+00:00 | scan_id=1203
 - Termux_GUI logcat (3).txt (47815 bytes, 2026-10-07T06:55:15+00:00)
 - Termux_GUI logcat (4).txt (208589 bytes, 2026-10-27T21:11:02+00:00)
 - Termux_GUI logcat.txt (23054 bytes, 2026-10-02T22:56:02+00:00)
+- Thor (3452 bytes, 2026-11-08T03:06:38+00:00)
 - Tumbleweed Dev Lab Data (3452 bytes, 2026-09-30T20:22:31+00:00)
 - Unexpected-Keyboard-release.apk (1104032 bytes, 2026-10-02T23:29:08+00:00)
 - Untitled document.pdf (31014 bytes, 2026-10-02T00:24:57+00:00)
@@ -221,7 +222,7 @@ Updated: 2026-11-08T02:38:19+00:00 | scan_id=1203
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1203_20261108_023819.md
+- latest terminal_md: /root/sessions/terminal_1204_20261108_031408.md
 - subfolder: /root/sessions/
 
 ## Notes
