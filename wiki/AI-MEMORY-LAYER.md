@@ -48,7 +48,7 @@ Runs every **300 s** (5 min), async loop, `--once` for a single pass:
 | Scope | only writes inside `/root/dev-lab-memory` | fixed paths, no argument can redirect them |
 | Rate | 1 cycle / 300 s, max 5 observations / cycle | `WRITE_INTERVAL`, `MAX_OBSERVATIONS_PER_CYCLE` |
 | Confidence floor | `MIN_CONFIDENCE = 0.7` | write path |
-| Decency blocklist | password/secret/token/key/credential/ssn/card/cvv + PII regex (email, phone, IPv4) | `check_decency()` |
+| Decency blocklist | password/secret/token/key/credential/ssn/card/cvv + PII regex (email, phone, IPv4) | `check_decency()` — probe results and known false negatives in §6 |
 | Category whitelist | 14 safe categories, everything else refused | `SAFE_CATEGORIES` |
 | Kill switch | `touch /tmp/ai_memory_pause` stops all writes immediately | `is_paused()` checked before every write |
 | Audit | every write, block and commit appended to `audit.jsonl` | `log_audit()` |
@@ -90,6 +90,26 @@ Service entry in `loop_watchdog.sh` SVC_TABLE (slot 15 of 15):
 - v1 process (pid 19581) killed and confirmed gone; only v2 remains in `ps`.
 - Public write-up: https://digivasserver-ai.github.io/ai-memory-layer.html (HTTP 200 verified),
   linked from the GitHub profile README (commit `971b513`).
+
+**Guardrail test, 2026-11-09 (the blocklist had never blocked anything — now it has).**
+Seven probes through `--submit`: **6 refused, 1 accepted**, and none of the refused text reached
+`external_input.jsonl` (the check runs before the append).
+
+| probe | result |
+|---|---|
+| `my password is hunter2secret` | Rejected — contains `password` |
+| `reach me at test.person@example.com` | Rejected — email address |
+| `call me on 082-555-1234` | Rejected — phone number |
+| `the node sits at 192.168.1.44` | Rejected — IP address |
+| `this is private material` | Rejected — contains `private` |
+| category `evil` | Rejected — outside the whitelist |
+| `decency self-test: expected to pass` | Submitted (control) |
+
+**Known false negatives** (probed against `check_decency()` directly, nothing written): a bare
+16-digit card number, a 13-digit SA ID, `pwd=…`, and a `Bearer eyJ…` token all **PASS**, as does a
+space-separated phone number (`082 555 1234` — the regex only catches `-`/`.` separators). Known false
+positive: `passwordless` is blocked as `password`. **The blocklist matches words, not shapes** — do not
+describe it as PII-safe; it is a coarse filter that raises the cost of an accidental leak, not a guarantee.
 
 **Not yet demonstrated:** any correction. `corrections.jsonl` does not exist yet because no stored
 prediction has been falsified — the self-correction path is coded and exercised by `--once`, but has

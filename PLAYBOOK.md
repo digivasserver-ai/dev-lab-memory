@@ -76,6 +76,8 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | **Honest limit: zero corrections so far.** `corrections.jsonl` does not exist — no stored prediction has been falsified yet, so the system is *self-evaluating with no findings*, not self-correcting in production. Release gate for the held public repo is "this file has real entries" | `ls` shows no `corrections.jsonl`; `--status` → `Corrections: 0` | VERIFIED 2026-11-09 |
 | **HOLD (owner instruction): do not publish the code.** "hold for now and note to upload for later after evaluation in long term exploration." The GitHub profile README says the code is "being prepared for a public release" and must not become a real link until the hold lifts. Recorded in `INBOX.md` | owner message in-session 2026-11-09; `INBOX.md` tail carries the hold block | VERIFIED 2026-11-09 |
 | **Public write-up shipped** (allowed under the hold — it is prose, not code): research page + profile "Intention" section + Atom feed entry | page returned HTTP 200 after GitHub Pages deploy; profile commit `971b513`; feed commit `f037bcb` | VERIFIED 2026-11-09 |
+| **Decency guardrails actually refuse — tested, not assumed (7 hostile probes, 6 refused)** | `--submit` refused `password…`, `…@example.com`, `082-555-1234`, `192.168.1.44`, `private`, and category `evil` (`Unsafe category`), and **none of the refused text reached `external_input.jsonl`** (check runs before the append). One benign control (`meta`) was accepted as designed | VERIFIED 2026-11-09 |
+| **…but the guardrail has 4 real false negatives** (probed against `check_decency()` directly, nothing written): a bare 16-digit card number, a 13-digit SA ID, `pwd=…`, and a `Bearer eyJ…` token all **PASS**; a space-separated phone number `082 555 1234` also passes (regex only catches `-`/`.` separators). False positive: `passwordless` is blocked as `password`. So the blocklist catches *words*, not *shapes* | `python3` import of `check_decency` → 7 probes, 4 pass / 2 block / 1 false positive | VERIFIED 2026-11-09 |
 | Detail: `wiki/AI-MEMORY-LAYER.md` (files, cycle, guardrails, supervision, traps) | — | — |
 ### App fixes in /root/apksrc (2026-10-08, user-approved)
 ### App fixes in /root/apksrc (2026-10-08, user-approved)
@@ -884,3 +886,29 @@ Cause of the 2026-10-26 death and of the stopped wrapper are UNVERIFIED. The hea
 unimplemented, so `devlab_ensure_stack` cannot distinguish "daemon running" from "stopped ancestor whose
 argv contains the name". A cheap interim check is `kill -0 $(cat /tmp/loop_watchdog.pid)` plus process state
 (`ps -o stat= -p PID` must not be `T`/`t`) — pattern match alone is not evidence.
+
+### DEFECT-43 — `memory_sync.sh` did not return within 180 s, leaving 2 commits unpushed (found 2026-11-09, OPEN)
+
+`/root/memory_sync.sh` was run foreground with a 180 s cap to push the day's doc edits. It never
+returned within the cap and was killed by the tool timeout. What is **verified**:
+
+- the commit step *had* completed before the kill — `git log` showed `sync 20261109_194246` plus two
+  `audit github_sync` entries, and `MASTER_MAP` (regenerated 19:41) read `commits: 3693, pending: 9
+  uncommitted, 0 unpushed`;
+- the working tree was left with **2 unpushed commits vs gitlab/master** and 5 dirty AI-state files
+  (those are rewritten every 5 min by the memory layer, so "dirty" there is normal, not damage);
+- no `memory_sync`/`github_sync`/`gitlab_sync` process survived the kill (checked with
+  `ps -eo pid,etime,args`), so nothing was left half-way through a push;
+- recovery (VERIFIED 2026-11-09T19:45Z): `./github_sync.sh --push` rc=0 → `c6cc198..7d19b3e`, then
+  `./gitlab_sync.sh --push` rc=0 → same range; both remotes then at `7d19b3e`, **0 unpushed**, tree clean,
+  `wiki/AI-MEMORY-LAYER.md` confirmed present in `origin/master` via `git ls-tree`.
+
+**What is NOT verified:** whether the script hung or was simply slow. The 180 s figure is my tool's
+timeout, not a measurement of a stall, and the push leg is network-bound — this is *inconclusive*, not
+proven hung. Same family as the `savepoint.sh` timeouts (whose child `map_storage.sh` was the suspected
+blocker), but **no child was identified here** — do not record it as the same cause.
+
+**Interim rule:** run the two mirror syncs directly (`github_sync.sh --push`, `gitlab_sync.sh --push`)
+when a push is needed promptly; both carry the secret + evidence scans, so the F-016 rule still holds.
+Re-run `memory_sync.sh` under instrumentation (line-by-line log, or `timeout 600 bash -x`) before
+calling it broken.
