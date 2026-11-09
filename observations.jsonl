@@ -31,3 +31,18 @@
 {"ts": "2026-11-09T12:14:06Z", "category": "mcp", "content": "MCP servers detected: 4 processes", "confidence": 0.9, "type": "status"}
 {"ts": "2026-11-09T12:14:06Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
 {"ts": "2026-11-09T12:14:06Z", "category": "meta", "content": "Observation confidence stable: 0.94", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T12:19:11Z", "category": "resource", "content": "Memory availability low: 18.4%", "confidence": 0.85, "type": "warning"}
+{"ts": "2026-11-09T12:19:11Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status"}
+{"ts": "2026-11-09T12:19:11Z", "category": "mcp", "content": "MCP servers detected: 4 processes", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T12:19:11Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
+{"ts": "2026-11-09T12:19:11Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T12:24:17Z", "category": "resource", "content": "Memory availability low: 19.8%", "confidence": 0.85, "type": "warning"}
+{"ts": "2026-11-09T12:24:17Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status"}
+{"ts": "2026-11-09T12:24:17Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
+{"ts": "2026-11-09T12:24:17Z", "category": "mcp", "content": "MCP servers detected: 3 processes", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T12:24:17Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
+{"ts": "2026-11-09T12:29:24Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status"}
+{"ts": "2026-11-09T12:29:24Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
+{"ts": "2026-11-09T12:29:24Z", "category": "mcp", "content": "MCP servers detected: 7 processes", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T12:29:24Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
+{"ts": "2026-11-09T12:29:24Z", "category": "meta", "content": "Observation confidence stable: 0.94", "confidence": 0.9, "type": "status"}
