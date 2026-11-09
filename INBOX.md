@@ -8056,3 +8056,27 @@ two sessions editing `PLAYBOOK.md` at once.
   command line and SIGTERM the shell (DEFECT-13, hit twice tonight).
 - Do not read a null/empty result as a match: `glab api ... --jq` returns an empty body plus `ERROR` on
   success-adjacent calls; pipe through `head -c` before concluding drift.
+
+---
+
+## 2026-11-09 — HOLD: publish later, after long-term evaluation (owner instruction)
+
+**Status: HELD, not forgotten.** Owner said: *"hold for now and note to upload for later after evaluation in long term exploration."*
+
+What is held back:
+- `ai_memory_layer_v2.py` — **not** pushed to a public repo yet. The GitHub profile README
+  currently says the code "lives in my lab and is being prepared for a public release";
+  when this is released, that sentence becomes a real repo link.
+- The v2 state/reasoning/goal files (`ai_state_v2.json`, `ai_reasoning.jsonl`, `ai_goals.json`,
+  `observations.jsonl`) stay private until the same evaluation passes.
+
+Already public (no action needed): the research write-up
+https://digivasserver-ai.github.io/ai-memory-layer.html + profile README intention section
+(commit 971b513 on digivasserver-ai) + Atom feed entry (f037bcb).
+
+**Evaluation bar before upload** (long-term exploration): let v2 run long enough to produce real
+corrections (corrections.jsonl was still empty at hold time) and confirm the decency guardrails
+blocked nothing that should have passed, then release the script as its own MIT repo.
+
+Also done at this time: **v1 `ai_memory_layer.py` killed** (old pid 19581) — only v2 runs now,
+supervised as watchdog service "ai memory layer v2" (pid 21368). Do not restart v1.
