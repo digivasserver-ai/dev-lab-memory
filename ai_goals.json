@@ -5,21 +5,21 @@
       "description": "Maintain system awareness \u2014 know what's running and what's not",
       "priority": 1,
       "status": "active",
-      "progress": 0.0
+      "progress": 0.01
     },
     {
       "id": "g2",
       "description": "Detect and report anomalies before they become failures",
       "priority": 2,
       "status": "active",
-      "progress": 0.906
+      "progress": 0.928
     },
     {
       "id": "g3",
       "description": "Build accurate model of system state over time",
       "priority": 3,
       "status": "active",
-      "progress": 0.0
+      "progress": 0.945
     },
     {
       "id": "g4",

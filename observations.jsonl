@@ -451,3 +451,14 @@
 {"ts": "2026-11-09T19:17:11Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
 {"ts": "2026-11-09T19:17:11Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
 {"ts": "2026-11-09T19:17:11Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T19:17:35Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status"}
+{"ts": "2026-11-09T19:17:35Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
+{"ts": "2026-11-09T19:17:35Z", "category": "mcp", "content": "MCP servers detected: 6 processes", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T19:17:35Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
+{"ts": "2026-11-09T19:17:35Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T19:18:29Z", "category": "observation", "content": "[user] System is stable and self-maintaining", "confidence": 0.8, "type": "external", "version": "2.0"}
+{"ts": "2026-11-09T19:18:30Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T19:18:30Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
+{"ts": "2026-11-09T19:18:30Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T19:18:30Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-09T19:18:30Z", "category": "meta", "content": "Observation confidence stable: 0.91", "confidence": 0.9, "type": "status", "version": "2.0"}
