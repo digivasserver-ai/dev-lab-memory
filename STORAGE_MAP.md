@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-09T19:40:46+00:00 | scan_id=1285
+Updated: 2026-11-09T19:53:11+00:00 | scan_id=1287
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-09T19:40:46+00:00 | scan_id=1285
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 169G | 56G | 76% | /sdcard |
 
-## /sdcard/Download (190 entries)
+## /sdcard/Download (191 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -87,6 +87,7 @@ Updated: 2026-11-09T19:40:46+00:00 | scan_id=1285
 - POC_3__Cover_Email_202672_7132_2026.07.02.09.13.pdf (352719 bytes, 2026-10-14T06:45:46+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-11-08T05:16:09+00:00)
 - Parts to Purpose NPC - Official Letterhead Collection.pdf (171667 bytes, 2026-11-06T15:40:00+00:00)
+- Qoder-linux-amd64.deb (293181628 bytes, 2026-11-09T19:44:19+00:00)
 - Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
 - Resources for Dev (3452 bytes, 2026-10-03T17:31:02+00:00)
 - Samsung Galaxy S24 Specifications.pdf (114741 bytes, 2026-10-31T20:18:25+00:00)
@@ -211,13 +212,14 @@ Updated: 2026-11-09T19:40:46+00:00 | scan_id=1285
 
 ## .deb highlight
 
+- /sdcard/Download/Qoder-linux-amd64.deb (293181628 bytes, 2026-11-09T19:44:19+00:00)
 - /sdcard/Download/nautilus_nutstore_amd64-1.deb (63728 bytes, 2026-09-30T18:08:33+00:00)
 - /sdcard/Download/nautilus_nutstore_amd64-2.deb (63728 bytes, 2026-09-30T18:36:11+00:00)
 - /sdcard/Download/nautilus_nutstore_amd64.deb (64386 bytes, 2026-09-30T15:53:15+00:00)
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1285_20261109_194046.md
+- latest terminal_md: /root/sessions/terminal_1287_20261109_195311.md
 - subfolder: /root/sessions/
 
 ## Notes
