@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-09T18:04:52+00:00 | scan_id=1271
+Updated: 2026-11-09T18:10:31+00:00 | scan_id=1272
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 169G | 57G | 75% | / |
+| /dev/block/dm-72 | 225G | 169G | 56G | 76% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-11-09T18:04:52+00:00 | scan_id=1271
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 169G | 57G | 75% | /sdcard |
+| /storage/emulated/0 | 225G | 169G | 56G | 76% | /sdcard |
 
 ## /sdcard/Download (190 entries)
 
@@ -217,7 +217,7 @@ Updated: 2026-11-09T18:04:52+00:00 | scan_id=1271
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1271_20261109_180452.md
+- latest terminal_md: /root/sessions/terminal_1272_20261109_181031.md
 - subfolder: /root/sessions/
 
 ## Notes
