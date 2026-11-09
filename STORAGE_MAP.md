@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-09T21:47:41+00:00 | scan_id=1301
+Updated: 2026-11-09T21:59:47+00:00 | scan_id=1303
 
 ## Disks
 
@@ -77,7 +77,7 @@ Updated: 2026-11-09T21:47:41+00:00 | scan_id=1301
 - MinkLauncher-OpenSource.apk (15655892 bytes, 2026-10-03T16:51:40+00:00)
 - My Billing Account_Reports, 2026-10-01 — 2026-10-31.csv (243 bytes, 2026-10-16T09:27:27+00:00)
 - Notice_of_Intention_to_Defend_Final_202683_16124_2026.08.03.18.13.pdf (286850 bytes, 2026-10-14T06:44:09+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (22843 bytes, 2026-11-07T22:21:38+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (22994 bytes, 2026-11-09T21:47:43+00:00)
 - OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - Octopus+-+Gamepad,+Keymapper_7.2.8_APKPure.apk (15593250 bytes, 2026-10-10T09:02:47+00:00)
@@ -220,7 +220,7 @@ Updated: 2026-11-09T21:47:41+00:00 | scan_id=1301
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1301_20261109_214741.md
+- latest terminal_md: /root/sessions/terminal_1303_20261109_215947.md
 - subfolder: /root/sessions/
 
 ## Notes
