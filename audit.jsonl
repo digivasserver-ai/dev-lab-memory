@@ -885,3 +885,9 @@
 {"ts": "2026-11-09T19:58:55Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
 {"ts": "2026-11-09T19:58:55Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Self-monitoring active: 9 cycles completed, 499 observations accumulated", "result": "ok"}
 {"ts":"2026-11-09T20:02:32Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts": "2026-11-09T20:03:56Z", "agent": "ai-memory-layer-v2", "action": "external_input", "detail": "decency self-test: expected to pass", "result": "ok"}
+{"ts": "2026-11-09T20:03:57Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-09T20:03:57Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-09T20:03:57Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-09T20:03:57Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.91", "result": "ok"}
+{"ts": "2026-11-09T20:03:57Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Self-monitoring active: 10 cycles completed, 505 observations accumulated", "result": "ok"}

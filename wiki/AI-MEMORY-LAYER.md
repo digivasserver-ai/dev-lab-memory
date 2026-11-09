@@ -111,6 +111,16 @@ space-separated phone number (`082 555 1234` — the regex only catches `-`/`.` 
 positive: `passwordless` is blocked as `password`. **The blocklist matches words, not shapes** — do not
 describe it as PII-safe; it is a coarse filter that raises the cost of an accidental leak, not a guarantee.
 
+**Metric caveat:** `ai_state_v2.json`'s `decency_checks_failed` only counts rejections that happen
+*inside* a write cycle. `--submit` rejections are made in a static method with no access to that counter,
+so the 6 refusals above leave it at `0 failed` — a reader of `--status` alone would wrongly conclude
+nothing was ever refused.
+
+**End-to-end proof of the ingest path (2026-11-09):** the accepted control was written to
+`external_input.jsonl` at 19:59:13 `processed: false`, picked up on cycle 11 at 20:03:56, and appeared in
+`observations.jsonl` as `[user] decency self-test: expected to pass` (type `external`, source-attributed);
+`--status` then read `External inputs processed: 2`.
+
 **Not yet demonstrated:** any correction. `corrections.jsonl` does not exist yet because no stored
 prediction has been falsified — the self-correction path is coded and exercised by `--once`, but has
 produced **zero real corrections**. Do not describe the system as "self-correcting in production"
