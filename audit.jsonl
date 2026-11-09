@@ -931,3 +931,14 @@
 {"ts": "2026-11-09T20:32:32Z", "agent": "ai-memory-layer-v2", "action": "submit_blocked", "detail": "info Blocked: inline credential (pwd/pw/passwd assignment) #8c9196cd4da8", "result": "blocked"}
 {"ts": "2026-11-09T20:32:32Z", "agent": "ai-memory-layer-v2", "action": "submit_blocked", "detail": "info Blocked: bearer token #0bb8e4aa5c19", "result": "blocked"}
 {"ts":"2026-11-09T20:33:10Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts": "2026-11-09T20:47:24Z", "agent": "ai-memory-layer-v2", "action": "start", "detail": "AI memory layer v2 started", "result": "ok"}
+{"ts": "2026-11-09T20:47:26Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-09T20:47:26Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-11-09T20:47:26Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-09T20:47:26Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-09T20:47:26Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-11-09T20:52:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-09T20:52:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-11-09T20:52:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-09T20:52:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-09T20:52:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
