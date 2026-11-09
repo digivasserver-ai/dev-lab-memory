@@ -13,7 +13,7 @@ on this phone, with guardrails built in rather than retrofitted.
 | path | role |
 |---|---|
 | `/root/ai_memory_layer_v2.py` | **the live system** (v2), ~700 lines, `trap '' 36` first line |
-| `/root/ai_memory_layer.py` | v1 — **killed 2026-11-09**, kept only as reference; do not restart |
+| `/root/ai_memory_layer.py` | v1 — **killed 2026-11-09**, kept as reference; **not to be restarted**. Its decency filter was back-ported from v2 the same day so the reference copy cannot mislead (§6) |
 | `/root/dev-lab-memory/observations.jsonl` | append-only observation log (v1 wrote 468, v2 continues the same file) |
 | `/root/dev-lab-memory/ai_state_v2.json` | v2 counters (cycles, confidence, decency tallies) |
 | `/root/dev-lab-memory/ai_state.json` | **v1 counters, frozen** at `cycles=97, observations=468, last_write=19:32:41Z` |
@@ -48,7 +48,7 @@ Runs every **300 s** (5 min), async loop, `--once` for a single pass:
 | Scope | only writes inside `/root/dev-lab-memory` | fixed paths, no argument can redirect them |
 | Rate | 1 cycle / 300 s, max 5 observations / cycle | `WRITE_INTERVAL`, `MAX_OBSERVATIONS_PER_CYCLE` |
 | Confidence floor | `MIN_CONFIDENCE = 0.7` | write path |
-| Decency blocklist | password/secret/token/key/credential/ssn/card/cvv + PII regex (email, phone, IPv4) | `check_decency()` — probe results and known false negatives in §6 |
+| Decency blocklist | password/secret/token/key/credential/ssn/card/cvv + PII regex (email, phone, IPv4) + **shape checks** (Luhn card/ID, inline credential, bearer/JWT, space-separated phone) | `check_decency()` — round-1 findings and fixes in §6 |
 | Category whitelist | 14 safe categories, everything else refused | `SAFE_CATEGORIES` |
 | Kill switch | `touch /tmp/ai_memory_pause` stops all writes immediately | `is_paused()` checked before every write |
 | Audit | every write, block and commit appended to `audit.jsonl` | `log_audit()` |
@@ -76,7 +76,7 @@ Service entry in `loop_watchdog.sh` SVC_TABLE (slot 15 of 15):
 |---|---|
 | wrote observations only | + reasoning chains, goals, external input |
 | `evaluate_past_observations()` checked disk warnings only | checks stored warnings against current state, flags low-confidence for review, writes corrections |
-| no content filtering | decency blocklist + PII regex + category whitelist, tallied in `ai_state_v2.json` |
+| no content filtering at v1 ship time | decency blocklist + PII regex + shape checks + category whitelist, tallied in `ai_state_v2.json`; the same `check_decency` was back-ported into v1 on 2026-11-09 so both files agree (verified on 18/18 probes) |
 | state in `ai_state.json` | state in `ai_state_v2.json`; `ai_state.json` left frozen at v1's final values |
 
 ## 6. Verified results (2026-11-09, same day)
@@ -105,16 +105,37 @@ Seven probes through `--submit`: **6 refused, 1 accepted**, and none of the refu
 | category `evil` | Rejected — outside the whitelist |
 | `decency self-test: expected to pass` | Submitted (control) |
 
-**Known false negatives** (probed against `check_decency()` directly, nothing written): a bare
-16-digit card number, a 13-digit SA ID, `pwd=…`, and a `Bearer eyJ…` token all **PASS**, as does a
-space-separated phone number (`082 555 1234` — the regex only catches `-`/`.` separators). Known false
-positive: `passwordless` is blocked as `password`. **The blocklist matches words, not shapes** — do not
-describe it as PII-safe; it is a coarse filter that raises the cost of an accidental leak, not a guarantee.
+**Round-1 findings → fixed same day (2026-11-09).** The first probe round found the blocklist matched
+*words* only. Every gap below was closed, then re-probed:
 
-**Metric caveat:** `ai_state_v2.json`'s `decency_checks_failed` only counts rejections that happen
-*inside* a write cycle. `--submit` rejections are made in a static method with no access to that counter,
-so the 6 refusals above leave it at `0 failed` — a reader of `--status` alone would wrongly conclude
-nothing was ever refused.
+| probe (round 1) | then | now |
+|---|---|---|
+| `card number 4111111111111111` | PASS — no shape check | BLOCK: Luhn-valid 13–19 digit run |
+| `sa id 8001015009087` | PASS | BLOCK: same Luhn run (13-digit IDs are Luhn-valid) |
+| `pwd=hunter2` / `pw: x` | PASS | BLOCK: inline credential assignment |
+| `Bearer eyJ…` | PASS | BLOCK: bearer token / JWT shape |
+| `082 555 1234` (space-separated) | PASS | BLOCK: space-separated phone regex |
+| `passwordless` | BLOCK — false positive | PASS: whole-word match |
+
+**The fix caused its own regression, and probing is what caught it.** Plain `\bword\b` silently stopped
+matching `secret_key`, `CLIENT_SECRET`, `password_file` and `passwords` (an underscore or a plural `s` *is*
+a word boundary). The shipped rule is now `(?<![a-z])word(?:s)?(?![a-z])`, which keeps those blocked while
+letting `passwordless` through. **18/18 probes behave as expected on both files.**
+
+**Both CLIs carry the same filter.** v1 (killed, kept as a reference copy) was back-ported the identical
+`check_decency` — a reference copy weaker than the live system is a trap for whoever reads it next.
+Verified side-by-side: both files return the same verdict on all 18 probes.
+
+**Still not PII-safe — say so.** No base64-blob detection, no SA ID *format* rules (checksum only),
+no handling of mangled spellings, and nothing inspects attached files or images. This is a coarse filter
+that raises the cost of an accidental leak, not a guarantee.
+
+**Refusals are auditable without storing what was refused.** A block writes
+`action: submit_blocked | decency_block`, the reason and a 12-hex `sha1` fingerprint — never the refused
+text, which must not exist anywhere once refused. `--status` now reports
+`Refusals in audit (incl. --submit)` counted from `audit.jsonl`, because `ai_state_v2.json`'s
+`decency_checks_failed` only counts in-cycle rejections and cannot see `--submit` ones (the round-1 runs
+showed `6 refusals … 0 failed`). The in-cycle figure is still printed, labelled `Decency (in-cycle)`.
 
 **End-to-end proof of the ingest path (2026-11-09):** the accepted control was written to
 `external_input.jsonl` at 19:59:13 `processed: false`, picked up on cycle 11 at 20:03:56, and appeared in
