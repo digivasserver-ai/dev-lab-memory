@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-09T21:40:36+00:00 | scan_id=1300
+Updated: 2026-11-09T21:47:41+00:00 | scan_id=1301
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-09T21:40:36+00:00 | scan_id=1300
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 170G | 55G | 76% | /sdcard |
 
-## /sdcard/Download (191 entries)
+## /sdcard/Download (192 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -196,6 +196,7 @@ Updated: 2026-11-09T21:40:36+00:00 | scan_id=1300
 - terminal-backup-20261106_193810.tar.gz (88878025 bytes, 2026-11-06T19:42:45+00:00)
 - terminal-backup-20261107_221816.tar.gz (92730280 bytes, 2026-11-07T22:21:17+00:00)
 - terminal-backup-20261109_102448.tar.gz (94550215 bytes, 2026-11-09T10:29:33+00:00)
+- terminal-backup-20261109_214036.tar.gz (100661694 bytes, 2026-11-09T21:45:48+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
 - threads.thor_200.apk (3304701 bytes, 2026-10-03T20:25:48+00:00)
@@ -219,7 +220,7 @@ Updated: 2026-11-09T21:40:36+00:00 | scan_id=1300
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1300_20261109_214036.md
+- latest terminal_md: /root/sessions/terminal_1301_20261109_214741.md
 - subfolder: /root/sessions/
 
 ## Notes
