@@ -1,1 +1,6 @@
 {"ts": "2026-11-09T11:45:03Z", "category": "service", "content": "Watchdog not running \u2014 supervised services may be down", "confidence": 0.95, "type": "critical"}
+{"ts": "2026-11-09T11:46:18Z", "category": "service", "content": "Watchdog not running \u2014 supervised services may be down", "confidence": 0.95, "type": "critical"}
+{"ts": "2026-11-09T11:46:18Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
+{"ts": "2026-11-09T11:51:20Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
+{"ts": "2026-11-09T11:56:31Z", "category": "resource", "content": "Memory availability low: 18.1%", "confidence": 0.85, "type": "warning"}
+{"ts": "2026-11-09T11:56:31Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
