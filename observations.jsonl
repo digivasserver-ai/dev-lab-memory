@@ -523,3 +523,13 @@
 {"ts": "2026-11-09T20:03:57Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
 {"ts": "2026-11-09T20:03:57Z", "category": "meta", "content": "Observation confidence stable: 0.91", "confidence": 0.9, "type": "status", "version": "2.0"}
 {"ts": "2026-11-09T20:03:57Z", "category": "meta", "content": "Self-monitoring active: 10 cycles completed, 505 observations accumulated", "confidence": 1.0, "type": "milestone", "version": "2.0"}
+{"ts": "2026-11-09T20:08:59Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T20:08:59Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T20:08:59Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-09T20:08:59Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T20:08:59Z", "category": "meta", "content": "Self-monitoring active: 11 cycles completed, 510 observations accumulated", "confidence": 1.0, "type": "milestone", "version": "2.0"}
+{"ts": "2026-11-09T20:14:01Z", "category": "resource", "content": "Memory availability low: 18.5%", "confidence": 0.85, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-09T20:14:01Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T20:14:01Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
+{"ts": "2026-11-09T20:14:01Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T20:14:01Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
