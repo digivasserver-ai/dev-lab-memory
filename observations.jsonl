@@ -161,3 +161,8 @@
 {"ts": "2026-11-09T14:25:56Z", "category": "mcp", "content": "MCP servers detected: 7 processes", "confidence": 0.9, "type": "status"}
 {"ts": "2026-11-09T14:25:56Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
 {"ts": "2026-11-09T14:25:56Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T14:31:01Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status"}
+{"ts": "2026-11-09T14:31:01Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
+{"ts": "2026-11-09T14:31:01Z", "category": "mcp", "content": "MCP servers detected: 3 processes", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T14:31:01Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
+{"ts": "2026-11-09T14:31:01Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status"}
