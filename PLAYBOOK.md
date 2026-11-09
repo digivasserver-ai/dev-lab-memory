@@ -915,3 +915,37 @@ blocker), but **no child was identified here** — do not record it as the same 
 when a push is needed promptly; both carry the secret + evidence scans, so the F-016 rule still holds.
 Re-run `memory_sync.sh` under instrumentation (line-by-line log, or `timeout 600 bash -x`) before
 calling it broken.
+
+### DEFECT-44 — `memory_sync.sh` swallowed a failed commit with `|| true`, then could push stale state (found 2026-11-09, **FIXED** same day)
+
+Found during the read-only scope review in `wiki/SCOPE-REVIEW-INIT-AND-MEMORY-SYNC.md`.
+
+`memory_sync.sh` line 103 (pre-fix) staged and committed the memory repo with:
+
+```sh
+( cd "$MEMDIR" && git add -A ... && git commit -qm "memory sync ..." ) || true
+```
+
+The `|| true` made every failure inside the subshell invisible: a stale `.git/index.lock`, a
+signal-36 kill of `git add`, a secret-scan abort, or an evidence-gate block all returned to the
+caller as success. The two `push_mirror` calls at lines 104-105 then ran and could themselves
+succeed — pushing the **previous** commit while the script printed `done`. `github_sync.sh` had
+already fixed this same class twice (2026-10-04 pipeline rc, 2026-10-06 fatal `commit_all`); this
+was the last caller still using the unguarded form, and it sat on the *outer* path that invokes
+those fixed scripts.
+
+**Why it was not caught:** the `push_mirror` comment above it documents the exact same defect
+family ("a FAILED PUSH WAS STRUCTURALLY INVISIBLE") for the push leg, which made the commit leg
+*look* covered by proximity. A comment that describes the fix next door is not a fix.
+
+**Fix:** replaced the `|| true` with an inline rc-aware retry block mirroring `commit_all`'s
+contract — `git add` rc, then `git diff --cached --quiet` rc (0 = clean, 1 = staged, >1 = killed),
+then `git commit`; retry in the **parent** shell 3× with 5 s / 20 s backoff; on persistent failure
+set `rc=1` and **skip both pushes** with an explicit refusal line.
+
+**Verification** (test harness `/tmp/test_memory_sync_commit.sh`, 6 assertions, all PASS):
+clean tree → ok; dirty tree → committed (file present in `git show`); stuck `index.lock` →
+commit_ok=0; broken `.git/index` (add fails every try) → commit_ok=0; and a regression case
+proving the old `( ... ) || true` returned 0 on the same stuck-lock input. Harness is a scratch
+copy of the block against `mktemp` repos **outside** the memory repo (the same fixture-placement
+rule as `wiki/SCOPE-AND-EVIDENCE-GATES.md`). Status: **VERIFIED 2026-11-09**.
