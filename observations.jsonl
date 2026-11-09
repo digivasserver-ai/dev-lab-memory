@@ -416,3 +416,8 @@
 {"ts": "2026-11-09T18:43:48Z", "category": "mcp", "content": "MCP servers detected: 10 processes", "confidence": 0.9, "type": "status"}
 {"ts": "2026-11-09T18:43:48Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
 {"ts": "2026-11-09T18:43:48Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T18:48:49Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status"}
+{"ts": "2026-11-09T18:48:49Z", "category": "mcp", "content": "MCP servers detected: 6 processes", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T18:48:49Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
+{"ts": "2026-11-09T18:48:49Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T18:48:50Z", "category": "meta", "content": "Self-monitoring active: 87 cycles completed, 418 observations accumulated", "confidence": 1.0, "type": "milestone"}
