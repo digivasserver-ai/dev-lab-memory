@@ -11,3 +11,8 @@
 {"ts": "2026-11-09T12:02:47Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
 {"ts": "2026-11-09T12:02:47Z", "category": "mcp", "content": "MCP servers detected: 7 processes", "confidence": 0.9, "type": "status"}
 {"ts": "2026-11-09T12:02:47Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
+{"ts": "2026-11-09T12:02:58Z", "category": "resource", "content": "Memory availability low: 15.8%", "confidence": 0.85, "type": "warning"}
+{"ts": "2026-11-09T12:02:58Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status"}
+{"ts": "2026-11-09T12:02:58Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info"}
+{"ts": "2026-11-09T12:02:58Z", "category": "mcp", "content": "MCP servers detected: 7 processes", "confidence": 0.9, "type": "status"}
+{"ts": "2026-11-09T12:02:58Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning"}
