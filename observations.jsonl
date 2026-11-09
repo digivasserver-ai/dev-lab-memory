@@ -648,3 +648,8 @@
 {"ts": "2026-11-09T22:16:30Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
 {"ts": "2026-11-09T22:16:30Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
 {"ts": "2026-11-09T22:16:30Z", "category": "meta", "content": "Self-monitoring active: 35 cycles completed, 645 observations accumulated", "confidence": 1.0, "type": "milestone", "version": "2.0"}
+{"ts": "2026-11-09T22:21:31Z", "category": "service", "content": "Watchdog running \u2014 14 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T22:21:31Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T22:21:31Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-09T22:21:31Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-09T22:21:31Z", "category": "meta", "content": "Self-monitoring active: 36 cycles completed, 650 observations accumulated", "confidence": 1.0, "type": "milestone", "version": "2.0"}
