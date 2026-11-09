@@ -655,3 +655,13 @@
 {"ts": "2026-11-09T17:02:44Z", "agent": "ai-memory-layer", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts": "2026-11-09T17:02:44Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
 {"ts": "2026-11-09T17:02:44Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Self-monitoring active: 66 cycles completed, 313 observations accumulated", "result": "ok"}
+{"ts": "2026-11-09T17:07:46Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-09T17:07:46Z", "agent": "ai-memory-layer", "action": "observation", "detail": "MCP servers detected: 4 processes", "result": "ok"}
+{"ts": "2026-11-09T17:07:46Z", "agent": "ai-memory-layer", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-09T17:07:46Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-11-09T17:07:46Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Self-monitoring active: 67 cycles completed, 318 observations accumulated", "result": "ok"}
+{"ts": "2026-11-09T17:12:50Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-09T17:12:50Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-11-09T17:12:50Z", "agent": "ai-memory-layer", "action": "observation", "detail": "MCP servers detected: 4 processes", "result": "ok"}
+{"ts": "2026-11-09T17:12:50Z", "agent": "ai-memory-layer", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-09T17:12:50Z", "agent": "ai-memory-layer", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
