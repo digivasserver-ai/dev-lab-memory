@@ -1,6 +1,6 @@
-# Terminal session scan 1186
+# Terminal session scan 808
 
-Time: 2026-11-07T16:33:50+00:00
+Time: 2026-10-26T15:20:40+00:00
 
 - tty: not a tty
 no-tty
@@ -20,6 +20,28 @@ no-tty
 
 ## bash_history tail
 ```
+#1792937307
+bak-3LBpNBL4qzAOXmNJe6n1vX4Msz3
+#1792936218
+npm install -g --allow-scripts=pnp
+#1792938867
+opencode auth login opencode
+#1792938909
+opencode 
+#1792938541
+curl -fsSL https://opencode.ai/v2/install | bash
+#1792938592
+curl -fsSL https:npm install -g @opencode/cli//opencode.ai/v2/install | bash
+#1792938596
+npm install -g @opencode/cli
+#1792938789
+npm install -g --allow-scripts=@opencode/cli
+#1792938799
+npm install -g @opencode/cli
+#1792938819
+npm install
+#1792938828
+opencode
 #1792997804
 hi
 #1792997810
@@ -28,28 +50,6 @@ opencode
 ls
 #1792998388
 exit
-#1793046027
-opencode
-#1793037516
-opencode
-#1793376256
-exit
-#1793440542
-opencode
-#1793569353
-ollama
-#1793569362
-ollama serve
-#1793569467
-brev-cli
-#1793569510
-exit
-#1793910897
-opencode
-#1793924317
-
-#1793924377
-opencode
 ```
 
 ## opencode recent sessions
