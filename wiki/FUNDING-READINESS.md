@@ -85,3 +85,28 @@ or held.
 
 It is better to ask for €5k for work a reviewer can verify than €50k for a vision
 they cannot.
+
+---
+
+## 6. Session log — 2026-11-10
+
+**Done (VERIFIED 2026-11-10):**
+- `durable-sh` README: added measured lifetime table (N=25–40) and the N=100 guard
+  ablation from `wiki/SIGNAL-36.md`, a "Who this is for" section, and fixed two broken
+  install lines. Commits `3ad3121` + `864f955`, pushed to `origin/master`.
+- **DEFECT found and fixed:** the documented install command used `/main/`, which
+  returned **404** (`main` does not exist; the branch is `master`). The `v0.1.0` tag URL
+  returns 200. A public README whose install line 404s is worse than no README.
+- `durable-sh` tests re-run after the edits: 18/18 pass.
+- `SPONSORSHIP-COPY.md` written (profile section, Sponsors bio, FUNDING.yml, PR nudges).
+
+**Blocked:**
+- PR comments on `DUpdateSystem/UpgradeAll` #528/#529 **could not be posted**:
+  `GraphQL: Resource not accessible by personal access token (addComment)`. The token
+  in use lacks comment scope. This is the same token flagged for rotation in §2 —
+  rotation with a correctly-scoped token unblocks it.
+
+**Still not done, by choice:**
+- GitHub Sponsors application (identity/bank/tax — owner must submit).
+- Company outreach emails (scope claims outrun the lab's supervision evidence).
+- Publishing `digivas-connect` (GPL-3.0; needs attribution and honest framing first).
