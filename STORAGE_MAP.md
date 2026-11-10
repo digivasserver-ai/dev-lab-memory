@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-09T22:17:34+00:00 | scan_id=1305
+Updated: 2026-11-10T10:00:36+00:00 | scan_id=1307
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 170G | 55G | 76% | / |
+| /dev/block/dm-72 | 225G | 176G | 49G | 79% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-09T22:17:34+00:00 | scan_id=1305
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 170G | 55G | 76% | /sdcard |
+| /storage/emulated/0 | 225G | 176G | 49G | 79% | /sdcard |
 
-## /sdcard/Download (192 entries)
+## /sdcard/Download (193 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -197,6 +197,7 @@ Updated: 2026-11-09T22:17:34+00:00 | scan_id=1305
 - terminal-backup-20261107_221816.tar.gz (92730280 bytes, 2026-11-07T22:21:17+00:00)
 - terminal-backup-20261109_102448.tar.gz (94550215 bytes, 2026-11-09T10:29:33+00:00)
 - terminal-backup-20261109_214036.tar.gz (100661694 bytes, 2026-11-09T21:45:48+00:00)
+- termux-widget-app_v0.15.0_github.debug.apk (11074094 bytes, 2026-11-10T05:56:19+00:00)
 - termux-x11-universal-debug.apk (14690536 bytes, 2026-10-03T23:08:58+00:00)
 - threads.thor_189.apk (5146494 bytes, 2026-10-03T20:26:03+00:00)
 - threads.thor_200.apk (3304701 bytes, 2026-10-03T20:25:48+00:00)
@@ -220,7 +221,7 @@ Updated: 2026-11-09T22:17:34+00:00 | scan_id=1305
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1305_20261109_221734.md
+- latest terminal_md: /root/sessions/terminal_1307_20261110_100036.md
 - subfolder: /root/sessions/
 
 ## Notes

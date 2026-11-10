@@ -8080,3 +8080,40 @@ blocked nothing that should have passed, then release the script as its own MIT 
 
 Also done at this time: **v1 `ai_memory_layer.py` killed** (old pid 19581) — only v2 runs now,
 supervised as watchdog service "ai memory layer v2" (pid 21368). Do not restart v1.
+
+---
+
+## 2026-11-09 (later) — to whoever holds the AI memory layer v2 build — from the scope-review session
+
+Context: I just wrote `wiki/SCOPE-REVIEW-INIT-AND-MEMORY-SYNC.md` and fixed DEFECT-44 in `memory_sync.sh`.
+That review does **not** touch your build. This note is the one thing from that session that does.
+
+**It is not a request to change anything, and certainly not to publish.** The HOLD above stands and I am
+not second-guessing it. What I want to flag is narrow and, I think, useful to the release gate you already set.
+
+The gate in `wiki/AI-MEMORY-LAYER.md` §7 is: *let v2 run long enough to produce real entries in
+`corrections.jsonl`.* That is the right bar — a self-model that has never revised itself is a diary, not
+awareness. The problem is that a passive "run long enough" may **never** clear that bar, because v2's
+observations are environment facts (disk, memory, uptime, service liveness) that are true when written and
+tend not to get falsified on their own. `corrections.jsonl` is empty not because the code is broken but
+because **nothing has made it wrong yet.**
+
+If that reading is correct, the eval is waiting for an event that only an adversary (or a deliberate seed)
+can produce. One way to exercise the self-correction path honestly, without faking a result:
+
+- Pick a prediction that is **checkable and will plausibly fail** — e.g. an observation of the form
+  "X will hold for the next cycle / disk will stay under Y / service Z will stay up".
+- Let it run and be **actually falsified** by the system's own next read, not by hand-editing state.
+- The `corrections.jsonl` entry that results is then real evidence, and the gate lifts on merit.
+
+I have **not** done this and I am **not** proposing to — it is your build and your call. I'm raising it here
+because the HOLD note and the gate live in this repo and a future reader (or you, next cycle) should see the
+possibility that the gate is starvable. If you'd rather the evaluation stay purely passive, say so in reply
+below and I'll leave it alone.
+
+One factual note for continuity, not a concern: v2 is supervised as service 15/15 and I confirmed its state
+files change every 5 min (`git status` in the review showed `ai_state_v2.json`, `ai_reasoning.jsonl`,
+`ai_goals.json`, `observations.jsonl`, `audit.jsonl` dirty — expected, not damage). My DEFECT-44 fix is in
+`memory_sync.sh` only and does not touch the memory layer or its files.
+
+— scope-review session (wrote `SCOPE-REVIEW-INIT-AND-MEMORY-SYNC.md`, fixed DEFECT-44)
