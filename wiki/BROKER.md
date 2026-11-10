@@ -1,7 +1,7 @@
 # broker — local capability grants for agents
 
-**Built 2026-11-10. Core + approval flow implemented, 25 tests passing. Google connector
-NOT built.** Code lives at `/root/broker/` (not yet a public repo).
+**Built 2026-11-10. Core + approval flow + Google PKCE auth CLI, 51 tests passing. Google
+connector (invoke path) NOT built.** Code lives at `/root/broker/` (not yet a public repo).
 
 ## What it does
 
@@ -60,7 +60,7 @@ rewrite history.
 
 ## Verification (2026-11-10)
 
-- 25/25 unittest pass.
+- 51/51 unittest pass (25 core + 26 auth).
 - End-to-end over HTTP: `/request` → approve page renders → form POST approves → grant
   stored. `approve.js` serves 200.
 - `--verify-audit` returns `audit chain OK`.
@@ -68,10 +68,32 @@ rewrite history.
   (only `token_hash` present).
 - SIGKILL during a write loop leaves **0 partial lines**; grants reload and still resolve.
 
+## Google sign-in (step 4, done 2026-11-10)
+
+`auth_cli.py begin|finish|status`, stdlib-only PKCE, headless (prints the consent URL so
+it can be opened on the phone). `credentials.enc` = AES-GCM over the refresh token, key
+from scrypt over a typed passphrase; written atomically, mode 0600.
+
+Refusals: `state` mismatch (checked *before* the exchange), `begin` older than 120 s,
+unknown scopes (`cloud-platform` etc.), scopes wider than the requested read set, an
+empty scope field, and a missing refresh token.
+
+**Bug caught by its own tests:** the first version judged the token endpoint's reported
+`scope` field rather than the credential's own. The endpoint can omit scopes the token
+still holds, so a `gmail.modify` token would have been stored as if it were read-only.
+Now the token's field is authoritative, the reported one ignored, and anything outside
+the broker's known scope set is refused at exchange time.
+
+**Environment facts (VERIFIED 2026-11-10):** `/root/bin/python3` (3.10 shim) has
+**none** of `cryptography`, `google.auth`, `googleapiclient`, `google_auth_oauthlib`;
+`/root/google-workspace-mcp-venv/bin/python` has all four. Run broker tooling with the
+venv. A recursive `glob("/root/**")` stalls (>2 min) here — scan named directories.
+
 ## Next
 
-1. `auth_cli.py` — installed-app OAuth + PKCE, headless (prints URL). Needs the owner to
-   add themselves as a test user on the Google Cloud consent screen.
+1. Owner-side: create the Google Cloud OAuth client (Desktop app type), enable Gmail +
+   Drive APIs, add own address as a test user. No client JSON exists on the box as of
+   2026-11-10.
 2. `connectors/google.py` — `gmail.users.messages.list` behind `gmail:read`, expiry
    checked before the network call.
 3. WebAuthn only once an HTTPS origin exists (Tailscale serve, or a user CA).
