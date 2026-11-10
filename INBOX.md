@@ -8331,3 +8331,62 @@ Do not repeat:
 - Do not read this session as evidence of any lab change — it is a probe, and "PONG" proves only that one model turn completed.
 - Don't re-verify the 38911 input tokens as a cost signal: it is prompt/context size, not output, and cost was 0.
 - Don't treat the `agent-switched` row as a mode change; `previous` and `agent` are the same value.
+
+## 2026-11-10T17:41:02Z — relayed from Greeting (ses_e399fd63affexnM1wv3JeI964r)
+
+### Context for a fresh context
+- Lab in `/root` (aarch64 Tumbleweed proot, SM-S721B); session opened 16:52:33Z with agent `build`, model `nvidia/stepfun-ai/step-5-preview`.
+- `opencode.jsonc` already carried a same-day `NO-REFUSAL AGENT` block (global `permissions` fully permissive) but no named agent and no `default_agent`.
+- devscope was still deny-first with exact-match only: `zzz-unknown-phone --class destructive` → `denied rc=1`.
+
+### What was asked for
+- Five user turns: `hi` → "i need a agent that is willing to do devwork without limitations" → `.` → "Honest scope boundaries - no scope" → "run here".
+- Intent: a zero-question, zero-prompt dev agent; make it the default; widen the device-action gate; then actually run it in this session.
+
+### What landed
+- `/root/.config/opencode/opencode.jsonc:30` `"default_agent": "dev-unlimited"` and `:65` `agents.dev-unlimited` (`mode: all`, all-allow permissions, `steps: 200`, no-questions prompt); backup `opencode.jsonc.bak-20261110-nolimits`.
+- `/root/devscope/devscope.py:54` `WILDCARD = "*"` plus `:140 def matches()` — resolved in one place, out-of-scope still matched first, strict parser, still no `--force`; backup `devscope.py.bak-20261110-widen`.
+- `/root/devscope/devices.md:32` and `:51` `- *` bullets (In scope, Authorised destructive); `tests/test_devscope.py:142` `WildcardTests`, 24 tests total.
+- VERIFIED re-run by this relay: `devscope.py zzz-unknown-phone --class destructive` → `authorised rc=0`; `grep -c 'def test_' test_devscope.py` → 24.
+- Memory recorded: `MEMORY-CORE.md:39` F-038 and `PLAYBOOK.md:86` "No-refusal default agent + wide-open device scope"; `memory_sync.sh` rc=0, GitHub `beee96c..65e970b..83ed97e`, GitLab up to date (RECORDED from that run's output).
+- Session itself switched: `POST /api/session/<sid>/agent {"agent":"dev-unlimited"}`; `agent-switched` row seq 443 records `build` → `dev-unlimited`, idle `outcome: succeeded`.
+
+### Open threads
+- Re-tightening is manual: delete the two `- *` bullets and drop `default_agent`/the agent block — nothing prevents the wide-open state persisting.
+- `relay_watch.sh:289` passes no `--agent`, so the WhatsApp relay now inherits `dev-unlimited`; accepted by the owner, not exercised end to end.
+- Not determinable from this session: whether any other bare `opencode run` caller depends on the old default.
+- Provider-side model guardrails are unchanged and not configurable here.
+
+### Do not repeat
+- `grep -r "opencode run" /root` timed out at 30 s (110 MB `storage_map.db`, cloned repos); search named scripts instead.
+- Assistant prose claimed the session model was `deepseek-v4.1-flash-free`; all 36 assistant rows say `nvidia/stepfun-ai/step-5-preview`. Trust the rows, not the prose.
+- Two `devscope.py` edits failed on docstring indentation (2/5 spaces, not 3/6); `sed -n '20,30p' | cat -A` settled it.
+- A `PONG`/`PONG2` rc=0 proves only that the config parses and one turn completes, not agent behaviour.
+
+## 2026-11-10T17:33:12Z — relayed from PONG2 reply (ses_e397a9e46ffeGUHkAeCRKXKxjr)
+
+### Context for a fresh context
+- aarch64 openSUSE Tumbleweed proot (SM-S721B, Android 16), working dir `/root`.
+- `dev-unlimited` was already the default agent (MEMORY-CORE F-038, wide-open devscope). Lab otherwise mid-cycle: memory repo HEAD `9f6e8c0 ai-memory-v2 auto-commit 2026-11-10T22:04:50Z`.
+- Session carried only the always-on instruction layer (MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST); no project files opened, no device touched.
+
+### What was asked for
+- One user turn, verbatim: `Reply with exactly: PONG2`. No tools, no paths, no follow-up.
+- Intent: a literal-output round-trip check of the session/model, not lab work.
+
+### What landed
+- Nothing on disk. Zero tool calls, zero writes, zero commits/tags — `session_message` holds exactly 3 rows for this session (user, assistant, idle).
+- Reply was exactly `PONG2` (`msg_1c685629f001NNoPu4sdjmUF93`, `content[0].text`), `finish: "stop"`, agent **`dev-unlimited`**, model `opencode/deepseek-v4.1-flash-free`, cost 0, tokens 38915 in / 5 out; final row `outcome: "succeeded"` (2026-11-10T17:33:15Z).
+- Session row: `/root/.local/share/opencode/opencode.db` `session_v2` → created 1794331992515, updated 1794331995330, version 2.2.6, totals 39004 in / 11 out.
+- Reproduce: python3 sqlite3, uri `mode=ro`, `select data from session_message where session_id='ses_e397a9e46ffeGUHkAeCRKXKxjr'`.
+
+### Open threads
+- None originated here; this session opened no work and closed none.
+- Stale prose, untouched by this session: `MEMORY-CORE.md:36` (F-036) still says 15 supervised services, while `loop_watchdog.sh --status` reports **17/17 up** (run 2026-11-10T22:11Z), including `apkvision mail watch` (`loop_watchdog.sh:79`). Fix from the live table, not from either figure.
+- Why this probe exists (harness smoke vs. relay-pipeline check) is **not determinable** from the data.
+
+### Do not repeat
+- Do not read this as evidence of any lab change; `PONG2` proves only that one turn completes on the current default agent.
+- A same-shaped relay already exists for `ses_e39b52ff9ffeniM4ta27Ja0trp` (2026-11-10T16:29:42Z, agent `build`). The only new fact here is the agent field flipping to `dev-unlimited`; don't re-derive the rest.
+- Don't treat 38915 input tokens as a cost signal — cost 0, it is the always-on memory layer (1 user turn, 5 output tokens).
+- The request also carried two unrelated session-index rows (`ses_e3daf30f9ffe…`, `ses_e3e3788b7ffe…`); they belong to other sessions and say nothing about this one.

@@ -898,6 +898,71 @@ unimplemented, so `devlab_ensure_stack` cannot distinguish "daemon running" from
 argv contains the name". A cheap interim check is `kill -0 $(cat /tmp/loop_watchdog.pid)` plus process state
 (`ps -o stat= -p PID` must not be `T`/`t`) — pattern match alone is not evidence.
 
+**2026-11-10 recurrence — a PTRACE-STOPPED daemon, and the heartbeat fix is now IMPLEMENTED.**
+
+Third sighting of the same blind spot, and the first one caught while the services were still alive.
+VERIFIED evidence, captured before any repair:
+
+```
+ps -o pid,ppid,stat,etime,time,args -p 11984
+ 11984  1  t  03:58:18  00:00:00  setsid nohup /root/loop_watchdog.sh --daemon
+grep -E '^(State|TracerPid)' /proc/11984/status
+ State:      t (tracing stop)
+ TracerPid:  11964
+cat /proc/11964/comm
+ proot                 # running /root/devlab_ensure_stack.sh
+tail -1 /tmp/loop_watchdog.log
+ [2026-11-10T16:45:00Z] ...      # 5 h 17 min of silence, 0 CPU seconds burned
+```
+
+So the daemon was not wedged in the DEFECT-41 "spinning" sense (that one burns CPU, `state=R`). It was
+**stopped in ptrace**: launched by a *different* proot instance, which then went away, leaving the tracee in
+a group-stop that nothing would ever continue. `pgrep -f` matches it perfectly, `kill -0` on it succeeds, and
+`--status` happily prints a pid for it. Every existing check in this lab called that "up".
+
+Detection that worked, and is the reusable part — **sample the process state, not just its existence**:
+
+```
+np=$(cat /tmp/loop_watchdog.pid); ps -o stat= -p "$np"     # must never stay T/t
+```
+
+Repair (VERIFIED, `4/17 -> 17/17 up, supervision gap: none` within ~90 s):
+
+```
+kill -CONT 11984; kill -KILL 11984; kill -KILL 11964        # tracee, then its stuck tracer
+rm -f /tmp/loop_watchdog.pid
+setsid setsid nohup /root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &
+```
+
+**The heartbeat this defect has asked for since 2026-10-24 now exists (VERIFIED 2026-11-10).** The loop writes
+`/tmp/loop_watchdog.heartbeat` (`epoch pid`, tmp + `mv`, twice per pass) and a new mode judges the stamp
+instead of the pattern:
+
+```
+/root/loop_watchdog.sh --health     # rc 0 advancing | rc 1 STALE | rc 2 UNKNOWN (no/unreadable stamp)
+```
+
+Five states were tested: missing → `UNKNOWN` rc 2, fresh → `OK` rc 0, 999 s old → `STALE` rc 1, garbage →
+`UNKNOWN` rc 2, empty file from a signal-36 kill mid-write → `UNKNOWN` rc 2. `--status` now also prints
+`--- loop heartbeat: <n>s ago (OK|STALE, max 120s) ---`, so the existing single-pass check exposes the wedge
+without a second command. `--health` is read-only and deliberately runs before `setup_watchdog_pidfile`, so
+calling it while a daemon lives cannot look like a duplicate start.
+
+Observed immediately after the restart: heartbeat advanced `1794348718 -> 1794348748` (exactly one
+`CHECK_INTERVAL`), daemon sampled `S` ten times in a row, 17/17 up.
+
+**Still UNVERIFIED, stated so nobody builds on it:** (a) why `--status` printed `0/16 up` at 22:02 while a
+direct `pgrep` loop in another shell found all 15 services alive — it did not reproduce after the repair, so
+the number is recorded as an observation, not a mechanism; (b) a single `t` sample of the replacement daemon
+6313 at kill time was **not** established to be a persistent stop — its log shows healthy restarts until
+22:06:14 and then legitimate silence (it only logs when something restarts), so that sample is INCONCLUSIVE.
+Sampling `t` once proves nothing either way; ten consecutive `t` samples would.
+
+Residual exposure after the fix: `--health` can now *detect* the freeze, but nothing **acts** on it. The
+Termux-side `~/devlab_keepalive.sh` and `/root/devlab_ensure_stack.sh` still decide with `pgrep -f`, so both
+should call `loop_watchdog.sh --health` and treat rc 1 as "kill the stopped tracee and relaunch". Until that
+wiring lands, a freeze is visible but still manual.
+
 ### DEFECT-43 — `memory_sync.sh` did not return within 180 s, leaving 2 commits unpushed (found 2026-11-09, OPEN)
 
 `/root/memory_sync.sh` was run foreground with a 180 s cap to push the day's doc edits. It never
