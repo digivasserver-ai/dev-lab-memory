@@ -8215,3 +8215,63 @@ files change every 5 min (`git status` in the review showed `ai_state_v2.json`, 
 - **What landed (verified facts):** The useful signal is the harness round-trip, not the content: a fresh v2 session dispatches, streams, completes and marks `idle_outcome: succeeded` with the correct model attribution (`GET /root/.local/share/opencode/opencode.db`, table `session_v2`). Full start-to-idle span was 2026-11-10T16:29:18Z → 16:29:54Z.
 - **Open threads:** Nothing to finish — this entry exists only so the memory layer has a durable record of the session and its parameters. Whether this PONG probe was meant as a pre-flight before a larger job is not determinable from the data; no follow-up turn was recorded.
 - **Do not repeat:** Do not re-run this session looking for hidden work behind it — three rows total in `session_message` (one user, one assistant, one idle) is the complete record. Do not attribute the `MASTER_MAP.md`/scan-1323 churn to this session; that was the mapper loop running on its own 30-minute schedule. Do not read the 0.0 cost as a billing anomaly — the model is a free-tier variant, and 36k input tokens is the always-loaded memory layer paying for itself, not session content.
+
+## 2026-11-10T16:05:07Z — relayed from Close all opencode sessions (ses_e39cd310affebT5xZiSiSdRAJZ)
+
+### Context for a fresh context
+- A short conversational session in `/root`, opencode 2.2.6, agent `build`, model `{"id":"nvidia/nemotron-3.5-super-vl-120b-a12b","providerID":"nvidia","variant":"thinking"}`, cost 0.0; 54955 input / 642 output / 1555 reasoning / 173440 cache-read tokens (`session_v2`).
+- Window 2026-11-10T16:03:01Z → 16:05:07Z, `idle_outcome: succeeded`. It ran zero tool calls, so lab state at its start is **not determinable** from its own rows.
+- Relay-pipeline context: this id had already failed relay 3 times by 16:32Z. `/tmp/relay.log` shows 6 `agent rc=1 … entry=absent` attempts (16:23:07–16:24:18Z, 16:30:47–16:32:25Z) and 3 quarantine rounds; this file is the later successful attempt, not the first.
+- The watcher was being repaired the same hour (`/root/dev-lab-memory/INBOX.md`, 16:43Z entry: `/root/relay_watch.sh` re-pinned at 16:42 to `opencode/deepseek-v4.1-flash-free`).
+
+### What was asked for
+- 7 user turns, all variations of one intent — make opencode itself close/reset/reload: `close all sessions on opencode`, `i have tabs`, `reset all`, `reload casth`, `casht`, `cache`, `reload fresh opencode`.
+- No file, script, device, memory or git work was requested; the user was trying to clear client-side tabs/sessions from inside a session.
+
+### What landed
+- **Nothing on disk.** No tool calls in any row (`session_message` for this session: 6 assistant rows, content parts `reasoning`+`text` only, 0 tool parts). No files, scripts, commits, tags or device actions.
+- 18 rows total: 7 user, 6 assistant, 5 idle (`4 succeeded`, `1 interrupted` at `msg_1c6344bf1001SZswx2jV5NQ3Qd`, error `aborted / Step interrupted`, during `reload casth`).
+- Each assistant turn answered with the same true limitation: session tools available are move/rename/worktree only — there is no close/list-session tool — and pointed the user at the client's session switcher/sidebar.
+- Verified from the units: the model id carries an `nvidia/` prefix while `providerID` is also `nvidia` and it still answered (unlike the doubled-prefix failure recorded for OpenClaw in `wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` §7c.9) — an observation, not a diagnosis.
+
+### Open threads
+- The user's actual goal (fewer open tabs, a fresh client) was never achieved inside opencode and remains a manual client action.
+- Meaning of `casht` was guessed wrong first (reasoned toward Google Cast/Media3) then corrected by the user's `cache`; what cache was wanted is still unknown.
+- Why this id failed 6 relay spawns with `rc=1 entry=absent` is unresolved; per-session detail log is `/tmp/relay_agent/ses_e39cd310affebT5xZiSiSdRAJZ.log`.
+- `/root/relay_quarantine.tsv` holds `ses_e39cd310affebT5xZiSiSdRAJZ  3  1794329245  2026-11-10T16:32:25Z`; the epoch (`→16:47:25Z`) and the printed stamp disagree — not chased.
+- Deliberate non-fixes: no attempt to kill processes or reset lab state for "reset all" — the agent declined to guess and asked instead.
+
+### Do not repeat
+- Do not re-ask an in-session agent to close tabs, restart the client or reload opencode: with the tools wired here it is impossible by construction, and 4 turns were spent re-deriving that.
+- Do not treat the `interrupted` idle row as a crash — it is a user abort mid-step, and the session continued afterwards.
+- Do not read "reset all" as authorization for destructive lab commands; no such command was run and none should be inferred.
+- Do not re-relay this session hoping for hidden work: 18 rows with zero tool parts is the complete record.
+
+## 2026-11-10T16:59:44Z — relayed from Reload agents (ses_e3a0e58f3ffeSqhlm60iw6DkNQ)
+
+### Context for a fresh context
+- One-turn client-command session: opencode 2.2.6, directory `/root`, agent `build`, model `{"id":"nvidia/nemotron-3.5-super-vl-120b-a12b","providerID":"nvidia","variant":"thinking"}`, cost 0.0, `idle_outcome: succeeded` (`session_v2`).
+- Window 2026-11-10T14:51:51Z → 14:52:03Z; only 3 rows (1 user, 1 assistant, 1 idle). Zero tool calls, so the lab state at its start is **not determinable** from its own rows.
+- Relay-pipeline context: this id had already failed twice — `/tmp/relay.log` shows `agent rc=1 … entry=absent` at 16:25:26, 16:26:00, 16:26:45Z plus 2 quarantine rounds (16:22:00Z, 16:26:48Z). This file is the later successful attempt.
+- Nearest hard anchor just after it: `/root/dev-lab-memory/MASTER_MAP.md` updated 2026-11-10T16:54:38Z — 3821 commits, branch master -> gitlab/master, 1 unpushed.
+
+### What was asked for
+- Exactly one user turn, text `/agents reload` (`msg_1c5f1a734001SYjyQ8Z3b8HTiN`).
+- Intent: get opencode's agents (or skills) reloaded from inside a live session — a client-side action, not lab work.
+
+### What landed
+- **Nothing on disk.** The single assistant row `msg_1c5f1b342001RFnqDk8fC2qWhY` holds only `reasoning` + `text` parts (0 tool parts): no files, scripts, commits, tags or device actions.
+- Answer given: no `agents reload` tool exists here; four substitutes offered — `android skills update --all` (or `/root/devspace/scripts/android_skills_sync.sh`), loading a skill into the conversation, `tools.opencode.list_mcp_resources`, restarting `loop_watchdog.sh`.
+- Verified from the row: `finish: "stop"`; tokens in 1925 / out 183 / reasoning 462 / cache-read 43360 (session totals 2388 / 187 / 714 / 43360).
+- No follow-up: the session went `idle`/succeeded 64 ms after the reply, so none of the offered options was taken up.
+
+### Open threads
+- The reload never happened, and there is no evidence any substitute was run. Whether `/agents` is a real client command or the user's shorthand is **not determinable** — no follow-up exists.
+- If `/agents reload` is meant to work, it needs a client-side command or an opencode tool absent from the 2.2.6 toolset as recorded here.
+- Why this id failed 6 earlier relay spawns (`agent rc=1 entry=absent`) is unresolved; per-session log `/tmp/relay_agent/ses_e3a0e58f3ffeSqhlm60iw6DkNQ.log`.
+
+### Do not repeat
+- Do not re-derive the tool inventory: the only relevant tools are session move/rename/worktree, MCP resource listing and the `skill` loader — there is no agent/skill reload tool.
+- Do not read `/agents reload` as authorization to restart services; the watchdog restart was only offered, never run.
+- Do not cite the `nvidia/`-prefixed model id as the doubled-prefix failure from `wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` §7c.9 — this session answered normally with it (observation, not a diagnosis).
+- Do not re-relay hoping for hidden work: 3 rows with zero tool parts is the complete record.
