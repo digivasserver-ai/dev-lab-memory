@@ -1,7 +1,7 @@
 # broker — local capability grants for agents
 
-**Built 2026-11-10. Core + approval flow + Google PKCE auth CLI, 51 tests passing. Google
-connector (invoke path) NOT built.** Code lives at `/root/broker/` (not yet a public repo).
+**Built 2026-11-10. Core + approval flow + Google PKCE auth CLI + Gmail/Drive read
+connector, 66 tests passing. No live Google call yet (no OAuth client on the box).** Code lives at `/root/broker/` (not yet a public repo).
 
 ## What it does
 
@@ -60,7 +60,7 @@ rewrite history.
 
 ## Verification (2026-11-10)
 
-- 51/51 unittest pass (25 core + 26 auth).
+- 66/66 unittest pass (25 core + 26 auth + 15 connector over real loopback HTTP).
 - End-to-end over HTTP: `/request` → approve page renders → form POST approves → grant
   stored. `approve.js` serves 200.
 - `--verify-audit` returns `audit chain OK`.
@@ -89,11 +89,32 @@ the broker's known scope set is refused at exchange time.
 `/root/google-workspace-mcp-venv/bin/python` has all four. Run broker tooling with the
 venv. A recursive `glob("/root/**")` stalls (>2 min) here — scan named directories.
 
+## Connector (step 5/6, 2026-11-10)
+
+`POST /invoke` with `Authorization: Bearer <agent token>`; ops `gmail:list`,
+`gmail:get` (headers + snippet, format=metadata, never a body fetch), `drive:list`
+(name/id/mime/size/mtime). Order is strict: **authorize → load credential → check
+scopes → network**, so a revoked or expired grant never unlocks the passphrase or
+touches Google. Limit 1–50, unknown JSON fields refused, `Origin` refused, `401` with
+`WWW-Authenticate: Bearer` when the header is absent.
+
+Audit holds `op`, grant and a 16-hex hash of the account address — never the address,
+token or message content.
+
+**Bug found in the smoke test (not by the unit tests):** an unconfigured broker answered a
+wrong-capability request with `400 no credential configured`, i.e. it classified the
+request before checking the token. Reordered so authorization comes first; the first fix
+then raised outside the `try` and stopped auditing denials, which the suite caught.
+
+**Scope rule is deliberate and strict:** a credential's scopes must fit inside the
+capability's set, so one credential per capability (`auth_cli begin --services gmail`
+for Gmail, a second consent for Drive in another state dir). A multi-service credential
+is refused rather than silently used narrower than it is.
+
 ## Next
 
 1. Owner-side: create the Google Cloud OAuth client (Desktop app type), enable Gmail +
    Drive APIs, add own address as a test user. No client JSON exists on the box as of
-   2026-11-10.
-2. `connectors/google.py` — `gmail.users.messages.list` behind `gmail:read`, expiry
-   checked before the network call.
-3. WebAuthn only once an HTTPS origin exists (Tailscale serve, or a user CA).
+   2026-11-10. Then: `begin` → `finish` → `broker.py --check-credential` → one live
+   `gmail:list`.
+2. WebAuthn only once an HTTPS origin exists (Tailscale serve, or a user CA).
