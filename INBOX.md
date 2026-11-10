@@ -8275,3 +8275,35 @@ files change every 5 min (`git status` in the review showed `ai_state_v2.json`, 
 - Do not read `/agents reload` as authorization to restart services; the watchdog restart was only offered, never run.
 - Do not cite the `nvidia/`-prefixed model id as the doubled-prefix failure from `wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` §7c.9 — this session answered normally with it (observation, not a diagnosis).
 - Do not re-relay hoping for hidden work: 3 rows with zero tool parts is the complete record.
+
+## 2026-11-10T17:03:31Z — relayed from Greeting (ses_e39b9fef2ffeEYE8fdas46JLV9)
+
+### Context for a fresh context
+- Lab in `/root` (aarch64 Tumbleweed proot), opencode v2.2.6 healthy; agent `build`, model `opencode/deepseek-v4.1-flash-free`.
+- `opencode` was **not** broken — two model pins had rotted out of the catalog. `/root/relay_watch.sh` pinned `opencode/space-bunny-free`, dead since ≥2026-10-27 with **3259** `ModelUnavailableError` in `opencode.log.bak-20261031-171933`; `opencode.jsonc` pinned `opencode/ling-3.1-flash-free` (unfired only because callers pass `--model`).
+- Disk 210G/225G (94%) and 12 uncommitted files at session start (`MASTER_MAP.md`, 16:14Z scan).
+
+### What was asked for
+- Four user turns: `hi` → `debug opencode` → `.` (terse go-ahead) → `realive spasce` (read as "reclaim space").
+- Intent: find why the relay loop produced nothing, then free disk.
+
+### What landed
+- `/root/relay_watch.sh:74` → `RELAY_MODEL="${RELAY_MODEL:-opencode/deepseek-v4.1-flash-free}"`; backup `/root/relay_watch.sh.bak-20261110-modelpin`.
+- `/root/.config/opencode/opencode.jsonc:21-22` → `model` + `small_model` re-pinned, with a dated comment on pin rot; backup `opencode.jsonc.bak-20261110-modelpin`.
+- Relay recovered: `/tmp/relay.log` `16:46:57Z relay recovered … relayed … lines=30`; ledger entry `INBOX.md:8121` `## 2026-11-10T16:42:12Z — relayed from Greeting (ses_e39c849beffeelM90Nlqq54S1k)`, more since (INBOX now past line 8250).
+- Re-verified by caller at 17:03Z: `loop_watchdog.sh --status` → `16/16 up, supervision gap: none`; one relay pid 22732; pidfile matches.
+- No commits, no tags, no device actions.
+
+### Open threads
+- **"Reclaim space" unfinished — measurement only, nothing deleted.** `/tmp` = 5.5G: `/tmp/opencode` 757M, `/tmp/tdebs` 519M (2026-10-02), `/tmp/apktool` 452M, `/tmp/package` 298M, `/tmp/study` 224M, `/tmp/deploy-clef` 208M, 9 × `/tmp/re_apk.*.jadx`; logs `opencode.log` 26M + `.bak-20261031` 31M. Disk now 201G/225G (90%).
+- `du -x --max-depth=1 /root` hit the 180 s timeout twice — full `/root` breakdown is **INCONCLUSIVE**, not zero.
+- `mcp.providers` sits at brace depth 3 inside `mcp` (`opencode.jsonc`), warning per request; not moved — target bridge `127.0.0.1:8799` has no listener.
+- openclaw MCP cold start: gateway needs 268 s to bind, client gives up first; watchdog's "gateway up" pattern-matches `gw_supervise.sh`, so a running-but-not-listening gateway is invisible.
+- `devlab_init.sh:48` tests `kill -0 $(cat /tmp/relay_watch.pid)` while the watchdog supervises by pattern — disagreement spawns duplicates (DEFECT-16 class). Unfixed.
+- Disk fell 210G→201G and `/sdcard/Download` 167→153 entries mid-session; **not attributable to this session**.
+
+### Do not repeat
+- `/root/relay_out` is **not** the ledger: `relay_watch.sh:330` does `rm -f "$_entry"` after `append_inbox`. Evidence of a relay is in `/root/dev-lab-memory/INBOX.md`. (An earlier claim of "nothing since Oct 10" was wrong.)
+- `ss -ltn` reads an empty `/proc/net/tcp` in this proot → INCONCLUSIVE, never evidence a port is closed. Use a real socket connect.
+- `pkill -f /root/relay_watch.sh` also matches its own shell wrapper (pgrep self-match trap), and a manual start clobbers `/tmp/relay_watch.pid` → `devlab_init.sh` spawns a second relay. Modify by explicit PID.
+- `find /root` and `du -x /root` both time out; probe targeted paths instead.
