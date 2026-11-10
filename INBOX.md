@@ -8307,3 +8307,27 @@ files change every 5 min (`git status` in the review showed `ai_state_v2.json`, 
 - `ss -ltn` reads an empty `/proc/net/tcp` in this proot → INCONCLUSIVE, never evidence a port is closed. Use a real socket connect.
 - `pkill -f /root/relay_watch.sh` also matches its own shell wrapper (pgrep self-match trap), and a manual start clobbers `/tmp/relay_watch.pid` → `devlab_init.sh` spawns a second relay. Modify by explicit PID.
 - `find /root` and `du -x /root` both time out; probe targeted paths instead.
+
+## 2026-11-10T17:01:06Z — relayed from Exact PONG reply (ses_e399805ceffexlqor8dxa1IZOY)
+
+Context for a fresh context:
+- Lab quiet and healthy when this opened: mapper scan 1325 at 2026-11-10T17:01:27Z (`/root/sessions/terminal_1325_20261110_170127.md`), `/` at 201G/225G (90%), MASTER_MAP regenerated 17:04:40Z.
+- Supervised stack verified live during this relay: `loop_watchdog.sh --status` → watchdog pid 30921, **16/16 up, supervision gap: none**. Recent restarts in its own log: android settings sync (16:15Z), relay watcher (16:44:55Z, stale pidfile).
+
+What was asked for:
+- One line, one turn: "Reply with exactly: PONG". A liveness/round-trip probe of the opencode session itself — no lab task, no file work, no device action.
+
+What landed:
+- Assistant replied exactly `PONG` (`session_message` row msg_1c667ff7c001VyTjSlaAseYI9R, `finish: stop`), cost 0.
+- Model `opencode/deepseek-v4.1-flash-free`, agent `dev-unlimited`; tokens input 38911 / output 3. User turn 17:01:06.544Z → idle `outcome: succeeded` 17:01:12.219Z, so ~5.6 s end to end.
+- **Zero tool calls, zero files written, zero commits/tags.** Nothing in the lab changed because of this session.
+- The `agent-switched` row (msg_1c667fc7a001El1l9WgAE7Ozh1) records `dev-unlimited` → `dev-unlimited`: a re-assertion, not a real agent change.
+
+Open threads:
+- Nothing was left half-done here; there is no follow-up work implied by this session.
+- Incidental drift worth a later fix, not touched by this session: MEMORY-CORE F-036 still states **15** supervised services while the live table reports 16/16. Per the F-036 rule itself the number is derived, so the prose line is stale — fix it from `loop_watchdog.sh --status`, do not trust either figure.
+
+Do not repeat:
+- Do not read this session as evidence of any lab change — it is a probe, and "PONG" proves only that one model turn completed.
+- Don't re-verify the 38911 input tokens as a cost signal: it is prompt/context size, not output, and cost was 0.
+- Don't treat the `agent-switched` row as a mode change; `previous` and `agent` are the same value.
