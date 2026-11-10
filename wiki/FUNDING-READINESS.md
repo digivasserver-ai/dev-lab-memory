@@ -110,3 +110,28 @@ they cannot.
 - GitHub Sponsors application (identity/bank/tax — owner must submit).
 - Company outreach emails (scope claims outrun the lab's supervision evidence).
 - Publishing `digivas-connect` (GPL-3.0; needs attribution and honest framing first).
+
+## 7. Visibility pass — 2026-11-10
+
+**Audited (VERIFIED 2026-11-10):** account `digivasserver-ai` is public; all 28 repos are
+public; profile README renders; GitHub Pages `status: built`; all 4 site pages
+(`index`, `signal-36`, `ai-memory-layer`, `arm64`) return 200.
+
+**Fixed:**
+- `durable-sh` README linked two pages in the **private** `dev-lab-memory` repo — a 404
+  for every visitor. Replaced with the public `signal-36.html` write-up and reworded the
+  provenance section so it no longer promises a repo outsiders cannot open.
+- `durable-sh` install command pointed at a non-existent `main` branch (404) and at the
+  `yourname/` placeholder. Both fixed; `master` and the `v0.1.0` tag both return 200.
+- `homepage` set on `durable-sh` (→ signal-36 write-up), `mcp-audit-toolkit`,
+  `demo-emulator`, and the profile repo (→ site). All were `null`, so nothing linked out.
+
+**Verified link integrity:** every non-badge URL in the four READMEs now returns 200
+(durable-sh 10/10, mcp-audit-toolkit and demo-emulator clean, profile 16/16).
+
+**Note:** `raw.githubusercontent.com/.../master/` served a stale copy for ~30 s after the
+push. Verify content at a pinned SHA, not the branch URL, or you will read a fix as
+still-broken.
+
+**Still open:** PR comment scopes (token), Sponsors application (owner), 0–1 star
+discovery (needs distribution, not configuration).
