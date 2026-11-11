@@ -8991,3 +8991,74 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not re-inventory `/root/devspace/` by `ls` — `ANDROID-SKILLS.md`, `android-skills`, `consciousness`, `devspace/scripts/` already document it; search those first.
 - Do not echo the OpenClaw gateway auth token into a session again; credential material, and one was printed in this transcript. Rotate only via `oc gateway auth-token --show` in a terminal if needed.
 - Nothing in a git repo was touched by this session, so there is nothing to revert; the only artefact is this handoff.
+
+## 2026-11-07T22:23:29Z — relayed from Morning greeting (ses_e4b017057ffes0V4jHgtzBiowj)
+
+### Context for a fresh context
+- Ran 2026-11-07T07:52Z → 22:23Z in `/root`, aarch64 Tumbleweed proot on SM-S721B (`r12s`); agent `build`, model `nvidia/stepfun-ai/step-5-preview`. 13 user turns, 79 assistant rows, cost 0.
+- Machine restarted repeatedly mid-run (6+ `synthetic` "server restarted" rows and 4 `aborted` tool calls); state was re-derived from `MASTER_MAP.md`/`STORAGE_MAP.md` diffs each time, not re-asked.
+- Start state: 185G/225G used (40 GB free, 83%), `loop_watchdog.sh --status` = 13/13 up, and a 9.52 GB ChromeOS Flex image already sitting in `/sdcard/Download` from an earlier session.
+
+### What was asked for
+- Greeting → `devlab init` → "is my ChromeOS copy still in Downloads" → "can I install a full working version on here" → "I have multiple programs that run Linux environments, see if I have something to run this" → "anchor down the requirements".
+- Then an unrelated pivot: relay the **Hollywoodbets** app live from the phone (plus "and network port", "so I'm hosting the app?") → "clean up space" → "thanks save point".
+
+### What landed
+- `devlab init`: two colliding runs (mine + the supervised periodic-init loop) both finished rc=0; scan 1160, `MASTER_MAP.md` rewritten, mega 7391 entries, tree clean, 0 unpushed.
+- ChromeOS image verified rather than assumed: zip 1,357,486,009 B holding one 9,523,261,952 B entry, `unzip -t` OK, extracted CRC32 `37dc53a7` == zip entry CRC (all three on-disk copies identical). GPT layout = STATE 6.45 GB, ROOT-A 2.52 GB, KERN-A/B/C, EFI-SYSTEM 0.27 GB; board `reven` confirmed by Google's overlay as the public ChromeOS Flex amd64 board.
+- Wrote `/root/dev-lab-memory/wiki/CHROMEOS-FLEX-LIMBO-REQUIREMENTS.md` (8595 B) and registered it in `DEV-PAPERS.md` as **24b** — requirements vs live host (arm64, 7.06 GiB RAM, 40 GB free, `/dev/kvm` SELinux-denied), R1–R10 gap matrix, M0–M3 measurement plan.
+- Runner found already installed: `com.limbo.emu.main` (+ `.arm`), existing VM `/sdcard/limbo/vms/alpine-x86.json`, 10 GB disk in `/sdcard/limbo/disks/`.
+- Wrote `/root/hb_relay.py` (9861 B) + `/root/hb_relay.sh start|stop|status|url` (1474 B): HTTP on **:8390** serving `/`, `/mjpeg`, `/frame.png`, `/h264`, `/status` from a device-side screencap loop. PLAYBOOK.md row 241 documents it.
+- Relay VERIFIED: `http://192.168.1.23:8390/status` → 200 in 12 ms, ~0.9 fps PNG (700–900 ms pull, 1.4–3.6 MB/frame), `/h264` 78–150 kbps with SPS+PPS (VLC/mpv only), device dir self-pruned to 6 files/7.8 MB, and a pulled frame was **looked at** — Hollywoodbets home screen (`com.betsoftware.hwpremiumwrapped` 3.2.2, `topResumedActivity` = its `.MainActivity`).
+- Space cleanup (user picked "tiers 1+2+3"): **28.1 GB reclaimed, 40 → 68 GB free, 83% → 70%** — both extra extracted ChromeOS copies (zip kept), `POST-TUMBLEWEED.tar`, 43 `terminal-backup-*.tar.gz` (newest 3 kept), `sha256`-identical duplicate APKs, and re-downloadable installers. `du` 30,138,164,345 B vs `df` delta 30,168,010,752 B.
+- Savepoint: tag `savepoint-20261107_221816` → `cab59ec`; backup `/sdcard/Download/terminal-backup-20261107_221816.tar.gz` = 92,730,280 B / 14,867 files, verified by re-extraction; GitHub + GitLab both pushed.
+
+### Open threads
+- **`hb_relay.py` is not supervised and is not running now** (`pgrep -af hb_relay` empty on 2026-11-11) — restart with `/root/hb_relay.sh start`. Port 8390 has **no auth**; anything on 192.168.1.0/24 or Tailscale can watch the screen (read-only pixels, no input injection).
+- ChromeOS Flex was **never booted**. GPU is the decisive unknown: Limbo gives `vga: std` (emulated SVGA, no 3D, no VirGL). The M0–M3 plan in 24b is unexecuted.
+- Per-item byte reporting in the delete loop broke because `bc` is not installed — deletions themselves succeeded (re-verified with `ls`), only the accounting failed. Not fixed.
+- `websearch` returned HTTP 402 all session, so Google's specs were gathered via `webfetch`. Unresolved whether that is a quota or an outage.
+
+### Do not repeat
+- Do not re-verify or re-extract the ChromeOS image: CRC `37dc53a7` matches across zip + all copies, and the zip is now the only copy by design.
+- Do not attempt to boot ChromeOS from the proot: it has no arch translation and no `/dev/kvm`; read 24b first.
+- Do not expect scrcpy — absent from both proot and Termux. `exec-out screencap -p` costs ~2.2 s / 3.47 MB, so screencap-based "live" is a slideshow (~0.45 fps), not a stream.
+- Do not use the lab TV as a relay sink: it is 32-bit ARM and its ABI probe returned **empty** (INCONCLUSIVE, not "unsupported"); `USB-C-HDMI` is also dead (dock never negotiates DP Alt Mode).
+- Do not size the disk from `storage_map.db.files` without `where scan_id = max(scan_id)`: rows are per-scan, and summing all scans yields 646 GB of phantoms (the same 4.97 GB tar counted 15×).
+- `bc`, `ffmpeg`, `ffprobe` and `PIL` are all absent in this proot — plan arithmetic and any transcode path around that.
+
+## 2026-11-11T23:35:56Z — relayed from (untitled) (ses_e480b4248fferVvzr9z8FssYI1)
+
+### Context for a fresh context
+- Lab state at session start is **not determinable** from this session's data: no file was read, no tool ran, no
+  lab path appears anywhere in its rows. It opened in `/root` (session row `directory='/root'`), opencode 2.2.5.
+- Session identity from `session_v2`: slug `tidy-falcon`, agent `build`, model `cloudflare-workers-ai /
+  @cf/google/gemma-4-26b-a4b-it` (variant `thinking`), status `failed`, 2026-11-07T21:40:32Z → 2026-11-07T21:42:18Z.
+
+### What was asked for
+- One user turn whose entire text is the single character `ƙ` (`session_message` type `user`, 68-byte JSON row).
+- Intent is **not determinable** — one stray keystroke with no instruction, path, or question attached.
+
+### What landed
+- **Nothing.** Zero tool calls, zero file writes, zero commits or tags. Proof: `session_message` holds exactly 3 rows
+  for this id (user, assistant, idle) and `session_part` / `part` both hold **0** rows, so no tool invocation exists.
+- The turn died on a provider quota wall: assistant row `finish: "error"`, `error.type` `provider.rate-limit`,
+  `status` 429 — Cloudflare Workers AI reported the daily free allocation of 10,000 neurons exhausted
+  (provider code `4006`); the closing `idle` row repeats `outcome: "failed"`.
+- So this session is a **failed single turn**, not a completed task. Reproduce with python3 sqlite3 in uri
+  `mode=ro` against `/root/.local/share/opencode/opencode.db`:
+  `select data from session_message where session_id='ses_e480b4248fferVvzr9z8FssYI1'`.
+
+### Open threads
+- The user's intent for `ƙ` was never served. If it mattered, it needs re-asking in a fresh session — nothing here
+  can be resumed.
+- Whether the Cloudflare quota has reset since 2026-11-07T21:42Z is **not determinable** from this database and
+  was not probed (out of scope for a read-only relay).
+- No lab artifact is left half-written; there is nothing to clean up.
+
+### Do not repeat
+- Do not read this as a lab incident or a broken-tooling finding: the failure is upstream provider rate limiting on a
+  free Workers AI plan, not signal 36, not the proot, not devscope, not the evidence gate.
+- Do not re-mine the session for hidden instructions — the 3 rows above are its complete content.
+- `@cf/google/gemma-4-26b-a4b-it` via `cloudflare-workers-ai` is a model/provider pair that exhausted its free
+  quota on this date; treat its availability per `wiki/MODEL-400.md` rather than assuming this route works.
