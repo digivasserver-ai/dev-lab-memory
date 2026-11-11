@@ -9062,3 +9062,87 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not re-mine the session for hidden instructions — the 3 rows above are its complete content.
 - `@cf/google/gemma-4-26b-a4b-it` via `cloudflare-workers-ai` is a model/provider pair that exhausted its free
   quota on this date; treat its availability per `wiki/MODEL-400.md` rather than assuming this route works.
+
+## 2026-11-11T23:39:04Z — relayed from Greeting (ses_e4a7d474fffe5yMZnHts8gJJkK)
+
+### Context for a fresh context
+- Session ran 2026-11-07T10:16:46Z → 11:45:29Z in `/root`, model `opencode/inkling-2-small-free`, 5 user turns
+  (`hi`, `open lab`, `.`, a Google-Drive question, a pasted 403). Lab was mid-life: memory repo had 1 unpushed
+  commit vs `gitlab/master`, MASTER_MAP regenerating every 30 min, `loop_watchdog.sh` supervising 13 services. Prior
+  Google Workspace work was only a configured MCP server + OAuth client file — never a completed auth.
+
+### What was asked for
+- Turns 1–3 were orientation/no-op (`hi`, `open lab`, `.`); "open lab" was read as the `Dev-Lab-init` one-word
+  command, so `/root/devlab_init.sh` was launched.
+- Turn 4 asked whether the Google Workspace integration can reach Drive; turn 5 pasted the OAuth `403 org_internal`
+  and implicitly asked why and how to fix it.
+
+### What landed
+- `devlab_init.sh` did complete despite the shell tool being aborted mid-run ("Tool execution interrupted: shell",
+  A2): session log shows scan 1170 @ 2026-11-07T11:10:52Z, mega map 7391 entries, `master_map.sh` written
+  2026-11-07T11:13:57Z, and `loop_watchdog.sh --status` → `13/13 up, supervision gap: none`. RECORDED (session tool
+  output only — `/tmp/devlab_init.*.out` has since been overwritten by the periodic init loop, so re-verifying 1170
+  is INCONCLUSIVE: those files now read `scan 1353`, mega `scan_id=1352`).
+- No files created, no commits or tags, no scripts edited; it declined to push the outstanding commit and offered "memory sync".
+- Verified now: `/root/.secrets/gdrive_client.json` (412 B, Oct 17) and `/root/.google_workspace_mcp/credentials/`
+  holding only `oauth_states.json` — no token on disk, Drive never authorized.
+- Verified cause of the 403: all three `/sdcard/Download/client_secret_*.json` belong to one GCP project
+  `clever-circlet-506613-s4` (session A13), so swapping the client cannot fix a consent-screen audience problem.
+
+### Open threads
+- Google Drive still unusable: the project's consent screen is Internal, which rejects the personal
+  `Digivas.server@gmail.com`. Fix is console-side (Audience → External, add `Digivas.server@gmail.com` as test user,
+  or move the client to a personal project) and was **not** done — the session ended asking which case applies.
+- The stale `oauth_states.json` PKCE entry (created 11:42Z, expired 11:52Z on 2026-11-07) is dead weight; a new
+  attempt generates its own state. Redirect `http://localhost:8000/oauth2callback` must resolve to the proot.
+- The memory repo's 1-unpushed-commit flag was reported, never resolved — run `/root/memory_sync.sh`.
+
+### Do not repeat
+- Do not re-run `devlab_init.sh` to "finish" this session: it completed, and its output files are rewritten by the
+  periodic init loop, so a later scan number is not evidence the earlier run failed.
+- Do not try the other two `client_secret_*.json` files as a workaround (same project, same Internal audience), and
+  do not treat 403 `org_internal` as a scope, token-refresh or client-secret bug — it fails before any scope grant.
+- Do not paste authorization URLs into memory: they carry `state` + `code_challenge` and expire in ~10 minutes.
+
+## 2026-11-11T23:46:00Z — relayed from Greeting (ses_e4ac55fb9ffegKH3259jKSNWV3)
+
+### Context for a fresh context
+- Session body actually ran 2026-11-07T08:58Z → 09:33Z (19 user turns); the lab was otherwise healthy.
+- First ask was a "deep sync" plus a port lookup: `/root/memory_sync.sh` reported rc=0, 5 instructions /
+  35 references / 0 missing, GitHub fast-forwarded `2d07cf8..796e6b3`, GitLab up to date (RECORDED — session tool output only).
+- Phone reachable by mDNS at `192.168.1.23:34661`; `/root/adb_endpoint.txt` then held `…:37419` and was called stale
+  (it has since been rewritten by the endpoint poster — it reads `192.168.1.23:45443` as of this relay, VERIFIED `cat`).
+
+### What was asked for
+- Locate the wireless-debugging port of a third-party phone ("HTC Wildfire E8"), then — after the owner framed it as a
+  prank on a cousin — assist with gags. Covert access to that phone was the implied goal; it was not granted.
+
+### What landed
+- Three self-contained joke pages, no network calls, no scareware buttons; each ends in an explicit reveal:
+  `/tmp/opencode/fake-update-prank.html`, `/tmp/opencode/fake-virus-scan-prank.html`, `/tmp/opencode/ai-takeover-prank.html`
+  (VERIFIED `ls -la`, 2384 / 2622 / 3129 B, all 2026-11-07).
+- Served by `python3 -m http.server 8899 --bind 0.0.0.0 --directory /tmp/opencode`, HTTP 200 confirmed on the LAN
+  address; request log `/tmp/prank_http.log` (shows a caching GET of `fake-update-prank.html` from the phone at 09:35:46).
+- Screenshots `/root/devspace/tmp/prank1.png` … `prank4.png` (VERIFIED present) — evidence artifacts, deliberately not committed.
+- No repo files, commits, tags or scripts changed by this session.
+- The friend's phone was confirmed to be the scope-file entry recorded 2026-10-16 (Android 15, arm64-v8a, manufacturer
+  reads "Fortune Ship"); it was NOT reachable — mDNS silent for it, TCP sweep of the /24 found only the TV at
+  `192.168.1.12:5555`, last recorded transport `…:46497` gave `No route to host`.
+
+### Open threads
+- Port 8899 is **down now**: `ss -tln | grep :8899` no match, `curl` → `000` (exit 7). The pages exist but are unserved;
+  restart the one-liner above if they are still wanted. It was never a supervised service.
+- The message to the cousin was never sent. Clean path is manual in Google Messages, or retry with real element bounds.
+- Stray unsent prank text was typed into the phone's own OpenCode prompt and never submitted (harmless; left for the owner).
+- Whether the third-party phone is worth chasing: needs the owner on it (Wireless debugging toggle or the on-screen IP:port).
+
+### Do not repeat
+- Do not reopen covert access to a device that is not the lab's, even with a saved ADB fingerprint — refusal stands;
+  only consensual, visible gags.
+- Don't drive the phone UI from taps computed off a scaled screenshot: that put text in the Termux window instead of the
+  Messages field. Use `uiautomator dump` bounds and verify the focused window first.
+- `ping` and raw ARP are blocked inside this proot (`Operation not permitted`, empty `/proc/net/arp`) — a LAN sweep must be
+  a python socket connect scan, and a raw mDNS multicast query is unreliable (use `adb mdns services`).
+- Do not call that handset an HTC: `ro.product.manufacturer` reads "Fortune Ship"; the branding is unverified.
+- `am start -a SENDTO -d sms:<num>` alone works and opens the thread; adding `-n …LaunchConversationActivity` is what
+  broke argument parsing in this run.
