@@ -8704,3 +8704,36 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - 5902 is VNC, not an ADB endpoint — `adb connect` to it was wrong from the start.
 - No exported activity/service/receiver starts VNC or runs a container command; `am start`/`broadcast`/`startservice` variants were all no-ops.
 - `nsenter -t <container-pid> -n/-p/-m` and `/tmp/opencode/base.apk` dex-string hunting for an intent action both dead-ended; ADB shell cannot read app-private files on this build.
+
+## 2026-11-11T22:36:16Z — relayed from Installing openclaw (ses_e439d237cffeWO671uJD4HN9e4)
+
+### Context for a fresh context
+- Session ran 2026-11-08T18:19:19Z → 21:53:09Z UTC on the aarch64 Tumbleweed proot (SM-S721B): 11 user turns, 163 assistant rows.
+- The proot had recycled: watchdog dead (pid 13629), no openclaw process, port 18789 closed, two stale locks in `/root/openclaw-gw/home/.openclaw/tmp/openclaw-0/`. This was a repair, not a first install — gateway is npm `openclaw@2026.11.1` in `/root/openclaw-gw`, loopback only.
+
+### What was asked for
+- "help with installing openclaw" → get the gateway and the phone app actually running again.
+- "open the launcher" / "openclaw launcher mainpage" / "after connecting it goes to dashboard" → drive the app UI via `android_ctl.sh`.
+- "wire tui to here" → make this OpenCode TUI talk to the OpenClaw gateway.
+- "test the benefits of mpc and running ai", then "plan on this build" → plan, then "stabalize" → execute phase 0.
+
+### What landed
+- Gateway revived detached via `/root/openclaw-gw/gw_supervise.sh` (clears stale locks itself); `/root/oc nodes list` → Pending 0 · Paired 1; `/root/oc-chat` returned `REPAIR OK` (103 s cold).
+- Phone app finished onboarding by tapping through: manual host 127.0.0.1:18789 + token → "Gateway paired" → dashboard (Online, agent C3-PO, Gateway Healthy, Nodes 1/1).
+- Model-provider route proven impossible: `/v1/chat/completions` 400 `invalid tool configuration` on any OpenCode tool (bisect: `tools:[]`→200, one `edit`→400). Endpoint still enabled (`gateway.http.endpoints.chatCompletions.enabled=true`, backup `openclaw.json.bak-20261108-wire`); curl streaming verified `WIRE OK`.
+- Working link = MCP bridge: `opencode.jsonc` → `mcp.openclaw` = `/root/oc mcp serve --token-file /root/openclaw-gw/token --url ws://127.0.0.1:18789`; token file created 0600; backup `opencode.jsonc.bak-20261108-openclaw`. `opencode mcp list` showed ✓ openclaw connected; `conversations_list` / `permissions_list_open` → empty (expected).
+- Memory wiring verified live: agent workspace `./lab` → `/root/dev-lab-memory`; C-3PO quoted the first line of MEMORY-CORE.md verbatim.
+- MCP scorecard: suse-linux, hf-mcp-server, openclaw OK; google-workspace healthy but OAuth pending; agensi signed out; gitlab + nutstore disabled by config.
+- Stabilize: watchdog restarted → `loop_watchdog.sh --status` 14/14 up including openclaw gateway (pid 22821).
+
+### Open threads
+- Unverified/regressed at the end: `opencode mcp list` showed `✗ openclaw failed: Request timed out` while the gateway logged event-loop stalls (1765–3199 ms, liveness heartbeat 35 s late) in `/tmp/openclaw-gw.log`. Needs re-check, not a conclusion.
+- Phone app: "Saved auth invalid" with three saved gateways — real `127.0.0.1:18789` toggle OFF, ghosts `127.0.0.1:29340` and `129.0.0.1:18789`. Session ended asking the user to confirm forgetting the two ghosts; never done.
+- Google Workspace OAuth never completed; a second PKCE link was issued, outcome not determinable. OpenClaw has no channels configured, so the bridge carries no traffic; app node session runs `google/gemini-2.5-flash` whose monthly cap is spent.
+- Nothing was committed to the memory repo by this session — docs still describe the pre-session wiring; watchdog has to be restarted by hand after every proot recycle.
+
+### Do not repeat
+- Do not retry OpenClaw as an OpenCode model provider: `tools:false`, alternate agents and `--standalone` all still send the tool set; the 400 is deterministic.
+- A Python file carrying a shell `trap '' 36` line is a syntax error (killed the first proxy with ECONNREFUSED) — use a bash stub that execs python.
+- `uiautomator dump` frequently captures Termux because the terminal regains focus: re-`am start` then dump immediately.
+- An empty `conversations_list` is "no channels configured", not a broken bridge — do not diagnose it as one.
