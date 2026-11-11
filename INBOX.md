@@ -8778,3 +8778,50 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not read `content: []` as "the model stayed silent"; the turn errored before inference ran.
 - Do not assume `openclaw` in `opencode.jsonc` is an LLM provider — that entry is the MCP stdio server
   (`openclaw mcp serve`, 9 tools); where the `c3po` route was defined is unlocated. Nothing here to mine for lab findings.
+
+## 2026-11-08T21:09:44Z — relayed from Simple ping message (ses_e430119f0ffehFEUkHWOS7nh1a)
+
+### Context for a fresh context
+- Single-shot chat session in `/root` (opencode 2.2.5, slug `swift-meadow`, agent `build`) whose model
+  provider was the **openclaw provider**: `session_v2.model` = `{"id":"c3po","providerID":"openclaw"}`, variant `default`.
+- Lab state at the time: not determinable from this session — it made zero tool calls and touched no file.
+  Its whole DB footprint is 3 `session_message` rows (1 user, 1 assistant, 1 idle).
+- Relevant standing memory: the lab runs a local OpenClaw gateway at `ws://127.0.0.1:18789`
+  (MEMORY-CORE F-035, `wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md`), so an `openclaw` *model provider* here is
+  that gateway addressed through opencode's provider layer.
+
+### What was asked for
+- A one-line smoke test: user text `"Say PING"` (top-level `text` of the `type='user'` row).
+- Intent: prove the openclaw-backed model path answers at all.
+
+### What landed
+- Nothing usable. The assistant row finished `error` after ~2.0 s (created 21:09:44.294Z, completed 21:09:46.355Z):
+  type `provider.invalid-request`, status `200`, body
+  `{"error":{"message":"invalid tool configuration","type":"invalid_request_error"}}`.
+  The trailing idle row records `outcome: failed` with the same error.
+- No file written, no script changed, no commit, no tag. `session_v2`: cost 0.0, tokens 312 in / 4 out /
+  15072 cache-read, `idle_outcome` = `failed`.
+
+### Open threads
+- Which side rejects the tool block — opencode's tool-schema serialization or the gateway's validator —
+  is not determinable from these rows: the message names neither.
+- Whether any other `openclaw/c3po` session ever succeeded is not checked here.
+- HTTP 200 carrying a JSON error envelope means the failure is application-level, not transport;
+  nothing beyond that is verified.
+
+### Do not repeat
+- Do not read this as a dead gateway or a network failure: the provider answered with a structured error.
+- Do not re-run `"Say PING"` on `openclaw/c3po` expecting a different outcome until the tool configuration changes.
+- Do not treat the title as substantive work — the only artifact of this session is the error.
+
+## 2026-11-08T21:09:31.287Z — relayed from Dev lab running on aarch64 openSUSE Tumbleweed proot inside a Samsung SM-S721B phone. (ses_e43014bf5ffeINtLd1EBZlgECR)
+
+- **Context for a fresh context:** single-turn opencode v2.2.5 session in `/root`, agent `build`, model `c3po` on provider `openclaw` (the locally-installed gateway path, whose pairing + chat were VERIFIED 2026-11-07 per MEMORY-CORE F-035). Created 2026-11-08T21:09:31Z, idled 8 s later at 21:09:39Z.
+- The DB holds exactly 3 rows for it (user, assistant, idle) and **zero** rows in `part` / `session_part`, so no tool ran and no file was touched (`select ... from session_part where session_id='ses_e43014bf5ffeINtLd1EBZlgECR'` → n=0).
+- **What was asked for:** one user turn, literal text `"In one sentence: what is this lab?"` — an identity/summary question about the lab. No work, no file, no device action requested.
+- **What landed:** nothing. Assistant row `msg_1bcfeb4fc001ysTif25jmo3Rky` finished `error` with `provider.invalid-request: invalid tool configuration` (status 200, body `{"error":{"message":"invalid tool configuration",...}}`), `content: []`; `session_v2.idle_outcome = failed`.
+- Turn accounting recorded by the DB: cost 0.0, tokens_input 352, tokens_output 29, tokens_cache_read 15040 — a provider-side request-validation refusal before any content or tool call was produced.
+- No files written, no scripts changed, no commit/tag, no INBOX/MEMORY/MASTER_MAP edit from this session (VERIFIED from the empty part tables and empty assistant content).
+- **Open threads:** root cause of `invalid tool configuration` on provider `openclaw` / model `c3po` is **not determinable** from this data — the DB records only the provider's own message, so whether it is the gateway's tool schema, the model's capability set, or the v2.2.5 tool-definition payload cannot be read off the row. Reproduce with a second `opencode run` on the same model before calling it model-specific.
+- The question itself was never answered by this session; a one-sentence lab description still has to come from a turn that actually runs.
+- **Do not repeat:** don't re-read this session hunting for tool evidence — 3 rows only, `part`/`session_part` are empty for it. Don't read the HTTP 200 as success (`finish: error` + `idle_outcome: failed` is a validation refusal, not a transport error and not an empty/killed probe). Don't generalise this to the OpenClaw gateway at large: F-035 has chat VERIFIED via `/root/oc-chat` and the phone app, so this is one failing model/provider combination, not a dead gateway.
