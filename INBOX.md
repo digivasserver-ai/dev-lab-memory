@@ -9146,3 +9146,101 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not call that handset an HTC: `ro.product.manufacturer` reads "Fortune Ship"; the branding is unverified.
 - `am start -a SENDTO -d sms:<num>` alone works and opens the thread; adding `-n …LaunchConversationActivity` is what
   broke argument parsing in this run.
+
+## 2026-11-07T09:33:34Z — relayed from Greeting (ses_e4ac55fb9ffegKH3259jKSNWV3)
+
+**Context for a fresh context:** lab healthy at start — `trap '' 36; /root/memory_sync.sh | tail -40` rc=0 (5 instructions, 35 references, 0 missing; GitHub mirror fast-forwarded `2d07cf8..902660f..796e6b3`, GitLab current). Phone r12s live on the LAN, lab TV at 192.168.1.12:5555. One proot holds everything (F-055), so the tools below died with it.
+
+**What was asked for:** find the ADB port of a third device (called "HTC Wildfire E8", really Wildfire_E8_Plus in /root/devscope/devices.md), then — when it could not be found — "play a joke on my cousin": covert control of the cousin's phone (refused), then consent-based prank pages, then delivering the link via Google Messages.
+
+**What landed:**
+- Samsung endpoint located: `adb mdns services` → 192.168.1.23:34661 (`adb-R5CY63RDARF…`). That is the phone's own wireless-debug port; it rotates on every debugging restart — never hardcode it.
+- Wildfire never located: `adb mdns services` (3 scans plus an adb-server restart) showed only the Samsung; 192.168.1.16:46497 and :46213 → no route to host; a .1–.254 sweep on 5555/80/443 found only 192.168.1.12:5555 (the TV).
+- Three self-contained prank pages written and served: /tmp/opencode/fake-update-prank.html (2384 B), /tmp/opencode/fake-virus-scan-prank.html (2622 B), /tmp/opencode/ai-takeover-prank.html (3129 B) — `ls -l` VERIFIED 2026-11-11. Served with `python3 -m http.server 8899 --bind 0.0.0.0 --directory /tmp/opencode`, log /tmp/prank_http.log; curl returned HTTP 200 on all three at http://192.168.1.23:8899/<page>.
+- /tmp/prank_http.log records the phone's own browser fetching a page at 2026-11-07T09:35:46 (304) — the gags were actually opened.
+- No message ever sent. `am start -a android.intent.action.SENDTO -d sms:<number> --es android.intent.extra.TEXT …` exited 1; the bare `-d sms:<number>` form did launch Google Messages on the "Digivasconnect" thread.
+- Attempt screenshots: /root/devspace/tmp/prank1.png … prank4.png.
+
+**Open threads:**
+- `http.server` on 8899: `ss -tln | grep 8899` matches nothing today (rc=1) — treat as dead with that proot, but re-check the port before reuse. It served all of /tmp/opencode, not one file.
+- Stray unsent prank text is still sitting in the phone's own OpenCode prompt; ESC did not clear it. Delete by hand.
+- Nothing delivered to the cousin's number (redacted here); the thread is open as "Digivasconnect".
+- The Wildfire task itself (install/preconfigure Digivas Connect?) never started. It needs the owner to enable wireless debugging there, or to read the fresh IP:port off the screen. mDNS guid suffix changes on re-pair, so devices.md may need an update afterwards.
+
+**Do not repeat:**
+- "HTC" is unverified. Per devices.md / INBOX.md 2026-10-16: `ro.product.manufacturer` = **Fortune Ship**, model = Wildfire_E8_Plus, Android 15, arm64-v8a. Do not restate HTC as fact.
+- Covert control of a third party's phone was refused and stays refused; only consent-based gags were offered.
+- Do not re-sweep for the Wildfire: mDNS silence plus closed ports is the answer, `ping` is blocked in this proot (Operation not permitted) and `ip neigh` is empty, so ARP/subnet probing from here proves nothing.
+- Do not tap by eyeballed screenshot coordinates: those taps landed in the Termux/OpenCode window and typed text into the wrong app. Use `uiautomator dump` element bounds, one verified step at a time.
+- Do not confuse the two devices on the bus: 192.168.1.23 = phone (r12s), 192.168.1.12 = TV.
+
+## 2026-11-11T23:55:18Z — relayed from South African tax claims and grants for software Pty (ses_e4d9fc41fffem2oKsE2tsT8RUR)
+
+- Session span 2026-11-06T19:40:17Z → 2026-11-06T20:15:07Z, 2 user turns. All facts below are as-of that date against live sources fetched then.
+
+### Context for a fresh context
+- Lab in normal state; two entities exist in local memory: "Digivas Software" (CIPC-registered, user-confirmed 2026-10-02, no registration number on file — matches `dev-lab-memory/INBOX.md` line 786) and a separate **Parts to Purpose NPC**.
+- websearch returns **402 no credits**; `webfetch` and `curl` work. That split is the same one recorded in `wiki/HF-INFERENCE.md`.
+- Two server restarts hit this session; one killed a `question` call mid-flight (row 18 → synthetic "server restarted" row).
+
+### What was asked for
+- User pasted an external AI's brief on SARS incentives and government grants for his software Pty and wanted it checked, not repeated.
+- Follow-up: "see where i can utalize my acsess to funds" — i.e. which routes he can actually access, not which exist.
+
+### What landed
+- **No files written anywhere in the lab.** No commit, no tag, no wiki page; final offer to write `wiki/FUNDING-ACCESS-ZA.md` was never answered. VERIFIED `ls /root/dev-lab-memory/wiki/FUNDING-ACCESS-ZA.md` → No such file or directory.
+- Only on-disk side effects: `pypdf` installed into `/root/bin/python3` (needed `--break-system-packages`), plus `/tmp/opencode/{eti,spii_ppd,nyda_thr}.pdf` (1158429 / 262627 / 219883 bytes).
+- VERIFIED `sars.gov.za` SBC page (refreshed 28/10/2026): 0% to R95,750 (Y/A to 31 Mar 2026), R99,000 (1 Apr 2026–31 Mar 2027); R18,620+21% above R365k; R57,470+27% above R550k.
+- VERIFIED `dsti.gov.za/rdtax/about`: s11D = 150% deduction, all company sizes and sectors; test is "uncertainty not readily deducible by a skilled person" — ordinary product dev does not clear it.
+- **DEFECT in the source brief:** ETI ceiling is **R1,500/month** (first 12 months), R750 (next 12) — not R2,000. ETI Guide Issue 5 (27 Jul 2026) per Act 3 of 2026, retrospective to 1 Apr 2025; ceases 1 Mar 2029; min monthly wage R2,500.
+- VERIFIED SPII PPD: R13m turnover / R5m assets / <50 staff sit in the PPD *guidelines* §2.2, not the website; 50–85% grant tiered by BEE, R2m cap, plus a R5m Matching Scheme; forward-looking only (<70% complete, pre-application costs excluded, no other gov funding).
+- VERIFIED NYDA: **individuals only** (a company is not a grant recipient); age 18–35, turnover ≤R750k, R200k lifetime cap / R250k for agriculture+technology; prototyping **excluded except cell-phone application development**; ≤R500k from other DFIs.
+- VERIFIED: `sefa.org.za` no longer resolves — sefa + Seda + CBDA merged 1 Oct 2024 into SEDFA (`sedfa.org.za`, NCR 20821); apply via OneSEDFA.
+
+### Open threads
+- Unverified here: s11D 2033 sunset, s12H 2027 sunset, software write-off 100%/33%, TIA Seed Fund amounts (absent from `tia.org.za/funding-instruments`), Stripe accepting SA entities, ZAR VAT threshold.
+- `Grant_thresholds.pdf` is an image-only scan — text extraction returned nothing, so NYDA per-category amounts are **INCONCLUSIVE**; do not guess them.
+- Offered-but-not-done: `wiki/FUNDING-ACCESS-ZA.md` with evidence tags + source URLs, committed via `memory_sync.sh`.
+- Lane 2 gate is time-bound and unbounded by effort: 3–6 months of business bank statements must exist first. Whether the Pty has an account / TCS PIN is **not determinable** from this session.
+
+### Do not repeat
+- Don't call `websearch` — 402, go straight to `webfetch`, and `curl` + pypdf for PDFs.
+- Dead URLs: `/tax-rates/income-tax/companies-small-business-corporations-and-micro-businesses/`, `/types-of-tax/paye/employment-tax-incentive/`, `dsti.gov.za/index.php/programmes/r-d-tax-incentive`, `sefa.org.za`.
+- SARS guide pages error on direct HTML fetch — curl the guide URL and let pypdf read the PDF.
+- The ETI page is a JS questionnaire with no amount table; the guide PDF is the only primary source.
+- NYDA and SPII cannot be stacked on one project (other-DFI / other-gov-funding exclusions) — do not build a combined application.
+
+## 2026-11-06T20:15:07Z — relayed from South African tax claims and grants for software Pty (ses_e4d9fc41fffem2oKsE2tsT8RUR)
+
+### Context for a fresh context
+- Session ran 2026-11-06 19:40:17Z -> 20:15:07Z UTC, agent `build`, model `opencode/big-pickle`, 2 user turns + 24 assistant rows.
+- It was hit by **two server restarts mid-turn** (synthetic row 19:58:54, system rows 19:59:22 and 20:12:56); both times the assistant rebuilt its answer instead of losing it.
+- `websearch` was 402 no-credits on every call (same block recorded in `wiki/MODEL-400.md`); all live facts in this session came from `webfetch`/`curl`, not search.
+- No project files were opened. The two entities referenced are from local memory only: *Digivas Software* (CIPC, user-stated 2026-10-02, no registration number on file) and *Parts to Purpose NPC*.
+
+### What was asked for
+- Turn 1: the user pasted a third-party AI brief claiming SARS claims (s11D 150%, SBC rates, ETI R2,000/mo, s12H, software write-offs) and grants (SPII, TIA, IDC, SA SME Fund, KIPP) for their software Pty — and asked, in effect, whether to trust it.
+- Turn 2, verbatim: `see where i can utalize my acsess to funds`. When offered a choice of lane, the user answered **"Any"**.
+- Intent: verify the brief's numbers against primary sources, then map the *actual* funding routes open to a SA software company.
+
+### What landed
+- **Nothing on disk.** No wiki page, no commit, no tag. Both `wiki/FUNDING-ACCESS-ZA.md` and `wiki/ZA-TAX-AND-GRANTS.md` were *proposed* and never written — confirmed absent: `ls -l /root/dev-lab-memory/wiki/FUNDING-ACCESS-ZA.md /root/dev-lab-memory/wiki/ZA-TAX-AND-GRANTS.md` -> both "No such file or directory".
+- Three source PDFs left in `/tmp/opencode/`: `eti.pdf` (1,158,429 B), `spii_ppd.pdf` (262,627 B), `nyda_thr.pdf` (219,883 B). `pypdf 7.0.0` was pip-installed into `/root/bin/python3` (uv 3.10 shim) to parse them — verified: `/root/bin/python3 -c "import pypdf;print(pypdf.__version__)"`.
+- **VERIFIED from `/tmp/opencode/eti.pdf` (Issue 5, 27 Jul 2026, 59 pp): ETI ceiling is R1 500/month, not R2 000** — 19 `R1 500` hits vs 0 `R1,500`; two-tier 60%/30% then R1 500/R750, min wage R2 500, and `The ETI will not be available on or after 1 March 2029`.
+- **VERIFIED from `/tmp/opencode/spii_ppd.pdf` §2.2**: assets (excl. fixed property) < R5m, turnover < R13m, employees < 50.
+- VERIFIED on web (re-fetch SARS + dtic + DSTI): SBC scale 0% to R95,750 (Y/A to 31 Mar 2026) / R99,000 (from 1 Apr 2026), upper bands R18,620+21% / R57,470+27%; s11D = 150% and open to all company sizes/sectors; SPII PPD is 50%/75%/85% by BEE tier (not flat 50%), cap R2m, plus a R5m Matching Scheme, and **forward-looking only** (<70% complete, pre-application costs excluded, no other gov funding).
+- VERIFIED structural change: `sefa.org.za` no longer resolves — sefa+Seda+CBDA merged 2024-10-01 into **SEDFA** (`sedfa.org.za`, NCR 20821), applications via OneSEDFA.
+- Answer delivered as three ordered lanes in chat: NYDA grant (best non-dilutive fit — its exclusions fund *"cell phone application development"* prototyping while excluding general R&D seed; R200k lifetime, R250k technology; age 18-35, turnover <= R750k, apply as a natural person not the company) -> the free compliance gate (CIPC docs, certified IDs, 3-6 months bank statements, financials, SARS TCS PIN; bank-statement clock cannot be compressed) -> money-receiving architecture (Merchant of Record for intl + Paystack/Payfast for ZAR).
+
+### Open threads
+- The doc was never written. Offer on the table: write all three lanes into `wiki/FUNDING-ACCESS-ZA.md` with evidence tags + source URLs, committed via `memory_sync.sh`.
+- NYDA per-category grant amounts **INCONCLUSIVE**: `nyda_thr.pdf` is an image-only scan, zero text extracted (the session said so rather than guessing).
+- Unverified and flagged as such: TIA Seed Fund R800k/R1.2m amounts (absent from TIA's current instruments page), s11D 31 Dec 2033 sunset, s12H 31 Mar 2027 sunset, the 100%/33% software write-off claim, Stripe accepting SA entities directly, and current compulsory VAT threshold.
+- Blocked on user inputs, never supplied: CIPC registration number, shareholding split (drives the SPII %), headcount, and whether revenue is services to a few clients (the personal-service-provider test, which would void SBC rates *and* the R99,000 zero band).
+
+### Do not repeat
+- Do not re-verify the ETI R2,000 figure — it is wrong; use the PDF already in `/tmp/opencode/eti.pdf`.
+- Do not send `websearch` traffic expecting results; it 402s here. `webfetch` + `curl` work. SARS sitemap guesses 404 — go via `/tax-rates/income-tax/` and `/types-of-tax/pay-as-you-earn/`.
+- Do not tell the user to "apply at SEFA" — that agency no longer exists as a front door.
+- Do not present the pasted brief as a source; three of its claims were wrong or materially incomplete (ETI ceiling, SPII rate structure, SPII retroactivity) and two structural points were missing (NPC != SBC-eligible; the PSP exclusion).
+- Do not call the `question` tool in long research turns on this host — both were killed by the restarts (rows 50050 and 50116) and each cost a re-answer.
