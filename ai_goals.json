@@ -5,7 +5,7 @@
       "description": "Maintain system awareness \u2014 know what's running and what's not",
       "priority": 1,
       "status": "active",
-      "progress": 0.87
+      "progress": 0.88
     },
     {
       "id": "g2",
@@ -19,7 +19,7 @@
       "description": "Build accurate model of system state over time",
       "priority": 3,
       "status": "active",
-      "progress": 0.944
+      "progress": 0.943
     },
     {
       "id": "g4",
