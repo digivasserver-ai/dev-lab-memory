@@ -4,8 +4,8 @@
       "id": "g1",
       "description": "Maintain system awareness \u2014 know what's running and what's not",
       "priority": 1,
-      "status": "active",
-      "progress": 0.98
+      "status": "achieved",
+      "progress": 1.0
     },
     {
       "id": "g2",

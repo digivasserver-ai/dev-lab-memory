@@ -8865,3 +8865,73 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not read `content: []` as the model staying silent — the turn errored before inference ran.
 - Do not hunt this session for tool evidence; `session_part` is empty by construction.
 - Do not generalise to the OpenClaw gateway: chat is VERIFIED via `/root/oc-chat` (MEMORY-CORE F-035) — one model route is broken, not the gateway.
+
+## 2026-11-11T23:14:30Z — relayed from untitled (ses_e432392daffei8qQuTVIi3WsW7)
+
+### Context for a fresh context
+- aarch64 openSUSE Tumbleweed proot on SM-S721B. At session start the memory repo HEAD was `9f68e6e "sync 20261108_092144"`
+  (2026-11-08 09:21:45Z; 3920 commits today) — `git log -1 --before=2026-11-08T20:32:05Z`.
+- The session: opencode 2.2.5, directory `/root`, agent `build`, model `{"id":"c3po","providerID":"openclaw"}` variant `default`;
+  created 2026-11-08T20:32:04Z (`session_v2.time_created` 1794169924913), idled 20:33:32Z (~88 s), `idle_outcome = failed`.
+- Exactly 3 `session_message` rows (user, assistant, idle) and **0** `part` / `session_part` rows — no tool ran, no file touched.
+- One of a burst of **7** `openclaw/c3po` sessions fired 20:30:55Z–21:09:56Z that night; all 7 are `idle_outcome = failed`
+  (`select id,idle_outcome from session_v2 where model like '%openclaw%'`).
+
+### What was asked for
+- One user turn, verbatim `"Reply with exactly: PING"` — a literal-output smoke test of the openclaw/c3po model path.
+- No path, no tool, no device action, no follow-up.
+
+### What landed
+- Nothing. Assistant row `msg_1bcdc6e51001q2TYUHJst1oRzp`: `finish: "error"`, `content: []`,
+  type `provider.transport`, message `ECONNREFUSED: Unable to connect. Is the computer able to access the url?`;
+  trailing idle row `msg_1bcddc378001RrPKqVnBXlscaJ` `outcome: failed` at 20:33:32Z.
+- Zero side effects: cost 0.0, `tokens_input` 0 / `tokens_output` 0 (`session_v2`); no file written, no script changed,
+  no commit, no tag.
+- **Distinct from its six siblings:** those failed with `provider.invalid-request: invalid tool configuration` (HTTP 200,
+  provider answered). This is the **only** transport-level refusal in the set — nothing accepted the connection
+  (VERIFIED: `session_message` joined on `model like '%openclaw%'` → 6x `provider.invalid-request`, 1x `provider.transport`).
+
+### Open threads
+- Whether the openclaw gateway was actually down at 20:32Z is **not determinable**: the supervised service
+  (`loop_watchdog.sh:87` → `/root/openclaw-gw/gw_supervise.sh`) keeps no historical liveness, and the DB row records
+  only the client-side error.
+- The endpoint URL/host:port the provider was configured to reach is **not determinable** from the stored row.
+- `PING` was never answered; this session produced no output of any kind.
+- `grep -c c3po wiki/MODEL-400.md` → 0, `grep -c ECONNREFUSED wiki/MODEL-400.md PLAYBOOK.md` → 0: neither this model nor this failure mode is documented yet — adding a row is open work.
+
+### Do not repeat
+- Do not read this as "the OpenClaw gateway is dead": chat is VERIFIED via `/root/oc-chat` (MEMORY-CORE F-035), and six
+  sessions in the same hour did reach the provider. This is one minute of refused transport, not a permanent state.
+- Do not re-run `openclaw/c3po` `PING` probes expecting a different outcome until the transport or tool config changes.
+- Do not hunt this session for tool evidence — `part` and `session_part` are empty by construction.
+- Do not read `content: []` as the model staying silent: the turn errored before inference ran, and judge by
+  `finish` / `idle_outcome`, never by an empty content array.
+
+## 2026-11-08T20:31:31Z — relayed from Greeting (ses_e43241700ffeHXAF2xORDN2iqJ)
+
+### Context for a fresh context
+- Lab was the aarch64 openSUSE Tumbleweed proot (SM-S721B, Android 16). Exact lab state at 20:31Z is **not determinable**: `/root/storage_map.db` holds only 48 `scans` rows and the earliest day present is 2026-11-09 (`select count(*) from scans` -> 48; range query on `ts` for 2026-11-08 -> empty).
+- Config-wise, `openclaw/c3po` was an active model path that evening: the OpenClaw gateway is local (`ws://127.0.0.1:18789`), only inference remote, and chat was VERIFIED 2026-11-07 (`dev-lab-memory/wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` §7c; MEMORY-CORE F-035).
+- Session shape says throwaway probe: slug `lucky-cabin`, directory `/root`, opencode 2.2.5, agent `build`, `tokens_input` 317 / `tokens_cache_read` 15072, no project files, no device action.
+
+### What was asked for
+- One user turn, verbatim `"Reply with exactly: PING"` (`msg_1bcdbe93e0017wNV81GRa3YHjK`): a literal-output / plumbing check of the openclaw path, not a lab task.
+- No path, no tool, no follow-up.
+
+### What landed
+- Nothing. Assistant row `msg_1bcdbebbb00113Te4CXxwESarq`: `finish: "error"`, `content: []`, `error.type: provider.invalid-request`, message `invalid tool configuration`, HTTP 200, body `{"error":{"message":"invalid tool configuration","type":"invalid_request_error"}}`; trailing idle row `msg_1bcdc0774001apNWA6rgpCe9LY` `outcome: "failed"` at 20:31:38Z.
+- Zero side effects: `session_v2` row for this id has `cost` 0.0, `tokens_output` 2, `tokens_reasoning` 0; `part`, `session_part`, `session_inbox`, `todo` each count 0 for this session. No file written, no script changed, no commit, no tag.
+- Batch shape (VERIFIED: `session_message` where `model.providerID='openclaw'` -> 7 assistant rows on 2026-11-08): **6x `provider.invalid-request` / invalid tool configuration** (20:30:55Z-21:09:56Z; this session at 20:31:31Z) and **1x `provider.transport` ECONNREFUSED** at 20:33:32Z. Probe texts across the batch were `"Reply with exactly: PING"`, `"Say PING"`, `"Reply with exactly: OPENCODE WIRE OK"`, `"In one sentence: what is this lab?"` and a title-generation request.
+- `grep -c c3po dev-lab-memory/wiki/MODEL-400.md` -> 0, and `grep -c "invalid tool configuration"` -> 0 in both `wiki/MODEL-400.md` and `PLAYBOOK.md`: this model id and this failure mode are undocumented.
+
+### Open threads
+- `PING` was never answered; the session produced no output of any kind.
+- Root cause of `invalid tool configuration` is **not determinable** from the stored data: the provider answered 200 with a generic error body and the tool schema the client sent is not persisted. It is a server-side rejection of the request shape, not a transport failure.
+- Endpoint liveness at 20:31Z is **not determinable** (`loop_watchdog.sh` keeps current state only), but the 20:33:32Z ECONNREFUSED in a sibling session proves the endpoint was unreachable two minutes later.
+- Open work: add a `c3po` row to `wiki/MODEL-400.md` recording the 6/7 invalid-request + 1/7 ECONNREFUSED split, with the query above as the reproduction.
+
+### Do not repeat
+- Do not read this as "OpenClaw is dead": chat through `/root/oc-chat` is VERIFIED (MEMORY-CORE F-035), and the two failure classes here are distinct defects — a schema rejection (6 rows) versus a refused connection (1 row).
+- Do not re-run `openclaw/c3po` `PING` probes expecting a different outcome until either the gateway or the client's tool configuration changes.
+- Do not hunt this session for tool evidence: `part`/`session_part` are empty by construction, and `content: []` means the turn errored before inference, not that the model stayed silent. Judge by `finish` and `idle_outcome`.
+- Do not cite `tokens_output: 2` as a real reply; there is no assistant text in any row of this session.
