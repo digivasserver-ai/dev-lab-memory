@@ -8638,3 +8638,69 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not drive `pm`/`am`/`cmd` from inside the proot; they end in `exec /system/bin/pm`, which SELinux denies. Device work goes through `/root/adb_main.sh`.
 - Do not read the proot's `uid=0(root)` as real root on the device.
 - Do not use `which` here (`bash: which: command not found`) — use `command -v`; and no `find /` sweeps.
+
+## 2026-11-11T22:28:45Z — relayed from Pause energy through Wi-Fi (ses_e4085ff43ffe0Pu67NJb7OH2fM)
+
+- Session span 2026-11-09T08:43Z → 2026-11-09T22:23Z, model `mimo-v2.6-flash-free` (opencode), agent `build`; 177 user turns, 381 assistant rows. Much of the prose was an esoteric thread (radio waves, "signal", the terminal as medium) wrapped around concrete lab work — it produced no artefacts, so do not re-litigate it.
+
+### Context for a fresh context: what state the lab was in when this started
+- Watchdog supervised 14 services (memory layer not yet written); mega/GitHub/GitLab mirrors, mapper loop, devscope + evidence gates and `/root/android_ctl.sh` were already in place.
+- Session closed at 15/15 supervised services up, both mirrors clean.
+
+### What was asked for
+- Model money as a signal end to end — NFC tap → wallet CLI → gateway — and probe what the phone can actually do.
+- Build an "MCP read loop" for cached reads, then use that to "birth" a self-maintaining AI memory layer with guardrails.
+- Then: status report, categorise the work for a funding conversation, put the research on the public profile/site, hold the code back, kill v1, fix the guardrails, savepoint.
+
+### What landed
+- New tools, each written and executed: `/root/nfc_pay_sim.py`, `/root/wallet_term.py`, `/root/peach_pay_sim.py`, `/root/deep_shell.sh`, `/root/mcp_read_loop.py` (first write had an unterminated triple-quote → SyntaxError; fixed, then ran against `/tmp/opencode/test_mcp_server.py`: 515.4 ms fresh vs ~5 ms cached).
+- VERIFIED on the device via `/root/adb_main.sh`: `com.worldsportsbetting.wsb/.MainActivity` hosts a WebView checkout titled "Peach - GOOGLEANDSAMSUNG Payment (R360.00)" (UI dump `/tmp/opencode/wsb_ui.xml`); NFC present and on — features `android.hardware.nfc{,.ese,.hce,.hcef,.uicc}`, `dumpsys nfc` `mState=on`, one off-host HCE service `com.samsung.android.dkey/...DKOffHostApduService` on `eSE1`.
+- `/root/ai_memory_layer.py` written 11:45Z, added to `/root/loop_watchdog.sh` as service #15; `/root/ai_memory_layer_v2.py` at 19:14Z adds reasoning chains, goals, `--submit` input and the decency guardrail. v1 killed 19:34Z — `loop_watchdog.sh --status` then showed only v2, `ai_state.json` frozen at 19:32:41.
+- Guardrail hardened after probing: 4 false negatives (bare 16-digit card, 13-digit SA ID, `pwd=`, `Bearer`/JWT) and a space-separated phone now blocked, `passwordless` false positive gone. Rule is `(?<![a-z])word(?:s)?(?![a-z])`. 18/18 probes identical on both files; live v2 refused `secret_key=` with a fingerprint-only audit line (refusals 4).
+- Docs: `dev-lab-memory/wiki/AI-MEMORY-LAYER.md` created (8 sections), PLAYBOOK memory-layer rows, MEMORY-CORE F-037, DEV-PAPERS entry (MASTER_MAP §6b now 37 on-demand references).
+- Public, allowed under the hold: `digivas-site/ai-memory-layer.html` pushed (`34b09cf..b1028c2`), then `curl` → 200 at `https://digivasserver-ai.github.io/ai-memory-layer.html`; profile README commit `971b513`; `feed.xml` and `sitemap.xml` updated.
+- HOLD note appended to `dev-lab-memory/INBOX.md`. Savepoint `savepoint-20261109_214036` → tag `9734b44` on both mirrors, tarball `/sdcard/Download/terminal-backup-20261109_214036.tar.gz` (100,661,694 bytes, 16,474 files verified), closing state `gh:0 gl:0 dirty:0`, HEAD `8780d51`.
+
+### Open threads
+- Code release still HELD; the gate is real entries in `corrections.jsonl`, which stayed empty all session — v2 self-evaluates but has never actually corrected anything.
+- The whole stack died twice to server restarts (0/15 up, watchdog daemon itself gone); recovery was a manual `setsid setsid nohup /root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &`.
+- `/root/ai_memory_layer*.py`, `mcp_read_loop.py`, the three payment sims and `deep_shell.sh` exist only in `/root`, in no git repo — the savepoint tarball is their only backup.
+- The "~100x amplification" figure is cache-vs-fresh on a toy stdio server; no real MCP server was benchmarked. Unverified.
+
+### Do not repeat
+- Card cloning, approving payments with a self-presented card, or shell injection through a POS NFC reader: refused at seq 765, 789, 825 and 903, and will be refused again. The sims model the flow only and never touch a live gateway.
+- `curl https://sandbox.peachpayments.com` returns HTTP 000 from this proot (no route, no credentials). The R360 checkout was found in a UI dump, not through the API.
+- `websearch` is a tool, not a shell command — invoking it from bash exits 127.
+- Site push failed twice (non-fast-forward, then "Need to specify how to reconcile divergent branches"); `git pull --rebase origin main` fixed it. Pages 404s for ~40 s after a push, so an immediate 404 is not a failure.
+- `git ls-remote --tags gitlab` fails auth outside the sync scripts (`GIT_ASKPASS` is exported only there) → empty output is INCONCLUSIVE, never "tag missing".
+
+## 2026-11-11T22:33:16Z — relayed from Connection to 192.168.1.23:5902 (ses_e42e6ef56ffei3LMBE7UIrNH8d)
+
+### Context for a fresh context
+- Session opened 2026-11-08T21:38Z on the bare string `192.168.1.23:5902`; nothing was listening there and no port in 5900–5910 was open on the phone (`adb_main.sh` + `/dev/tcp` sweep, row 10).
+- ADB worked the whole time via `/root/adb_main.sh`; live listeners then were 39005 (wireless debugging, TLS), 2022 (Termux SSH), 18789 (OpenClaw), 5037 (local adb daemon).
+- 35 of the 45 user turns were WhatsApp-bridge injects (untrusted third-party data, owner-report only, zero sends) — feed noise, not work.
+
+### What was asked for
+- Test the endpoint, then explain/repair the Linux-container-with-VNC story on the phone (UserLAnd + Complete Linux Installer), get at it remotely, and pull a "deep shell" into the container.
+- Later turns: "would it be beneficial to have it as a tool in the lab", "set this up", "integrate functions with lab", "test function end to end".
+
+### What landed
+- `/root/test_endpoint.sh` (3207 B, 2026-11-09 07:42) — TCP probe, OPEN/CLOSED/TIMEOUT, `--banner`, `--timeout N`, hints for known lab ports.
+- `/root/vnc_container.sh` (4771 B, 07:43) — `status|guide|start|test`; `/root/link_shell.sh` (2302 B, 08:35) — `info|vnc|forward|ssh`. All three executable and `bash -n` clean.
+- `wiki/VNC-CONTAINER.md` (2043 B) committed as `7b557ef "auto scan 20261109_102818"`; owner-doc entry `16d.` at `/root/dev-lab-memory/DEV-PAPERS.md:28`; `"vnc-container"` reference at `/root/.config/opencode/opencode.jsonc:167`.
+- Verified then: `com.devwithzachary.completelinuxinstaller` v1.7.2 exposes only `MainActivity` + `PRootForegroundService` (no VNC component); Fedora 44 runs under `libproot.so`; `Xtightvnc` listening `0.0.0.0:5951` (display :51) answering `RFB 003.008`, security types 2 (VNC auth) + 16 (TLS); a second `Xvnc` on 5902 bound to `127.0.0.1` only; `adb forward tcp:15902 tcp:5902` worked.
+- 12/12 end-to-end assertions reported passing in row 280 (RECORDED from the session, not re-run in this relay).
+
+### Open threads
+- VNC password never recovered: rootfs lives in `/data/user/0/<pkg>/files/containers/container_1793434259115/rootfs-b` (app-private), app is not debuggable so `run-as` fails, and Shizuku/`rish` could not read app data. Auth was never completed — only the RFB handshake was proven.
+- `/sdcard/vnc_passwd` and `/sdcard/test123.txt` do NOT exist now (VERIFIED `ls`, 2026-11-11) — the `input tap`/`input text` UI-injection attempts all silently failed.
+- 5951 and 5902 are CLOSED as of 2026-11-11T22:33Z (VERIFIED `/dev/tcp` probe) while ADB is up on `192.168.1.23:43665`, `device:r12s`. VNC has to be restarted by hand inside the container.
+- pycryptodome and vncdotool installs were attempted to implement DES VNC auth — whether either landed is not determinable from the session tail.
+- The three `/root` scripts are NOT in the memory repo (`git ls-files` in `/root/dev-lab-memory` matches only `wiki/VNC-CONTAINER.md`), although DEV-PAPERS 16d says "tools and wiki committed" — untracked tooling is the drift.
+
+### Do not repeat
+- 5902 was the user's display-:2 assumption; the server actually ran on :51/5951, and 5902 was bound to localhost only, so an IP probe of 5902 failing is expected and proves nothing.
+- 5902 is VNC, not an ADB endpoint — `adb connect` to it was wrong from the start.
+- No exported activity/service/receiver starts VNC or runs a container command; `am start`/`broadcast`/`startservice` variants were all no-ops.
+- `nsenter -t <container-pid> -n/-p/-m` and `/tmp/opencode/base.apk` dex-string hunting for an intent action both dead-ended; ADB shell cannot read app-private files on this build.
