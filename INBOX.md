@@ -8825,3 +8825,43 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - **Open threads:** root cause of `invalid tool configuration` on provider `openclaw` / model `c3po` is **not determinable** from this data — the DB records only the provider's own message, so whether it is the gateway's tool schema, the model's capability set, or the v2.2.5 tool-definition payload cannot be read off the row. Reproduce with a second `opencode run` on the same model before calling it model-specific.
 - The question itself was never answered by this session; a one-sentence lab description still has to come from a turn that actually runs.
 - **Do not repeat:** don't re-read this session hunting for tool evidence — 3 rows only, `part`/`session_part` are empty for it. Don't read the HTTP 200 as success (`finish: error` + `idle_outcome: failed` is a validation refusal, not a transport error and not an empty/killed probe). Don't generalise this to the OpenClaw gateway at large: F-035 has chat VERIFIED via `/root/oc-chat` and the phone app, so this is one failing model/provider combination, not a dead gateway.
+
+## 2026-11-08T20:51:30.706Z — relayed from Greeting (ses_e4311c903ffeWKNb5M8UEVC1ok)
+
+### Context for a fresh context
+- aarch64 openSUSE Tumbleweed proot on SM-S721B. At session start the memory repo HEAD was `9f68e6e "sync
+  20261108_092144"` (2026-11-08 09:21:45Z), 3506 commits — `git log -1 --before=2026-11-08T20:51:30Z`, `git rev-list --count`.
+  The storage mapper was alive: next `auto scan` commit landed 21:51:59Z the same night.
+- The session itself: opencode 2.2.5, directory `/root`, agent `build`, model `{"id":"c3po","providerID":"openclaw"}`
+  variant `default`; created 20:51:30.706Z, idled 20:52:02.057Z (~31 s).
+- Exactly 3 `session_message` rows (user, assistant, idle) and **0** `session_part` rows — no tool ran, no file touched.
+- Standing memory: this is the **third instance** of this identical failure already in INBOX.md
+  (`ses_e430119f0ffehFEUkHWOS7nh1a`, `ses_e43014bf5ffeINtLd1EBZlgECR`). Nothing new about the lab.
+
+### What was asked for
+- One user turn, verbatim `"Reply with exactly: PING"` — a literal-output smoke test of the openclaw/c3po model path.
+- No paths, no tools, no follow-up, no lab task.
+
+### What landed
+- Nothing. Assistant row `msg_1bcee37de001L6LMaCodDdpGiV`: `finish: "error"`, `content: []`, type `provider.invalid-request`,
+  message "invalid tool configuration", status **200**, body `{"error":{"message":"invalid tool configuration","type":"invalid_request_error"}}`.
+  Trailing idle row `outcome: failed` at 20:52:02.057Z.
+- Zero side effects: cost 0.0, tokens 349 in / 2 out / 0 reasoning (`session_v2`); no file written, no script changed,
+  no commit, no tag.
+- VERIFIED aggregate: **7 of 7** sessions that ever ran on an `openclaw` model are `idle_outcome = failed`
+  (`select id,time_created,idle_outcome from session_v2 where model like '%openclaw%'`). A sibling cluster fired
+  20:30:55Z / 20:31:31Z / 20:32:04Z, all failed the same way.
+- `grep -c c3po wiki/MODEL-400.md` → 0: the failure mode is still undocumented there.
+
+### Open threads
+- Root cause is **not determinable** from these rows — whether opencode's tool-schema payload or the gateway's validator
+  rejects it is not named by the error.
+- The lab state for that minute beyond git is not recoverable: `storage_map.db` `scans` keeps only 48 rows, oldest
+  `2026-11-09T21:58:45+00:00`, so no 2026-11-08 disk or service reading survives.
+- `wiki/MODEL-400.md` still has no c3po/openclaw row; adding one is open work.
+
+### Do not repeat
+- Do not re-run `openclaw/c3po` text probes expecting output: the refusal rides a **200**, judge by `finish` / `idle_outcome`.
+- Do not read `content: []` as the model staying silent — the turn errored before inference ran.
+- Do not hunt this session for tool evidence; `session_part` is empty by construction.
+- Do not generalise to the OpenClaw gateway: chat is VERIFIED via `/root/oc-chat` (MEMORY-CORE F-035) — one model route is broken, not the gateway.
