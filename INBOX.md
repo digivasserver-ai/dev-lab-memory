@@ -8935,3 +8935,59 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not re-run `openclaw/c3po` `PING` probes expecting a different outcome until either the gateway or the client's tool configuration changes.
 - Do not hunt this session for tool evidence: `part`/`session_part` are empty by construction, and `content: []` means the turn errored before inference, not that the model stayed silent. Judge by `finish` and `idle_outcome`.
 - Do not cite `tokens_output: 2` as a real reply; there is no assistant text in any row of this session.
+
+## 2026-11-08T20:30:55Z — relayed from Incoming message needs a conversation title. (ses_e4324a169ffe7ezOLi5WwEVsd3)
+
+### Context for a fresh context
+- Session created 2026-11-08T20:30:55Z, three rows only (1 user, 1 assistant, 1 idle) — VERIFIED via `session_message` read-only query on `/root/.local/share/opencode/opencode.db`.
+- Lab was mid-OpenClaw integration that day (neighbouring session `ses_e439d237cffeWO671uJD4HN9e4` "Installing openclaw", 18:19Z); gateway local at `ws://127.0.0.1:18789`, agent recorded on the reply row was `build`.
+
+### What was asked for
+- A one-turn wire test: the single user turn is `"Reply with exactly: OPENCODE WIRE OK"` — i.e. prove OpenCode could complete a request against an OpenClaw-backed model.
+- Title `Incoming message needs a conversation title.` is an auto-generated placeholder, not the intent; intent is determinable only from that one turn.
+
+### What landed
+- It did **not** land. Assistant row: `model.id=c3po`, `providerID=openclaw`, `agent=build`, `finish=error`, `error.type=provider.invalid-request`, `message="invalid tool configuration"`, `status=200`; the `idle` row is `outcome=failed`.
+- That negative result is recorded in `/root/.config/opencode/opencode.jsonc` (comment at lines 23-26): a custom **model** provider was tried and REJECTED because OpenClaw's `/v1/chat/completions` 400s on OpenCode's always-on tool names (`read`/`write`/`edit`/`grep`/`bash` are reserved there). VERIFIED by reading the file.
+- The working replacement landed as an MCP bridge in the same file: `mcp.openclaw` (type local, `/root/oc mcp serve --token-file /root/openclaw-gw/token --url ws://127.0.0.1:18789`, `enabled: true`), VERIFIED live — pid 17668 runs `openclaw.mjs mcp serve`, `gw_supervise.sh` (pid 28133) present.
+- No files, scripts, commits or tags are attributable to this session itself; its only artefact is the failed turn above.
+
+### Open threads
+- Serving OpenClaw as an OpenCode *model* provider remains unsolved; `gateway.http.endpoints.chatCompletions.enabled=true` exists but is unused as a provider.
+- This one test does not generalise: only model `c3po` was exercised, so other model IDs were left unverified.
+
+### Do not repeat
+- Do not re-attempt wiring OpenClaw in as an `opencode` model provider — it is a recorded dead end (`opencode.jsonc` lines 23-26); use the `mcp.openclaw` bridge instead.
+- Do not read `status=200` as success here: the failure arrived as HTTP 200 with an error body.
+
+## 2026-11-11T23:27:23Z — relayed from Greeting (ses_e48cf6f08ffe7jvN2217PbuQZ7)
+
+### Context for a fresh context
+- Session spanned 2026-11-07T18:06Z → 2026-11-08T05:53Z on the aarch64 openSUSE Tumbleweed proot (SM-S721B, Android 16), model `opencode/nvidia/nemotron-3.5-super-vl-120b-a12b` (`variant: thinking`) after a mid-session model switch.
+- 45 message rows: 8 user, 22 assistant, 8 idle, 5 system, 1 synthetic, 1 model-switched — read from `session_message` in `/root/.local/share/opencode/opencode.db` (python3 `sqlite3`, `uri=True, mode=ro`).
+- Start state was the always-on layer only (MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST); a system reminder reported the repo refreshed to scan 1200 / 3458 commits. No project file was open, no device action pending.
+
+### What was asked for
+- Eight short turns: `test` · `.` · `.` · `load sync` · `late a look at dev space. list tools and capibilitys` · `capibilitys scope full functions` · `can you open openclaws fully linked app` · `bring up interactive dashboard`.
+- Intent: orientation/recon — confirm the session answers, sync the memory layer, inventory `/root/devspace/` plus the agent's own capability surface, then exercise the OpenClaw phone↔gateway link and surface its dashboard.
+
+### What landed
+- **Sync**: `/root/memory_sync.sh` was launched and **aborted** (`type: aborted`, "location shut down") when the server restarted mid-run. Verified state afterwards anyway: `cd /root/dev-lab-memory && git status --short && git branch --show-current && git rev-list --count HEAD && git rev-list --count gitlab/master..HEAD` → clean, `master`, **3489 commits**, **0 unpushed**; `/root/dev-lab-memory/.git/index.lock` absent (`ls` rc 2).
+- **Devspace inventory**: read-only `ls`/`cat` only (top-level dirs, `STATUS.md`, `scripts/`, `py/`, `data/`, `reports/`, `local-ai/README.md`, `ai-integration/*`). No file written by this session, no commit, no tag.
+- **OpenClaw link**: `/root/adb_main.sh shell am start -n ai.openclaw.app/.MainActivity` → `exit: 0`; `ps -A` shows `ai.openclaw.app` pid 7881 (u0_a582); `/root/oc nodes list` → `Pending: 0 · Paired: 1` (node `Digivas.server's S24 FE`, last connect 2h ago).
+- **Gateway/dashboard**: TCP 127.0.0.1:18789 open; HTTP `GET /` → **200** `text/html` 21699 bytes, build `2026.11.1-release`; `/root/oc gateway health` → `OK (28ms)`; bind=loopback, config `~/.openclaw/openclaw.json`, static UI in `/root/openclaw-gw/node_modules/openclaw/dist/control-ui/`.
+- `/root/loop_watchdog.sh --status` → `14/14 up, supervision gap: none`.
+
+### Open threads
+- Dashboard is loopback-only (`bind=loopback`); it was never exposed. The `--bind lan` / `--bind tailnet` restarts offered in the final reply were **not executed**.
+- `/root/oc gateway auth-token` refuses without `--show`; the retry hit the 60 s tool timeout and returned no token — correct outcome, but do not run it under a small timeout.
+- Unresolved discrepancy: watchdog reported the gateway up as pid 10622 while `adb shell ps -A` showed `openclaw-gateway` pid 10652 in state `t`; health stayed OK. Authoritative pid **not determinable**.
+- "The mapper loop pushed the sync through" is the session's inference, **not verified** — only the resulting git state is VERIFIED.
+- Devspace/capability answers are prose from directory listings; no owner doc was updated with them.
+
+### Do not repeat
+- Do not retry `opencode/gpt-6-luna`: the first turn failed `provider.quota` / 402 "Insufficient account funds" (outcome `failed`), then the session switched model and worked. Not a lab defect — see `wiki/MODEL-400.md`.
+- Do not treat the aborted `memory_sync.sh` as a failed sync and blindly re-run it: check git state first, as above. The abort was a server restart, not a sync failure.
+- Do not re-inventory `/root/devspace/` by `ls` — `ANDROID-SKILLS.md`, `android-skills`, `consciousness`, `devspace/scripts/` already document it; search those first.
+- Do not echo the OpenClaw gateway auth token into a session again; credential material, and one was printed in this transcript. Rotate only via `oc gateway auth-token --show` in a terminal if needed.
+- Nothing in a git repo was touched by this session, so there is nothing to revert; the only artefact is this handoff.
