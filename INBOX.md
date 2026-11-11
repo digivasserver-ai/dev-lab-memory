@@ -8607,3 +8607,34 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Don't try `json.load` or a regex comment-strip to validate opencode.jsonc.
 - The APKVision / "PC game ports" thread is a dead end by design: the assistant declined to source pirated APKs and the user pivoted to the config ask.
 - `opencode service restart` kills the session that issued it — run it detached and poll the port instead.
+
+## 2026-11-10T05:59:16Z — relayed from Install Termux widget from file (ses_e3bf5f233ffeAspxsIhP11sIH2)
+
+### Context for a fresh context
+- MEMORY-CORE **F-053** already recorded "`com.termux.widget` is not installed" before this session — it re-confirmed that live rather than establishing it.
+- The user had pre-downloaded `/sdcard/Download/termux-widget-app_v0.15.0_github.debug.apk` (11074094 bytes, mtime 2026-11-10 05:56), package `com.termux.widget`, Gradle debug build.
+- One user turn. Agent `build`, model `nvidia/nemotron-3.5-super-vl-120b-a12b`; the turn ended with a question to the user, session idle at 2026-11-10T06:02:16Z.
+
+### What was asked for
+- "help install termux widget from the downloaded file" — get that APK onto the main phone (r12s) and make the Termux widget usable.
+
+### What landed
+- **Nothing installed. No files written, no script edits, no commits or tags.** The turn closed on a choice.
+- Install attempt (VERIFIED): `/root/adb_main.sh install -r /sdcard/Download/termux-widget-app_v0.15.0_github.debug.apk` → `Failure [INSTALL_FAILED_SHARED_USER_INCOMPATIBLE: ... Package com.termux.widget has no signatures that match those in shared user com.termux; ignoring!]`, exit 1.
+- Cause: the APK takes `sharedUserId="com.termux"` but is debug-signed while the installed Termux family is release-signed; Android refuses any shared-uid member with a non-matching cert.
+- Inventory (VERIFIED): `/root/adb_main.sh shell pm list packages | grep -i termux` → `com.termux`, `.x11`, `.boot`, `.gui`, `.nix`, `.api`, `.tasker`, `.styling` (+ `io.github.swiftstagrime.termuxrunner`); no `com.termux.widget`.
+- Transport (VERIFIED): `adb devices` → `adb-R5CY63RDARF-AZMGra._adb-tls-connect._tcp  device`; the phone is in scope for read/state/destructive in `/root/devscope/devices.md` as `r12s` + serial `R5CY63RDARF`.
+- Proot-side install impossible (VERIFIED): `id` reads `uid=0(root)` but `/data/data/com.termux/files/usr/bin/pm list packages` → `exec: /system/bin/pm: Operation not permitted` (SELinux); those wrappers just `exec /system/bin/pm`.
+
+### Open threads
+- **Signature comparison never completed:** `dumpsys package com.termux` gave only `signatures=PackageSignatures{4c48757 version:3, signatures:[7c3fcce]}` — a truncated reference, not a digest. How the APK cert differs is **not determinable** from this session's data.
+- `apksigner --print-certs` → `Unsupported command: --print-certs` (that binary is not build-tools apksigner); the follow-up `find / -name apksigner` was KILLED at the 60 s shell timeout — INCONCLUSIVE, never "absent". Use `/root/re_apk.sh`.
+- Two fixes offered, neither executed: (1) a `termux-widget` build signed with the installed Termux's cert; (2) uninstall + reinstall the whole `com.termux` shared-uid family from one debug-signed set — destructive, refused without explicit go-ahead.
+- `Termux:Tasker`, `Termux:API` and launcher shortcuts were named as widget-free alternatives; never tested.
+- The source APK is **gone from `/sdcard/Download/` at relay time**: `ls /sdcard/Download/*.apk` succeeds and lists only `app-release-1.apk` and `computer-launcher-pro-v7-5-mod-apkvision.apk`. Re-download before resuming.
+
+### Do not repeat
+- Do not retry that exact `.debug.apk` — the failure is deterministic; no `adb`/`pm` flag bypasses shared-uid signature reconciliation.
+- Do not drive `pm`/`am`/`cmd` from inside the proot; they end in `exec /system/bin/pm`, which SELinux denies. Device work goes through `/root/adb_main.sh`.
+- Do not read the proot's `uid=0(root)` as real root on the device.
+- Do not use `which` here (`bash: which: command not found`) — use `command -v`; and no `find /` sweeps.
