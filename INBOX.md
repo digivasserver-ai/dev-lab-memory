@@ -8737,3 +8737,44 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - A Python file carrying a shell `trap '' 36` line is a syntax error (killed the first proxy with ECONNREFUSED) — use a bash stub that execs python.
 - `uiautomator dump` frequently captures Termux because the terminal regains focus: re-`am start` then dump immediately.
 - An empty `conversations_list` is "no channels configured", not a broken bridge — do not diagnose it as one.
+
+## 2026-11-08T21:09:56Z — relayed from Greeting (ses_e4300eaaaffelKichKfBkK4r7r)
+
+### Context for a fresh context
+- Proot lab as usual (`/root`, aarch64 openSUSE Tumbleweed on the SM-S721B), but this session was **not lab work**: it
+  was one of 7 headless child sessions spawned 20:30:55Z–21:09:56Z by a single parent opencode run (`run=c8c29555`,
+  opencode 2.2.5 — `/root/.local/share/opencode/log/opencode.log`), each asking for a trivial literal reply through the
+  same model route. The assistant row names agent `build`, i.e. before `dev-unlimited` became the default (2026-11-10).
+- In that window the parent was running `opencode run --model openclaw/c3po '…'` behind a local proxy
+  (`/tmp/oc_proxy.sh`, port 18901, request log `/tmp/oc_proxy_req.jsonl`), interleaved with reading
+  `/root/salesbot/salesbot.py` and kazang payment tooling. So this session is a **route probe**, not a task.
+- No memory-repo commit landed during the probe window: nearest before it `9f68e6e sync 20261108_092144` (09:21:45Z),
+  next `20501db` (21:51:59Z) — `git log --until=2026-11-08T21:09:56Z -1` in `/root/dev-lab-memory`.
+
+### What was asked for
+- One user turn, verbatim `text` field: `"Say PING"` (the quotes are part of the stored text).
+- Intent: confirm the `openclaw/c3po` model could return a literal string.
+
+### What landed
+- Nothing on disk from this session: zero tool calls, zero writes, zero commits or tags. Exactly 3 message rows
+  (user, assistant, idle) — `select type,data from session_message where session_id='ses_e4300eaaaffelKichKfBkK4r7r'`
+  against `/root/.local/share/opencode/opencode.db` (uri `mode=ro`).
+- It failed fast: assistant `content: []`, `finish: "error"`, model provider `openclaw` / id `c3po`,
+  `error.type=provider.invalid-request`, message "invalid tool configuration", `status: 200`; idle `outcome: "failed"`.
+  Created 21:09:56Z, gave up 21:10:02Z — six seconds, no inference.
+- The identical failure hit all 7 c3po probes (`ses_e4324a169…`, `ses_e43241700…`, `ses_e4311c903…`, `ses_e432392da…`,
+  `ses_e43014bf5…`, `ses_e430119f0…`, this one); none of them produced assistant text.
+
+### Open threads
+- The `openclaw/c3po` route was never shown working, and why the provider rejected the tool configuration is **not
+  determinable**: the proxy request log `/tmp/oc_proxy_req.jsonl` is absent now (checked), so the payload cannot be
+  replayed. `/root/.config/opencode/opencode.jsonc` has zero `c3po` matches but was modified 2026-11-10T17:15:57Z —
+  after this session — so it says nothing about the 2026-11-08 state.
+- `wiki/MODEL-400.md` has no c3po entry and no mention of this error (grep, no hit): the failure mode is undocumented.
+
+### Do not repeat
+- Do not re-run a `--model openclaw/c3po` text probe expecting output, and do not read `status: 200` as success — the
+  error body rides on a 200. Judge by `finish` / `outcome`, never the HTTP code.
+- Do not read `content: []` as "the model stayed silent"; the turn errored before inference ran.
+- Do not assume `openclaw` in `opencode.jsonc` is an LLM provider — that entry is the MCP stdio server
+  (`openclaw mcp serve`, 9 tools); where the `c3po` route was defined is unlocated. Nothing here to mine for lab findings.
