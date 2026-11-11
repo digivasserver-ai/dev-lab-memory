@@ -8390,3 +8390,36 @@ Do not repeat:
 - A same-shaped relay already exists for `ses_e39b52ff9ffeniM4ta27Ja0trp` (2026-11-10T16:29:42Z, agent `build`). The only new fact here is the agent field flipping to `dev-unlimited`; don't re-derive the rest.
 - Don't treat 38915 input tokens as a cost signal — cost 0, it is the always-on memory layer (1 user turn, 5 output tokens).
 - The request also carried two unrelated session-index rows (`ses_e3daf30f9ffe…`, `ses_e3e3788b7ffe…`); they belong to other sessions and say nothing about this one.
+
+## 2026-11-11T21:24:00Z — relayed from Nvidia email subject scan (ses_e33c69a3fffe7hClfiIpVe131P)
+
+### Context for a fresh context
+- aarch64 openSUSE Tumbleweed proot (SM-S721B), cwd `/root`; memory repo mid-cycle (`MASTER_MAP.md` scans 1332/1333), no device/ADB work in this session.
+- Gmail is reachable only via the lab's App-Password IMAP route (`GMAIL_USER` / `GMAIL_APP_PASSWORD` in `/root/.profile`, documented in `dev-lab-memory/GMAIL.md`); the `google-workspace` MCP returns an OAuth consent URL and refuses every call headless.
+- Prior art that makes the mail relevant: the `nvidia-api` provider pin `nvidia/nemotron-3.5-bolt-e4b` is what the OpenClaw gateway calls (MEMORY-CORE F-035).
+
+### What was asked for
+- One user turn: check the mailbox and say whether anything among the NVIDIA-subject mail is interesting.
+- Intent was a mailbox sweep with a judgement call on relevance, not a lab change.
+
+### What landed
+- Scripts in `/tmp/opencode/`: `gmail_nvidia_headers.py`, `nvidia_digest.py`, `forum_threads.py` (plus throwaway probes `fetch_shape.py`, `gmail_imap_diag.py`, `net_probe.py`).
+- Evidence: `/tmp/opencode/gmail_nvidia_headers.json` = **4,268 rows** (1.4 MB, still on disk) and `nvidia_digest.json` = **29 entries** — VERIFIED now by `ls -la` + `json.load` row count.
+- Count taken with `X-GM-RAW "subject:nvidia"` over `[Gmail]/All Mail` in one connection (52.8 s); control `subject:the` returned 708, so this is a real result, not an empty probe.
+- 4,239 of 4,268 are `notifications@nvidia.discoursemail.com` (Developer Forum) → only **29 real messages**, Jul 25 → Nov 11 2026: `news@nvidia.com` 13, `account@nvidia.com` 4, `noreply-cloud-accounts@nvidia.com` 3, external 8 (Nebius 2, Marktechpost 4, Ollama 1, Medium 1).
+- Security cluster handed to the owner (dates/uids from headers and bodies): account created Jul 25 07:31; "Reset your NVIDIA password" Sep 2 12:30:21 then "password was changed" Sep 2 12:31:05 (44 s); "NVIDIA Passkey Added" Nov 7 08:43 — confirm or revoke sessions at `login.nvgs.nvidia.com`.
+- Forum intel: 504 messages under NVIDIA NIM, 11 threads where catalog-listed free endpoints (`moonshotai/kimi-*`, DeepSeek V4.1 Flash) return 404/403 — the same catalog≠entitlement trap as MODEL-400. Nemotron 3 Ultra 550B multilingual corruption does not hit the pinned `e4b` model.
+- Nothing written outside `/tmp/opencode`; no commits, tags, memory-repo edits, or mailbox mutations.
+
+### Open threads
+- The Gmail filter (`from:(notifications@nvidia.discoursemail.com)` → skip inbox, label `nvidia-forum`) was recommended and **not created** — it mutates the mailbox and awaits the owner's go-ahead.
+- Whether the Sep 2 reset→change pair and the Nov 7 passkey were the owner: **not determinable** from the data.
+- `google-workspace` MCP OAuth is still broken headless; nothing was fixed or filed.
+- The JSON evidence is uncommitted and lives only in `/tmp/opencode` — it is account-mail metadata, so the evidence gate would block it from a commit anyway.
+
+### Do not repeat
+- Do not retry the `google-workspace` MCP route for Gmail; use the IMAP app password (one process, one connection).
+- Do not rebuild the v2 multi-section `UID FETCH` parser: it invented `'?'` uids and crashed before writing JSON, wasting a 4-minute sweep. `BODY.PEEK[HEADER.FIELDS]` / `ENVELOPE` with batch 40 (verified by `fetch_shape.py`) always carries `UID <n>` in tuple metadata.
+- Port 993 is TLS-first and sends no cleartext banner — a `recv` timeout there is expected, not a blocked network (`net_probe.py`).
+- `pkill -f gmail_nvidia_search.py` self-matches the shell that runs it and kills the caller; use `gmail_nvidia[_]search\.py`.
+- Foreground runs kept dying to server restarts; detached `setsid setsid nohup … >log` + polling worked. A diagnostic log briefly held the app password in cleartext and was destroyed with `shred -u`; never log credentials.
