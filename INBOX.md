@@ -8507,3 +8507,42 @@ Do not repeat:
 - A pasted raw token is not auth: bare file, JSON wrapper, and `QODER_API_KEY=` all returned `NonInteractiveAuthRequiredError`; the file needs the full structured payload.
 - `pkill -9 qodercli` cascaded into crashes and bridge 502s — avoid process churn there.
 - `initdb`/`pg_ctl` refuse to run as root; they need postgres (uid 467) owning the data dir. The repeated `rm -rf /root/pgdata` + `su - postgres` cycles kept dying by interruption — the failure was never narrowed to an initdb bug.
+
+## 2026-11-11T22:14Z — relayed from Greeting (ses_e3e3788b7ffeqH0W0ZuJyXWgQc)
+
+Span 2026-11-09T19:28Z → 2026-11-10T14:52Z · agent `build` · 19 user turns · 1.0M in / 30k out tokens · ~8 server restarts interrupted it.
+
+**Context for a fresh context**
+- Mapper loop was healthy and landing fresh scans (1284→1300); `/` sat ~76-80% full (STORAGE_MAP diffs arrived mid-session).
+- `opencode.jsonc` already pinned a default model (the DEFECT-23 fix) and held the openclaw MCP entry. `agy` is the OpenCode CLI (`/root/.local/bin/agy`).
+- No `node` on PATH then (`which` itself is missing); `/usr/bin/python3` 3.13.16 and the uv 3.10.21 shim both present.
+
+**What was asked for**
+- Install Qoder CLI from `https://qoder.com/install` (download first, then run), authenticate it, test model calling.
+- Then explore `github.com/omnirush-ai`, sign Qoder into OpenCode as a provider for CLI model calling, and continue CLI work on `git@github.com:supabase/pg_listen.git`.
+
+**What landed**
+- Qoder CLI v1.1.86: `/root/.local/bin/qodercli` → `/root/.qoder/bin/qodercli/qodercli-1.1.86`; `--version` → 1.1.86 (VERIFIED 2026-11-11).
+- Model calling worked once auth was captured: `qodercli -m "Qwen3.8-Flash" -p ...` answered correctly (~22 s); `--list-models` returns 16 (Auto, Ultimate, Fast, Efficient, Sonus, Cantus, Qwen3.8-Max/Flash, Kimi-K3.1-Pro, GLM-5.3, DeepSeek-V4-Pro/Flash, MiniMax-M3.1-Flash …).
+- Bridge: `/root/qoder-openai-bridge.py` (7756 B), OpenAI-compatible chat/completions on 127.0.0.1:8799 → `qodercli -p`; rewritten 3x, final uses Popen + reader thread + terminate, 120 s timeout.
+- `zypper install -y postgresql-devel` → headers at `/usr/include/pgsql/libpq-fe.h` (VERIFIED); `pg_listen-arm64` built (76880 B, ELF aarch64) and prints its usage banner when run.
+- `/root/pg_listen` exists, origin `https://github.com/supabase/pg_listen.git`, branch master, clean tree.
+
+**Open threads**
+- DEFECT (VERIFIED 2026-11-11): the Qoder provider block landed **inside the `mcp` object**, not at the config root, and uses `"providers"` where OpenCode's key is `provider` — `sed -n '350,366p' /root/.config/opencode/opencode.jsonc`. Qoder is not actually registered as a provider.
+- Bridge is not running; port 8799 refuses connections (python socket probe, VERIFIED 2026-11-11). Nothing supervises it.
+- `qodercli -p` prints its answer then never exits (observed exit 124 under `timeout`) — hence Popen/terminate, not `subprocess.run`.
+- `/root/.qoder/.auth/user` is present now (1516 B, 2026-11-11T22:06Z), i.e. re-captured **after** this session ended — who re-authed is not determinable from this data.
+- `agy --dangerously-skip-permissions -p ...` inside `/root/pg_listen` hung on every retry; the "let agy review pg_listen.c" step never landed.
+- Nothing was committed to the memory repo from this session.
+
+**Do not repeat**
+- Do not `curl | bash`; the installer was saved to `/tmp/qoder-install.sh` and run from disk.
+- `qodercli login` is a browser device-code flow: headless it prints a URL then times out, and the token only lands after browser approval. Re-issuing the URL is useless — the polling window closes.
+- Hand-writing `/root/.qoder/.auth/user` does not authenticate: raw token, `{"access_token": ...}` JSON and a `QODER_API_KEY` env var were all rejected with `NonInteractiveAuthRequiredError` (64 B file vs the real ~1.4 KB structured blob).
+- Deleting `/root/.qoder/.auth/user` to "reset" destroyed a working login — never do that as a debug step.
+- A live credential was pasted into chat as an auth attempt (value omitted here); it was then deleted from disk. Treat it as burned and never re-paste credentials into a session.
+- `pkill -9 -f qoder-openai-bridge` also killed the bridge being launched in the same command; a leftover `qodercli` (pts/1, 20-70% CPU) blocks the next call and must be killed by PID.
+- `ss -tlnp` → "Cannot open netlink socket: Permission denied" and `nc` is absent; probe ports with python `socket.connect`.
+- `find /usr -name libpq-fe.h` hangs — read `/usr/include/pgsql/` directly. GitHub SSH is dead here (`Permission denied (publickey)`) — clone over HTTPS.
+- `agy -p` in headless mode auto-denies tools without an allow-rule → "jetski: no output produced".
