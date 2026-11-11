@@ -8450,3 +8450,29 @@ Do not repeat:
 - Don't re-try `send_gmail_message` through the google-workspace MCP; it demands OAuth. Source `/root/.profile` and use SMTP.
 - `websearch` is out of credits (HTTP 402) — use direct `fetch`/`webfetch` + GitHub API.
 - Won't help: expecting published revenue figures or a Wayback snapshot (no snapshot exists); `git ls-remote gitlab` without `GIT_ASKPASS` (INCONCLUSIVE, not drift); an empty probe after a server restart (kill, not a result — re-check state).
+
+## 2026-11-11T21:34:22Z — relayed from Greeting (ses_e3388d9c2ffeid05ZjKHr4A9C2)
+
+**Context for a fresh context:** lab was silently degraded — supervision stack at **0/17 services**, `loop_watchdog` heartbeat STALE 275 s, pidfile pid 28457 DEAD. opencode itself running as v2.2.6 with `/usr/bin/opencode serve --service` (pid 10024) under proot. Phone (r12s) had been up 56 497 s, so no reboot. Session spanned 21:15:24Z–21:25:59Z, 24 user turns (22 of them WhatsApp relay injections).
+
+**What was asked for:** open with "hi", then one real question — "im having a issue with opencode restarting frequently". Goal: find why opencode keeps dying and coming back. Everything after that was `whatsapp_feed.py` inbound traffic to triage.
+
+**What landed:**
+- Root cause VERIFIED: `com.android.settings` force-stops the Termux package — `dumpsys activity exit-info com.termux` → `reason=10 (USER REQUESTED) subreason=21 (FORCE STOP)`, `stop com.termux due to from pid 24822 (com.android.settings)`; logcat `Force stopping com.termux appid=10386 user=0: from pid 24822`.
+- 13 force-stop events recorded (11-08 11:24, 11-09 22:36, 11-10 ×10, 11-11 23:13 local); the other 3 exits are LOW_MEMORY on 11-07.
+- pid 24822 was `created for com.android.settings`, foreground with keyboard input 23:12:10→23:13:58 — a Settings UI force-stop, not a background killer. "A human tapped it" is inference, not verified.
+- Fixed: `/root/devlab_ensure_stack.sh` → `VERIFIED - heartbeat after 2s, daemon pid 16014`; re-checked now → `loop_watchdog.sh --status` = `17/17 up, supervision gap: none`.
+- Doc written: `/root/dev-lab-memory/wiki/TERMUX-FORCE-STOP.md` (3613 B). It did land — commit `8d6699e auto scan 20261111_212845`, `git log gitlab/master..HEAD` empty, so it is pushed (the session's own report said "uncommitted"; that is stale).
+- No services, scripts or configs were modified other than the revival + that one wiki file. No commits or tags made by hand.
+
+**Open threads:**
+- The session itself was killed mid-task at ~21:24Z by the same fault — so the trigger recurred *during* the diagnosis; a second force-stop was NOT confirmed (ADB transport dropped, `no r12s transport found within 8s`), so it is **INCONCLUSIVE**, not a match.
+- Nothing prevents recurrence: force-stop by Settings still self-heals from nothing (a force-stopped app cannot relaunch itself or be relaunched by its own children). No device-side mitigation applied.
+- `opencode.db` is 458 MB and version 2.2.7 is available — flagged, not acted on.
+- WhatsApp inbound never answered: no replies drafted or sent, owner was asked whether to reply. Catalog of the groups: …1517079056 (sales chatter, "Sold"/"Reserved"), …1473599080 (community/referral).
+
+**Do not repeat:**
+- `TracerPid: 9362` on every proc is **proot's own ptrace** — it is not a stray debugger and not the cause (first hypothesis, wrong).
+- proot's `/proc/uptime` and `/proc/stat` are fake static files bind-mounted by proot-distro — "up 0 days 00:02" is an artifact, never evidence of a reboot. Use `adb_main.sh shell 'cat /proc/uptime'` (real value 56497 s).
+- Ruled out and not worth re-testing: Doze whitelist (Termux IS whitelisted `user,com.termux,10386`), phantom process killer (`settings_enable_monitor_phantom_procs=false`), Ice Box/Thor freeze (Termux absent from `pm list packages -d`), reboot.
+- Do not "restart opencode" with a force-stop; use `/root/devlab_ensure_stack.sh` — force-stop is the only action nothing recovers from.
