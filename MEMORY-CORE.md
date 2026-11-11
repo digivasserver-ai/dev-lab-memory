@@ -52,6 +52,8 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-051 [S] `com.termux/.app.RunCommandService`: AM refuses `Requires permission com.termux.permission.RUN_COMMAND` — `allow-external-apps=true` cannot help, the gate is before the app's code
 - F-052 [S] `io.github.swiftstagrime.termuxrunner` holds that permission but exposes no run intent (widget / QS tile / event only)
 - F-053 [S] `com.termux.widget` is not installed; the classic widget entry point does not exist here
+- F-054 [S] **changing RAM Plus reboots the phone** (`ro.boot.bootreason=reboot,rampluschanged`, `sys.boot.reason`) and does **not** resize zram on this build: `persist.sys.zram.ram_expand_size=2048` while `disksize`=6442450944 (6 GiB) and `mem_limit`=0. It is a reboot button, not a memory knob. A real cap needs root (`/sys/block/zram0/mem_limit`). Detail wiki/SM-S721B-TUNING.md §14
+- F-055 [S] **one proot holds the whole lab**: every supervised service, the watchdog, opencode and the session all show the same `TracerPid` (proot launched `--kill-on-exit`), so that proot exiting SIGKILLs everything at once. Check with `awk '/^TracerPid/{print $2}' /proc/<pid>/status`. Detail wiki/TERMUX-FORCE-STOP.md
 
 ## Open
 - F-060 [V] live screen mirroring is uncovered (stills and recordings all work) — affects `wiki/TV-LINK-FLOATING-CONTROLLER.md`

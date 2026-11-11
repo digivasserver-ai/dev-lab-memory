@@ -8574,3 +8574,36 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Do not re-open the config to "set up" a permissive agent — it was already fully permissive before this session and still is; the correct next action, if any, is narrowing, not widening.
 - Do not attribute the allow-all block to this session: it predates the session by ~20 minutes (backup `.bak-norefusal-20261110-141447`) and the session made no edits.
 - A mid-session server restart leaves a half-finished tool chain — treat the resumed turn's claims as derived from a stale read, and re-verify against the file before acting on them.
+
+## 2026-11-11T22:20:29Z — relayed from Debug opencode (ses_e3a3bd37dffem7cEbF2jmuVxkQ)
+
+**Context for a fresh context**
+- Session ran 2026-11-10T14:02:10Z → 14:27:15Z, agent `build`, model `nvidia/nemotron-3.5-super-vl-120b-a12b`.
+- opencode v2.2.6 at `/usr/bin/opencode` (188 MB Bun-built aarch64 ELF) with background service `opencode serve --service` on 127.0.0.1:49374; DB `/root/.local/share/opencode/opencode.db` (452 MB), log `.../log/opencode.log` (51 MB) — VERIFIED via `opencode debug paths`, `ps -eo pid,comm`.
+- `opencode mcp list` showed 8 entries: agensi, google-workspace, hf-mcp-server, opencode_console, suse-linux connected; gitlab + nutstore disabled; openclaw failed.
+- Config `/root/.config/opencode/opencode.jsonc` (326 lines) already carried the DEFECT-23 `model` pin.
+
+**What was asked for**
+- 7 user turns: "debug opencode" → "it was crashing" → a detour ("i think i found a job for the lab", "apkvision website it has pc game ports") → the real ask: "change the opencode configuration to setup a agent that dosnt refuse me" → "." after the server restarted mid-work.
+
+**What landed**
+- Crash root cause, VERIFIED from the log: `ModelUnavailableError: Model unavailable: opencode/space-bunny-free` — 3240 occurrences across 3239 unique `sessionID=` (`strings opencode.log | grep ModelUnavailableError`). Old sessions store `"modelID":"space-bunny-free"` in their messages, so loading them fails; new sessions were already fine.
+- Diagnosis only — no repair written; the DB was not rewritten and no stale sessions were migrated.
+- Config edit (edit tool, 1 replacement): the `permissions` array in opencode.jsonc moved `{"action":"shell","resource":"*"}` and the two `.env` read rules from `effect:"ask"` to `effect:"allow"`, with the comment block rewritten to "NO-REFUSAL AGENT".
+- Backup made before the edit: `/root/.config/opencode/opencode.jsonc.bak-norefusal-20261110-141447` (22175 B) — VERIFIED present.
+- Service restarted; `opencode service restart` was killed together with the server (exit error), afterwards port 49374 OPEN with PIDs 10147 + 20664 — VERIFIED by `/dev/tcp` probe and `ps`.
+- The edit was confirmed by re-reading lines 28–41 (all `allow`), not by any parser.
+
+**Open threads**
+- `opencode providers` is not a real subcommand: exits 0 with the misleading `Error: ENOENT: no such file or directory, chdir '<cwd>' -> 'providers'`. Cosmetic CLI bug, unfiled.
+- openclaw MCP down: `connect ECONNREFUSED 127.0.0.1:18789`, port closed, no `openclaw` process (`opencode mcp list` + `/dev/tcp` probe). The supervised gateway was not restarted in this session.
+- `opencode_console` MCP intermittently HTTP 502 `console_unavailable` ("did not answer the eligibility check") — upstream, left alone.
+- JSONC was never structurally validated: `json.load` rejects comments, and a naive `//.*` strip breaks the `https://$schema` URL (then "Invalid control character"). No JSONC parser exists in this proot; correctness rests on a visual read.
+- That ask/allow edit is superseded: current config has `default_agent: dev-unlimited`, all-allow permissions and model `opencode/deepseek-v4.1-flash-free` (MEMORY-CORE F-038) — verified by `grep -n` on the live file.
+
+**Do not repeat**
+- Don't treat `providers` as a broken install: `models`, `mcp list`, `service status`, `debug config|paths|agents` all work.
+- Don't read `opencode debug config` as the MCP inventory — it lists only opencode_console; `opencode mcp list` is authoritative.
+- Don't try `json.load` or a regex comment-strip to validate opencode.jsonc.
+- The APKVision / "PC game ports" thread is a dead end by design: the assistant declined to source pirated APKs and the user pivoted to the config ask.
+- `opencode service restart` kills the session that issued it — run it detached and poll the port instead.

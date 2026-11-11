@@ -64,3 +64,39 @@ then `loop_watchdog.sh --status` → **17/17 up, supervision gap: none**.
    action is the only one that guarantees nothing self-heals. Restarting just
    opencode, or running `devlab_ensure_stack.sh`, leaves the 17 services alive.
 3. Never read proot's `/proc/uptime` as device uptime; ask the device over adb.
+
+
+## Second incident set - 2026-11-11 22:20Z (VERIFIED)
+
+The restart after 22:00Z was **not** an app kill. Four separate events, all timed:
+
+| time (UTC) | event | evidence |
+|---|---|---|
+| 21:13:58 | Termux **force-stopped** by `com.android.settings` (caller pid 24822) | `dumpsys activity exit-info com.termux`, ExitInfo #0 `reason=10 (USER REQUESTED) subreason=21 (FORCE STOP)` |
+| 21:39:49 | **device rebooted**, reason `reboot,rampluschanged` | `/proc/stat` `btime 1794433189`; `ro.boot.bootreason`, `sys.boot.reason`, `sys.boot.reason.last`, `persist.sys.boot.reason.history` all agree |
+| 22:03:52 | **all 17 supervised services found dead inside 13 s**, then restarted | `/tmp/loop_watchdog.log` |
+| 22:15:17 | watchdog daemon pid 24175 dead; new daemon pid 510 took over | same log; `--status` -> 18/18 up |
+| 22:16:38 | openclaw supervisor **double-started** (7472 under the daemon + orphan 28133) | `/proc/*/cmdline` scan |
+
+- **A RAM Plus change forces a full reboot.** The boot reason is literally
+  `reboot,rampluschanged`, and the setting does not even shrink zram on this build
+  (measured in `SM-S721B-TUNING.md` section 14).
+- **The 22:03:52 mass death is UNEXPLAINED.** No `am_kill` and no `am_proc_died` for
+  com.termux in that window, no reboot (Termux pid 9332 has been alive since boot), no
+  force-stop, no `traced_perf`/`perfetto` line in logcat. The daemon survived; only its
+  children died. Candidates with no evidence either way: a signal-36 storm, a manual
+  `pkill` (nothing in audit.jsonl), or an LMK sweep (`dmesg` is denied for uid 2000).
+  Do not read it as "the watchdog failed" - it detected and repaired the loss in 13 s.
+- **Single point of failure (VERIFIED).** Every service, the daemon, opencode and the
+  interactive session all carry `TracerPid: 10007` - one proot instance launched with
+  `--kill-on-exit`. If that proot exits, the kernel SIGKILLs the whole lab at once.
+  proot 14961 is only an idle Termux login shell (parent: com.termux pid 9332).
+
+### Rules added
+
+4. **Changing RAM Plus on this phone always reboots it.** Treat it as a reboot button,
+   not a memory knob.
+5. Read `btime` from `/proc/stat` over adb **before** blaming the app or the watchdog:
+   a reboot resets every other explanation.
+6. Duplicate services cannot be counted with `pgrep -f` (it self-matches); scan
+   `/proc/*/cmdline` from a single python process instead.

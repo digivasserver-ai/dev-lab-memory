@@ -247,3 +247,38 @@ gcc -O3 -mcpu=native -o /root/devlab_bench/bench_mem \
    own check is authoritative.
 6. **A killed or empty probe is INCONCLUSIVE, never zero.** `adb_main.sh` failing with
    `no r12s transport found within 8s` says nothing about the device.
+
+7. **proot's `/proc/uptime` is a static fake - re-confirmed.** While the device reported
+   `2280 s` of uptime over adb, the proot read `124.08 1164.47`. Every local `uptime`,
+   `ps etime` and boot-time calculation inside the container is therefore void; ask the
+   device.
+
+## 14. RAM Plus / zram: the 2 GB setting never reaches the kernel (VERIFIED 2026-11-11 22:20Z)
+
+| what | value | how |
+|---|---|---|
+| Samsung setting | `persist.sys.zram.ram_expand_size = 2048` (MB) | `getprop` over adb |
+| zram block devices | **zram0 only** | `ls -d /sys/block/zram*` |
+| zram0 disksize | `6442450944` = **6 GiB** | `cat /sys/block/zram0/disksize` |
+| mem_limit (mm_stat field 4) | **0** = unlimited | `cat /sys/block/zram0/mm_stat` |
+| SwapTotal | `6291452 kB` = 6 GiB | `/proc/meminfo` over adb |
+| mm_stat | orig 3048144896, compr 897682950, mem_used 958967808, mem_used_max 1301278720 | ratio **3.40x** |
+
+So the 2 GB value is *stored* (that is what Device care shows) but the kernel still has a
+6 GiB swap disk with no `mem_limit`, and changing it costs a full
+`reboot,rampluschanged` reboot each time.
+
+Two things that make this less alarming than it looks:
+
+- The RAM cost is **not** 6 GiB. zram only occupies RAM for pages actually written:
+  `mem_used` is 958 MB now (peak 1.24 GiB), i.e. ~0.94 GiB of the 7.06 GiB `MemTotal`.
+- Shrinking the *disk* would not free that RAM anyway; only `mem_limit` (a root-writable
+  sysfs file) can cap it, and `su` is absent on this handset.
+
+**Recommendation: stop changing RAM Plus.** It reboots the phone every time and the value
+it writes is not honoured by the kernel on this build. The knob that would do what the
+owner wants is `/sys/block/zram0/mem_limit`, which needs root - see
+`apply_root_s721b.sh` for the staged version.
+
+Trap: **`/proc/swaps` is Permission denied** for the shell uid on this handset. Read
+`SwapTotal` from `/proc/meminfo` instead, or `dumpsys meminfo`.
