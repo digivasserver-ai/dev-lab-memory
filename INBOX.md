@@ -8476,3 +8476,34 @@ Do not repeat:
 - proot's `/proc/uptime` and `/proc/stat` are fake static files bind-mounted by proot-distro — "up 0 days 00:02" is an artifact, never evidence of a reboot. Use `adb_main.sh shell 'cat /proc/uptime'` (real value 56497 s).
 - Ruled out and not worth re-testing: Doze whitelist (Termux IS whitelisted `user,com.termux,10386`), phantom process killer (`settings_enable_monitor_phantom_procs=false`), Ice Box/Thor freeze (Termux absent from `pm list packages -d`), reboot.
 - Do not "restart opencode" with a force-stop; use `/root/devlab_ensure_stack.sh` — force-stop is the only action nothing recovers from.
+
+## 2026-11-11T22:07:12Z — relayed from Greeting (fork #1) (ses_e3daf30f9ffe56BmZ2ZFoGpqjY)
+
+**Context for a fresh context**
+- Fork of `ses_e3e3788b7ffeqH0W0ZuJyXWgQc` (boundary before `msg_1c250b806001mISC4bBACUafju`), dir `/root`, agent `build`, model `nvidia/nemotron-3.5-super-vl-120b-a12b`; span 2026-11-09T21:57Z → 2026-11-10T16:02Z, 22 user turns.
+- Ended without a finish: `session_v2.idle_outcome=failed`, "Execution was interrupted repeatedly and will not be resumed automatically." (opencode.db).
+- Lab baseline: 17 supervised services incl. `ai_memory_layer_v2.py`; Qoder CLI had just been installed by the parent session.
+
+**What was asked for**
+- One arc: finish Qoder CLI auth so model calling works (installed, bridge built, never authenticated). Second: explore `omnirush-ai`, then `supabase/pg_listen` + `supabase/dbdev`. Third: "add the git to the lab and link together to have the full function" — make pg_listen drive the memory layer.
+
+**What landed**
+- Qoder CLI v1.1.86: `/root/.local/bin/qodercli` → `/root/.qoder/bin/qodercli/qodercli-1.1.86`. VERIFIED 2026-11-11: `qodercli -m "Qwen3.8-Flash" -p "reply with OK only"` → `OK`, rc=0.
+- `/root/qoder-openai-bridge.py` (7756 B) — OpenAI chat/completions → `qodercli -m … -p …` on 127.0.0.1:8799; provider block `qoder` at `/root/.config/opencode/opencode.jsonc:351-361`.
+- Auth finally landed outside the session: `/root/.qoder/.auth/user`, 1516 B, mtime 2026-11-10 16:18Z, ~16 min AFTER the abort — the user completed it, not the agent.
+- `/root/pg_listen/` cloned (HTTPS), built `pg_listen` 76880 B aarch64 ELF (`file`) via `cc -I/usr/include/pgsql -L/usr/lib64 pg_listen.c -lpq`; its own git repo, HEAD `18b384c` "Initial import…", tracks source + `MPC-MEMORY-LOOP.md` (2709 B), binary gitignored.
+- zypper installed `postgresql18-server-18.6`, `postgresql-devel`, `libpq5` (`rpm -qa`).
+- Memory repo untouched by this session: `grep -rl pg_listen /root/dev-lab-memory` hits only auto-generated `sessions/terminal_*` ps snapshots.
+
+**Open threads**
+- initdb never succeeded: `/root/pgdata/global/pg_control` MISSING → no server, no NOTIFY, so the pg_listen→memory link is documentation only, never exercised.
+- Bridge not running (`pgrep -af qoder-openai-bridge` → self-match only), so the `qoder/…` provider in opencode.jsonc would fail today; opencode→bridge→qoder end-to-end unverified.
+- pg_listen is neither in the lab memory repo nor in `loop_watchdog.sh` SVC_TABLE.
+- The session's first turn was an opencode.ai console OAuth/MCP link; whether it completed is not determinable from the DB.
+- DEFECT in `/root/pg_listen/MPC-MEMORY-LOOP.md`: says "statically linked" (`file` → dynamically linked) and "cloned from git@github.com:…" (clone was HTTPS after SSH `Permission denied (publickey)`). Left unfixed.
+
+**Do not repeat**
+- Never delete `/root/.qoder/.auth/user` to "reset" — that destroyed a working 1176-B auth at 21:16Z and cost hours. `qodercli login` device-flow cannot finish headless; only a browser on another device works.
+- A pasted raw token is not auth: bare file, JSON wrapper, and `QODER_API_KEY=` all returned `NonInteractiveAuthRequiredError`; the file needs the full structured payload.
+- `pkill -9 qodercli` cascaded into crashes and bridge 502s — avoid process churn there.
+- `initdb`/`pg_ctl` refuse to run as root; they need postgres (uid 467) owning the data dir. The repeated `rm -rf /root/pgdata` + `su - postgres` cycles kept dying by interruption — the failure was never narrowed to an initdb bug.
