@@ -963,6 +963,49 @@ Termux-side `~/devlab_keepalive.sh` and `/root/devlab_ensure_stack.sh` still dec
 should call `loop_watchdog.sh --health` and treat rc 1 as "kill the stopped tracee and relaunch". Until that
 wiring lands, a freeze is visible but still manual.
 
+**2026-11-11 — the freeze reproduced inside the repair path itself, and SIGCONT does not fix it (VERIFIED).**
+
+After a host-side server restart wiped the proot tree, the keepalive ran the previous `devlab_ensure_stack.sh`
+at 10:52 and it printed success from `$!`. It had in fact left this behind for 9 hours:
+
+```
+ps -o pid,ppid,stat,etime,time,args -p 18806
+ 18806  1  t  09:14:55  00:00:00  setsid nohup /root/loop_watchdog.sh --daemon
+pgrep -P 18806            # (empty - no child, the daemon was never exec'd)
+kill -CONT 18806          # state stays `t`
+```
+
+Three facts worth carrying forward:
+
+1. **A launch is not a running daemon, and `$!` is not evidence.** The `setsid` wrapper can be stopped before
+   it execs, so a script that reports `started pid $!` lies by construction.
+2. **`kill -CONT` cannot revive a tracee in a ptrace group-stop whose tracer is gone** — it stayed `t` through
+   SIGCONT and needed `kill -KILL`. Anything that "resumes" a frozen daemon by signalling it is wrong.
+3. **The daemon's own duplicate guard actively blocked the repair.** `setup_watchdog_pidfile` accepts a pid if
+   `kill -0` succeeds, and `kill -0` succeeds on a stopped process. With a stale pidfile naming a stopped
+   daemon, a fresh launch prints "already running" and exits 0. Every repair path must `rm -f` the pidfile
+   *before* launching.
+
+`devlab_ensure_stack.sh` was rewritten around those three facts (backup: `devlab_ensure_stack.sh.bak-20261110-heartbeat`
+holds the pre-rewrite version). It now: checks `--health` first (authoritative), falls back to a *sticky*
+`t`-state test (5 samples over 4 s, because one `t` sample is a normal proot syscall boundary), kills the
+tracee **and** its tracer, removes the pidfile, launches, then **waits up to 40 s for a heartbeat newer than
+the launch time** and retries up to 3 times in the parent. It reports `INCONCLUSIVE` and a non-zero exit if no
+attempt produces a heartbeat.
+
+Verified end to end on a real stale state (heartbeat 249 s old, pidfile naming a dead pid):
+
+```
+deploy: STALE -> heartbeat stale - no live pid (30617)
+deploy: launch attempt 1/3
+deploy: VERIFIED - heartbeat 1794428290 after 2s, daemon pid 28457 state S     rc=0
+```
+
+**Residual gap:** the daemon still has no defence against being launched into a wrapped stop, and the Termux
+keepalive is the only caller of this script, so if Termux itself is killed the gap stands. The heartbeat makes
+the failure *visible* within 120 s and the next keepalive cycle repairs it, which is a large improvement over
+9 hours of silent decay, but it is detection plus recovery, not prevention.
+
 ### DEFECT-43 — `memory_sync.sh` did not return within 180 s, leaving 2 commits unpushed (found 2026-11-09, OPEN)
 
 `/root/memory_sync.sh` was run foreground with a 180 s cap to push the day's doc edits. It never
