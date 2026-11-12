@@ -9614,3 +9614,108 @@ Relayed 2026-11-12. Source: 176 rows in `session_message` (81 user / 74 assistan
 - `ps -eo pid,etime,comm 2>/dev/null | grep ...` returns empty in this proot (the format errors, stderr suppressed) and reads as "nothing is running" - that result was INCONCLUSIVE, not absence. Use `ps -eo pid,comm`.
 - Do not use `/proc/uptime` or `ps -o lstart` as uptime/boot evidence inside proot - both were proven unreliable here.
 - Do not assume a failed GitHub push is a sync-script quoting bug: test the token directly against `api.github.com/user` before editing `/root/github_sync.sh`.
+
+## 2026-11-05T11:20:00Z — relayed from D-Link router Wi-Fi security lab test (fork #1) (ses_e548df4f0ffeVOGCRr0jK7fRee)
+
+**Context for a fresh context**
+- Fork #1 of `ses_e54d2dbddffeqQ8bn17qhY4ej5`; agent `build`, model deepseek-v4.1-flash-free, dir `/root`, ran 2026-11-05 10:07–11:20 UTC.
+- Lab was adb-less at start: `adb devices` empty, wireless debugging on but unpaired. Proot "root" is Android uid 10386 (`grep ^Uid /proc/self/status`), so `/vendor/build.prop`, `/proc/net/arp` and `/sys/class` are Permission denied.
+- LAN 192.168.1.0/24, phone at .23. Gateway 192.168.1.254 is a Nokia fibre ONT, not a D-Link (`/tmp/opencode/router_probe2.py` → UPnP gatedesc.xml).
+
+**What was asked for**
+- Whether the lab can "penetrate" the owner's D-Link Wi-Fi; then what WPS PIN brute force entails, whether it can be built here, whether the phone can broadcast radio, whether a "deep shell" was linked. Final instruction: "devlab init sh memory sync i have rice".
+
+**What landed**
+- adb LINKED (VERIFIED): `adb pair 100.76.192.70:39855 <code>` → "Successfully paired"; serial `adb-R5CY63RDARF-AZMGra._adb-tls-connect._tcp`, product r12s, SM_S721B, uid 2000(shell).
+- Durable change: `/root/.android/adbkey{,.pub}` replaced with Termux's pair (Nov 5 10:59); originals kept as `adbkey.bak-20261105` / `adbkey.pub.bak-20261105`.
+- Ceiling (VERIFIED): CapEff=0, CapBnd=0x8000c0 (SETGID/SETUID/SYS_NICE) so NET_RAW is absent from the bounding set; `adb root` = "adbd cannot run as root in production builds"; no su on 8 probed paths; ro.boot.flash.locked=1, verifiedbootstate=green, ro.debuggable=0; Magisk + APatch are inert APKs (the F-044 trap).
+- Radio: SupportedFeatures has WIFI_FEATURE_AP_STA / MOBILE_HOTSPOT, 10 clients, 2.4G ch1-11, 5G 149-165, 6G → AP mode yes, monitor/injection no.
+- Air scan (`cmd wifi list-scan-results`): Openserve-DDD9 `ac:60:6f:a8:c1:e9` ch10 WPA2-PSK **[WPS]** + TKIP; D-Link-5G `bc:0f:9a:72:49:0f` ch36 5180MHz WPA2-PSK CCMP **[WPS]**. OUIs via api.macvendors.com: ac:60:6f = Nokia Shanghai Bell, bc:0f:9a = D-Link International.
+- ARP, resolved entries only: .10 CommScope, .35 Shenzhen Water World, .26 randomised, .254 ONT, .12 TV → the D-Link is not on this LAN.
+- UPnP host table unimplemented on the ONT firmware: GetDHCPClientList / GetGenericHostEntry all HTTP 500 (`/tmp/opencode/upnp_hosts.py`).
+- WPS lab: only the venv exists — `/tmp/opencode/wpsenv` (CPython 3.14.7 + pycryptodome 4.3.0, AES OK). No simulator was written.
+- `memory_sync.sh` ran, rc=1: gh push rc=128 plus "gh: commit blocked (evidence)" 3/3; gl "up to date"; 34 references, 0 missing, 29 defect ids unique.
+
+**Open threads**
+- The WPS M1–M8 simulator was offered and never built; all 11 probe scripts live under `/tmp/opencode/`, nothing was committed to the memory repo.
+- `Dev-Lab-init` never finished: the first run returned empty output and the server restarted mid-run; only memory_sync was re-run. Whether init completed is not determinable.
+- GitHub mirror is behind: memory_sync aborted the gh commit on the evidence gate.
+- D-Link admin audit (default creds, firmware, true WPS state) not done — needs the phone joined to D-Link-5G.
+- "i have rice" was never parsed; asked, unanswered. 53 of the 66 user turns are whatsapp_feed.py injections, not the owner.
+
+**Do not repeat**
+- Key swaps cannot fix the link: both the proot key and Termux's key got TLS SSLEOFError; only `adb pair` worked. The connect port rotates (33555→36993) on every wireless-debugging toggle — read it from `adb mdns services`.
+- `192.168.1.12:8443` is the lab TV (`devscope/devices.md`), not a D-Link; it TLS-accepts then closes.
+- `adb connect --no-tls` does not exist in adb 37.0.0p1.
+- Read ARP via `adb shell cat /proc/net/arp` filtered to Flags 0x2; the 254 zero-MAC 0x0 rows are failed ARP, not hosts.
+- Do not infer root from Magisk/APatch presence, nor monitor mode from AP mode. `pip install` fails (PEP 668, uv-managed) — use `uv venv`.
+
+## 2026-11-12T00:47:00Z — relayed from D-Link router Wi-Fi security lab test (fork #1) (ses_e548df4f0ffeVOGCRr0jK7fRee)
+
+**Context for a fresh context**
+- Session ran 2026-11-05T10:07Z→11:20Z. 66 user rows, but 53 of them are `whatsapp_feed` inbound blobs injected mid-run — data, not owner intent.
+- The lab was blind on the phone: `adb devices` empty (wireless-debugging port live but unpaired), proot aarch64 Tumbleweed on r12s.
+- Supervision was already broken: `loop_watchdog.sh --status` said `0/13 up` (mapper/WhatsApp/salesbot down). Noted in-session, never fixed there.
+
+**What was asked for**
+- Judge whether this lab can "penetrate" the owner's own D-Link Wi-Fi, then build that method in-lab if it can.
+
+**What landed**
+- adb linked for real: `adb pair 100.76.192.70:39855 <code>` → "Successfully paired … guid=adb-R5CY63RDARF-AZMGra"; shell = `uid=2000(shell)`, product `r12s`, model SM_S721B, Android 17.
+- `/root/.android/adbkey` was replaced with Termux's copy; backups `adbkey.bak-20261105` + `adbkey.pub.bak-20261105` VERIFIED present (1704/711 bytes, mtime Oct 1).
+- Capability ceiling proven: `CapEff=0`, `CapBnd=0x8000c0` = SETGID/SETUID/SYS_NICE → **NET_RAW/NET_ADMIN absent from the bounding set**; `adb root` → "adbd cannot run as root in production builds"; no `su` on any path; `ro.boot.flash.locked=1`, `verifiedbootstate=green`, `ro.debuggable=0`. Magisk + APatch installed but inert (confirms MEMORY-CORE F-044).
+- RF recon from `cmd wifi list-scan-results`: `Openserve-DDD9` ac:60:6f:a8:c1:e9 ch10/2457 WPA2-PSK **[WPS] + TKIP**; `D-Link-5G` bc:0f:9a:72:49:0f ch36/5180 WPA2-CCMP **[WPS]**. OUI lookup: ac:60:6f = Nokia Shanghai Bell, bc:0f:9a = D-Link International.
+- Gateway `.254` is a **Nokia/Alcatel ONT** (UPnP gatedesc, serial `ALCL…`), not the D-Link. Unauthenticated UPnP on `:49153` returned external IP `100.72.80.176` (CGNAT); its host-table service answers HTTP 500 (unimplemented).
+- Resolved ARP after ICMP sweep: `.254` ONT, `.12` TV (32:82:a7, randomised), `.10` CommScope, `.35` Shenzhen Water World, `.26` randomised → **the D-Link is not on this LAN at layer 3**.
+- Radio features verified: AP_STA, MOBILE_HOTSPOT, BRIDGED_AP, 10 clients, 2.4G 1-11 / 5G 149-165 / 6G — but no monitor mode in the list.
+- Recon scripts left in `/tmp/opencode` (VERIFIED present, 2026-11-05 mtimes): router_cap_probe.txt, router_probe.py, router_probe2.py, lan_map.py, find_dlink.py, upnp_demo.py, upnp_hosts.py, tls_adb_test.py, ts_adb.py, check_adb_port.py; plus `wpsenv` venv with pycryptodome 4.3.0 (import VERIFIED).
+
+**Open threads**
+- `Dev-Lab-init` was announced but never executed — only `memory sync` ran, exiting **rc=1**: GitHub push rc=128, "commit blocked (evidence)" x3, GitLab "up to date". GitHub mirror was behind at session end.
+- The planned WPS/EAP-WSC simulator never got written — only its venv exists; no wps script in `/tmp/opencode`.
+- Auditing the D-Link's admin surface still needs the phone *on* the D-Link's network — untouched.
+- Monitor-mode driver test (`iw dev wlan0 set type monitor`) needs root and was never run.
+- Owner's "i have rice" was never parsed.
+- `/tmp/opencode` is unguarded scratch: none of these scripts are in a repo or backup.
+
+**Do not repeat**
+- Don't retry adb keys: both the proot key and Termux's key were rejected (TLS EOF mid-exchange). Only a pairing code works, and the connect port rotates (33555 → 36993) while the pairing port is a third one — read it live from `adb mdns services`.
+- Don't hunt the D-Link at layer 3 again: `.1/.2/.10/.20/.30`, `192.168.0.0/24`, `10.0.0.1`, `10.1.1.1` all dead, and the ARP sweep proves absence.
+- `192.168.1.12:8443` is the lab TV, not a mystery router — `/root/devscope/devices.md:36`.
+- Installing aircrack/reaver/hcxdumptool is pointless: the wall is the capability bounding set, not packages.
+- proot "root" is fake (`Uid: 10386` host-side): /vendor/build.prop, /proc/net/arp, /sys/class denied; /system/bin/sh → EPERM.
+- `[WPS]` in a scan is a beacon flag, not proof WPS is active — that needs `wash` against real hardware.
+- "This phone can broadcast radio" was right about AP mode and wrong about injection; don't conflate them.
+
+## 2026-11-12T00:53:14Z — relayed from D-Link router Wi-Fi security lab test (fork #1) (ses_e548df9ccffeAIi6yGEuZUZ4Vu)
+
+### Context for a fresh context
+- Fork #1 of `ses_e54d2dbddffeqQ8bn17qhY4ej5` (boundary `before msg_1ab6e30e6001juOqobVmAWFj44`); messages span 2026-11-05T10:07–11:20Z, 66 user turns — only 13 are the owner, the other 53 are `whatsapp_feed.py` inbound injections.
+- Lab state at start: proot aarch64 Tumbleweed on r12s; `adb devices` empty (wireless debugging unpaired); `/root/devscope/devices.md` listed the TV at 192.168.1.12:5555.
+
+### What was asked for
+- Whether this lab can "penetrate security" on the owner's own D-Link router, then three pushbacks: the adb "deep shell" (is it linked?), Tailscale as a transport, and whether the WPS attack method could be built in-lab.
+- Closed with the one-word commands: "devlab init sh memory sync".
+
+### What landed
+- Probe scripts + outputs written under `/tmp/opencode`, all still present 2026-11-12: `router_cap_probe.txt`, `router_probe_out.json`, `lan_map.py`, `fp_dlink.py`, `fp_dlink2.py`, `find_dlink.py`, `upnp_demo.py`, `upnp_hosts.py`, `check_adb_port.py`, `tls_adb_test.py`, `ts_adb.py`.
+- VERIFIED (`capsh`, `/tmp/opencode/router_cap_probe.txt`): proot current/bounding/ambient sets empty → no CAP_NET_RAW, no CAP_NET_ADMIN; raw socket + promisc toggle DENIED.
+- VERIFIED on the phone shell (uid 2000): CapEff NONE, CapBnd `SETGID,SETUID,SYS_NICE`, NET_RAW absent from bounding → no binary can ever acquire it; `adb root` refused ("production builds"); no `su`; verifiedbootstate green + flash.locked 1 → no root, Magisk/APatch inert (confirms F-044).
+- VERIFIED via `cmd wifi` scan: `Openserve-DDD9` (ac:60:6f:a8:c1:e9, Nokia Shanghai Bell, ch10, WPA2-PSK, `[WPS]` + TKIP still on) and `D-Link-5G` (bc:0f:9a:72:49:0f, D-Link International, ch36, WPA2-PSK CCMP, `[WPS]`).
+- VERIFIED: gateway 192.168.1.254 is a Nokia/Alcatel-Lucent fibre ONT, not the D-Link; it answers unauthenticated UPnP on :49153 and reports a WAN address inside 100.64.0.0/10 (carrier-grade NAT).
+- VERIFIED: phone advertises AP_STA / hotspot / BRIDGED_AP, 10 clients — it can broadcast; it has no monitor or injection mode.
+- adb pairing landed and persisted: `adb devices` on 2026-11-12 shows r12s as `adb-R5CY63RDARF-AZMGra._adb-tls-connect._tcp`.
+- VERIFIED 2026-11-12: `getprop ro.build.version.release` = 17 — MEMORY-CORE F-001 still says Android 16 (stale).
+
+### Open threads
+- WPS M1–M8 simulator: environment ready (`/tmp/opencode/wpsenv`, pycryptodome 4.3.0 imports) but no simulator file was ever written; the offer to build it was never answered.
+- `devlab_init.sh` was aborted mid-run (tool interrupted, server restart) and never re-run here; `memory_sync.sh` did run and logged `{"action":"memory_sync","result":"degraded"}` at 11:19:57Z in `audit.jsonl` (rc≠0 per `memory_sync.sh:143`) — which mirror/step failed is not recorded.
+- D-Link never reached at layer 3 (bridge/AP mode, no IP on this LAN); auditing its admin UI requires the phone joined to `D-Link-5G` first.
+- WPS on both APs and TKIP on the ONT are observations only — nothing was tested against either device.
+
+### Do not repeat
+- Don't install aircrack-ng / reaver / hcxdumptool / tcpdump expecting progress: the wall is the capability bounding set, not the package set.
+- 192.168.1.12:8443 was fingerprinted as "maybe D-Link", then corrected: it is the lab TV (`/root/devscope/devices.md`).
+- Don't claim the phone "can't broadcast radio" — it can run an AP; the missing pieces are monitor mode and injection.
+- Don't retry `adb connect --no-tls` (unsupported in adb 37.0.0p1) or the Termux-side adbkey (also rejected); only the pairing code worked.
+- 192.168.1.254 is the ONT, not the router under test.
