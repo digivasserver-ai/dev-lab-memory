@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-12T17:08:42+00:00 | scan_id=1487
+Updated: 2026-11-12T17:22:42+00:00 | scan_id=1488
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 190G | 35G | 85% | / |
+| /dev/block/dm-72 | 225G | 191G | 34G | 85% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-12T17:08:42+00:00 | scan_id=1487
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 190G | 35G | 85% | /sdcard |
+| /storage/emulated/0 | 225G | 191G | 34G | 85% | /sdcard |
 
-## /sdcard/Download (151 entries)
+## /sdcard/Download (152 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -72,6 +72,7 @@ Updated: 2026-11-12T17:08:42+00:00 | scan_id=1487
 - POC_2_20260508_Letter_to_Van_der_Schyff_202672_71232_2026.07.02.09.12.pdf (353251 bytes, 2026-10-14T06:45:52+00:00)
 - POC_3__Cover_Email_202672_7132_2026.07.02.09.13.pdf (352719 bytes, 2026-10-14T06:45:46+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-11-08T05:16:09+00:00)
+- PS3UPDAT.PUP (206177436 bytes, 2026-11-12T17:17:48+00:00)
 - Parts to Purpose NPC - Official Letterhead Collection.pdf (171667 bytes, 2026-11-06T15:40:00+00:00)
 - Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
 - Resources for Dev (3452 bytes, 2026-11-12T11:59:44+00:00)
@@ -178,7 +179,7 @@ Updated: 2026-11-12T17:08:42+00:00 | scan_id=1487
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1487_20261112_170842.md
+- latest terminal_md: /root/sessions/terminal_1488_20261112_172242.md
 - subfolder: /root/sessions/
 
 ## Notes
