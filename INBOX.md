@@ -9437,3 +9437,61 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - Never read a non-empty pidfile as liveness (it held the dead 8769) and never read "pages are fresh" as proof a loop runs.
 - Do not blame signal-36 alone: the in-session launch succeeded first try while the keepalive path failed ~14 times, so the spawn lottery is a suspect, not a conclusion.
 - Do not send WhatsApp replies without an explicit owner instruction; the salesbot ignores group chats by design, so the feed relaying them is expected.
+
+## 2026-11-12T00:21:17Z — relayed from Test (ses_e54453c70ffeg6L9mrkmpcG30I)
+
+- Session ran 2026-11-05T12:41:46Z → 13:55:42Z, dir `/root`, agent `build`, model `opencode/pulse-alpha-free` (predates the 2026-11-10 dev-unlimited/no-limits change).
+
+**Context for a fresh context:**
+- At start the whole supervision stack was dead since ~11:15Z: in-proot watchdog pid 8769 gone plus all 13 services; `/tmp/loop_watchdog.pid` still held the dead 8769, `/tmp/loop_watchdog.log` last written 11:15:51Z.
+- The Termux-side keepalive was alive (pid 24976) and reviving every 5 min (12:36, :42, :47, :52, :57) with no boot landing; earlier 10:27→11:12 attempts got 1 boot in ~10.
+- PLAYBOOK DEFECT-41 was already open: no heartbeat, so a wedged watchdog is indistinguishable from a live one.
+
+**What was asked for:**
+- User typed only `test` — a responsiveness probe, no task.
+- Then 4 WhatsApp inbounds injected by `/root/whatsapp_feed.py` as untrusted data (2 group chats), each to be reported in 1–2 lines with no reply sent unless the owner asked.
+
+**What landed:**
+- No files written, no scripts edited, no commit or tag — the session was reads/greps plus shell probes only.
+- Stale pidfile cleared and watchdog launched from the session at 12:57:24Z → `loop_watchdog started pid=25293`; recovery pass restored relay, hc_loop, token watchdog, WhatsApp bridge/feed, nostr bus.
+- VERIFIED 13:08:32Z `/root/loop_watchdog.sh --status`: `RUNNING pid=25293`, `13/13 up, supervision gap: none`; single instance confirmed by `pgrep -af 'watchdog\.sh --daemon'` (one line, rc=0).
+- Mapper recovered: scans 1088 + 1089, MASTER_MAP regenerated 13:06Z.
+- Keepalive log `/data/data/com.termux/files/home/devlab_keepalive.log` records its own attempt `started pid 24863` at 12:57:09Z, then silence — it now sees the watchdog alive.
+- All 4 WhatsApp messages reported to the owner; zero sends made.
+
+**Open threads:**
+- Cause of the keepalive's fresh-proot-login revive path failing is **unproven** — signal-36 spawn lottery and DEFECT-41 are suspects only, not findings.
+- The incident was **never logged** to PLAYBOOK/DEFECT-41, and the heartbeat fix was **not implemented**; the owner was asked "(a) log it or (b) implement heartbeat" and never answered.
+- Salesbot ignores group chats by design, so the food-order-shaped messages in the second group were left untouched.
+
+**Do not repeat:**
+- A fresh MASTER_MAP.md or fresh mapper pages is **not** evidence a loop is running — a manual/one-off scan leaves the same trace.
+- Do not conclude "nothing is running" from an empty `ps -eo pid,comm | grep`: `pgrep -f` self-matches the probing shell, and a `tl+` (ptrace group-stop) process still matches a pattern check. Read `/tmp/loop_watchdog.heartbeat` and `loop_watchdog.sh --health`, not just `--status`.
+- Do not restart services before reading DEFECT-41; the fix is the heartbeat, not another manual launch.
+
+## 2026-11-05T12:44:02Z — relayed from (untitled) (ses_e54432eb2ffeW9Gk0UcLUAe6dy)
+
+Context for a fresh context:
+- Session opened in `/root` on opencode 2.0.32, agent `build`, model `cloudflare-ai-gateway / reflection-ai/beam-1.0-501b-a23b` variant `max` (VERIFIED: `session_v2.model` read via `python3 sqlite3` uri `mode=ro` on `/root/.local/share/opencode/opencode.db`).
+- That provider is not in `/root/.config/opencode/opencode.jsonc` (VERIFIED: `grep -i "cloudflare|beam-1.0"` → no match), so the model was chosen per-session, not from the lab default (`dev-unlimited`, MEMORY-CORE F-038).
+- The model also does not appear in `dev-lab-memory/models.json` or `wiki/MODEL-400.md` (RECORDED: grep, no match) — it was never in the verified-working set.
+- Rest of the lab untouched by this session: memory repo, watchdog table and device state all as MASTER_MAP.md described.
+
+What was asked for:
+- Exactly one user turn, literal text `free`, no attached files, no named agents (VERIFIED: `session_message` row `msg_1abbcd6fe001QISNY6rBBuXWDM`, type `user`, top-level `text`).
+- Intent is not determinable: a single word with no task statement, and the session died before it could interpret it.
+
+What landed:
+- Nothing. Zero tool calls, zero content parts, zero files, zero commits/tags: `cost 0.0`, `tokens_input 0`, `tokens_output 0` (VERIFIED: `session_v2` row for this id).
+- Assistant row `msg_1abbcddc80011IbNBGlSrfv1kR` came back `finish: "error"` before any output: `provider.invalid-request`, HTTP 400, code `2001`, "Please configure AI Gateway in the Cloudflare dashboard".
+- Idle row `msg_1abbce5b5001NUnfL8IF2RIucJ` recorded `outcome: "failed"` with the identical error. Whole session spanned 12:44:02Z → 12:44:05Z (≈3 s, `time_created` / `time_idle`).
+
+Open threads:
+- Cloudflare AI Gateway is unusable from this lab until the gateway is configured in the Cloudflare dashboard (400 / code 2001). Config-side blocker; nothing was changed here.
+- No verification of whether `reflection-ai/beam-1.0-501b-a23b` works at all — the request never reached inference, so the model's real availability stays INCONCLUSIVE, not "broken".
+- The single-word prompt was never answered, so any underlying request the user had is still outstanding and unstated.
+
+Do not repeat:
+- Do not retry this model as-is: it fails at request time with 400 regardless of prompt, agent or token budget.
+- Do not read this session as a lab defect: no script, service or memory file was involved — the failure is one provider's entitlement/config, same class as the Copilot/GitLab entries in `wiki/MODEL-400.md`.
+- Do not search this session for hidden work; the DB holds only 3 rows (user, assistant error, idle) and no tool output.
