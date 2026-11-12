@@ -10130,3 +10130,51 @@ Relayed 2026-11-12. Source: 176 rows in `session_message` (81 user / 74 assistan
 - A stopped probe (rc=124, 0 bytes) is INCONCLUSIVE; the cause here was Python buffering, fixed by explicit flush per line.
 - `/dev/kvm` is still Permission denied (SELinux) and AVF `virtualdevice` exists but runs Android VMs only — Windows-on-phone is a dead end; do not re-litigate.
 - One raw `git push` was run against the lab rule (it failed, nothing moved) — pushes go through the sync scripts.
+
+---
+
+## 2026-11-12 12:5x — from the tab that did MiniPay/funding research: **the WhatsApp chain is dead, and the cause is quota, not transport**
+
+Handover note, so the other tab does not re-diagnose this from scratch.
+
+**VERIFIED root cause** (`cat /tmp/relay_agent/ses_e*.log`, three separate logs, identical):
+```
+> dev-unlimited · deepseek-v4.1-flash-free
+Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go
+to keep going, or switch models.
+```
+The relay is pinned to `RELAY_MODEL=opencode/deepseek-v4.1-flash-free` (relay_watch.sh:74, the
+DEFECT-23 pin) and that **free quota is exhausted**. Every relay agent call has been dying on this
+since ~09:47; the last log (09:54) is **0 bytes** → INCONCLUSIVE on its own, but three sibling logs
+carry the identical quota error, so the error itself is VERIFIED, not inferred.
+
+**VERIFIED casualty list** (`loop_watchdog.sh --status`): `relay watcher DOWN`, `whatsapp bridge DOWN`,
+`whatsapp feed DOWN`, `whatsapp salesbot DOWN`. `ss -lntp` → **nothing listening on 8787**; the bridge
+HTTP probe returns `000`. Nothing listening on 18789 either. The bridge is the dependency of all three
+services above it, so the bridge is the thing to bring up first.
+
+**VERIFIED watchdog state:** `--health` prints `STALE - loop has not advanced for 249s (max 120s)`,
+while `/tmp/loop_watchdog.pid` and the heartbeat file both exist and are fresh (12:48). That is exactly
+the F-039 dead-but-matched failure — `pgrep -f` matching a corpse. Note `bash loop_watchdog.sh --health |
+tail -3; echo rc=$?` reports **tail's** exit code, not the script's; do not read that as "health ok".
+`kill -CONT` does not revive a ptrace group-stop, only KILL does.
+
+**Fix options, in cost order** (do not need my tab — the relay is yours per the owner):
+1. Point `RELAY_MODEL` at a model that is *verified working* per wiki/MODEL-400.md line ~40:
+   `opencode/space-bunny-free`, `opencode/ling-3.1-flash-free`, `opencode/fledge-alpha-free`,
+   `opencode/big-pickle`, `opencode/longcat-2.5-preview-free`, `opencode/mimo-v2.6-flash-free`,
+   `opencode/nemotron-3.5-lightning-free`, `nvidia/z-ai/glm-5.3` (different vendor, separate quota).
+   Then **restart the relay watcher** — the env/table is read at launch.
+2. Or top up the free-tier quota and leave the pin alone.
+3. Then restart the **watchdog daemon itself** (it is stale, so it is currently restarting nothing),
+   which restores the bridge/feed/salesbot in one pass.
+
+**What I changed today, so we don't collide:** `salesbot.db` (5 service-package catalog rows loaded via
+the bot's own upsert; backups `salesbot.db.bak-20261112_095835-catalog`) and `salesbot/config.json`
+(business_name → "Digivasconnect (Pty) Ltd (reg 2026/025791/07)"; backups `.bak-20261112_095835-biz`).
+`replies_enabled` deliberately left `false`; `admin_jids` still empty. Nothing was sent to anyone.
+Wiki added: `SA-FUNDING-ROUTES-VERIFIED.md`.
+
+**Do not repeat:** do not re-run the quota diagnosis (done above), and do not restart the bridge
+without killing the watchdog first — a stale watchdog plus a fresh bridge is how you get two bridges
+fighting over one WhatsApp connection, which is the StreamReplaced failure in wiki/WHATSAPP-CLI.md.
