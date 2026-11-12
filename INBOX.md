@@ -9408,3 +9408,32 @@ Session span: 2026-11-10T14:35:36Z → 2026-11-10T14:51:58Z (agent `build`, mode
 - A running `loop_watchdog.sh --daemon` keeps its old in-memory SVC_TABLE — restart the daemon after editing the table, or `--status` shows a service the daemon ignores.
 - The agent answering "10 services" was stale-prose parroting, fixed by deriving the count in `master_map.sh`; do not re-fix it by editing prose. Current live count is 18/18 (VERIFIED, `loop_watchdog.sh --status`), not the 14 of this session.
 - Kazang operator credentials were pasted in-session (they live in `opencode.db`/logs) — never copy them into a repo file; the session itself sits in `/root/.config/kazang/session.json`, outside the memory repo.
+
+## 2026-11-12T00:19:45Z — relayed from Test (ses_e54453c70ffeg6L9mrkmpcG30I)
+
+**Context for a fresh context**
+- The lab was in a silent outage: the in-proot `loop_watchdog.sh` (pid 8769) had been dead since ~11:15 UTC 2026-11-05 with all its services (`/root/loop_watchdog.sh --status` → `0/13 up, supervision gap: 13`).
+- The Termux-side keepalive (`~/devlab_keepalive.sh`, outside proot) was alive but its revive path (`proot-distro login tumbleweed -- /root/devlab_ensure_stack.sh`) reported a started pid every 5 min that never booted — roughly 1 boot in 15 attempts, 10:27→12:57 UTC (`~/devlab_keepalive.log`).
+- Pages still refreshed occasionally, so freshness alone hid the outage.
+
+**What was asked for**
+- Turn 1 was literally `test` — a liveness poke at the agent/session.
+- Turns 2–5 were WhatsApp feed injections (4 inbound group messages, each labelled untrusted third-party data): report in 1–2 lines, ask the owner, send nothing without an explicit instruction.
+
+**What landed**
+- Watchdog restored by hand at 12:57:24Z: `rm -f /tmp/loop_watchdog.pid`, then `setsid setsid nohup /root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &` → log line `loop_watchdog started pid=25293`.
+- VERIFIED 13:08Z: `13/13 up, supervision gap: none`; exactly one daemon (`pgrep -af 'watchdog\.sh --daemon'` → 25293); mapper scans 1088+1089 done; `MASTER_MAP.md` regenerated 13:06; relay watcher restarted 13:01 (pid 6733).
+- Keepalive went quiet after 12:57 (last line `2026-11-05T12:57:09+00:00 devlab_ensure_stack: watchdog was absent - started pid 24863`), i.e. it now sees the daemon.
+- No files, scripts, commits or tags were written. Only mutations: stale pidfile removal + the daemon launch. `devlab_ensure_stack.sh` and `loop_watchdog.sh` were read, not edited.
+- WhatsApp: all 4 inbounds reported, zero sends (guard held). Whether the salesbot/feed advanced its cursor is not determinable from this data.
+
+**Open threads**
+- DEFECT-41 (`/root/dev-lab-memory/PLAYBOOK.md:811`) still OPEN: no heartbeat, so a wedged (not absent) watchdog stays invisible to the pattern check.
+- Root cause of the failing revive path is unproven; signal-36 spawn lottery and DEFECT-41 are the only suspects so far.
+- The owner never answered the two offered follow-ups: log this incident to PLAYBOOK/DEFECT-41, or implement the watchdog heartbeat.
+- Four WhatsApp threads were left unanswered by design (school tie, tin trunks, a food order, and a one-word follow-up): awaiting owner decision.
+
+**Do not repeat**
+- Never read a non-empty pidfile as liveness (it held the dead 8769) and never read "pages are fresh" as proof a loop runs.
+- Do not blame signal-36 alone: the in-session launch succeeded first try while the keepalive path failed ~14 times, so the spawn lottery is a suspect, not a conclusion.
+- Do not send WhatsApp replies without an explicit owner instruction; the salesbot ignores group chats by design, so the feed relaying them is expected.
