@@ -9495,3 +9495,31 @@ Do not repeat:
 - Do not retry this model as-is: it fails at request time with 400 regardless of prompt, agent or token budget.
 - Do not read this session as a lab defect: no script, service or memory file was involved — the failure is one provider's entitlement/config, same class as the Copilot/GitLab entries in `wiki/MODEL-400.md`.
 - Do not search this session for hidden work; the DB holds only 3 rows (user, assistant error, idle) and no tool output.
+
+## 2026-11-05T12:44:05Z — relayed from (untitled) (ses_e54432eb2ffeW9Gk0UcLUAe6dy)
+
+Relayed 2026-11-12. Source: 3 rows in `session_message` (1 user, 1 assistant, 1 idle) — a one-word session that never got a model response.
+
+### Context for a fresh context
+- Lab was inside the OpenClaw / Gemini-overlay RE thread: `dev-lab-memory/wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` carries the static RE dated 2026-11-05, the same day (RECORDED here, not re-verified in this relay).
+- Session ran in `/root`, opencode 2.0.32, agent `build`. The switch to a `dev-unlimited` default came later, 2026-11-10 (MEMORY-CORE F-038).
+- Model: `cloudflare-ai-gateway / reflection-ai/beam-1.0-501b-a23b`, variant `max`.
+
+### What was asked for
+- One user turn, text exactly: `free`.
+- Nothing more is recoverable: `files` empty, no agents block, no follow-up turn.
+
+### What landed
+- Nothing. The single assistant row has `content: []` — no tool calls, no writes, no commands.
+- `finish: error` → `provider.invalid-request`, HTTP 400, body `{"errors":[{"message":"Please configure AI Gateway in the Cloudflare dashboard","code":2001}]}`.
+- Session closed `idle_outcome = failed`; `cost = 0.0`, `tokens_input = 0`, `tokens_output = 0`.
+- VERIFIED by read-only sqlite3 on `/root/.local/share/opencode/opencode.db` (`session_v2` + `session_message`).
+
+### Open threads
+- The Cloudflare AI Gateway provider stays unusable until the gateway is configured in the Cloudflare dashboard — an account-side action, not a lab-side fix. Not attempted.
+- Whether that provider belongs in this lab at all is unaddressed; it is not referenced in `/root/.config/opencode/opencode.jsonc` (`grep -c cloudflare` → 0 matches, rc=1).
+- Same model failed identically in `ses_e83c9375dffe38E9RYhR0SD17z`; a third cloudflare session (`ses_e87bba23bffebzg7HbALWiuaEa`, `meta/muse-spark-open`) has no recorded outcome. The 400 is the provider's own account-config message, not a lab defect.
+
+### Do not repeat
+- Do not re-open this session hunting for hidden work: the request failed before any tool ran, so there is nothing to recover.
+- Do not treat the single word `free` as a task or a directive — it is not one.
