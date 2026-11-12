@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
+Updated: 2026-11-12T16:57:09+00:00 | scan_id=1485
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 191G | 34G | 85% | / |
+| /dev/block/dm-72 | 225G | 190G | 35G | 85% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 191G | 34G | 85% | /sdcard |
+| /storage/emulated/0 | 225G | 190G | 35G | 85% | /sdcard |
 
-## /sdcard/Download (155 entries)
+## /sdcard/Download (151 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -27,7 +27,7 @@ Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
 - 956R_75674562_956R82787.pdf (584863 bytes, 2026-10-24T20:33:49+00:00)
 - ACFrOgDmkpBvGczgfkTyFsAAZVIKCS2PD90Qjf0nR85anKw1tUB9rT-VfA4YjqS47wPaOzFdfKTvniLF99mvcusIhACLXsjfTs_VsTsjl6lgZlGyXyeXMfP8HOQSH3336zZHJR7gxzBsMId2S9XhBODaVJUvqZ6ZYgDDY1-LXUSSKtak1zzvJ0aYE_GxQys=.pdf (42323 bytes, 2026-10-30T01:15:11+00:00)
 - API Keys - AIHubMix.mht (1402309 bytes, 2026-10-08T12:15:25+00:00)
-- APKVISION (3452 bytes, 2026-11-12T16:30:47+00:00)
+- APKVISION (3452 bytes, 2026-11-12T16:50:11+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
@@ -78,7 +78,6 @@ Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
 - Samsung Galaxy S24 Specifications.pdf (114741 bytes, 2026-10-31T20:18:25+00:00)
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
 - Step_by_step_guide_Non_Profit_companyCOR_15.1C_without_members_with_a_Short_Standard_MOI_registration_v0.1.pdf (1816160 bytes, 2026-11-06T14:36:11+00:00)
-- Super-Mario-3D-World-v0.1-sm3dw-full-apkvision.apk (94742307 bytes, 2026-11-12T13:50:33+00:00)
 - TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
 - Termux_GUI logcat (1).txt (435387 bytes, 2026-10-03T02:21:36+00:00)
 - Termux_GUI logcat (2).txt (1897796 bytes, 2026-10-07T07:08:45+00:00)
@@ -115,9 +114,7 @@ Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
 - devlab-backup-20261003_220248.tar.gz (1388807 bytes, 2026-10-03T22:02:52+00:00)
 - devlab-backup-critical.tar.gz (1038114 bytes, 2026-10-03T12:46:45+00:00)
 - devlab-backup-pre-reset.tar.gz (1818587 bytes, 2026-10-04T18:40:40+00:00)
-- ea-sports-ufc-mobile-2_1.11.09-apkvision.apk (98854267 bytes, 2026-11-12T13:58:13+00:00)
 - event.ics (666 bytes, 2026-10-08T06:53:49+00:00)
-- fifa-soccer_28.0.01-apkvision.apk (206684527 bytes, 2026-11-12T13:56:03+00:00)
 - floresta-font (3452 bytes, 2026-10-07T18:33:04+00:00)
 - floresta-font (1) (3452 bytes, 2026-10-07T18:33:10+00:00)
 - floresta-font.zip (23533 bytes, 2026-10-07T18:30:28+00:00)
@@ -140,7 +137,6 @@ Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
 - magisk_install_log_2026-10-07T22.10.11.log (232 bytes, 2026-10-07T20:10:11+00:00)
 - magisk_install_log_2026-10-25T17.50.01.log (99 bytes, 2026-10-25T15:50:02+00:00)
 - magisk_install_log_2026-10-25T17.54.23.log (94 bytes, 2026-10-25T15:54:23+00:00)
-- mma-fighting-clash-2.8.3-mod-apkvision.apk (265734442 bytes, 2026-11-12T14:00:12+00:00)
 - modal-android-developers.jpg (606681 bytes, 2026-10-01T23:20:53+00:00)
 - murine_backup_2026-10-05.rat (2555 bytes, 2026-10-04T22:27:08+00:00)
 - nautilus_nutstore_amd64-1.deb (63728 bytes, 2026-09-30T18:08:33+00:00)
@@ -182,7 +178,7 @@ Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1484_20261112_164154.md
+- latest terminal_md: /root/sessions/terminal_1485_20261112_165709.md
 - subfolder: /root/sessions/
 
 ## Notes
