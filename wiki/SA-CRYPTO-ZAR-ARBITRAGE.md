@@ -52,7 +52,7 @@ R10,000/month needs R1,000,000.
 3. **Only the one-way direction works**: hold USD/stablecoin offshore, sell into ZAR locally at the
    premium, and spend/keep the ZAR. No conversion back = no FX spread = the ~1% is yours. To make
    R2,000/month you need R200,000 of monthly turnover at that rate.
-4. **Theists that remain even one-way:** OTC counterparty fraud (fake EFT/reference numbers are the
+4. **The risks that remain even one-way:** OTC counterparty fraud (fake EFT/reference numbers are the
    standard loss in SA crypto P2P), venue fees, and exchange control - SARB approval governs moving
    money across the border, and an offshore->local crypto sale is not a legal LAO channel for large sums.
 5. **MiniPay cannot be the venue for this**: their ToS states Blueboard "does not facilitate or provide
