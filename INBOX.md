@@ -9771,3 +9771,114 @@ Relayed 2026-11-12. Source: 176 rows in `session_message` (81 user / 74 assistan
 - Do not retry `nostr-rs-relay` releases or PyPI `nostr-relay` — both dead ends (404 / empty JSON).
 - Do not restart `loop_watchdog.sh` casually: starting `whatsapp_feed.py` replayed ~200 queued messages into
   the live session and destabilised the server. Pause the feed first (pause-file), then check the cursor.
+
+## 2026-11-12T01:20:52Z — relayed from Checking HDMI output capability (ses_e585e7c5bffeOD7DUAJJjCP8gQ)
+
+**Context for a fresh context**
+- Session ran 2026-11-04 17:35–17:55Z. Prior diagnosis already existed: `dev-lab-memory/wiki/USB-C-HDMI-NO-VIDEO.md` (2026-10-31) said phone healthy, cable healthy, dock at fault.
+- ADB was down at start (`/root/adb_main.sh` silent, `adb devices` empty) — the lab's recurring transport problem.
+- Proot's `/sys` is masked: `/sys/class/typec`, `/sys/class/drm`, `/sys/class/power_supply` permission-denied, `/sys/bus/usb/devices` lists empty; no root (`su` absent). Local sysfs cannot answer hardware questions here.
+
+**What was asked for**
+- Can this phone send video to an HDMI display? Physical path: phone → USB-C data cable → dock with HDMI → Acer 21.5" monitor.
+- Then: weigh a pasted Google AI-mode chip breakdown of the dock board; finally "keep" → keep the 2026-10-31 verdict, add the caveat (answered via question tool).
+
+**What landed**
+- `/root/hdmi_probe4.sh` (2571 B, executable, Nov 4 17:38) — one-shot adb probe of `port0.0`, `card1-DP-1`, `mHdmiPlugged`, DeX state, USB tree. **Never executed** (ADB blocked).
+- `wiki/USB-C-HDMI-NO-VIDEO.md`: caveat at line 14 ("cable healthy" proved only USB 2.0 data + VBUS) and `## Addendum 2026-11-04` at line 101 (chip table CS5366/GL3510/RTL8153B, revised ranking cable > dock CC/ESD > phone capability, three no-ADB tells). VERIFIED `grep -n` 2026-11-12.
+- `PLAYBOOK.md` line 65: new `CORRECTION 2026-11-04` row tagged RECORDED, plus a parenthetical on the old VERIFIED row. VERIFIED `grep -n`.
+- Both edits committed by the mapper loop, not by hand — `git -C /root/dev-lab-memory status --porcelain` is empty (VERIFIED 2026-11-12).
+- Live ADB facts: mDNS advertised `192.168.1.23:37409`, later rotated to `36403` after the user cycled wireless debugging; `adb connect` fails at the TLS handshake on wlan0, `127.0.0.1` and rmnet alike; only `_adb-tls-connect._tcp` ever advertised, never `_adb-tls-pairing._tcp`.
+- `websearch` returned 402 (no credits), consistent with lab notes.
+
+**Open threads**
+- HDMI question still unanswered on hardware: phone DP-out capability UNVERIFIED; no cable test, no CC/PD test, no DeX-entry check performed.
+- ADB re-pair still pending — needs the pairing dialog's **own** port plus its 6-digit code; the user kept sending the connect port.
+- `/root/hdmi_probe4.sh` has never run; it is the fast path once pairing lands.
+- `DEV-PAPERS.md` line 39 (entry 18h) still reads "the phone is healthy and the cable is healthy" — stale claim sits at the read-order entry point, ahead of the caveat. Offered to fix; not done.
+- 2026-10-31 VERIFIED rows deliberately left intact (owner chose caveat, not rewrite).
+
+**Do not repeat**
+- Do not advise `dmesg`, `journalctl`, `fwupdmgr`, Wayland or MST: not Android, and `dmesg` is Permission denied for the shell uid here.
+- "EDID/AUX read errors" cannot be the cause: there is no AUX channel before alt-mode negotiation, and the connector stayed `disabled` with empty EDID throughout.
+- Do not `adb connect` to the IP:port shown on the Wireless debugging screen — that is the connect port and it is refused; the pairing dialog shows a different port.
+- Dead ends already burned: resetting `adb_known_hosts.pb`, `adb kill-server`, loopback/rmnet connects, and cycling wireless debugging — key must be re-paired, trust list is unchanged.
+- Do not read proot `/sys` emptiness as "no USB device": the view is masked, so that is INCONCLUSIVE, not absence.
+- The earlier "dock is a DisplayLink/non-video bridge" reading is dead — CS5366 is a genuine DP Alt Mode → HDMI part.
+
+## 2026-11-04T20:20:12Z — relayed from Greeting (ses_e58871173ffeXlJTGdnQCfniRk)
+
+### Context for a fresh context
+- 2026-11-04, aarch64 openSUSE Tumbleweed proot (SM-S721B). `loop_watchdog.sh` was **dead** when first
+  probed at 17:11Z — that is why the WhatsApp bridge on `127.0.0.1:8787` refused. Restarted in-session;
+  `--status` then showed 3/13 up, climbing (30 s per-service gaps). ADB was down (no `r12s` target).
+- 200 user turns, only **4 real**: `hi`, a pasted Citrine relay settings screen, `what is the us3s here`,
+  `5`. The other 196 are automated WhatsApp-inbound injections, mostly one burst at 18:15:24–18:15:28Z.
+
+### What was asked for
+- Read a Citrine (Nostr relay on the phone) settings form — Host 127.0.0.1 / Port 4869 / Name "Citrine" /
+  no owner pubkey — then "what are the uses", then `5` = build use-case 5: a **local Nostr relay used as
+  a lab event bus** driven from `/root`.
+
+### What landed
+- `/root/nostr_bus/relay.mjs` (NIP-01, JSONL store), `start.sh` (start|stop|status, `trap '' 36`, pattern
+  liveness), `pubsub.mjs`/`pubsub.sh`, plus `/root/nostr_bus_probe.mjs` + `.sh`. Bus listens on **4870**,
+  deliberately not Citrine's 4869.
+- `npm install` in `/root` added `nostr-tools@2.25.5` + `ws@8.22.1` to `/root/package.json` dependencies.
+- `loop_watchdog.sh` gained `"nostr bus|/root/nostr_bus/relay.mjs|/root/nostr_bus/start.sh start|nostr_bus|120"`
+  (service #13); backup `/root/loop_watchdog.sh.bak-20261104-bus`.
+- VERIFIED 2026-11-12: `curl -s http://127.0.0.1:4870/stats` → `{"events":2,"rejected_lines":0,...}`;
+  `loop_watchdog.sh --status` → `nostr bus up (pid 27802)`, 18/18 up; `/tmp/nostr_bus.log` shows repeated
+  SIGTERM shutdowns each followed by `"loaded":2`. In-session: probe 6/6, pubsub 4/4, restart kept 2 events.
+
+### Open threads
+- **No wiki doc.** `wiki/NOSTR-BUS.md` does not exist and PLAYBOOK/DEV-PAPERS never mention it (0 hits) —
+  the write was offered, never done. The bus is documented only in code headers.
+- Session ended on an aborted step (seq 808, `error: aborted / Step interrupted`); no closing summary.
+- Cause of the repeated opencode server restarts (~17:11, 17:30, 17:49Z) and the 196-message flood is
+  **not determinable** from the data. Hypothesis only: `whatsapp_feed.py` replaying a backlog after the
+  watchdog restart. Unverified.
+
+### Do not repeat
+- Do not read "not listening" off `ss -ltn` for an Android app's socket — Android masks other apps'
+  `/proc/net`. `bind()` → EADDRINUSE plus a 4.3 ms TCP connect proved a bound-but-not-serving socket.
+- Do not hunt a packaged relay: the `nostr-rs-relay` release API 404s and the PyPI JSON route came back
+  empty. The in-house relay is the path that worked. 4869 stays Citrine's; the lab bus is 4870.
+- `pgrep -c -f 'nostr_bus/relay.mjs'` self-matches the probing shell (read 2 with one relay); use
+  `ps -eo pid,comm,args` or `loop_watchdog.sh --status`.
+
+## 2026-11-12T01:26:53Z — relayed from Dev lab init and memory sync (ses_e622a292fffe7N10573M8t5ooY)
+
+### Context for a fresh context
+- Session opened 2026-11-02T19:56Z in `/root`, agent `build`, model `nvidia/nemotron-3.5-super-vl-120b-a12b` (`session_v2`).
+- Lab was mid-flight: mapper loop up, watchdog supervising ~10 services, memory repo near commit 2987, scan 1002.
+- The opencode server itself restarted repeatedly mid-tool (aborted `devlab_init.sh` ~5×), which colours every result below.
+- 143 user rows; ~110 of them are `/root/whatsapp_feed.py` inbound (untrusted data), not owner instructions.
+
+### What was asked for
+- Turn 1: run a dev-lab init and a memory sync.
+- 2026-11-02T20:48Z: build persistent internet access "from what we know and what we have".
+- Then: authenticate Tailscale with pasted keys, take a savepoint, refresh the GitHub credential (PAT pasted at the end).
+
+### What landed
+- `memory_sync.sh` completed despite the restarts: commits 2987→2996, both mirrors pushed (in-session MASTER_MAP diff).
+- `devlab_init.sh` never finished as one script; its steps were run individually — `map_storage.sh` (scan 1009 @ 2026-11-02T20:29:40Z), `master_map.sh`, `map_mega.py` (mega scan 1009).
+- Tailscale: aarch64 build fetched to `/root/bin`, but the working pair is system `/usr/bin/tailscale` + `/usr/sbin/tailscaled` (now `1.104.2`, VERIFIED `tailscale version`). Run as `--tun=userspace-networking --statedir=/var/lib/tailscale --socket=/tmp/tsrun/tailscaled.sock`.
+- Auth succeeded with the *second* auth-type key (single-use) → node `localhost-0` `100.68.120.2`, phone `digivas-2` `100.76.192.70`, HTTP 200 to google.com through the tunnel (in-session claim).
+- `loop_watchdog.sh` line 85 now has `"tailscale VPN|/usr/sbin/tailscaled|…--socket=/tmp/tsrun/tailscaled.sock|tailscale|60"` (VERIFIED `grep -n tailscale /root/loop_watchdog.sh`); `tailscaled` is live (pid 27483, VERIFIED `ps -eo pid,comm`).
+- Socket symlink `/var/run/tailscale/tailscaled.sock -> /tmp/tsrun/tailscaled.sock` exists (VERIFIED `ls -l`) — this session called that broken; it is not.
+- Savepoint: 84 MB / 12,928-file tarball, GitLab pushed + tag `savepoint-20261104_170255` (tag still present, VERIFIED `git tag -l`). GitHub push failed `Invalid username or token`.
+
+### Open threads
+- **Tailscale is logged OUT now**: `tailscale --socket=/tmp/tsrun/tailscaled.sock status` → `Logged out.` plus a fresh login URL; the accepted auth key did not persist (DEFECT, needs one `tailscale up --authkey=…`).
+- The savepoint tarball `/sdcard/Download/terminal-backup-20261104_170255.tar.gz` is gone (VERIFIED `ls`); Mega copy not checked.
+- GitHub: `/root/.profile` does carry `GITHUB_TOKEN` and `api.github.com/user` returns 200 (VERIFIED), but `.profile` mtime is 2026-11-09 20:00Z, so a *later* session fixed it — attribution "not determinable" from this session.
+- Two tailscale binaries coexist (`/root/bin` 1.104.4 download vs `/usr/sbin` 1.104.2); watchdog uses `/usr/sbin`. Duplicate not removed.
+- Session ended mid-edit of `/root/.profile` (last tool row still `running`); whether that write landed is not determinable.
+
+### Do not repeat
+- Don't re-run `devlab_init.sh` whole when the server restarts — it dies in the scan phase; run its steps individually (this is what worked).
+- `api`-type Tailscale keys cannot authorise a node (rejected); only auth-type keys work, and interactive login URLs expire in this headless, restarting proot.
+- Tailscale cannot create connectivity without an underlying data bundle — that was already answered plainly; wireless-off + no bundle is a carrier issue, not a VPN one.
+- Don't rebuild the `/var/run/tailscale` socket symlink; it is present and correct.
+- Credentials were pasted into chat (Tailscale keys, a GitHub PAT), so they live in `opencode.db`/logs — rotate rather than reuse; they are deliberately not reproduced here.
