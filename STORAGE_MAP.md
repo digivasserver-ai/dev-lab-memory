@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-12T16:18:23+00:00 | scan_id=1483
+Updated: 2026-11-12T16:41:54+00:00 | scan_id=1484
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 191G | 35G | 85% | / |
+| /dev/block/dm-72 | 225G | 191G | 34G | 85% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-11-12T16:18:23+00:00 | scan_id=1483
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 191G | 35G | 85% | /sdcard |
+| /storage/emulated/0 | 225G | 191G | 34G | 85% | /sdcard |
 
 ## /sdcard/Download (155 entries)
 
@@ -27,7 +27,7 @@ Updated: 2026-11-12T16:18:23+00:00 | scan_id=1483
 - 956R_75674562_956R82787.pdf (584863 bytes, 2026-10-24T20:33:49+00:00)
 - ACFrOgDmkpBvGczgfkTyFsAAZVIKCS2PD90Qjf0nR85anKw1tUB9rT-VfA4YjqS47wPaOzFdfKTvniLF99mvcusIhACLXsjfTs_VsTsjl6lgZlGyXyeXMfP8HOQSH3336zZHJR7gxzBsMId2S9XhBODaVJUvqZ6ZYgDDY1-LXUSSKtak1zzvJ0aYE_GxQys=.pdf (42323 bytes, 2026-10-30T01:15:11+00:00)
 - API Keys - AIHubMix.mht (1402309 bytes, 2026-10-08T12:15:25+00:00)
-- APKVISION (3452 bytes, 2026-11-12T14:14:43+00:00)
+- APKVISION (3452 bytes, 2026-11-12T16:30:47+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
@@ -182,7 +182,7 @@ Updated: 2026-11-12T16:18:23+00:00 | scan_id=1483
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1483_20261112_161823.md
+- latest terminal_md: /root/sessions/terminal_1484_20261112_164154.md
 - subfolder: /root/sessions/
 
 ## Notes
