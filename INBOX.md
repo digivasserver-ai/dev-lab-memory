@@ -9916,3 +9916,85 @@ Relayed 2026-11-12. Source: 176 rows in `session_message` (81 user / 74 assistan
 - API-type Tailscale keys cannot authorise a node (rejected `API key does not exist`); only auth-type keys work, and interactive login URLs 404 before they can be used in this headless proot.
 - Tailscale cannot create connectivity without a carrier data bundle — already answered; wireless-off with no bundle is a carrier issue, not a VPN one.
 - Credentials were pasted into chat (two Tailscale keys, one GitHub PAT), so they now live in `opencode.db` and logs: rotate, do not reuse. Deliberately not reproduced here.
+
+## 2026-11-12T01:32:10Z — relayed from Greeting (ses_e6238728dffekIRnKjA1TfPCD6)
+
+### Context for a fresh context
+- Session ran 2026-11-02T19:41:03Z → 19:56:22Z, directory `/root`, agent `build`, cost 0, tokens 41216 in / 39 out.
+- Lab state at start, read from the then-current memory repo page `git show 3faf136:MASTER_MAP.md`
+  (last commit to touch it before the session): 2987 commits, 5 unpushed vs gitlab/master, root 159G/224G (71%),
+  last local scan 1002 @ 2026-10-31T22:22:10Z. That revision's supervision prose still said "10 long-lived
+  services" — stale by F-036; take the count from `loop_watchdog.sh --status`, never from prose.
+- Model churn inside the session: `nvidia/nemotron-3.5-super-vl-120b-a12b` (thinking) →
+  `opencode/mimo-v2.6-flash-free` (19:43:49Z) → `opencode/deepseek-v4.1-flash-free` variant max (19:52:56Z).
+
+### What was asked for
+- Seven user turns, and only one carries intent: "good i see you working / responding. things have shifted.
+  do a dev lab init and memory synv" — i.e. the AGENTS.md one-word commands `/root/devlab_init.sh`
+  then `/root/memory_sync.sh`. Remaining turns are "hi" ×3 plus "." / ".m" / "." nudges.
+- Intent was to re-establish the stack and re-push both memory mirrors after the operator saw the tab responding.
+
+### What landed
+- Nothing. `session_part` holds 0 rows for this session (queried `select data from session_part where session_id='ses_e6238728dffekIRnKjA1TfPCD6'`,
+  uri `mode=ro`), so no tool call was ever dispatched — neither script ran.
+- The assistant row at 19:54:42Z emitted the text "Running the two one-word commands now." and then failed with
+  `finish: "error"`, `error.type: "provider.transport"` (`msg_19dcf9de00014e8t9z1bDh1n3g`). The synthetic
+  continue row then aborted ("Step interrupted"), as did the final turn; last row `outcome: "interrupted"` 19:56:22Z.
+- Corroboration that nothing executed: `grep -c '2026-11-02T19:' /root/dev-lab-memory/audit.jsonl` → 0.
+- No files written, no commits, no tags attributable to this session.
+
+### Open threads
+- Dev-lab init + memory sync for that moment were never done from here. Whether another tab did it is
+  **not determinable** from this session; the repo does show `sync 20261102_2000xx/2009xx` commits at
+  20:00:27Z–20:09:07Z (4–13 min after the last row), but those are mapper/sync-script commits, not session evidence.
+- `devlab_init.sh` still carries mtime 2026-10-11 15:07; `memory_sync.sh` mtime 2026-11-09 22:07, i.e. the file
+  was edited a week after this session — so today's script is not the one that would have run then.
+- Historical scan rows for 2026-11-02 are **not determinable** from `/root/storage_map.db`: the `scans` table
+  is pruned to the last 48 rows (min id 1319), so that day's scan ids are gone.
+
+### Do not repeat
+- Do not file this as "devlab_init / memory_sync fail here". No command was attempted; the failure is at the
+  provider transport layer before any tool call, so it says nothing about either script.
+- Do not treat ".", ".m", "." as instructions or as a new task — they are nudges after an interrupted turn.
+- Do not re-derive session content from tokens: 41216 input tokens are the always-on memory layer, not dialogue.
+
+## 2026-11-12T01:33:04Z — relayed from Greeting (ses_e6238728dffekIRnKjA1TfPCD6)
+
+### Context for a fresh context
+- Session ran 2026-11-02T19:41:03Z -> 19:56:22Z, directory `/root`, agent `build`, cost 0, tokens 41216 in / 39 out (`session_v2`).
+- Lab state at start, read from the memory-repo revision current then, `git show 3faf136:MASTER_MAP.md` (last
+  commit to touch that page before the session, 2026-10-31 22:27Z): 2987 commits, 5 unpushed vs gitlab/master,
+  root 159G/224G (71%), last local scan 1002 @ 2026-10-31T22:22:10Z. That revision's supervision prose said
+  "10 long-lived services" — already stale by F-036; take the count from `loop_watchdog.sh --status`.
+- Model churn inside the session: `nvidia/nemotron-3.5-super-vl-120b-a12b` (thinking) ->
+  `opencode/mimo-v2.6-flash-free` 19:43:49Z -> `opencode/deepseek-v4.1-flash-free` variant max 19:52:56Z.
+
+### What was asked for
+- Seven user rows; exactly one carries intent: "good i see you working / responding. things have shifted.
+  do a dev lab init and memory synv" — i.e. the AGENTS.md one-word commands `/root/devlab_init.sh` then
+  `/root/memory_sync.sh`. Intent: re-establish the supervised stack and re-push both memory mirrors.
+- The other turns are "hi" x3 and "." / ".m" / "." nudges after interrupted turns — no new task in them.
+
+### What landed
+- Nothing. `session_part` holds 0 rows for this session (python sqlite3, uri `mode=ro`), so no tool call was
+  ever dispatched — neither script ran. No files written, no commits, no tags attributable to this session.
+- The assistant row at 19:54:42Z (`msg_19dcf9de00014e8t9z1bDh1n3g`) printed "Running the two one-word
+  commands now.", emitted two `shell` parts with `executed: false`, then `finish: "error"` /
+  `error.type: "provider.transport"` (ECONNRESET). The synthetic continue row and the final turn both ended
+  `aborted: Step interrupted`; last state `outcome: "interrupted"` 19:56:22Z.
+- Corroboration nothing executed: `grep -c '2026-11-02T19:' /root/dev-lab-memory/audit.jsonl` -> 0.
+
+### Open threads
+- The init + memory sync were never performed from this session. Whether another tab did it is **not
+  determinable** here; the repo does show mapper/sync commits 20:00:27Z-20:11:53Z (4-15 min after the last
+  row), but those are mapper/sync-script commit subjects, not session evidence.
+- `/root/devlab_init.sh` still carries mtime 2026-10-11T15:07Z (pre-dates the session, so same script then);
+  `/root/memory_sync.sh` mtime 2026-11-09T22:07Z is a week *after* the session, so today's copy is not the
+  version that would have run.
+- Historical scan rows for 2026-11-02 are **not determinable**: `storage_map.db` `scans` is pruned to 48 rows,
+  min id 1319, max 1366 (VERIFIED), so that day's scan ids are gone.
+
+### Do not repeat
+- Do not file this as "devlab_init / memory_sync fail here". No command was attempted; the break is at the
+  provider transport layer before any tool call, so it says nothing about either script.
+- Do not treat ".", ".m", "." as instructions or as a fresh task — they are nudges after an interrupted turn.
