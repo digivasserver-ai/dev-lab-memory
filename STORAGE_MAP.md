@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
+Updated: 2026-11-12T12:56:20+00:00 | scan_id=1453
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 199G | 26G | 89% | / |
+| /dev/block/dm-72 | 225G | 191G | 34G | 86% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 36K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 199G | 26G | 89% | /sdcard |
+| /storage/emulated/0 | 225G | 191G | 34G | 86% | /sdcard |
 
-## /sdcard/Download (155 entries)
+## /sdcard/Download (151 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
@@ -27,7 +27,7 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 - 956R_75674562_956R82787.pdf (584863 bytes, 2026-10-24T20:33:49+00:00)
 - ACFrOgDmkpBvGczgfkTyFsAAZVIKCS2PD90Qjf0nR85anKw1tUB9rT-VfA4YjqS47wPaOzFdfKTvniLF99mvcusIhACLXsjfTs_VsTsjl6lgZlGyXyeXMfP8HOQSH3336zZHJR7gxzBsMId2S9XhBODaVJUvqZ6ZYgDDY1-LXUSSKtak1zzvJ0aYE_GxQys=.pdf (42323 bytes, 2026-10-30T01:15:11+00:00)
 - API Keys - AIHubMix.mht (1402309 bytes, 2026-10-08T12:15:25+00:00)
-- APKVISION (3452 bytes, 2026-11-10T20:49:33+00:00)
+- APKVISION (3452 bytes, 2026-11-12T12:32:24+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
@@ -39,9 +39,7 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 - Canva AI Image Oct 1, 2026, 6_21_29 PM.jpg (93451 bytes, 2026-10-01T16:21:53+00:00)
 - Canva AI Image Oct 1, 2026, 6_21_53 PM.jpg (68782 bytes, 2026-10-01T16:22:17+00:00)
 - CoR15_1_A_9450409570.pdf (125031 bytes, 2026-10-30T01:08:50+00:00)
-- DefaultRemoteOffice.zip (25367751 bytes, 2026-09-27T13:49:36+00:00)
 - Devlab Branding and Images (3452 bytes, 2026-10-27T23:45:08+00:00)
-- Digivas Software branding asset set.zip (14402949 bytes, 2026-10-01T16:26:43+00:00)
 - GoTyme Proof of Account_20261030_030718.pdf (28992 bytes, 2026-10-30T01:07:35+00:00)
 - ID OF JP_2026730_13139.pdf (321456 bytes, 2026-10-30T07:06:56+00:00)
 - Komi-Store-1.9.4-windows-portable (3452 bytes, 2026-11-05T15:34:37+00:00)
@@ -76,10 +74,11 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 - POST-TUMBLEWEED (3452 bytes, 2026-11-08T05:16:09+00:00)
 - Parts to Purpose NPC - Official Letterhead Collection.pdf (171667 bytes, 2026-11-06T15:40:00+00:00)
 - Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
-- Resources for Dev (3452 bytes, 2026-10-03T17:31:02+00:00)
+- Resources for Dev (3452 bytes, 2026-11-12T11:59:44+00:00)
 - Samsung Galaxy S24 Specifications.pdf (114741 bytes, 2026-10-31T20:18:25+00:00)
 - Screenshot_20261003_201740_zimux.jpg (241302 bytes, 2026-10-03T19:45:58+00:00)
 - Step_by_step_guide_Non_Profit_companyCOR_15.1C_without_members_with_a_Short_Standard_MOI_registration_v0.1.pdf (1816160 bytes, 2026-11-06T14:36:11+00:00)
+- TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
 - Termux_GUI logcat (1).txt (435387 bytes, 2026-10-03T02:21:36+00:00)
 - Termux_GUI logcat (2).txt (1897796 bytes, 2026-10-07T07:08:45+00:00)
 - Termux_GUI logcat (3).txt (47815 bytes, 2026-10-07T06:55:15+00:00)
@@ -96,7 +95,6 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 - alsultan_probe.sh (1302 bytes, 2026-10-09T13:22:57+00:00)
 - alt.null.zone.file (522 bytes, 2026-10-03T20:49:34+00:00)
 - android-x86_64-build.yml (1344 bytes, 2026-10-07T00:37:10+00:00)
-- app-release-1.apk (1843241 bytes, 2026-10-26T13:11:04+00:00)
 - article-codex-task-manager.jpg (1008288 bytes, 2026-10-02T20:51:27+00:00)
 - blockdns (3452 bytes, 2026-10-03T20:40:41+00:00)
 - blockdns.zip (34363 bytes, 2026-10-03T20:39:55+00:00)
@@ -104,7 +102,6 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 - client_secret_19567723801-jptgvuc1u2dlrmlvfar15kmjbq9do8f2.apps.googleusercontent.com.json (412 bytes, 2026-10-16T09:53:15+00:00)
 - coders_crux (3452 bytes, 2026-10-07T18:32:56+00:00)
 - coders_crux.zip (5357 bytes, 2026-10-07T18:31:33+00:00)
-- computer-launcher-pro-v7-5-mod-apkvision.apk (14708794 bytes, 2026-11-10T17:59:36+00:00)
 - convert-to-webp.autopie.json (804 bytes, 2026-10-02T23:18:13+00:00)
 - core.zip (2201377 bytes, 2026-10-30T22:38:56+00:00)
 - create clean modern digital graphic featuring _ Leonardo.Ai.mht (745657 bytes, 2026-10-10T07:23:00+00:00)
@@ -158,11 +155,10 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 - sprite_coder (1) (3452 bytes, 2026-10-07T18:32:41+00:00)
 - sprite_coder (2) (3452 bytes, 2026-10-07T18:32:43+00:00)
 - sprite_coder.zip (71330 bytes, 2026-10-07T18:31:42+00:00)
-- sui-riru-v13.5.1-release (3452 bytes, 2026-10-02T22:59:07+00:00)
+- sui-riru-v13.5.1-release (3452 bytes, 2026-11-12T11:59:44+00:00)
 - sui-riru-v13.5.1-release.zip (1066493 bytes, 2026-10-02T22:58:48+00:00)
-- sui-zygisk-v13.5.1-release (3452 bytes, 2026-10-03T01:28:35+00:00)
+- sui-zygisk-v13.5.1-release (3452 bytes, 2026-11-12T11:59:44+00:00)
 - sui-zygisk-v13.5.1-release.zip (1070639 bytes, 2026-10-03T01:28:25+00:00)
-- terminal-backup-20261112_080353.tar.gz (120545317 bytes, 2026-11-12T08:08:22+00:00)
 - tprobe.sh (1087 bytes, 2026-10-09T13:34:36+00:00)
 - ui_als.xml (6158 bytes, 2026-10-09T13:30:38+00:00)
 - winbind.zip (333423 bytes, 2026-10-03T20:38:13+00:00)
@@ -182,7 +178,7 @@ Updated: 2026-11-12T09:48:00+00:00 | scan_id=1427
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1427_20261112_094800.md
+- latest terminal_md: /root/sessions/terminal_1453_20261112_125620.md
 - subfolder: /root/sessions/
 
 ## Notes
