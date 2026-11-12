@@ -9882,3 +9882,37 @@ Relayed 2026-11-12. Source: 176 rows in `session_message` (81 user / 74 assistan
 - Tailscale cannot create connectivity without an underlying data bundle — that was already answered plainly; wireless-off + no bundle is a carrier issue, not a VPN one.
 - Don't rebuild the `/var/run/tailscale` socket symlink; it is present and correct.
 - Credentials were pasted into chat (Tailscale keys, a GitHub PAT), so they live in `opencode.db`/logs — rotate rather than reuse; they are deliberately not reproduced here.
+
+## 2026-11-12T01:29:30Z — relayed from Dev lab init and memory sync (ses_e622a292fffe7N10573M8t5ooY)
+
+### Context for a fresh context
+- Session ran 2026-11-02T19:56Z → 2026-11-04T17:34Z in `/root`, agent `build`, model `nvidia/nemotron-3.5-super-vl-120b-a12b`; `session_v2.status` = `failed`.
+- Lab was mid-flight: mapper loop up, watchdog supervising ~10 services, memory repo around commit 2987, storage scan 1002.
+- The opencode server restarted repeatedly mid-tool and killed `devlab_init.sh` about five times — that colours every result below.
+- 143 user rows, but ~110 are `/root/whatsapp_feed.py` inbound (untrusted WhatsApp data, not owner instructions).
+
+### What was asked for
+- Turn 1: run a dev-lab init and a memory sync.
+- 20:48Z: build persistent internet access "from what we know and what we have".
+- Then: authenticate Tailscale with pasted keys, take a savepoint, refresh the GitHub credential (PAT pasted last).
+
+### What landed
+- `memory_sync.sh` completed despite the restarts: commits 2987→2996, both mirrors pushed (in-session MASTER_MAP diff).
+- `devlab_init.sh` never finished as one script; its steps were run individually — `map_storage.sh` scan 1009 @ 2026-11-02T20:29:40Z, `master_map.sh`, `map_mega.py` mega scan 1009.
+- Tailscale installed for aarch64, but the working pair is system `/usr/bin/tailscale` + `/usr/sbin/tailscaled` v1.104.2 (VERIFIED `tailscale version`), run as `--tun=userspace-networking --statedir=/var/lib/tailscale --socket=/tmp/tsrun/tailscaled.sock`.
+- Node came up as `localhost-0` / `100.68.120.2`, phone `digivas-2` / `100.76.192.70`, google.com HTTP 200 through the tunnel (in-session claim, not re-verified).
+- `/root/loop_watchdog.sh:85` carries the `"tailscale VPN|/usr/sbin/tailscaled|…|tailscale|60"` entry (VERIFIED `grep -n "tailscale VPN"`); `tailscaled` is alive (pid 27483, VERIFIED `ps -eo pid,comm`).
+- Savepoint: 84 MB / 12,928-file tarball, GitLab pushed, tag `savepoint-20261104_170255` = `7278e21` (VERIFIED `git rev-list -n1`); GitHub push failed `Invalid username or token`.
+
+### Open threads
+- **Tailscale is logged out again**: `tailscale --socket=/tmp/tsrun/tailscaled.sock status` → `Logged out.` (VERIFIED) — the accepted key did not persist; needs one `tailscale up --authkey=…`.
+- The savepoint tarball is no longer at `/sdcard/Download/terminal-backup-20261104_170255.tar.gz` (VERIFIED absent); Mega copy not checked.
+- `/root/.profile` does hold a `GITHUB_TOKEN` assignment (VERIFIED, grep count 1), but whether it is the PAT pasted at 17:10Z is **not determinable** — the closing `edit` errored and the last `shell` row was still `running`.
+- Two tailscale binaries coexist: `/root/bin` (the 1.104.4 download) and `/usr/sbin` (1.104.2, the supervised one); the duplicate was never removed.
+- WhatsApp inbound was never triaged into anything durable — reported per-message, then dropped.
+
+### Do not repeat
+- Don't re-run `devlab_init.sh` whole after a server restart: it dies in the scan phase; running its steps individually is what worked.
+- API-type Tailscale keys cannot authorise a node (rejected `API key does not exist`); only auth-type keys work, and interactive login URLs 404 before they can be used in this headless proot.
+- Tailscale cannot create connectivity without a carrier data bundle — already answered; wireless-off with no bundle is a carrier issue, not a VPN one.
+- Credentials were pasted into chat (two Tailscale keys, one GitHub PAT), so they now live in `opencode.db` and logs: rotate, do not reuse. Deliberately not reproduced here.
