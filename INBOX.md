@@ -10097,3 +10097,36 @@ Relayed 2026-11-12. Source: 176 rows in `session_message` (81 user / 74 assistan
 - Aiming the probe at `/root/adb_tv.sh` while the dock fed the Acer produced a false "no signal" story; confirm the sink first (that TV link also flaps and needs `adb connect` re-run).
 - A one-shot `python3 - <<EOF` LAN scan loses all output to buffering; use `-u` plus a detached writer file.
 - Do not raw `git push` to test a mirror — this session did, rc=128, nothing moved; use the sync scripts.
+
+## 2026-10-31T06:48:00Z — relayed from USB-C to HDMI not detected (ses_e6fe64c8cffee0eMsrK7RZslgv)
+
+**Context for a fresh context**
+- Lab healthy: aarch64 openSUSE Tumbleweed proot on SM-S721B (`r12s`), device gate `/root/devscope/devscope.py` live, memory repo on `master` with GitHub + GitLab mirrors configured, 30-min mapper regenerating `MASTER_MAP.md`.
+- Session ran 03:56–06:47Z on `nvidia/stepfun-ai/step-5-preview#medium` and drifted across three topics: the C→HDMI dock, a DStv Explorer box, and the Knollage probe.
+
+**What was asked for**
+- U01: a USB-C→HDMI adapter shows no picture — find out why.
+- Then (U13–U19): is a second dock / DStv Explorer usable as a dock, or to run Linux/Windows; then check open-source prior art "communities".
+- Then (U20–U25): verdict on the Knollage base, fix it, and make it refresh on "save point".
+
+**What landed**
+- `dev-lab-memory/wiki/USB-C-HDMI-NO-VIDEO.md` (+ PLAYBOOK row, + DEV-PAPERS `18h`): the dock **never negotiates DisplayPort Alt Mode**; phone and cable are healthy. VERIFIED 2026-10-31.
+- Probes kept and still present: `/root/hdmi_probe.sh`, `hdmi_probe2.sh`, `hdmi_probe3.sh`, `hdmi_watch.sh`, `hdmi_sniff.sh`, `/root/lan_poke.sh`.
+- Hotplug-watch evidence (not snapshot): three plug events 04:31:19–04:32:47, USB devices 2→0→2, `host_connected` flips, and every one read `dp=unknown/disabled altmode=N`; `card1-DP-1` empty `modes`/`edid`, `mHdmiPlugged=false`. Re-run: `bash /root/hdmi_sniff.sh`.
+- Rewrote `/root/devspace/scripts/knollage.sh` (9049 B, 06:25; backup `knollage.sh.bak-20261031-knollage-fix`): correct output path `reports/KNOLLAGE.md`, honest Google line, `trap '' 36`, atomic write, host-vs-ADB "missing" list, `--selftest`.
+- Wired into `/root/savepoint.sh` (L25–26 regenerate, L44 tarball manifest); a real save point regenerated the report at 06:36:01Z and the 77 MB archive was listed to confirm probe+report inside.
+- Commit `3c0eff1`, tag `savepoint-20261031_063423`, backup `/sdcard/Download/terminal-backup-20261031_063423.tar.gz`.
+
+**Open threads**
+- Second dock never tested as a source: the phone was in **peripheral** mode (`IsHostConnected:false`, `IsDeviceConnected:true`, empty `/sys/bus/usb/devices/`), so nothing could have linked. Needs the dock hanging off the phone, then `hdmi_probe3.sh` (~30 s).
+- DStv Explorer as a dock: ruled out (HDMI out-only, USB host for FAT32/PVR, no cast sink). Running Linux on it is left unexplored; only prior art found was `hackaday.io/project/160320-set-top-box-hacks-dstv`.
+- LAN scan named no decoder — only `192.168.1.19:8080` ("WebServer", 404). The first two `lan_poke.sh` runs were rc=124 with 0 bytes, i.e. inconclusive, not an empty network.
+- GitHub mirror rejected the token (`Invalid username or token`, rc=128); GitLab caught up. Rotation is the owner's, then "memory sync".
+- `KNOLLAGE.md` is not git-tracked (tarball only, no history). User was asked twice and never answered — deliberate non-fix.
+
+**Do not repeat**
+- Do not re-diagnose the phone's DP support: the phone is fine and the cable is fine; the dock's video path is the fault.
+- `mHdmiPlugged=false` + `dpms=Off` is the conclusion, not the symptom — one snapshot in the wrong wiring direction already produced a false "no hardware" reading.
+- A stopped probe (rc=124, 0 bytes) is INCONCLUSIVE; the cause here was Python buffering, fixed by explicit flush per line.
+- `/dev/kvm` is still Permission denied (SELinux) and AVF `virtualdevice` exists but runs Android VMs only — Windows-on-phone is a dead end; do not re-litigate.
+- One raw `git push` was run against the lab rule (it failed, nothing moved) — pushes go through the sync scripts.
