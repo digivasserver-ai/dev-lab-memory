@@ -10205,3 +10205,79 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - "dexdump shows no matching classes" — a dead probe (x86-64 binary); empty output is INCONCLUSIVE, not absence.
 - Don't "fix" `adb_main.sh` for the rotating wireless port: resolver tested healthy 4/4; drops are the rotating `IP:port` plus signal-36 kills in child `timeout` — retry in the caller.
 - Do not attribute `anr_2026-11-12-16-16-18-540` (2.1 MB) to the games: traces are root-only and no ANR line exists for them.
+
+## 2026-11-13T07:42:03Z — relayed from Ping PONG test (ses_e2c24d826ffep8hNtvhg8Hd1KV)
+
+### Context for a fresh context
+- Lab mid-scan on the aarch64 openSUSE Tumbleweed proot (SM-S721B, Android 16). The session was created at
+  07:41:57Z, ~14 s before that scan closed: `map_storage_loop` recorded scan 1494 at 07:42:11Z, root
+  187G/225G (83%), 4066 memory-repo commits, 18 services listed in `loop_watchdog.sh` SVC_TABLE — all read from
+  `/root/MASTER_MAP.md`.
+- Directory `/root`, slug `clever-island`, agent `dev-unlimited`, model `opencode/deepseek-v4.1-flash-free`
+  (all from `session_v2` row, `session_id='ses_e2c24d826ffep8hNtvhg8Hd1KV'`).
+- Only the always-on instruction layer was loaded: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST.
+  No project file was opened and no device was touched.
+
+### What was asked for
+- One user turn, verbatim: `Reply with exactly: PONG`. No tools, no paths, no follow-up.
+- Intent: a literal-output / plumbing check, not a lab task. Why it was created (harness smoke test vs. relay
+  pipeline check) is **not determinable** from the data.
+
+### What landed
+- Nothing on disk. Zero tool calls, zero writes, zero commits or tags — the session holds exactly 3 rows
+  (user, assistant, idle), so no tool call could have run.
+- Reply was exactly `PONG` (`msg_1d3db4085001LbV2O4z9nLFGJW`, `content[0].text`), `finish: "stop"`, cost 0,
+  39499 tokens in / 4 out, streamed 07:42:18.536Z, completed 07:42:18.554Z.
+- Final row `outcome: "succeeded"` (`msg_1d3db7a5d001yChiL3stmWJWm1`, 07:42:18.717Z); `session_v2.idle_outcome`
+  = `succeeded`, `cost` 0.0.
+- Reproduce: `/root/bin/python3` + `sqlite3` on `file:/root/.local/share/opencode/opencode.db?mode=ro`,
+  `select data from session_message where session_id='ses_e2c24d826ffep8hNtvhg8Hd1KV' and type='user'`.
+
+### Open threads
+- None opened, none closed.
+- Unexplained and left as-is: `session_v2` aggregates read `tokens_input` 39587 / `tokens_output` 11 /
+  `tokens_reasoning` 84, while the single assistant row carries 39499 / 4 / 0. Extra tokens belong to work not
+  persisted as a `session_message` (title generation or similar) — exact source **not determinable** here.
+
+### Do not repeat
+- Do not mine this session for lab findings; there are none. The ~39.5k input tokens are the always-on memory
+  layer, not session content (1 user turn, 4 output tokens).
+- Do not read `PONG` as evidence about model routing health — one turn, one model
+  (`deepseek-v4.1-flash-free`), says nothing about the providers that fail in `wiki/MODEL-400.md`.
+- Do not re-open the DB looking for tool-call rows; the 3-row count already falsifies that.
+
+## 2026-11-13T07:49:38Z — relayed from Greeting (ses_e3388d9c2ffeid05ZjKHr4A9C2)
+
+**Context for a fresh context:**
+- Session ran 2026-11-11 ~21:00Z → 2026-11-13 ~07:15Z, model `opencode/deepseek-v4.1-flash-free`. 172 user turns but only **6 human** ones — the rest are `whatsapp_feed.py` inbound injections (untrusted data, reported not answered).
+- Lab at start: watchdog-driven stack (count moved 17→18 during the session; take it from `loop_watchdog.sh --status`), both mirrors auto-pushed.
+
+**What was asked for:**
+- "hi"; then "opencode restarting frequently" — find why the lab keeps dying.
+- Then: zram had been capped to 2 GB by the owner, who wanted real benchmarks + device-specific tweaks ("we know the device specs upfront").
+- "restarted again"; "its running stable now"; finally "look at inbox" — i.e. pick up the INBOX handover that said the WhatsApp relay was pinned to an exhausted model quota.
+
+**What landed:**
+- **Why opencode "restarts" — Termux is force-stopped from Settings.** `dumpsys activity exit-info com.termux` → `reason=10 (USER REQUESTED) subreason=21 (FORCE STOP)`, `from pid 24822 (com.android.settings)`; 13 of 16 recorded exits are force-stops. Doc `dev-lab-memory/wiki/TERMUX-FORCE-STOP.md` (6008 B).
+- **The "restart again" was a device reboot**, not opencode: `ro.boot.bootreason = reboot,rampluschanged`, `btime=1794433189` = 2026-11-11T21:39:49Z.
+- **Single-proot fragility**: every service, the watchdog, opencode and the session were tracees of one proot (10007) launched `--kill-on-exit` → one proot exit SIGKILLs the whole lab. Now MEMORY-CORE F-055.
+- **RAM Plus does not size zram**: `persist.sys.zram.ram_expand_size=2048` is stored, but `zram0/disksize=6442450944` (6 GiB), `mem_limit=0`, `SwapTotal=6291452 kB`. Now MEMORY-CORE F-054.
+- **Benchmark harness** `/root/devlab_bench/`: `bench_mem.c`, `run_bench.sh` (`--quick|--full`, reps + max/min estimators), `tune_s721b.sh` (`--check|--json|--apply|--emit`, read-only), `apply_root_s721b.sh`, `wd_watch.sh`; data in `results/` (`LATEST.md` + timestamped JSON/MD).
+- **Measured** (`devlab_bench/results/LATEST.md`): X3 single-thread 476 Mops/s, 10 threads 2958 Mops/s; ~45 GB/s cache-resident read, 41 GB/s 64 MiB read; zram ratio 3.34x.
+- **Unasked finding**: every CPU cluster is capped — `policy9/scaling_max_freq=1440000` vs `cpuinfo_max_freq=3110000` (A520 cluster capped too, own max 1959000). `settings put global restricted_device_performance` does **not** lift it (tested, reverted to `1,1`); only the Device care UI can.
+- **Docs**: `wiki/SM-S721B-TUNING.md` (14370 B), `wiki/TERMUX-FORCE-STOP.md`, DEV-PAPERS entry 25, MEMORY-CORE F-054/F-055, sources mirrored to `dev-lab-memory/tools/devlab_bench/` — all pushed to both mirrors via `/root/memory_sync.sh`.
+- **Watchdog 5-minute death fixed**: `devlab_ensure_stack.sh` `launch_verified` accepted the *first* heartbeat (written before any restart) then died in the 18-spawn burst (signal 36). Phase 2 added at `devlab_ensure_stack.sh:119` requiring the heartbeat to advance past the first restart pass.
+
+**Open threads:**
+- Relay pin: this session set `RELAY_MODEL` to `opencode/space-bunny-free`, but `relay_watch.sh:82` now reads `opencode/deepseek-v4.1-flash-free` again (mtime 2026-11-13T07:42Z, backup `.bak-20261113-relaymodel`) — the exhausted pin is back; the relay fix was never proven by a successful relay call.
+- `space-bunny-free` reported "Model unavailable" mid-session; no model was re-verified after that.
+- Any real zram/vm tuning stays blocked: no `su` on the device; `apply_root_s721b.sh` was hardened to test capability, never run.
+- One-off scripts `/tmp/opencode/{dupcheck,update_wiki_20261111,mc_add}.py` are uncommitted scratch.
+- `wd_watch.sh` never cleanly captured a daemon death moment (INCONCLUSIVE, not "daemon healthy").
+
+**Do not repeat:**
+- Never use RAM Plus as a zram/memory knob — it reboots the phone (`reboot,rampluschanged`) and leaves `disksize` at 6 GiB with `mem_limit=0`.
+- `/proc/uptime` **and** `/proc/vmstat` inside proot are proot-distro fake static files (`pswpin 0`); read both over `adb_main.sh`.
+- First `bench_mem` run gave 2567 GB/s and 5 ns DRAM — dead-code elimination and a prefetcher-friendly stride, not device facts. Same for `taskset -c 9` on the multithreaded mode (pins all threads to one core).
+- `pkill -f "loop_watchdog.sh --daemon"` self-matches the calling shell (it killed itself); use the pidfile + `kill -0`.
+- `pgrep -f` self-matches inflated "service" counts and manufactured a false openclaw duplicate — verify counts with `--status`.
