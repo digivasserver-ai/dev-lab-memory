@@ -44,7 +44,7 @@ Each model below was probed with a real call
 `Reply with exactly: PROBE-OK-7Q2`), not read from the catalog:
 
 ```
-opencode/space-bunny-free                usable   (relay default)
+opencode/space-bunny-free                usable   (relay default)  [DEAD 2026-11-13: gone from catalog, see below]
 opencode/ling-3.1-flash-free            usable   (cheap, good small_model)
 opencode/muse-spark-1.3-contributor-free usable
 opencode/fledge-alpha-free              usable
