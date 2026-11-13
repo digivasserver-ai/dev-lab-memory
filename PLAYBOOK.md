@@ -1065,3 +1065,62 @@ commit_ok=0; broken `.git/index` (add fails every try) → commit_ok=0; and a re
 proving the old `( ... ) || true` returned 0 on the same stuck-lock input. Harness is a scratch
 copy of the block against `mktemp` repos **outside** the memory repo (the same fixture-placement
 rule as `wiki/SCOPE-AND-EVIDENCE-GATES.md`). Status: **VERIFIED 2026-11-09**.
+
+### DEFECT-45 — `--health` accepted a heartbeat younger than 120 s even when the daemon that wrote it was already dead (found 2026-11-13, **FIXED** same day)
+
+`loop_watchdog.sh --health` (the DEFECT-41 fix) decided health from the **age of the stamp
+alone**: `now - heartbeat_epoch <= HEARTBEAT_MAX_AGE` (120 s) → rc 0. Correct for a *wedged*
+daemon, wrong for a *just-died* one. A daemon that dies seconds after its last pass leaves a
+stamp that stays "fresh" for up to two minutes, and inside that window the outer keepalive
+(`~/devlab_keepalive.sh`, every 5 min) and `devlab_ensure_stack.sh` both read **healthy** and
+repaired nothing.
+
+**Observed live, 2026-11-13.** The whole stack was down, not just the watchdog:
+
+```
+$ /root/loop_watchdog.sh --status
+loop_watchdog: pidfile present but pid 10296 is DEAD
+  storage mapper loop ... 0/18 up, supervision gap: 18 service(s) will be restarted within 30s
+$ /root/devlab_ensure_stack.sh
+2026-11-13T07:26:54+00:00 devlab_ensure_stack: healthy - watchdog HEALTH: OK - loop advanced 106s ago (max 120s)
+ensure_rc=0
+```
+
+106 s < 120 s, so the one script whose entire job is "make sure the watchdog is advancing"
+reported success over a dead supervisor and 18 dead services. It self-healed only when the
+stamp crossed the 120 s line (~14 s later) and the next keepalive pass found it STALE — the
+window is small but it is exactly the window a restart of Termux lands in, which is when the
+stack is most likely to be down.
+
+**Fix.** Every stamp already carried `<epoch> <pid>`; `--health` never read the second field.
+It now requires **both** a fresh stamp **and** a live writer: `kill -0 "$pid"` on the pid
+recorded in the heartbeat. DEAD → rc 1, which `devlab_ensure_stack.sh` already routes to the
+repair path (kill + relaunch + verify a stamp newer than the launch), so no change was needed
+in the caller — only in its header comment.
+
+**Deliberately NOT added:** a `ps -o stat=` state test for `T`/`t`/`Z`. Under this proot a
+single sample of a perfectly healthy process returns `t` (this is why
+`devlab_ensure_stack.sh`'s `stop_sticky()` requires **5 consecutive** samples before believing
+it) — the first attempt at this fix did consult `ps` and immediately declared the *live*
+daemon (pid 18140) DEAD. A stopped or wedged daemon stops stamping, so the STALE branch
+catches it within `HEARTBEAT_MAX_AGE` anyway; adding the state read only bought false alarms.
+
+**Verification** — `/root/loop_watchdog.sh --health` after the fix, against a scratch copy of
+the script whose `HEARTBEAT` path was redirected to `/tmp/hb_test/hb` (6/6 as designed):
+
+| case | stamp | result | rc |
+|---|---|---|---|
+| 1 | fresh + dead writer (pid 999999) | `DEAD - heartbeat 0s old but its writer pid 999999 is gone` | 1 |
+| 2 | fresh + live writer | `OK - loop advanced 0s ago ... writer pid N alive` | 0 |
+| 3 | 400 s old | `STALE - loop has not advanced for 400s` | 1 |
+| 4 | old format, no pid field | `OK ... heartbeat carries no writer pid` | 0 |
+| 5 | junk pid field | `OK ... unparsable writer pid not checked` | 0 |
+| 6 | no heartbeat file | `UNKNOWN` | 2 |
+
+Live: `--health` → rc 0 with `writer pid 18140 alive`; `devlab_ensure_stack.sh` → no-op,
+rc 0. Backups: `loop_watchdog.sh.bak-20261113-healthwriter`,
+`devlab_ensure_stack.sh.bak-20261113-healthwriter`. Status: **VERIFIED 2026-11-13**.
+
+The generalisable lesson: **a freshness test measures the last event, not the current state.**
+Wherever "did it move recently" is used as a liveness proxy, the identity of the mover has to
+be checked too — a timestamp with no owner is a claim, not evidence.
