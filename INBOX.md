@@ -10345,3 +10345,28 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - "No SIM needed" is wrong even though the manifest has no SMS permission: the OTP is server-side, so the constraint moved rather than vanished.
 - SMS/OTP cost is not the wall (5sim ~$0.05/number, 2captcha $1–2.99/1000); the attestation and identity gates are. Do not re-run the cost arithmetic as if it decided anything.
 - `websearch` was out of credits (HTTP 402) all session — use `curl`/`webfetch` directly rather than retrying it.
+
+## 2026-11-13T08:02:38Z — relayed from Greeting (ses_e2c334216ffetdNEEBHFmupKTR)
+
+**Context for a fresh context:** the proot lab came up with the whole supervision tree dead — watchdog daemon pid 10296 gone and `loop_watchdog.sh --status` @07:25:31Z reading `0/18 up` — while `/tmp/loop_watchdog.heartbeat` was still 106 s old (under the 120 s max), so `devlab_ensure_stack.sh` answered "healthy" and repaired nothing.
+
+**What was asked for:** a bare "hi", then "there are opencode sessions continuing work in the back" — revive the stack, and find out what the background opencode sessions were doing and why no handoff was landing.
+
+**What landed:**
+- DEFECT-45 fixed in `/root/loop_watchdog.sh` and `/root/devlab_ensure_stack.sh`: `--health` rc 0 now also requires `kill -0` on the pid recorded in the heartbeat, so a fresh stamp over a dead writer reads DEAD (5 `kill -0` sites; VERIFIED 08:02Z `watchdog HEALTH: OK … writer pid 18140 alive`, rc=0). Backups `*.bak-20261113-healthwriter`.
+- Stack revived and stable: `18/18 up, supervision gap: none`; relay watcher up pid 13915 (VERIFIED `loop_watchdog.sh --status`).
+- DEFECT-46, relay pin rot: `RELAY_MODEL` had been `opencode/space-bunny-free`, absent from `opencode models` (707 entries). `opencode run` wrote `Error: Model unavailable` only into `/tmp/relay_agent/<sid>.log` (65 bytes) while `/tmp/relay.log` showed a bare `agent rc=1 (try n/3) entry=absent` — writer silent since 2026-11-12T02:09, fail counters #45/#49. Pin now `opencode/deepseek-v4.1-flash-free`, proven by a live `PONG` call (rc=0, 27.9 s) before the edit; added startup `check_pin()` logging a `PINCHECK …` line (rot branch tested against the dead id → rc=1). Backup `relay_watch.sh.bak-20261113-relaymodel`.
+- Cleared the 7 future-dated rows in `/root/relay_quarantine.tsv` (`*.bak-20261113-relayfix`); blocking rows now 0 and the backlog drained — relayed `ses_e3388d9c2…` (Greeting, turns=172), `ses_e2f540c…` (UFC, turns=50), `ses_e318e13…` (turns=17), `ses_e304dfb…` (turns=8).
+- Recorded in `PLAYBOOK.md` (DEFECT-45, DEFECT-46), `MEMORY-CORE.md` (F-039 now requires `kill -0`), `wiki/MODEL-400.md` (space-bunny-free marked DEAD + dated section). `memory_sync.sh` rc=0, both mirrors pushed (`gh: 8891596..8d31bcd..4d822d8`).
+
+**Open threads:**
+- The pin is only checked at startup; a model that dies mid-run still looks like flakiness until the next restart.
+- No "don't relay this session" flag: the PONG probe became its own session and was relayed into `INBOX.md` as "Ping PONG test".
+- `whatsapp feed` flaps DOWN→restart every few hours (4 cycles 2026-11-12→11-13 in `/tmp/loop_watchdog.log`); root cause not investigated.
+- A further user turn arrived in this session at 08:01:21Z (token-amplification idea); unanswered in the data — not part of this handoff.
+
+**Do not repeat:**
+- Do not treat a young heartbeat as liveness; that was DEFECT-45 and the reason the 07:26 auto-repair no-opped.
+- Do not read `agent rc=1 (try n/3) entry=absent` as model flakiness — read `/tmp/relay_agent/<sid>.log` first.
+- Do not re-pin without a live `opencode run … "PONG"` call: the previous pin's comment claimed the fix while the variable still held the dead id.
+- Do not re-run the quarantine diagnosis; it is cleared, the remaining 57 rows are historic.
