@@ -10178,3 +10178,30 @@ Wiki added: `SA-FUNDING-ROUTES-VERIFIED.md`.
 **Do not repeat:** do not re-run the quota diagnosis (done above), and do not restart the bridge
 without killing the watchdog first — a stale watchdog plus a fresh bridge is how you get two bridges
 fighting over one WhatsApp connection, which is the StreamReplaced failure in wiki/WHATSAPP-CLI.md.
+
+## 2026-11-13T07:44:31Z — relayed from Debugging UFC games (ses_e2f540c86ffeRK1MBD46SZ2KFh)
+
+**Context for a fresh context:** dev lab proot, `adb_main.sh` transport up to `r12s`; the apkvision APKs (`ea-sports-ufc-mobile-2`, `mma-fighting-clash`, `fifa-soccer`) were in `/sdcard/Download` at 13:50–14:00 and deleted by the owner between the 16:41/16:57 scans (STORAGE_MAP 1484→1485). First assistant turn died on `provider.free-limit`; work resumed on `stepfun-ai/step-5-preview`.
+
+**What was asked for:** two real owner turns only — "hi im looking for debug on ufc games an" and "..". The other 48 user rows are `whatsapp_feed` injections (KwaMaqoma/Newtown outage group + Spar/meat orders), tagged untrusted data — not instructions, never acted on. Session ran 2026-11-12T16:51:52Z → 2026-11-13T07:43:35Z.
+
+**What landed:**
+- `/root/ufc_debug.sh` (6260 B, 2026-11-12 17:21) — `trap '' 36`, subcommands `discover | debug | deep | trace`, parent-side bounded retry, pid validated numeric before "ALIVE".
+- `/root/dev-lab-memory/wiki/UFC-DEBUG-20261112.md` (6499 B, 07:43) — evidence-tagged report. **Still untracked/uncommitted**: `git status --porcelain` → `?? wiki/UFC-DEBUG-20261112.md`; the promised "then syncing" never ran.
+- `/tmp/dexcheck.py`, `/tmp/ufc_beta.apk` (91 MB), `/tmp/ufc_beta_dex/classes{,2}.dex` (dated 2020-10-01) persist.
+- Facts in that doc: UFC2 1.11.09 works; beta 0.9.08 (compileSdk 29) crashes 4/4 with `NoClassDefFoundError …IGetInstallReferrerService$Stub`, yet the class IS a real `class_def` (9794 parsed) — so runtime-resolution failure, not stripping; `pm compile -m verify -f` → Success and it still crashed (rules out stale oat); MMA Clash (Unity) works; all three are release builds (`run-as: package not debuggable`); both EA packages side-loaded (`installerPackageName=com.google.android.packageinstaller`); shell can pull installed `/data/app/**/base.apk`.
+- Build-tools `dexdump` (34.0.0/36.0.0) is **x86-64** (`e_machine 0x3E`) → rc=127 here; `aarch64-tools/` dirs are unreadable stubs.
+
+**Open threads:**
+- Doc claims "Tool mirrored to `tools/ufc_debug.sh`"; `ls /root/dev-lab-memory/tools/ufc_debug.sh` → No such file. Mirror never happened.
+- Beta root cause remains an explicit **UNVERIFIED hypothesis** (defining dex absent from runtime classpath); no ART rejection line captured — `/tmp/ufc_art.log` is 84 B. Loose ends: reinstall `/tmp/ufc_beta.apk` and relaunch as the cheap test.
+- Frame-jank figures INCONCLUSIVE (4 frames, sampled mid-initialisation).
+- Spar orders / outage batch were to be summarised "at the end"; session ended first. No WhatsApp sends were made.
+- `/root/ufc_debug.sh` header comment still says `discover | trace <pkg> | rlog <pkg>` while dispatch is `discover|debug|deep|trace`.
+
+**Do not repeat:**
+- Stripping/repack theory (class removed from dex) — disproved by the `class_def` parse.
+- Stale-oat/vdex theory — disproved by `pm compile -m verify -f` + identical crash.
+- "dexdump shows no matching classes" — a dead probe (x86-64 binary); empty output is INCONCLUSIVE, not absence.
+- Don't "fix" `adb_main.sh` for the rotating wireless port: resolver tested healthy 4/4; drops are the rotating `IP:port` plus signal-36 kills in child `timeout` — retry in the caller.
+- Do not attribute `anr_2026-11-12-16-16-18-540` (2.1 MB) to the games: traces are root-only and no ANR line exists for them.
