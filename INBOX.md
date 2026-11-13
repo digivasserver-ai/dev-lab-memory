@@ -10370,3 +10370,97 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - Do not read `agent rc=1 (try n/3) entry=absent` as model flakiness — read `/tmp/relay_agent/<sid>.log` first.
 - Do not re-pin without a live `opencode run … "PONG"` call: the previous pin's comment claimed the fix while the variable still held the dead id.
 - Do not re-run the quarantine diagnosis; it is cleared, the remaining 57 rows are historic.
+
+## 2026-11-12T06:27:19Z — relayed from (untitled) (ses_e318f95c2ffeM2k2qV78jZ00X2)
+
+### Context for a fresh context
+- opencode session slug `nimble-star`, directory `/root`, agent `dev-unlimited`, model `opencode/deepseek-v4.1-flash-free` variant `max` (row `session_v2`).
+- Span 2026-11-12T06:27:16Z → 06:28:07Z; `cost` 0.0 and `tokens_input`/`tokens_output` 0 — it never produced a token.
+- Lab state at that moment is not determinable from this session's data: it called no tools and read no files.
+
+### What was asked for
+- One question, asked twice (second row is a verbatim retry 47 s later): the user has the phone app "MiniPay", a crypto wallet whose balance accrues from login/reward claims and a "universal dollar" stablecoin, and asks whether it can be scaled to ~5000 wallets as an income stream.
+- No constraints, no acceptance criteria — a feasibility question, not a build request.
+
+### What landed
+- Nothing. VERIFIED: `select data from session_message where session_id='ses_e318f95c2ffeM2k2qV78jZ00X2'` returns 6 rows (2 user, 2 assistant, 2 idle).
+- Both assistant rows: `"content": []`, `finish: "error"`, `error.type: "provider.free-limit"`, HTTP 429 `FreeUsageLimitError`, `retryAfterMs` 64320000 (~17.9 h). Both idle rows: `outcome: "failed"`.
+- `select count(*) from part` and `from session_part` for this session = 0 / 0, so zero tool calls, zero file writes, zero commits, zero tags.
+- No file in `/root/relay_out/`, and no INBOX/MEMORY/PLAYBOOK edit attributable to this session.
+
+### Open threads
+- The question is unanswered; no analysis exists to review or reuse.
+- Free-tier exhaustion: the free model was quota-blocked for this account, so a re-run needs a connected provider or another model (see `wiki/MODEL-400.md`).
+- Not determinable: whether the user re-asked in another session, or which model finally answered it.
+
+### Do not repeat
+- Do not infer an answer from the session title: "(untitled)" plus a `finish: error` row means the visible reply was an error banner.
+- Do not treat the two user rows as two distinct questions — the second is a retry of the first.
+- Do not read the 429 as a lab-side fault (proot, signal-36, network): the API body names provider quota.
+
+## 2026-10-31T06:45:00Z — relayed from Lightweight Linux on old DStv Explorer (ses_e70dad83effePfPo4PopxASD97)
+
+### Context for a fresh context
+- Lab: aarch64 openSUSE Tumbleweed proot on SM-S721B; phone on Wi-Fi `wlan0` 192.168.1.23/24, cellular `rmnet*` (10.242.179.5, later 10.255.185.210).
+- A USB-Ethernet adapter was attached and enumerating as `eth0` (ifindex 59): UP + LOWER_UP but IPv6 link-local only, no IPv4, no `eth0` route — `ip -br addr` / `ip route` at session start and after each retry.
+- From the Termux uid, `/proc/net/dev`, `/proc/net/arp` and `/sys/class/net` are all permission-denied, so counters, ARP/neighbour and sniffing are unavailable without root.
+- That turn: the web-search API was out of credits (402); direct `webfetch` still worked, so research went through fetched articles.
+
+### What was asked for
+- First: can a "light version of Linux" be run on an old DStv Explorer/Explora decoder cabled to the phone over Ethernet?
+- Then, after the answer: share the phone's Wi-Fi internet out that Ethernet port, optionally via a router (Options A/B), then the user chose Option C — put the Explora on its own Wi-Fi.
+
+### What landed
+- Nothing was written or committed: VERIFIED via `session_message` for the id — 19 shell calls, 5 webfetch, 3 question, 2 websearch, zero write/edit/bash-write tool calls. No files, no scripts, no commits, no tags.
+- Answer delivered: no public Linux port exists for any DStv decoder, and the box already runs embedded Linux — RECORDED from the Dec-2025 ocheverse write-up (TTL says Linux, only port 8009/AJP answering, tcpwrapped, SSDP chatter, no shell), not reproduced here. The Hackaday NAND-via-UART attempt now 404s.
+- Wired link was observed UP with carrier (LOWER_UP) and a live IPv6 link-local, then `eth0` vanished from `ip link` entirely mid-session and later reappeared — consistent with the adapter/link dropping, not with a firmware change.
+- Tethering could not be enabled or read from the proot: `cmd connectivity list-tethers` → "Operation not permitted"; `settings list global | grep -iE 'tether|eth'` and `dumpsys netd | grep -i tether` returned empty; `service list` grep empty. All INCONCLUSIVE, never read as "off".
+- After the user reported "connected", `eth0` still had only `fe80::…/64`: no IPv4, no tethering subnet route, and no dnsmasq/dhcpd/netd tether process — so the phone was not serving DHCP to the box.
+
+### Open threads
+- The observation probe was designed and approved ("Yes — probe it once online") but never ran: unicast SSDP M-SEARCH → device description XML, TCP 8009 check, mDNS, alive scan on 192.168.1.x. No packet was ever sent to the box.
+- The decoder's exact model is not determinable from the session — the user never supplied the sticker (2A/Ultra/original; the original is Ethernet-only, which changes the plan).
+- Whether this S24 FE build even exposes "Ethernet tethering" is still unverified; it needs an on-screen check in Settings → Connections → Mobile Hotspot & Tethering with the adapter seated.
+
+### Do not repeat
+- Do not redo "can we install Linux on the Explora": answered — locked appliance, signed firmware, Broadcom STB SoC, Irdeto CAS; no public port.
+- Do not try to sniff or read link counters from the proot: SELinux denies `/proc/net` and `/sys/class/net` for this uid, so an empty result there is a permission wall, not an idle link.
+- Do not treat `/usr/bin/su` as Android root — `/system/bin/su` and `/debug_ramdisk/su` are absent, so the Magisk Ethernet-tether-module route is closed.
+- Do not read `eth0` disappearing (or the empty `link/ether` and missing RX/TX stats from `ip -s link show eth0`) as "no device"; both were empty/partial probes and the interface returned.
+- Model churn cost a turn: `nvidia/deepseek-v4.1-flash` died with `getaddrinfo ETIMEOUT integrate.api.nvidia.com` plus one aborted step; the session resumed on `opencode/nemotron-3.5-super-vl-free`.
+
+## 2026-11-13T08:09:31Z — relayed from Super Mario N64 setup in 1 hour (ses_e7197ea9fffeVbX4EhJ2nTSLnV)
+
+**Context for a fresh context**
+- Session ran 2026-10-30T20:02Z→23:12Z, cwd `/root`, phone SM-S721B via `/root/adb_main.sh`; no working root helper that day (`su -c id` probe), ADB shell uid only.
+- Phone already had RetroArch 1.22.2 (`com.retroarch`, zero cores) and Mupen64Plus AE 3.0.246 (`org.mupen64plusae.v3.alpha`, never run); no N64 ROMs anywhere.
+- User works from a DeX + mouse/keyboard session, which routed app windows to a virtual `overlay:1920x1080` display and left `screencap` on display 0 black.
+- Server restarted mid-turn (synthetic message 22:33:41Z) and the session compacted at 23:00:29Z; the target-device question died with the restart and defaulted to the phone.
+
+**What was asked for**
+- Get the installed "gaming engine" running the famous N64 Mario games for the user's son, inside one hour.
+- Then: keep DeX ("makes it feel like a pc"), mouse + keyboard connected, overlay not needed; finally "downloads the required roms so long" (ambiguous — read as the user downloading ROMs).
+
+**What landed**
+- `/sdcard/Roms/N64/gamejam2024.z64` (11,943,936 B, MIT-licensed `n64brew/N64brew-GameJam2024` v1.2.1) plus `/sdcard/Roms/N64/README.txt` (159 B) — VERIFIED 2026-11-13 `adb_main.sh shell 'ls -la /sdcard/Roms/N64/'`.
+- Both apps still installed; cores still on device at `/sdcard/Android/data/com.retroarch/files/cores/` (`core.zip`, `mupen64plus_next_gles3_libretro_android.so`) — VERIFIED same day via adb.
+- Local staging kept in `/tmp/opencode/n64setup/`: both core zips, the ROM, ~15 screenshots — VERIFIED `ls -la /tmp/opencode/n64setup`.
+- `retroarch.cfg` edited (browser dir → storage, `log_verbosity=true`; a `libretro_directory` line was added then `sed -i`-removed).
+- `cmd appops set com.retroarch MANAGE_EXTERNAL_STORAGE allow` and Mupen AE `pm grant` READ/WRITE_EXTERNAL_STORAGE (targetSdk 30, legacy storage) both accepted.
+- No commits, tags or new scripts: the session only used existing `/root/adb_main.sh`, `/root/android_ctl.sh`, `/root/screen_buffer.sh`.
+
+**Open threads**
+- N64 emulation never verified running: RetroArch stayed "1.22.2 - No Core" with empty `content_history.lpl` and empty `saves/`; Mupen AE failed EACCES, then "No content provider" on the `file://` intent.
+- RetroArch's in-app Core Downloader (writes the app-private dir) is the only viable core route — needs the user's mouse; then Load Content → Roms/N64.
+- Mupen AE's START FILE PICKER tap produced zero ActivityTaskManager events; the SAF picker never opened (cause unverified).
+- Mario ROMs never acquired (copyright); final user message implies they were downloading, but nothing appeared in `/sdcard/Roms` or `/sdcard/Download` while the session ran.
+- Whether the user finished the ~6 handoff clicks is not determinable — the last turn ends asking for "done"/status, then idle.
+
+**Do not repeat**
+- Don't load a libretro core from shared storage or `/data/local/tmp`: logcat shows `Failed to open libretro core … couldn't map segment 1: Permission denied` (linker namespace / SELinux exec).
+- Don't probe buildbot at `/nightly/android/arm64-v8a/latest/` or `/stable/<ver>/android/arm64-v8a/latest/` — the real layout is `/nightly/android/latest/arm64-v8a/` (VERIFIED by curl listing).
+- Don't use `screencap -d 6` (refused: "Invalid physical display ID"); use `uiautomator dump` or keyevent 119 (F8) into `/sdcard/RetroArch/screenshots`.
+- Don't launch with bare `am start` while DeX is active — pass `--display 0` to get a fullscreen task instead of a freeform DeX window.
+- Don't tap near the top edge: it grazes the Samsung quick-settings / Bluetooth tiles, which then cover the app.
+- Don't expect a `content://` VIEW intent to reach Mupen AE (not registered for the mime); only `file:` on the explicit SplashActivity component.
+- Proot cannot `ls /sdcard/Android/data/**` ("No such file") although adb shell can — use adb for those paths.
