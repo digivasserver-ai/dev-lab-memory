@@ -1124,3 +1124,50 @@ rc 0. Backups: `loop_watchdog.sh.bak-20261113-healthwriter`,
 The generalisable lesson: **a freshness test measures the last event, not the current state.**
 Wherever "did it move recently" is used as a liveness proxy, the identity of the mover has to
 be checked too — a timestamp with no owner is a claim, not evidence.
+
+### DEFECT-46 — the relay's model pin rotted a second time, and its own comment claimed the fix had already been made (found 2026-11-13, **FIXED** same day)
+
+`relay_watch.sh` pins `--model "$RELAY_MODEL"` on purpose (DEFECT-23): the loop must not inherit
+a moving CLI default. The pin had died again — `opencode/space-bunny-free` is not in
+`opencode models` any more — and the loop had been failing **silently since
+2026-11-12T02:09** (`relay_out/` newest file) at 3 spawns per session.
+
+What made it silent is where the reason goes: `opencode run` writes
+`Error: Model unavailable: opencode/space-bunny-free` only into
+`/tmp/relay_agent/<session>.log` (65 bytes), while `/tmp/relay.log` records a bare
+`agent rc=1 (try n/3) entry=absent`. `grep -c 'ModelUnavailable'` over `relay.log` → **0**. So
+the main log looked like a flaky model, not a dead id.
+
+**The finding is not the dead model, it is the comment.** The block above the pin already said
+"Re-pinned to a model VERIFIED in this environment immediately before the edit:
+`opencode run --standalone --model opencode/deepseek-v4.1-flash-free` -> PONG, rc=0" — and the
+line two below it still read `RELAY_MODEL="${RELAY_MODEL:-opencode/space-bunny-free}"`. Someone
+wrote down the fix and never applied it, and the comment then *reassured every later reader* that
+the pin was fresh. Same family as DEFECT-40 (a stale row is indistinguishable from a live
+problem) and DEFECT-44 (a comment describing the fix next door). A comment is not a fix and must
+never be edited ahead of the code it describes.
+
+Symptoms at 07:41Z: `SKIP ses_…: no entry after 3 tries (fail #45)`, `(fail #49)`,
+`quarantined until 2026-11-13T08:41:21Z`, 7 sessions quarantined, 0 entries.
+
+**Fix** (`relay_watch.sh.bak-20261113-relaymodel`), three parts:
+
+1. Pin → `opencode/deepseek-v4.1-flash-free`, verified by a real call before the edit (`PONG`,
+   rc=0, 27.9 s). The comment and the variable were edited in the same change.
+2. `check_pin()` at startup: one `opencode models` read, `grep -Fxq` for the pin, and a
+   `PINCHECK …` line in the main log either way — the reason a two-day outage stayed invisible
+   was that no one path ever said "this id is not in the catalog". Deliberately **no
+   auto-switch**: a silent fallback is how a lab ends up on a model nobody chose.
+3. Cleared the 7 future-dated rows in `/root/relay_quarantine.tsv`
+   (`relay_quarantine.tsv.bak-20261113-relayfix`): that quarantine was guarding a spin loop whose
+   cause was gone, and leaving it meant an hour of avoidable downtime.
+
+**Verification.** Rot branch tested against the dead id: `PIN ROT: opencode/space-bunny-free is
+NOT in the catalog`, rc=1, followed by current free candidates. Live branch:
+`PINCHECK pin OK: opencode/deepseek-v4.1-flash-free is in the catalog (a present model can still
+be refused at call time)`. Recovery in `/tmp/relay.log`: `relayed ses_e2f540c… (Debugging UFC
+games) turns=50`, `relayed ses_e2c24d8… (Ping PONG test) turns=1`, `relayed ses_e3388d9…
+(Greeting) turns=172`. Status: **VERIFIED 2026-11-13**.
+
+Side observation for whoever reads this next: the PONG probe created a session and the relay
+handed *it* to `INBOX.md` as "Ping PONG test". Any verification spawn becomes relayable work.

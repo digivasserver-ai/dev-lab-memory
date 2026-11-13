@@ -120,3 +120,46 @@ Bugs found while writing it, both fixed and tested:
   Not implemented — deliberately, until the inventory is a full sweep.
 - **Do not chase Copilot.** 17 models listed, none usable without a
   Copilot subscription or another provider key. Catalog ≠ entitlement.
+
+## 2026-11-13 — the relay pin rotted a second time, silently, for two days
+
+`RELAY_MODEL` still pointed at `opencode/space-bunny-free`, which is no longer in
+`opencode models` (707 entries, `grep space-bunny` → nothing). Every relay had
+been failing since the previous re-pin with **`Error: Model unavailable`**, which
+`opencode run` writes only into `/tmp/relay_agent/<session>.log`; the main
+`/tmp/relay.log` showed nothing but `agent rc=1 (try n/3) entry=absent`, so the
+loop looked like it was working while no entry landed.
+
+Evidence at 07:41Z: 3 attempts per session, `SKIP … fail #45`, `#49`,
+`quarantined until 08:41`, `relay_out/` newest file `2026-11-12T02:09`.
+
+**The interesting part is not the dead model.** The comment above the pin already
+said "Re-pinned to a model VERIFIED in this environment" — and named
+`deepseek-v4.1-flash-free` — while the variable underneath still held
+`space-bunny-free`. A note describing the fix was mistaken for the fix. Same
+family as PLAYBOOK DEFECT-40 (prose drift) and DEFECT-44 (`|| true` next door).
+
+Fix, in `/root/relay_watch.sh` (`relay_watch.sh.bak-20261113-relaymodel`):
+
+1. `RELAY_MODEL="${RELAY_MODEL:-opencode/deepseek-v4.1-flash-free}"` — verified by
+   call immediately before the edit: `opencode run --standalone --model
+   opencode/deepseek-v4.1-flash-free "Reply with exactly: PONG"` → `PONG`, rc=0,
+   27.9 s.
+2. `check_pin()` at startup: one `opencode models` read, `grep -Fxq` for the pin,
+   and a `PINCHECK …` line in the main log either way. It does **not**
+   auto-switch — a silent fallback is how a lab ends up on a model nobody chose.
+   Live: `PINCHECK pin OK: opencode/deepseek-v4.1-flash-free is in the catalog (a
+   present model can still be refused at call time)`. The rot branch was tested
+   against the dead id: `PIN ROT: opencode/space-bunny-free is NOT in the
+   catalog`, rc=1, followed by the current free candidates.
+3. The 7 future-dated rows in `/root/relay_quarantine.tsv` were cleared (backup
+   `relay_quarantine.tsv.bak-20261113-relayfix`) — their quarantine existed to
+   stop a spin loop that no longer has a cause.
+
+Recovery, same day: `relayed ses_e2f540c… (Debugging UFC games) turns=50`,
+`relayed ses_e2c24d8… (Ping PONG test) turns=1`, `relayed ses_e3388d9… (Greeting)
+turns=172`. **VERIFIED 2026-11-13.**
+
+Side observation: the PONG probe became its own session and was relayed into
+`INBOX.md` as "Ping PONG test". Any verification spawn is work the relay will
+later hand off; there is no "don't relay me" flag.
