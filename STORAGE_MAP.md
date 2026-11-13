@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
+Updated: 2026-11-13T07:24:21+00:00 | scan_id=1491
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 191G | 34G | 85% | / |
+| /dev/block/dm-72 | 225G | 187G | 38G | 84% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,20 +14,19 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 191G | 34G | 85% | /sdcard |
+| /storage/emulated/0 | 225G | 187G | 38G | 84% | /sdcard |
 
-## /sdcard/Download (152 entries)
+## /sdcard/Download (142 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
-- 276dafbab66c6fb873777739812d803e_720w.mp4 (2355356 bytes, 2026-10-26T15:15:59+00:00)
 - 4e17614f95463a28518bf144da0dd383.jpg (164496 bytes, 2026-10-26T15:14:46+00:00)
 - 6a95768b-59a1-41bc-b7cf-ab9d7ee26504.jpeg (37282 bytes, 2026-10-26T15:00:38+00:00)
 - 7f2bf1af10bc4af63278a9d9003f4bec.mp4 (1791762 bytes, 2026-10-26T15:13:08+00:00)
 - 956R_75674562_956R82787.pdf (584863 bytes, 2026-10-24T20:33:49+00:00)
 - ACFrOgDmkpBvGczgfkTyFsAAZVIKCS2PD90Qjf0nR85anKw1tUB9rT-VfA4YjqS47wPaOzFdfKTvniLF99mvcusIhACLXsjfTs_VsTsjl6lgZlGyXyeXMfP8HOQSH3336zZHJR7gxzBsMId2S9XhBODaVJUvqZ6ZYgDDY1-LXUSSKtak1zzvJ0aYE_GxQys=.pdf (42323 bytes, 2026-10-30T01:15:11+00:00)
 - API Keys - AIHubMix.mht (1402309 bytes, 2026-10-08T12:15:25+00:00)
-- APKVISION (3452 bytes, 2026-11-12T16:50:11+00:00)
+- APKVISION (3452 bytes, 2026-11-12T18:01:57+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
@@ -58,7 +57,6 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 - M679_-_Summons_202671_133130_2026.07.02.07.56.pdf (540856 bytes, 2026-10-14T06:45:07+00:00)
 - M679_NOTICE_OF_BAR_202697_101759_2026.09.07.12.18.pdf (349668 bytes, 2026-10-14T06:43:47+00:00)
 - M679_PROOF_OF_SERVICE_NOTICE_OF_BAR_202697_101953_2026.09.07.12.20.pdf (664681 bytes, 2026-10-14T06:42:41+00:00)
-- MAICPP_Benefits_Guide.pdf (3367912 bytes, 2026-10-02T00:22:27+00:00)
 - MP_16_9.txt (55526 bytes, 2026-10-10T09:47:05+00:00)
 - Michroma (3452 bytes, 2026-10-07T19:00:21+00:00)
 - Michroma.zip (67708 bytes, 2026-10-07T18:44:10+00:00)
@@ -68,11 +66,9 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 - OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
-- POC_1_-_JP_VAN_DER_SCHYFF_202672_71213_2026.07.02.09.12.pdf (1826692 bytes, 2026-10-14T06:46:01+00:00)
 - POC_2_20260508_Letter_to_Van_der_Schyff_202672_71232_2026.07.02.09.12.pdf (353251 bytes, 2026-10-14T06:45:52+00:00)
 - POC_3__Cover_Email_202672_7132_2026.07.02.09.13.pdf (352719 bytes, 2026-10-14T06:45:46+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-11-08T05:16:09+00:00)
-- PS3UPDAT.PUP (206177436 bytes, 2026-11-12T17:17:48+00:00)
 - Parts to Purpose NPC - Official Letterhead Collection.pdf (171667 bytes, 2026-11-06T15:40:00+00:00)
 - Receipt_of_Plea_36a2ea0b-9009-4bf2-b775-350f198758d8_2026.10.06.11.10.pdf (703056 bytes, 2026-10-30T07:00:21+00:00)
 - Resources for Dev (3452 bytes, 2026-11-12T11:59:44+00:00)
@@ -81,7 +77,6 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 - Step_by_step_guide_Non_Profit_companyCOR_15.1C_without_members_with_a_Short_Standard_MOI_registration_v0.1.pdf (1816160 bytes, 2026-11-06T14:36:11+00:00)
 - TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
 - Termux_GUI logcat (1).txt (435387 bytes, 2026-10-03T02:21:36+00:00)
-- Termux_GUI logcat (2).txt (1897796 bytes, 2026-10-07T07:08:45+00:00)
 - Termux_GUI logcat (3).txt (47815 bytes, 2026-10-07T06:55:15+00:00)
 - Termux_GUI logcat (4).txt (208589 bytes, 2026-10-27T21:11:02+00:00)
 - Termux_GUI logcat.txt (23054 bytes, 2026-10-02T22:56:02+00:00)
@@ -96,7 +91,6 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 - alsultan_probe.sh (1302 bytes, 2026-10-09T13:22:57+00:00)
 - alt.null.zone.file (522 bytes, 2026-10-03T20:49:34+00:00)
 - android-x86_64-build.yml (1344 bytes, 2026-10-07T00:37:10+00:00)
-- article-codex-task-manager.jpg (1008288 bytes, 2026-10-02T20:51:27+00:00)
 - blockdns (3452 bytes, 2026-10-03T20:40:41+00:00)
 - blockdns.zip (34363 bytes, 2026-10-03T20:39:55+00:00)
 - client_secret_19567723801-gffm2t6ao03kcqbrmhpke0k4fctm0cvq.apps.googleusercontent.com.json (412 bytes, 2026-10-16T09:38:52+00:00)
@@ -104,7 +98,6 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 - coders_crux (3452 bytes, 2026-10-07T18:32:56+00:00)
 - coders_crux.zip (5357 bytes, 2026-10-07T18:31:33+00:00)
 - convert-to-webp.autopie.json (804 bytes, 2026-10-02T23:18:13+00:00)
-- core.zip (2201377 bytes, 2026-10-30T22:38:56+00:00)
 - create clean modern digital graphic featuring _ Leonardo.Ai.mht (745657 bytes, 2026-10-10T07:23:00+00:00)
 - custom_font_installer.zip (71685 bytes, 2026-10-07T20:08:01+00:00)
 - dcg11-25-annexure-s.pdf (118858 bytes, 2026-10-25T14:27:00+00:00)
@@ -146,8 +139,6 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 - nsblock-1.zip (2099 bytes, 2026-10-03T20:48:09+00:00)
 - nsblock.zip (2099 bytes, 2026-10-03T20:39:51+00:00)
 - null.zone.file (774 bytes, 2026-10-03T20:49:20+00:00)
-- obey_cli-0.1.0-py3-none-any.zip (988267 bytes, 2026-11-10T12:10:05+00:00)
-- obey_cli-0.1.1-py3-none-any.zip (988745 bytes, 2026-11-10T12:09:59+00:00)
 - platform-tools-latest-linux (3452 bytes, 2026-10-03T12:36:29+00:00)
 - rwb (4000000 bytes, 2026-10-09T15:06:11+00:00)
 - schema-input.json (3371 bytes, 2026-10-27T07:56:47+00:00)
@@ -169,7 +160,6 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 - xxxxxxx4667 (1).pdf (55207 bytes, 2026-10-25T08:14:30+00:00)
 - xxxxxxx4667.pdf (55207 bytes, 2026-10-25T08:14:30+00:00)
 - xxxxxxx9045.pdf (48166 bytes, 2026-10-17T02:31:08+00:00)
-- zoho-cliq-admin-handbook.pdf (2076436 bytes, 2026-09-27T16:18:19+00:00)
 
 ## .deb highlight
 
@@ -179,7 +169,7 @@ Updated: 2026-11-12T17:32:19+00:00 | scan_id=1489
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1489_20261112_173219.md
+- latest terminal_md: /root/sessions/terminal_1491_20261113_072421.md
 - subfolder: /root/sessions/
 
 ## Notes
