@@ -10464,3 +10464,27 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - Don't tap near the top edge: it grazes the Samsung quick-settings / Bluetooth tiles, which then cover the app.
 - Don't expect a `content://` VIEW intent to reach Mupen AE (not registered for the mime); only `file:` on the explicit SplashActivity component.
 - Proot cannot `ls /sdcard/Android/data/**` ("No such file") although adb shell can — use adb for those paths.
+## 2026-11-13T08:12:20Z — relayed from Android theme live wallpaper service (ses_e714d944effeEFt3lkDP42cfuH)
+
+**Context for a fresh context**
+- Single-turn session, cwd `/root`, agent `build`, model `opencode/glm-5.3-flash-free` variant max; ran 2026-10-30T21:23:41Z → 21:27:08Z, 44,467 in / 1,181 out tokens, idle outcome `succeeded` (`session_v2` row for `ses_e714d944effeEFt3lkDP42cfuH`).
+- Nothing in the lab referenced this work beforehand: no Android project, no `advancedwallpaper` source tree, no prior wallpaper work.
+
+**What was asked for**
+- The user pasted only the raw body of one Kotlin file (`package com.example.advancedwallpaper.service`, `class ThemeLiveWallpaperService : WallpaperService`, inner `ThemeWallpaperEngine` with a 16 ms `Handler` draw loop, touch-reactive circle, `isDarkMode` field) with no instruction — intent inferred as "review/fix this".
+
+**What landed**
+- Nothing written, nothing changed: 0 files created, 0 scripts edited, no commits or tags. The session is a pure read + text reply.
+- The snippet is not in the lab: `find /root -maxdepth 4 -name "*Wallpaper*"` (2026-11-13) returns only `UpgradeAll-rules/rules/apps/` JSON, i.e. no `ThemeLiveWallpaperService.kt` — VERIFIED, bounded search.
+- Five defects named in the reply: touch coords never reset on UP/CANCEL (circle sticks, radius stays 120); unguarded `surfaceHolder` in `drawFrame()`; `onVisibilityChanged(true)` can double-post the runnable so draw calls double each 16 ms; `isDarkMode` never assigned so the wallpaper is permanently light; `Color.parseColor(...)` twice per frame.
+- Plus missing manifest wiring quoted in full (`<uses-feature android.software.live_wallpaper>`, `<service … BIND_WALLPAPER exported=true>` with the `WallpaperService` intent-filter and `@xml/wallpaper` meta-data) and a `res/xml/wallpaper.xml` body; no Gradle dependencies needed.
+
+**Open threads**
+- The reply ended with three offers (apply fixes to a real path / scaffold full project / build the APK on the AGP 9.1.1 pipeline) and the user never answered — nothing was applied.
+- Design notes left unimplemented on purpose: `onOffsetsChanged` parallax, dedicated `HandlerThread` instead of main-looper drawing, `onConfigurationChanged` re-check of dark mode.
+- `com.example.advancedwallpaper` is still a placeholder app id; renaming later forces uninstall/reinstall.
+- Whether the user wanted a project scaffold at all is not determinable — the only user turn is the pasted code.
+
+**Do not repeat**
+- Don't re-run a recursive `grep` over `/root` to find this file: the tool call `grep(pattern="advancedwallpaper", path="/root", include *.kt)` ended in status `error` (timeout) and `glob("**/ThemeLiveWallpaperService.kt", "/root")` returned nothing; use a bounded `find -maxdepth` or read the code from `session_message` instead.
+- Don't treat that timed-out grep as proof of absence, and don't scaffold a Gradle project/OEM layout before the app id and the target path are chosen.
