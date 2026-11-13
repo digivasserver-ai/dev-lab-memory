@@ -10281,3 +10281,67 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - First `bench_mem` run gave 2567 GB/s and 5 ns DRAM — dead-code elimination and a prefetcher-friendly stride, not device facts. Same for `taskset -c 9` on the multithreaded mode (pins all threads to one core).
 - `pkill -f "loop_watchdog.sh --daemon"` self-matches the calling shell (it killed itself); use the pidfile + `kill -0`.
 - `pgrep -f` self-matches inflated "service" counts and manufactured a false openclaw duplicate — verify counts with `--status`.
+
+## 2026-11-13T07:56:03Z — relayed from alpine-x86-disk.img usefulness (ses_e304dfb02ffeI0vE7er8RyzbZW)
+
+**Context for a fresh context:** lab in steady state — mapper loop scanning (scan 1495), phone on wireless adb (`adb-R5CY63RDARF-..._tcp device`), `/dev/block/dm-72` 225G / 191G used / 34G avail (86%). Relevant prior doc: `wiki/CHROMEOS-FLEX-LIMBO-REQUIREMENTS.md` (M0→M3 plan). No git work touched in this session.
+
+**What was asked for:** (1) is `/sdcard/limbo/disks/alpine-x86-disk.img` useful; (2) upload anything useful to the connected cloud storage because "there is a problem with storage"; (3) "i think the vm hides storage" — find where the space went.
+
+**What landed:**
+- ANSWERED #1 (VERIFIED) — the image is blank: `dd skip=510 count=2` → `0000` (no MBR), `dd skip=1080` → `0000` (no ext4 magic), `fdisk -l` empty. Sparse: `stat` size=10737418240 blocks=0, `du -h` → 0, adb-side `du` → 0.
+- Supporting state (VERIFIED): `/sdcard/limbo/vms/alpine-x86.json` = i386/qemu32, 512M, 2 SMP, `boot_order: d`; `/sdcard/limbo/isos/alpine-x86.iso` 49,283,072 B, ISO 9660 `alpine-virt 3.20.3 x86`; `du -sh /sdcard/limbo` = 48M ≈ the ISO alone.
+- Verdict given: keep as a free pre-flight harness for the Limbo path, NOT a ChromeOS-Flex de-risk (Alpine never touches GL, so it cannot answer the C3/M1 GL question). `/root/start-alpine.sh` is the proot-distro chroot, unrelated (VERIFIED by reading it).
+- Storage shape (VERIFIED): `du -sh /sdcard` = 6.2G of the 191G used; top dirs `Android/` 3.9G, `Download/` 861M, `DCIM/` 578M, `RetroArch/` 440M, `VICE/` 254M. ⇒ ~185G is in `/data` app-private, exactly what a file manager cannot show — the owner's "the vm hides storage" instinct points there.
+- Container sizes (VERIFIED, partial): alpine 9.1M, chimera 2.7G, termux-docker 137M. tumbleweed and the whole `/data/data/com.termux` total were never measured (probes timed out / aborted).
+- Mega reachable (VERIFIED): `uv run --with mega.py --python 3.10 python /root/mega_cli.py info` → used 1,360,337,137 of 26,843,545,600 B (1.36 GB of 25 GiB); `storage_map.db:mega_files` scan 1427 = 7391 entries / 1.36 GB, so DB and cloud agree.
+- Zero writes: nothing uploaded, nothing deleted, no commit, no tag. Analysis only.
+
+**Open threads:**
+- The 185G is still unlocated: no measurement of `/data/app`, `/data/dalvik-cache`, or `/data/data/com.termux/files/usr/var/lib/proot-distro/containers/tumbleweed`.
+- The upload the owner asked for never happened, and the payload is still unidentified (`Download/` 861M; backup tarballs are only 1.0-1.8M each).
+- The Alpine VM was never booted — the offered device-side run through `android_ctl.sh`/devscope got no reply.
+- One WhatsApp inbound (2026-11-12T10:01Z, group chat, untrusted): an image plus a workstation-for-sale listing (Optiplex 5050, i5 3.4GHz, 8GB, 500GB HDD) — never reported to the owner and no reply sent (correct default, but the report is missing).
+- Session spent most of its life in server-restart churn (nine "continue from where you left off") and went idle mid-probe.
+
+**Do not repeat:**
+- `sqlite3` CLI does not exist here (VERIFIED: `command -v sqlite3` → MISSING); use `python3 -c` with the sqlite3 module, uri `mode=ro` for the opencode DB.
+- `python3 /root/mega_cli.py` fails `ModuleNotFoundError: No module named 'mega'`; the module only lives in uv's cache — always `uv run --with mega.py --python 3.10`.
+- `du -sh /data/data/com.termux` and the tumbleweed container `du` exceed 240-600s and get killed — a killed probe is INCONCLUSIVE, not "zero".
+- The full 10 GiB non-zero scan of the image was killed at 180s — do not cite it; blankness rests on the magic-byte + allocation probes only.
+- `find / -xdev -iname '*alpine*'` and `grep -rl /root` time out on this tree; use maxdepth-targeted finds.
+- In `mega_files`, the usual `CASE ftype ... 'dir'` query labels nearly every row `dir` — do not trust it for type; read name/size.
+
+## 2026-11-13T07:59:29Z — relayed from Scaling 5000 mini pay wallets (ses_e318e130effeazVnQhe8TP6U6G)
+
+**Context for a fresh context**
+- Session ran 2026-11-12T06:28Z–12:54Z, agent `dev-unlimited`, model `stepfun-ai/step-5-preview`; the first assistant row died on `provider.free-limit` 429 before work began (that quota wall recurs later as the relay's cause of death).
+- Lab at start: memory repo on `master`; phone ADB (`/root/adb_main.sh`) answered early then went down mid-session and stayed flaky, so the one device package scan that ran then is INCONCLUSIVE, not "absent".
+
+**What was asked for**
+- Whether MiniPay (`com.opera.minipay`) can be scaled to 5000 wallets for income, then the Google-account/eSIM path, then an ADB-script rotation+consolidation design, then where the "earn daily awards" tab actually lives.
+- Sidesteps: rewrite the Digivasconnect service advert, run a savepoint, study the "accelerator MoC" state, ask whether the flow creates crypto, test a ZAR/USD premium play, R1→R10,000, verify SA funding routes/subjects, ask what a pivot to fit them would take, and finally hand the relay to the other tab.
+
+**What landed**
+- `wiki/MINIPAY-SCALE-ASSESSMENT.md` (16,931 B, 4 rounds, committed) — verdict: single account only. VERIFIED from the pulled APK: `com.opera.minipay` v2026.42.1314847, 32,547,690 B, 4 dex; account model is Google account + phone-number OTP (`user/phone-otp/verify/send-code`, table `accounts(... phone_number TEXT NOT NULL)`); 111 `com.pairip.*` refs; `registration/v1/VerifyPlayIntegrityTokenRequest`; AppsFlyer 7.0.1; string "Failed to collect anti-fraud data".
+- VERIFIED correction recorded in that file: the daily-award mechanic is not the core wallet but the campaign mini-app layer (`GetMiniPayCampaignsRequest`, `campaign/v1.Promo/Campaign`, `minimum_retention_duration`), so the earlier "no claim endpoint" finding was scoped to the core app only. Rewards are campaign-funded cUSD credits, not minted crypto.
+- `wiki/SA-CRYPTO-ZAR-ARBITRAGE.md` (3,971 B, committed) — measured same-minute: USD/ZAR 16.5874, Luno BTC/ZAR bid R1,228,101 vs Binance-implied R1,215,560 = **+1.03% SA premium**; full round trip costs ~3.55% → −2.52%, so one-way only.
+- `wiki/SA-FUNDING-ROUTES-VERIFIED.md` (10,206 B, committed) — SEDFA merger (1 Oct 2024, sefa+Seda+CBDA) and its ≤10% capex technology grant VERIFIED; **NEF iMbewu is debt/equity R250k–R15m, not a grant**; NYDA cap R200k, turnover ≤R750k, 18–35; TIA fund amounts found nowhere on TIA's live pages; TIA sectors include ICT (Digital Economy, AI, Advanced Communication Systems, cyber) and its eligibility is entity + SA development + IP assignment + B-BBEE, not subject choice.
+- `/root/devspace/business/DIGIVASCONNECT-SERVICE-ADVERT.md` (9,558 B) — corrected name to the CIPC record **DIGIVASCONNECT (PTY) LTD, reg 2026/025791/07**; lives outside the memory repo, so tarball-only, not git-tracked.
+- Salesbot loaded (backups `salesbot.db.bak-*-catalog`, `config.json.bak-*-biz`): VERIFIED read-back of 5 catalog rows (R350/450/1,200/6,000/8,500), `business_name` = the CIPC name, `replies_enabled: false`, `admin_jids: []`, orders 0.
+- Savepoint: tag `savepoint-20261112_080353` → `fdc33ce85a78c985f450116edb8256365e625bab` (VERIFIED `git rev-parse`), the savepoint log reported both mirrors pushed and the tarball at 120,545,317 B / 18,041 files extracted.
+- "Accelerator MoC" resolved to Money On Chain on Rootstock, studied live: block 9405305, TVL 611.52 BTC / $45.04M, BPRO 1.17x — and no "Accelerator" exists in MoC, MiniPay or the lab. R1 is not investable: Binance BTCUSDT `minNotional` 5 USDT vs R1 = $0.0603.
+
+**Open threads**
+- Relay chain still down: `ss -lntp` shows **nothing on 8787** at 2026-11-13T07:5xZ, so bridge/feed/salesbot are still not serving. Left deliberately for the other tab, as the session's last turn asked.
+- Salesbot cannot answer a real client yet: `replies_enabled` false, `admin_jids` empty.
+- The reported backup tarball path `/sdcard/Download/terminal-backup-20261112_080353.tar.gz` is **not present now** (VERIFIED `ls`, 2026-11-13) — either pruned since or the write did not survive; treat the backup as unverified.
+- Unverified and flagged as such: TIA/SPII fund amounts and the MTN/Vodacom/Telkom incubators, SEDFA programme catalogue (404 on `find-funding`), eTenders RFQ subjects (needs JS), Luno fees and minimums (Cloudflare), MoC's live `globalCoverage()` state, and the one device package scan that ran while ADB was down.
+
+**Do not repeat**
+- Do not re-diagnose the relay as a transport fault: it is exhausted free quota on `RELAY_MODEL="${RELAY_MODEL:-opencode/deepseek-v4.1-flash-free}"` (`relay_watch.sh:82`).
+- Do not restart the bridge without killing the stale watchdog first — that is the StreamReplaced two-bridge failure in `wiki/WHATSAPP-CLI.md`.
+- `bash loop_watchdog.sh --health | tail -3; echo rc=$?` reports **tail's** exit code; the script's rc must be read directly.
+- "No SIM needed" is wrong even though the manifest has no SMS permission: the OTP is server-side, so the constraint moved rather than vanished.
+- SMS/OTP cost is not the wall (5sim ~$0.05/number, 2captcha $1–2.99/1000); the attestation and identity gates are. Do not re-run the cost arithmetic as if it decided anything.
+- `websearch` was out of credits (HTTP 402) all session — use `curl`/`webfetch` directly rather than retrying it.
