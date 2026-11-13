@@ -10488,3 +10488,38 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 **Do not repeat**
 - Don't re-run a recursive `grep` over `/root` to find this file: the tool call `grep(pattern="advancedwallpaper", path="/root", include *.kt)` ended in status `error` (timeout) and `glob("**/ThemeLiveWallpaperService.kt", "/root")` returned nothing; use a bounded `find -maxdepth` or read the code from `session_message` instead.
 - Don't treat that timed-out grep as proof of absence, and don't scaffold a Gradle project/OEM layout before the app id and the target path are chosen.
+
+## 2026-11-13T08:15:08Z — relayed from Greeting (ses_e73008b02ffexbE7sC2WmrQT5g)
+
+**Context for a fresh context**
+- 8 user turns, 2026-10-30T13:28:35Z → 16:22:23Z, cwd `/root`, agent `build`, model `opencode/glm-5.3-flash-free#max`, idle outcome `succeeded` (`session_v2` row `ses_e73008b02ffexbE7sC2WmrQT5g`).
+- Lab on entry: `loop_watchdog.sh --status` = 10/10 up, scan 913, WhatsApp Business linked as companion device 27641725210 through the `whatsapp serve` bridge on 127.0.0.1:8787. **No salesbot existed.**
+
+**What was asked for**
+- Turn 2: run "Dev-Lab-init" + "memory sync".
+- Turns 3–4: new project — "link multiple apps to a WhatsApp bot to assist with sales"; scoped in-session to *take orders and record them*, **fully autonomous**, customer-side `confirm` only, app integrations deferred.
+- Turn 5: benchmark real SA WhatsApp portals (Nedbank / two-pot withdrawal, SARS, others).
+- Turns 6–8: verify the linked-device view, "debug and shape to fit needs", then explain how those portals keep behaviour so controlled.
+
+**What landed**
+- `devlab_init.sh` was killed by a server restart yet survived as orphan pid 6196; the periodic-init service spawned a second copy (12240); both finished — scan 913, Mega scan 913 (7,391 entries / 1.36 GB), `MASTER_MAP.md` regenerated (VERIFIED in `/tmp/devlab_init.*.out`).
+- `memory_sync.sh` rc=0 three times: 5 instructions / 33 references / 0 missing, 29 unique defect ids, GitHub pushed through `0df3b7a`, `f7dbdb0`, `6548e34`.
+- NEW `/root/salesbot/`: `salesbot.py` (stdlib-only), `config.json`, `salesbot.db` (schema `meta`/`inbound`/`catalog`/`orders`/`order_items`). v0 `--once` VERIFIED: `cursor initialised at bridge rowid=1339`, `rows=0`, no replay; `salesbot.py` still 23,150 B, mtime 2026-10-30 16:15.
+- `loop_watchdog.sh` SVC_TABLE gained service #11 `whatsapp salesbot` (pattern `/root/salesbot/salesbot.py`); `--status` read **11/11 up** (pid 27797 after the v1 rotation).
+- v1 flow engine: numbered text menu, guided order flow (items → cart → delivery/collection → address → YES), admin allow-list (`price`/`stock`/`orders`/`pending`), `@g.us` groups ignored, chat state persisted, outbound gate `replies_enabled: false` → DRY log only, zero sends.
+- `salesbot.py --selftest` = **PASS, 12 assertions**, after fixing `fails=0`→`[]`, an admin-vs-customer JID collision, menu-digit precedence (a real flow bug: bare `2` mid-flow hit the catalog branch), and a missing fulfilment step.
+- Docs: NEW `dev-lab-memory/wiki/WHATSAPP-SALESBOT.md` (entry 18f) and `wiki/WHATSAPP-BOT-BENCHMARKS.md` (18g); both still present and still indexed in `DEV-PAPERS.md` (VERIFIED 2026-11-13 by `ls` + grep).
+- Bridge health VERIFIED live: `connected:true, logged_in:true, device 1, user 27641725210`; no-token probe → 401.
+
+**Open threads**
+- **Nothing has ever been sent.** `replies_enabled` is false pending an explicit owner go; `admin_jids` is `[]` and the catalog empty. `config.json` now carries later edits plus a `.bak-20261112_095835-biz` sibling, i.e. work continued outside this session.
+- Item parsing is regex/heuristic — the MODEL-400 LLM parser was never wired.
+- The v1 `orders`-table migration ran only at startup ("salesbot v1 starting"); its correctness against the pre-existing DB is **not determinable** from this session.
+- The turn-8 question (how the portals behave) was answered in prose; no follow-up work was requested or done.
+
+**Do not repeat**
+- Don't relaunch the watchdog via python `subprocess.run(..., shell=False)`: `>` and `&` became literal argv, nothing started, and the stack sat headless until the documented `setsid setsid nohup /root/loop_watchdog.sh --daemon >/tmp/loop_watchdog.out 2>&1 </dev/null &` was used.
+- Don't kill services by `pkill -f` pattern — stop the watchdog by explicit PID; `pgrep -f` during the relaunch matched two PIDs (14475 real daemon, 14507 a transient subshell) and only the second sample told them apart.
+- `websearch` returned HTTP 402 (quota): use `webfetch` on `https://html.duckduckgo.com/html/?q=…`; `webfetch` cannot read PDFs (`Unsupported fetched file content type: application/pdf`).
+- A GitLab `gl: commit blocked (evidence)` followed by "succeeded on attempt 2/3" is the known transient gate trip, not a sync failure (rc=0 overall).
+- `edit` failing on text that looks like it contains `&amp;` is a system-diff HTML-escaping artefact — `grep` the real line in the file instead of trusting the diff.
