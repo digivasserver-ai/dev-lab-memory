@@ -10644,3 +10644,28 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - Do not re-read this session expecting tool output, file paths or diffs — there are none; the DB row is 2671 bytes of reasoning+text.
 - Do not treat the PayPal feature list as verified: no source was consulted, and the country-limited items (crypto, Pay in 4) drift fastest.
 - Do not look for a deliverable or a build under `/root` from this session; the 39 s span and empty tool list rule it out.
+
+## 2026-10-30T05:26:22Z — relayed from Greeting (ses_e74ba0829ffeBv9aWh9QIH2lKW)
+
+**Context for a fresh context**
+- Session `ses_e74ba0829ffeBv9aWh9QIH2lKW` (slug `swift-star`) opened 2026-10-30T05:26:22Z and closed 05:26:40Z; directory `/root`, agent `build`, model `opencode/glm-5.3-flash-free#max`, cost 0.00 (source: `session_v2` row, opencode.db opened `mode=ro`).
+- 1 user turn, 1 assistant turn, 1 `idle` row — the smallest possible session: zero tool calls, zero files, zero commits.
+- Lab state at the time: the supervised stack (mapper loop, relay watcher, watchdog, WhatsApp bridge/feed/salesbot, OpenClaw gateway, AI memory layer v2) was running and the memory repo was auto-syncing each 30-min scan.
+
+**What was asked for**
+- The user sent exactly one word: `hi`. No task was stated — smoke test / open a tab.
+
+**What landed**
+- Nothing on disk. The assistant replied with a greeting plus a lab status summary (`session_message` seq 7, type `assistant`).
+- That summary was **stale in both figures it quoted**, and that is the only handoff-worthy content of this session:
+  - It claimed "scan 895, 2026-10-30 05:25Z". Live: latest scan id is `1669` @ `2026-11-16T15:53:46+00:00` (VERIFIED: `select * from scans order by id desc limit 2` on `/root/storage_map.db`).
+  - It claimed "all 10 supervised services are managed by the watchdog". Live: **18/18 up, supervision gap: none** (VERIFIED: `/root/loop_watchdog.sh --status`, watchdog RUNNING pid=16634).
+- Both are the retired hard-coded figures that MEMORY-CORE F-036 forbids: service count comes from `loop_watchdog.sh --status`, scan id from the DB — never from prose.
+
+**Open threads**
+- No owner follow-up inside this session; the two stale numbers were never corrected in it.
+- Not determinable from this data whether the model paraphrased the always-on docs or its own cached summary — both were in the 39225-token input; UNVERIFIED which.
+
+**Do not repeat**
+- Don't answer "hi" or any status question from remembered prose. Derive each number live: `loop_watchdog.sh --status` (services), `/root/storage_map.db` `scans` max id, `git -C /root/dev-lab-memory rev-list --count HEAD` (VERIFIED 4163 at relay time), `git status --porcelain | wc -l` (4 dirty files at relay time).
+- Don't read a 1-turn greeting session as evidence that any work was done — nothing was executed here, so there is nothing to re-verify beyond the stale-figure trap above.
