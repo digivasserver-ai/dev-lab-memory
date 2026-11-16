@@ -10669,3 +10669,34 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 **Do not repeat**
 - Don't answer "hi" or any status question from remembered prose. Derive each number live: `loop_watchdog.sh --status` (services), `/root/storage_map.db` `scans` max id, `git -C /root/dev-lab-memory rev-list --count HEAD` (VERIFIED 4163 at relay time), `git status --porcelain | wc -l` (4 dirty files at relay time).
 - Don't read a 1-turn greeting session as evidence that any work was done — nothing was executed here, so there is nothing to re-verify beyond the stale-figure trap above.
+
+## 2026-11-16T15:56:50Z — relayed from Opencode permission config (ses_e74c92ba7ffefkNuH9jn2CUuxy)
+
+**Context for a fresh context**
+- Session ran 2026-10-30 05:09–05:19Z on `opencode/glm-5.3-flash-free#max`, 3 user turns, 16 rows in `session_message`.
+- `/root/.config/opencode/opencode.jsonc` was 247 lines holding load-bearing wiring: the DEFECT-23 model pin (`opencode/space-bunny-free` + `small_model` `opencode/ling-3.1-flash-free`), 5 `instructions` paths, 33 `references`, and enabled MCP servers with inline secret values — a file that must not be clobbered.
+- Memory repo master was at `522d17c` when the session started.
+
+**What was asked for**
+- User pasted a 4-line snippet `{"$schema":…, "permission": "allow"}` — i.e. "let everything through" — into a live config that carries real wiring.
+- Then "downdrade" (typo for *downgrade*); a question tool resolved it: user chose **"Soften the permissions"** — not a revert, not an OpenCode version rollback.
+- Then "savepoint" (the AGENTS.md one-word command).
+
+**What landed**
+- Backup first: `opencode.jsonc.bak-20261030-permissions` (15,873 B) — VERIFIED `ls -l /root/.config/opencode/opencode.jsonc.bak-20261030-permissions` at relay.
+- Edit 1 inserted `permissions: [{ "action": "*", "resource": "*", "effect": "allow" }]`; Edit 2 replaced it with the 12-rule softened policy: allow-all, `.env`/`.env.*` read = **ask**, `.env.example` allow, `shell *` = **ask**, then read-only escapes `git status|diff|log *`, `ls *`, `cat *`, `grep *`, `ps *` = allow (last match wins).
+- Verified (rowid 42178, comment-stripped JSONC parse): `PARSE OK`; keys `$schema, instructions, mcp, model, permissions, references, small_model`; `permissions: 12 rules`.
+- `/root/savepoint.sh` rc=0: `/sdcard/Download/terminal-backup-20261030_051609.tar.gz` 77,625,281 B / 11,515 files verified on attempt 1; tag `savepoint-20261030_051609` → `a40979d`; GitHub **and** GitLab master `522d17c..a40979d`; scan 893; both mirrors identical.
+- Tag was created on `4fcf847` then force-moved to `a40979d` (`+ 4fcf847...a40979d (forced update)`) — mirrors agree, but the tag history is not monotonic.
+
+**Open threads**
+- Change applied to the file only; the running service kept the config it loaded at start. Not restarted on purpose (it owned the live session).
+- The softened policy has since been superseded: `sed -n '30,50p' /root/.config/opencode/opencode.jsonc` now shows a 2026-11-10 rewrite to allow-everything (`default_agent: dev-unlimited`, `shell *` = allow), consistent with MEMORY-CORE F-038. Do not cite the 12-rule policy as current.
+- That savepoint tarball is no longer on disk — `ls /sdcard/Download/terminal-backup-20261030_051609.tar.gz` rc=2 at relay; rotated/cleaned since.
+- Not determinable from the data: whether this config file is under version control anywhere (it lives outside the memory repo).
+
+**Do not repeat**
+- Never use `"permission": "allow"` — `permission` (singular) is the V1 field and even V1 took a per-tool map; V2 is `permissions`, an ordered `{action, resource, effect}` array.
+- Don't guess the schema: `https://opencode.ai/v2/docs/permissions` and `/v2/docs/migrate-v1` were fetched and are the source of truth.
+- Don't reach for a full revert when the user says "downgrade" here — they picked softening explicitly, and restoring the backup would also have been safe only because it predated the edit.
+- Don't validate permission config changes by restarting the service that owns the live session; check parse + rule order instead.
