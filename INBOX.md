@@ -10585,3 +10585,35 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - Do not attribute the 2026-11-12 16:16 ANR trace to the games — no ANR line for any UFC package and the trace is unreadable.
 - MMA Clash's `Killing ... remove task` lines are Samsung process management, not a bug.
 - `timeout 8 resolve` cannot exec a bash function — that "resolver failure" was an artifact, not a real defect.
+
+## 2026-10-30T15:55:30Z — relayed from Kazang Pay tap to pay setup on device (ses_e74ebb913ffeFfUujpyMt214qK)
+
+**Context for a fresh context**
+- Lab state at 2026-10-30T04:32:05Z: the ADB transport to the phone was DOWN — `/root/adb_main.sh get-state` printed "no r12s (R5CY63RDARF) transport found" (rc=1) and `/root/adb_endpoint.txt` was 0 bytes, so only local docs/DB probes were possible at first.
+- Of 46 user turns only 5 are owner text (U1, U2/U3 Shizuku hint, U4 "devlab init and memory sync" + U5 endpoint, U8, U10); ~39 are `whatsapp_feed.py` inbound injections (untrusted data, each reported, none answered). Model `stepfun-ai/step-5-preview` (nvidia); several steps aborted and the opencode server restarted twice mid-session.
+
+**What was asked for**
+- Make Kazang Pay tap-to-pay work on this phone "like the Halo app" — i.e. turn the phone itself into the tap surface.
+- Then: restore ADB with the owner's pasted wireless-debug IP:port, and run "Dev-Lab-init" plus "memory sync".
+- Two corrections from the owner: it is a separate app, not a SIM; and the Ozow page that appeared on screen was the owner's browser, not the app's.
+
+**What landed**
+- ADB restored: the pasted endpoint connected and appeared in `adb devices -l` as `product:r12sxxx device:r12s`; `/root/adb_endpoint.txt` rewritten atomically (0644). The endpoint rotates on every debugging restart — never hardcode it.
+- `devlab_init.sh` completed (/tmp/devlab_init.log): watchdog started ("watchdog was absent - started pid 30539"), local scan rc=0, MASTER_MAP written, mega mapped 7391 entries scan_id=892, GITHUB/GITLAB tokens present.
+- VERIFIED static verdict on the app (aapt2 badging + `/root/axml.py` `parse_axml` scan of the pulled APK, 196 manifest tags, 4 dex files): `net.kazang.phoenix` v6.9.10 (versionCode 6009010), targetSdk 36, enabled — declares **no** `android.permission.NFC`, **no** `uses-feature android.hardware.nfc`, and has **zero** `NfcAdapter`/`IsoDep`/`enableReaderMode` references. It is not a tap-to-pay / HCE app.
+- Its card path is an external terminal over Bluetooth SPP: `WirelessPrinterService`, `akexorcist.bluetotohspp`, plus `cardReaderView` / `defaultCardReader` / `terminalDetailsRequest` strings. Zero `ozow` strings in the dex.
+- VERIFIED reference app: `za.co.synthesis.halo.mpos.go` v2.0.123 (code 2044000165, targetSdk 37) declares `android.permission.NFC` and `uses-feature android.hardware.nfc required=true` — it reads the customer's card with the phone's own NFC. Companion `za.co.synthesis.halo.mpos.go.link` also installed.
+- Launching Kazang lands on `ui.auth.AuthActivity` (login, not signed in); screenshot at `/root/devspace/tmp/kazang_live.png`. 231 third-party packages at capture (`pm list packages -3`).
+- Scratch only: `/tmp/opencode/kazang/{base.apk,scan.py,pkgs3p.txt,probe2.txt,apps/}`. **Nothing was written to dev-lab-memory** — no wiki page, no commit, no tag.
+
+**Open threads**
+- "memory sync" never landed in this session: both `nohup /root/memory_sync.sh` attempts were killed by server restarts. The `/tmp/memory_sync.log` now on disk (rc=0, gh+gitlab pushed) is from a 2026-11-07 run, not this one.
+- The product conclusion was only half-established: Kazang Pay taps on Kazang's own terminal ("green machine"/TIMPA X), whose docs list device-side gates ("device has lost its keys", "No Such Issuer"/missing MID). Whether Lesaka ships any phone-side softPOS at all is **not determinable** from this session.
+- Session ended interrupted; the closing "what next?" question was dismissed, so no owner sign-off on the finding.
+- Later work already exists on this same package (November session: `/tmp/kazang.jadx`, `api.kazang.net` gateway) — read the INBOX entries dated 2026-11-08/09 before redoing any RE.
+
+**Do not repeat**
+- `websearch` was HTTP 402 on every call — use `webfetch`. `www.kazang.com` errors at the transport layer, but `kazang.freshdesk.com` support articles and Play Store *search* via webfetch do resolve.
+- `/root/axml.py` takes the **APK**, not an extracted `AndroidManifest.xml` ("FAIL AndroidManifest.xml | File is not a zip file") and prints only a summary line — import `axml.parse_axml` for the full component/intent-filter tree.
+- Do not re-litigate "Kazang Pay is SIM-based" or re-pull the APK hoping for NFC: the negative result is already established on the installed build.
+- A 0-byte `/root/adb_endpoint.txt` is INCONCLUSIVE, not "port closed"; bare serial/`--target` does not resolve — go through `/root/adb_main.sh`, and retry the connect in the parent.
