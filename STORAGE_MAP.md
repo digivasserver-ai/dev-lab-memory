@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-15T12:30:14+00:00 | scan_id=1621
+Updated: 2026-11-16T15:35:34+00:00 | scan_id=1665
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 190G | 35G | 85% | / |
+| /dev/block/dm-72 | 225G | 179G | 47G | 80% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,9 +14,9 @@ Updated: 2026-11-15T12:30:14+00:00 | scan_id=1621
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 190G | 35G | 85% | /sdcard |
+| /storage/emulated/0 | 225G | 179G | 47G | 80% | /sdcard |
 
-## /sdcard/Download (144 entries)
+## /sdcard/Download (141 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1795343233-GTA-IV-apkvision.zip (180194342 bytes, 2026-11-15T10:28:32+00:00)
@@ -28,7 +28,7 @@ Updated: 2026-11-15T12:30:14+00:00 | scan_id=1621
 - 956R_75674562_956R82787.pdf (584863 bytes, 2026-10-24T20:33:49+00:00)
 - ACFrOgDmkpBvGczgfkTyFsAAZVIKCS2PD90Qjf0nR85anKw1tUB9rT-VfA4YjqS47wPaOzFdfKTvniLF99mvcusIhACLXsjfTs_VsTsjl6lgZlGyXyeXMfP8HOQSH3336zZHJR7gxzBsMId2S9XhBODaVJUvqZ6ZYgDDY1-LXUSSKtak1zzvJ0aYE_GxQys=.pdf (42323 bytes, 2026-10-30T01:15:11+00:00)
 - API Keys - AIHubMix.mht (1402309 bytes, 2026-10-08T12:15:25+00:00)
-- APKVISION (3452 bytes, 2026-11-15T12:23:17+00:00)
+- APKVISION (3452 bytes, 2026-11-16T13:25:19+00:00)
 - AccessKey.csv (85 bytes, 2026-09-19T10:46:40+00:00)
 - CS3_Backup_2026_10_10_19_48.txt (11830 bytes, 2026-10-10T17:48:55+00:00)
 - CamScanner 2025-12-15 06.53.jpg (763389 bytes, 2026-10-07T09:43:15+00:00)
@@ -43,7 +43,6 @@ Updated: 2026-11-15T12:30:14+00:00 | scan_id=1621
 - Devlab Branding and Images (3452 bytes, 2026-10-27T23:45:08+00:00)
 - GoTyme Proof of Account_20261030_030718.pdf (28992 bytes, 2026-10-30T01:07:35+00:00)
 - ID OF JP_2026730_13139.pdf (321456 bytes, 2026-10-30T07:06:56+00:00)
-- Komi-Store-1.9.4-windows-portable (3452 bytes, 2026-11-05T15:34:37+00:00)
 - Let J Van Der Schyff vs Easybet f (1).pdf (406484 bytes, 2026-09-18T21:02:13+00:00)
 - Let J Van Der Schyff vs Easybet f.pdf (405587 bytes, 2026-09-18T14:12:29+00:00)
 - M679 NOTICE OF BAR.pdf (108789 bytes, 2026-09-18T14:24:38+00:00)
@@ -111,8 +110,6 @@ Updated: 2026-11-15T12:30:14+00:00 | scan_id=1621
 - devlab-backup-critical.tar.gz (1038114 bytes, 2026-10-03T12:46:45+00:00)
 - devlab-backup-pre-reset.tar.gz (1818587 bytes, 2026-10-04T18:40:40+00:00)
 - event.ics (666 bytes, 2026-10-08T06:53:49+00:00)
-- floresta-font (3452 bytes, 2026-10-07T18:33:04+00:00)
-- floresta-font (1) (3452 bytes, 2026-10-07T18:33:10+00:00)
 - floresta-font.zip (23533 bytes, 2026-10-07T18:30:28+00:00)
 - gemini-2.5-flash-image_Add_Jean-Pierre_Van_Der_schyff_as_name-0.jpg (139690 bytes, 2026-10-10T07:31:25+00:00)
 - gemini-2.5-flash-image_Insert_your_photo_here_A_digital_illustration_in_a_semi-realistic_vibrant_2D_art-0.jpg (331128 bytes, 2026-10-06T22:22:19+00:00)
@@ -171,7 +168,7 @@ Updated: 2026-11-15T12:30:14+00:00 | scan_id=1621
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1621_20261115_123014.md
+- latest terminal_md: /root/sessions/terminal_1665_20261116_153534.md
 - subfolder: /root/sessions/
 
 ## Notes
