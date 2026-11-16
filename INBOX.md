@@ -10617,3 +10617,30 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - `/root/axml.py` takes the **APK**, not an extracted `AndroidManifest.xml` ("FAIL AndroidManifest.xml | File is not a zip file") and prints only a summary line — import `axml.parse_axml` for the full component/intent-filter tree.
 - Do not re-litigate "Kazang Pay is SIM-based" or re-pull the APK hoping for NFC: the negative result is already established on the installed build.
 - A 0-byte `/root/adb_endpoint.txt` is INCONCLUSIVE, not "port closed"; bare serial/`--target` does not resolve — go through `/root/adb_main.sh`, and retry the connect in the parent.
+
+## 2026-11-16T15:52:46Z — relayed from PayPal offerings overview (ses_e7499c516ffe8CUMide5tmck46)
+
+**Context for a fresh context**
+- Session created 2026-10-30T06:01:35Z in project dir `/root`, opencode 2.0.32, agent `build`, model `nvidia/stepfun-ai/step-5-preview` (variant medium) — a plain Q&A tab, not a lab-ops session.
+- Nothing in the lab was read or changed by it: zero tool calls in the whole session (assistant content parts are one `reasoning` + one `text`), so no scripts, services or repos were touched.
+- Same day the WhatsApp salesbot v0 was being wired as watchdog service #11 (RECORDED `dev-lab-memory/wiki/WHATSAPP-SALESBOT.md`) — unrelated to this session, context only.
+
+**What was asked for**
+- One user turn, verbatim: "paypal what do they offer". No files, no agents, no follow-up instructions attached (`files`, `agents` fields empty in `session_message` type=`user`).
+- Intent reads as general product knowledge, not an integration request — the assistant itself closed by asking whether it was for a build/integration task.
+
+**What landed**
+- One assistant reply, `finish=stop`, `rawFinish=stop`, session `outcome=succeeded`, 39 s wall (2026-10-30T06:01:36Z → 06:02:15Z), tokens in 39830 / out 503, cost 0.
+- Content: general-knowledge PayPal offerings survey — online checkout with buyer protection, merchant card processing, P2P + Xoom remittances, invoicing/PayPal.Me, crypto buy-hold-sell (US only), BNPL (Pay Monthly / Pay in 4 / PayPal Credit), debit/credit/prepaid cards + Working Capital, business stack (Payments Pro, Braintree, Zettle, subscriptions), consumer extras (Honey, shipping labels via Shippo, Venmo).
+- Two caveats were stated in the answer itself: feature availability varies by country, and `developer.paypal.com/docs` is the authority for anything being built against.
+- Files written: none. Commits/tags: none. Verified facts produced about the lab: none.
+
+**Open threads**
+- The user never answered the assistant's closing question, so which API set fits an integration was never scoped; that work does not exist anywhere.
+- All product claims are model-recalled, not fetched — no web call, no doc read, no `developer.paypal.com` fetch in the record. Treat the list as a 2026-10 answer, not a lab-verified fact.
+- Nothing was written to `dev-lab-memory`, so `wiki/` has no PayPal page and this handoff is the only trace.
+
+**Do not repeat**
+- Do not re-read this session expecting tool output, file paths or diffs — there are none; the DB row is 2671 bytes of reasoning+text.
+- Do not treat the PayPal feature list as verified: no source was consulted, and the country-limited items (crypto, Pay in 4) drift fastest.
+- Do not look for a deliverable or a build under `/root` from this session; the 39 s span and empty tool list rule it out.

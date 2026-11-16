@@ -1171,3 +1171,17 @@ games) turns=50`, `relayed ses_e2c24d8… (Ping PONG test) turns=1`, `relayed se
 
 Side observation for whoever reads this next: the PONG probe created a session and the relay
 handed *it* to `INBOX.md` as "Ping PONG test". Any verification spawn becomes relayable work.
+
+### DEFECT-47 — the watchdog reviver was the watchdog killer: `proot-distro login` defaults to `--kill-on-exit` (found & fixed 2026-11-16)
+
+The lab had been running in **~5-minute bursts for days** and had one total outage of **24 h 53 min** that nothing repaired. Reported as `0/18 up` with `--health` DEAD.
+
+**Evidence.** (1) `/tmp/loop_watchdog.log` holds **232** `loop_watchdog started pid=` lines — 116 of them on 2026-11-12 alone — at a near-constant 5.0–6.5 min cadence, each matched by a service wave (mapper 209 DOWN events, relay 96, periodic init 94, token watchdog 94, settings sync 86). (2) `~/devlab_keepalive.log` shows daemon `3582` VERIFIED alive at `15:36:25Z`, `revive pass done (rc=0)` at `15:36:26Z`, and the pid gone by `15:36:28Z`. (3) The mechanism is in proot-distro itself: `proot_distro/commands/login/proot_cmd.py` appends `--kill-on-exit` unless `--no-kill-on-exit` is given, so the transient login tears down every process it just created — including a `setsid setsid nohup` daemon, because proot's cleanup is tracee-based. The reviver therefore produced a supervisor that was dead seconds later; its `rc=0` was structurally meaningless. (4) The 24 h outage is a **whole-proot** death, not a daemon crash: four independent service logs stop within 44 s (`apkvision_mail_watch` 14:40:59, `salesbot` 14:41:18, `whatsapp_feed` 14:41:32, `android_settings_sync` 14:41:43) and resume together the next day (15:35:28–15:36:11), and `devlab_keepalive.log` is silent for exactly the same window.
+
+**Fix.** `~/devlab_keepalive.sh` now (a) passes `--no-kill-on-exit` and (b) launches the login **detached** (`nohup … &`), because with that flag proot blocks until its children exit and would otherwise freeze the 5-minute loop forever; an in-flight guard (`pgrep -f devlab_ensure_stack.sh`) prevents overlapping revives. Backup `~/devlab_keepalive.sh.bak-20261116-killonexit`, atomic write, `bash -n` OK.
+
+**Status: INSTALLED BUT DORMANT** — the running keepalive (pid 2572, alive after the edit) parsed the old `check()` at start; the fix engages when that process restarts (`pkill -f devlab_keepalive.sh` first, then `nohup sh ~/devlab_keepalive.sh &`, because the duplicate guard greps `/proc/<pid>/cmdline`). Activation + survival recipe in `wiki/WATCHDOG-FLAP-KILL-ON-EXIT.md`.
+
+**Still unknown (INCONCLUSIVE):** why the keepalive itself was silent for 24 h 53 min. Its log stops with no death record and the ADB transport was down (`no r12s (R5CY63RDARF) transport found within 8s`), so device-side process/battery state could not be read. Prime suspect remains Android killing/suspending Termux (MASTER_MAP issue 6) — **not verified**.
+
+The generalisable lesson: **a supervising script's exit code says nothing about what it leaves behind.** `rc=0` from a reviver that ran under a teardown-on-exit sandbox is indistinguishable from a working revive until you check the daemon is still alive one cycle later.
