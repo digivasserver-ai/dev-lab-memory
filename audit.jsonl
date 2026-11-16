@@ -2634,3 +2634,16 @@
 {"ts": "2026-11-16T15:36:07Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-11-16T15:36:07Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts": "2026-11-16T15:36:07Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.93", "result": "ok"}
+{"ts": "2026-11-16T15:36:10Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "auto-commit", "result": "ok"}
+{"ts": "2026-11-16T15:38:29Z", "agent": "ai-memory-layer-v2", "action": "start", "detail": "AI memory layer v2 started", "result": "ok"}
+{"ts": "2026-11-16T15:38:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-16T15:38:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-11-16T15:38:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-16T15:38:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-16T15:38:32Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-11-16T15:43:03Z", "agent": "dev-unlimited", "action": "watchdog-revive", "detail": "loop_watchdog daemon pid 3582 found dead (heartbeat 47s stale, writer gone, 0/18 services). /root/devlab_ensure_stack.sh restarted it -> pid 16634; 18/18 services up, health rc=0, re-checked 45s later", "result": "ok"}
+{"ts": "2026-11-16T15:43:37Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-16T15:43:37Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-11-16T15:43:37Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-16T15:43:37Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-16T15:43:37Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}

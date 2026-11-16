@@ -10523,3 +10523,33 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - `websearch` returned HTTP 402 (quota): use `webfetch` on `https://html.duckduckgo.com/html/?q=…`; `webfetch` cannot read PDFs (`Unsupported fetched file content type: application/pdf`).
 - A GitLab `gl: commit blocked (evidence)` followed by "succeeded on attempt 2/3" is the known transient gate trip, not a sync failure (rc=0 overall).
 - `edit` failing on text that looks like it contains `&amp;` is a system-diff HTML-escaping artefact — `grep` the real line in the file instead of trusting the diff.
+
+## 2026-11-16T15:41:33Z — relayed from Greeting (ses_e2b708012ffeVcQzw9YOIhbj0K)
+
+**Context for a fresh context**
+- Ran in `/root` as `dev-unlimited`, model `nvidia/nemotron-3.5-super-vl-120b-a12b` (`thinking` variant) per `session_v2`; 3 user turns, 31 assistant rows, cost 0, tokens 452260 in / 11478 out.
+- Lab state at open: memory repo at 4139 commits, both mirrors reported clean, watchdog stack up. This was a pure web-research session — no adb, no `devscope` gate call, no device action, no git operation.
+
+**What was asked for**
+- Turn 1 was just "hi". Turn 2: research Android game ports available on GitHub, cross-reference Google Play prices, and write a post with the price beside each.
+- Turn 3 rejected v1 — "this was poor where is the premuim game like gta doom saints" — i.e. redo it for premium/AAA commercial titles instead of indie open-source games.
+
+**What landed**
+- `/root/android_ports_github_vs_playstore.md` — 3914 B, mtime 2026-11-13 11:04; v1 (Mindustry, Unciv, Shattered Pixel Dungeon), superseded and rejected.
+- `/root/premium_games_github_vs_playstore.md` — 4740 B, mtime 2026-11-13 11:08; v2 premium table (GTA III $4.99, GTA VC $4.99, San Andreas $6.99; re3/reVC DMCA-blocked upstream; Doom-family ports `deqart/Doom-Android`, `glKarin/com.n0n3m4.diii4a` 656★).
+- Repo discovery VERIFIED working from this proot without auth: `curl -s "https://api.github.com/search/repositories?q=..."`.
+- GTA package names VERIFIED resolvable: `com.rockstar.gta3` (price read via apkpure webfetch), `com.rockstargames.gtavc`, `com.rockstargames.gtasa` (200 via Play Store search page).
+- No script edited, no commit, no tag, no memory file written; both posts are untracked files directly in `/root`.
+
+**Open threads**
+- Doom / Doom II / Doom 3 / Quake / Duke Nukem 3D prices are ESTIMATES (flagged `*` in the v2 file) — every package-name probe 404'd. The file header says prices were "scraped from page HTML"; that holds only for the three GTA entries.
+- Quake and Duke Nukem 3D Play Store package names: not determinable from this session.
+- No port was built, downloaded or installed, so "the port works on Android" is unverified for every row.
+- Neither post was relayed into `dev-lab-memory` before this entry.
+
+**Do not repeat**
+- `websearch` is dead in this lab: HTTP 402 on all 3 calls. Code Mode `search()` searches the tool catalog, not the web.
+- `play.google.com/store/apps/details` is JS-rendered — curl returns no price and webfetch errors. Play Store *search* via curl is usable only as a package-exists check.
+- `apkpure.com` is reachable only through webfetch and only for some slugs (`/gta-iii/com.rockstar.gta3` worked; doom/quake/duke slugs 404'd); apkpure via curl is blocked.
+- Package names that 404 every time: `com.Anuken.Mindustry`, `com.uncreative.unciv`, `id Software.Doom`, `com.rockstar.gtavc`/`com.rockstar.gtasa` (correct form is `com.rockstargames.*`).
+- `aap/re3` and `aap/reVC` upstream are DMCA-taken-down — do not present them as a downloadable alternative.
