@@ -10553,3 +10553,35 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - `apkpure.com` is reachable only through webfetch and only for some slugs (`/gta-iii/com.rockstar.gta3` worked; doom/quake/duke slugs 404'd); apkpure via curl is blocked.
 - Package names that 404 every time: `com.Anuken.Mindustry`, `com.uncreative.unciv`, `id Software.Doom`, `com.rockstar.gtavc`/`com.rockstar.gtasa` (correct form is `com.rockstargames.*`).
 - `aap/re3` and `aap/reVC` upstream are DMCA-taken-down — do not present them as a downloadable alternative.
+
+## 2026-11-13T10:36:33Z — relayed from Debugging UFC games (ses_e2f540c86ffeRK1MBD46SZ2KFh)
+
+**Context for a fresh context**
+- Session spanned 2026-11-12T16:51:52Z → 2026-11-13T10:36:33Z (first/last `session_message.time_created`). Of 80 user turns only 2 are the owner ("hi im looking for debug on ufc games an", then ".."); the other 78 are `whatsapp_feed.py` inbound injections (untrusted data, each reported, none answered).
+- Turn 1 died on `provider.free-limit` 429 (free-model cap) → model-switch event, then work continued; one opencode server restart mid-session.
+
+**What was asked for**
+- Debug the UFC games on the phone (and the local APKs, if relevant): what runs, what does not, and why.
+
+**What landed**
+- Report + tools committed and pushed to both mirrors: `wiki/UFC-DEBUG-20261112.md` (6499 B), `tools/ufc_debug.sh` (6260 B), `tools/ufc_dexcheck.py` (2512 B) — VERIFIED by `ls -la` and `git log -- wiki/UFC-DEBUG-20261112.md` → commit `684899a "sync 20261113_074436"`; session reported `gh 684899a..ff9560e`.
+- Working copies: `/root/ufc_debug.sh` (`discover|debug|deep|trace`) and `/tmp/dexcheck.py`. There is no `/root/ufc_dexcheck.py` — only the repo copy.
+- VERIFIED working: `com.ea.gp.easportsufc2` 1.11.09 (code 3084, arm64, targetSdk 34) — pid alive, no FATAL, ~26 MB native heap; `com.sporty.mmaclash` (Unity) alive — its "has died" lines are Samsung nandswap/FreecessHandler, not crashes.
+- VERIFIED defect: `com.ea.gp.easportsufc2beta` 0.9.08 (3021, compileSdk 29, targetSdk 28) crashes 4/4 with `NoClassDefFoundError ... IGetInstallReferrerService$Stub` in `InstallReferrerClientImpl.onServiceConnected`, force-finishing `.UFCMainActivity`.
+- Strip/repack theory falsified: the stub is a real `class_def` in the pulled `base.apk` classes.dex (9794 class_defs, 11666 types). `pm compile -m verify -f` → Success and it still crashed identically → not a stale oat.
+- Both EA packages are side-loaded (`installerPackageName=com.google.android.packageinstaller`); all three are release builds (`run-as: package not debuggable`), so logcat is the only channel; `/data/anr/` traces are root-only.
+- Env facts: `dexdump` in build-tools 34.0.0/36.0.0 is x86-64 (`e_machine 0x3E`) and can never exec here (rc=127) — that is why `/tmp/dexcheck.py` exists; shell uid *can* pull `/data/app/**/base.apk`; device network fine (`ping 8.8.8.8` 0% loss).
+
+**Open threads**
+- Root cause is a hypothesis only (2020-era build on Android 16), UNVERIFIED: no unmodified 0.9.08 APK left to A/B — the apkvision copies were deleted by the owner between STORAGE_MAP scans 1484→1485.
+- Unexamined lead: `Dc.IafdService: handleAppError ... errorType : 7 ... component: ...IGetInstallReferrerService$Stub` appeared in the ART capture but was never written into the report.
+- Wireless adb rotated/dropped repeatedly (`192.168.1.23` :39477→:43329); `adb_main.sh` is healthy, callers must retry in the parent.
+- Left on disk: `/tmp/ufc_beta.apk` (91 MB), `/tmp/ufc_art.sh`, `/tmp/ufc_*.log|sh`, `/tmp/dexcheck.py`.
+- Standing unanswered owner question at session end: reply to the Spar order messages / the outage group? Salesbot stays dry-run (logs only, sends nothing).
+
+**Do not repeat**
+- Do not re-derive "repacked and the class was stripped" — disproved by class_def parsing.
+- The earlier `dexdump | grep` that returned zero lines was a dead probe (x86-64 binary), not absence; an empty pid or empty logcat window is INCONCLUSIVE.
+- Do not attribute the 2026-11-12 16:16 ANR trace to the games — no ANR line for any UFC package and the trace is unreadable.
+- MMA Clash's `Killing ... remove task` lines are Samsung process management, not a bug.
+- `timeout 8 resolve` cannot exec a bash function — that "resolver failure" was an artifact, not a real defect.
