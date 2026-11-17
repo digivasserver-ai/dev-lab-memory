@@ -39,3 +39,43 @@ Kazang balance (R0.01 now) only needs periodic `loadfunds` from business account
 - **Confirm**: after Kazang re-auth + Ozow webhook live, first real order is owner-approved (betting rule 14 + owner-gated spend).
 
 Nothing else is needed to unify. The TUI rep already has the voice, the rules, the autonomy, and the bridge. The ledger + Ozow webhook are the only missing pieces.
+## Ozow → Kazang wallet funding method (VERIFIED 2026-11-17)
+**Correction to the flow above:** for *funding the wallet*, Kazang handles the paid-confirmation
+itself — **no Ozow webhook is needed on our side**. The webhook in the flow above is only for
+the *sales ledger* (marking an order paid); the wallet top-up is automatic on Kazang's side.
+
+### What was verified (live backend + jadx of `net.kazang.phoenix`)
+- Product: `requestPaymentURL` = **"Ozow Instant EFT"**, category `Load Funds`, `product_id = 20066`.
+- Two-call confirm flow, reverse-engineered from `ConfirmationRequest` +
+  `RetrofitProductService` (`@POST("{method}Confirm")`) in the Phoenix APK:
+  1. `POST /requestPaymentURL` with `product_id=20066`, `msisdn=<client mobile>`,
+     `amount=<rands×100>` (backend divides by 100: `5000` → `R50.00`).
+     Responds `response_code:0` + `confirmation_number` + "Please confirm to continue".
+  2. `POST /requestPaymentURLConfirm` with `product_id=20066`,
+     `confirmation_number=<step-1 number>`, `previous_confirmation_number=<same>`.
+     Responds `response_code:0` — *"An SMS containing the payment link has been sent to
+     <client>. ... Once completed, your account will be topped up automatically."*
+- The client opens the SMS link, pays via Instant EFT in their banking app, and **Kazang
+  auto-credits the wallet**. We do not build a payment processor or a settlement webhook.
+- Detection on our side: poll `kazang session` balance (before/after) — a successful payment
+  shows as an increased balance; no push endpoint required.
+
+### CLI wired
+`/root/bin/kazang loadfunds <client_mobile> <amount_rands>` now performs both calls and
+prints the confirmation + payment-link SMS result. Backup `kazang.bak-20261117-ozowmsisdn`.
+- Old CLI was broken: sent `phone` (backend wants `msisdn`) and raw rands (backend wants cents).
+- **OUTWARD SIDE-EFFECT:** step 2 SMSes a real payment link to `<client_mobile>`. Owner gate
+  before any real number. Test probes used the placeholder `0600000000` (no money moved;
+  balance stayed R0.01) — but those probes DID send real SMSes to that placeholder.
+
+### Orchestration (owner's stated intent, 2026-11-17)
+"the number would be the clients mobile number and their amount; once they complete the
+transaction that should trigger funds added." → implemented as:
+`client mobile + amount → loadfunds (2 calls) → SMS link → client pays → wallet auto-topped-up
+→ detect balance rise → kazang buy fulfilment → receipt`.
+
+### Still owner-gated
+- Real client mobile + amount (SMS is outward + financial — explicit go required).
+- Kazang float must be sufficient for fulfilment after top-up; betting rule 14 (18+ /
+  responsible gambling / non-refundable) applies to the held R30 order.
+- The R30 betting + R4 1Voucher orders remain HELD — no `kazang buy` without explicit owner go.
