@@ -145,6 +145,15 @@ rowid unless `after_rowid` is given, so it never replays history.
   watchdog SVC_TABLE feed launch command updated with the same `--session`.
   Open the tab with `opencode --session ses_e157b0cedffeW7J7ogLZq1i7TZ`.
   Inbound 1:1 DMs now land in that tab, not the lab tab. VERIFIED 2026-11-17.
+- **Final relay target (owner choice 2026-11-17):** the owner had their own tab
+  open at `ses_e88d69861ffemf8YBGFCjApxWN` (agent switched from `build` to
+  `sales-rep` via `POST /api/session/{id}/agent` — note `PATCH` does NOT change
+  the agent). Feed repinned to it (pid 26667), watchdog SVC_TABLE + daemon
+  restarted (27108), 18/18 up, health OK. Inbound DMs now land in the owner's
+  existing tab. The earlier `ses_e157b0cedffeW7J7ogLZq1i7TZ` test session is
+  no longer the target. Full id found in the opencode WAL via
+  `grep -oE 'ses_[A-Za-z0-9]*femf8YBGFCjApxWN[A-Za-z0-9]*' .../opencode.log`.
+  VERIFIED 2026-11-17.
 - A row that fails injection 5 times is skipped (logged as `giving up`) so one
   poison row cannot stall the feed forever.
 - Bridge outages are retried every 2 s and logged sparsely (`bridge unavailable
