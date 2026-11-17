@@ -1,6 +1,7 @@
 # Dev-Papers (LLM entry point)
 
 Read in this order:
+0. wiki/BUILD-AND-ROLE-BRIEF.md — START HERE for a fresh/restarted model: consolidated role (dev-unlimited + sales-rep) and every build/implementation from 2026-11-17 with links to detail docs
 1. MEMORY.md — long-term facts, credentials refs, decisions, rules
 2. MASTER_MAP.md — live one-page system map (components, DB, cloud roles, open issues)
 3. STORAGE_MAP.md — disks + /sdcard/Download (auto, 30min)
