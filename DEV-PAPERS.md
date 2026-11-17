@@ -12,6 +12,7 @@ Read in this order:
 8a. wiki/HF-INFERENCE.md (@hf-mcp-server) — HuggingFace in this lab: `hf-mcp-server` MCP **VERIFIED WORKING 2026-10-10** (4 tools, session-id reuse required), Inference Providers **BLOCKED (402 no credits)** so the function-calling guide is RECORDED not runnable, and why the same entry read `anonymous` in an already-running opencode session. Probe: `/root/hf_probe.sh`
 9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
 9a. wiki/CONTRIBUTED-WORK.md — ledger of work contributed to third-party projects and recognition given (owner-reported external actions tagged RECORDED, build artifacts VERIFIED with SHA-256). First entry: aShellYou build + owner-reported 5-star rating
+9b. wiki/ADB-LINK-VIA-SHELL.md — runbook to restore the proot↔phone ADB link from the shell: diagnose revoked auth, auto-recovery, re-pair with the 6-digit code (user gate), persist the rotating endpoint, endpoint receiver API. Built from the live 2026-11-17 recovery
 10. PLAYBOOK.md — saved outcomes: implementations, limitations, opportunities/gaps, open defects
 10a. ANDROID-SKILLS.md (@android-skills, /root/devspace/.opencode/) — the 25 Google android/skills installed in this lab, who manages them (`android skills update --all`), and the two-root shadowing caveat
 11. GO-TO-MARKET-MCP-AUDIT.md — revenue plan (PAUSED 2026-10-04, resumable)
