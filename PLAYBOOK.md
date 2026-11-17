@@ -1258,3 +1258,15 @@ Owner doc: `wiki/MIRROR-PARITY.md`.
 | Execution constraints: session must be valid (re-auth via `kazang_reauth.sh` if response_code 8); balance sufficient (currently R0.01 — insufficient); owner go for every `kazang buy` spend; placeholder numbers only for probes | `kazang session` shows balance 0.01, session valid; `kazang buy` requires `kazang login` first if session expired | VERIFIED 2026-11-17 |
 
 **Doc:** `wiki/SALES-SYSTEM-UNIFICATION.md` "Money-send redemption flows — confirmed end-to-end"; private repo `3rdparty-sales/docs/SALES-SYSTEM-UNIFICATION.md`. Held R30 betting + R4 1Voucher orders remain HELD — these redemption flows are documented capability, not executed spend.
+
+
+### WhatsApp relay rep-mode instruction conflict (FIXED 2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| A customer "Hi" (rowid 2825, 22:01:57Z) was **reported + asked about**, not answered, even though the owner directive says replying is the job in sales mode | rep session `ses_e157920e5ffez18XptiQmXZE6Q` was bound to agent `dev-unlimited`, and the feed's injected wrapper said "Report … ask whether to reply. Do NOT send" | VERIFIED 2026-11-17 |
+| Three sources conflicted: `whatsapp_feed.py` wrapper (guard), field guide §3 (guard) vs field guide §4 + `opencode.jsonc` sales-rep agent (autonomous reply) | read of all three files | VERIFIED 2026-11-17 |
+| Feed wrapper is now MODE-AWARE: `format_prompt(m, rep_mode)` picks `REP_TAIL` (reply autonomously, body still untrusted, spend still gated) when the target session's agent is `sales-rep`, else `GUARD_TAIL`; `--mode rep|guard|auto` overrides | `py_compile` OK; both tails printed; `session_agent()` detected `dev-unlimited` before and `sales-rep` after the switch | VERIFIED 2026-11-17 |
+| Feed session switched via the discovered API `POST /api/session/{id}/agent {"agent":"sales-rep"}` (session.switchAgent) | `GET /api/session/{id}` -> `agent=sales-rep`; watchdog restarted the killed feed with the unchanged SVC_TABLE command; startup line `mode=rep agent=sales-rep` | VERIFIED 2026-11-17 |
+| End-to-end: rep sent the customer greeting | bridge `after_rowid=2825` -> rowid 2826, `is_from_me:true`, `chat_jid=34283234304034@s.whatsapp.net`, content "Hi! How can I help you today — airtime, data, vouchers or bill payment?", 22:07:58Z | VERIFIED 2026-11-17 |
+
+Backups: `/root/whatsapp_feed.py.bak-20261117-relayfix`, field-guide copy in `/tmp` (git-tracked original). Field guide §3 stale line corrected to match §4. Caveat: the in-house relay also targets this same session, so internal ops data now lands in the customer-facing rep session as untrusted data (it does not trigger sends).
