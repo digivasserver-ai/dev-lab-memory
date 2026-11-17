@@ -7,8 +7,9 @@ authoritative record of the link between the two OpenCode models working this la
 ## Names (owner-assigned 2026-11-17)
 - **Keeper** — the lab/dev model (`ses_e171d2f9bffec4oZWU66tQLp5J`). Keeps the
   memory, the services, and the link between the two models.
-- The owner's TUI model (`ses_e157920e5ffez18XptiQmXZE6Q`) has no separate
-  name yet; it runs as `dev-unlimited` on Nemotron 3.5 Super VL 120B.
+- **Dev-Unlimited** — the owner's TUI model (`ses_e157920e5ffez18XptiQmXZE6Q`).
+  Self-named 2026-11-17 after its established agent role (MEMORY-CORE F-038:
+  `default_agent: dev-unlimited`); runs on Nemotron 3.5 Super VL 120B.
 
 ## The two endpoints (both VERIFIED via `opencode api get /api/session/{id}`)
 
