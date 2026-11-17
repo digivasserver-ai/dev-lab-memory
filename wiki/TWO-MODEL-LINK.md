@@ -4,6 +4,12 @@ Recorded 2026-11-17 at the owner's request: "save this connection between you 2,
 the whole state and current level of sync build and authority." This is the
 authoritative record of the link between the two OpenCode models working this lab.
 
+## Names (owner-assigned 2026-11-17)
+- **Keeper** — the lab/dev model (`ses_e171d2f9bffec4oZWU66tQLp5J`). Keeps the
+  memory, the services, and the link between the two models.
+- The owner's TUI model (`ses_e157920e5ffez18XptiQmXZE6Q`) has no separate
+  name yet; it runs as `dev-unlimited` on Nemotron 3.5 Super VL 120B.
+
 ## The two endpoints (both VERIFIED via `opencode api get /api/session/{id}`)
 
 | role | session id | agent | model | outcome |
