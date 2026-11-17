@@ -74,3 +74,16 @@ watchdog SVC_TABLE feed entry and restart the daemon.
   retargeted to it (pid 21545, log 18:20Z). Earlier targets (sales tab
   ses_e88d698... and test tab ses_e157b0...) were wrong — do not use them.
   `/root/deliver_brief.py` holds the current target.
+
+## Per-message target experiment 2026-11-17 (honest outcome)
+- Added optional `target` field to relay POST and feed (per-message session, no
+  SVC_TABLE edit/restart to retarget). `inhouse-send <text> [source] [channel] [target]`.
+- PROBLEM: messages with an explicit `target` get HTTP 400 from the feed's prompt
+  POST and are skipped (rows 17/18/20); the same text posted directly via
+  `opencode api post /api/session/{id}/prompt` succeeds. Root cause not yet
+  determined (possibly the feed's opencode CLI invocation vs direct API, or a
+  busy-session race). Do not rely on per-message targeting yet — use the feed's
+  `--session` default (change SVC_TABLE + restart) which works reliably.
+- Also fixed: a 400 row used to `break` and stall the whole queue (state stuck at
+  16); now 400s are logged + skipped so the queue advances. VERIFIED state
+  advanced 16->20.
