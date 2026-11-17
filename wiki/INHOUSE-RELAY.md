@@ -59,3 +59,10 @@ watchdog SVC_TABLE feed entry and restart the daemon.
   after restart; relay health `{"ok":true,"count":...}`; all changed scripts
   `bash -n`/`py_compile` clean; config parse OK, 39 ref paths all exist;
   mirror parity at `abdab1f`.
+
+## Audit follow-up 2026-11-18 (status-display fix)
+- `--status` used raw `pgrep -f` for the displayed pid and showed the same bogus
+  pid (5239) for both in-house services — a shell quoting the pattern. Fixed to
+  use the self-match-safe resolver (skip `*bash -c*` cmdlines), same as
+  `service_running`. VERIFIED: status now shows real pids 23712/23883;
+  daemon restarted (13530), 20/20 up, health OK.
