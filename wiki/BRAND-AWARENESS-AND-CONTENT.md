@@ -85,11 +85,12 @@ Only the WhatsApp line is live today. Everything else is a planned account.
   2026-11-17: 52 real points across spaza/fintech/electricity/economy/Kazang/meme/
   regulation. 7 topic queries, dedupe, atomic write. This is the "scraper to
   identify points" — public sources only.
-- **BLOCKED (honest)**: AI drafting via opencode free tier → "Free usage limit
-  reached"; OpenRouter DeepSeek via curl → HTTP 403 "Key limit exceeded (monthly
-  $0 limit, resets 2026-12-01)". So no AI-drafted angles were produced this pass —
-  INCONCLUSIVE, not "AI can't do it". The radar output is real and usable by a
-  human or a funded key.
+- **WORKING (VERIFIED 2026-11-17)**: AI drafting via **NVIDIA through the OpenClaw
+  gateway** (`oc-chat`, model nemotron-3.5-bolt-e4b) — produced 5 real content
+  angles from the radar in 16s (saved `/root/artifacts/content-points/ANGLES-20261117.md`).
+  Use this path. opencode free tier ("Free usage limit reached") and OpenRouter
+  DeepSeek via curl (HTTP 403 "Key limit exceeded, monthly $0, resets 2026-12-01")
+  are BLOCKED — not a capability failure, just unfunded keys. Radar output is real.
 - **BUILD NEXT** (owner-gated to run live): radar → draft prompt → human approve →
   scheduler (webhook runner :8322 has script trigger + audit) → publish per platform
   via owner-authenticated sessions. Alert on "point matched our product family".
