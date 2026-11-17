@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-17T21:57:09+00:00 | scan_id=1815
+Updated: 2026-11-17T22:05:56+00:00 | scan_id=1816
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-17T21:57:09+00:00 | scan_id=1815
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 182G | 43G | 81% | /sdcard |
 
-## /sdcard/Download (141 entries)
+## /sdcard/Download (142 entries)
 
 - .admaster_._u_i_d_f_k.txt (108 bytes, 2026-09-30T19:45:00+00:00)
 - .pending-1795343233-GTA-IV-apkvision.zip (180194342 bytes, 2026-11-15T10:28:32+00:00)
@@ -63,7 +63,7 @@ Updated: 2026-11-17T21:57:09+00:00 | scan_id=1815
 - Michroma.zip (67708 bytes, 2026-10-07T18:44:10+00:00)
 - My Billing Account_Reports, 2026-10-01 — 2026-10-31.csv (243 bytes, 2026-10-16T09:27:27+00:00)
 - Notice_of_Intention_to_Defend_Final_202683_16124_2026.08.03.18.13.pdf (286850 bytes, 2026-10-14T06:44:09+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (23296 bytes, 2026-11-12T08:08:45+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (23447 bytes, 2026-11-17T21:59:25+00:00)
 - OCJ-LPC-Notice.pdf (67518 bytes, 2026-10-30T06:49:59+00:00)
 - OIP.webp (4844 bytes, 2026-09-30T18:32:23+00:00)
 - POC4_Certificate_of_Balance_202672_71326_2026.07.02.09.13.pdf (901170 bytes, 2026-10-14T06:45:40+00:00)
@@ -150,6 +150,7 @@ Updated: 2026-11-17T21:57:09+00:00 | scan_id=1815
 - sui-riru-v13.5.1-release.zip (1066493 bytes, 2026-10-02T22:58:48+00:00)
 - sui-zygisk-v13.5.1-release (3452 bytes, 2026-11-12T11:59:44+00:00)
 - sui-zygisk-v13.5.1-release.zip (1070639 bytes, 2026-10-03T01:28:25+00:00)
+- terminal-backup-20261117_215524.tar.gz (162351947 bytes, 2026-11-17T21:59:05+00:00)
 - tprobe.sh (1087 bytes, 2026-10-09T13:34:36+00:00)
 - ui_als.xml (6158 bytes, 2026-10-09T13:30:38+00:00)
 - winbind.zip (333423 bytes, 2026-10-03T20:38:13+00:00)
@@ -168,7 +169,7 @@ Updated: 2026-11-17T21:57:09+00:00 | scan_id=1815
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_1815_20261117_215709.md
+- latest terminal_md: /root/sessions/terminal_1816_20261117_220556.md
 - subfolder: /root/sessions/
 
 ## Notes

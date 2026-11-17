@@ -127,7 +127,10 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
   see `wiki/ADB-LINK-VIA-SHELL.md`. Do not try to bypass it.
 - One WhatsApp connection only — use the bridge (`whatsapp serve`, 127.0.0.1:8787),
   never a second websocket. Outbound send = `POST /send` with the Bearer token;
-  a real side effect, so only after explicit owner instruction.
+  a real side effect — but **in sales-rep mode replying IS the job**, so send the
+  grounded reply promptly (owner directive 2026-11-17, expanded in §4 below) and
+  report what you sent afterwards. Do NOT ask the owner per message. Spend
+  (`kazang buy`/`loadfunds`) still needs explicit owner go.
 
 ## 4. The relay contract (safety rails from the feed + salesbot)
 
