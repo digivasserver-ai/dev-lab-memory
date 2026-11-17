@@ -121,6 +121,22 @@ the exit code before believing a `0`.
 
 ## Traps
 
+* **A running supervisor keeps the OLD code.** Editing `map_storage_loop.sh` does nothing
+  to the loop that is already running: bash parses the whole `while` body when the file is
+  read, so the running process executes the code it parsed at start. VERIFIED 2026-11-17 —
+  after the reconcile was added to the loop, the drift came back within one cycle
+  (origin 1 behind gitlab) because pid 12804 was still running the old body. Fix: kill the
+  old process and let the watchdog relaunch it (`loop_watchdog.sh` matched the pattern,
+  removed the stale pidfile and started the new one 3 s later: *"storage mapper loop DOWN
+  (no process matching …) - restarting … restarted OK (pid 7910)"*). **Check the running
+  pid's start time after editing a supervised script.**
+* **`pgrep -f` matches your own command line.** While restarting the loop, `pgrep -f
+  '/root/map_storage_loop.sh'` matched the shell running that very command (its arguments
+  contained the pattern) and reported a "restarted pid" that was not the loop. Use
+  `ps -eo pid,args | grep 'map_storage_[l]oop.sh'` — the bracket breaks the self-match.
+* **A `commit blocked (evidence)` with a `temp-leftover` finding is usually transient.**
+  It is the mapper's mkstemp file seen mid-write; the retry (5 s later) clears it. A
+  leftover **older than 2 minutes** is the real thing — `sweep_tmp_leftovers` removes it.
 * **Do not "fix" parity with a raw `git push`.** The repo's rule (MEMORY-CORE F-016) is
   that pushes go through the sync scripts, because the scripts carry the secret scan and
   the evidence gate. `--push-only` is the sanctioned way to push without committing.
@@ -128,14 +144,17 @@ the exit code before believing a `0`.
   commit on the other mirror is exactly how the drift starts again.
 * **`git push` does not always update the remote-tracking ref in a way the map trusts.**
   The authoritative check is `git ls-remote <remote> refs/heads/master` (what
-  `--push-only` prints), not the local tracking ref.
+  `--push-only` prints), not the local tracking ref. `MASTER_MAP.md`'s "unpushed commit(s)
+  vs gitlab/master" measures the **GitLab** ref only — it says nothing about GitHub.
 * The mapper loop and the AI memory layer both write to the repo. If you see a
   non-zero count right after a sync, check whether a commit landed in between — the
   hourly AI-memory commit used to do exactly that.
 
 ## Files touched (2026-11-17)
 
-* `/root/github_sync.sh`, `/root/gitlab_sync.sh` — new `--push-only` mode
+* `/root/github_sync.sh`, `/root/gitlab_sync.sh` — new `--push-only` mode; `secret_scan`
+  takes an optional ref
+* `/root/check_evidence.sh` — new `--committed` mode (scan the HEAD tree)
 * `/root/memory_sync.sh` — reconcile phase + parity fields in the audit line
 * `/root/map_storage_loop.sh`, `/root/savepoint.sh` — reconcile calls
 * `/root/ai_memory_layer_v2.py` — `_push_mirrors()` after the hourly commit
