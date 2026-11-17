@@ -59,3 +59,18 @@ wiki docs; this is the index + role.
 - VERIFIED: commands in each linked doc; `loop_watchdog.sh --status/--health`;
   aapt2/apksigner/jadx RE; git parity; config JSONC parse (5 always-on/39 refs).
 - POLICY: replies in rep mode are autonomous; no secret values in reports/git.
+
+## Delivery fix 2026-11-17 (why it "didn't land in TUI")
+- The brief was posted as a real user prompt into the sales session twice
+  (`msg_1eab6b...`, `msg_1eab901...`), but the first attempt failed:
+  sales session was on `opencode/deepseek-v4.1-flash-free` and hit
+  `provider.free-limit` ("Free usage limit reached"). Root cause of the
+  non-delivery was the MODEL, not the relay.
+- Fixed by switching the session model via
+  `POST /api/session/{id}/model` with body
+  `{"model":{"id":"hy4-flash-free","providerID":"opencode"}}` (correct shape —
+  `id`, not `modelID`). VERIFIED: session model now hy4-flash-free, outcome
+  succeeded after re-delivery.
+- In-house feed also retargeted to the sales session (SVC_TABLE + daemon
+  restart), so future relay messages land there too. `deliver_brief.py` at
+  `/root/deliver_brief.py` is the one-shot helper.
