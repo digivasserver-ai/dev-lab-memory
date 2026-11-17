@@ -11032,3 +11032,31 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - `mimo-v2.6-flash-free` free quota was already spent at 15:53-15:55Z on 2026-10-26; re-sending through it only returns 429 again.
 - Swapping model does not clear a `finish: error` row — each dot stacked another failing turn, burning 452 s for no output.
 - A bare `.` is not a usable probe: it gives the model nothing to act on and yields no diagnostic beyond the HTTP status.
+
+## 2026-11-17T04:28:05Z — relayed from Nvidia Step Flash (Good) detaild work (ses_e83d697d0ffeXUI42VDxrAwWSi)
+
+**Context for a fresh context**
+- Session ran 2026-10-27T07:00:54Z -> 23:45:19Z over 42 user turns. The first reply died `provider.quota` 429 on `glm-5.3-flash-free`; it then worked across `nemotron-3-nano-omni-30b` -> `stepfun-ai/step-5-preview` -> `nemotron-3.5-super-vl-120b` (4 model-switched rows).
+- Lab was nominal: `/root/devlab_init.sh` started loop+relay and printed "watchdog alive" (seq 53), but its scan phase blew the 120 s timeout - that run is INCONCLUSIVE, not failed.
+
+**What was asked for**
+- "clean up notes / all", "go through my emails", "set calendar and todo", and join a Samsung shared-calendar invite.
+- Then a new scope: brand **Digivas Connect**, a South African payments platform (1Voucher/BluVoucher/Easyload, Ozow Instant EFT, bank EFT, crypto, Nedbank/Standard Bank cash-out, bus tickets, betting vouchers).
+- Then: save the work to `/sdcard/Download/Devlab Branding and Images`, write an advert, "do some more html", "try mp4".
+
+**What landed**
+- VERIFIED `/root/dev-lab-memory/wiki/DIGIVAS-CONNECT-PAYMENTS-BRAND.md` (9267 B) and `wiki/DIGIVAS-CONNECT-DESCRIPTIONS.md` (3648 B); both tracked (`git ls-files --error-unmatch`). Palette locked to bg `#1E1E2E` / signal `#FF79C6` / secondary `#BD93F9`; identity lines "1 Voucher that does it all." and "Universal voucher merchant."
+- VERIFIED savepoint `savepoint-20261027_233950` -> commit `3384b45` (`git tag -l`, `git log -1 3384b45`), pushed to both mirrors; the run logged "BACKUP VERIFIED on attempt 1: 74702866 bytes, 10837 files".
+- VERIFIED the advert render: `/sdcard/Download/Devlab Branding and Images/DIGIVAS-CONNECT-ADVERT.mp4`, 45456 B, ffprobe h264 1280x720 25 fps, 8.0 s, AAC audio.
+- VERIFIED `/sdcard/Download/M679-hearing.ics` + `M679-7-day.todo` exist: all-day 2026-11-03, case 2026-154882 / M679, MVF TRADING (PTY) LTD v JEAN-PIERRE VAN DER SCHYFF, Makhanda High Court - taken from the OCJ "Unopposed Motion Scheduled" email read over IMAP (UID 2492, 2026-10-07).
+- `/root/android_ctl.sh url <groupshare invite>` returned "opened https://..." - all that is proven about the calendar join.
+
+**Open threads**
+- Google Calendar/Tasks writes never happened. Every google-workspace call returned "ACTION REQUIRED: Google Authentication Needed" (seq 270, 386, 409); re-consent was chosen but not completed, so the event and its 8 prep tasks exist only as the two local files above.
+- `/sdcard/Download/Devlab Branding and Images/` now holds ONLY `DIGIVAS-CONNECT-ADVERT-COPY.md` and the mp4; `assets/` is empty. The 8 HTML pages, 5 SVGs, README and the brand-doc copies were listed as written (seq 772, 843) then absent on re-listing minutes later (seq 897, 922). The 72 MB backup tarball from that savepoint is gone too. Cause not determinable from the data.
+- `/root/scrub_history.sh` ran twice (120 s, then 300 s) and timed out mid-run both times - scrub outcome INCONCLUSIVE; it printed its 3 sed expressions to the transcript before dying.
+- Samsung shared-calendar membership unverified.
+
+**Do not repeat**
+- Do not retry the google-workspace MCP for mail: it wants OAuth. IMAP with the `GMAIL_APP_PASSWORD` from `/root/.profile` is the path that actually read the court email.
+- ffmpeg is Termux's 8.1.3 (`/data/data/com.termux/files/usr/bin/ffmpeg`), `libx264` + `drawtext` present, PIL absent. Four renders failed before one worked: a multi-line inline `-vf` breaks on quoting, `-filter_complex <file>` is rejected (wants `-/filter_complex`), and `fontcolor="#FF79C6"` inside a shell-quoted filter must drop the inner quotes. The exit-0 recipe was a single-line `-vf` with `textfile=` and bare `fontcolor=#FF79C6`.
