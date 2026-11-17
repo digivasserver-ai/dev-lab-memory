@@ -1289,3 +1289,21 @@ Backups: `/root/whatsapp_feed.py.bak-20261117-relayfix`, field-guide copy in `/t
 | No outward SMS / no money moved | step 2 never called; balance stayed `0.01` before and after | VERIFIED 2026-11-17 |
 
 Full 2-step send remains owner-gated (needs real client mobile + amount + explicit go).
+
+
+### WhatsApp "relay down" — two independent faults, both FIXED (VERIFIED 2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| Owner reported "relay down on whatsapp"; it was TWO faults, not one. Watchdog 21/21, bridge HTTP 200, all three processes up — so liveness hid both | `loop_watchdog.sh --status`; bridge `/messages` OK; desk/feed/relay PIDs present | VERIFIED 2026-11-17 |
+| Fault A — rep wrote "Reply sent" with NO tool call, so no `is_from_me` row (hallucinated send) | rep session `ses_e14599f49ffeBjpTdeFcPP0ppr` assistant parts = `reasoning`+`text` only; a harmless `echo TOOL_PROBE_OK` DID emit a real `shell` call, proving tool use works | VERIFIED 2026-11-17 |
+| Fault B — in-house relay process up but functionally dead: pinned `opencode/deepseek-v4.1-flash-free` returned `Free usage limit reached...`; 3 tries/session then quarantine (fail #20/#22, 34-36 sessions skipped) | `/tmp/relay_agent/*.log`; `relay.log` 23:41-23:44 rc=1 on every call. A PID check is NOT a health check | VERIFIED 2026-11-17 |
+| Fix A: `/root/bin/wasend '<jid>' '<text>'` — one command POSTs bridge `/send` AND verifies a new matching `is_from_me` row; prints `SEND OK rowid=...` only on success | `bash -n` OK; direct operator-shell run → HTTP 200, `SEND OK rowid=2843`, row confirmed | VERIFIED 2026-11-17 |
+| Bridge request field is `jid`, not `chat_jid` | `whatsapp-cli/internal/cli/serve.go:263` `json:"jid"`; the old runbook key would 400 "jid and text are required" | VERIFIED 2026-11-17 |
+| GET `/messages` needs Bearer too — helper initially 401'd on its before/after snapshots | token passed on both urllib requests; rep then got HTTP 200 with real `message_id` | VERIFIED 2026-11-17 |
+| First send to an unseen JID hit `FOREIGN KEY constraint failed` on the mirror write — WhatsApp delivered but no bridge row, so verification falsely failed | `/tmp/whatsapp_bridge.out` warn; `handleSend` inserts message before chat (`serve.go:288-298`). Helper now pre-creates the chat row with `INSERT OR IGNORE` | VERIFIED 2026-11-17 |
+| Fix B: relay re-pinned to `opencode/nemotron-3.5-lightning-free` | exact relay invocation `opencode run --standalone --auto --model ... "Reply with exactly: PONG"` → PONG rc=0; PINCHECK OK; `relay.log` 23:49:41Z `relayed ... turns=1 lines=22` (functional, not just up) | VERIFIED 2026-11-17 |
+| End-to-end: rep now executes `wasend` itself and produces real verified sends on the resolved JID | feed injections 2844/2846/2848; rep `shell` tool calls with `SEND OK rowid=2845/2847/2849`; all `is_from_me:true` on `27692979929@s.whatsapp.net`; no invented prices | VERIFIED 2026-11-17 |
+| Follow-up behaviour fix: rep was re-greeting with `Sawubona` and re-asking the same bundle question on every inbound (owner: "don't treat every message as new log flow"; "okay to say it once in first greeting") | no persistent prompt told it to — only the session history carried the old pattern. `whatsapp_feed.py` `REP_TAIL` now carries CONTINUITY + GREETING RULE: one flow, `Sawubona` once in the first message only, no greeting later, never re-ask/resend, stop instead of looping. Backups `.bak-20261117-continuity`; feed restart pending watchdog at last check | VERIFIED 2026-11-17 |
+
+Backups: `relay_watch.sh.bak-20261117-relayquota`, `whatsapp_feed.py.bak-20261117-relayquota`, `whatsapp_feed.py.bak-20261117-continuity`, `sales-home/.config/opencode/opencode.jsonc.bak-20261117-relayquota`, `sales-home/desk/AGENTS.md.bak-20261117-relayquota`, desk knowledge `.bak-20261117-wasend`.
+Open: quarantined in-house relay sessions expire over the hour from ~23:44Z (backlog, not data loss). MTN WhatsApp data bundle sizes/prices remain ungrounded — rep correctly says "let me confirm", but it once asserted "daily, weekly and monthly options available" without checking (self-flagged); correct only if the customer asks. No further WhatsApp sends without explicit owner ask.

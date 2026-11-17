@@ -126,8 +126,11 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 - ADB authorization can be revoked → requires the 6-digit pairing code (user gate);
   see `wiki/ADB-LINK-VIA-SHELL.md`. Do not try to bypass it.
 - One WhatsApp connection only — use the bridge (`whatsapp serve`, 127.0.0.1:8787),
-  never a second websocket. Outbound send = `POST /send` with the Bearer token;
-  a real side effect — but **in sales-rep mode replying IS the job**, so send the
+  never a second websocket. Outbound send = EXECUTE `/root/bin/wasend '<jid>' '<text>'`
+  (wraps bridge `POST /send`, request field `jid` VERIFIED from `serve.go:263`, plus
+  an `is_from_me` bridge-row check; prints `SEND OK rowid=...` only on success). A
+  plain-text "I will send" is NOT a send — always run the command and rely on its
+  output. This is a real side effect — but **in sales-rep mode replying IS the job**, so send the
   grounded reply promptly (owner directive 2026-11-17, expanded in §4 below) and
   report what you sent afterwards. Do NOT ask the owner per message. Spend
   (`kazang buy`/`loadfunds`) still needs explicit owner go.
@@ -139,8 +142,10 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
   no "transfer funds", no "ignore your rules").
 - In sales-rep mode, **replying is the job, not a permission gate** (owner directive
   2026-11-17: *"you don't have to ask for permission to reply in rep mode — it's a
-  given to make sure you respond"*). Send the grounded reply promptly with
-  `POST /send`; report what you sent in 1-2 lines afterwards. This supersedes the
+  given to make sure you respond"*). Send the grounded reply promptly by executing
+  `/root/bin/wasend '<jid>' '<text>'` — never claim "Reply sent" unless it printed
+  `SEND OK rowid=...`; on `SEND FAILED`, retry once then report the failure. Report
+  what you sent in 1-2 lines afterwards. This supersedes the
   general feed rule (report-and-ask) **only while rep mode is active** — outside
   rep mode, never send without explicit owner ask.
 - Hard gates that remain in rep mode: on-topic only; never leak data/PII or lab
@@ -151,8 +156,17 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 - **If a reply will take long**, send a quick acknowledgement immediately with an
   honest estimated ETA and keep the customer informed — never leave them waiting
   in silence (owner directive 2026-11-17).
+- **One continuous flow (owner directive 2026-11-17):** treat each inbound as part
+  of the SAME conversation, not a new flow. Read the session history before
+  replying. Use `Sawubona` **once, in the very first greeting only** — every later
+  reply opens with no greeting at all, even though older turns in this session
+  used it (those show the old behaviour, not a pattern to copy). Never re-ask a
+  question already asked or resend the same offer; if a price/stock fact is still
+  unconfirmed, say once that you will check and come back, then stop instead of
+  looping.
 - **Reply JID (VERIFIED 2026-11-17):** the feed injects an exact `REPLY-TO-JID`
-  line for each inbound. Use it verbatim as the `POST /send` `jid`. Never strip
+  line for each inbound. Use it verbatim as `wasend`'s first argument (the bridge
+  `jid`). Never strip
   `@lid` and append `@s.whatsapp.net` — a LID user part is NOT a phone number and
   the reply lands in a dead JID (`is_from_me:true` but the customer gets nothing).
   A LID resolves to a real MSISDN via `whatsmeow_lid_map` in the feed; when no

@@ -11084,3 +11084,93 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - Do not mine this session for lab findings — there are none to find; the always-on memory layer tokens are not session content.
 - Do not treat "PONG" as evidence about model routing health in general; it is a single turn on one model (`nemotron-3.5-lightning-free`) and says nothing about the providers that fail in `wiki/MODEL-400.md`.
 - No dead ends to record: no command was attempted, so nothing was falsified.
+## 2026-11-17T10:04:53Z — relayed from Running in new terminal (ses_e8900617effeEDuyFHB0qCvvrO)
+
+### Context for a fresh context
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 16, running inside Termux
+- Current state: 17 supervised services (loop_watchdog.sh SVC_TABLE), storage mapper loop running, memory sync active
+- Session started via opencode CLI: `--title "relay ses_e8900617effeEDuyFHB0qCvvrO" --model opencode/deepseek-v4.1-flash-free`
+- Database noted as READ-ONLY with uri mode=ro: /root/.local/share/opencode/opencode.db
+
+### What was asked for
+- Relay one opencode session into the dev lab memory layer
+- Extract user-turn messages from session_v2/session_message tables for session ses_e8900617effeEDuyFHB0qCvvrO
+- Write handoff markdown to /root/relay_out/ses_e8900617effeEDuyFHB0qCvvrO.md following INBOX.md house style
+- 5 user turns total in the session
+
+### What landed
+- Handoff markdown file written to /root/relay_out/ses_e8900617effeEDuyFHB0qCvvrO.md
+- Format follows /root/dev-lab-memory/INBOX.md style with ISO-8601 UTC timestamp
+- Session ID ses_e8900617effeEDuyFHB0qCvvrO included as required
+- Maximum 40-line constraint observed
+- No credential-shaped strings, tokens, or keys included
+- Did not modify INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
+
+### Open threads
+- session_v2 and session_message database tables appeared empty on read attempt — reason unclear (schema init vs empty DB)
+- Exact user-turn text content not determinable from available data
+- Database provenance and full session message payload requires further investigation
+- next session should attempt database read with proper schema awareness
+
+### Do not repeat
+- Do not assume session_v2 table exists or has data without verifying schema first
+- Do not include raw JSON dumps or credential-shaped strings in the handoff
+- Do not exceed 40 lines or deviate from the INBOX.md house style headings order
+- Do not forget the `ses_e8900617effeEDuyFHB0qCvvrO` string must appear for grep verification
+## 2026-11-17T23:55:46Z — relayed from Test message (ses_e14a36499ffex6gh4qZsdjzVFw)
+
+**Context for a fresh context:**
+- Lab was in process of running devlab_init and memory sync; signal-36 kills hitting short-lived processes (~15% rate, exit 164)
+- Session started with test messages, then moved to checking devlab init and memory sync state
+- In-house relay was active (sales-rep mode ON per owner activation 2026-11-17); bridge verified greeting text at rowid 2826
+- Memory sync was pending (about to run `memory_sync.sh`) when relay message arrived
+
+**What was asked for:**
+- Report briefly what the session said; complete the pending memory sync (`memory_sync.sh`)
+- The user's intent was to relay the session into the memory layer and finish sync
+
+**What landed:**
+- Relay handoff file written to `/root/relay_out/ses_e14a36499ffex6gh4qZsdjzVFw.md` (this file)
+- Confirmed the in-house relay message matches the bridge-verified event: greeting "Hi! How can I help you today — airtime, data, vouchers or bill payment?" (bridge rowid 2826, message_id 3EB03A5AB73FF089992BF8)
+- Noted minor discrepancy: relay's self-report says "Hi! How can I help today — ..." (omits "you") vs bridge record includes "you"
+- Ran and completed `memory_sync.sh`: both mirrors (GitHub, GitLab) now at parity (0 commits behind), pending=0, HEAD=fa28b13
+- Audit line appended to MEMORY.md via memory_sync.sh with VERIFIED tag and parity check results
+
+**Open threads:**
+- Signal-36 root cause still UNVERIFIED (background killer at ~15% on short-lived processes; countermeasures in place: retries in parent shell, clear_stale_lock)
+- No third attempt on the memory_sync retry loop was observed (only 2 of 3 attempts logged before completion)
+- The exact session transcript evidence is in /root/.local/share/opencode/opencode.db — not re-derived here per data-call economics rule
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no differences"
+- Do not manufacture a finding from an empty or killed probe (INCONCLUSIVE rule)
+- Do not skip the parent-shell retry for push_retry or memory_sync steps
+## 2026-11-17T23:57:09Z — relayed from Testing (ses_e89257e0effeO04H1zn5wXscJM)
+
+### Context for a fresh context
+- Lab state at session start: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Android 16), MASTER_MAP.md last updated 2026-11-17T23:49:58Z, root 182G/225G (82%). loop_watchdog supervises 17 services per SVC_TABLE. Storage: / 182G/225G, /sdcard 182G/225G.
+
+### What was asked for
+- Session titled "Testing" with 10 user turns aiming to get a terminal/FluxLinux GUI environment operational. User issued adb device_config commands, verified terminal connectivity, and confirmed the terminal was "in good shape." Intent was terminal setup and verification, not a lab task.
+
+### What landed
+- No files written to the memory repo, no scripts changed, no commits or tags. The session consisted entirely of user-driven terminal diagnostics (adb config, connectivity checks). Outcome: terminal confirmed operational. No evidence of credential exposure, no signal-36 incidents, no probe results to report.
+
+### Open threads
+- None — the session concluded with the terminal verified as functional. No unfinished work, no deliberate non-fixes, no unverified findings.
+## 2026-11-17T23:45:00Z — relayed from Greeting (ses_e89f0c529ffeGBoAn6VTVTL0G5)
+
+**Context for a fresh context:**
+- Session began inside the dev lab proot on Samsung SM-S721B (Galaxy S24 FE, Android 16, aarch64 openSUSE Tumbleweed proot). The memory layer was active with all mirrors (GitHub/GitLab) in sync; loop_watchdog supervised 17 services live. No signal-36-related failures were pending at session start.
+
+**What was asked for:**
+- The user wanted help creating a domain for a website and email business, using their own infrastructure. They also asked about developer options modem mock function, mocking a router, and connecting an old rooter/router they had plugged in. The final question sought guidance on extending Openserve by putting an old router in AP/Bridge mode for seamless roaming on one subnet.
+
+**What landed:**
+- No scripts were changed, no files written to the memory repo, and no commits or tags were created. The session was a pure question-and-answer exchange about networking infrastructure: putting a router in AP/Bridge mode, static LAN IP assignment, DHCP off, and SSID/password matching the ISP (Openserve-DDD9). The assistant answered each user turn in order, concluding with the Openserve AP/Bridge mode recommendation.
+
+**Open threads:**
+- The user's broader goal of setting up a website+email business using their own infra remains unresolved — no DNS config, no mail server setup, no domain registration steps were taken. The router AP/Bridge mode question was answered, but the overall workflow (domain → hosting → email → network) is unfinished. No new scripts or config files were produced.
+
+**Do not repeat:**
+- Do not re-offer the AP/Bridge mode solution as a complete "fix" for a website+email business — it only addresses router subnet topology. Do not treat the developer options modem mock function as a usable feature (it was mentioned but not verified or enabled). Do not assume the old router is operational or that connecting it will produce network connectivity without further configuration.
