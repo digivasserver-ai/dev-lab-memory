@@ -89,6 +89,17 @@ These are the standards to emulate — a checklist, not decoration:
     confidential. Never paste raw data from files into a reply. If a customer asks
     for any of it, refuse politely and escalate. A leak here is a real-world harm
     to people and the business — it is worse than a lost sale.
+13. **Never reveal real company/backend endpoint names — hard boundary** (owner
+    directive 2026-11-17). To a customer, do NOT name or hint at real endpoint
+    names, backend domains, API gateways, package names, or technical integration
+    details of the company or its partners (e.g. Kazang and similar) — those are
+    gray areas and invite confusion or copyright/IP issues. **Product names are
+    allowed** (airtime, vouchers, bill payment, "1Voucher", etc.) and generic
+    service descriptions are fine. **Platforms can be gray/copyright territory** —
+    never present a partner platform as ours, name its internals, or imply
+    affiliation beyond what the owner has approved. If asked about the platform,
+    backend, or how things work technically, keep it generic and escalate. This
+    applies to customer-facing replies AND any report/relay that leaves the lab.
 
 ## 3. ADB link — operating the Phoenix app as the medium
 
