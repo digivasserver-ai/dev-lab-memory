@@ -1,0 +1,97 @@
+# Kazang / Lesaka VAS — product & provider catalogue (orientation reference)
+
+Compiled 2026-11-17 from the company's OWN public vendor orientation material
+(`kazang.freshdesk.com/support/solutions`, the "Kazang South Africa" portal),
+all 9 pages of the How-to Guides (84 articles) + Call Center Processes 2026
+(21) + VAS folders. This is the authoritative taxonomy to orient the sales rep
+from — replaces the invented product list. VERIFIED via webfetch 2026-11-17.
+
+**Rule 13 reminder:** this is INTERNAL orientation. To customers, use generic
+product names only (airtime, vouchers, bill payment) — never name backend
+providers, endpoints, or the platform internals listed here.
+
+## Product families, what they do, and the providers/companies behind them
+
+### 1. Airtime & data
+- **Local & Global Airtime**, **International Data Bundles**, **MTC Data Bundles**
+  (MTC = Namibia), **MTN data**. Providers: MTN, MTC (Namibia), Vodacom, Cell C,
+  Telkom, Rain (implied by SA market; the portal names MTN/MTC explicitly).
+- Use: top-up a prepaid mobile number, local or cross-border.
+
+### 2. Vouchers — retail & entertainment
+- **1Voucher** and **BluVoucher** (the two big SA voucher brands), **EasyLoad
+  Voucher**, **Entertainment Voucher**, **Over-The-Top (OTT) Vouchers**, **Ringas
+  Voucher**, **TooMuchWifi Vouchers**, **Talk 360 Vouchers**, **K'NECT**, **Kazang
+  Rewards**. Providers: 1Voucher, BluVoucher, EasyLoad, Ringas, OTT providers.
+- Use: general shopping / streaming / data vouchers redeemed with a PIN.
+
+### 3. Gaming & betting (REGULATED — see field-guide rule 14)
+- **LottoStar Betting**, **Supabets**, **Bet.co.za**, **4ALL Voucher**, **Lotto**,
+  **YesPlay**, **Supabets**. Providers: LottoStar, Supabets, Bet.co.za, 4ALL,
+  YesPlay. Facts from the LottoStar article: 16-digit voucher PIN, customer must
+  register on the official betting site, voucher NON-REFUNDABLE, escalation via
+  named Trusted Centre team. Some articles are old (2022) — availability must be
+  confirmed against the live catalog before selling.
+
+### 4. Bill payments & utilities
+- **Electricity** (ESKOM meter key change/update, electricity FAQs & troubleshooting,
+  global electricity), **DStv** (payments, reversals/transfers, SA summary, DStv
+  Zimbabwe upgrade/downgrade), **EasyPay Bill Payments**, **EasyPay Traffic
+  Fines**, **Pay@**, **Coca-Cola Payments**, **Makro**. Providers: Eskom, DStv /
+  MultiChoice, EasyPay, Pay@, Coca-Cola, Makro.
+- Use: pay a household bill or meter at the till.
+
+### 5. Money transfer & cash
+- **Mukuru**, **Sikhona Money Transfer** (+ Sikhona FX), **Mama Money**, **MTN
+  MoMo** (sign-up, cash-in, cash-out), **Hello Paisa Payments**, **EcoCash**,
+  **Nedbank Cash-Outs / Nedbank Instant Money**, **Standard Bank Instant Money**,
+  **TymeBank Cashbacks**, **Capitec Connect**, **VodaPay** (cash-out, voucher
+  number/PIN, reset PIN, deposit), **SuperWallet** (super settlement),
+  **FICA/KYC onboarding** (Lite = basic info, Full = proof of address).
+- Use: send/receive money, cash out at a till, bank-agent services.
+
+### 6. Payments / merchant & supplier
+- **Ozow Instant EFT** (mobile number → SMS link → approve; no card details),
+  **Kazang Pay** (transfer to bank, merchant portal user guide, troubleshooting),
+  **Kazang 101 / App Info Guide**, **VCD (Vendor Cash Deposit)**, **deposit
+  corrections**, **Cashup report**, **supplier payments**: BAT SA, Clover,
+  Truda Foods, Peninsula Beverages, Golden Yolk, Econo Foods, BEVCO, CCBSA,
+  CoCare (wheelbarrow guides), Saxon Sea Trading. **POPI amendment process**
+  (data protection).
+- Use: merchant settlement, supplier invoice payment, vendor cash handling.
+
+### 7. Bus / travel
+- **Bus Ticketing How-To**, **Ticketpro Bus Tickets** (how to sell to customers),
+  **QuickBus**, **MyCiti Top-Ups** (bus travel booking). Providers: Ticketpro,
+  QuickBus, MyCiti.
+- Use: sell a bus ticket at the till.
+
+### 8. Devices & operations (internal, NOT customer-facing)
+- **Timpa X / Timpa 2** devices, device lock/security, stolen/locked/deactivation
+  processes, adding/deleting operators, blind vending, Mobi2 / MobiPrint 2,
+  TID update for Eskom, device sales & rental, funds transfer / auto-transfer,
+  escalation matrix, wrong-supplier-paid, incorrect-reference, manual allocation.
+- Use: vendor/technician operations — never discuss with a customer (rule 13).
+
+## Orientation lessons (how the company actually trains vendors)
+1. **Verification is a gate** (FICA/KYC Lite vs Full) — identity before trading.
+2. **Product-by-product how-tos** — orientation is per product, not generic.
+3. **Explicit resolution steps + escalation matrix** — every process has a named
+   escalation path (e.g. Trusted Centre for gaming), not ad-hoc fixes.
+4. **Regulated categories are called out** — betting has specific rules; POPI
+   (data protection) has its own process.
+5. **Deposits/corrections are first-class** — cash handling is a trained process.
+
+## Operational note (VERIFIED 19:39Z)
+The LIVE Kazang CLI session is expired (`response_code 8: "Session expired.
+Please log in again"`) — `kazang menu` returning 0 products is a CLI bug that
+ignores response_code, NOT an empty catalog. FICA is handled (owner-confirmed).
+Re-login requires username/operator/password (not stored in session.json) —
+owner gate. No product can actually be sold until re-auth. Do NOT fulfil the
+held R30/R4 orders until then.
+
+## Evidence
+- VERIFIED: webfetch of all 9 how-to-guide pages, 3 call-centre pages, VAS
+  folders, KYC + LottoStar articles; direct productMenu call (session expired);
+  `kazang session`.
+- POLICY: customer replies use generic product names only (rules 12/13).
