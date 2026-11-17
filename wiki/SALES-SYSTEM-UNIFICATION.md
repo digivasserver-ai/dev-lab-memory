@@ -61,8 +61,9 @@ the *sales ledger* (marking an order paid); the wallet top-up is automatic on Ka
   shows as an increased balance; no push endpoint required.
 
 ### CLI wired
-`/root/bin/kazang loadfunds <client_mobile> <amount_rands>` now performs both calls and
-prints the confirmation + payment-link SMS result. Backup `kazang.bak-20261117-ozowmsisdn`.
+`/root/bin/kazang loadfunds [--dry-run] <client_mobile> <amount_rands>` now performs both calls and
+prints the confirmation + payment-link SMS result. Backups `kazang.bak-20261117-ozowmsisdn`, `kazang.bak-20261117-dryrun`.
+- **`--dry-run` (added + VERIFIED 2026-11-17):** runs STEP 1 only (`requestPaymentURL` → confirmation number,"Please confirm to continue") and returns BEFORE `requestPaymentURLConfirm` — no SMS, no money moved. Safe test: placeholder `0600000000` R50 → HTTP 200, `confirmation_number=147397`, balance stayed `0.01`. Full 2-step send still owner-gated.
 - Old CLI was broken: sent `phone` (backend wants `msisdn`) and raw rands (backend wants cents).
 - **OUTWARD SIDE-EFFECT:** step 2 SMSes a real payment link to `<client_mobile>`. Owner gate
   before any real number. Test probes used the placeholder `0600000000` (no money moved;
