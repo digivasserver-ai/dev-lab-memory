@@ -137,6 +137,14 @@ rowid unless `after_rowid` is given, so it never replays history.
   watchdog SVC_TABLE feed launch command was patched to include the same
   `--session` so a future restart keeps the pin (backup
   `loop_watchdog.sh.bak-20261117-feedpin`). VERIFIED 2026-11-17.
+- **Dedicated sales TUI session (owner request 2026-11-17):** to keep lab work
+  from slowing customer replies, a separate session was created via
+  `opencode api post /api/session` with `agent: sales-rep`, id
+  `ses_e157b0cedffeW7J7ogLZq1i7TZ`, title "WhatsApp Sales Rep" (read/shell/
+  webfetch permissions, **no edit**). Feed repinned to it (pid 30938) and the
+  watchdog SVC_TABLE feed launch command updated with the same `--session`.
+  Open the tab with `opencode --session ses_e157b0cedffeW7J7ogLZq1i7TZ`.
+  Inbound 1:1 DMs now land in that tab, not the lab tab. VERIFIED 2026-11-17.
 - A row that fails injection 5 times is skipped (logged as `giving up`) so one
   poison row cannot stall the feed forever.
 - Bridge outages are retried every 2 s and logged sparsely (`bridge unavailable
