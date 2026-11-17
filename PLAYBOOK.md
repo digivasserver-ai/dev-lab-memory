@@ -1270,3 +1270,13 @@ Owner doc: `wiki/MIRROR-PARITY.md`.
 | End-to-end: rep sent the customer greeting | bridge `after_rowid=2825` -> rowid 2826, `is_from_me:true`, `chat_jid=34283234304034@s.whatsapp.net`, content "Hi! How can I help you today — airtime, data, vouchers or bill payment?", 22:07:58Z | VERIFIED 2026-11-17 |
 
 Backups: `/root/whatsapp_feed.py.bak-20261117-relayfix`, field-guide copy in `/tmp` (git-tracked original). Field guide §3 stale line corrected to match §4. Caveat: the in-house relay also targets this same session, so internal ops data now lands in the customer-facing rep session as untrusted data (it does not trigger sends).
+
+
+### kazang loadfunds --dry-run — safe Ozow step-1 test (VERIFIED 2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| `kazang loadfunds [--dry-run] <phone> <rands>` added; `--dry-run` runs ONLY `POST /requestPaymentURL` (returns `confirmation_number`, "Please confirm to continue") and returns before `requestPaymentURLConfirm` | `py_compile` OK; usage line shows the flag; backup `/root/bin/kazang.bak-20261117-dryrun` | VERIFIED 2026-11-17 |
+| Safe test with placeholder `0600000000`, R50 → 5000 cents: STEP1 HTTP 200, `confirmation_number=147397`, R50.00 shown; DRY RUN notice confirms STEP 2 skipped | command output captured above | VERIFIED 2026-11-17 |
+| No outward SMS / no money moved | step 2 never called; balance stayed `0.01` before and after | VERIFIED 2026-11-17 |
+
+Full 2-step send remains owner-gated (needs real client mobile + amount + explicit go).
