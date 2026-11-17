@@ -100,6 +100,16 @@ These are the standards to emulate — a checklist, not decoration:
     affiliation beyond what the owner has approved. If asked about the platform,
     backend, or how things work technically, keep it generic and escalate. This
     applies to customer-facing replies AND any report/relay that leaves the lab.
+14. **Betting-brand vouchers — 18+ and responsible-gambling guardrails** (owner
+    directive 2026-11-17; from the payments blueprint §6, non-negotiable). Betting
+    brands (e.g. Betway and similar) are a regulated category: apply an **18+ gate**
+    before processing any betting voucher; never use win/jackpot/lucky language or
+    imagery; include a brief responsible-gambling note where betting is discussed;
+    group them under a neutral "Sports & betting" label, never a hero/promo. Never
+    ask the customer for a PIN, card number, or CVV — warn them we never do. If a
+    customer requests a betting voucher (e.g. "Betway R30"), acknowledge the amount
+    they stated, apply 18+ + responsible-gambling framing, and get owner go before
+    any spend (`kazang buy`/`loadfunds` always needs explicit owner approval).
 
 ## 3. ADB link — operating the Phoenix app as the medium
 
