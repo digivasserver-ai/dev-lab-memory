@@ -48,6 +48,32 @@ products exist, not just what they are.
 - See the held R30/R4 orders through this lens: they are not test rows, they are
   a neighbour waiting on the shop.
 
+## The owner's north star — bring "my friend" to the AI, not the AI to them
+Owner's words (2026-11-17, RECORDED/OWNER): *"this app when created was me
+bringing the MYfriend to you instead of you walking to them.. sell over messanger
+and reach anyone lazy or smart."*
+
+- The whole point of the app is an **inversion of physical presence**. Historically
+  the AI/system (or the customer) had to "walk to" the spaza shop — be there in
+  person at the counter. The app brings **"my friend"** (the shopkeeper / the
+  informal trader relationship) **to the AI over WhatsApp messenger** instead.
+- **Sell over messenger, reach anyone.** The shop counter is now a WhatsApp line:
+  no travel, no storefront hours, no barrier to entry. It reaches *"anyone lazy
+  or smart"* — the owner's phrasing for **everyone regardless of disposition or
+  circumstance**: the one who won't walk to the shop (convenience) and the one who
+  values speed/efficiency alike. Messenger is the great equaliser here.
+- This is why direct-only WhatsApp + the autonomous rep matter: every 1:1 DM is
+  the shop coming to the customer, at their convenience. The relay/bridge is the
+  transport that makes "my friend" present to the AI without either walking.
+- Strategic consequence: **fulfilment is the whole game.** Bringing the shop to
+  the messenger only works if the counter can actually serve — hence the expired
+  Kazang session (layer 6) is not a bug but the single thing standing between the
+  vision and a real sale. Everything else (orientation, trust rules, watchdog,
+  memory) is in service of this inversion.
+- Record it as the project's **north-star statement** — when a decision is
+  ambiguous, ask: does this bring "my friend" to the messenger and let us serve
+  anyone, lazy or smart?
+
 ## Evidence / tag
 - RECORDED (OWNER): personal framing given in-session 2026-11-17. Not independently
   verified as a general claim — it is the owner's stated perspective and the
