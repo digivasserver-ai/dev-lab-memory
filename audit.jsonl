@@ -3740,3 +3740,4 @@
 {"ts": "2026-11-17T18:42:33Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-11-17T18:42:33Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts": "2026-11-17T18:42:33Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.92", "result": "ok"}
+{"ts":"2026-11-17T18:43:28Z","agent":"opencode","action":"memory_sync","result":"ok","head":"d39fd1c","parity":"both-mirrors-identical"}
