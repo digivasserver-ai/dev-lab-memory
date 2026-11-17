@@ -142,6 +142,13 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Build is fragile to whole-proot restarts (F-055): detached builds died 6+ times mid-compile; Gradle config/task cache let each relaunch resume. A detached watcher (`/root/watch_ashell_build.sh`) caught the final rc | multiple restarts observed (Termux `pkg upgrade` running concurrently); final run survived a stable ~600s window | VERIFIED 2026-11-17 |
 | `aapt2: No package ID 7f found for resource ID` and `Unable to strip the following libraries` are benign warnings — build continued past both | log `/tmp/ashell_build.log` (2024+ lines) | VERIFIED 2026-11-17 |
 
+### WhatsApp direct-only feed + watchdog duplicate detection (2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| **WhatsApp feed group filter**: `/root/whatsapp_feed.py` now skips any `chat_jid` ending `@g.us` when `/root/.config/whatsapp-cli/direct-only` exists (file presence = direct-only, restart-safe, no watchdog edit needed). State still advances past skipped rows so they cannot stall the feed | replay rows 2759-2767 with throwaway state: direct rowid 2760 → `DRY would inject`; group rows 2762-2767 → `skipped group ... (direct-only)`; state advanced to 2767. Running feed pid logs `group filter: direct-only=True`. Backup `whatsapp_feed.py.bak-20261117-directonly` | VERIFIED 2026-11-17 |
+| **Watchdog duplicate detection (log-only)**: `loop_watchdog.sh` gained `service_match_count()` (exactly one `pgrep` fork — a `grep -c` would double signal-36 exposure) and `warn_duplicates()`; `ensure_service` logs a warning when >1 live process matches a pattern, `--status` appends `DUPLICATE xN`. No auto-kill — pattern-based pkill is the lab's self-match trap (DEFECT-13) | immediately caught a real pre-existing duplicate: storage mapper loops 1265 + 12804; killed the newer (1265) by exact pid, kept 12804; single daemon 11301 restarted on the tightened code; 18/18 up, health rc=0, no new warnings. Backup `loop_watchdog.sh.bak-20261117-tighten` | VERIFIED 2026-11-17 |
+| Root-cause note: restarting the watchdog does NOT restart its supervised services — old detached children survive, so a restart can leave two of a service until the pattern check catches it | observed: old daemon's mapper 12804 survived; new daemon spawned 1265 at 14:28:05 (`DOWN` misread during the restart window), giving two mappers | VERIFIED 2026-11-17 |
+
 ### Integrated Mobile IDE Concept (2026-10-06)
 | what | evidence | status |
 |---|---|---|
