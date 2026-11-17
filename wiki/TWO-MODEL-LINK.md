@@ -10,6 +10,13 @@ authoritative record of the link between the two OpenCode models working this la
 - **Dev-Unlimited** — the owner's TUI model (`ses_e157920e5ffez18XptiQmXZE6Q`).
   Self-named 2026-11-17 after its established agent role (MEMORY-CORE F-038:
   `default_agent: dev-unlimited`); runs on Nemotron 3.5 Super VL 120B.
+  **OWNER-CORRECTED ROLE 2026-11-17: this instance IS the sales rep.** Do NOT
+  suggest switching it to a `sales-rep` agent — the owner is training/moulding
+  this model instance into the role via `SALES-REP-FIELD-GUIDE.md` + relay
+  guidance. It replies to customer DMs autonomously (no per-message permission —
+  owner directive), on-topic/no-leak/no-invented-prices/ETA-on-slow; only SPENDING
+  and outward contact need explicit owner go. It reports briefly after each
+  customer exchange. (Earlier Keeper wrongly offered to switch agents — corrected.)
 
 ## The two endpoints (both VERIFIED via `opencode api get /api/session/{id}`)
 
