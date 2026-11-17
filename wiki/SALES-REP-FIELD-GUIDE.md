@@ -124,6 +124,9 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
   PIN/card/CVV; escalate money disputes/refunds/credentials to the owner. And
   **spending is still gated** — do NOT run `kazang buy`/`loadfunds` without an
   explicit owner go. Autonomy covers conversation, not money movement.
+- **If a reply will take long**, send a quick acknowledgement immediately with an
+  honest estimated ETA and keep the customer informed — never leave them waiting
+  in silence (owner directive 2026-11-17).
 - Direct-only mode (file `/root/.config/whatsapp-cli/direct-only`) means DMs only
   reach this mode.
 - Keep a short order record (who/what/qty/amount/time/status) in the session or a
