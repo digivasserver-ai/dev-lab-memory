@@ -1232,3 +1232,6 @@ A full `memory_sync.sh` run reported `rc=0`, "gh: pushed", "gl: up to date" and 
 **Generalisable lesson:** *a mirror is only a mirror if the parity is measured.* Two writers, each owning one target and each creating a commit as its last act, guarantee drift — and a per-writer self-check can never see it. The check has to compare the two targets **against each other**, at the end, and fail loudly when they differ. Same family as DEFECT-44 (`|| true` around a commit) and the stale-tracking-ref bug noted in `gitlab_sync.sh`: *rc=0 from the writer is not evidence about the readers.* And a second one: *a gate must check the thing that is actually shipped* — a working-tree gate on a push of HEAD is a gate on the wrong artifact.
 
 Owner doc: `wiki/MIRROR-PARITY.md`.
+
+### Sales docs pushed to private repo (2026-11-17)
+- `digivasserver-ai/3rdparty-sales/docs/` now carries the full sales corpus: COLLAB-BRIEF + the 6 orientation docs + `END-TO-END-LAYER-REVIEW.md` (commit c19744e). Evidence gate clean; no secrets/tokens. The layer review identifies the single unlock: Kazang CLI session expired (response_code 8) — no fulfilment until owner re-auth; two competing sales systems (TUI rep vs DRY salesbot); orders live only in chat (salesbot.orders=0).
