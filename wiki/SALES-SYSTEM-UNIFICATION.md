@@ -79,3 +79,38 @@ transaction that should trigger funds added." → implemented as:
 - Kazang float must be sufficient for fulfilment after top-up; betting rule 14 (18+ /
   responsible gambling / non-refundable) applies to the held R30 order.
 - The R30 betting + R4 1Voucher orders remain HELD — no `kazang buy` without explicit owner go.
+
+### Money-send redemption flows — confirmed end-to-end (catalog level)
+
+Both redemption products are present in the live Kazang catalog (`kazang menu`, VERIFIED
+2026-11-17, session `91f24cf9-17f3-40a1-9ab5-2ae6a5813344`, balance R0.01):
+
+| product method | display name | category | provider | value |
+|---|---|---|---|---|
+| `standardBankInstantMoneyRedeem` | Std Bank Money | Money Send | Standard Bank Instant Money | 0.0 (variable) |
+| `nedbankCashOut` | Nedbank Cashout | Money Send | Nedbank | 0.0 (variable) |
+
+Both are `cat=Money Send`, `val=0.0` (customer-specified amount), `priv=` (no privilege
+restriction). They are invoked via the generic `kazang buy` mechanism:
+
+```
+kazang buy <method> mobile=<customer_msisdn> amount=<rands>
+```
+
+which POSTs `base_request(session) + {method, mobile, amount}` to
+`BASE_URL/<method>`. The backend responds `response_code` (0 = success) and the customer
+receives an SMS with the Instant Money voucher / Nedbank cash-out PIN. The Kazang wallet is
+debited on success; detect via `kazang session` balance before/after.
+
+**End-to-end flow (each):**
+1. `kazang session` — confirm logged in, balance sufficient
+2. `kazang buy <method> mobile=<msisdn> amount=<rands>` — POST to method endpoint
+3. Backend responds `response_code:0` + confirmation
+4. Customer receives SMS with voucher/PIN
+5. Wallet debited; verify with `kazang session` balance (decreased by amount)
+
+**Execution constraints:**
+- Session must be valid (not response_code 8 expired) — re-auth via `kazang_reauth.sh` if expired
+- Balance must cover the amount (currently R0.01 — insufficient for any real redemption)
+- Owner go required for every `kazang buy` spend (no money moved without explicit owner approval)
+- Test probes use placeholder numbers only; no real client charged

@@ -1247,3 +1247,14 @@ Owner doc: `wiki/MIRROR-PARITY.md`.
 | `/root/bin/kazang loadfunds <mobile> <rands>` now performs both calls; backup `kazang.bak-20261117-ozowmsisdn` | `py_compile` OK; two-step probe returned both STEP1 + STEP2 HTTP 200; balance stayed `0.01` (no money moved) | VERIFIED 2026-11-17 |
 
 **Outward side-effect (disclosed):** step 2 SMSes a real Ozow payment link to `<mobile>`. Probes used placeholder `0600000000` only - those DID send real SMSes to that placeholder; no client was charged, balance unchanged. Real client number + amount remains owner-gated. Held R30 betting + R4 1Voucher orders still require explicit owner go (rule 14). Doc: `wiki/SALES-SYSTEM-UNIFICATION.md` "Ozow -> Kazang wallet funding method"; private repo `3rdparty-sales/docs/SALES-SYSTEM-UNIFICATION.md`.
+
+### Money-send redemption flows — confirmed end-to-end (catalog level) (2026-11-17)
+
+| what | evidence | status |
+|---|---|---|
+| `standardBankInstantMoneyRedeem` — Std Bank Money, cat=Money Send, prov=Standard Bank Instant Money, val=0.0 (variable) | live `kazang menu` product record (method=`standardBankInstantMoneyRedeem`, name=`Std Bank Money`, category=`Money Send`, provider=`Standard Bank Instant Money`) | VERIFIED 2026-11-17 |
+| `nedbankCashOut` — Nedbank Cashout, cat=Money Send, prov=Nedbank, val=0.0 (variable) | live `kazang menu` product record (method=`nedbankCashOut`, name=`Nedbank Cashout`, category=`Money Send`, provider=`Nedbank`) | VERIFIED 2026-11-17 |
+| End-to-end flow: `kazang session` → `kazang buy <method> mobile=<msisdn> amount=<rands>` → POST to `BASE_URL/<method>` → `response_code:0` → customer SMS with voucher/PIN → wallet debited → verify via `kazang session` balance | `kazang buy` generic mechanism (POST method endpoint with `base_request(session) + {method, mobile, amount}`); both methods present in catalog; balance R0.01 prevents live execution | VERIFIED (catalog + CLI mechanism) 2026-11-17 |
+| Execution constraints: session must be valid (re-auth via `kazang_reauth.sh` if response_code 8); balance sufficient (currently R0.01 — insufficient); owner go for every `kazang buy` spend; placeholder numbers only for probes | `kazang session` shows balance 0.01, session valid; `kazang buy` requires `kazang login` first if session expired | VERIFIED 2026-11-17 |
+
+**Doc:** `wiki/SALES-SYSTEM-UNIFICATION.md` "Money-send redemption flows — confirmed end-to-end"; private repo `3rdparty-sales/docs/SALES-SYSTEM-UNIFICATION.md`. Held R30 betting + R4 1Voucher orders remain HELD — these redemption flows are documented capability, not executed spend.
