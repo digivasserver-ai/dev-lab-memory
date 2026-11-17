@@ -1,0 +1,121 @@
+# MIRROR-PARITY — GitHub and GitLab must end at the same commit
+
+**Owner doc.** Written 2026-11-17 after VERIFIED drift between the two memory mirrors.
+Related: PLAYBOOK **DEFECT-48**, MEMORY-CORE **F-016b**.
+
+## The invariant
+
+The memory repo `/root/dev-lab-memory` has two independent mirrors:
+
+| remote | role | credential |
+|---|---|---|
+| `origin` | GitHub `digivasserver-ai/dev-lab-memory` (private) | `GITHUB_USER` + `GITHUB_TOKEN` |
+| `gitlab` | GitLab `digivas.server/dev-lab-memory` (private) | `GITLAB_TOKEN` (user `oauth2`) |
+
+They are **mirrors**. A mirror that holds a different commit is not a mirror — it is a
+fork that happens to be reachable. The invariant is therefore:
+
+> after any sync, `origin/master` and `gitlab/master` must point at the **same SHA**,
+> and that SHA must be the local `master`.
+
+## What went wrong (VERIFIED 2026-11-17)
+
+Each sync script ends its push mode like this:
+
+```
+… push branch to ITS OWN remote …          # github_sync.sh -> origin
+append audit line to audit.jsonl
+commit_all "audit github_sync"              # NEW commit, local only
+push again to ITS OWN remote                # origin gets it, gitlab does not
+```
+
+`gitlab_sync.sh` does the same for `gitlab`. Two scripts, each owning one remote, each
+creating a commit as its last act. The script that ran **last** therefore left the other
+mirror one commit behind — every single time. The older drift (a commit made by the
+AI memory layer between the two pushes) made it worse: that commit reached GitLab but
+never GitHub, so the gap was 2.
+
+**Measured**: after a full `memory_sync.sh` run that reported `rc=0`, "gh: pushed",
+"gl: up to date" and "== memory_sync done (rc=0) ==",
+
+```
+git -C /root/dev-lab-memory rev-list --count origin/master..master   ->  2
+git -C /root/dev-lab-memory rev-list --count gitlab/master..master   ->  0
+```
+
+Nothing in the output mentioned it. Each script only ever verified **its own** remote —
+the false-green family this lab keeps hitting: the work was done, the report was clean,
+and the guarantee ("both mirrors carry the memory") was quietly broken.
+
+## The fix
+
+### 1. `--push-only` mode (new in both sync scripts)
+
+`/root/github_sync.sh --push-only` and `/root/gitlab_sync.sh --push-only`:
+
+* push the **already-committed** `master` to that script's own remote;
+* **no commit**, **no audit line** — writing one would recreate the drift it repairs;
+* the secret scan and the evidence gate still run, so nothing reaches a mirror unscanned;
+* after the push it compares `git ls-remote <remote> refs/heads/master` with the local
+  HEAD and prints `push-only: <remote> at <sha> (parity OK)`, or
+  `PARITY NOT REACHED` and exits 1.
+
+### 2. Reconcile phase (added to every path that syncs)
+
+| caller | what was added |
+|---|---|
+| `/root/memory_sync.sh` | `-- reconcile --` block after the two pushes: `github_sync.sh --push-only` then `gitlab_sync.sh --push-only`, retried up to 3× **in the parent shell**; failure sets `rc=1`, so the run is reported degraded instead of ok |
+| `/root/map_storage_loop.sh` | the same two `--push-only` calls after the two `--push` calls, so the 30-min loop can never leave the mirrors apart |
+| `/root/savepoint.sh` | the same two calls after the tag pushes — a savepoint is exactly where parity matters most |
+| `/root/ai_memory_layer_v2.py` | after its hourly auto-commit, `_push_mirrors()` calls both `--push-only` modes (best effort, failures logged to `audit.jsonl`, never fatal to the cycle). Its commit used to stay local until the next mapper cycle pushed it |
+
+The audit line written by `memory_sync.sh` now carries the evidence:
+
+```json
+{"ts":"…","agent":"opencode","action":"memory_sync","result":"ok","head":"f3f5fbf","parity":"both-mirrors-identical"}
+```
+
+`result` is `degraded` and `parity` is `mirror-drift` whenever the reconcile could not
+bring the two mirrors to the same commit.
+
+## Verifying parity yourself
+
+```bash
+cd /root/dev-lab-memory
+git rev-list --count origin/master..master    # must print 0
+git rev-list --count gitlab/master..master    # must print 0
+git rev-parse origin/master gitlab/master HEAD   # all three SHAs identical
+```
+
+A non-zero count means one mirror is behind. Repair it without committing anything:
+
+```bash
+/root/github_sync.sh --push-only    # pushes local HEAD to GitHub
+/root/gitlab_sync.sh --push-only    # pushes local HEAD to GitLab
+```
+
+Note: an **empty** result here is INCONCLUSIVE, not "zero". The commands above print a
+count; if a command is killed by signal 36 it prints nothing and exits non-zero — check
+the exit code before believing a `0`.
+
+## Traps
+
+* **Do not "fix" parity with a raw `git push`.** The repo's rule (MEMORY-CORE F-016) is
+  that pushes go through the sync scripts, because the scripts carry the secret scan and
+  the evidence gate. `--push-only` is the sanctioned way to push without committing.
+* **Do not let the reconcile write an audit line.** An audit line is a *commit*, and a
+  commit on the other mirror is exactly how the drift starts again.
+* **`git push` does not always update the remote-tracking ref in a way the map trusts.**
+  The authoritative check is `git ls-remote <remote> refs/heads/master` (what
+  `--push-only` prints), not the local tracking ref.
+* The mapper loop and the AI memory layer both write to the repo. If you see a
+  non-zero count right after a sync, check whether a commit landed in between — the
+  hourly AI-memory commit used to do exactly that.
+
+## Files touched (2026-11-17)
+
+* `/root/github_sync.sh`, `/root/gitlab_sync.sh` — new `--push-only` mode
+* `/root/memory_sync.sh` — reconcile phase + parity fields in the audit line
+* `/root/map_storage_loop.sh`, `/root/savepoint.sh` — reconcile calls
+* `/root/ai_memory_layer_v2.py` — `_push_mirrors()` after the hourly commit
+* Backups: `*.bak-20261117-mirrorparity` beside each script
