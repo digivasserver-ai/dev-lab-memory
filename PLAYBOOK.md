@@ -20,6 +20,15 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 
 ## 1. Implementations
 
+### Nested sales desk cutover + WhatsApp LID→JID fix (2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| Customer-facing rep moved off the lab server into an isolated nested OpenCode on `:49375`; `XDG_CONFIG_HOME` redirect (not `OPENCODE_CONFIG`) drops all lab instructions while data/cache paths keep 721 models | `:49375 /api/config` → 2 docs, 0 lab-leaking docs, session cwd `/root/sales-home/desk`; model restated only 6 sales docs in context, agent `sales-desk` | VERIFIED 2026-11-17 |
+| Wrong-JID root cause of "no responce": inbound `<LID>@lid` replied to as `<LID>@s.whatsapp.net` (bridge logged `is_from_me:true`, customer got nothing) | bridge rows 2830–2839: inbound `34283234304034@lid`, all outbound `34283234304034@s.whatsapp.net`; real MSISDN `27692979929` via `whatsmeow_lid_map` | VERIFIED 2026-11-17 |
+| Feed resolves LID→MSISDN and injects an exact `REPLY-TO-JID`; model honours it verbatim, no sends during probe | `resolve_reply_jid()` → `27692979929@s.whatsapp.net`; throwaway-session answer same JID; bridge max rowid unchanged at 2839 | VERIFIED 2026-11-17 |
+| Live cutover: 21-service watchdog (nested desk added, feed repointed), one feed / one desk / one daemon | `loop_watchdog.sh --status` → `21/21 up, supervision gap: none`; heartbeat OK, pid 7119; feed pid 6797 on nested cmd | VERIFIED 2026-11-17 |
+| Real-customer receipt on next inbound | no new inbound after cutover (max rowid 2839) — next `is_from_me:true` row must show correct `chat_jid` + customer acknowledgement | PENDING next inbound |
+
 ### Mirror durability (2026-10-06)
 | what | evidence | status |
 |---|---|---|

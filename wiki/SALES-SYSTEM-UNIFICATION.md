@@ -115,3 +115,30 @@ debited on success; detect via `kazang session` balance before/after.
 - Balance must cover the amount (currently R0.01 — insufficient for any real redemption)
 - Owner go required for every `kazang buy` spend (no money moved without explicit owner approval)
 - Test probes use placeholder numbers only; no real client charged
+
+## Nested sales desk cutover + LID→JID delivery fix (VERIFIED 2026-11-17)
+
+### Why
+The main OpenCode server (`:49374`) injects the lab's `MEMORY-CORE.md` / `MASTER_MAP.md` /
+`STORAGE_MAP.md` and all-allow permissions into every session — a customer-facing rep must
+not see lab internals. Separately, replies were going to a **wrong JID**: inbound is
+`<LID>@lid` but the bridge wrote `<LID>@s.whatsapp.net`, so `is_from_me:true` was logged
+while the customer received nothing (repeated "no responce" complaints).
+
+### What is live
+- **Nested server** `:49375` via `/root/sales-desk-serve.sh`. Isolation = `XDG_CONFIG_HOME=/root/sales-home/.config` while data/cache/state stay on `/root`, preserving the credential DB + 721 models. Only 2 config docs load, **0 lab instruction docs**; `cwd=/root/sales-home/desk` so `/root/AGENTS.md` cannot leak. Agent `sales-desk`, model `opencode/nemotron-3.5-lightning-free`. `OPENCODE_CONFIG` alone FAILED (4 docs, lab instructions concatenate) — do not use it.
+- **Feed** `/root/whatsapp_feed.py` now takes `--server`/`--mode rep`; live cmd: `/root/bin/python3 /root/whatsapp_feed.py --server http://127.0.0.1:49375 --session ses_e14599f49ffeBjpTdeFcPP0ppr --mode rep`. It resolves LID→MSISDN from `whatsmeow_lid_map` and injects an exact `REPLY-TO-JID` line (`34283234304034@lid` → `27692979929@s.whatsapp.net`); unresolved LIDs fall back to the exact inbound JID.
+- **Watchdog** now supervises 21 services (added "nested sales desk", repointed "whatsapp feed"); backup `loop_watchdog.sh.bak-20261117-nestdesk`.
+
+### Evidence (VERIFIED 2026-11-17)
+- `:49375 /api/config` → 2 docs, 0 lab-leaking docs; session location `/root/sales-home/desk`.
+- Model restated: sells airtime/data/vouchers/bill payment; never says Kazang/Lesaka/Ozow/Spot; only 6 sales docs in context; money/betting/disputes owner-gated.
+- Resolver → `27692979929@s.whatsapp.net`; throwaway-session probe (no tools, no sends) made the model return that exact JID, citing `REPLY-TO-JID`; bridge max rowid stayed 2839.
+- Cutover: old watchdog chain + old feed stopped; new feed = 1 process; new watchdog pid 7119, `21/21 up, supervision gap: none`, heartbeat OK, one feed / one nested server / one daemon.
+
+### Not yet verified
+- **Real customer receipt on the next inbound** — no new inbound after cutover (bridge max rowid 2839). Later check: the next `is_from_me:true` row must carry `chat_jid=27692979929@s.whatsapp.net` and the customer must acknowledge. Until then the fix is VERIFIED at feed/model layer only.
+- Confirm whether `27692979929` ("Jean-Pierre", chat "Digivas Development") is the intended real client or an explicit self-test recipient.
+
+### Rollback
+Old path kept: main server `:49374`, session `ses_e157920e5ffez18XptiQmXZE6Q`. Restore the two SVC_TABLE lines from the backup and restart the daemon.
