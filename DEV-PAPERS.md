@@ -11,6 +11,7 @@ Read in this order:
 8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
 8a. wiki/HF-INFERENCE.md (@hf-mcp-server) — HuggingFace in this lab: `hf-mcp-server` MCP **VERIFIED WORKING 2026-10-10** (4 tools, session-id reuse required), Inference Providers **BLOCKED (402 no credits)** so the function-calling guide is RECORDED not runnable, and why the same entry read `anonymous` in an already-running opencode session. Probe: `/root/hf_probe.sh`
 9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
+9a. wiki/CONTRIBUTED-WORK.md — ledger of work contributed to third-party projects and recognition given (owner-reported external actions tagged RECORDED, build artifacts VERIFIED with SHA-256). First entry: aShellYou build + owner-reported 5-star rating
 10. PLAYBOOK.md — saved outcomes: implementations, limitations, opportunities/gaps, open defects
 10a. ANDROID-SKILLS.md (@android-skills, /root/devspace/.opencode/) — the 25 Google android/skills installed in this lab, who manages them (`android skills update --all`), and the two-root shadowing caveat
 11. GO-TO-MARKET-MCP-AUDIT.md — revenue plan (PAUSED 2026-10-04, resumable)
