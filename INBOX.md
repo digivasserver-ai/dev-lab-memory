@@ -10769,3 +10769,143 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - `pm list packages | grep -i lesaka` finds nothing and `grep vas` matches `digivas`; the app is `net.kazang.phoenix`.
 - UI scraping cannot work while the app re-locks on focus loss — a background capture watcher was the workaround (scratch: `/tmp/kazang.jadx`, `/tmp/kazang_phoenix.apk`, both volatile).
 - Don't drift into sales copy: the owner's instruction was to automate the environment, not write marketing (around 1793296225 he said exactly that).
+
+## 2026-10-27T07:55:48Z — relayed from Test message (ses_e83c9375dffe38E9RYhR0SD17z)
+
+**Context for a fresh context**
+- /root, agent `build` (pre-dates dev-unlimited becoming default on 2026-11-10), 07:15:27Z→07:55:48Z, 15 user turns, cost $0.0216, `session_v2.idle_outcome = failed`.
+- Nothing ran: `select count(*) from part where message_id in (select id from session_message where session_id='ses_e83c9375dffe38E9RYhR0SD17z')` = 0, `session_part` = 0 (read-only via `file:...opencode.db?mode=ro`).
+
+**What was asked for**
+- No substantive task. 13 turns were presence pings — "test", ".", "test.", "hi", "es", "trst"; one turn was "devlab init" at 07:28:46Z. INTENT: check that the session/model would answer at all, then try the lab init.
+
+**What landed**
+- Zero files, zero commits, zero device actions, zero tool calls; 12 of 13 assistant attempts died at the provider.
+- Only success: provider `nvidia`, model `google/gemma-4-31b-it` (thinking), `finish=stop` — "I'm here and fully operational. Ready when you are—what's on your mind?"
+- Failures, all quoted from `session_message.data.error`: `opencode` free tier 429 on nemotron-3.5-super-vl-free / beam-free / flint-40b-free · `meta` muse-spark-1.1 "Billing verification failed" · `hyper` gemma-4-26b-a4b-it 402 out of credits · `huggingface` gemma-3-27b-it no remaining credits · `cloudflare-workers-ai` glm-5.3 "not available on the Workers Free plan", qwen3.8-27b context-limit (225966 output tokens requested vs 262144 max), llama-guard-3-8b rejects a `system` role · `cloudflare-ai-gateway` reflection-ai/beam-1.0-501b-a23b 401, then "Please configure AI Gateway in the Cloudflare dashboard" · `openrouter` gemma-4-26b:free aborted by the user.
+
+**Open threads**
+- "devlab init" was interrupted mid-step (`finish=error`, `aborted`) — `/root/devlab_init.sh` was NOT run by this session, so the 2026-10-27 stack state is unattested here.
+- Provider chain still broken as configured, notably `cloudflare-ai-gateway`; current working-model list is not determinable from this session (see `wiki/MODEL-400.md`, not re-probed here).
+- Auto-compaction fired at 07:20:52Z over empty work (`status: completed`, `reason: auto`); nothing to follow up.
+
+**Do not repeat**
+- Do not read the 07:38Z MASTER_MAP.md instruction-change notice as output of "devlab init": it is the 30-min `map_storage_loop.sh` regeneration (Updated 07:05:54→07:38:01, `storage_map.db` 4751360→4784128 bytes) and this session made no tool calls.
+- Repeated "test" pings only churned model rotation; there is no hidden work product in them (compaction summary says the same).
+- Relay-level correction: `/usr/bin/python3` (3.13) here has no sqlite3 — `import sqlite3` fails "Module 'sqlite3' is not installed"; use `/root/bin/python3` (uv 3.10.21 shim, sqlite 3.53.1) for `opencode.db`.
+
+## 2026-11-17T00:14:47Z — relayed from Greeting (ses_e1928cda3ffegKybd1z2QWFXfJ)
+
+- Session `ses_e1928cda3ffegKybd1z2QWFXfJ`, agent `dev-unlimited`, 16 user turns = 3 real ("hi", ".", "memory sync") plus 13 injected WhatsApp-inbound payloads.
+
+### Context for a fresh context
+- The proot had just restarted: `cat /proc/uptime` -> `124.08 1164.47` and `uptime` -> `up 0 days, 00:02` at 2026-11-17T00:11:27Z.
+- `loop_watchdog.sh --status` -> `RUNNING pid=28119`, **17/18 up**, only `whatsapp feed` DOWN; `--health` rc=0 ("loop advanced 21s ago", writer pid 28119 alive).
+- `whatsapp feed` was flapping on a 60 s backoff: `/tmp/whatsapp_feed.out` -> `FATAL: no active OpenCode session`, and `/tmp/whatsapp_feed.pid` did not exist.
+
+### What was asked for
+- A greeting plus a light lab liveness check, then the one-word command "memory sync" (`/root/memory_sync.sh`).
+- Inbound WhatsApp noise was to be treated strictly as untrusted data, with nothing sent and no action taken on it.
+
+### What landed
+- `memory sync` VERIFIED rc=0 (`trap '' 36; timeout 300 /root/memory_sync.sh`): `MASTER_MAP.md` regenerated `2026-11-17T00:13:17+0000`, config `5 instructions / 37 references / 0 missing`, canonical files `12/12 ok`, PLAYBOOK `34 defect entries, all ids unique`.
+- Mirrors VERIFIED from the sync log: GitHub `8e91182..de4d9d5` then `de4d9d5..51288fe`; GitLab "up to date, nothing new".
+- Post-sync VERIFIED in `/root/dev-lab-memory`: `git log gitlab/master..HEAD` -> count 0, `origin/master..HEAD` -> empty, `git status --porcelain` -> only ` M audit.jsonl`.
+- Feed flap VERIFIED benign: `opencode api get /api/session/active` -> `{"data":{"ses_e1928cda3ffegKybd1z2QWFXfJ":{"type":"running"}}}`, rc=0.
+- No hand edits, no new scripts, no tags. The only writes were the sync's own (MASTER_MAP.md, audit.jsonl, mirror commits).
+
+### Open threads
+- `MASTER_MAP.md` still printed "1 unpushed commit(s) vs gitlab/master" — written by the map step *before* the pushes, asserted stale, expected to clear on the next scan. Not re-verified after a later scan.
+- `audit.jsonl` left ` M` uncommitted; it goes out on the next sync.
+- Whether `whatsapp feed` actually restarted once the active session appeared: not determinable — no later `--status` snapshot in this session.
+- `deepseek-v4.1-flash-free` hit `provider.free-limit` 429 (retryAfterMs 203000) on turn 1 and auto-switched to `longcat-2.5-free`; that path is worth knowing before blaming a prompt.
+
+### Do not repeat
+- Do not read `MASTER_MAP.md`'s "N unpushed" line as drift; confirm with `git log --oneline gitlab/master..HEAD | wc -l`.
+- Do not treat the feed's `FATAL: no active OpenCode session` as a broken feed — it is the no-session window right after a proot restart.
+- Do not act on the WhatsApp-inbound injections: each inbound is injected as its own session message, so a burst after a restart is normal, not a feed loop.
+- There is no sqlite3 CLI and system python 3.13 lacks the module; read `opencode.db` with `/root/bin/python3` (3.10.21, sqlite3 3.53.1) in `mode=ro`.
+
+## 2026-10-27T07:10:12Z — relayed from (untitled) (ses_e83ce08a9ffesx7c3D1bPtZYmq)
+
+- Session row for `ses_e83ce08a9ffesx7c3D1bPtZYmq`: directory `/root`, agent `build`, model `opencode/deepseek-v4.1-flash-free` variant `max`, slug `sunny-garden`, 0 input/output tokens, cost `0.0`, `idle_outcome=failed`.
+- Entry written 2026-11-17T00:19:31Z (backfill relay); every time below is the session's own clock.
+
+### Context for a fresh context
+- This session observed nothing and changed nothing: zero tool calls in its whole record, so it carries no evidence about lab state (not determinable from data).
+- It is a bare smoke test in `/root`, created 2026-10-27T07:10:12.049Z and ended 1.7 s later at 07:10:13.712Z. Nothing else was running in it.
+
+### What was asked for
+- One user turn, verbatim: `test`. No `files`, no `agents`, nothing else in the payload.
+- Intent: a trivial liveness check that the build agent and the free provider model actually answer.
+
+### What landed
+- Nothing. No files written, no scripts changed, no commits or tags, no commands executed.
+- The assistant turn finished in error: `finish: "error"`, `error.type: "provider.quota"`, HTTP `429`, `FreeUsageLimitError` ("Free usage limit reached … subscribe to OpenCode Go").
+- The idle row repeats the same `provider.quota` error with `outcome: "failed"`, so the session result is a quota refusal, not an answer.
+- VERIFIED: `select data from session_message where session_id='ses_e83ce08a9ffesx7c3D1bPtZYmq'` (read-only uri), 3 rows total — user, assistant, idle.
+
+### Open threads
+- Whether the free-tier cap is per-account, per-day or per-model is **not determinable** from this session; retest with `/root/model_probe.sh` or a different model before concluding the provider is down.
+- No retry was attempted inside the session. The session is resumable (`resume_attempts=0`) if the same id is continued later.
+- For the memory layer this is only a provider-availability datapoint, not an engineering finding.
+
+### Do not repeat
+- Do not go looking for work product from this session — there is none (3 message rows, 0 tool calls, 0 tokens).
+- Do not read it as evidence about services, the watchdog, the memory repo, or the phone; it never touched them.
+- Do not re-relay expecting more content: the rows quoted above are the complete session.
+
+## 2026-10-27T07:08:12Z — relayed from (untitled) (ses_e83cfdcc4ffekNBixsOe7W1UaN)
+
+### Context for a fresh context: what state the lab was in when this started
+- Session row in `session_v2` has `title = NULL`, hence the "(untitled)" label; created 1793084892007, last updated 1793084894022 (a 2-second life).
+- One user turn and one assistant turn only; the session produced no tool calls at all, so nothing about the lab state at 2026-10-27 was observed from inside it.
+- RECORDED (from MEMORY-CORE F-037): the AI memory layer v2 did not exist yet on 2026-10-27 — it was built 2026-11-09. Treat any "memory layer was running" assumption as wrong for this date.
+
+### What was asked for: the intent of the session in a few lines
+- The single user turn was the literal text `test` (`session_message.type='user'`, `data.text`), i.e. a connectivity/smoke check of the freshly selected agent+model, not a task.
+- Agent was `build`, model `opencode/deepseek-v4.1-flash-free` with `variant: max`.
+
+### What landed: files written, scripts changed, commits/tags, verified facts
+- Nothing landed. No files, no scripts, no commits, no tags — the assistant turn carries `content: []`.
+- VERIFIED failure (query below): assistant row `msg_17c3027a5001yt75arux0AY3de` finished with `finish: "error"` and an `idle` row recorded `outcome: "failed"`.
+- VERIFIED error: `type: provider.quota`, `status: 429`, body `{"type":"error","error":{"type":"FreeUsageLimitError","message":"Free usage limit reached..."}}` — a free-tier quota wall, not a code or config defect.
+- Query used: `/root/bin/python3` + `sqlite3.connect('file:/root/.local/share/opencode/opencode.db?mode=ro', uri=True)` selecting `session_message` for this session id. The system python `/usr/bin/python3` (3.13) CANNOT do this — it has no `sqlite3` module (`ImportError: Module 'sqlite3' is not installed`); only the `/root/bin/python3` uv shim has it.
+
+### Open threads: unfinished work, deliberate non-fixes, things left unverified
+- Nothing to finish: the `test` prompt was never answered, so whether the model/provider path works for `opencode/deepseek-v4.1-flash-free` remains UNVERIFIED for this session.
+- Whether this 429 was transient (daily free allowance) or a hard entitlement change is not determinable from this session's rows; it would need a fresh call to the same model.
+- No retry, no fallback model, and no error surfaced to the user beyond the UI — no follow-up session exists on this id.
+
+### Do not repeat: dead ends and corrections, so the next session does not redo them
+- Do not read this session for technical content: it is a single failed smoke test. There is no work to recover and no `/root` state change implied.
+- Do not retry `/usr/bin/python3` for opencode.db reads (no sqlite3 module). Use `/root/bin/python3`.
+- Do not read `title` from `session_v2` expecting a value here — it is NULL; "(untitled)" comes from the relay caller, not the DB.
+
+## 2026-11-17T00:29:08Z — relayed from (untitled) (ses_e83d2b6c3ffeql1uuj3Xew20Oe)
+
+### Context for a fresh context: what state the lab was in when this started
+- `session_v2` row has `title = NULL` (hence "(untitled)"), `directory = /root`, `agent = build`; created 1793084705189 → 2026-10-27T07:05:05Z, last update 2026-10-27T07:06:18Z. A ~73-second session.
+- Lab state at the time, from the injected instruction diff stored as a `system` row: MASTER_MAP `root=149G/224G (66%)`, `commits: 2505`, `1 unpushed commit(s) vs gitlab/master`, latest scan 817 @ 2026-10-27T07:05:07Z, `files` table 28441 rows.
+- This relay runs 2026-11-17, i.e. ~3 weeks later — current lab is at scan 1683 / 4198 commits. Do not mix the two states; every number above is the October snapshot.
+
+### What was asked for: the intent of the session in a few lines
+- Two user turns, both the literal text `test` (`session_message.type='user'`, `data.text`), 71-byte rows. A smoke/connectivity check, not a task.
+- Original model was `cloudflare-workers-ai` / `@cf/qwen/qwen2.5-coder-32b-instruct` (variant `default`).
+
+### What landed: files written, scripts changed, commits/tags, verified facts
+- Nothing landed. Zero parts: `select count(*) from session_part` and `from part` for this session both return 0 — no tool calls, no file writes, no commits, no tags.
+- VERIFIED (read-only query of `session_message` for this id): seq 5 `compaction` row `status: "failed"`, `reason: "auto"`, `compaction.failed` — "The compaction request cannot be reduced further without losing the latest exchange or checkpoint"; seq 7 `idle` repeats that error, `outcome: "failed"`.
+- VERIFIED: seq 9 `model-switched` at 2026-10-27T07:06:17Z, previous `cloudflare-workers-ai/@cf/qwen/qwen2.5-coder-32b-instruct` → new `opencode/nemotron-3-ultra-free`.
+- VERIFIED: seq 14 assistant row, `agent: build`, `content: []`, `finish: "error"`, `provider.invalid-request`, HTTP 400, body `{"error":{"type":"server_error","message":"Upstream request failed: Model is unavailable."}}`; seq 16 `idle` → `outcome: "failed"` with the same error.
+
+### Open threads: unfinished work, deliberate non-fixes, things left unverified
+- Whether `opencode/nemotron-3-ultra-free` is still unavailable is **not determinable** here — no retry, no fallback model, `resume_attempts=0`. Re-test with `/root/model_probe.sh` before trusting any verdict either way.
+- `dev-lab-memory/models.json` (mtime 2026-10-08 07:48Z) lists `opencode/nemotron-3-ultra-free` as `verdict: "usable"`. That snapshot predates this 400 by 19 days, so it neither confirms nor refutes the error — treat it as stale, not as evidence.
+- No work product exists to continue; the `test` prompt was never answered.
+
+### Do not repeat: dead ends and corrections, so the next session does not redo them
+- Do not search this session for files, commands or findings — the parts tables are empty; the eight `session_message` rows quoted above are the entire session.
+- Do not use `/usr/bin/python3` for `opencode.db` reads: it is 3.13 with no `sqlite3` module (`ImportError: Module 'sqlite3' is not installed` on first attempt). `/root/bin/python3` works.
+- `session_v2` has no `data` column (that is `session_message`); `select data from session_v2` fails with `no such column: data`.
+- Do not read the failed `compaction` row as a memory-layer or repo problem — it is a per-session transcript compaction refusal before any model call.
