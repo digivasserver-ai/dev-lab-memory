@@ -157,6 +157,13 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | Activation + safety contract in MEMORY-CORE F-019 and DEV-PAPERS §9c | config parse + file reads | VERIFIED 2026-11-17 |
 | Honest limits: catalog snapshot not saved (243 products/19 cats RECORDED from session only), payment confirmation device-UI only, creds in session.json outside repo, websearch 402 (use webfetch for kazang.freshdesk.com) | INBOX.md 9257-9, 9301, 9410, 10616, 10753-4 | RECORDED 2026-11-17 |
 
+### 3rdparty-sales is the home of the WhatsApp-vending work (2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| The owner has had this architecture since **July 2026**: private repo `digivasserver-ai/3rdparty-sales` ("WhatsApp-powered South African utility vending engine") — Flask + Green API + flow router (airtime/electricity/dstv/gaming/bus) + `core/adb.py` driving a vending app on the device + SQLite ledger. Today's SpazaOne RE + sales-rep mode are the **evolution of that attempt**, not a new project | `gh repo view` + `gh api contents` VERIFIED; README architecture diagram quoted in `3rdparty-sales/docs/COLLAB-BRIEF.md` | RECORDED 2026-11-17 |
+| Collab brief pushed to `3rdparty-sales/docs/COLLAB-BRIEF.md` (private), commit `b2302eb`; the empty `spazaone-collab-brief` repo I created was deleted to avoid fragmentation. Do NOT create a new repo for this line of work | remote contents API + repo delete VERIFIED | VERIFIED 2026-11-17 |
+| Other related attempts in the account (context, don't touch): `Devpathv3` (placeholder "Digivas v3"), `OphirPay` (Stellar payments), `proxy-v2` (full Android device control), `durable-sh` (signal-36 shell primitives) | `gh repo list` VERIFIED | RECORDED 2026-11-17 |
+
 ### Integrated Mobile IDE Concept (2026-10-06)
 | what | evidence | status |
 |---|---|---|
