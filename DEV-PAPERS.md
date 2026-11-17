@@ -2,6 +2,7 @@
 
 Read in this order:
 0. wiki/BUILD-AND-ROLE-BRIEF.md — START HERE for a fresh/restarted model: consolidated role (dev-unlimited + sales-rep) and every build/implementation from 2026-11-17 with links to detail docs
+0d. wiki/CUSTOMER-LANGUAGE-AND-ISSUES.md — how humans ACTUALLY refer to these products day-to-day ("load airtime", "lights out", "betway R30", "No Issuer", "not settling") and the real error vocabulary from the company's own troubleshooting guides, with first-line vs escalation framing. Teaches the rep to decode plain speech to product + respond calmly. Internal only
 0c. wiki/KAZANG-PRODUCT-CATALOG.md — authoritative product & PROVIDER catalogue from the company's own public vendor guides (all 9 how-to pages): airtime/data, vouchers, gaming/betting, bill payment, money transfer/cash, merchant/supplier, bus/travel, devices. Includes orientation lessons and the live-session-expired operational note. Internal only — rule 13: generic product names to customers
 0b. wiki/SALES-ORIENTATION-SOURCES.md — SERIOUS: genuine vendor-orientation material from Kazang's own support portal (KYC/FICA, VAS taxonomy, call-centre processes, betting rules) + hard finding that the live Kazang backend has 0 products/R0.01 balance so the rep cannot fulfil what it promises. Owner-flagged important 2026-11-17
 0a. wiki/TWO-MODEL-LINK.md — the two OpenCode models (lab/dev ses_e171d2f... vs owner TUI ses_e157920e...): the in-house relay connection, full state, build status, authority boundaries, and copy-paste re-establish commands. Saved at owner's request 2026-11-17
