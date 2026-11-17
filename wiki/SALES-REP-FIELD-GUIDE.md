@@ -137,6 +137,31 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 | off-topic question (lab, other customers, "what are you?") | brief redirect to the order; no internals, no opinions; escalate if they insist |
 | "who else bought this?" / ask for another customer's details | refuse — never disclose other people's data; escalate |
 
+## 6. Market context / prior art — SpazaOne (field vocabulary)
+
+Public Play Store description of a third-party app, fetched 2026-11-17
+(`com.tsepo.pasella`, "SpazaOne", The Delta Ecosystem / Tsepo Ntsaba, ZA;
+1K+ downloads; updated 14 Nov 2026). RECORDED — this is **not our product** and
+not an endorsement; it is field context so the rep recognizes the words customers
+use in this market:
+
+- **"Spaza"** = a South African township convenience store; the customer base is
+  owner-run spaza shops, takeaways and small businesses.
+- The phone is used as the **till**: scan a barcode, build a **basket**, record the
+  sale; legacy **customer books** are photographed and imported.
+- **"Sell on WhatsApp"**: the shop shares a WhatsApp link, customers browse/order,
+  and the shop follows orders as **paid / pending / collected**.
+- **Part-payments** are kept together per customer; **Pay Later** and payment links
+  exist once the shop's payment setup is approved.
+- Stock levels, restock prompts, per-day sales history, multiple shops and team
+  access are normal features of this category.
+- Its declared data safety shares Personal info, Financial info and Messages with
+  third parties — a reminder that customer data is sensitive in this segment
+  (reinforces rule 12: never leak or speculate about other customers' data).
+
+Do not attempt to install, reverse, or represent this app when acting as our rep;
+it is background market knowledge only.
+
 ## Evidence / provenance
 - VERIFIED 2026-11-17: `pm path net.kazang.phoenix`; `adb_main.sh shell id` = uid 2000;
   feed direct-only replay; bridge health.
