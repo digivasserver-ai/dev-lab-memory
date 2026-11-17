@@ -131,7 +131,12 @@ rowid unless `after_rowid` is given, so it never replays history.
   2776 from=34283234304034` (two 1:1 "Hi" messages at 16:54/16:58Z) into that
   session; the lab session saw neither. This is expected from the pinning rule
   above, not a bug — retarget with `--session <this session>` + restart if you
-  want DMs in a specific tab. Owner said **leave** it as-is (no change made).
+  want DMs in a specific tab. Owner first said **leave**, then asked to
+  "initiate retrieving here": feed restarted with
+  `--session ses_e171d2f9bffec4oZWU66tQLp5J` at 17:05:16Z (pid 23323), and the
+  watchdog SVC_TABLE feed launch command was patched to include the same
+  `--session` so a future restart keeps the pin (backup
+  `loop_watchdog.sh.bak-20261117-feedpin`). VERIFIED 2026-11-17.
 - A row that fails injection 5 times is skipped (logged as `giving up`) so one
   poison row cannot stall the feed forever.
 - Bridge outages are retried every 2 s and logged sparsely (`bridge unavailable
