@@ -56,9 +56,30 @@ and the guarantee ("both mirrors carry the memory") was quietly broken.
 * push the **already-committed** `master` to that script's own remote;
 * **no commit**, **no audit line** — writing one would recreate the drift it repairs;
 * the secret scan and the evidence gate still run, so nothing reaches a mirror unscanned;
+* both gates are scoped to **HEAD**, not the working tree (see "The gate scope" below);
 * after the push it compares `git ls-remote <remote> refs/heads/master` with the local
   HEAD and prints `push-only: <remote> at <sha> (parity OK)`, or
   `PARITY NOT REACHED` and exits 1.
+
+### The gate scope (`--committed`)
+
+The first version of `--push-only` ran the gates against the **working tree** and was
+wrong: the mapper writes its session files atomically (`mkstemp` → write → rename), so a
+transient `sessions/terminal_*.md.tmp.<pid>` exists in the tree for a moment — and the
+working-tree scan blocked the push of content that had already been committed and
+scanned. VERIFIED 2026-11-17: `gitlab_sync.sh --push-only` aborted with
+`push-only blocked (evidence)` while **both mirrors were already at the same commit**.
+
+The rule: *a push carries the committed tree, so that is what must be checked.*
+
+* `/root/check_evidence.sh <repo> --committed` now materialises `HEAD` with `git archive`
+  (one spawn — exposure is process COUNT) into a temp dir and scans that. A leftover that
+  **is committed** is still caught.
+* `secret_scan` in both sync scripts takes an optional ref; `--push-only` passes `HEAD`
+  (`git grep <PAT> HEAD -- .`), the commit path keeps scanning the working tree.
+
+The commit path is unchanged: it still gates the working tree, because that is what is
+about to be committed.
 
 ### 2. Reconcile phase (added to every path that syncs)
 
