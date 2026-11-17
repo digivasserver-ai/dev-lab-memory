@@ -11060,3 +11060,27 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 **Do not repeat**
 - Do not retry the google-workspace MCP for mail: it wants OAuth. IMAP with the `GMAIL_APP_PASSWORD` from `/root/.profile` is the path that actually read the court email.
 - ffmpeg is Termux's 8.1.3 (`/data/data/com.termux/files/usr/bin/ffmpeg`), `libx264` + `drawtext` present, PIL absent. Four renders failed before one worked: a multi-line inline `-vf` breaks on quoting, `-filter_complex <file>` is rejected (wants `-/filter_complex`), and `fontcolor="#FF79C6"` inside a shell-quoted filter must drop the inner quotes. The exit-0 recipe was a single-line `-vf` with `textfile=` and bare `fontcolor=#FF79C6`.
+
+## 2026-11-17T23:43:28Z — relayed from (untitled) (ses_e141b360dffeCn62tndQxF81hy)
+
+### Context for a fresh context
+- Normal lab day on the aarch64 openSUSE Tumbleweed proot (SM-S721B, Android 16). At session start the storage mapper was mid-cycle; the next `master_map.sh` run will record last local scan and memory-repo commit state.
+- The session carried only the always-on instruction layer (MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST) — no project files were opened, no device was touched.
+
+### What was asked for
+- One user turn, verbatim: "Reply with exactly: PONG". No tools, no paths, no follow-up.
+- Intent: a literal-output / plumbing check of the session, not a lab task.
+
+### What landed
+- Assistant replied exactly `PONG` (`model.id: nemotron-3.5-lightning-free`, `providerID: opencode`, `finish: "stop"`).
+- Session held exactly 2 message rows (user + assistant), confirmed via `python3 sqlite3` in uri `mode=ro` against `/root/.local/share/opencode/opencode.db`, `select data from session_message where session_id='ses_e141b360dffeCn62tndQxF81hy' and type='user'`.
+- No file writes, no script changes, no commits or tags.
+
+### Open threads
+- None from this session; it opened no work and closed none.
+- Why it was created (harness smoke test vs. relay-pipeline check) is **not determinable** from the data.
+
+### Do not repeat
+- Do not mine this session for lab findings — there are none to find; the always-on memory layer tokens are not session content.
+- Do not treat "PONG" as evidence about model routing health in general; it is a single turn on one model (`nemotron-3.5-lightning-free`) and says nothing about the providers that fail in `wiki/MODEL-400.md`.
+- No dead ends to record: no command was attempted, so nothing was falsified.
