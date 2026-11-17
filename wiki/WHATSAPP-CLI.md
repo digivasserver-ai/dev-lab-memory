@@ -229,3 +229,15 @@ print(c.execute("select count(*) from chats").fetchone()[0],
       c.execute("select count(*) from messages").fetchone()[0])
 EOF
 ```
+
+## WhatsApp feed target drift 2026-11-17 (owner message "never landed")
+- Owner's WhatsApp messages (rowid 2799/2800, 19:03Z) reached the bridge but
+  were injected into the wrong TUI: the feed was pinned to the sales tab
+  `ses_e88d698...`, while the owner's actual TUI is
+  `ses_e157920e5ffez18XptiQmXZE6Q`. Separately, the SVC_TABLE line had drifted
+  to the lab tab `ses_e171d2f...` — runner and table disagreed. Fixed by
+  repointing both the running feed (pid 13784) and SVC_TABLE to
+  `ses_e157920e5ffez18XptiQmXZE6Q`, then restarting the watchdog (14647).
+  VERIFIED: 20/20 up, feed target confirmed. Lesson: verify the running feed's
+  `--session` AND the SVC_TABLE line agree after any retarget, and confirm with
+  a real inbound before declaring a relay healthy.
