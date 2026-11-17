@@ -10909,3 +10909,126 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - Do not use `/usr/bin/python3` for `opencode.db` reads: it is 3.13 with no `sqlite3` module (`ImportError: Module 'sqlite3' is not installed` on first attempt). `/root/bin/python3` works.
 - `session_v2` has no `data` column (that is `session_message`); `select data from session_v2` fails with `no such column: data`.
 - Do not read the failed `compaction` row as a memory-layer or repo problem — it is a per-session transcript compaction refusal before any model call.
+
+## 2026-10-26T13:19:49Z — relayed from Test message (ses_e87a1fc9affe0Z4pzaxf5b4RUT)
+
+**Context for a fresh context**
+- 88 user turns / 524 assistant rows, 2026-10-26T13:19Z → 2026-10-27T01:48Z; 10 model ids rotated, ending on `ministral-14b-2512`.
+- Lab was green at start: "devlab init" reported loop alive (pid 9279), relay 1177, watchdog up, scan_id 805, Mega 7391 entries, MASTER_MAP regenerated.
+- Device: root managers installed but **no active root** (no `su`); Shizuku v13.6.0 running as `shizuku_server`; the proot itself is uid 0.
+- No app named "relax" exists on the phone — the user meant **FluxLinux** (`com.ivarna.fluxlinux` v1.8.0, Termux:X11 based).
+
+**What was asked for**
+- From turn 2: make a "full working Linux" out of the Linux apps already on the device (FluxLinux/BackBox), then add a GUI.
+- Later: set up Chimera Linux, get XFCE on screen, get a Limbo x86 VM going; at 20:18 "save point … read PLAYBOOK/MEMORY and build a system that would best fit us".
+- Last third drifted to crypto: a Subscan API key, PubFi catalog, Binance market data, a txid lookup, a balance check.
+
+**What landed** (re-checked on disk 2026-11-17)
+- 4 launchable containers: `/home/flux/start-backbox.sh` (Ubuntu 24.04 via direct `chroot`), `/root/start-alpine.sh`, `/root/start-chimera.sh`, plus tumbleweed; all four dirs exist under `.../proot-distro/containers/`.
+- BackBox root cause: `proot` cannot nest inside this proot (hang/SIGKILL) → script rewritten to `chroot` + `LC_ALL=C`; rootfs `/home/flux/backbox-fs/` (11,322 files, Ubuntu 24.04.5).
+- GUI: Xvfb `:0` + XFCE4 + x11vnc `:5900` inside Chimera (479 XFCE pkgs, then 700 more incl. git/gnome). **Not running now** — `pgrep -af 'x11vnc|Xvfb'` returns nothing.
+- `/root/playbook_engine.py` (19,658 B) — the PLAYBOOK "NOT STARTED" automation item, now built; `python3 -m py_compile` rc=0; 20 playbooks in `/root/playbooks/` (10 written here); 8 `-rwxr-xr-x` wrappers in `/root/webhook-runner/automations/playbook-*.sh`; HTTP→engine→adb→notif exercised end-to-end in-session.
+- `/root/linux-setup.sh` (4,350 B, `bash -n` clean) — menu launcher, takes a numeric arg for non-interactive use.
+- Memory repo: `wiki/SYSTEM-ARCHITECTURE.md` written and tracked; tags `savepoint-20261026_152038` (e28e7d1), `_160914` (fca0510), `_184450`, `_185235`, `_201549`, `_214408` all present in `/root/dev-lab-memory`.
+- "memory sync" at 01:10 → 2501 commits, 0 unpushed.
+- Limbo (`com.limbo.emu.main`) installed; VM `alpine-x86` created by UI automation; ISO `/sdcard/limbo/isos/alpine-x86.iso`, 10 GB sparse disk, spec `/sdcard/limbo/vms/alpine-x86.json`. Never booted.
+
+**Open threads**
+- Limbo x86 VM never booted; UI automation abandoned as too fragile and offloaded to `/root/playbooks/limbo-x86-setup.yaml` for manual steps. Whether an x86 ISO boots usefully under ARM-emulating QEMU is unverified.
+- `apt-get` hangs inside the BackBox nested chroot (sources were HTTPS with no `apt-transport-https`); `wget` + `dpkg -i` work, Alpine/Chimera `apk` works. Never root-caused.
+- Shizuku `rish` never authorised: `app_process` is SELinux-blocked inside the proot and `com.termux` was never approved in the Shizuku app (empty output = waiting on the phone screen).
+- KDE script staged at `/home/flux/backbox-fs/root/de-ubuntu-kde.sh`, `deb-packages/` empty (exact .deb URLs 404'd).
+- In-session savepoint tarballs (`terminal-backup-20261026_203701.tar.gz`, 73 MB) are **absent** from `/sdcard/Download` now; why is not determinable from the session.
+- Subscan: 12+ host/path combos (`api.`/`pub.`/`openapi.`/`scan.subscan.io`, `subscan.network`, `pub.fi`) all returned frontend HTML or 404, so the key was never exercised. PubFi catalog read worked (1536 capabilities, no auth); Binance public API worked (3,736 pairs, top-10 24h volume); balance check refused. Not re-verified here.
+
+**Do not repeat**
+- Do not retry `proot`-inside-proot for BackBox, nor `apt-get` inside that chroot — `chroot` + `wget`/`dpkg` is the working path.
+- Do not expect `pm`, `app_process` or SELinux changes to work from inside the proot (exit 126 / EPERM).
+- Do not search for an app called "relax"; it is FluxLinux.
+- Do not hunt `api.subscan.io` again without the owner supplying the current docs URL.
+- The assistant claimed ~6 times it had "no tool for authenticated HTTP" while `execute`/`fetch` existed, and echoed the pasted key back into chat and a `curl` snippet. Only key-shaped text on disk is a truncated placeholder in `/root/playbooks/subscan-api-explore.yaml` (VERIFIED: no live key, grep). Next session: pasted keys go to `/root/.profile`, reference `${VAR}`, never echo.
+
+## 2026-11-17T00:35:40Z — relayed from Testing conversation (ses_e86206152ffeRPDAh08ZaglCg4)
+
+**Context for a fresh context**
+- Session opened 2026-10-26T20:21:01Z in `/root`, opencode 2.0.32, agent `build`, last activity 2026-10-27T01:02:18Z; session row `idle_outcome = failed`, cost 0.0.
+- Lab state at the start, per the instruction diff captured mid-session: `STORAGE_MAP` scan_id=813 @2026-10-26T20:37:03Z, `/` at 150G/225G (67%), `/sdcard/Download` 277 entries.
+
+**What was asked for**
+- Five user turns that read as model-availability probes, not lab work: `test`, `test`, `.`, `.`, and one 184-char prompt-template fragment beginning "Use PubFi Discovery to find the best crypto data API ... [describe the data you " — the stored text is truncated mid-sentence.
+
+**What landed**
+- Nothing. All five assistant rows have `content: []` — no prose, no tool calls, no file writes, no commits/tags.
+- Four failures are `provider.quota` HTTP 429 ("Free usage limit reached") and one is `provider.auth` HTTP 403 ("This API key can't call models", opencode-go/iceman-contributor-free). VERIFIED: `select type,data from session_message where session_id='ses_e86206152ffeRPDAh08ZaglCg4'` → 5 assistant rows, `finish=error`, content length 0.
+- Three `model-switched` rows record the retries: deepseek-v4.1-flash-free → nemotron-3.5-lightning-free → iceman-contributor-free → nemotron-3.5-super-vl-free.
+- Session totals: tokens_input 542, tokens_output 4, cost 0.0. `part`, `session_part` and `message` hold zero rows for this id, so no part-level tool activity exists.
+
+**Open threads**
+- The final user turn is an unfilled prompt template; the payload after "[describe the data you" is absent, so the intended query is not determinable and no crypto-data-API comparison was ever produced by a model.
+- Whether the quota/key problem persists today is not determinable from this session — re-check with `/root/model_probe.sh`.
+- Nothing in this session needs re-running for lab state: it touched no file, script, DB or repo.
+
+**Do not repeat**
+- Do not read this session as evidence that a PubFi / crypto-data-API comparison was done; it is an anti-result (asked for, zero output).
+- Do not conclude "model absent from catalog" from these rows: the errors are 429 quota and 403 key-permission — entitlement, matching the catalog≠entitlement rule in `wiki/MODEL-400.md`.
+- Model-hopping after each 429 bought nothing; all three alternates failed the same way, and the `opencode-go` key is rejected outright rather than rate-limited.
+
+## 2026-11-17T00:41:02Z — relayed from Quick test message (ses_e85e8133bffezseSu30dV914k7)
+
+**Context for a fresh context**
+- Session ran 2026-10-26T21:22:31Z → 22:10:09Z in `/root`, opencode 2.0.32, agent `build`, 3 user turns that are all the literal text `test`; `idle_outcome = succeeded`, cost 0.0178614, tokens 88,913 in / 394 out (VERIFIED: `select * from session_v2 where id='ses_e85e8133bffezseSu30dV914k7'`).
+- Lab at the time, from the `system` guidance-diff row (seq 24): mapper scan_id 814 → 815, `/sdcard/Download` 278 → 279 entries, `/` 151G/225G (67%), LATEST terminal file `terminal_815_20261026_214409.md`.
+
+**What was asked for**
+- Nothing substantive — three `test` turns. Intent was to confirm a model answers, not to change lab state.
+
+**What landed**
+- Turn 1 (21:22:31Z) produced no output: `provider.auth` HTTP 403 "Key limit exceeded (monthly limit)" on `openrouter` / `mistralai/mistral-small-3.1-24b-instruct`, `$0.00 of $0.00 used`, resets 2026-11-01T00:00:00Z (row `msg_17a17eeed001Ibt75EFuvjtax4`, `finish: error`).
+- Fix was a manual model switch (seq 9): `openrouter/mistralai/mistral-small-3.1-24b-instruct` → `mistral/ministral-14b-2512`.
+- Turns 2 and 3 succeeded with prose only: turn 2 asked what "test" meant; turn 3 summarised the instruction diff (scan_id 815, the extra `/sdcard/Download` backup tarball) and offered follow-ups.
+- Zero tool calls — `part`, `session_part` and `message` each hold 0 rows for this id. No files written, no scripts changed, no commits, no tags.
+- The tarball turn 3 described is now gone: `[ -e /sdcard/Download/terminal-backup-20261026_205554.tar.gz ]` → absent, and `ls /sdcard/Download/terminal-backup-*` returns 0 files. `terminal_815_20261026_214409.md` still exists in `/root/sessions/` (1202 bytes).
+
+**Open threads**
+- Why that openrouter key carried a $0 monthly limit is not determinable here; whether the provider works today is unverified — re-check with `/root/model_probe.sh` before assuming either state.
+- Nothing to continue: the turn-3 reply describes a diff, it is not work performed.
+
+**Do not repeat**
+- Do not treat this session as a lab change — all 11 `session_message` rows are conversation, failure and notice; no side effects exist.
+- Do not read the 403 as "model unavailable": it is key entitlement, the catalog≠entitlement rule in `wiki/MODEL-400.md`.
+- Do not put openrouter back on the relay path at a $0 key limit; a 47-minute gap (21:22 → 22:09) sat between the failure and the next turn because nothing retried or fell back automatically (`resume_attempts=0`).
+
+## 2026-10-26T15:47:56Z — relayed from (untitled) (ses_e871a619fffegYnP6vvQKKbE2L)
+
+**Context for a fresh context**
+- Session `neon-cactus`, dir `/root`, agent `build`, 2026-10-26T15:47:56Z -> 15:55:29Z (452 s): 11 user turns, 10 assistant rows, 1 failed auto-compaction. Source read read-only from `/root/.local/share/opencode/opencode.db` (`session_v2`, `session_message`).
+- No prior lab work in it: `session_part` 0 rows, `part` 0 rows, every assistant `content: []`, `session_v2` cost 0.0 and all token counters 0.
+- It opened on `cloudflare-workers-ai/@cf/aisingapore/gemma-sea-lion-v4-27b-it` before the first of 9 model switches.
+
+**What was asked for**
+- All 11 user turns are the literal string `.` (top-level `text` of every `type='user'` row); no files, no agents, no prose. Intent is not determinable from the data beyond "make some model answer" — the shape is a brute-force model hunt, one dot per swap.
+
+**What landed**
+- Nothing operational: 0 files written, 0 tool calls, 0 tokens, no commit or tag. Every assistant row ended `finish: error` or interrupted; the session closed on idle `outcome: failed`.
+- The only durable product is the failure table (VERIFIED, `session_message` rowids 37031-37073):
+  - `cloudflare-ai-gateway/meta/muse-spark-1.2` xhigh x2 -> 402 `Insufficient balance; add money to your gateway or use BYOK`
+  - `cloudflare-workers-ai/@cf/meta/llama-guard-3-8b` -> 400 `enum system not in user,assistant at '/messages/0/role'`
+  - `cloudflare-workers-ai/@cf/google/gemma-4-26b-a4b-it` thinking -> empty content, idle `interrupted`, no error object
+  - auto compaction -> `compaction.interrupted` (failed)
+  - `nvidia/google/diffusiongemma-26b-a4b-it` max -> aborted, `Step interrupted`
+  - `opencode/mimo-v2.6-flash-free` x2 -> 429 `Free usage limit reached`
+  - `opencode/minimax-m3` -> 402 `Upstream request failed: Insufficient account funds`
+  - `opencode/nemotron-3-ultra-free` x2 -> 400 `Upstream request failed: Model is unavailable.`
+- 12 endpoints attempted, 0 produced a single token of output.
+
+**Open threads**
+- Lab state untouched and unverified by this session: no service, git, adb or device check ran at all.
+- This is the catalog-vs-entitlement pattern already logged in `dev-lab-memory/wiki/MODEL-400.md`; nothing was added there — this relay writes only itself.
+- Whether the gateway balance or the opencode free quota recovered afterwards is not determinable from this session.
+- gemma-4 and diffusiongemma were operator-interrupted, so their status is INCONCLUSIVE, not "model broken".
+
+**Do not repeat**
+- Do not aim chat at `@cf/meta/llama-guard-3-8b`: it 400s on the system role by design, it is a guard classifier.
+- `mimo-v2.6-flash-free` free quota was already spent at 15:53-15:55Z on 2026-10-26; re-sending through it only returns 429 again.
+- Swapping model does not clear a `finish: error` row — each dot stacked another failing turn, burning 452 s for no output.
+- A bare `.` is not a usable probe: it gives the model nothing to act on and yields no diagnostic beyond the HTTP status.
