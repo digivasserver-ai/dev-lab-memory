@@ -66,3 +66,11 @@ watchdog SVC_TABLE feed entry and restart the daemon.
   use the self-match-safe resolver (skip `*bash -c*` cmdlines), same as
   `service_running`. VERIFIED: status now shows real pids 23712/23883;
   daemon restarted (13530), 20/20 up, health OK.
+
+## Target correction 2026-11-17
+- The owner's actual TUI session is `ses_e157920e5ffez18XptiQmXZE6Q`
+  (agent dev-unlimited, model nvidia/nemotron-3.5-super-vl-120b-a12b). The brief
+  was delivered there (msg_1eabc841..., outcome succeeded) and the in-house feed
+  retargeted to it (pid 21545, log 18:20Z). Earlier targets (sales tab
+  ses_e88d698... and test tab ses_e157b0...) were wrong — do not use them.
+  `/root/deliver_brief.py` holds the current target.
