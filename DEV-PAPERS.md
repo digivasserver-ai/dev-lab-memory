@@ -2,6 +2,7 @@
 
 Read in this order:
 0. wiki/BUILD-AND-ROLE-BRIEF.md — START HERE for a fresh/restarted model: consolidated role (dev-unlimited + sales-rep) and every build/implementation from 2026-11-17 with links to detail docs
+0b. wiki/SALES-ORIENTATION-SOURCES.md — SERIOUS: genuine vendor-orientation material from Kazang's own support portal (KYC/FICA, VAS taxonomy, call-centre processes, betting rules) + hard finding that the live Kazang backend has 0 products/R0.01 balance so the rep cannot fulfil what it promises. Owner-flagged important 2026-11-17
 0a. wiki/TWO-MODEL-LINK.md — the two OpenCode models (lab/dev ses_e171d2f... vs owner TUI ses_e157920e...): the in-house relay connection, full state, build status, authority boundaries, and copy-paste re-establish commands. Saved at owner's request 2026-11-17
 1. MEMORY.md — long-term facts, credentials refs, decisions, rules
 2. MASTER_MAP.md — live one-page system map (components, DB, cloud roles, open issues)
