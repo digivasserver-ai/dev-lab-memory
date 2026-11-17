@@ -123,6 +123,15 @@ rowid unless `after_rowid` is given, so it never replays history.
 - **Every injection spends one model turn in that session.** Mute when not
   wanted: `touch /tmp/whatsapp_feed.pause` advances the state and **drops**
   messages (logged on the transition); `rm /tmp/whatsapp_feed.pause` resumes.
+- **Observed behaviour 2026-11-17 (owner note):** with two OpenCode tabs/terminals
+  open, the feed pins to whichever session was active **at its last restart** —
+  DMs sent while the owner was in another terminal landed in that other session,
+  not the one doing the lab work. VERIFIED: feed log `feed starting
+  session=ses_e160d089effe0UgwmfdCIhe0Ca` at 16:55:29Z, then `injected rowid=2775/
+  2776 from=34283234304034` (two 1:1 "Hi" messages at 16:54/16:58Z) into that
+  session; the lab session saw neither. This is expected from the pinning rule
+  above, not a bug — retarget with `--session <this session>` + restart if you
+  want DMs in a specific tab. Owner said **leave** it as-is (no change made).
 - A row that fails injection 5 times is skipped (logged as `giving up`) so one
   poison row cannot stall the feed forever.
 - Bridge outages are retried every 2 s and logged sparsely (`bridge unavailable
