@@ -134,6 +134,14 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 | ktdemo FizzBuzz runs correctly | `java -cp "/root/ktdemo/classes:/tmp/ks.jar" dev.digivas.demo.DemoKt` → correct output | VERIFIED 2026-10-03 |
 | tc_env.sh environment script | `/root/tc_env.sh` | VERIFIED 2026-10-03 |
 
+### aShellYou TEST BUILD in-proot (2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| **TEST BUILD only — not installed, not published.** Cloned `DP-Hridayan/aShellYou` (GPL-3.0, HEAD `95a3d89`, v8.0.0-beta01/vc63) to `/root/aShellYou` and built `:app:assembleGithubDebug` on the aarch64 proot | `BUILD SUCCESSFUL in 12m 36s`, rc=0; APK `/root/aShellYou/app/build/outputs/apk/github/debug/app-github-debug.apk`, 135 MB, `unzip -t` clean; aapt2 badging `in.hridayan.ashell.debug`, compileSdk/targetSdk 37; `apksigner verify` V2 VERIFIED `CN=Android Debug` | VERIFIED 2026-11-17 |
+| Five environment patches were required (full runbook at `/root/aShellYou/PROOT-BUILD-PATCHES.md`, mirrored to `wiki/ASHELLYOU-PROOT-BUILD.md`): (1) move aside `gradle/gradle-daemon-jvm.properties` — foojay JDK provisioning hits native `SystemInfo` (unavailable in proot); (2) `chmod +x gradlew`; (3) `git submodule update --init` for scrcpy (missing manifest); (4) aarch64 `aidl` shim — AGP 9.5.1 has no `aidlFromMavenOverride`, so Termux `aidl` + googletest/fmt deps wrapped over the x86-64 build-tools binary; (5) heap 6g→1536m (Gradle) + 1024m (Kotlin daemon) to stop OOM thrash | each patch backed up (`*.bak-20261117-*`); daemon ran with `-Xmx1536m`; aapt2 override `/data/data/com.termux/files/usr/bin/aapt2` (2.20-android-16.0.0_r4) | VERIFIED 2026-11-17 |
+| Build is fragile to whole-proot restarts (F-055): detached builds died 6+ times mid-compile; Gradle config/task cache let each relaunch resume. A detached watcher (`/root/watch_ashell_build.sh`) caught the final rc | multiple restarts observed (Termux `pkg upgrade` running concurrently); final run survived a stable ~600s window | VERIFIED 2026-11-17 |
+| `aapt2: No package ID 7f found for resource ID` and `Unable to strip the following libraries` are benign warnings — build continued past both | log `/tmp/ashell_build.log` (2024+ lines) | VERIFIED 2026-11-17 |
+
 ### Integrated Mobile IDE Concept (2026-10-06)
 | what | evidence | status |
 |---|---|---|
