@@ -1235,3 +1235,15 @@ Owner doc: `wiki/MIRROR-PARITY.md`.
 
 ### Sales docs pushed to private repo (2026-11-17)
 - `digivasserver-ai/3rdparty-sales/docs/` now carries the full sales corpus: COLLAB-BRIEF + the 6 orientation docs + `END-TO-END-LAYER-REVIEW.md` (commit c19744e). Evidence gate clean; no secrets/tokens. The layer review identifies the single unlock: Kazang CLI session expired (response_code 8) — no fulfilment until owner re-auth; two competing sales systems (TUI rep vs DRY salesbot); orders live only in chat (salesbot.orders=0).
+
+
+### Ozow -> Kazang wallet funding method RE and CLI fix (2026-11-17)
+| what | evidence | status |
+|---|---|---|
+| `productMenu` product `requestPaymentURL` = "Ozow Instant EFT" (cat `Load Funds`, `product_id=20066`) | live `kazang menu` + raw JSON product record (`id: 20066`, `provider: Loading Funds`) | VERIFIED 2026-11-17 |
+| Old `kazang loadfunds` was BROKEN: sent `phone` (backend wants `msisdn` -> "Invalid mobile number: None") and rands as-is (backend wants x100: `5000` -> `R50.00`) | live probes against `POST /requestPaymentURL`; step-1 confirmation message showed `Amount: 50.00` for `amount=5000` | VERIFIED 2026-11-17 |
+| Two-step funding flow: (1) `POST /requestPaymentURL {product_id, msisdn, amount}` -> `confirmation_number`; (2) `POST /requestPaymentURLConfirm {product_id, confirmation_number, previous_confirmation_number}` -> SMS payment link to client + wallet auto top-up when they pay | jadx of `net.kazang.phoenix`: `ConfirmationRequest` `@SerializedName` fields + `RetrofitProductService @POST("{method}Confirm")`; then live 2-call probe returned "Payment request successful... Once completed, your account will be topped up automatically" | VERIFIED 2026-11-17 |
+| **No settlement webhook needed on our side** for wallet funding - Kazang auto-credits on payment. A webhook is only for the *sales ledger* (mark order paid) | step-2 backend response message above; earlier "webhook confirms paid" in `SALES-SYSTEM-UNIFICATION.md` was an assumption, now corrected in that doc | VERIFIED 2026-11-17 |
+| `/root/bin/kazang loadfunds <mobile> <rands>` now performs both calls; backup `kazang.bak-20261117-ozowmsisdn` | `py_compile` OK; two-step probe returned both STEP1 + STEP2 HTTP 200; balance stayed `0.01` (no money moved) | VERIFIED 2026-11-17 |
+
+**Outward side-effect (disclosed):** step 2 SMSes a real Ozow payment link to `<mobile>`. Probes used placeholder `0600000000` only - those DID send real SMSes to that placeholder; no client was charged, balance unchanged. Real client number + amount remains owner-gated. Held R30 betting + R4 1Voucher orders still require explicit owner go (rule 14). Doc: `wiki/SALES-SYSTEM-UNIFICATION.md` "Ozow -> Kazang wallet funding method"; private repo `3rdparty-sales/docs/SALES-SYSTEM-UNIFICATION.md`.
