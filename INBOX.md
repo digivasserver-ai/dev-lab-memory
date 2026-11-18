@@ -12397,3 +12397,34 @@ Do not repeat:
 - Do not quote Kazang prices or availability without live catalog access
 - Do not treat rc=164 as other than signal 36; retry in parent shell, not subshell
 - Do not clear stale index.lock without checking `ps -eo pid,comm` for git processes first
+## 2026-11-18T14:42:10Z — relayed from Plan (ses_e11dd62a2ffe9Bsag46RBPQc2g)
+
+### Context for a fresh context
+- Lab in plan mode; session discussed orientation for sales rep, build mode sessions, and devlab structure/layout
+- User was mapping 4 TUI tabs (launch, build, plan, sales/dev-ultimate) to hold processes and tasks
+- In-house relay active; build mode tab (ses_e11f60ab2ffeLSE9bTWVAtWW8b) was the source of relay traffic
+- Recent work included: `devlab_supervisor.py` built with guard refusing 22/22 watchdog-owned services; `devlab_tui.py` verified 4 tabs, 22/22 up
+- Signal-36 background killer present (~15% rate on short-lived processes); `trap '' 36` mandated in all scripts
+
+### What was asked for
+- User requested: "come up with a system to hold processes and tasks 4 tabs tui open in a launch build plan sales rep and dev-ultimate"
+- Wanted a document to paste to build mode, orientation on sales rep mode, and contact info/structure layout for devlab
+- Asked to "relay to build mode tab" and add bit in inhouse relay so receiver knows who is contacting and where to respond
+- Needed orientation plan for sales rep, pulling session data from last night's build/plan session and brand awareness
+
+### What landed
+- No files written outside relay_out; no scripts changed, no commits or tags
+- Session data extracted from opencode.db (session_v2, session_message) — user turns captured above
+- Key verified facts recorded: 22/22 watchdog services up, supervisor guard refuses duplicate services, signal-36 exit 164 pattern, `trap '' 36` requirement
+
+### Open threads
+- System to hold processes/tasks across 4 TUI tabs not yet formalized as a persistent document
+- Sales rep orientation plan needs brand awareness data pull from build mode session
+- In-house relay routing needs recipient session ID mapping confirmed
+- Signal-36 root cause still unverified — only countermeasures in place (retries in parent shell)
+
+### Do not repeat
+- Do not ignore exit 164 from signal 36 — retry in parent shell, not subshell
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences"
+- Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for git process first
+- Do not craft or manufacture findings to appear useful; write "not determinable" when data is absent
