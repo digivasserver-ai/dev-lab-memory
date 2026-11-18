@@ -1416,3 +1416,13 @@ Both local files are byte-identical to the on-device APK. The reported hash is t
 | Fix: moved the closing `)` to its own line; `bash -n` OK; generator range now 34 lines, `SVC_COUNT=26` with correct names | `sed -n ... /^)/p \| grep -c '"'` → 26; `master_map.sh` regenerated → "covers 26 long-lived services" / "restores all 26 services" | VERIFIED 2026-11-18 |
 | Watchdog unaffected throughout (26/26 up); no daemon restart needed — this was a generator-parse bug, not a supervision bug | `--status` before/after → 26/26, no gap | VERIFIED 2026-11-18 |
 | Backup: `loop_watchdog.sh.bak-20261118-svcclose`; note: never append `)` to a data line in SVC_TABLE | — | VERIFIED 2026-11-18 |
+
+### tmux — present but unused by the lab; functional test (VERIFIED 2026-11-18)
+Owner asked to "confirm tmux usage", then to "wrap to lab" (record it).
+| what | evidence | status |
+|---|---|---|
+| tmux 3.8 is installed at `/usr/bin/tmux`, but NO tmux server/session is running and the lab does not use tmux for supervision or terminals | `tmux -V` → 3.8; `tmux ls` → `couldn't create directory /run/tmux/0`; `pgrep -af tmux` → none; no `.tmux.conf`; `/run/tmux` absent | VERIFIED 2026-11-18 |
+| Only textual tmux references are inside the `gh`/`glab` binaries (their pager) and two wiki docs (`ANDROID-AI-DEV-WIKI.md`, `TERMUX-PROCESS-HOLD.md`) — no lab script starts tmux | `grep -rln tmux /root/*.sh /root/bin/* wiki/*.md` | VERIFIED 2026-11-18 |
+| Lab supervision is `setsid setsid nohup …` + `loop_watchdog.sh` (26/26); the console is the Textual TUI `devlab_tui.py` (4 tabs) — Termux is the host app, not a tmux layer | `loop_watchdog.sh --status` | VERIFIED 2026-11-18 |
+| Functional test with a private socket: `TMUX_TMPDIR=/tmp tmux -S /tmp/tmux-test-lab new-session -d -s probe 'echo TMUX_PROBE_OK; sleep 30'` → rc=0; `tmux ls` → 1 window; `capture-pane` → `TMUX_PROBE_OK`; `kill-server` rc=0, socket removed | direct shell probe, no lab service touched, no session left running | VERIFIED 2026-11-18 |
+| The earlier `tmux ls` failure was only the missing `/run/tmux` dir — `-S /tmp/...` or `TMUX_TMPDIR=/tmp` makes it work | same probe | VERIFIED 2026-11-18 |
