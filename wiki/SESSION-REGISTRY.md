@@ -17,7 +17,7 @@
 | `opencode_nested_sales_desk` | `http://127.0.0.1:49375` | isolated desk (defines sales-desk only, no sales-rep) |
 | `webhook_runner` | `http://127.0.0.1:8322` | script runner :8322 |
 | `build_mode_session` | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build tab - product mapping, catalog, patches |
-| `plan_mode_session` | `ses_e11dd62a2ffe9Bsag46RBPQc2g` | plan tab - designs, research, doc generation |
+| `admin_session` | `ses_e11dd62a2ffe9Bsag46RBPQc2g` | admin (research & orchestration) - socials, brand awareness, doc generation |
 | `field_manager_session` | `ses_e11e0f579ffeKjJlX7xuydJyEY` | field manager - relay/flow supervision, ops answers |
 | `owner_tui_session` | `ses_e157920e5ffez18XptiQmXZE6Q` | owner's TUI - final authority, spend approval |
 | `kazang_status` | `expired (response_code 8) - re-auth owner-gated via /root/kazang_reauth.sh` | live supply status the rep must respect |
@@ -26,7 +26,7 @@
 
 | session id | role | label | owns | updated |
 |---|---|---|---|---|
-| `ses_e11dd62a2ffe9Bsag46RBPQc2g` | admin | Admin (research & orchestration) | designs, research, doc generation | 2026-11-18T15:12:35Z |
+| `ses_e11dd62a2ffe9Bsag46RBPQc2g` | admin | Admin (research & orchestration) | admin tasks, research, doc generation, socials, brand awareness, orchestration | 2026-11-18T22:00:00Z |
 | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build | Main Build (build-mode tab) | builds, APK triage, product mapping, catalog, prescriptions | 2026-11-18T13:56:20Z |
 | `ses_e11abce9bffeO8XtmyMpINEG2F` | build | Build (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_e14599f49ffeBjpTdeFcPP0ppr` | legacy | STALE nested rep desk |  | 2026-11-18T13:56:27Z |
