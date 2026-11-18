@@ -1399,3 +1399,11 @@ Both local files are byte-identical to the on-device APK. The reported hash is t
 | Fix: state file `$ARTIFACTS_DIR/kazang_state`; relay "paused" only when state flips to `expired`, relay "RE-AUTHENTICATED — resumed" once when it flips to `live` | `bash -n` OK; two consecutive manual passes with state=expired added only health PING rows (132/133), NO new paused rows | VERIFIED 2026-11-18 |
 | Manual test PINGs carry the operator id (my shell's `OPENCODE_SESSION_ID`) — cosmetic only; the supervised daemon exports the correct admin id | rows 132/133 sender=`ses_e11e0f579…`; daemon pid 12537 env exports `ses_e11dd62a2ffe9B…` | VERIFIED 2026-11-18 |
 | Backup: `admin_loop.sh.bak-20261118-dedup`; daemon needs no restart (it re-execs the one-shot each pass) | — | VERIFIED 2026-11-18 |
+
+### Login-shell .profile sourcing added an ADB probe to 18 ops scripts — guarded (VERIFIED 2026-11-18)
+| what | evidence | status |
+|---|---|---|
+| Build added guarded `. ~/.bashrc` at the end of `/root/.profile` (for digishell hook). `.bashrc` top level exported `ANDROID_SERIAL=$(/root/adb_main.sh --target ...)` — a device call on EVERY login shell. 18 ops scripts source `.profile` | `tail -5 /root/.profile`; `grep -rl '\. /root/\.profile' /root/*.sh \| wc -l` → 18 | VERIFIED 2026-11-18 |
+| The digishell hook itself was already guarded (`[[ $- == *i* ]]` at `.bashrc:58`) — only the export was unconditional | `grep -n '\$-' /root/.bashrc` | VERIFIED 2026-11-18 |
+| Fix: wrap the `ANDROID_SERIAL` export in `if [[ $- == *i* ]]` | `bash -n` OK; backup `.bashrc.bak-20261118-serialguard` | VERIFIED 2026-11-18 |
+| Non-interactive login shell now returns `ANDROID_SERIAL=UNSET`, 0.326 s; interactive still resolves the live serial | `bash -lc 'echo ${ANDROID_SERIAL-UNSET}'` → UNSET; `bash -ic` → `192.168.1.23:36269` | VERIFIED 2026-11-18 |
