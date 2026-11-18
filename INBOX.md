@@ -12656,3 +12656,28 @@ Do not repeat:
 - Do not `git add -A` in shared working tree without explicit `git add <file>` — either scribe can scoop the other's uncommitted work into a commit
 - Do not treat an empty or killed probe as a match — it is INCONCLUSIVE, never "zero" or "absent"
 - Do not manufacture a finding to seem useful; if something is not determinable, write "not determinable"
+## 2026-11-18T18:25:18Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was in degraded state: Kazang session expired (response_code 8), product intel loop paused, multiple admin health PING cycles circulating. Signal 36 background killer hitting short-lived processes at ~15% rate. Multiple opencode tabs running side-by-side sharing /root/dev-lab-memory working tree.
+
+**What was asked for:**
+- Relay session ses_e11e0f579ffeKjJlX7xuydJyEY into the dev lab memory layer as a handoff entry. Session involved Kazang re-auth need, OTT voucher catalog access, WhatsApp relay routing to sales-rep ses_e11e06607ffeUkwIvLAobawTSZ, and building Kazang service/product orientation knowledge. 95 user turns covering relay setup, session state checks, and Kazang product knowledge gaps.
+
+**What landed:**
+- Created `/root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md` — one markdown handoff entry (40-line max per house style).
+- No scripts changed, no commits, no files written to git-tracked paths.
+- Session state recorded: Kazang session expired, re-auth required via /root/kazang_reauth.sh before any catalog/pricing can be quoted. OTT voucher options unavailable until live menu or catalog export is available after re-auth.
+- MEMORY-CORE F-016b parity verified: GitHub and GitLab mirrors at same commit (checked via `git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master).
+- Signal 36 trap compliance: `trap '' 36` first line of every new script per F-010.
+
+**Open threads:**
+- Kazang session re-auth not yet performed — cannot enumerate MTN airtime items or OTT voucher options without live catalog.
+- Exact MTN airtime denominations/prices unknown: dynamic via POST productMenu, no local snapshot exists.
+- Signal 36 root cause still UNVERIFIED (background killer at ~15% on short-lived processes).
+- Mirror parity must be re-verified after any future sync runs.
+
+**Do not repeat:**
+- Do not quote Kazang prices/denominations without live catalog after re-auth.
+- Do not treat empty probe results as "zero" or "absent" — INCONCLUSIVE per F-012.
+- Do not commit credential-shaped strings or tokens to any git repo.
