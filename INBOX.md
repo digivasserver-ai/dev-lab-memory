@@ -12428,3 +12428,42 @@ Do not repeat:
 - Do not treat rc=164 from `git diff --cached --quiet` as "no differences"
 - Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for git process first
 - Do not craft or manufacture findings to appear useful; write "not determinable" when data is absent
+## 2026-11-18T14:55:16Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Session started with "hi", "fix", "build mode keeper mode active"
+- Lab was in build mode; devlab_init.sh had just been run (mapper loop restarted)
+- Previous session covered devlab supervisor/TUI build; this session continued that work
+- Signal 36 background killer was active (~15% rate on short-lived processes)
+- Kazang app RE was in progress; MTN airtime catalog scan had response_code 8 blocker
+
+**What was asked for:**
+- Add to termux boot, commit to github private repo
+- Continue DevLab Supervisor + TUI build; reverse-engineer Kazang app endpoints and products
+- List sellable products (MTN airtime, OTT vouchers)
+- Field manager relay communication (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**What landed:**
+- `devlab_tui.py` — 4-tab TUI (Launch/Build/Plan/Sales) + Dev master view, all 22 services visible
+- `devlab_supervisor.py` — running in watchdog-only mode (0 managed services, socket serves status)
+- `storage_map.db` — 4 new tables (supervisor_services, supervisor_desired, supervisor_actual, supervisor_events), clean, no crashing seeds
+- All 9 defects documented in build output: risk/value/truth/watchdog/migration assessments
+- Decision: (a) Leave as built — TUI as console, watchdog owns supervision (zero risk, value in live 4-tab console, side-by-side supervisor design would guarantee restart loops)
+- Kazang app RE progressed: base URL `https://api.kazang.net/apimanager/api_rest/v1/`, channel `KazAndroid`, session_uuid envelope, ApiResponseCode + BusTicketingApiService confirmed across 8,908 Java files
+- MTN airtime catalog scan: response_code 8 (re-auth needed), no local snapshot, exact SKUs unavailable until owner re-auth via `/root/kazang_reauth.sh`
+- PONG relay tests confirmed live inhouse relay both directions
+
+**Open threads:**
+- Signal 36 root cause still UNVERIFIED — countermeasures in place (retries in parent shell, clear_stale_lock); termux-wake-lock unavailable inside proot
+- Kazang re-auth not yet performed (response_code 8 blocker); no local catalog snapshot, exact SKUs unavailable
+- MTN airtime item parsing pending until owner supplies live menu/export
+- `To ...` ref lines in git push output still untested for end-to-end verification
+- Whether `termux-wake-lock` would work from real Termux (not proot) for signal 36 protection
+
+**Do not repeat:**
+- Do not "fix" devlab_init exit 164 by ignoring it — it is the known signal 36; retry in parent shell, not subshell
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences"
+- Do not remove stale index.lock without checking `ps -eo pid,comm` for git process first
+- Do not commit without running both sync scripts (secret_scan + evidence gate)
+- Do not treat empty dumpsys/probe results as "zero" or "absent" — INCONCLUSIVE only
+- Do not invent SKUs or denominations for MTN airtime/OTT vouchers without live catalog
