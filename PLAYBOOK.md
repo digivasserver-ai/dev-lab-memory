@@ -1407,3 +1407,12 @@ Both local files are byte-identical to the on-device APK. The reported hash is t
 | The digishell hook itself was already guarded (`[[ $- == *i* ]]` at `.bashrc:58`) — only the export was unconditional | `grep -n '\$-' /root/.bashrc` | VERIFIED 2026-11-18 |
 | Fix: wrap the `ANDROID_SERIAL` export in `if [[ $- == *i* ]]` | `bash -n` OK; backup `.bashrc.bak-20261118-serialguard` | VERIFIED 2026-11-18 |
 | Non-interactive login shell now returns `ANDROID_SERIAL=UNSET`, 0.326 s; interactive still resolves the live serial | `bash -lc 'echo ${ANDROID_SERIAL-UNSET}'` → UNSET; `bash -ic` → `192.168.1.23:36269` | VERIFIED 2026-11-18 |
+
+### MASTER_MAP "172 services" corruption — SVC_TABLE closing paren on data line (VERIFIED/DEFECT 2026-11-18)
+| what | evidence | status |
+|---|---|---|
+| MASTER_MAP.md reported **172 long-lived services** and dumped `loop_watchdog.sh` source into the service-name list; live status was 26/26 | system-update diff at 20:16; `loop_watchdog.sh --status` → 26/26 | DEFECT 2026-11-18 |
+| Root cause: the device-control MCP SVC_TABLE entry ended with `...|60")` — the array's closing `)` was appended to the last data line. Bash accepts it (26 services really supervised), but `master_map.sh:193` uses `sed -n '/^SVC_TABLE=(/,/^)/p'` which never matched a line-start `)`, so it scanned to EOF and counted 172 `"` chars | `grep -n '^)' loop_watchdog.sh` → none; `sed ... /^)/p \| wc -l` → 432 vs awk range 26 | VERIFIED 2026-11-18 |
+| Fix: moved the closing `)` to its own line; `bash -n` OK; generator range now 34 lines, `SVC_COUNT=26` with correct names | `sed -n ... /^)/p \| grep -c '"'` → 26; `master_map.sh` regenerated → "covers 26 long-lived services" / "restores all 26 services" | VERIFIED 2026-11-18 |
+| Watchdog unaffected throughout (26/26 up); no daemon restart needed — this was a generator-parse bug, not a supervision bug | `--status` before/after → 26/26, no gap | VERIFIED 2026-11-18 |
+| Backup: `loop_watchdog.sh.bak-20261118-svcclose`; note: never append `)` to a data line in SVC_TABLE | — | VERIFIED 2026-11-18 |
