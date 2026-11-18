@@ -1435,3 +1435,13 @@ Owner asked whether I had found the data for all the uses and looked at the port
 | I personally fetched `kazang.freshdesk.com/support/solutions` (live solution tree) this session and compared against the catalogue | webfetch 2026-11-18: 9 top-level categories; VAS=Bus(1)/DSTV(3)/Gaming(2)/SRD(1); How-to Guides(84); Call Center 2026(21); For Vendors(11) | VERIFIED 2026-11-18 |
 | Two genuine uses were MISSING: **Granary vouchers** (internal real-time voucher issuance — Kazang top-up, Bet.co.za, YesPlay, EasyPay, LottoStar, Talk360, Castle bet Namibia, Play) and **SRD grant cash-out** (VAS: ID+cellphone, R3000 max, 4 withdrawals/day, vendor needs physical cash, PII/cash-regulated) | `grep` of catalog showed both MISSING; both articles fetched live with source URLs | VERIFIED 2026-11-18 |
 | Fix: `KAZANG-PRODUCT-CATALOG.md` gained §9 Granary + §10 SRD with live source URLs, limits, statuses/errors and Rule 13 handling (Granary = internal only; SRD = escalate, not a WhatsApp sale) | `grep -n '### 9\.\|### 10\.'` → both present; backup `.bak-20261118-portalgap` | VERIFIED 2026-11-18 |
+
+### Live OTT catalog read from the VAS app via device-control skill (VERIFIED 2026-11-18)
+Owner said "full control" and asked to look at the VAS app with the new device-control MCP skill.
+| what | evidence | status |
+|---|---|---|
+| App authenticated: `net.kazang.phoenix` shows SELL catalog + balance **R0,01**; categories 4Connect Airtime, Airtime, Data, Electricity, DStv, Gaming, Global Airtime, 4ALL Voucher, Bus Travel Booking | device-control `ui_snapshot` s9 (19 nodes) via skill; `launch_app` ok | VERIFIED 2026-11-18 |
+| Searched "OTT" in the app search bar (read-only `type`, no buy/tap on products): `PRODUCTS` header with denominations Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000 (snapshot truncated below fold) | `ui_snapshot` s10/s11 (68 nodes); OTT in `open_search_view_edit_text` | VERIFIED 2026-11-18 |
+| App login does NOT refresh the CLI session: `/root/bin/kazang menu --json` still `response_code 8`, stale `session_uuid 91f24cf9…` | direct CLI call before and after app login | VERIFIED 2026-11-18 |
+| Denominations are NOT prices — no exact price was quoted; rep told to say OTT options exist, confirm pricing later | relay rows 221 (Build) + 222 (Sales Rep) | VERIFIED 2026-11-18 |
+| Safety: `act-enabled` flag touched only for `launch_app`+`type`, removed immediately; final skill mode = observe-only. No tap on buy/confirm, no spend, no credential entry | flag check before/after; MCP audit log | VERIFIED 2026-11-18 |
