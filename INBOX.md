@@ -12697,3 +12697,28 @@ Do not repeat:
 
 ### Do not repeat
 - Do not treat rc=164 from signal-36-affected git/push operations as a normal exit — always retry in parent shell, not subshell. Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for live git processes first. Do not mine this session for lab implementation findings — it was a relay/handoff session with no disk writes. Do not assume mode persistence across sessions; each tab starts fresh. Do not repeat the error of treating `tail`'s exit status as the git push rc (previously caused silent mirror drift).
+## 2026-11-18T19:35:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+Context for a fresh context:
+- Lab in ops role handling in-house relay; Kazang Phoenix session expired (response_code 8) blocking product intel loop and catalog access
+- Build relay (ses_e11f60ab2ffeLSE9bTWVAtWW8b) waiting on owner re-auth to parse MTN airtime + OTT vouchers from live catalog
+- Admin health checks pinging repeatedly; 25 supervised services under loop_watchdog.sh
+
+What was asked for:
+- Relay opencode session into dev lab memory layer; handle internal relay messages and document Kazang session blocker
+
+What landed:
+- Catalog blocker identified: Kazang session expired (response_code 8), product intel loop paused until owner runs /root/kazang_reauth.sh
+- Build relay standing by: will parse MTN airtime (all items) + OTT vouchers from same live catalog export after owner re-auth, relay to ses_e11e06607ffeUkwIvLAobawTSZ (Sales Rep) — no invented prices/denominations, no spend, no outward sends
+- Admin: no new social drafts queued; health checks active across admin/ops/health channels
+- MEMORY-CORE facts verified: signal 36 trap in scripts, atomic writes, mirror parity check required
+
+Open threads:
+- Owner re-auth needed to restore Kazang catalog access ( /root/kazang_reauth.sh )
+- Build relay cannot close sale until catalog live and owner spend go given
+- Signal 36 background killer still unverified root cause; retry loops in place
+
+Do not repeat:
+- Do not attempt catalog parse or price inference without live export and owner go
+- Do not treat rc=164 from git as "no changes" — retry in parent shell
+- Do not remove stale index.lock without checking ps -eo pid,comm first
