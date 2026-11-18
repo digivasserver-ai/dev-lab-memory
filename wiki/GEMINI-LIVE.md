@@ -8,7 +8,7 @@ Stream the Android screen (scrcpy raw H.264 → ffmpeg → JPEG @ N fps) plus th
 ## Location
 `/root/gemini_live/` — `gemini_live.py` (async pipeline), `gemini-live.sh` (entry point, venv `/root/venvs/live` with `websockets`), `android/MicIn.java` + `build_mic.sh`, `selftest_ws.py` (local mock), `scrcpy-server.jar` (pushed to `/data/local/tmp/scrcpy-server-live.jar`).
 
-**Public repo**: https://github.com/digivasserver-ai/gemini-live (public, MIT-licensed source only; binaries excluded via `.gitignore`).
+**Public repo**: https://github.com/digivasserver-ai/screen-mic-live (public, generic naming; source only; binaries excluded via `.gitignore`).
 
 ## Usage
 - Verify capture (no key): `/root/gemini_live/gemini-live.sh --dump 10` → `/tmp/gemini_live_dump` (frames + audio.pcm).
