@@ -1307,3 +1307,13 @@ Full 2-step send remains owner-gated (needs real client mobile + amount + explic
 
 Backups: `relay_watch.sh.bak-20261117-relayquota`, `whatsapp_feed.py.bak-20261117-relayquota`, `whatsapp_feed.py.bak-20261117-continuity`, `sales-home/.config/opencode/opencode.jsonc.bak-20261117-relayquota`, `sales-home/desk/AGENTS.md.bak-20261117-relayquota`, desk knowledge `.bak-20261117-wasend`.
 Open: quarantined in-house relay sessions expire over the hour from ~23:44Z (backlog, not data loss). MTN WhatsApp data bundle sizes/prices remain ungrounded — rep correctly says "let me confirm", but it once asserted "daily, weekly and monthly options available" without checking (self-flagged); correct only if the customer asks. No further WhatsApp sends without explicit owner ask.
+
+### Past product-list / flow-map project recovered + rep grounding (VERIFIED 2026-11-18)
+Owner: "product list and flow maps have been a project in the past ... the model must be informed at all times."
+| what | evidence | status |
+|---|---|---|
+| The past project is the "3rdparty Sales — WhatsApp-powered utility vending engine" (`5fd8700` v1.0.0, `d9750da` v1.2.0) in the private `3rdparty-sales` repo; its `flows/` modules (`airtime/electricity/dstv/gaming/bus.py`) were removed in cleanup `6051760` | `git -C /root/artifacts/3rdparty-sales log --all --diff-filter=ADR --name-only`; `git show 6051760^:config.py` → 5-product menu `{airtime,electricity,dstv,gaming,bus}`, min R1/max R10000 | VERIFIED 2026-11-18 |
+| A second past catalog exists in the Digivas Connect fork: `devlab-digivas-connect/src/data/catalog.json` (voucher ids e.g. `betway_bucks`, `hollywood_bets`, min/max amounts) and is referenced in `wiki/SAVEPOINT-v1-20261027.md` | `find` + `grep name` on that file | VERIFIED 2026-11-18 |
+| Consolidated grounding doc `desk/knowledge/PRODUCTS-AND-FLOWS.md`: current 6 customer-facing families + recovered historical 5-product menu + current conversation flow + historical 7-step vend flow + "never invent price/stock; say let me confirm once" | file created 2026-11-18 | VERIFIED 2026-11-18 |
+| Rep is grounded EVERY turn two ways: (1) doc registered as always-on instruction in nested config + `PRODUCTS + FLOWS (ALWAYS ON)` in the sales-desk system prompt; (2) compact `GROUNDING` block prepended by `whatsapp_feed.py:format_prompt(rep_mode=True)`. Static probe of generated prompt contains `GROUNDING`, `PRODUCTS-AND-FLOWS.md`, `248 products`, `greet ONCE`, `REPLY-TO-JID` (3053 chars) | JSONC parse OK; `python -c` prompt probe; `py_compile` OK | VERIFIED 2026-11-18 |
+| Feed + nested desk restarted to load the new code/config (session data on disk, not lost) | watchdog `--status` | see live check at run time |

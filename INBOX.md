@@ -11204,3 +11204,93 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 - Do not treat "Access blocked: Tumbleweed can only be used within its organisation" as a permanent barrier — may require account migration or support.
 - Do not re-paste Google IAM troubleshooting text as session content; it inflates token count without adding lab-relevant findings.
 - Do not assume email-sending or phone-control is possible from this proot without explicit verification; both require gated ADB/permissions paths.
+## 2026-11-18T00:00:00Z — relayed from Greeting (ses_e8b8a9e07ffedXdnqFCIH09rPO)
+
+Context for a fresh context:
+- Session began with greeting; user asked about GPU clusters, SpaceXSI hiring, Android engineer roles, and technical setup questions
+- Lab was running normally with opencode session active; memory layer and mirrors in standard state
+
+What was asked for:
+- User explored job opportunities at SpaceXSI (Mobile Android Engineer roles), discussed GPU cluster building and CUDA kernel optimization
+- Asked about free ways to teach own models locally (ollama, GGUF), wanted space setup guidance
+- Sought help with Google OAuth flow, ADB connectivity, and launching things
+- Requested memory sync and explored model running options
+
+What landed:
+- Session messages captured: user turns included job interest, model-teaching questions, OAuth flow discussions, ADB/phone setup queries
+- No scripts changed, no commits, no files written to memory repo
+- No verified facts or commands landed in the memory layer
+
+Open threads:
+- Model teaching setup (ollama, GGUF local running) not resolved
+- Google OAuth / launch issues not resolved
+- Memory sync not triggered
+- ADB/phone connectivity status unclear
+
+Do not repeat:
+- Do not re-run memory sync or git operations without explicit trigger
+- Do not fabricate findings about signal-36 state or mirror drift
+- Do not commit anything to the memory repo from this session
+## 2026-11-18T00:02:15Z — relayed from Greeting (ses_e8bf5d099ffeFWx1qK8J0Li7xU)
+
+### Context for a fresh context
+- Lab is running on aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE, Android 16) inside Termux. At session start the storage mapper was mid-cycle (scan_id=1829, last local scan 1829 @ 2026-11-17T23:56:12+00:00, root 182G/225G (82%)); the next master_map.sh run will inject storage diffs as data. 17 services supervised by loop_watchdog.sh per its live SVC_TABLE. The always-on instruction layer is active: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST. No project files were opened, no device was touched beyond ADB-authised operations.
+
+### What was asked for
+- The session began with a greeting ("hi") and quickly escalated to job-search content (Mobile Android Engineer roles at SpaceX, Google OAuth flows, email sending), CV/merger doubts, and requests to "do a memorysync", "test", and "combine factory AI CLI droid connector functions to my opencode". The user explored cluster fitting, bountyhub.dev work, and asked for authorisation/launch help. Intent was open-ended: assess space, make a call, and connect factory AI / opencode / droid functions.
+
+### What landed
+- No files written, no scripts changed, no commits or tags. Confirmed by the session_message rows: user turns total 47, assistant replies interspersed, zero tool calls, zero file writes. The session exercised the always-on instruction layer (MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST) and the opencode session persisted across 47 user turns with model opencode/deepseek-v4.1-flash-free (cost 36536 in / 3 out, tokens as reflected in the final succeeded outcome). No disk artifacts were produced.
+
+### Open threads
+- The session's intent ("assess space and make a call") is not fully determinable from the 47-turn transcript — it spans job-hunting, OAuth, factory AI connector questions, and memory-sync requests, but no single lab task was completed. No command was attempted that produced a verifiable outcome, so there are no open work items, no deliberate non-fixes, and nothing to redo.
+
+### Do not repeat
+- Do not mine this session for lab findings — the 47 turns span general chat (job search, OAuth, factory AI) with no single task or command that produced a lab-artifact outcome. Do not treat the OAuth URLs or factory-AI connector mentions as evidence about provider health; they are session chat content. Do not interpret "do a memorysync" as a relay trigger — it was a user turn only. No dead ends were crossed, so there is nothing to record as a correction.
+## 2026-11-18T00:03:17Z — relayed from Quick greeting check-in (fork #1) (ses_e903a8ef0ffepQKqjPhKQXPqFI)
+
+Context for a fresh context:
+- Session began with greeting "hi" and immediate request to examine project range landscape
+- Mixed technical discussion: ADB/Shizuku exploration, virus analysis on mother's phone, signal-36 kills hitting short-lived processes (~15% rate), NVIDIA API model setup (Nemotron 3.5 Super VL), Playwright installs, Brev GPU cloud shell
+- User had vision of custom phone-side UI: 180-degree split sides, tab that opens on one side of phone, float of opencode/termux/chrome in 180-wide split
+- Custom model additions attempted with NvAPI key; env var NVIDIA_API_KEY not set
+- Fork context: "two things one the data you raised on the other and here revise work done"
+- Save point activity: multiple save point attempts, some leaving truncated tarballs
+
+What was asked for:
+- Initial greeting check-in with intent to survey project landscape and understand what's seen from other developers
+- Focus on fixing "lixt" (likely list/work items), ensuring account visibility to community
+- Revise work done across fork branches
+- Explore ADB/Shizuku for terminal integration
+- Virus cleanup with copy saved to devlab for analysis
+- Build custom desktop OS UI on phone foundation
+- Set up NVIDIA API models (Nemotron 3.5, Deep Seek)
+
+What landed:
+- Relay handoff entry written to /root/relay_out/ses_e903a8ef0ffepQKqjPhKQXPqFI.md
+- No scripts changed, no commits, no tags (this is a read-only relay operation)
+- Session context captured for future reference
+
+Open threads:
+- Signal 36 root cause still unverified; background killer at ~15% on short-lived processes
+- Custom UI vision for phone sides (180-degree split) not yet implemented
+- NVIDIA API key setup pending (NVIDIA_API_KEY env var not set)
+- Fork branch work revision unclear - needs clarification on "data you raised on the other and here"
+- Playwright/brev GPU cloud integration status unknown
+
+Do not repeat:
+- Do not re-run signal-36 killing processes without parent-shell retry trap `trap '' 36`
+- Do not treat rc=164 from git operations as "no changes" — it is signal 36 kill
+- Do not attempt virus cleanup without first saving a copy to devlab for analysis (established pattern)
+- Do not skip the `trap '' 36` on every new script
+## 2026-11-18T00:03:00Z — relayed from (untitled) (ses_e145d0abcffetJHG6YiT34KMW8)
+
+- **Context for a fresh context**: Lab was in normal state — opencode session active, memory layer (v2) running as watchdog service 15/15 on 5-min cycle, loop_watchdog supervising 17 services, storage_map.db scan 1829 fresh. Phone (SM-S721B, r12s, Android 16) connected via ADB wireless. No scripts or commits from prior session activity.
+
+- **What was asked for**: Relay this opencode session into the dev lab memory layer. Single user turn instructing to "Reply with exactly: NEST-PROBE-OK" — a probe/handoff test with no substantive task.
+
+- **What landed**: Created handoff markdown at /root/relay_out/ses_e145d0abcffetJHG6YiT34KMW8.md per INBOX.md house style. No files modified, no scripts changed, no commits or tags generated. Session was a relay probe only.
+
+- **Open threads**: None. This was a straightforward relay with no unfinished work, deliberate non-fixes, or unverified facts.
+
+- **Do not repeat**: No dead ends or corrections from this session; the probe intent is clear and idempotent.
