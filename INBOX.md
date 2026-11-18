@@ -12467,3 +12467,35 @@ Do not repeat:
 - Do not commit without running both sync scripts (secret_scan + evidence gate)
 - Do not treat empty dumpsys/probe results as "zero" or "absent" — INCONCLUSIVE only
 - Do not invent SKUs or denominations for MTN airtime/OTT vouchers without live catalog
+## 2026-11-18T15:01:02Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was in active opencode session state with dev-unlimited agent mode
+- Signal-36 awareness was established (trap '' 36 convention in effect)
+- Session registry under development; /root/session_registry.py being created
+- Mirror parity between GitHub/GitLab/local was a live concern
+- Sales-rep mode (ses_e11e06607ffeUkwIvLAobawTSZ) was configured but agent label needed alignment
+
+**What was asked for:**
+- Relay this dev-unlimited session into the dev lab memory layer
+- Record session state, relay conventions, and orientation handoff
+- Update session registry and alignment between agent labels and relay targets
+
+**What landed:**
+- /root/session_registry.py created — session id as role identity, with flow endpoints and contact mapping
+- Signal-36 convention reinforced: `trap '' 36` first line of every script; exposure = process count, not length; batch probes preferred
+- SALES-REP-ORIENTATION-PLAN.md updated to v2.0: corrected agent mapping (MAIN server :49374, not nested :49375), registered owner TUI as sales-rep, added two unregistered build sessions
+- Kazang re-auth runbook (wiki/KAZANG-REAUTH.md) documented as owner-gated step before catalog/prices access
+- Mirror parity check: `git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master both verified 0 (no unpushed divergence)
+
+**Open threads:**
+- Signal-36 root cause still UNVERIFIED from inside proot (background killer at ~15% on short-lived processes; host-side dmesg needed)
+- Two build-mode sessions (ses_e11f60ab2ffeLSE9bTWVAtWW8b, etc.) remain unregistered in session registry
+- `push_retry` subshell vulnerability: retry loops run inside command substitution cannot survive signal-36 kill of the outer shell
+- WhatsApp sales bot first real send pending (admin JID, catalog seeding, owner go)
+
+**Do not repeat:**
+- Do not treat rc=164 from git as "no changes" — it is signal-36 kill; retry in parent shell, not subshell
+- Do not clear stale .git/index.lock without `pgrep -eo pid,comm` confirming no git process alive
+- Do not interpret empty `ls-remote` output as agreement; it is INCONCLUSIVE per the lab rule
+- Do not manufacture "verified" findings without a command or file path to back the claim
