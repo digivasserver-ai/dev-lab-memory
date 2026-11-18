@@ -82,6 +82,29 @@ providers, endpoints, or the platform internals listed here.
    (data protection) has its own process.
 5. **Deposits/corrections are first-class** — cash handling is a trained process.
 
+## Portal re-check 2026-11-18 — two uses were missing (VERIFIED by direct webfetch)
+I personally fetched the portal this session (not just relying on the 2026-11-17
+doc) and compared the live solution tree against this catalogue. Two genuine
+uses were absent; both are now documented:
+
+### 9. Granary vouchers (internal issuance — NOT a customer-facing sale)
+- **Source**: `All Things Software - Granary Vouchers` — https://kazang.freshdesk.com/support/solutions/articles/26000058399-all-things-software-granary-vouchers (modified 25 Mar)
+- **What it is**: an **internal** voucher-generation system. Vouchers are created in real time after purchase (device → Content Ready → Granary → supplier → print), replacing monthly bulk buys.
+- **Vouchers produced on Granary**: Kazang top-up, Bet.co.za, YesPlay, EasyPay, LottoStar, Talk360, Castle bet (Namibia), Play vouchers.
+- **Statuses** (Content Ready transaction screen by reference): New = not redeemed; Redeemed = redeemed at date/time; Removed = deleted after >12 months inactive.
+- **Use for us**: explains how betting/voucher SKUs are fulfilled — a gap/bugs report to Build, never a customer explanation (Rule 13).
+
+### 10. SRD grant cash-out (VAS — regulated, needs cash on hand)
+- **Source**: `All Things Social Relief Distress (SRD) Grant - General FAQ's` — https://kazang.freshdesk.com/support/solutions/articles/26000057691-all-things-social-relief-distress-srd-grant-general-faq-s (modified 31 Mar)
+- **What it is**: vendors pay out the Social Relief of Distress grant from registered devices. Vendor must hold **physical cash**; amount is deducted from the device wallet and reimbursed via commission.
+- **Customer presents**: Identity Number + Cellphone Number (eligibility validation).
+- **Limits**: any amount up to **R3000** max (no R370 multiple requirement); full or partial withdrawal at customer discretion; max **4 withdrawals/day** (5th blocked).
+- **Errors**: `Beneficiary Not Allowed` = not registered/eligible; `Transaction timed out - reversal sent` = Sensorit/Postbank network timeout, debit auto-reversed.
+- **Escalation**: Contact Centre checks first, logs in Freshdesk notes, then Technical Support.
+- **Use for us**: a real VAS family the old catalogue missed. Regulated — PII (ID number) and cash handling; rep should NOT attempt SRD over WhatsApp, escalate to owner/human.
+
+Portal tree also confirmed (VERIFIED 2026-11-18): 9 top-level categories; VAS folder = Bus Travel Booking (1), DSTV (3), Gaming (2), SRD (1); How-to Guides (84); Call Center Processes 2026 (21); For the Vendors (11); Escalation Contacts for Zambia/Botswana/Namibia; Device Product Summaries (8); Software Assist/Granary (1). Our 8 families map to these — with #9/#10 above now closed.
+
 ## Operational note (VERIFIED 19:39Z)
 The LIVE Kazang CLI session is expired (`response_code 8: "Session expired.
 Please log in again"`) — `kazang menu` returning 0 products is a CLI bug that
@@ -94,4 +117,7 @@ held R30/R4 orders until then.
 - VERIFIED: webfetch of all 9 how-to-guide pages, 3 call-centre pages, VAS
   folders, KYC + LottoStar articles; direct productMenu call (session expired);
   `kazang session`.
+- VERIFIED 2026-11-18: I personally re-fetched `kazang.freshdesk.com/support/solutions`
+  (solution tree) + the Granary and SRD articles; both URLs above are live and
+  their content is summarised, not copied verbatim (Rule 13).
 - POLICY: customer replies use generic product names only (rules 12/13).

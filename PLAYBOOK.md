@@ -1426,3 +1426,12 @@ Owner asked to "confirm tmux usage", then to "wrap to lab" (record it).
 | Lab supervision is `setsid setsid nohup …` + `loop_watchdog.sh` (26/26); the console is the Textual TUI `devlab_tui.py` (4 tabs) — Termux is the host app, not a tmux layer | `loop_watchdog.sh --status` | VERIFIED 2026-11-18 |
 | Functional test with a private socket: `TMUX_TMPDIR=/tmp tmux -S /tmp/tmux-test-lab new-session -d -s probe 'echo TMUX_PROBE_OK; sleep 30'` → rc=0; `tmux ls` → 1 window; `capture-pane` → `TMUX_PROBE_OK`; `kill-server` rc=0, socket removed | direct shell probe, no lab service touched, no session left running | VERIFIED 2026-11-18 |
 | The earlier `tmux ls` failure was only the missing `/run/tmux` dir — `-S /tmp/...` or `TMUX_TMPDIR=/tmp` makes it work | same probe | VERIFIED 2026-11-18 |
+
+### Portal self-review — "all the uses" gap found and closed (VERIFIED 2026-11-18)
+Owner asked whether I had found the data for all the uses and looked at the portal myself.
+| what | evidence | status |
+|---|---|---|
+| Honest starting point: the portal material existed only as a 2026-11-17 doc (`SALES-ORIENTATION-SOURCES.md`, `KAZANG-PRODUCT-CATALOG.md`, 8 families) fetched by a PRIOR session — I had not personally looked at the portal | doc header "Prepared 2026-11-17 ... webfetch" | VERIFIED 2026-11-18 |
+| I personally fetched `kazang.freshdesk.com/support/solutions` (live solution tree) this session and compared against the catalogue | webfetch 2026-11-18: 9 top-level categories; VAS=Bus(1)/DSTV(3)/Gaming(2)/SRD(1); How-to Guides(84); Call Center 2026(21); For Vendors(11) | VERIFIED 2026-11-18 |
+| Two genuine uses were MISSING: **Granary vouchers** (internal real-time voucher issuance — Kazang top-up, Bet.co.za, YesPlay, EasyPay, LottoStar, Talk360, Castle bet Namibia, Play) and **SRD grant cash-out** (VAS: ID+cellphone, R3000 max, 4 withdrawals/day, vendor needs physical cash, PII/cash-regulated) | `grep` of catalog showed both MISSING; both articles fetched live with source URLs | VERIFIED 2026-11-18 |
+| Fix: `KAZANG-PRODUCT-CATALOG.md` gained §9 Granary + §10 SRD with live source URLs, limits, statuses/errors and Rule 13 handling (Granary = internal only; SRD = escalate, not a WhatsApp sale) | `grep -n '### 9\.\|### 10\.'` → both present; backup `.bak-20261118-portalgap` | VERIFIED 2026-11-18 |
