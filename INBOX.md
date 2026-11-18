@@ -11844,3 +11844,59 @@ Do not repeat:
 - **What landed:** Handoff markdown file written at `/root/relay_out/ses_e8d7c5241ffeeiiYRGRN6zJ14n.md` (27 lines). Session data confirmed: user turn text = "test". No scripts changed, no commits, no verified facts beyond the relay itself.
 - **Open threads:** Signal 36 root cause unverified; background killer may interrupt future sessions; no prior re-verification of intermediate steps.
 - **Do not repeat:** Do not treat rc=164 from git diff as "no differences"; stale index.lock does not clear itself; do not manufacture findings to seem useful.
+## 2026-11-18T00:47:00Z — relayed from Light chat (ses_e8d7dfde9ffe7Lx5bYwDXiQCne)
+
+**Context for a fresh context:**
+- Lab was in normal operating state: mapper loop running (pid from LATEST scan 1836), memory repo at commit 4725 with 1 unpushed commit vs gitlab/master, all supervised services up per loop_watchdog.sh --status.
+- Session initiated from opencode tab with model quota exhaustion (free models hit limit; deepseek-v4.1-flash-free and minimax-m3.1-flash both errored).
+- User had just begun a light chat interaction before the model limits were reached.
+
+**What was asked for:**
+- A brief 3-turn chat session where the user entered minimal test inputs: "l", "tes", and ".".
+- The intent was light conversation with an AI assistant; no specific task or workflow was requested.
+
+**What landed:**
+- Session messages recorded in opencode.db session_message table (3 user turns, text: "l", "tes", ".").
+- No assistant responses completed — all three assistant attempts terminated due to provider quota exhaustion (429 FreeUsageLimitError for deepseek-v4.1-flash-free; invalid request/context_length exceeded for minimax-m3.1-flash).
+- No files written, no scripts changed, no commits or tags created by this session.
+- Session ID ses_e8d7dfde9ffe7Lx5bYwDXiQCne persisted in the opencode database.
+
+**Open threads:**
+- Model quota situation: free-tier usage limit was reached; subsequent sessions will need to wait or use a subscribed model.
+- The 3 user turns represent a minimal interaction with no actionable outcomes; no follow-up work derived from this session.
+- Assistant model selection may need adjustment for future sessions (e.g., different provider/model or subscribed tier).
+
+**Do not repeat:**
+- Do not interpret empty or near-empty user turns as substantive requests — they are INCONCLUSIVE per F-012 (signal-36 / empty-probe rules).
+- Do not assume assistant capability when provider returns quota/error; treat as INCONCLUSIVE and retry with available model.
+- Do not leave session messages unprocessed if the session ends unexpectedly; always check for completed assistant turns before closing the relay entry.
+## 2026-11-18T05:33:09Z — relayed from Watchdog kill-wave incident (ses_e8eedcbaaffe0lxhDMT1cxDFdg)
+
+**Context for a fresh context:**
+- Lab supervision stack had been hit by recurring kill waves every ~5-25 min during the ~2.5h test window (03:12–05:33 UTC)
+- Watchdog daemon died 3 times (04:10, 05:10, 05:27); each revival brought temporary recovery but services died in groups
+- Opencode server itself restarted ~5 times in sympathy; the keepalive layer (Termux-side `~/devlab_keepalive.sh`) never fired during two 20+ min gaps — the actual supervision failure
+- Three manual restarts performed using the documented `setsid setsid nohup /root/loop_watchdog.sh --daemon` command; each produced a full useful cycle (scan + commit + push) within ~30s
+- Final verified state at 05:33:09Z: daemon RUNNING (pid 7698), 6/8 services up, 2 flagged for restart within 30s by the live daemon
+
+**What was asked for:**
+- Investigate and document the supervision stack failure during a test window; handle per the AGENTS.md runbook and produce a final report
+
+**What landed:**
+- 3 manual watchdog restarts via the documented one-liner, each spawning a full scan/commit/push cycle (scans 757→765, commits 2353→2364, MASTER_MAP/STORAGE_MAP/LATEST regenerated)
+- Final state verified: 6/8 up with 2 flagged for restart within 30s, daemon running
+- Incident timeline assembled from probe-verified checkpoints (7 timestamps, all captured in `/root/sessions/`)
+- MCP tool catalog flapping noted as cosmetic (4 servers present→absent→present with each restart)
+- Two side observations recorded: sessions-dir oddity at 04:33, MEMORY-CORE F-004 correction by another session
+
+**Open threads:**
+- Root cause UNVERIFIED — prime suspects: Android phantom-process killer / battery memory pressure; the documented device-side mitigation (phantom/battery settings via adb) is pending since the adb transport was down (MASTER_MAP open issue 6)
+- Termux-side keepalive (`~/devlab_keepalive.sh`) dead or broken — outside-proot layer designed to resurrect the watchdog every 5 min never fired during 20+ min gaps; cannot verify/fix from inside proot
+- Two commits pending push at last check; next mapper cycle will push them
+- Signal-36 root cause still unverified; documented countermeasures (retries in parent shell, `trap '' 36`) are in place
+
+**Do not repeat:**
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is a signal-36 kill
+- Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for a live git process first
+- Do not assume an empty probe result is "absent" — report as INCONCLUSIVE and retry
+- Do not skip `trap '' 36` as the first line of any new script
