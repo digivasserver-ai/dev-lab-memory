@@ -8,6 +8,7 @@ rebuilt after a wipe.
 | repo file | live path | role |
 |---|---|---|
 | `master_map.sh` | `/root/master_map.sh` | writes MASTER_MAP.md (system map) atomically |
+| `map_storage.sh` | `/root/map_storage.sh` | the local/mega scan that feeds it: df/ps/who/history → storage_map.db → STORAGE_MAP.md + sessions/*.md atomically |
 | `master_map_probe.py` | `/root/master_map_probe.py` | live data probe behind it (DB counts, SVC_TABLE, git state, ref repos) |
 
 Change the generator, then regenerate with `/root/master_map.sh` — do not patch
