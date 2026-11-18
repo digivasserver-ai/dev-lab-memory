@@ -12266,3 +12266,10 @@ Do not repeat:
 - Do not redo the 4-tab TUI role mapping without a concrete design for the relay mechanism between tabs.
 - Do not assume the kazang service orientation is defined — the user's request was high-level; specifics (pitch, catalog, ordering flow) need to be developed separately.
 - Do not commit any planning notes to the memory repo without verifying they contain no credential-shaped strings or tokens; memory commits go through sync scripts that enforce the evidence/gate checks.
+## 2026-11-18T12:41:18Z — relayed from (untitled) (ses_e1155c74cffeFD3tZl9bXrqnsv)
+
+- **Context for a fresh context:** Lab was in normal operational state: scan 1905 completed at 2026-11-18T12:33:47+00:00, MASTER_MAP.md auto-updated. Phone proot running aarch64 openSUSE Tumbleweed, Samsung SM-S721B (r12s), Android 17/SDK 37.
+- **What was asked for:** Single user turn — reply with exactly: `PROBE-OK-7Q2`. No tool calls, no file operations, pure text interaction.
+- **What landed:** Handoff entry written to `/root/relay_out/ses_e1155c74cffeFD3tZl9bXrqnsv.md`. No scripts changed, no commits, no files modified in the memory repo. The session contained only the probe text.
+- **Open threads:** None — this was a single-probe session with one text turn; no follow-up work, no unfinished tasks.
+- **Do not repeat:** Do not treat an empty or killed probe as a match — it is INCONCLUSIVE. Do not manufacture findings from a single-user-turn session.
