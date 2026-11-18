@@ -1,6 +1,6 @@
 # VAS App Product Map — live UI observation
 
-**Built**: 2026-11-18 | **Source**: `net.kazang.phoenix` (Lesaka VAS) on the SM-S721B, read via the `device-control` MCP skill (`ui_snapshot`, observe/act gated) while the app was authenticated.
+**Built**: 2026-11-18 (extended same day) | **Source**: `net.kazang.phoenix` (Lesaka VAS) on the SM-S721B, read via the `device-control` MCP skill (`ui_snapshot`, observe/act gated) while the app was authenticated.
 **Purpose**: the actual products the operator app offers, mapped from the live UI — complements the owner's vendor-portal catalogue (`KAZANG-PRODUCT-CATALOG.md`) with on-device truth. **Rule 13**: generic product names to customers; this doc is internal.
 
 ## Balance & state (at capture)
@@ -29,8 +29,28 @@ Purchase dialog ("How many vouchers would you like to purchase?") with denominat
 ### OTT vouchers (found via search "OTT")
 `PRODUCTS` result with denominations: **Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000** (and more below fold). Denominations are NOT prices.
 
-## PAY section
-Header visible; contents below fold — not enumerated in this pass (INCONCLUSIVE, not "empty").
+## PAY / LOAD FUNDS section (mapped 2026-11-18 second pass)
+Scrolled to the `LOAD FUNDS` section (header `txtCategoryHeader` = "LOAD FUNDS") — **14 deposit methods**:
+- Ozow Instant EFT (the 2-step `requestPaymentURL` flow, product 20066 in the CLI)
+- Bank Deposit
+- Boxer Deposit
+- Builders Warehouse Deposit
+- Cambridge Deposit
+- EasyPay
+- Game Deposit
+- Jumbo Deposit
+- Lewis Deposit
+- Makro Deposit
+- Pick N Pay Deposit
+- Rhino Deposit
+- Shield Deposit
+- Woolworths Deposit
+
+**Gaming category** (`GAMING` header) — 10 products: **OTT**, Bet.co.za, LottoStar, BluVoucher, Marshalls, TabGold, Yesplay.bet, Steam, Uber, Easyload Gaming.
+This confirms OTT vouchers live under Gaming (not a top-level SELL tile), and resolves the earlier "OTT where?" question.
+
+### Note on mapping method
+The skill has no scroll tool; a single `adb input swipe` (act mode) was used to reveal LOAD FUNDS. Several rapid category taps earlier lost focus to Termux (captured only Termux toolbar) — those were retried with a forced `monkey` launcher until the VAS tree was confirmed (`isVAS=true`). Anything not confirmed is marked INCONCLUSIVE, not "empty".
 
 ## Safety / method
 - `act-enabled` flag touched only for `launch_app` and navigation taps; removed immediately → skill back to **observe-only**.
