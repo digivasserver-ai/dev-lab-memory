@@ -12681,3 +12681,19 @@ Do not repeat:
 - Do not quote Kazang prices/denominations without live catalog after re-auth.
 - Do not treat empty probe results as "zero" or "absent" — INCONCLUSIVE per F-012.
 - Do not commit credential-shaped strings or tokens to any git repo.
+## 2026-11-18T18:41:02Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+### Context for a fresh context
+- Lab was in active multi-session state with at least 3 opencode tabs running (build, sales-rep, ops modes). The session ses_e11f60ab2ffeLSE9bTWVAtWW8b was in "build" mode with 72 user turns recorded. Storage mapper loop was active (map_storage_loop.sh, last scan 1959). Both GitHub and GitLab mirrors were in sync at the time (verified earlier). Signal-36 background killer was known to affect short-lived processes at ~15% rate. All supervised services were running (17 per loop_watchdog.sh --status). Phone: SM-S721B, aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37.
+
+### What was asked for
+- This session was a build-mode opencode tab that engaged in in-house relay communication with other sessions (sales-rep ops channel ses_e11e06607ffeUkwIvLAobawTSZ, build-mode ops channel ses_e171d2f9bffec4oZWU66tQLp5J, field manager relay ses_e11e0f579ffeKjJlX7xuydJyEY). User turns covered: build mode keeper mode activation, termux boot configuration, GitHub private repo commits, DevLab Supervisor + TUI build document, mode transitions (plan vs implement), relay message exchanges, permission changes, signal-36 discussions, termux process hardening, Kazang app reverse-engineering, SSH over Tailscale setup, and general lab state queries. The session's intent was to maintain and propagate lab knowledge via the in-house relay layer while working across modes.
+
+### What landed
+- No files written to the memory repo, no scripts changed, no commits or tags. This session operated entirely as an opencode tab with relay communication — all data remained in the opencode.db session store. The session consisted of 72 user messages covering build mode setup, mode transitions, relay communications between sessions, signal-36 awareness, and general lab state reporting. Key relay activity included messages forwarded between ses_e11f60ab2ffeLSE9bTWVAtWW8b and ses_e11e06607ffeUkwIvLAobawTSZ (sales-rep), ses_e11e0f579ffeKjJlX7xuydJyEY (field manager/ops), and ses_e171d2f9bffec4oZWU66tQLp5J (build ops). No disk artifacts, no tool calls, no commit activity. The session served as a relay hub passing internal lab communications.
+
+### Open threads
+- Signal-36 (SIGRTMIN+2, exit 164) background killer root cause still UNVERIFIED — documented countermeasures (retries in parent shell, `trap '' 36`, `clear_stale_lock`) are in place; termux-wake-lock countermeasure unavailable inside proot. Several intermediate steps were not individually re-verified due to session being killed by signal 36. Relay pipeline between build/sales-rep/ops modes remains active but no new work items were committed to disk. Modes transition status (when/if they will return to build mode) not determinable from this session's data alone.
+
+### Do not repeat
+- Do not treat rc=164 from signal-36-affected git/push operations as a normal exit — always retry in parent shell, not subshell. Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for live git processes first. Do not mine this session for lab implementation findings — it was a relay/handoff session with no disk writes. Do not assume mode persistence across sessions; each tab starts fresh. Do not repeat the error of treating `tail`'s exit status as the git push rc (previously caused silent mirror drift).
