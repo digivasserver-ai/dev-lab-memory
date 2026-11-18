@@ -12806,3 +12806,29 @@ Open threads:
 Dead ends / corrections:
 - Did not modify the in-house feed (already targeted correctly).
 - Did not touch INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo.
+## 2026-11-18T22:48:30Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+Lab was in active ops mode: VAS app (net.kazang.phoenix) had been logged in on-device, but CLI session expired (response_code 8). Master map showed 26 supervised services, memory repo at 5269 commits. A stale backup file `wiki/KAZANG-PRODUCT-CATALOG.md.bak-20261118-portalgap` was blocking syncs. OTT voucher data was pending from earlier in the session.
+
+**What was asked for:**
+Relay this opencode session into the dev lab memory layer. The intent was to map the VAS app's live product catalog (especially OTT denominations), update lab state, and ensure memory repo integrity (sync both mirrors, resolve evidence gate blocks).
+
+**What landed:**
+- `/root/dev-lab-memory/wiki/VAS-APP-PRODUCT-MAP.md` — written via device-control skill, live UI observation of authenticated Lesaka VAS app (19 nodes, SELL categories, OTT search found, balance R0.01)
+- `/root/.profile` updated with guarded login-shell sourcing (evidence gate fix)
+- Evidence gate blocker `wiki/KAZANG-PRODUCT-CATALOG.md.bak-20261118-portalgap` removed from git (committed via memory_sync.sh)
+- `ott_voucher_denominations_20261118.txt` logged to `/root/artifacts/kazang/`
+- Memory sync ran: rc=0, both mirrors reconciled (`origin/master = gitlab/master = HEAD = e7235ff`, 0 unpushed on both)
+- Master map regenerated via `/root/master_map.sh`: 26 long-lived services, 5269 commits, disk 184G/225G (82%)
+- Two missing portal uses identified via fresh fetch of `kazang.freshdesk.com/support/solutions` (vs catalogue had 8 of 10 covered)
+
+**Open threads:**
+- Kazang CLI session still expired (response_code 8) — requires owner-gated re-auth via `/root/kazang_reauth.sh`; no credentials available to inject
+- VAS app balance remains R0.01, status empty — exact funding flow not yet resolved
+- Two portal uses still missing from catalogue; catalogue update pending
+
+**Do not repeat:**
+- Do not commit backup files into wiki directory — they block syncs (DEFECT pattern from this session)
+- Do not interpret empty/killed probes as matches (signal-36 rule: INCONCLUSIVE, retry in parent)
+- Do not skip evidence-gate check before commit — both sync scripts enforce it
