@@ -11538,3 +11538,115 @@ No files were written, no scripts modified, no commits or tags created. The sess
 - Do not re-interpret empty or killed probe results as matches — they are INCONCLUSIVE per F-012.
 - Do not manufacture findings to seem useful; if not determinable from the data, write "not determinable".
 - Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo path.
+## 2026-11-18T00:24:42Z — relayed from Devlab initialization (ses_e87c55b8cffeIABH858iktml0h)
+
+- **Context for a fresh context**: Lab was running with devlab_init.sh initiated. Pre-existing state: memory files intact, loop alive (mapper pid 9279, relay pid 11449), watchdog alive. STORAGE_MAP.md and MASTER_MAP.md instructions had already been updated during this session.
+
+- **What was asked for**: User triggered "devlab init" to initialize the dev lab memory layer and ensure core services were running.
+
+- **What landed**: devlab_init.sh was invoked but timed out during the scan portion. No files were written, no scripts changed, no commits/tags generated from this session. Multiple model switches occurred (beam-free → thinkingmachines/inkling → deepseek-ai/deepseek-v4.1-flash). System instructions for STORAGE_MAP.md and MASTER_MAP.md were updated by the environment during the session.
+
+- **Open threads**: devlab_init.sh scan portion did not complete. The init timeout left the lab's core services in their pre-init state. No verified facts or commits emerged from this session. Next session should retry devlab init from a known-good state.
+
+- **Do not repeat**: Do not re-attempt devlab init until the scan portion is verified to complete. The transport timeout (provider.transport timeout waiting for response headers) suggests external model connectivity issues — avoid re-initiating init under the same network conditions.
+## 2026-11-18T00:20:00Z — relayed from Greeting (ses_e160d089effe0UgwmfdCIhe0Ca)
+
+- **Context for a fresh context:** Lab memory layer active; memory_sync.sh, github_sync.sh, gitlab_sync.sh under active development; watchdog supervises 17 services; both GitHub and GitLab mirrors at a5bbdc1 with parity OK after last mem sync; phone proot running openSUSE Tumbleweed aarch64.
+
+- **What was asked for:** Relay opencode session ses_e160d089effe0UgwmfdCIhe0Ca (title: Greeting, 6 user turns) into the dev lab memory layer as a handoff markdown entry per INBOX.md house style.
+
+- **What landed:** One markdown file written at `/root/relay_out/ses_e160d089effe0UgwmfdCIhe0Ca.md`; session data captured: 3 WhatsApp inbound messages from 34283234304034 (2× "Hi", 1× "Practice sales demo") reported as untrusted data; three fixes verified in sync scripts: (1) git_add_safe lock guard against stale index.lock via `ps -eo pid,comm`; (2) evidence gate waiting 75s + sweep for temp-leftover 2-min grace; (3) reconcile no longer gated behind rc=0. memory_sync completed rc=0, both mirrors at a5bbdc1, parity both-mirrors-identical.
+
+- **Open threads:** None — all three fixes applied and verified; watchdog running with pid 15289; mapper loop self-reconciles each cycle with push-only origin+gitlab at same SHA.
+
+- **Do not repeat:** Defect-44 (`|| true` around commit that hid drift), stale-index-lock without `ps -eo pid,comm` guard, evidence gate retry too fast for 2-min sweep grace (three consecutive blocked → run failure). All three resolved in this relay.
+## 2026-11-18T00:27:00Z — relayed from Greeting (ses_e8bfc82e6ffeZcEISJvqP7OBP0)
+
+### Context for a fresh context
+- Session had 12 user turns, all brief greetings ("hi" or "."); no assistant tool calls or device interactions observed.
+- Lab state not determinable from this session's sparse greeting-only content.
+
+### What was asked for
+- The session carried only greeting messages; no specific intent, task, or ask was present.
+- No files, paths, or follow-up actions were requested.
+
+### What landed
+- Zero tool calls, zero file writes, zero commits or tags.
+- The 12 user messages read: "hi", "hi", ".", "hi", "ho", "hi", ".", "hi", "hi", "hi", "hi", "hi".
+- No assistant rows with tool outcomes were found for this session.
+- Confirmed via `python3 sqlite3` uri=ro against `/root/.local/share/opencode/opencode.db`, selecting user messages where session_id matches.
+
+### Open threads
+- No work was initiated or completed by this session.
+- The greeting-only nature leaves no actionable items, no unfinished paths, and no defects to report.
+- Any assumption of intent beyond "greeting" would be manufactured.
+
+### Do not repeat
+- Do not expect meaningful content or work output from greeting-only sessions.
+- Do not treat "hi"/"." user turns as evidence of lab state, intent, or findings.
+- Do not relay this session as a source for context, tasks, or verified facts.
+## 2026-11-18T00:22:58Z — relayed from NVIDIA Brev login --org-id deprecation (ses_e8c9b4a54ffe6wtdS6Je1neW6M)
+
+**Context for a fresh context:**
+- Lab was in degraded state: mapper loop dead, stale git mirror, signal-36 kills hitting short-lived processes (~15%).
+- Session started with Brev CLI verification; user had pasted API key into chat.
+- This proot has Brev installed at `/usr/local/bin/brev`; credentials live at `~/.brev/credentials.json`.
+
+**What was asked for:**
+- Verify Brev login works in this proot and assess the integration state.
+- Check if the Brev API key ends up in backup tarballs or the memory git repo.
+- Determine next steps for the Brev integration.
+
+**What landed:**
+- Brev login VERIFIED working in this proot: `brev ls` / `brev org ls` both rc=0.
+- Active org: `digivas.server-a95ee3-rmp4` (`org-3LBnWRKHCYXOlgpNswPxmGY4PPu`) — matches the org in the user's paste.
+- 1 instance running: `nemoclaw-3c62f9` — `q3prfpasx`, machine `n2d-standard-4`, build COMPLETED, shell READY, **no GPU** (CPU-only).
+- `brev exec nemoclaw-3c62f9 "hostname; uptime; nproc"` → works: `nemoclaw-3c62f9-inst-3lbnv6ipdnobtc01n8mddicgogw`, up ~40 min, 4 vCPU.
+- Key safety VERIFIED: `/root/.brev/credentials.json` is **outside** `/root/dev-lab-memory` → **not in the memory git repo**.
+- Key not in backup tarballs: 0 hits across 10,360 entries in `terminal-backup-20261025_134051.tar.gz`.
+- Caveat: the key **is in `opencode.db`/`opencode.log`** (known exposure from chat paste), per lab policy keys are disposable; swap runbook is `dev-lab-memory/CREDENTIALS.md`.
+- The trailing `bak-3LBpNBL4qzAOXmNJe6n1vX4Msz3: command not found` at end of paste was a harmless shell typo — no auth or org side effect.
+
+**Open threads:**
+- Brev integration not yet recorded in memory layer (no wiki doc or MEMORY-CORE line written).
+- No GPU instances probed yet; obvious next step is `brev search --sort price`.
+- Whether to add a wiki doc + MEMORY-CORE line for the Brev integration (user can request via "record Brev in the memory layer").
+
+**Do not repeat:**
+- Do not treat rc=164 from git as "no changes" — retry in parent shell, not subshell.
+- Do not assume the key is absent just because it's not in the memory repo or backups; the known location is `opencode.db`.
+- Do not ignore signal-36 exposure on short-lived processes; use `trap '' 36` and retry in parent.
+## 2026-11-18T01:01:00Z — relayed from Docker Sandboxes API concepts (ses_e87dd0a10ffe1Uhh5hz7ejBvym)
+
+Context for a fresh context:
+- Lab state: memory sync active, last scan scan_id 1833 at 2026-11-18T00:28:34+00:00 (MASTER_MAP.md, LATEST.md)
+- Session began with Cloud Sandboxes API credits inquiry, then expanded to cloud terminal, GPU, Oracle VM, and dev lab setup
+- User identity: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 16 inside Termux
+
+What was asked for:
+- Docker Sandboxes API concepts and sandbox lifecycle management (creation, inspection, deletion, waiting for running state)
+- Cloud sandbox kit selection and artifact preparation for custom environments
+- GPU allocation and model provider credentials for AI agent workloads
+- Oracle Cloud VM setup and dev lab environment configuration
+- Device connection and lab integration topics
+
+What landed:
+- Session traversed Docker Sandboxes API documentation: sandbox creation methods (bundled kits, custom kits, registry images, prepared images), resource naming (sandboxes/<uid>), pagination for list results, management vs sandbox endpoints, token-based authentication
+- Discussed $250 Cloud Sandboxes credits offer and kit catalog (shell, claude, codex, cursor, devin, docker-agent, gemini, opencode bundles)
+- Covered Nvidia Cloud terminal availability and GPU allocation questions
+- Addressed Oracle Cloud VM setup considerations and dev lab environment configuration
+- Explored device connection and lab integration topics
+- No files written to memory repo; this is a relay handoff only
+
+Open threads:
+- Specific cloud sandbox setup implementation: cloud provider credentials, kit artifact preparation, GPU model provider credential configuration
+- Oracle Cloud VM detailed configuration steps
+- Device connection setup and verification for the lab phone (SM-S721B)
+- GPU allocation and model provider credential setup for AI agent workloads
+
+Do not repeat:
+- Re-exploring basic Docker Sandboxes API concepts already covered in this session
+- Re-credits inquiries ($250 offer) without new setup progress
+- Re-covering general dev lab orientation unless specifically needed
+- This session's flow from API credits → Nvidia terminal → Oracle VM → lab setup should not be repeated wholesale
+- Avoid re-visiting already-resolved topics: signal 36 trap, atomic write conventions, devscope deny-first gates
