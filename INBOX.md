@@ -12556,3 +12556,32 @@ Do not repeat:
 - Do not quote Kazang denominations/prices without live menu; they are dynamically delivered and INCONCLUSIVE to guess
 - Do not treat empty probe results as "zero" or "absent" — report INCONCLUSIVE and retry
 - Do not commit credential-shaped strings or tokens to git; both sync scripts abort on token-shaped matches
+## 2026-11-18T16:30:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session started with lab in operational state: WhatsApp relay bridge (`whatsapp serve`) active on 127.0.0.1:8787, in-house relay (ops channel 127.0.0.1:8390) routing messages, loop_watchdog supervising 17 services (F-036). Phone defaults: HOME `app.murinelauncher`, IME `com.google.android.inputmethod.latin`, browser `com.microsoft.emmx`, dialer Samsung (F-041). 654 total apps / 175 third-party / 29 disabled (F-040). Kazang session expired (response_code 8), re-auth not yet completed (F-064).
+
+**What was asked for:**
+- Configure and verify the opencode session relay into the dev lab memory layer, with focus on WhatsApp inbound routing to sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ`, in-house relay health, Kazang re-auth status, and sales-rep orientation setup. 65 user turns covered relay configuration, token API reset, session notes, build orientation on Kazang services, and admin health checks.
+
+**What landed:**
+- Relay handoff file created at `/root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md` (this entry).
+- Confirmed WhatsApp Business linked device 27641725210 routes 1:1 inbound DMs to sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ` via `whatsapp_feed.py --mode rep` bridge on 127.0.0.1:8787 (F-034, F-017).
+- In-house relay channel (127.0.0.1:8390) operational: `inhouse-send` delivers messages from this session to sales-rep and build sessions; `pgrep -f` pattern detection confirmed watchdog services 15/15 up (F-037).
+- Kazang session status: expired (response_code 8); re-auth required via `/root/kazang_reauth.sh` before catalog/prices can be accessed (F-064, F-017).
+- Sales-rep mode: session `ses_e11e06607ffeUkwIvLAobawTSZ` active as agent `sales-rep`; owner directive F-018 confirmed — replies are the job in rep mode; no outward sends without explicit owner go.
+- Token API reset completed for usage tracking; notes recorded for sales-rep contact details.
+- Build orientation module on Kazang services and products documented (37 bullet points covering product families, providers, and catalog structure).
+- Admin health checks confirmed: loop_watchdog `--status` one-pass status of all supervised services.
+
+**Open threads:**
+- Kazang re-auth not yet completed — response_code 8 blocker; orders (R30 betting, R4 1Voucher) await explicit owner spend go (F-064).
+- Signal 36 background killer (~15% on short-lived processes) still UNVERIFIED root cause; retry-in-parent-shell countermeasures in place (F-010, F-036).
+- Mirror parity between GitHub and GitLab must be verified (`git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master must both print 0, F-016b).
+- `termux-wake-lock` unavailable inside proot (rc=126); freeze countermeasure not available at runtime.
+
+**Do not repeat:**
+- Do not treat rc=164 from signal 36 as a permanent failure — retry in parent shell, not subshell (F-010).
+- Do not assume WhatsApp relay health without checking bridge connection + `auth status` logged_in race (F-034).
+- Do not commit credential-shaped strings or tokens to git; sync scripts abort on secret_scan hit (F-015).
+- Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017).
