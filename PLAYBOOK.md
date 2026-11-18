@@ -1382,3 +1382,12 @@ The pasted static RE report (never committed) claimed APK size `13,093,092 bytes
 
 Both local files are byte-identical to the on-device APK. The reported hash is the real hash with `3da` dropped; the size matches no file anywhere. Corrected doc written as `wiki/KAZANG-PHOENIX-RE.md` with the right evidence line.
 
+
+### Admin research loop — one-shot vs supervisor + sender identity leak (VERIFIED/DEFECT 2026-11-18)
+| what | evidence | status |
+|---|---|---|
+| `admin_loop.sh` runs four loops once then `main "$@"` at EOF — no `while` — but was supervised in SVC_TABLE as a persistent service (pattern `admin_loop`); watchdog saw DOWN every pass, restarted it, and each partial pass relayed duplicate Kazang/PING rows | `loop_watchdog.log` 15:19:06 DOWN, 15:19:09 START FAILED (backoff 300s), 15:24:53 DOWN; relay rows 120-126 | DEFECT 2026-11-18 |
+| Fix: `/root/admin_loop_daemon.sh` wrapper runs one pass then sleeps 300 s; SVC_TABLE entry switched to daemon + pattern `admin_loop_daemon` (backup `loop_watchdog.sh.bak-20261118-adminoneoff`) | watchdog `--status` → `admin research loop up`, 25/25 up, no gap; `admin_loop_daemon.log` `pass rc=0 next in 300s` | VERIFIED 2026-11-18 |
+| Sender identity leak: the daemon inherited `OPENCODE_SESSION_ID=ses_e11e0f579ffeKjJlX7xuydJyEY` from the launching shell, so admin messages were stamped `from: ops` (my id) — rows 125/126 | relay `/messages?after_rowid=118`: rows 125/126 `sender=ses_e11e0f579...`, rows 127/128 after fix `sender=ses_e11dd62a2ffe9Bsag46RBPQc2g` | DEFECT 2026-11-18 |
+| Fix: daemon exports the correct `OPENCODE_SESSION_ID="ses_e11dd62a2ffe9Bsag46RBPQc2g"`; restarted via `setsid ... env -u OPENCODE_SESSION_ID` | relays 127/128 stamped with the admin id; backup `admin_loop_daemon.sh.bak-20261118-identity` | VERIFIED 2026-11-18 |
+| My own error: a PONG claimed "25/25 up" while the live check was 24/25 (admin loop down) — corrected in the next relay; lesson: re-check before asserting a count, never from the previous message | `loop_watchdog.sh --status` at 15:23 showed `24/25 up, supervision gap: 1` | DEFECT 2026-11-18 |
