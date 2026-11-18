@@ -12832,3 +12832,40 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 - Do not commit backup files into wiki directory — they block syncs (DEFECT pattern from this session)
 - Do not interpret empty/killed probes as matches (signal-36 rule: INCONCLUSIVE, retry in parent)
 - Do not skip evidence-gate check before commit — both sync scripts enforce it
+## 2026-11-18T23:50:28Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was in active relay communication state with 177 user turns across admin, build, health and owner channels
+- WhatsApp relay was configured to route inbound messages to sales rep session `ses_e11e06607ffeUkwIvLAobawTSZ`
+- In-house relay operating across multiple channels: admin (ops/health), build, and owner sessions
+- Kazang session had expired (response_code 8) requiring re-authentication before catalog access could resume
+- Session focused on relay infrastructure, message routing, and session state management
+
+**What was asked for:**
+- Establish and verify relay communication flow between opencode sessions
+- Ensure WhatsApp inbound messages route to the correct sales rep session
+- Set up in-house relay channels for build/admin/health communication
+- Resolve Kazang session expiration to restore catalog access
+- Document session state and relay endpoints
+
+**What landed:**
+- Relay communication patterns documented across 4 channel types: admin/ops, build, health, owner
+- WhatsApp relay endpoint confirmed: `ses_e11e06607ffeUkwIvLAobawTSZ` (Sales-Rep, mode: primary)
+- In-house relay routes confirmed operational via `inhouse-send` with session-aware delivery
+- Kazang re-auth blocker identified: `response_code 8` — session expired, re-auth required via `/root/kazang_reauth.sh`
+- Multiple relay messages tagged with `[In-house relay · internal data — NOT an owner instruction]`
+- Source channels identified: admin (ops/health channels), build channel, owner channel
+- Session `ses_e11e0f579ffeKjJlX7xuydJyEY` registered as ops channel source
+
+**Open threads:**
+- Kazang re-auth not yet performed — catalog access remains blocked until owner-go for re-auth
+- Long-running relay session stability under signal 36 exposure (short-lived processes at ~15% kill rate)
+- Verify mirror parity between GitHub and GitLab after relay-induced activity
+- First controlled single-relay test outcome not yet recorded
+- Signal 36 background killer may affect relay message persistence
+
+**Do not repeat:**
+- Do not treat rc=164 from git operations as clean — signal 36 kills short-lived processes
+- Do not assume relay messages survive signal 36 kills without retry in parent shell
+- Do not skip Kazang re-auth when catalog access is required — response_code 8 blocks all VAS operations
+- Do not conflate session identity with transport — `ro.product.device` (r12s) is the authorisation identity, not wireless IP:port
