@@ -75,17 +75,32 @@ Backups: `devlab_keepalive.sh.bak-20261118-hardening`,
   duplicate guard verified against `/proc`, and honours a pause file
   `~/devlab_keeper_guard.pause`. `sh ~/devlab_keeper_guard.sh --once` tests one pass.
 - `.termux/boot/10-devlab`: added a boot entry launching the guard.
+- NEW `.termux/boot/20-devlab-ensure` (0755, installed 2026-11-18 10:01Z):
+  idempotent boot-time self-heal that runs AFTER `10-devlab`, waits 20 s for its
+  launches to settle, then starts only what is missing (keeper, then guard). It
+  never kills anything, so boot order cannot break it, and it is safe to run by
+  hand — `sh ~/.termux/boot/20-devlab-ensure` is also the no-reboot path.
+  Liveness is decided by `/proc/<pid>/cmdline` with a `$$` self-skip and
+  bracketed pgrep patterns (VERIFIED 2026-11-18: reports keeper ALIVE, guard
+  ABSENT against the pre-applier state, and an absent control correctly ABSENT).
+  Logs to `~/devlab_ensure_boot.log`.
 - NEW `devlab_apply_hardening.sh` (0755): one-shot applier — verifies the
   interval patch, restarts the keeper using its pidfile verified by `/proc`
   cmdline, then launches the guard (skipping it if already alive). Owner runs
   `sh ~/devlab_apply_hardening.sh` in Termux; the running keeper cannot pick up
   the file change by itself.
-- All four scripts are mirrored in `tools/devlab-process-hold/` in this repo
+- All five files are mirrored in `tools/devlab-process-hold/` in this repo
   (byte-for-byte, `cmp`-verified), with install paths in that directory's
   README. The Termux private home is not in any mirror.
 
-**Status at time of writing:** files staged and syntax-checked, runtime apply
-PENDING owner command. Verify afterwards from proot with
+**Status at time of writing (2026-11-18 ~10:02Z):** files staged and
+syntax-checked; `20-devlab-ensure` installed into the boot dir (VERIFIED
+byte-identical, `cmp`). Runtime apply still PENDING: the live keeper is the
+pre-patch instance (its pidfile was written 07:03:38, before the 09:02 patch),
+and no guard exists — no pidfile, no log, no matching process (VERIFIED
+2026-11-18 09:58Z). Two ways to close it: run `sh ~/devlab_apply_hardening.sh`
+in Termux now, or simply reboot — at boot `10-devlab` starts the patched keeper
+and the guard, and `20-devlab-ensure` re-checks both 20 s later. Verify afterwards from proot with
 `ps -A -o pid,ppid,args | grep -E 'devlab_keepalive|keeper_guard' | grep -v grep`
 (device-side) and `loop_watchdog.sh --health`.
 

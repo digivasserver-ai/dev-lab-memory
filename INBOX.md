@@ -12128,3 +12128,14 @@ Do not repeat:
 - **What landed**: Relay entry written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md per house style.
 - **Open threads**: None — single-turn greeting session completed.
 - **Do not repeat**: No prior sessions to avoid; this is a standalone greeting relay.
+## 2026-11-18T09:56:00Z — relayed from Greeting (ses_e11f43bbfffeX4m1Vq6aJg6leu)
+
+- **Context for a fresh context**: Lab was in default dev-unlimited agent mode; opencode session ses_e11f43bbfffeX4m1Vq6aJg6leu started with basic greetings and quickly transitioned to sales-rep mode activation. Phone proot on Samsung SM-S721B (r12s), Android 17/SDK 37, aarch64 openSUSE Tumbleweed.
+
+- **What was asked for**: User wanted to switch to sales-rep role and requested orientation/onboarding into that role, including ensuring functions were operational and coming up with an orientation layer for AI models.
+
+- **What landed**: Sales-rep mode activated via user directive "sales mode activate". Model confirmed role shift and responded to orientation queries. No files written, no scripts changed, no commits/tags — this is a mode/state handoff only. Session messages show user progressively requesting sales-rep activation and orientation.
+
+- **Open threads**: User asked to "make sure your functions are up" and to "come up with orientation layer for ai models" — these remain at the conceptual/planning stage. No concrete orientation layer was generated; the session ended with the model acknowledging the protocol.
+
+- **Do not repeat**: This session re-did the sales-rep mode transition that had already been initiated; next relay should watch for duplicate "sales mode activate" prompts and avoid re-triggering the mode switch if already active. The orientation-layer request was noted but not acted upon in this turn.

@@ -1,0 +1,58 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# 20-devlab-ensure - idempotent self-heal for the outer process hold.
+#
+# WHY: 10-devlab starts the proot stack, the keeper and the keeper guard at OS
+# boot. If any of those launches fails (Termux:Boot timing, a SIGKILL, a partial
+# run), nothing retries until the next reboot - the same unwatched-gap that let
+# the keeper sit dead for 24h53m on 2026-11-16. This entry runs a few seconds
+# later and starts ONLY what is missing.
+#
+# Deliberately never kills anything, so boot order does not matter and this is
+# safe to run at any time, including by hand:
+#     sh ~/.termux/boot/20-devlab-ensure
+#
+# Liveness is decided by /proc/<pid>/cmdline, never by pidfile: a stale pidfile
+# is non-empty while its process is dead (DEFECT-16). The bracket in each pgrep
+# pattern keeps the check from matching its own command line.
+trap '' 36
+PREFIX=/data/data/com.termux/files/usr/bin
+HOME_DIR=/data/data/com.termux/files/home
+LOG="$HOME_DIR/devlab_ensure_boot.log"
+
+say() { printf '%s %s\n' "$(date -Is)" "$*" >>"$LOG"; }
+
+# alive <pgrep-regex> <fixed-cmdline-string>
+alive() {
+  for p in $("$PREFIX/pgrep" -f "$1" 2>/dev/null); do
+    [ "$p" = "$$" ] && continue
+    grep -aq "$2" "/proc/$p/cmdline" 2>/dev/null && return 0
+  done
+  return 1
+}
+
+say "boot ensure start"
+"$PREFIX/termux-wake-lock" >/dev/null 2>&1
+
+# let 10-devlab's launches settle before declaring one missing
+sleep 20
+
+if alive 'devlab_keepalive[.]sh' 'devlab_keepalive.sh'; then
+  say "keeper alive"
+else
+  say "keeper ABSENT - starting"
+  setsid nohup "$PREFIX/sh" "$HOME_DIR/devlab_keepalive.sh" \
+    >>"$HOME_DIR/devlab_keepalive.log" 2>&1 &
+  sleep 2
+fi
+
+if alive 'devlab_keeper_guard[.]sh' 'devlab_keeper_guard.sh'; then
+  say "guard alive"
+else
+  say "guard ABSENT - starting"
+  setsid nohup "$PREFIX/sh" "$HOME_DIR/devlab_keeper_guard.sh" \
+    >>"$HOME_DIR/devlab_keeper_guard.log" 2>&1 &
+  sleep 2
+fi
+
+say "after: keeper=$("$PREFIX/pgrep" -cf 'devlab_keepalive[.]sh' 2>/dev/null) guard=$("$PREFIX/pgrep" -cf 'devlab_keeper_guard[.]sh' 2>/dev/null)"
+say "boot ensure done"
