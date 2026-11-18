@@ -12182,3 +12182,14 @@ Do not repeat:
 **Do not repeat:**
 - Do not treat a greeting-only session as having any findings or verified state.
 - Do not infer intent or outcomes from empty or killed probes in future sessions.
+## 2026-11-18T00:00:00Z — relayed from Plan (ses_e11dd62a2ffe9Bsag46RBPQc2g)
+
+- **Context for a fresh context:** This was a new Plan mode session just starting on the lab dev platform (aarch64 openSUSE Tumbleweed proot, Samsung SM-S721B, Android 17/SDK 37). The lab had 17 supervised services running per `loop_watchdog.sh --status`, memory repo at `2e908e6` with both mirrors in sync, and the session was initiated with a simple "hi" greeting.
+
+- **What was asked for:** User turned on Plan mode and said "hi" — intent was to initiate a planning conversation, not to execute any implementation work.
+
+- **What landed:** Assistant responded in Plan mode greeting (no file modifications performed; Plan mode by design defers all implementation until switched to an execution agent). No scripts changed, no commits, no tags. The session remained purely conversational.
+
+- **Open threads:** None — this was a greeting-init only. No unfinished work, no deliberate non-fixes, nothing left unverified.
+
+- **Do not repeat:** N/A — no dead ends or corrections in this session; next Plan-mode session should expect the same greeting-response pattern.
