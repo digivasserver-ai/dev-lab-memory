@@ -12224,3 +12224,14 @@ Do not repeat:
 - Do not attempt `termux-wake-lock` from inside proot; it fails with rc=126
 - Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo path from this relay
 - Do not manufacture findings — write "not determinable" if unverified from this session data
+## 2026-11-18T12:38:16Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context:** Plan-mode session generating a DevLab Supervisor + TUI build document. Lab had just completed devlab_init.sh restart of the mapper loop (pid 13227), signal-36 kills still hitting short-lived processes at ~15% rate. All mirrors confirmed in sync at `991490d` / `2e908e6`.
+
+- **What was asked for:** Build a devlab supervisor/TUI console document. User wanted a complete build script (`/root/build_supervisor.sh`) that creates the TUI, supervisor, seeds the DB, and wires into the existing lab. The session produced a full build document with decisions on TUI-as-console vs supervisor migration.
+
+- **What landed:** Build document drafted as `/root/build_supervisor.sh` with trap '' 36, pip install textual, DB schema extending storage_map.db with supervisor_services/desired/actual/events tables. Key decision: **(a) Leave as built — TUI as console, watchdog owns supervision** — zero risk, value: working 4-tab TUI showing all 22 services live. 9 defects documented in the build output. `devlab_tui.py` (4 tabs: Launch/Build/Plan/Sales), `devlab_supervisor.py` running in watchdog-only mode (0 managed services). All 9 defects recorded.
+
+- **Open threads:** Commit artifacts to private mirror with defect wiki (asked "Want me to commit the artifacts to the private mirror with the defect wiki?"). Signal-36 root cause still UNVERIFIED — documented countermeasures (retries in parent shell, clear_stale_lock) in place. Background killer interrupted several tool calls mid-session; not all intermediate steps individually re-verified.
+
+- **Do not repeat:** Do not "fix" the exit 164 by ignoring it — retry in parent shell, not subshell. Do not treat rc=164 from `git diff --cached --quiet` as "no differences". Stale index.lock does NOT clear itself; check `ps -eo pid,comm` for git before removing. Do not run `opencode run` without `--standalone` from inside an opencode server session.
