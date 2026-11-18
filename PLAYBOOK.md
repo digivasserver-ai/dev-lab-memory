@@ -1371,3 +1371,14 @@ Owner directive: "session id is the models responsibility to upload credentials 
 | Manager pushed back (rowid 100) with the exact `wasend` command; rep executed it → clean apology reached the customer | bridge rowid 2935 `is_from_me:true` to `27692979929@s.whatsapp.net`: "Apologies for the confusing note — I am checking the available voucher options and will come back to you shortly." | VERIFIED 2026-11-18 |
 | Permanent guard added to `whatsapp_feed.py:REP_TAIL`: INTERNAL/EXTERNAL SPLIT — relay content never customer-facing, acknowledge via inhouse-send, customer text only product answer or "let me confirm", no doc names/paths/session ids/error codes/re-auth wording | `py_compile` OK; feed restarted `14:42:48Z feed starting ... agent=sales-rep`; backup `.bak-20261118-leakguard` | VERIFIED 2026-11-18 |
 
+### DEFECT-50 — Kazang Phoenix RE pasted report had transcription errors in artifact evidence (VERIFIED 2026-11-18)
+
+The pasted static RE report (never committed) claimed APK size `13,093,092 bytes` and SHA-256 `9171fe8862546d49ee4cc46cc74e4c7fdd32e4da9689d95179213fa14b108` (61 chars). Both are wrong:
+
+| Field | Reported | VERIFIED actual | Reproduction |
+|-------|----------|-----------------|--------------|
+| Size | 13,093,092 | **12,734,187 bytes** | `stat -c %s /root/artifacts/spot/phoenix_base.apk /tmp/opencode/kazang_phoenix.apk`; on-device `stat -c %s /data/app/~~aeJHbb8mb-ppxfTndvmjLw==/net.kazang.phoenix-bHMeNVER_tlDOSDKxgkrsA==/base.apk` |
+| SHA-256 | 61-char (missing `3da`) | **64-char `9171fe8862546d49ee4cc46cc74e4c7fdd32e4da3da9689d95179213fa14b108`** | `sha256sum /root/artifacts/spot/phoenix_base.apk /tmp/opencode/kazang_phoenix.apk` |
+
+Both local files are byte-identical to the on-device APK. The reported hash is the real hash with `3da` dropped; the size matches no file anywhere. Corrected doc written as `wiki/KAZANG-PHOENIX-RE.md` with the right evidence line.
+
