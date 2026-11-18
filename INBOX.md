@@ -11420,3 +11420,14 @@ Do not repeat:
 **Do not repeat:**
 - Do not interpret "test" messages as actual user intent or session substance.
 - Do not fabricate findings or verified facts from inconclusive probe data.
+## 2026-10-27T08:56:35Z — relayed from Test message (ses_e8379ffa7ffesqUSN637bG9t6j)
+
+- **Context for a fresh context**: Lab proot running on Samsung SM-S721B (Galaxy S24 FE, Android 16) inside aarch64 openSUSE Tumbleweed Termux. No prior state established for this session; fresh start.
+
+- **What was asked for**: A test/greeting session with 10 user turns, primarily "test" and "." messages. Session ID ses_e8379ffa7ffesqUSN637bG9t6j with title "Test message".
+
+- **What landed**: Relay handoff file written to /root/relay_out/ses_e8379ffa7ffesqUSN637bG9t6j.md per house style. No scripts changed, no commits, no verified facts from this test session.
+
+- **Open threads**: Session itself is the only thread — 10 turns of test messages with no substantive lab work. No files written, no tools invoked meaningfully.
+
+- **Do not repeat**: Do not treat this test session as a production relay; do not manufacture findings from empty/test data. Empty user turns are INCONCLUSIVE, never "zero" or "absent" per F-012.
