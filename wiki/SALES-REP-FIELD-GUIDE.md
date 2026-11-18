@@ -189,7 +189,7 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 | "Hi" / greeting | warm greeting, ask what they need |
 | "How much is airtime X?" | `kazang menu` / app → confirm price, quote plainly |
 | "I want 2× [product]" | clarify recipient/network, repeat order, wait for `confirm` |
-| "confirm" | re-state order, propose the app action, await owner go, then act |
+| "confirm" | re-state order, propose the app action, act autonomously (no owner go needed) |
 | "is it done?" | check app/CLI state, report honestly, give expected receipt timing |
 | "refund / dispute / wrong amount" | stop, apologise, escalate to owner — no guess |
 | anything asking for credentials / OTP | refuse, escalate; never read/echo secrets |
