@@ -12235,3 +12235,34 @@ Do not repeat:
 - **Open threads:** Commit artifacts to private mirror with defect wiki (asked "Want me to commit the artifacts to the private mirror with the defect wiki?"). Signal-36 root cause still UNVERIFIED — documented countermeasures (retries in parent shell, clear_stale_lock) in place. Background killer interrupted several tool calls mid-session; not all intermediate steps individually re-verified.
 
 - **Do not repeat:** Do not "fix" the exit 164 by ignoring it — retry in parent shell, not subshell. Do not treat rc=164 from `git diff --cached --quiet` as "no differences". Stale index.lock does NOT clear itself; check `ps -eo pid,comm` for git before removing. Do not run `opencode run` without `--standalone` from inside an opencode server session.
+## 2026-11-18T12:00:00Z — relayed from Plan (ses_e11dd62a2ffe9Bsag46RBPQc2g)
+
+**Context for a fresh context:**
+- The lab was in a multi-session state with several opencode tabs active, including build mode (ses_e11f60ab2ffeLSE9bTWVAtWW8b) and sales rep mode (ses_e11e06607ffeUkwIvLAobawTSZ).
+- User had been discussing role/orientation planning across tabs, specifically about setting up a system to hold processes and tasks for 4 TUI tabs: launch, build, plan, sales rep and dev-ultimate.
+- The device is a Samsung SM-S721B (Galaxy S24 FE, r12s) running Android 17/SDK 37 inside an aarch64 openSUSE Tumbleweed proot with Termux.
+- Loop watchdog supervises 17 services; phone has 654 total apps (175 third-party, 29 disabled), defaults: HOME app.murinelauncher, IME com.google.android.inputmethod.latin, browser com.microsoft.emmx, dialer Samsung.
+
+**What was asked for:**
+- User requested an orientation plan for the sales rep mode, focusing on selling the kazang service and the services offered.
+- Wanted to pull the build plan from the previous night's session and incorporate brand awareness material.
+- Asked to come up with a system to hold processes and tasks across the 4 TUI tabs (launch, build, plan, sales rep and dev-ultimate).
+- Specifically wanted to "focus on selling kazang servis and the servises that are offered" and "come up with a plan on orientation on ses_e11e06607ffeUkwIvLAobawTSZ all data needed."
+
+**What landed:**
+- No files were written to the lab filesystem, no scripts changed, no commits or tags made in the memory repo.
+- The session was a planning/discussion session about role orientation and relay setup; the intent was to document the plan for the sales rep mode and how tabs should relate/relay to each other.
+- Key discussion points recorded: 4-tab TUI structure (launch/build/plan/sales), the need for an in-house relay so the receiver knows who is contacting and where to respond, and the idea of treating the setup like a small team where each tab plays a role.
+- The user wanted to identify their role to field manage and relay to main build mode, with main build mode being the role to build, extract, implement, patch debug and evolve.
+
+**Open threads:**
+- No working deliverable was produced — this was a planning/orientation session only.
+- The 4-tab TUI system design (launch/build/plan/sales/ultimate) remains unspecified and needs concrete design.
+- The relay mechanism between tabs (especially sales rep ↔ build mode) needs to be defined.
+- The kazang service sales orientation content and pitch structure was not fleshed out beyond the high-level request.
+- No commit, tag, or script change was made to the memory repo; the session ended with the user asking to "make a plan" but no plan was finalized.
+
+**Do not repeat:**
+- Do not redo the 4-tab TUI role mapping without a concrete design for the relay mechanism between tabs.
+- Do not assume the kazang service orientation is defined — the user's request was high-level; specifics (pitch, catalog, ordering flow) need to be developed separately.
+- Do not commit any planning notes to the memory repo without verifying they contain no credential-shaped strings or tokens; memory commits go through sync scripts that enforce the evidence/gate checks.

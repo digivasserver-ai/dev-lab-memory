@@ -241,3 +241,35 @@ EOF
   VERIFIED: 20/20 up, feed target confirmed. Lesson: verify the running feed's
   `--session` AND the SVC_TABLE line agree after any retarget, and confirm with
   a real inbound before declaring a relay healthy.
+
+## Relay retarget 2026-11-18 (owner directive) — all DMs to the Sales-Rep session
+
+- **Target**: `ses_e11e06607ffeUkwIvLAobawTSZ` — title "Sales-Rep", agent
+  `sales-rep`, **MAIN** OpenCode server. Launch command (in `loop_watchdog.sh`
+  SVC_TABLE, 23-service table): `/root/bin/python3 /root/whatsapp_feed.py
+  --session ses_e11e06607ffeUkwIvLAobawTSZ --mode rep`.
+- **Why no `--server :49375`**: the nested desk config defines only the
+  `sales-desk` agent; the target session's stored agent is `sales-rep`, which
+  exists only in the main server config. VERIFIED 2026-11-18 by diffing
+  `/api/config`: main = 7 `sales-rep` hits, nested = 2 `sales-desk` / 0
+  `sales-rep`. Pointing the feed at `:49375` cannot resolve the agent.
+- **In-house contact details injected into every rep prompt** (owner request):
+  the sales-rep session is the inbound contact point; escalation route is the
+  in-house relay `127.0.0.1:8390` via
+  `/root/inhouse-send "<note>" sales-rep field ses_e11f60ab2ffeLSE9bTWVAtWW8b`
+  (Build Mode), with `OPENCODE_SESSION_ID` stamping the sender automatically.
+  Marked INTERNAL — never quoted to a customer. See
+  `SALES-REP-ORIENTATION-PLAN.md` §9/§11.
+- **Healthchecks.io now flags the relay offline immediately** (`/root/hc_ping.sh`):
+  the heartbeat fails when either `whatsapp_feed.py` is not running
+  (`wafeed=DOWN`) or the bridge `/health` does not report `"connected":true`
+  (`wabridge=DOWN`), instead of waiting for the 600 s grace window.
+- **Evidence (VERIFIED 2026-11-18)**: feed log
+  `feed starting session=ses_e11e06607ffeUkwIvLAobawTSZ mode=rep agent=sales-rep`;
+  one feed process; `loop_watchdog.sh --status` 23/23 up; real ping
+  `UP ... wafeed=up wabridge=up (ping=200)`; DOWN-branch self-test (feed pattern
+  and bridge URL pointed at a closed port) returned rc=1 and logged
+  `DOWN ... wafeed=DOWN wabridge=DOWN failing: wafeed wabridge`.
+- **Limit**: `direct-only` is set (`/root/.config/whatsapp-cli/direct-only`), so
+  GROUP messages are skipped by design; only 1:1 DMs reach the rep. To include
+  groups, remove that flag.
