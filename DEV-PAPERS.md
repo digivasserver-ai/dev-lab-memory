@@ -114,3 +114,6 @@ Read in this order:
 
 ## Roles & Relay (added 2026-11-18)
 28. wiki/DEVLAB-ROLES-AND-RELAY.md — **the small-team model: Sales Rep (customer-facing, autonomous replies), Main Build (build/extract/implement/patch/evolve), Developer (integration extract → product mapping), DevLab Ops (supervision/boot recovery/mirror parity).** Relay protocol: FIELD RELAY (Sales→Build), BUILD RELAY (Build→Sales), Ops status (TUI/socket). Document ownership matrix, onboarding flow, current state, evolution path. Formalizes "each tab plays a role" with real work boundaries.
+
+## Sales Rep Orientation (added 2026-11-18)
+29. wiki/SALES-REP-ORIENTATION-PLAN.md — **complete onboarding for the sales-rep tab (ses_e11e06607ffeUkwIvLAobawTSZ), pulling from last night's build/plan session, brand awareness plan, and session-aware relay.** Includes: 4 core docs to load, brand voice/pillars, current Kazang blocker, stack verification, customer language decoder, session-aware relay cheat sheet (build mode = ses_e11f60ab2ffeLSE9bTWVAtWW8b), hard boundaries, quick reference, verification checklist, escalation contacts, evolution path.
