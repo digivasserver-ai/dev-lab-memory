@@ -169,3 +169,49 @@ term exploration."* Recorded in `INBOX.md` the same day.
   which version produced them.
 - `--status` loads and parses the full observation log, so it grows slower than the file does.
 - Empty `corrections.jsonl` = **no corrections written**, not "corrections verified as unnecessary".
+
+## 9. Incident 2026-11-18 — two live copies, double-writing state
+
+**VERIFIED 2026-11-18.** The layer had been running as **two processes for ~3h41m**, both
+executing the same 5-minute cycle and both writing `ai_state_v2.json`:
+
+| pid | PPid | age at detection | identity |
+|---|---|---|---|
+| `7232` | `28139` (= `loop_watchdog`) | 16m57s | the supervised child, restarted 10:29:15 |
+| `27895` | `1` (orphaned) | 3h41m | survivor of the 07:04 `ensure_stack` launch |
+
+`loop_watchdog` flagged it every ~30-40 s — nine times between `10:45:31Z` and `10:52:12Z`:
+
+```
+ai memory layer v2 DUPLICATE: 2 live processes match '/root/ai_memory_layer_v2.py': 7232 27895 - review manually, no auto-kill
+```
+
+**Impact.** Two readers/writers of one state file, last-writer-wins: cycles, counters and
+observations from whichever process finished second survive while the other's are lost. This is
+the most plausible cause of the continuous `ai_state_v2.json` / `ai_reasoning.jsonl` churn
+observed the same day (files re-dirtying within seconds of every commit).
+
+**Resolution.** `kill 27895` (the orphan). Re-verified after a full watchdog pass at `10:53:25Z`:
+one process (`7232`, PPid `28139`), `ai_state_v2.json` still valid JSON (the layer writes
+atomically, so the kill truncated nothing), `22/22 up, supervision gap: none`.
+
+**How to spot it again** — the discriminator is the parent, not the age:
+
+```bash
+for p in $(pgrep -f 'ai_memory_layer_v2[.]py'); do
+  awk -v p="$p" '/^PPid:/{print "pid "p" ppid "$2}' /proc/$p/status
+done
+```
+
+A copy whose `PPid` is `1` is an orphan; the supervised one's `PPid` is the watchdog's pid.
+The bracket in the pgrep pattern prevents the check matching its own command line.
+
+**Why it happened — INCONCLUSIVE.** The watchdog logged `DOWN (no process matching ...)` at
+`10:29:15` and restarted, while `27895` had been alive since 07:04 and matched the pattern. Whether
+the check raced a `/proc` read, or `27895` was momentarily unreadable, is **not established**. Do
+not record a cause without evidence.
+
+**Design note — the no-auto-kill policy is deliberate.** The watchdog detects duplicates and
+refuses to resolve them, because killing the wrong copy loses state. That means a duplicate
+persists until a human or an agent acts; it will not self-heal. Check for duplicates after any
+`ensure_stack` relaunch.
