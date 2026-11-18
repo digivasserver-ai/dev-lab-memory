@@ -181,6 +181,7 @@ Updated: 2026-10-07 00:5xZ | owner: digivas.server@gmail.com | SOLE FOCUS: MCP-a
 - One-word command: "net probe" -> AI runs `/root/net_probe.sh`
 
 ## Android device facts — MAIN: SM-S721B (re-probed 2026-10-05)
+- **OS UPGRADE — VERIFIED 2026-11-18:** `getprop ro.build.version.release=17`, `ro.build.version.sdk=37`. The model/fingerprint/build lines below are the 2026-10-05 snapshot, kept as historic evidence — do not quote their Android 16 / SDK 36 values as current. MEMORY-CORE F-001 carries the live value.
 - Model: SM-S721B (S24 FE), Android 16, SDK 36, build BP4A.251205.006, patch 2026-08-05, Samsung user/release-keys
 - ro.serialno R5CY63RDARF, product `r12sxxx`/`r12s`, ABI arm64-v8a
 - Fingerprint: `samsung/r12sxxx/r12s:16/BP4A.251205.006/S721BXXSEDZH9:user/release-keys`

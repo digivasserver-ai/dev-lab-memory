@@ -9,7 +9,7 @@ Tags — `[S]` stable (rule or identity, changes rarely) · `[V]` volatile (a nu
 version, a state that drifts; re-verify with the command on the line before relying on it).
 
 ## Identity
-- F-001 [S] host: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (`r12s`), Android 16, inside Termux
+- F-001 [S] host: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (`r12s`), Android 17 / SDK 37 (VERIFIED 2026-11-18 `getprop`; undated "Android 16" claims in older docs are historic), inside Termux
 - F-002 [S] phone → `/root/adb_main.sh` (resolves `product:r12s`); wireless IP:port rotates every restart, never hardcode. TV → `/root/adb_tv.sh`
 - F-003 [S] authorisation identity = `ro.product.device` (r12s), **never** the transport
 - F-004 [V] phone Tailscale 100.76.192.70. **CORRECTED 2026-10-25:** the proot *can* run `tailscaled` — `--tun=userspace-networking` brings the WireGuard device up without any TUN device (verified: engine started, enumerated wlan0/rmnet17/tun1, status `Logged out`). The old "cannot run tailscaled (no TUN)" was true only of kernel-tun mode. Termux starting it is a choice, no longer a necessity

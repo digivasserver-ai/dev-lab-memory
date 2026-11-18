@@ -39,7 +39,7 @@ prose is a snapshot, not a fact.
 | Doze whitelist | `user,com.termux,10386` present in `dumpsys deviceidle whitelist` |
 | phantom process killer | `settings_enable_monitor_phantom_procs=false`, `max_phantom_processes=2147483647` |
 | proot revive | `--no-kill-on-exit` present in the keepalive's `proot-distro login` command |
-| Android version | `ro.build.version.release=17` — memory/AGENTS.md still say 16 (drift) |
+| Android version | `ro.build.version.release=17`, SDK 37 (VERIFIED 2026-11-18 `getprop`); MEMORY-CORE F-001 corrected same day; undated "16" claims in older docs are historic |
 
 `run-as com.termux` fails ("package not debuggable"), so no process can be
 started *into* the Termux app from adb or from proot. Runtime changes that must
