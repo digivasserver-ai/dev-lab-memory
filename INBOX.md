@@ -12273,3 +12273,37 @@ Do not repeat:
 - **What landed:** Handoff entry written to `/root/relay_out/ses_e1155c74cffeFD3tZl9bXrqnsv.md`. No scripts changed, no commits, no files modified in the memory repo. The session contained only the probe text.
 - **Open threads:** None — this was a single-probe session with one text turn; no follow-up work, no unfinished tasks.
 - **Do not repeat:** Do not treat an empty or killed probe as a match — it is INCONCLUSIVE. Do not manufacture findings from a single-user-turn session.
+## 2026-11-18T12:42:34Z — relayed from LAGUNA-OK-7Q2 (ses_e11547f14ffeUFYzcAnOYdELWh)
+
+**Context for a fresh context:**
+- Live opencode session `ses_e11547f14ffeUFYzcAnOYdELWh` was active with model `poolside/laguna-xs-2.1` (NVIDIA provider)
+- The lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17 / SDK 37
+- Identity: `ro.product.device` = `r12s`, authorisation via `/root/devscope/devscope.py`
+- Signal-36 background killer known at ~15% rate on short-lived processes (MEMORY-CORE F-036, F-010)
+
+**What was asked for:**
+- The session contained one user turn: "Reply with exactly: LAGUNA-OK-7Q2"
+- Intent: simple text echo/reply test using the Laguna LLM model
+
+**What landed:**
+- Assistant response generated: `LAGUNA-OK-7Q2` via NVIDIA Laguna model poolside/laguna-xs-2.1
+- No scripts changed, no commits, no tags — this is a relay handoff only
+- No evidence-bearing files (APKs, dumpsys, keystores, screenshots) were produced or committed
+- The opencode.db session record confirms: user text extracted, assistant output `LAGUNA-OK-7Q2` logged
+
+**Open threads:**
+- No unfinished work — this was a single-turn relay with no follow-up required
+- Signal-36 protections are in place lab-wide (`trap '' 36` in all scripts, retry loops in parent shell)
+- Mirror parity between GitHub and GitLab should be verified (`git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master)
+
+**Do not repeat:**
+- Do not interpret empty/killed probe results as "zero" or "absent" — they are INCONCLUSIVE
+- Do not omit `trap '' 36` as first line of any new script
+- Do not trust rc=0 from short-lived git processes without retry in parent shell
+## 2026-11-18T12:44:10Z — relayed from DEEPSEEK-OK-7Q2 exact reply (ses_e11554a2dffeWG6nNkhDIgC3hE)
+
+- Context for a fresh context: Lab was in normal operating state; scan 1906 just completed (MASTER_MAP.md updated 2026-11-18T12:43:58+00:00, storage_map.db current). Loop watchdog supervising 17 services. No pending defects or signal-36 incidents in progress.
+- What was asked for: User turn requested an exact reply: "Reply with exactly: DEEPSEEK-OK-7Q2". Session contained one user message with that intent; no other commands or probes were issued.
+- What landed: Only this relay handoff entry was written to `/root/relay_out/ses_e11554a2dffeWG6nNkhDIgC3hE.md`. No scripts changed, no commits, no files modified in the memory repo. The session completed the exact-reply task without side effects.
+- Open threads: None — the session was a single-turn exact-reply probe with no unfinished work or deliberate non-fixes.
+- Do not repeat: Do not treat this as a substantive lab operation; it was a relay calibration handoff only. Do not infer any state of mind, intent, or lab condition from this single exact-reply turn.
