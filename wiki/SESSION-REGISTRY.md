@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-18T13:57:59Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-18T13:59:18Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -27,11 +27,13 @@
 | session id | role | label | owns | updated |
 |---|---|---|---|---|
 | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build | Main Build (build-mode tab) | builds, APK triage, product mapping, catalog, prescriptions | 2026-11-18T13:56:20Z |
+| `ses_e11abce9bffeO8XtmyMpINEG2F` | build | Build (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_e14599f49ffeBjpTdeFcPP0ppr` | legacy | STALE nested rep desk |  | 2026-11-18T13:56:27Z |
 | `ses_e11e0f579ffeKjJlX7xuydJyEY` | ops | Field Manager (relay/flow supervision) | relay routing, healthchecks, flow endpoints, ops answers, docs | 2026-11-18T13:56:13Z |
-| `ses_e157920e5ffez18XptiQmXZE6Q` | owner | Owner TUI (final authority) | spend approval, policy, credentials | 2026-11-18T13:56:27Z |
+| `ses_e157920e5ffez18XptiQmXZE6Q` | owner | Owner TUI (final authority) | spend approval, policy, credentials | 2026-11-18T13:59:17Z |
 | `ses_e11dd62a2ffe9Bsag46RBPQc2g` | plan | Plan (design/research) | designs, research, doc generation | 2026-11-18T13:56:20Z |
 | `ses_e11e06607ffeUkwIvLAobawTSZ` | sales | Sales Rep (customer-facing) | whatsapp relay replies, order intake, customer conversation | 2026-11-18T13:56:20Z |
+| `ses_e11f43bbfffeX4m1Vq6aJg6leu` | sales | Sales (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 
 ## Rules
 
