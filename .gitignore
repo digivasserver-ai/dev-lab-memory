@@ -1,0 +1,4 @@
+# temp/backup leftovers must never be tracked (DEFECT: audit.jsonl.tmp, 2026-11-18)
+*.tmp
+*.tmp.*
+.tmp_*
