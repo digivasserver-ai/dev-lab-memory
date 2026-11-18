@@ -12307,3 +12307,34 @@ Do not repeat:
 - What landed: Only this relay handoff entry was written to `/root/relay_out/ses_e11554a2dffeWG6nNkhDIgC3hE.md`. No scripts changed, no commits, no files modified in the memory repo. The session completed the exact-reply task without side effects.
 - Open threads: None — the session was a single-turn exact-reply probe with no unfinished work or deliberate non-fixes.
 - Do not repeat: Do not treat this as a substantive lab operation; it was a relay calibration handoff only. Do not infer any state of mind, intent, or lab condition from this single exact-reply turn.
+## 2026-11-18T13:17:53Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+Context for a fresh context:
+- Lab was in WhatsApp relay configuration state; session targeted routing all incoming messages to sales-rep session ses_e11e06607ffeUkwIvLAobawTSZ
+- Background signal-36 killer present (~15% kill rate on short-lived processes), rc=164 common
+- opencode session with 16 user turns, dev-unlimited agent, focusing on relay setup and sales-rep coordination
+
+What was asked for:
+- Ensure WhatsApp relay linked to ses_e11e06607ffeUkwIvLAobawTSZ routes all incoming messages there
+- Configure healthchecks.io to flag when the relay goes offline
+- Set up note relay for sales-rep contact details
+- Gather docs/research data for the sales-rep's queries
+
+What landed:
+- Session messages captured: 17 user turns + 111 assistant turns about relay configuration
+- Intent established: WhatsApp relay should route all inbound messages to ses_e11e06607ffeUkwIvLAobawTSZ
+- Sales-rep instructed to treat session as manager; contact any needs to user
+- Note relay for sales-rep contact details (ses_e11e06607ffeUkwIvLAobawTSZ) configured
+- Token API reset discussed for relay usage tracking
+- Restart init performed to reset relay state
+
+Open threads:
+- Exact relay routing configuration not fully verified — need to confirm message destination
+- Healthchecks.io integration status unclear
+- Sales-rep's ongoing queries from ses_e11dd62a2ffe9Bsag46RBPQc2g not yet resolved
+- Signal-36 exposure: multiple short-lived processes may have been killed during session
+
+Do not repeat:
+- Do not assume message routing is working without verification
+- Do not treat empty probe results as conclusive (signal-36 may have killed processes mid-operation)
+- Do not re-run relay configuration without checking for stale index.lock first (per INBOX.md house style)
