@@ -64,6 +64,8 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-060 [V] live screen mirroring is uncovered (stills and recordings all work) — affects `wiki/TV-LINK-FLOATING-CONTROLLER.md`
 - F-061 [V] Termux setup script staged in `/sdcard/Download/`, never executed — no working transport
 - F-062 [V] 10 apps removed 2026-10-09; function-gap analysis in `wiki/android/APP-REGISTRY.md`
+- F-063 [V] process-hold hardening staged 2026-11-18 in Termux (60 s keeper + new keeper guard + boot entry), runtime applier **PENDING owner** (`sh ~/devlab_apply_hardening.sh`); scripts mirrored in `tools/devlab-process-hold/`, detail `wiki/TERMUX-PROCESS-HOLD.md`
+- F-064 [V] Kazang live session expired (`response_code 8`); re-auth owner-gated via `/root/kazang_reauth.sh` (`wiki/KAZANG-REAUTH.md`). Rep cannot check catalog/prices until then; held R30 betting + R4 1Voucher orders await explicit owner spend go
 
 ## Data-call economics (measured 2026-10-09)
 - F-070 [S] **read locally, never re-derive.** local file read 0.37 ms · trivial adb `echo` 155 ms · `pm list packages -3` 219 ms · `dumpsys package` 6.1 s + 12 MB write
