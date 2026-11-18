@@ -111,3 +111,6 @@ Read in this order:
 
 ## Contact & Structure (added 2026-11-18)
 27. wiki/DEVLAB-CONTACT-AND-STRUCTURE.md — **canonical contact info, directory layout, wiki index, project/build separation, service architecture, one-word commands, verification checks.** Single source for onboarding, debugging, and adding new projects. Includes: owner/lab identity, all stores (Git/Mega/local), `/root` tree with project/build separation, complete wiki index by category, active projects vs reference repos, 22 watchdog services + supervisor guard, 8 one-word commands, quick health verification, new-project checklist.
+
+## Roles & Relay (added 2026-11-18)
+28. wiki/DEVLAB-ROLES-AND-RELAY.md — **the small-team model: Sales Rep (customer-facing, autonomous replies), Main Build (build/extract/implement/patch/evolve), Developer (integration extract → product mapping), DevLab Ops (supervision/boot recovery/mirror parity).** Relay protocol: FIELD RELAY (Sales→Build), BUILD RELAY (Build→Sales), Ops status (TUI/socket). Document ownership matrix, onboarding flow, current state, evolution path. Formalizes "each tab plays a role" with real work boundaries.
