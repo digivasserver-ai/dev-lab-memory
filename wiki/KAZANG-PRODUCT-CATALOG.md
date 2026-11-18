@@ -10,6 +10,19 @@ from — replaces the invented product list. VERIFIED via webfetch 2026-11-17.
 product names only (airtime, vouchers, bill payment) — never name backend
 providers, endpoints, or the platform internals listed here.
 
+## Live catalog findings (2026-11-18, via device-control UI, read-only)
+
+**OTT Voucher denominations found** (searched 'OTT' in Lesaka VAS app SELL catalog):
+Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000 (more below fold).
+
+**Home SELL categories visible**: 4Connect Airtime, Airtime, Data, Electricity, DStv, Gaming, Global Airtime, 4ALL Voucher, Bus Travel Booking.
+
+**Balance**: R0.01 (session expired). **CLI status**: response_code 8 (stale UUID 91f24cf9) — cannot quote exact sell prices via bot.
+
+**Rule**: denominations != sell price. Do NOT quote exact prices to customers until CLI re-auth restores catalog access. Sales Rep: tell customer we have OTT voucher options (Any Amount, R5–R1000) and will confirm exact pricing once catalog access is fully restored.
+
+---
+
 ## Product families, what they do, and the providers/companies behind them
 
 ### 1. Airtime & data
