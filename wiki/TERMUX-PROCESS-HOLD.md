@@ -76,6 +76,9 @@ Backups: `devlab_keepalive.sh.bak-20261118-hardening`,
   cmdline, then launches the guard (skipping it if already alive). Owner runs
   `sh ~/devlab_apply_hardening.sh` in Termux; the running keeper cannot pick up
   the file change by itself.
+- All four scripts are mirrored in `tools/devlab-process-hold/` in this repo
+  (byte-for-byte, `cmp`-verified), with install paths in that directory's
+  README. The Termux private home is not in any mirror.
 
 **Status at time of writing:** files staged and syntax-checked, runtime apply
 PENDING owner command. Verify afterwards from proot with

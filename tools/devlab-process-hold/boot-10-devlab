@@ -1,0 +1,9 @@
+#!/data/data/com.termux/files/usr/bin/sh
+setsid nohup /data/data/com.termux/files/usr/bin/proot-distro login tumbleweed -- /root/boot_tasks.sh >/dev/null 2>&1 &
+# outer watcher (added 2026-10-11): revives the proot stack if the in-proot
+# watchdog dies overnight; also re-arms the wake lock, which 00-wakelock only
+# acquires at OS boot.
+setsid nohup /data/data/com.termux/files/usr/bin/sh /data/data/com.termux/files/home/devlab_keepalive.sh >/dev/null 2>&1 &
+# guard the keeper itself (2026-11-18): the keeper was previously unwatched;
+# if it died, nothing revived the proot stack until boot or a Termux session.
+setsid nohup /data/data/com.termux/files/usr/bin/sh /data/data/com.termux/files/home/devlab_keeper_guard.sh >/dev/null 2>&1 &
