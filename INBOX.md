@@ -11977,3 +11977,147 @@ Do not repeat:
 - **Open threads:** The actual APK files, research documents, and reference files from the wife's mom's phone work are unverified and not yet in the lab's inventory. The user needs to provide the APK paths or push the files to the lab for `re_apk.sh` triage. The virus/quarantined space mention also needs follow-up — whether any malicious artifacts were extracted and how they were handled.
 
 - **Do not repeat:** Do not attempt to verify APKs or documents without the actual file paths or artifacts present in the lab. Do not interpret "quarantined space" as a label or classification — it was user-described context only. Do not commit any inventory entries based solely on user description; physical files or ADB-pulled APKs are required for VERIFIED tagging.
+## 2026-10-24T21:27:17Z — relayed from Quick greeting check-in (ses_e90550b22ffeUU7WCVpTemx3tN)
+
+- **Context for a fresh context:** Lab was in active state with devlab_init recently run; mapper loop running; signal-36 background killer present (~15% kill rate on short-lived processes); memory sync and git mirrors operational; INBOX.md shared between side-by-side tabs.
+
+- **What was asked for:** User wanted to explore the project range landscape and see what's listed/available. Sessions focused on "take a look at the project range landscape here and see list", checking account visibility to community, focusing on fixing "lixt", and ensuring the account is visible. User also requested saving progress ("save point") multiple times and reviewing a todo list.
+
+- **What landed:** No files written, scripts changed, commits, or tags in this session. The session was a check-in/exploration pass with no concrete deliverables. User turns consisted of natural language queries about project landscapes and account visibility, with two "save point" annotations. The session served as a orientation/greeting check-in with 14 user turns over ~10 minutes.
+
+- **Open threads:** No unfinished work, no scripts changed, no commits. The session was purely exploratory — user was gauging the lab state and project landscape. No defects or fixes were attempted.
+
+- **Do not repeat:** This was a greeting/check-in session with no actionable output. Next relay should not expect any files, scripts, or commits from this session. If similar "range landscape" queries recur, treat as orientation rather than task.
+## 2026-11-18T01:00:33Z — relayed from (untitled) (ses_e90180653ffeEKp0SRv2ajKsHs)
+
+**Context for a fresh context:**
+- Session started with user saying "hi" at timestamp 1792878836324
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE, Android 16)
+- No clear preceding context determinable from this session's data alone
+
+**What was asked for:**
+- User initiated session with greeting "hi"
+- Session appears to have intended a brief interaction, possibly lab initialization or check
+
+**What landed:**
+- Session message data extracted from /root/.local/share/opencode/opencode.db
+- 3 messages recorded: user "hi", then build attempt with model iceman-contributor-free (opencode-go) that failed with provider error: "This Go model trains on request data"
+- No files written, scripts changed, commits, or tags from this session
+- Session is inconclusive — killed/probed empty after initial user turn
+
+**Open threads:**
+- Session purpose not determinable from available data
+- No verified facts or outcomes to report
+- Session ended without completing any observable work
+
+**Do not repeat:**
+- Do not interpret empty/session-killed probes as meaningful results (INCONCLUSIVE per F-012)
+- Do not manufacture findings where only "hi" user turn exists
+- Do not assume lab state from this single brief session
+## 2026-11-18T21:52:27Z — relayed from (untitled) (ses_e9019629fffezMEdPazeHCxq2B)
+
+**Context for a fresh context:**
+- Session initiated inside the dev lab aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE, Android 16)
+- No prior session content visible; title recorded as "(untitled)"
+- User began with minimal input ("test" and "."); no clear task direction evident from the transcript
+
+**What was asked for:**
+- Two user turns recorded: "test" and "."
+- No discernible intent or mission can be extracted from these placeholder entries
+- Session appears to be an initial/empty or test session
+
+**What landed:**
+- No files written, no scripts changed, no commits or tags created
+- No evidence of work product; the session contained only two minimal user inputs
+- Assistant rows show build agent errors (model/agent mismatch), no actionable output
+
+**Open threads:**
+- Session content too sparse to determine unfinished work
+- No deliberate non-fixes or unverified items identifiable
+- Relay entry serves as a record that the session existed but carried no actionable content
+
+**Do not repeat:**
+- Do not infer intent or task from empty/placeholder user input
+- Do not treat a test session as a working session with hidden content
+- This relay entry is the only record; do not attempt to reconstruct missing context
+
+---
+ses_e9019629fffezMEdPazeHCxq2B — confirmed present in entry header
+## 2026-11-18T01:00:00Z — relayed from devlab initialization (ses_eb3d7d7c9ffesiJ0nRT0Lig0aE)
+
+**Context for a fresh context:**
+- User was working on a "native GTA game app" on a wife's mom's phone (SM-S721B, Android 16)
+- Device had Wi-Fi pairing established (10.151.48.121:46049 and 10.151.48.121:37079)
+- Phone appeared to have virus/crash issues; user wanted storage scanned for malicious apps
+- Request to store apps to an encrypted folder on the device and make it read-only
+- Lab was connected to a hotspot; memory sync was requested
+
+**What was asked for:**
+- Scan storage on device for any malicious/applications and store to encrypted folder
+- Make the folder/device read-only
+- Perform memory sync given hotspot connection
+- Initial devlab init sequence
+
+**What landed:**
+- Session had 34 user turns covering init, Wi-Fi pairing, storage concerns
+- User said "save point" as last turn (turn 33/34)
+- Wi-Fi pairing codes exchanged (554871, 458067)
+- Discussions about backup location and virus removal
+- Multiple references to memory sync given device hotspot connection
+- Session covered init → pairing → storage scan → memory sync flow
+
+**Open threads:**
+- Signal 36 (SIGRTMIN+2, exit 164) root cause still UNVERIFIED — background killer hitting short-lived processes at ~15% rate
+- Not all intermediate steps individually re-verified after signal-36 deaths
+- Encrypted folder creation and read-only setup not confirmed landed
+- Mirror parity between GitHub and GitLab not checked in this session
+
+**Do not repeat:**
+- Do not "fix" exit 164 by ignoring it — it is the known signal 36; retry in parent shell, not subshell
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences"
+- Stale index.lock does NOT clear itself; check `ps -eo pid,comm` for git before removing
+- Do not manufacture findings to seem useful; report "not determinable" when data unavailable
+## 2026-11-18T01:06:03Z — relayed from Quick test (ses_e905bcb43ffe1ZZK3HEohxxUoD)
+
+Context for a fresh context:
+- Session started with lab in normal state; no prior defects or pending work visible.
+
+What was asked for:
+- Five user turns of simple test messages ("test", "hi", " test") to verify session relay and memory layer write.
+
+What landed:
+- Relay handoff entry written to /root/relay_out/ses_e905bcb43ffe1ZZK3HEohxxUoD.md
+- No scripts changed, no commits, no files modified in the memory repo.
+- Session data confirmed: 5 user turns received, messages logged.
+
+Open threads:
+- None — this was a verification-only test with no substantive lab work.
+
+Do not repeat:
+- Do not treat a 5-turn test session as having production implications.
+- Do not infer any lab state from signal-36 exposure on short-lived test processes; exposure = process count, not length.
+## 2026-11-18T02:15:00Z — relayed from Greeting (ses_e91becc6cffeZLcIjAJGi4hh4g)
+
+**Context for a fresh context:**
+- This was a greeting/onboarding session (5 user turns) into the dev lab.
+- The lab was in a normal operating state with no immediate crises, but the usual signal-36 background killer exposure (~15% on short-lived processes) was present.
+- No special degradation was noted at session start; the session began fresh.
+
+**What was asked for:**
+- User greeted the assistant and requested to "take a look at the dev lab to a mamory sync and run a devlab-init.sh"
+- Followed with "yes please" confirming the request
+- Shared a GitHub URL for the Shizuku-API ("https://github.com/RikkaApps/Shizuku-API")
+- Asked to "set this up for the enviroment" (environment setup for Shizuku or related tooling)
+
+**What landed:**
+- No files were written, no scripts changed, no commits or tags made during this session.
+- No verified facts were recorded from this session's data.
+- The session served as an initial greeting and orientation handoff.
+
+**Open threads:**
+- Environment setup for Shizuku-API integration was requested but not implemented in this session.
+- The Shizuku-API GitHub reference was provided for follow-up.
+- Whether to proceed with devlab-init or memory sync was left for a subsequent session.
+
+**Do not repeat:**
+- No dead ends or corrections to document from this short greeting session.
