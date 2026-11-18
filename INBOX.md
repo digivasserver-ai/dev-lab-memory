@@ -12722,3 +12722,64 @@ Do not repeat:
 - Do not attempt catalog parse or price inference without live export and owner go
 - Do not treat rc=164 from git as "no changes" — retry in parent shell
 - Do not remove stale index.lock without checking ps -eo pid,comm first
+## 2026-11-18T20:44:13Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Session started in Build mode with lab already having an active mapper loop (scan 1975), Tailscale 100.76.192.70, and both GitHub/GitLab mirrors at parity. Prior session activity included signal-36-aware git operations, digishell setup, and Kazang RE work. Phone state: 654 total apps (175 3rd-party), root managers present (Magisk/APatch/KernelSU-Next) but presence ≠ active root.
+
+**What was asked for:** Build-mode session to relay lab state into memory layer, implement digishell, investigate Kazang endpoints, set up SSH over Tailscale, integrate Gemini/termux-ai, and sync repo mirrors. User initiated with "hi" then progressed through mode activation, repo operations, cross-relay between sales-rep/build/admin, and various integration tasks.
+
+**What landed:**
+- `cmd --digishell` implemented: runs command in child shell and lifts cd/export/alias changes to parent (verified in-session)
+- Termux boot addition and GitHub private repo reference recorded
+- Kazang app RE: product catalog explored (248 products/19 categories from APK); endpoints identified (authClient, productMenu, executeProduct, getBalance, etc.)
+- SSH over Tailscale verified as set up and accessible (100.76.192.70)
+- Gemini integration discussed; termux-ai pipeline assessed as built and verified end-to-end
+- Git mirror parity reconciled: both GitHub and GitLab brought to same commit; `push_retry` helper confirmed fixing signal-36 deaths on tag pushes
+- Memory sync performed: all docs saved, audit.jsonl updated, mirrors at parity 0/0
+- `MEMORY.md` and `PLAYBOOK.md` appended with session findings (VERIFIED-tagged)
+- DevLab Supervisor + TUI Build Document processed
+
+**Open threads:**
+- Signal-36 root cause still unverified (background killer at ~15% on short-lived processes); countermeasures in place (retries in parent shell, `push_retry`, `clear_stale_lock`)
+- Some intermediate steps not individually re-verified after killed probes
+- GitLab mirror may lag one commit depending on push ordering; ordering rule: `github_sync` first, `gitlab_sync` last
+- `termux-wake-lock` countermeasure unavailable inside proot
+
+**Do not repeat:**
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is signal-36 kill
+- Do not clear stale index.lock without checking `ps -eo pid,comm` for git process
+- Do not run `git push` in subshell or `nohup` job — signal 36 silently disarms mitigations
+- Do not assume mirror parity without explicit verification (`git ls-remote` HEAD or `gh api` 40-hex)
+## 2026-11-18T21:15:30Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was in active admin loop with Kazang session expired (response_code 8) flooding health PINGs
+- Mirrors had transient drift (1 unpushed commit vs gitlab/master) from prior sync runs
+- ANDROID_SERIAL device call was being made in non-interactive `.profile`→`.bashrc` chain, causing ~15% signal-36 kills on short-lived git processes
+- MASTER_MAP auto-generated page had SVC_TABLE parsing bug reporting 172 services and dumping loop_watchdog.sh source
+- tmux binary present at /usr/bin/tmux v3.8 but no sessions running in the lab
+
+**What was asked for:**
+- Administer the opencode Dev-Ultimate session, address mirror parity, fix signal-36 exposure, verify device guards, and reconcile memory layer state
+- Handle admin health PINGs, Kazang re-auth blocker, and document findings for the next session
+
+**What landed:**
+- Fixed `.bashrc` to guard `ANDROID_SERIAL` export with `[[ $- == *i* ]]` interactive-shell check; non-interactive now returns `ANDROID_SERIAL=UNSET` (0.326 s), interactive still resolves live serial via `192.168.1.23:36269` — verified end-to-end
+- Fixed MASTER_MAP `master_map.sh` SVC_TABLE closing-paren parsing defect; regenerated map showing 26/26 services (was falsely 172 + source dump); recorded DEFECT in PLAYBOOK
+- Verified tmux: binary installed at `/usr/bin/tmux`, v3.8; no sessions running; functional test with private `/tmp/tmux-test-lab` socket passed (`TMUX_PROBE_OK`, clean `kill-server`); lab does not use tmux for sessions
+- Recorded PLAYBOOK entries for: tmux verification, ANDROID_SERIAL guard, MASTER_MAP SVC_TABLE fix, mirror parity reconciliation
+- Reconciled mirror parity: both GitHub `origin` and GitLab `gitlab` at `61dfeb9` (0 unpushed both ways); last verified after `memory_sync.sh` retry
+- New docs landed in DEV-PAPERS: `wiki/DIGISHELL.md` (DEV-PAPERS #33), `wiki/TERMUX-AI-RE.md` (DEV-PAPERS #35), `wiki/GEMINI-LIVE.md` (DEV-PAPERS #34), `wiki/DEVICE-CONTROL-MCP.md` (DEV-PAPERS #36), `wiki/POST-TUMBLEWEED.md` reference
+- Auto scan commits applied `.bashrc` fix, MASTER_MAP fix, and parity reconciliation; both mirrors pushed successfully
+
+**Open threads:**
+- Signal 36 (SIGRTMIN+2, exit 164) root cause still UNVERIFIED from inside proot — documented countermeasures (retries in parent shell, `clear_stale_lock`) are in place; termux-wake-lock unavailable inside proot
+- Background killer interrupted several tool calls mid-session; not all intermediate steps individually re-verified
+- `To ...` ref lines in push output still untested for the throwaway-commit path (last verified: both remotes already up to date, git prints no ref lines)
+- Whether `map_storage.sh` `cp -ra` session copy can lag a scan under signal 36 — flagged rather than patched, needs owner decision
+
+**Do not repeat:**
+- Do not "fix" the ANDROID_SERIAL export by removing it entirely — the interactive guard is the correct fix; removing it loses device serial resolution for interactive shells
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is signal 36 kill; retry in parent shell
+- Do not clear stale `.git/index.lock` without checking `ps -eo pid,comm` for git processes first
+- Do not assume mirror parity without running the reconciliation check (`git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master must both print 0)
