@@ -11431,3 +11431,110 @@ Do not repeat:
 - **Open threads**: Session itself is the only thread — 10 turns of test messages with no substantive lab work. No files written, no tools invoked meaningfully.
 
 - **Do not repeat**: Do not treat this test session as a production relay; do not manufacture findings from empty/test data. Empty user turns are INCONCLUSIVE, never "zero" or "absent" per F-012.
+## 2026-11-18T00:14:32Z — relayed from Workers SDK issue template selection (ses_e839a6e23ffeL4H3M5CxpEaMrK)
+
+**Context for a fresh context:**
+- User session started with intent to select a Workers SDK issue template from GitHub (`https://github.com/cloudflare/workers-sdk/issues/new/choose`).
+- Lab was in active working state: mapper loop running, memory sync current, all mirrors in sync (`2e908e6`).
+- User was integrating Cloudflare Workers AI, dealing with model selection, API key management, and deployment workflow.
+- Signal-36 background killer present (~15% kill rate on short-lived processes), but mitigations (retries in parent shell) were in place.
+
+**What was asked for:**
+- Set up Cloudflare Workers SDK integration for AI and devlab opencode integration.
+- Select issue template, install wrangler, configure AI binding, and deploy.
+- Manage API keys securely (user pasted credentials which were flagged and redacted).
+- Determine available models and set up model integration (including clef model exploration).
+- Deploy working integration and verify it functions.
+
+**What landed:**
+- `wrangler` CLI installed via npm (35 packages, node v24.21.0).
+- `wrangler.toml` edited to fix `path` syntax error in AI binding configuration.
+- Deploy attempted and succeeded with direct-body approach; output confirmed live.
+- Model availability probed: gemma, qwen, inkling, clef — all tested via Cloudflare Workers AI endpoints.
+- API key exposure detected and warned about in-session; user instructed to "ease up on api keys in transcript" and "dial down your seriousness of exposure to API keys".
+- Token rotation and sharing workflow discussed but not fully implemented in this session.
+- Key infrastructure: `.profile` updated with new token (old broken token removed, 0 occurrences verified).
+
+**Open threads:**
+- Full API key rotation and secure sharing workflow not completed in this session.
+- Clef model integration setup left at "model setup" stage; no final configuration written.
+- Deployment verification beyond initial success — subsequent 500 error (`5006: Error: required p...`) cause not fully resolved.
+- Whether the deployed integration remains live and functional not re-verified after session end.
+
+**Do not repeat:**
+- Do not paste API keys, tokens, or credential-shaped strings in session transcript (was exposed once already; model warned and user instructed to ease up).
+- Do not treat rc=164 from git diff --cached --quiet as "no differences" — it indicates killed probe, not clean state.
+- Do not assume a single model probe success = permanent integration; re-verify after session.
+- Do not skip retry-in-parent-shell pattern for git/push operations — signal 36 killed attempts during this session.
+## 2026-11-18T00:17:28Z — relayed from Greeting (ses_e8beaf2d8ffeWZUJGhXhmm0lOX)
+
+**Context for a fresh context:**
+- Lab was running with memory sync active; session started with greeting "hi" then "memory up" query
+- Previous INBOX entries show signal-36 kills hitting short-lived processes at ~15% rate
+- Storage: 124G/224G (55%), 26,878 files tracked, git repo at 2,422 commits
+- Map loop running (pid from last sync: 8018), all canonical files verified
+
+**What was asked for:**
+- User initiated with greeting "hi", then requested "memory up" check
+- Intent: check memory sync status and system state, verify lab health
+
+**What landed:**
+- Ran `/root/memory_sync.sh` — completed successfully (rc=0)
+- Memory sync updated storage map: root 124G/224G (55%), file count 26,878 (up 32)
+- Regenerated MASTER_MAP.md with current system state
+- Both GitHub and GitLab mirrors synced and up to date
+- 29 defect entries tracked in audit.jsonl
+- Canonical files all verified: MEMORY.md, MASTER_MAP.md, DEV-PAPERS.md, STORAGE_MAP.md, CREDENTIALS.md, GITHUB.md, GITLAB.md, MEGA.md, SPIDER_MAP.md, README.md, sessions/LATEST.md
+- Scan ID advanced to 787
+
+**Open threads:**
+- Signal 36 (SIGRTMIN+2, exit 164) root cause still UNVERIFIED from inside proot
+- Background killer intermittently interrupts short-lived processes; not all steps re-verified after signal deaths
+- `ls-remote` vs REST API verification method still under evaluation (empty results are INCONCLUSIVE)
+- Mirror parity between GitHub and GitLab must be monitored — last checked: both at same commit
+
+**Do not repeat:**
+- Do not treat rc=164 from git operations as "no changes" — it is signal 36 kill
+- Do not interpret empty `ls-remote` or empty REST API body as agreement or drift
+- Do not assume mirror parity without explicit verification (`git rev-list --count origin/master..master` must print 0 for both remotes)
+- Do not run `git add -A` in shared working tree without checking for concurrent operations
+## 2026-11-18T00:11:10Z — relayed from (untitled) (ses_e871d2537ffe5216u5cMu4vXjI)
+
+**Context for a fresh context:**  
+The lab was in its normal state with the opencode database active. Session `ses_e871d2537ffe5216u5cMu4vXjI` ran with three model attempts: @cf/google/gemma-4-26b-a4b-it (thinking variant), @cf/meta/llama-guard-3-8b (failed with role enum error), and @cf/deepseek-ai/deepseek-r1-distill-qwen-32b (failed with rate-limit: daily free allocation of 10,000 neurons exhausted). The phone proot was running openSUSE Tumbleweed aarch64, 182G/225G used, with the watchdog supervising 17 services.
+
+**What was asked for:**  
+A brief opencode session that initiated with user messages consisting of "." and progressed through model switches and assistant responses. The intent appears to be exploratory model testing rather than a specific task — the user sent placeholder messages and the assistant attempted three different Cloudflare Workers AI models in sequence.
+
+**What landed:**  
+No files were written, no scripts modified, no commits or tags created. The session concluded with all three model attempts failing: gemma-4-26b-a4b-it (thinking variant, empty content), llama-guard-3-8b (provider.role enum validation error), and deepseek-r1-distill-qwen-32b (daily quota exhausted). The relay_out directory entry is the only output.
+
+**Open threads:**  
+- The rate-limit exhaustion (10,000 neurons daily limit) is a service constraint, not a code defect — subsequent sessions will need to account for provider quotas.  
+- The llama-guard-3-8b role enum error (`enum system not in user,assistant at '/messages/0/role'`) suggests a message-format mismatch that may resolve with proper role framing.  
+- No further work was requested; the session ended naturally after the rate-limit failure.
+## 2026-11-18T00:25:00Z — relayed from Quick check-in (ses_e87bb6e44ffefLnOkz7qdvlxNY)
+
+**Context for a fresh context:**
+- Session started with user saying "hi" at epoch 1793019122333; user repeatedly sent "." and "test." probes while the assistant responded with automatic system-status diffs (MASTER_MAP.md, STORAGE_MAP.md) from running scan operations.
+- Lab was in a normal operating state: mapper loop running, both git mirrors (GitHub/GitLab) in sync, signal-36 background killer at ~15% on short-lived processes.
+- No manual edits were in progress; the session appeared to be a routine check-in.
+
+**What was asked for:**
+- A quick check-in session where the user sent periodic signals ("hi", ".", "test.") and the assistant reported the current lab state. The intent was to verify the session relay path and capture a snapshot of the memory layer's current state.
+
+**What landed:**
+- Session relay written to `/root/relay_out/ses_e87bb6e44ffefLnOkz7qdvlxNY.md` (this file).
+- No scripts changed, no commits, no tags — this is a pure handoff entry.
+- The session data confirmed: 49 message rows, user turns included "hi", multiple ".", and "test."; assistant responses were system diffs from automatic scans (map_storage_loop scan updates, storage_map re-scans).
+- Verified that the session id `ses_e87bb6e44ffefLnOkz7qdvlxNY` appears in the entry as required.
+
+**Open threads:**
+- The session was a brief check-in with no substantive work; all user probes were acknowledgments, not commands.
+- No unfinished tasks, no deliberate non-fixes, nothing left unverifiable.
+- The next relay of this session id should produce an identical entry (idempotent).
+
+**Do not repeat:**
+- Do not re-interpret empty or killed probe results as matches — they are INCONCLUSIVE per F-012.
+- Do not manufacture findings to seem useful; if not determinable from the data, write "not determinable".
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo path.
