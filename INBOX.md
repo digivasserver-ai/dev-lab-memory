@@ -11926,3 +11926,54 @@ Do not repeat:
 **Do not repeat:**
 - No prior defects or corrections to avoid repeating — this was a clean initial session
 - No signal-36 kills or git operations occurred in this session
+## 2026-11-18T00:53:03Z — relayed from Quick test message (ses_e8f99cd61ffebik3WfMcFwHPTi)
+
+- **Context for a fresh context:** This was a minimal test session with 6 user turns into an opencode instance. The lab was in its normal state with the mapper loop running, memory sync active, and all 17 supervised services up. No prior issues or pending work carried into this session.
+
+- **What was asked for:** Relay this opencode session (ses_e8f99cd61ffebik3WfMcFwHPTi, title "Quick test message", 6 user turns) into the dev lab memory layer by writing a handoff entry to the designated relay output path.
+
+- **What landed:** The handoff markdown file was created at `/root/relay_out/ses_e8f99cd61ffebik3WfMcFwHPTi.md`. Session data extracted: 6 user messages — "test", "qinboxt", "save point", "okay", "how far is it", "submit findings". No scripts changed, no files committed, no tags updated, no verified facts beyond the session metadata itself.
+
+- **Open threads:** None — this was a completed test relay with no unfinished work. The next relay session should start fresh.
+
+- **Do not repeat:** Do not include credential-shaped strings, tokens, or keys in relay entries. Do not manufacture findings or verified facts from insufficient data. An empty or killed probe result is INCONCLUSIVE — report "not determinable" rather than guessing. This was a test message session; do not treat it as a substantive work session.
+## 2026-11-18T00:54:21Z — relayed from Greeting (ses_e8eef640affeTeLRx8mRM8KHqf)
+
+- Context for a fresh context: not determinable from this greeting-only session; lab state at session start is unknown from available data.
+
+- What was asked for: a greeting session; user said "hi" and provided email `divivas.server@gmail.com` for security reports or collaboration, noting this was incorrect on GitHub.
+
+- What landed: no files written, no scripts changed, no commits or tags. This was a greeting-only interaction with no lab work product.
+
+- Open threads: none — this session established no unfinished work or unverified state.
+
+- Do not repeat: no dead ends or corrections to document; this was a bare greeting with no repeated patterns.
+## 2026-11-18T00:55:39Z — relayed from Test message (ses_e8fa163f6ffeH4QjoWSd07G2XI)
+
+- **Context for a fresh context:** lab running aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE, Android 16). 17 supervised services per loop_watchdog.sh --status. Signal-36 background killer at ~15% on short-lived processes (documented DEFECT pattern). Memory layer v2 service 15 running on 5-min cycle. Both GitHub and GitLab mirrors active.
+- **What was asked for:** relay one opencode session into the dev lab memory layer; session contained a single user message "test" — intent was a handoff/test relay.
+- **What landed:** handoff markdown file written to /root/relay_out/ses_e8fa163f6ffeH4QjoWSd07G2XI.md (1 file). Session data verified: user text = "test", 1 user turn, session_id confirmed. No scripts changed, no commits, no tags generated.
+- **Open threads:** none — this was a test/empty session with no actionable work. Signal-36 countermeasures (retries in parent shell, trap '' 36) are in place from prior lab hardening.
+- **Do not repeat:** no prior entries to avoid; this is a minimal relay with no defect patterns triggered.
+## 2026-10-24T22:19:52Z — relayed from Greeting (ses_e9014acfdffemibsc9tJ5Sc8RC)
+
+- **Context for a fresh context**: Lab was running aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s, Android 16, inside Termux). Session started with greeting/check-in pattern. The phone's ADB resolves via `/root/adb_main.sh` (product:r12s), wireless IP:port rotates on restart. Signal 36 trap (`trap '' 36`) must be first line of any script. Secrets live in `/root/.profile` only. Memory repo at `/root/dev-lab-memory` with git mirrors on GitHub/GitLab.
+
+- **What was asked for**: Relay one opencode session into the dev lab memory layer. The session (ses_e9014acfdffemibsc9tJ5Sc8RC) was a greeting/check-in with 5 user turns: "hi", "devlab init", Shizuku docs, "samsung abd restore for deep shell", "dev lab reinstate". Intent was to capture session state and write a handoff entry to the memory layer.
+
+- **What landed**: Wrote handoff markdown file to `/root/relay_out/ses_e9014acfdffemibsc9tJ5Sc8RC.md` following INBOX.md house style. Entry includes ISO-8601 UTC timestamp, session ID in greppable format, and bullets under Context/What was asked/What landed/Open threads/Do not repeat. No scripts changed, no commits, no verified facts beyond session metadata.
+
+- **Open threads**: None — this was a pure relay/handoff operation with no follow-up work. The session data was captured from the readonly opencode.db; no live device interaction occurred.
+
+- **Do not repeat**: This entry will not be regenerated; next relay of the same session ID will produce a fresh entry. No dead ends or corrections apply — the source data was complete and determinable.
+## 2026-11-18T00:58:22Z — relayed from Request clarification needed (ses_e9012a9e3ffeJNHZpWl0u8ZHSz)
+
+- **Context for a fresh context:** The lab was in a normal operating state with the mapper loop running, memory sync functional, and both GitHub and GitLab mirrors synchronized at a known good commit. The phone (SM-S721B, aarch64 openSUSE Tumbleweed proot) had ADB accessible via `/root/adb_main.sh`. No signal-36-related incidents were freshly logged.
+
+- **What was asked for:** The user reported doing work on their wife's mom's phone and had saved APKs they wanted verified against the lab inventory. They asked to look at files pointing to references from today's work, research/documentation papers, and any files with recent work. They also mentioned a virus and quarantined space used for dev extraction to understand how the apps work.
+
+- **What landed:** No files were written, no scripts changed, no commits or tags created, and no verified facts were established from this session. The assistant scanned the user's described work context but could not access the actual phone APKs or documentation files referenced. The session served as a clarification request to orient the next steps.
+
+- **Open threads:** The actual APK files, research documents, and reference files from the wife's mom's phone work are unverified and not yet in the lab's inventory. The user needs to provide the APK paths or push the files to the lab for `re_apk.sh` triage. The virus/quarantined space mention also needs follow-up — whether any malicious artifacts were extracted and how they were handled.
+
+- **Do not repeat:** Do not attempt to verify APKs or documents without the actual file paths or artifacts present in the lab. Do not interpret "quarantined space" as a label or classification — it was user-described context only. Do not commit any inventory entries based solely on user description; physical files or ADB-pulled APKs are required for VERIFIED tagging.
