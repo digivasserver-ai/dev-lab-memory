@@ -1,0 +1,58 @@
+#!/bin/bash
+# Post a message to the in-house relay, carrying the SENDER's identity.
+#
+#   inhouse-send <text> [source] [channel] [target-session]
+#
+# IDENTITY (owner directive 2026-11-18: "your session id is your id to identify
+# your role ... so the receiver knows who is contacting and where to respond")
+#
+#   sender_session = $SENDER_SESSION, else $OPENCODE_SESSION_ID, else "".
+#
+#   OPENCODE_SESSION_ID is exported into every OpenCode agent shell — VERIFIED
+#   2026-11-18 (`env` in the build tab shows
+#   OPENCODE_SESSION_ID=ses_e11f60ab2ffeLSE9bTWVAtWW8b alongside AGENT, AI_AGENT,
+#   OPENCODE, OPENCODE_TERMINAL).
+#
+#   DEFECT FIXED HERE: the previous version read ${OPENCODE_SESSION}, which does
+#   not exist in this environment. Every message therefore left with an EMPTY
+#   sender_session, the feed printed "REPLY TO: unknown", and the receiver had no
+#   address to answer. The field names (sender_session/sender_role) are unchanged
+#   so the relay and feed contracts stay as they were.
+#
+#   sender_role is resolved from /root/inhouse/sessions.json (session id -> role)
+#   so a reader sees "build" / "sales" instead of a bare opaque id. A missing or
+#   unreadable registry is not an error: the role is simply "".
+#
+# Reply address note: `target` routes where the feed INJECTS; sender_session is
+# who WROTE. To answer a message, pass its sender_session as the 4th argument.
+trap '' 36
+TOK=$(cat /root/inhouse/token 2>/dev/null | tr -d '\r\n ')
+TEXT="${1:?usage: inhouse-send <text> [source] [channel] [target-session]}"
+SRC="${2:-local}"
+CH="${3:-ops}"
+TARGET="${4:-}"
+FROM="${SENDER_SESSION:-${OPENCODE_SESSION_ID:-${OPENCODE_SESSION:-}}}"
+
+# One python spawn builds the whole body (text + identity + role). Two spawns
+# would double signal-36 exposure on a path the relay hits often.
+BODY=$(/root/bin/python3 - "$TEXT" "$SRC" "$CH" "$TARGET" "$FROM" <<'PY'
+import json, sys
+text, src, ch, target, sender = sys.argv[1:6]
+role = ""
+if sender:
+    try:
+        with open("/root/inhouse/sessions.json", encoding="utf-8") as f:
+            reg = json.load(f)
+        entry = reg.get(sender) or {}
+        role = str(entry.get("role") or "")[:40]
+    except Exception:
+        role = ""
+print(json.dumps({"text": text, "source": src, "channel": ch,
+                  "target": target, "sender_session": sender,
+                  "sender_role": role}))
+PY
+)
+
+curl -sS -m 8 -X POST -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' \
+  -d "$BODY" http://127.0.0.1:8390/message
+echo
