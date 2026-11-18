@@ -19,10 +19,13 @@ role + honest state. Older 2026-11-17 items are kept compactly at the end.
   send mechanism; a plain-text "POST /send" intent is not a send.
 - **Sessions**: lab/dev `ses_e171d2f9bffec4oZWU66tQLp5J` (in-house relay target,
   model `build`); owner TUI `ses_e157920e5ffez18XptiQmXZE6Q` (agent
-  `dev-unlimited`); isolated nested rep desk `ses_e14599f49ffeBjpTdeFcPP0ppr`
-  on `http://127.0.0.1:49375` (WhatsApp 1:1 DMs, `--mode rep`). The older
-  `ses_e88d69861ffemf8YBGFCjApxWN` in the 2026-11-17 brief is STALE. Detail:
-  `TWO-MODEL-LINK.md`, `WHATSAPP-CLI.md`, `SALES-SYSTEM-UNIFICATION.md`.
+  `dev-unlimited`); **WhatsApp relay target (2026-11-18 owner directive)**
+  `ses_e11e06607ffeUkwIvLAobawTSZ` — title "Sales-Rep", agent `sales-rep`, on
+  the MAIN OpenCode server (the nested `:49375` desk config has no `sales-rep`
+  agent). All 1:1 inbound DMs route there. Older nested desk session
+  `ses_e14599f49ffeBjpTdeFcPP0ppr` and `ses_e88d69861ffemf8YBGFCjApxWN` are
+  STALE as relay targets. Detail: `TWO-MODEL-LINK.md`, `WHATSAPP-CLI.md`,
+  `SALES-SYSTEM-UNIFICATION.md`, `DEVLAB-CONTACT-AND-STRUCTURE.md`.
 
 ## Live state (2026-11-18 ~09:20Z)
 - **Device**: SM-S721B / `r12s`, **Android 17 / SDK 37** (VERIFIED `getprop`;
