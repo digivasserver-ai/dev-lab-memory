@@ -15,11 +15,15 @@ Termux app (pid 22002, uid 10386)
             └─ proot 22122  (--no-kill-on-exit)
                  └─ /root/devlab_ensure_stack.sh
                       └─ bash /root/loop_watchdog.sh --daemon (22172)
-                           └─ 21 supervised services (same TracerPid 22122)
+                           └─ all supervised services (same TracerPid 22122)
 ```
 
-- All 21 services are children of ONE watchdog under ONE proot — F-055. If
-  proot 22122 dies SIGKILL, the whole stack goes with it.
+The service count is **derived, never remembered** (F-036): read it from
+`loop_watchdog.sh --status`. It was 22 at the time of writing; any number in
+prose is a snapshot, not a fact.
+
+- All supervised services are children of ONE watchdog under ONE proot — F-055.
+  If proot 22122 dies SIGKILL, the whole stack goes with it.
 - A second proot (22210, with `--kill-on-exit`) hosts the owner's other
   OpenCode session; it does not carry lab services.
 - Loop heartbeat 6 s old at check time; `loop_watchdog.sh --health` rc 0 and
