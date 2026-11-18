@@ -1326,3 +1326,10 @@ Owner directive 2026-11-18: "all incoming messages from whatsapp is to route to 
 | Main server only — nested desk `:49375` config defines `sales-desk` only; target session agent is `sales-rep` (main-config only). No `--server :49375` flag | `/api/config` diff: main 7 hits `sales-rep`, nested 2 `sales-desk` + 0 `sales-rep`; feed log `agent=sales-rep` | VERIFIED 2026-11-18 |
 | `hc_ping.sh` now fails `/fail` IMMEDIATELY on feed or bridge down (no 600s grace): `wafeed` pgrep+retry, `wabridge` bridge `/health` `"connected":true`+retry; `HC_PING` line gained `$wf $wb` | real ping `UP ... wafeed=up wabridge=up (ping=200)`; DOWN-branch self-test rc=1, `failing: wafeed wabridge` | VERIFIED 2026-11-18 |
 | Team relay lesson (user): a team role must ANSWER, not just receive — relay only works if every role responds through `/root/inhouse-send` with its session id stamped | `/root/inhouse-send "FIELD MANAGER REPLY ..." sales-rep ops ses_e11e06607ffeUkwIvLAobawTSZ` → rowid=90 | VERIFIED 2026-11-18 |
+
+### In-house relay loop closed (VERIFIED 2026-11-18) — team relay answered
+| what | evidence | status |
+|---|---|---|
+| Sales-rep relayed to field manager: OTT vouchers blocked by expired Kazang session (`response_code 8`), needs owner re-auth `/root/kazang_reauth.sh` | in-house relay `rowid 90`, `session_message` in `ses_e11e06607ffeUkwIvLAobawTSZ`; customer held pending honest answer | VERIFIED 2026-11-18 |
+| Field manager answered via relay: tell customer "let me confirm", do NOT quote OTT price/availability until re-auth | `/root/inhouse-send "FIELD MANAGER REPLY ..." sales-rep ops ses_e11e06607ffeUkwIvLAobawTSZ` → `rowid 90` | VERIFIED 2026-11-18 |
+| Sales-rep relayed back: customer must be told "let me confirm"; prices/OTT availability cannot be quoted until owner runs `/root/kazang_reauth.sh` | owner-relayed note from `ses_e11e06607ffeUkwIvLAobawTSZ` (in-house relay) | VERIFIED 2026-11-18 |
