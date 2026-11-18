@@ -11900,3 +11900,29 @@ Do not repeat:
 - Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for a live git process first
 - Do not assume an empty probe result is "absent" — report as INCONCLUSIVE and retry
 - Do not skip `trap '' 36` as the first line of any new script
+## 2026-10-25T05:26:21Z — relayed from (untitled) (ses_e8e7b856fffeSkh2inoOsw0HMV)
+
+**Context for a fresh context:**
+- opencode session `ses_e8e7b856fffeSkh2inoOsw0HMV` was active with 4 user turns
+- Lab state at start: basic opencode session running, no specific lab operations in progress
+- Session appeared to be a greeting/initial test session ("hi", then "free", then "test")
+
+**What was asked for:**
+- The session contained 4 user messages: "hi", "free", "free", "test"
+- No explicit lab commands or tool requests were made
+- Session appeared to be testing or greeting interaction
+
+**What landed:**
+- No files written, scripts changed, commits, or tags in the memory layer
+- No evidence of lab work completed during this session
+- Session was brief (4 user turns, no assistant tool calls visible in data)
+- Relay handoff entry created at `/root/relay_out/ses_e8e7b856fffeSkh2inoOsw0HMV.md`
+
+**Open threads:**
+- Session intent not clearly determinable from the 4 user messages alone
+- No lab operations or artifacts were produced during this session
+- Next relay should clarify if specific lab work was intended
+
+**Do not repeat:**
+- No prior defects or corrections to avoid repeating — this was a clean initial session
+- No signal-36 kills or git operations occurred in this session
