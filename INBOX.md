@@ -11773,3 +11773,28 @@ Do not repeat:
 - Do not treat `rc=164` from git diff as "no differences" — it means killed by signal 36
 - Do not run `opencode run` without `--standalone` from inside a server session — it joins the live session
 - Do not skip retry-in-parent-shell for git pushes; subshell retries defeated by signal 36
+## 2026-11-18T00:00:00Z — relayed from Test message (ses_e8d7c318effeMuo6d406iycJ5Z)
+
+**Context for a fresh context:**
+- Lab was already aware the malware APKs were on a remote phone (/sdcard/MalwareQuarantine/ on 10.151.48.121), not in this proot. The mapper loop was active (scan 776), mirrors were in sync (all at 772d818), and savepoint had just completed with a new tarball.
+- User repeatedly said "store the items here" (x3) and "can you extract the software to see the functions", intending to bring the APKs into this lab.
+
+**What was asked for:**
+- User wanted the six quarantined APKs (clearnow, farazz, momosa, novabrain,veyro, zalvori) moved from the remote phone into this lab's /sdcard, then extracted via jadx/apktool to see functions/activities/receivers.
+- Three "store here" instructions were given starting at ~17:12 local time.
+
+**What landed:**
+- `/root/dev-lab-memory/wiki/MALWARE-QUARANTINE-20261024.md` updated with confirmed findings: full-depth 294,260-file walk found zero matches; `storage_map.db` index never recorded those paths; disk-usage history (432 rows) showed no ~600 MB arrival.
+- The three "store here" instructions had actually run inside `adb shell` on the remote phone (10.151.48.121), where `/sdcard` resolves to that device — a misread I documented plainly.
+- `savepoint.sh` ran successfully (rc=0): tag `savepoint-20261025_121605` created, GitHub + GitLab mirrors pushed, `wiki/MALWARE-QUARANTINE-20261024.md` committed and mirrored. Tarball 67 MB at `/sdcard/Download/terminal-backup-20261025_121605.tar.gz`.
+- No APKs were transferred to this lab; the data remains on the remote phone at `/sdcard/MalwareQuarantine/` (605 M, with `ResearchCopies/` subfolder).
+
+**Open threads:**
+- APKs still on the remote phone; re-pairing needed (wireless debugging, pairing code) before `adb pull /sdcard/MalwareQuarantine/` is possible.
+- `/root/devscope/devices.md` needs that phone added before I can pull from it — that edit is yours to approve (deny-first, no `--force`).
+- Extraction pipeline is ready: `/root/re_apk.sh` + jadx 1.5.6 + apktool 3.0.3 (all VERIFIED, `/root/fetch_re_tools.sh --verify` rc=0), but needs APKs locally first.
+
+**Do not repeat:**
+- Do not re-interpret "store here" as remote-device storage; the log is explicit about what those three instructions produced.
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is signal-36 kill, retry in parent shell.
+- Do not remove a stale `.git/index.lock` without checking `ps -eo pid,comm` for a live git process first.
