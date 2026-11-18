@@ -12121,3 +12121,10 @@ Do not repeat:
 
 **Do not repeat:**
 - No dead ends or corrections to document from this short greeting session.
+## 2026-11-18T09:43:14Z — relayed from Greeting (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab was in a post-init greeting state; session opened with "hi" user turn.
+- **What was asked for**: User started a greeting session; intent was to begin interaction.
+- **What landed**: Relay entry written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md per house style.
+- **Open threads**: None — single-turn greeting session completed.
+- **Do not repeat**: No prior sessions to avoid; this is a standalone greeting relay.
