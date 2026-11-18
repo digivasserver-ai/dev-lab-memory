@@ -11174,3 +11174,33 @@ fighting over one WhatsApp connection, which is the StreamReplaced failure in wi
 
 **Do not repeat:**
 - Do not re-offer the AP/Bridge mode solution as a complete "fix" for a website+email business — it only addresses router subnet topology. Do not treat the developer options modem mock function as a usable feature (it was mentioned but not verified or enabled). Do not assume the old router is operational or that connecting it will produce network connectivity without further configuration.
+## 2026-11-17T23:58:22Z — relayed from Test message (ses_e8a4c300cffeHcNYx1ii28NL4e)
+
+### Context for a fresh context
+- Lab was running aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Android 16), inside Termux. 
+- Storage mapper loop active (scan_id 1829, 2026-11-17T23:56:12Z); root 182G/225G (82%).
+- Always-on instruction layer loaded: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST.
+- No device touches, no project files opened at session start.
+
+### What was asked for
+- User sought help wrapping an AI model into the lab as "the ultimate API to end-to-end automation and true full potential self-responding and self-continuous AI."
+- User wanted an assistant to send email without fighting constraints, and have the assistant control the phone.
+- Multiple attempts to work around "Tumbleweed can only be used within its organisation" errors (jp.vds321@gmail.com).
+- Google workspace MPC troubleshooting: principal jp.vds321@gmail.com, resource clever-circlet-506613-s4, missing permissions clientauthconfig.clients.get, clientauthconfig.clients.list, oauthconfig.verification.get, resourcemanager.projects.get, serviceusage.quotas.get.
+
+### What landed
+- Session relay entry committed to /root/relay_out/ses_e8a4c300cffeHcNYx1ii28NL4e.md (this file).
+- No scripts changed, no commits, no tags, no file writes beyond this handoff entry.
+- Verified from opencode.db session_message rows: 12 user turns, last at 2026-11-17T23:58:22Z.
+- No tool calls or outcomes recorded in this session's message data.
+
+### Open threads
+- AI model wrapping into lab automation pipeline not resolved — user's core request unfinished.
+- Tumbleweed organisation access restriction and Google workspace MPC permission gaps remain open.
+- Whether an assistant can send email or control the phone from this lab context not tested.
+
+### Do not repeat
+- Do not re-attempt Tumbleweed signup with jp.vds321@gmail.com without resolving organisation restriction.
+- Do not treat "Access blocked: Tumbleweed can only be used within its organisation" as a permanent barrier — may require account migration or support.
+- Do not re-paste Google IAM troubleshooting text as session content; it inflates token count without adding lab-relevant findings.
+- Do not assume email-sending or phone-control is possible from this proot without explicit verification; both require gated ADB/permissions paths.
