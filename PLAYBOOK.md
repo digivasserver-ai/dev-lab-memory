@@ -1391,3 +1391,11 @@ Both local files are byte-identical to the on-device APK. The reported hash is t
 | Sender identity leak: the daemon inherited `OPENCODE_SESSION_ID=ses_e11e0f579ffeKjJlX7xuydJyEY` from the launching shell, so admin messages were stamped `from: ops` (my id) — rows 125/126 | relay `/messages?after_rowid=118`: rows 125/126 `sender=ses_e11e0f579...`, rows 127/128 after fix `sender=ses_e11dd62a2ffe9Bsag46RBPQc2g` | DEFECT 2026-11-18 |
 | Fix: daemon exports the correct `OPENCODE_SESSION_ID="ses_e11dd62a2ffe9Bsag46RBPQc2g"`; restarted via `setsid ... env -u OPENCODE_SESSION_ID` | relays 127/128 stamped with the admin id; backup `admin_loop_daemon.sh.bak-20261118-identity` | VERIFIED 2026-11-18 |
 | My own error: a PONG claimed "25/25 up" while the live check was 24/25 (admin loop down) — corrected in the next relay; lesson: re-check before asserting a count, never from the previous message | `loop_watchdog.sh --status` at 15:23 showed `24/25 up, supervision gap: 1` | DEFECT 2026-11-18 |
+
+### Admin "paused" status relay flood — edge-triggered dedup (VERIFIED 2026-11-18)
+| what | evidence | status |
+|---|---|---|
+| `product_intel_loop()` relayed the identical "Kazang session expired ... paused" row on EVERY 300 s pass — no state tracking; 4 duplicates in 12 min buried real relay traffic | relay rows 120/123/125/130 all same text; `admin_loop.sh:59` unconditional `relay` in the expired branch | DEFECT 2026-11-18 |
+| Fix: state file `$ARTIFACTS_DIR/kazang_state`; relay "paused" only when state flips to `expired`, relay "RE-AUTHENTICATED — resumed" once when it flips to `live` | `bash -n` OK; two consecutive manual passes with state=expired added only health PING rows (132/133), NO new paused rows | VERIFIED 2026-11-18 |
+| Manual test PINGs carry the operator id (my shell's `OPENCODE_SESSION_ID`) — cosmetic only; the supervised daemon exports the correct admin id | rows 132/133 sender=`ses_e11e0f579…`; daemon pid 12537 env exports `ses_e11dd62a2ffe9B…` | VERIFIED 2026-11-18 |
+| Backup: `admin_loop.sh.bak-20261118-dedup`; daemon needs no restart (it re-execs the one-shot each pass) | — | VERIFIED 2026-11-18 |

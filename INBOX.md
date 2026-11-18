@@ -12529,3 +12529,30 @@ The user sought an orientation/plan for the lab: setting up process/task supervi
 - Do not remove `.git/index.lock` without checking `ps -eo pid,comm` for a live git process first
 - Do not assume an empty or killed probe result is "zero" or "absent" — report as INCONCLUSIVE and retry
 - Do not use `push_retry` inside a command subshell or `nohup` — signal 36 silently disarms those mitigations; always run in the parent shell
+## 2026-11-18T15:32:38Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+Context for a fresh context:
+- Lab in degraded state: Kazang session expired (response_code 8), product intel loop paused
+- WhatsApp relay configured to route 1:1 inbound DMs to ses_e11e06607ffeUkwIvLAobawTSZ (Sales Rep)
+- Build team holding MTN airtime + OTT voucher detail pending live catalog after re-auth
+
+What was asked for:
+- Relay session work into dev lab memory layer; configure WhatsApp relay routing and document Kazang blocker
+
+What landed:
+- Verified Kazang Phoenix RE: APK 12,734,187 bytes, SHA-256 9171fe8862546d49ee4cc46cc74e4c7fdd32e4da3da9689d95179213fa14b108 (64 chars); productMenu/authClient/executeProduct endpoints confirmed
+- Dynamic catalog contract: 248 products/19 categories RECORDED 2026-11-17, not re-fetchable until re-auth
+- MTN airtime items: unavailable without live menu/export (poster: delivered dynamically via POST productMenu); OTT vouchers pending same blocker
+- No local snapshots found for MTN menu or OTT catalog; absence INCONCLUSIVE beyond targeted checks
+- Session routing confirmed: whatsapp_feed.py injects inbound into OpenCode as untrusted data; bridge on 127.0.0.1:8787 supervised
+- Build team standing by: will parse MTN airtime + OTT vouchers from same live catalog after owner re-auth via /root/kazang_reauth.sh; no invented denominations/prices, no spend, no outward sends
+
+Open threads:
+- Kazang re-auth: owner must run /root/kazang_reauth.sh to restore session; after which MTN airtime + OTT details can be extracted
+- Live catalog not re-fetchable until re-auth completes; signal 36 may kill short-lived git pushes during sync
+- WhatsApp relay health: bridge + feed supervised (10/10); one-connection-at-a-time trap active
+
+Do not repeat:
+- Do not quote Kazang denominations/prices without live menu; they are dynamically delivered and INCONCLUSIVE to guess
+- Do not treat empty probe results as "zero" or "absent" — report INCONCLUSIVE and retry
+- Do not commit credential-shaped strings or tokens to git; both sync scripts abort on token-shaped matches
