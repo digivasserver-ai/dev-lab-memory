@@ -11798,3 +11798,49 @@ Do not repeat:
 - Do not re-interpret "store here" as remote-device storage; the log is explicit about what those three instructions produced.
 - Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is signal-36 kill, retry in parent shell.
 - Do not remove a stale `.git/index.lock` without checking `ps -eo pid,comm` for a live git process first.
+## 2026-11-18T00:41:23Z — relayed from Capability assessment (ses_e17cceae4ffe4iEosCu4DyBINp)
+
+**Context for a fresh context:** The lab was in a mixed-state: all supervised services (18/18) up, Mega/GitHub/GitLab/HuggingFace egress functional, toolchain present (gradle 9.8, JDK 17, aapt2/d8/apktool, jadx 1.5.6, opencode v2.2.6, 31 skills), but ADB transport was DOWN (phone r12s unreachable), Tailscale logged out (version mismatch + auth expired), and no local ML/data-science stack (numpy/PIL/cv2/torch/requests/flask/fastapi all missing). The probe was a single python spawn under `trap '' 36`.
+
+**What was asked for:** Two-part query: (1) "take a look at the lab what is it fitted with" — an inventory of what the lab has; (2) "is the lab capable" — a capability verdict against the lab's purposes.
+
+**What landed:**
+- Comprehensive capability probe (`/tmp/opencode/lab_cap_probe.py`), one python process, all results tagged INCONCLUSIVE where unverified
+- Egress verified: GitHub 200 (0.5s), Mega 200 (1.1s), HuggingFace 200 (0.5s), GitLab 200 (0.7s), Google 204 (0.35s)
+- Android build toolchain present: Gradle 9.8.0, JDK 17.0.21, aapt2 (Termux aarch64 override), d8, apksigner (34/36), NDK 29, platforms android-34/36, jadx 1.5.6 + apktool 3.0.3
+- AI agents functional: opencode 2.2.6, dev-unlimited default, 31 skills, MCP (hf-mcp-server enabled, gitlab enabled, suse-linux enabled, nutstore disabled, agensi remote/not signed in), openclaw gateway port 18789 open, memory layer v2
+- Cloud/mirror repo: 4219 commits, 1804 md files, 196 MB, 74 wiki pages, 2854 audit lines
+- Web/app dev: node v24.22.1, npm 11.19.1, 7 deps installed, SvelteKit/Vite sources cloned
+- Media: ffmpeg 8.1.3 (Termux build, vulkan/neon)
+- Local services: openclaw gateway 18789 open, whatsapp bridge 8787 open, webhook runner 8322 open; 18/18 supervised services up
+- Headroom: 46 GB disk free, 2.5 GB RAM available, load 0.12
+- Verdict written with evidence tags per house style
+
+**Open threads:** ADB transport down — cause unknown (phone off, wireless port rotated, or adbd down); Tailscale logged out with version mismatch; no local ML/data-science stack (architectural ceiling, AI via API only); frida/ghidra still absent (static RE only); HF inference 402 no-credits documented-not-runnable. ADB recovery and Tailscale re-auth would restore device-control and remote-access capability.
+
+**Do not repeat:** This probe — the ADB and Tailscape state are volatile and will change; re-probe before citing. The "31 skills vs 25 docs" drift was already noted in the session and should not be re-discovered. Do not interpret an empty/ killed probe as a match (INCONCLUSIVE rule).
+## 2026-11-18T05:00:00Z — relayed from Quick greeting check-in (fork #2) (ses_e8d521c18ffeIYtmPbFWrPwjEt)
+
+- Context: Lab mid-session after device restart; watchdog under diagnosis, Shizuku status unclear, ADB port rotated, save point in progress.
+- Asked: Review lab state from developer perspective, fix "lixt", check what's been seen, focus on defects and fixes.
+- Landed: Two defects fixed (watchdog wedge via sleep fork, commit attribution); Shizuku verified running with rish bridge (uid=2000); custom launcher dev.digivas.homelab installed with 5 hub pills; save point RC=0, pushed to both mirrors (GitHub/GitLab same commit); disk: 10.42 GB of 117 GB in /sdcard/Download; no "deep clean" APK found; adb reconnected after port rotation.
+- Open threads: Watchdog survival past wedge point (patched but unverified); other tab's loop_watchdog.sh patch may collide; Shizuku stability; new ADB port discovery.
+- Do not repeat: Self-kill via grep own PID (DEFECT-13); mid-commit kills leaving .git/index.lock; assuming watchdog survival without verification; re-interpreting fixed defects.
+## 2026-10-26T09:58:44Z — relayed from OpenAI SDK with opencode.ai and kimi-k2.6 (ses_e886f32acffeg4BN6Spw4xP9hO)
+
+- **Context for a fresh context**: This was a brief OpenAI SDK integration test session. The lab was in a normal running state with opencode active; no signal-36 incidents were observed during this short session.
+
+- **What was asked for**: Use the OpenAI SDK with `base_url=https://opencode.ai/inference/openai/v1` and model `kimi-k2.6` to send a chat completion. The intent was to verify the SDK could connect and produce a response through the lab's opencode.ai gateway.
+
+- **What landed**: OpenAI client initialized with the opencode.ai endpoint and kimi-k2.6 model; chat completion sent with "Say hi" user message; response received; two additional messages exchanged ("yes", "test"). No scripts, commits, or files were modified.
+
+- **Open threads**: None — the session completed all requested actions. No unfinished work or unverified findings.
+
+- **Do not repeat**: No dead ends or corrections from this session; it was a clean, short-duration test with no signal-36 exposure or other failures.
+## 2026-11-18T00:45:57Z — relayed from Test message (ses_e8d7c5241ffeeiiYRGRN6zJ14n)
+
+- **Context for a fresh context:** Session loaded from opencode.db; one user turn present; lab state at 2026-11-18 with mapper loop active, mirrors synced to `0f9db6b`/`2e908e6`, signal-36 background killer at ~15% on short-lived processes.
+- **What was asked for:** Relay one opencode session into the dev lab memory layer; extract user turn text and write a handoff entry to `/root/relay_out/ses_e8d7c5241ffeeiiYRGRN6zJ14n.md`.
+- **What landed:** Handoff markdown file written at `/root/relay_out/ses_e8d7c5241ffeeiiYRGRN6zJ14n.md` (27 lines). Session data confirmed: user turn text = "test". No scripts changed, no commits, no verified facts beyond the relay itself.
+- **Open threads:** Signal 36 root cause unverified; background killer may interrupt future sessions; no prior re-verification of intermediate steps.
+- **Do not repeat:** Do not treat rc=164 from git diff as "no differences"; stale index.lock does not clear itself; do not manufacture findings to seem useful.
