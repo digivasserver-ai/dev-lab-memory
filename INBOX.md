@@ -12783,3 +12783,26 @@ Do not repeat:
 - Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is signal 36 kill; retry in parent shell
 - Do not clear stale `.git/index.lock` without checking `ps -eo pid,comm` for git processes first
 - Do not assume mirror parity without running the reconciliation check (`git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master must both print 0)
+## 2026-11-18T22:01:50Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+Context for a fresh context:
+- Lab was running with WhatsApp relay configuration under review; the in-house feed already targeted ses_e11e06607ffeUkwIvLAobawTSZ (sales-rep session), but the WhatsApp feed needed repointing.
+- Session involved reconfiguring relay targets and documenting in-house contact details for the sales rep.
+
+What was asked for:
+- Route all incoming WhatsApp messages to the sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ`.
+- Note message relay in-house contact details for the sales rep.
+- Reconfigure the WhatsApp feed in loop_watchdog.sh to target the sales-rep session instead of its prior target.
+
+What landed:
+- Edited `/root/loop_watchdog.sh` to redirect the WhatsApp feed SVC_TABLE line to `ses_e11e06607ffeUkwIvLAobawTSZ` (added `--session ses_e11e06607ffeUkwIvLAobawTSZ` flag).
+- Added an explanatory comment above the whatsapp feed line in the SVC_TABLE.
+- Confirmed the in-house feed already targeted this session; only the WhatsApp feed line required the change.
+
+Open threads:
+- No further relay reconfigurations pending for this session.
+- The WhatsApp salesbot (service #11) remains under watchdog supervision; ensure its cursor/init state is healthy after the feed redirect.
+
+Dead ends / corrections:
+- Did not modify the in-house feed (already targeted correctly).
+- Did not touch INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo.
