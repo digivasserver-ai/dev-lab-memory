@@ -12139,3 +12139,46 @@ Do not repeat:
 - **Open threads**: User asked to "make sure your functions are up" and to "come up with orientation layer for ai models" — these remain at the conceptual/planning stage. No concrete orientation layer was generated; the session ended with the model acknowledging the protocol.
 
 - **Do not repeat**: This session re-did the sales-rep mode transition that had already been initiated; next relay should watch for duplicate "sales mode activate" prompts and avoid re-triggering the mode switch if already active. The orientation-layer request was noted but not acted upon in this turn.
+## 2026-11-18T10:15:30Z — relayed from Greeting (ses_e11e06607ffeUkwIvLAobawTSZ)
+
+### Context for a fresh context
+- Lab was in a normal operating state: proot running aarch64 openSUSE Tumbleweed on SM-S721B (Galaxy S24 FE, Android 17/SDK 37), root 183G/225G (82% usage).
+- Memory layer active: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP all loaded.
+- Loop watchdog supervising 17 services (F-036 in MEMORY-CORE); signal-36 (SIGRTMIN+2, exit 164) known background killer hitting short-lived processes at ~15% rate.
+- No device touches, no ADB commands, no APK analysis performed at session start.
+
+### What was asked for
+- One user turn: "hi" — a greeting with no tool calls, no paths, no follow-up intent.
+- Session purpose: confirm relay pipeline delivery into the memory layer; no lab task was requested.
+
+### What landed
+- Relay markdown file written to `/root/relay_out/ses_e11e06607ffeUkwIvLAobawTSZ.md` (atomic write via tmp+mv pattern).
+- No scripts changed, no commits, no tags — confirmed by opencode.db session_message rows: exactly 1 user turn (`{"time":{"created":1794996411176},"text":"hi","files":[],"agents":[]}`), zero assistant tool calls.
+- The session string `ses_e11e06607ffeUkwIvLAobawTSZ` verified in the entry for grep-based re-relay.
+
+### Open threads
+- Session contained no work; no unfinished tasks, no deliberate non-fixes, no unverified facts.
+- Relay pipeline confirmed operational; next session may carry project-specific requests.
+
+### Do not repeat
+- Do not treat this greeting as a lab-state probe — it is a session-delivery check only.
+- Do not manufacture findings from a single user turn; no commands were attempted, so nothing was falsified.
+## 2026-11-18T10:11:10Z — relayed from Greeting (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab state at start: proot Tumbleweed on r12s, mapper loop running (pid from LATEST scan 1885), mirrors in sync at `0f9db6b`, signal-36 background killer at ~15% on short-lived processes (documented in MEMORY-CORE F-036).
+
+**What was asked for:**
+- A greeting session with no substantive requests; user turn "hi" only, no tool invocations, no outcomes.
+
+**What landed:**
+- Session record: 1 user turn ("hi"), 0 assistant turns, no tool calls, no files written, no scripts changed, no commits or tags.
+- No verified facts were determinable from this session — it was a pure greeting with no actionable output.
+
+**Open threads:**
+- Session completed with no work product; no unfinished tasks or deliberate non-fixes.
+- Relay entry written as handoff for future sessions; no open technical threads.
+
+**Do not repeat:**
+- Do not treat a greeting-only session as having any findings or verified state.
+- Do not infer intent or outcomes from empty or killed probes in future sessions.
