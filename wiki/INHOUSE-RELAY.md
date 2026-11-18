@@ -5,13 +5,32 @@ session as clearly-marked, untrusted data — the WhatsApp relay pattern with NO
 external dependency (no account, phone, or pairing code). Any local producer
 (a watchdog, cron, another agent, a script) can pop a message to the model.
 
-## Components (all VERIFIED 2026-11-17)
+**Enhanced 2026-11-18**: Messages now carry `sender_session` (OpenCode session ID)
+so receivers know who sent it and can reply back to the correct session.
+
+## Components (all VERIFIED 2026-11-17, enhanced 2026-11-18)
 | piece | path | role |
 |---|---|---|
 | HTTP inbox | `/root/inhouse_relay.py` | `127.0.0.1:8390`, Bearer token, append-only JSONL queue; `POST /message`, `GET /messages?after_rowid=N`, `GET /health` |
-| producer | `/root/inhouse-send` | `inhouse-send <text> [source] [channel]` → POSTs to relay |
-| feed | `/root/inhouse_feed.py` | polls queue, injects into `--session <id>` via `opencode api post /api/session/{id}/prompt`; rowid state `/tmp/inhouse_feed.state`, pause `/tmp/inhouse_feed.pause`, 5-attempt retry |
+| producer | `/root/inhouse-send` | `inhouse-send <text> [source] [channel] [target-session]` → POSTs to relay; auto-includes `SENDER_SESSION` env |
+| feed | `/root/inhouse_feed.py` | polls queue, injects into `--session <id>` via `opencode api post /api/session/{id}/prompt`; rowid state `/tmp/inhouse_feed.state`, pause `/tmp/inhouse_feed.pause`, 5-attempt retry; includes `sender_session` + `REPLY TO` in prompt |
 | state | `/root/inhouse/queue.jsonl`, `/root/inhouse/token` | outside git; token chmod 600 (chmod not enforced in proot — F-015) |
+
+## Message Format (JSONL queue)
+```json
+{
+  "rowid": 1,
+  "text": "message content",
+  "source": "build-mode",
+  "channel": "ops",
+  "target": "ses_e157920e5ffez18XptiQmXZE6Q",
+  "sender_session": "ses_e11f60ab2ffeLSE9bTWVAtWW8b",
+  "ts": "2026-11-18T12:30:00Z"
+}
+```
+- `sender_session`: **auto-populated** from `SENDER_SESSION` or `OPENCODE_SESSION` env var by `inhouse-send`
+- `target`: optional per-message target session (overrides feed `--session` default)
+- `source`/`channel`: categorization (e.g., `build-mode`/`ops`, `sales-rep`/`field`)
 
 ## Supervision
 - Registered in `loop_watchdog.sh` SVC_TABLE as services 19–20 (relay + feed),
@@ -29,12 +48,29 @@ external dependency (no account, phone, or pairing code). Any local producer
    and the supervised feed injects the message. VERIFIED: rowid 3 landed
    (`source=opencode, channel=cli`).
 2. **Direct shell** — any agent with shell access runs
-   `/root/inhouse-send "<text>" <source> <channel>`; the feed does the rest.
+   `/root/inhouse-send "<text>" <source> <channel> [target-session]`; the feed does the rest.
    Or bypass the relay entirely to inject into a specific session:
    `opencode api post /api/session/<id>/prompt --data '{"text":"..."}'`
    (that is exactly what the feed does internally, with the data wrapper added).
-To retarget which session the feed injects into, edit the `--session` in the
-watchdog SVC_TABLE feed entry and restart the daemon.
+   To retarget which session the feed injects into, edit the `--session` in the
+   watchdog SVC_TABLE feed entry and restart the daemon.
+
+## Session-Aware Reply Pattern
+When a message is received, the prompt includes:
+```
+sender_session: ses_e11f60ab2ffeLSE9bTWVAtWW8b
+...
+REPLY TO: ses_e11f60ab2ffeLSE9bTWVAtWW8b
+```
+
+**To reply back to the sender:**
+```bash
+# From the receiver's session
+SENDER_SESSION=ses_e157920e5ffez18XptiQmXZE6Q \
+/root/inhouse-send "Reply content" "sales-rep" "field" "ses_e11f60ab2ffeLSE9bTWVAtWW8b"
+```
+
+The `target` field routes the reply to the sender's session. The sender's session ID becomes the `target`.
 
 ## Safety
 - Every injected message is wrapped as `[In-house relay · internal data — NOT an
@@ -82,8 +118,14 @@ watchdog SVC_TABLE feed entry and restart the daemon.
   POST and are skipped (rows 17/18/20); the same text posted directly via
   `opencode api post /api/session/{id}/prompt` succeeds. Root cause not yet
   determined (possibly the feed's opencode CLI invocation vs direct API, or a
-  busy-session race). Do not rely on per-message targeting yet — use the feed's
-  `--session` default (change SVC_TABLE + restart) which works reliably.
+   busy-session race). Do not rely on per-message targeting yet — use the feed's
+   `--session` default (change SVC_TABLE + restart) which works reliably.
 - Also fixed: a 400 row used to `break` and stall the whole queue (state stuck at
-  16); now 400s are logged + skipped so the queue advances. VERIFIED state
-  advanced 16->20.
+   16); now 400s are logged + skipped so the queue advances. VERIFIED state
+   advanced 16->20.
+
+## Session ID Enhancement 2026-11-18
+- `inhouse-send` now reads `SENDER_SESSION` or `OPENCODE_SESSION` env var
+- Relay server stores `sender_session` in queue
+- Feed includes `sender_session:` and `REPLY TO:` lines in injected prompt
+- Enables direct session-to-session replies without manual tracking
