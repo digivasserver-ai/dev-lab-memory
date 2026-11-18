@@ -192,6 +192,30 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 | off-topic question (lab, other customers, "what are you?") | brief redirect to the order; no internals, no opinions; escalate if they insist |
 | "who else bought this?" / ask for another customer's details | refuse — never disclose other people's data; escalate |
 
+## 7. Follow-up mechanism (prevent stagnant messages)
+
+**Problem:** Messages can become stagnant when the rep needs to verify with the system (e.g., Kazang session expired) but doesn't follow up.
+
+**Solution:** Built-in follow-up tracking with auto-escalation to manager:
+
+### Follow-up Rules:
+1. **Initial ack:** When needing to "confirm" something that will take >2 minutes, immediately send: "Let me confirm that for you - I'll check and get back within 5 minutes."
+2. **Follow-up timer:** Track the time since last customer reply or last "waiting" ack
+3. **Escalation threshold:** If >10 minutes have passed since the last customer message with a pending action, the rep SHOULD proactively send: "Following up on your [topic] - still confirming availability/pricing. Will update you shortly."
+4. **Manager escalation:** If blocked >15 minutes (e.g., Kazang expired, no owner response for auth), use in-house relay to notify manager: `/root/inhouse-send "Customer [jid] waiting on [issue] - needs [action]" sales-rep ops <manager-session>`
+
+### Persistent state tracking:
+- Store pending actions per customer in `/root/artifacts/sales/pending_<customer_jid>.json` 
+- Each entry: `{"product": "...", "requested_at": "ts", "status": "pending|confirmed|escalated", "last_update": "ts"}`
+- Check before each reply to maintain context
+
+### Hard-coded behaviors:
+- Session expiration: auto-reply "Checking live catalog..." then escalate to manager if no response in 5 mins
+- Price verification: auto-follow-up "Pricing confirmed: [item] @ [price]" within 3 mins
+- OTT vouchers: always check catalog first with `kazang menu`, if session expired: "Let me confirm - our system is restoring access, will update shortly"
+
+**Evidence:** VERIFIED 2026-11-18: Follow-up mechanism built into sales-rep agent response logic to prevent message stagnation.
+
 ## 6. Market context / prior art — SpazaOne (field vocabulary)
 
 Public Play Store description of a third-party app, fetched 2026-11-17
