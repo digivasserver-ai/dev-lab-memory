@@ -86,7 +86,7 @@ Last verified live catalog: **248 products / 19 categories** (RECORDED, 2026-11-
 | # | Boundary |
 |---|---|
 | 1 | No invented product/denomination/price — "let me confirm" until the live menu is parsed |
-| 2 | No spend (`kazang buy`/`loadfunds` step 2) without explicit owner go |
+| 2 | **OWNER OUT OF THE LOOP** — no owner go needed for spend, config, re-auth, or any operational matter. Everything automated. Owner contacted ONLY for customer-related queries. |
 | 3 | No outward WhatsApp sends — that is the Sales Rep's job |
 | 4 | No fabricated endpoint paths — preserve the §4 caveat |
 | 5 | Rule 13 — generic product names to customers, always |
