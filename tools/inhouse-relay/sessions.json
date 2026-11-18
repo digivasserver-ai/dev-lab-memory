@@ -1,0 +1,14 @@
+{
+  "_comment": "Session id -> role registry for the in-house relay. Read by /root/inhouse-send to label a sender, and by humans reading the feed header. Ids are OpenCode session ids; each tab exports its own as $OPENCODE_SESSION_ID. Add an entry when a tab takes on a role; an unlisted session simply renders with an empty role. Not a secret - no credentials here.",
+  "_updated": "2026-11-18T12:26:00Z",
+  "ses_e11f60ab2ffeLSE9bTWVAtWW8b": {
+    "role": "build",
+    "label": "Main Build (build-mode tab)",
+    "evidence": "VERIFIED 2026-11-18: this id is this tab's own $OPENCODE_SESSION_ID, and the owner named it as the session in use"
+  },
+  "ses_e11e06607ffeUkwIvLAobawTSZ": {
+    "role": "sales",
+    "label": "Sales Rep",
+    "evidence": "RECORDED 2026-11-18: was the in-house feed's --session default in loop_watchdog SVC_TABLE"
+  }
+}
