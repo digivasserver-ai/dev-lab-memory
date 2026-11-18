@@ -1445,3 +1445,12 @@ Owner said "full control" and asked to look at the VAS app with the new device-c
 | App login does NOT refresh the CLI session: `/root/bin/kazang menu --json` still `response_code 8`, stale `session_uuid 91f24cf9…` | direct CLI call before and after app login | VERIFIED 2026-11-18 |
 | Denominations are NOT prices — no exact price was quoted; rep told to say OTT options exist, confirm pricing later | relay rows 221 (Build) + 222 (Sales Rep) | VERIFIED 2026-11-18 |
 | Safety: `act-enabled` flag touched only for `launch_app`+`type`, removed immediately; final skill mode = observe-only. No tap on buy/confirm, no spend, no credential entry | flag check before/after; MCP audit log | VERIFIED 2026-11-18 |
+
+### VAS app product map — live UI observation (VERIFIED 2026-11-18)
+| what | evidence | status |
+|---|---|---|
+| Owner said "map the apps products"; used device-control MCP skill on the authenticated `net.kazang.phoenix` (Lesaka VAS) app | `launch_app` + `ui_snapshot`, act flag temporary then removed | VERIFIED 2026-11-18 |
+| Home SELL categories (9): 4Connect Airtime, Airtime, Data, Electricity, DStv, Gaming, Global Airtime, 4ALL Voucher, Bus Travel Booking; PAY section below fold | snapshot s12/s13 | VERIFIED 2026-11-18 |
+| Airtime → Airtime Voucher + Direct Airtime → Vodacom/Telkom/**MTN**/Cell-C Pinless + Voice Bundles; MTN Pinless = Phone Number + Amount form (no fixed denominations) — answers the customer's MTN ask | s17/s19/s20 | VERIFIED 2026-11-18 |
+| 4Connect denominations R2..R29; OTT denominations Any Amount/R5..R1000 (from earlier search) | s14, s10/s11 | VERIFIED 2026-11-18 |
+| Written to `wiki/VAS-APP-PRODUCT-MAP.md` + registered as `vas-app-product-map` reference (48 refs); no PURCHASE/SUBMIT/CONFIRM tapped, no spend, skill back to observe-only | file + config parse OK | VERIFIED 2026-11-18 |
