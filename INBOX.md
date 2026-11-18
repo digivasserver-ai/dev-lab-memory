@@ -12193,3 +12193,34 @@ Do not repeat:
 - **Open threads:** None — this was a greeting-init only. No unfinished work, no deliberate non-fixes, nothing left unverified.
 
 - **Do not repeat:** N/A — no dead ends or corrections in this session; next Plan-mode session should expect the same greeting-response pattern.
+## 2026-11-18T11:15:26Z — relayed from Greeting (ses_e11abce9bffeO8XtmyMpINEG2F)
+
+**Context for a fresh context:**
+- Lab was in devlab_init greeting state; opencode session initialized with sales-rep mode awareness
+- Signal-36 background killer at ~15% rate on short-lived processes (documented in MEMORY.md F-036)
+- Kazang CLI session expired (response_code 8); re-auth not yet completed
+- Mirrors: local HEAD at `0f9db6b`, GitHub and GitLab verified in sync at that sha
+
+**What was asked for:**
+- Relay user turns from opencode session ses_e11abce9bffeO8XtmyMpINEG2F into the dev lab memory layer
+- Capture intent, findings, and state for handoff to next session
+- No tool execution required — pure session data relay
+
+**What landed:**
+- Handoff markdown file written to `/root/relay_out/ses_e11abce9bffeO8XtmyMpINEG2F.md`
+- Session ID `ses_e11abce9bffeO8XtmyMpINEG2F` recorded verbatim for grep verification
+- User turn text extracted from `/root/.local/share/opencode/opencode.db` session_message table (session_v2, type='user')
+- 3 user turns captured: "hi", Sales-Rep mode setup with Kazang product catalog, and 0c2FwcF9mZWVk command context
+- No scripts changed, no commits, no tags — this is a read-only relay entry
+
+**Open threads:**
+- Kazang re-auth not yet completed (owner-gated via /root/kazang_reauth.sh); held orders R30 betting + R4 1Voucher pending
+- Signal-36 root cause still unverified from inside proot (requires host-side dmesg/process watching)
+- `termux-wake-lock` countermeasure unavailable inside proot (EPERM on app_process exec)
+- Mirror parity still at `0f9db6b` — verify after next sync run
+
+**Do not repeat:**
+- Do not treat rc=164 from git operations as "no differences" — it is signal 36 (BIONIC_SIGNAL_PROFILER)
+- Do not attempt `termux-wake-lock` from inside proot; it fails with rc=126
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo path from this relay
+- Do not manufacture findings — write "not determinable" if unverified from this session data
