@@ -12499,3 +12499,33 @@ Do not repeat:
 - Do not clear stale .git/index.lock without `pgrep -eo pid,comm` confirming no git process alive
 - Do not interpret empty `ls-remote` output as agreement; it is INCONCLUSIVE per the lab rule
 - Do not manufacture "verified" findings without a command or file path to back the claim
+## 2026-11-18T15:07:10Z — relayed from Plan (ses_e11dd62a2ffe9Bsag46RBPQc2g)
+
+**Context for a fresh context:**
+The lab was in a multi-session state with several opencode tabs running simultaneously. This session (ses_e11dd62a2ffe9Bsag46RBPQc2g) was in Plan mode, initiated with a "hi" greeting. Multiple other sessions were active: build mode (`ses_e11f60ab2ffeLSE9bTWVAtWW8b`), sales-rep mode (`ses_e11e06607ffeUkwIvLAobawTSZ`), and various greeting/relay sessions. The system had 23 supervised services running per the watchdog, with mirrors (GitHub/GitLab) at various states. Signal 36 (BIONIC_SIGNAL_PROFILER) was an active concern — the session involved discussions about signal-36 hardening, retry patterns, and process survival. The lab memory layer was the shared state store, with INBOX.md as the inter-tab communication channel.
+
+**What was asked for:**
+The user sought an orientation/plan for the lab: setting up process/task supervision across tabs, designing a "small team" relay model (Sales Rep ↔ Build ↔ Ops), researching Kazang VAS services for sale, creating business model documentation, and establishing session-aware relay messaging. The intent was to create a structured system for holding processes and tasks, with each tab playing a defined role, and to document the Kazang Phoenix operator app endpoints and offered products for the sales role.
+
+**What landed:**
+- Session confirmed as **Plan mode** with greeting "hi" at onset (user turn 0)
+- **Sales-Rep Orientation Plan** created: `wiki/SALES-REP-ORIENTATION-PLAN.md` — complete onboarding for sales-rep mode, Kazang/Lesaka VAS facts, customer language decoder, session-aware relay cheat sheet
+- **Business Model Research** doc created: `wiki/BUSINESS-MODEL-RESEARCH.md` — consolidated model: Digivas Connect = "my friend's counter in your pocket", product portfolio, customer demographics, operational flow, wallet top-up, team structure, tech stack, brand identity
+- **Kazang Phoenix RE findings** corrected and relayed to field manager via in-house relay (rowid 109): VERIFIED endpoints (base URL `https://api.kazang.net/apimanager/api_rest/v1/`, channel `KazAndroid`, session_uuid envelope, ApiResponseCode, BusTicketingApiService); DEFECT-50 reference for artifact evidence errors (reported size 13,093,092 vs actual 12,734,187 bytes; SHA-256 truncated from 64 to 61 chars missing `3da`)
+- **In-house relay session ID tracking** implemented: `/root/relay_watch.sh` and `/root/relay_pick.py` created; relay messages now include sender session ID so receivers know where to respond
+- **DevLab supervisor/TUI design** discussed: integrated `devlab-supervisor` + `devlab-tui` within existing lab conventions; 23-service watchdog model; signal-36 retry-in-parent-shell pattern
+- **Multiple wiki documents** created and committed via sync scripts: `wiki/DEVLAB-CONTACT-AND-STRUCTURE.md`, `wiki/DEVLAB-ROLES-AND-RELAY.md`, `wiki/SALES-REP-ORIENTATION-PLAN.md`, `wiki/BUSINESS-MODEL-RESEARCH.md`
+- **Mirror parity verified**: all three refs (local/origin/gitlab/master) converged at commit `ee98d14`
+
+**Open threads:**
+- Signal 36 root cause still UNVERIFIED from inside the proot — documented countermeasures (retries in parent shell, `trap '' 36`, clear_stale_lock) are in place; host-side evidence needed for root cause
+- Some intermediate steps from the session not individually re-verified after the kill/exit events
+- `push_retry` subshell defeat by signal 36 remains a general lesson (retry in parent shell, not subshell)
+- Mirror parity requires ongoing verification; the `--push-only` reconcile model is in place but not yet tested under concurrent load
+
+**Do not repeat:**
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is a signal-36 kill signature
+- Do not run short-lived git processes without a retry loop in the parent shell (exposure = process count, not length)
+- Do not remove `.git/index.lock` without checking `ps -eo pid,comm` for a live git process first
+- Do not assume an empty or killed probe result is "zero" or "absent" — report as INCONCLUSIVE and retry
+- Do not use `push_retry` inside a command subshell or `nohup` — signal 36 silently disarms those mitigations; always run in the parent shell
