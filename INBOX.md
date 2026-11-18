@@ -12620,3 +12620,39 @@ Do not repeat:
 - Do not interpret free-usage-limit errors as permanent state — they are provider-side and session-restart resolved (model fell back then hit quota).
 - Do not skip the `trap '' 36` guard when spawning new scripts in this lab; every script must begin with that trap (VERIFIED 2026-10-06, SIGNAL-36.md).
 - Do not leave the watchdog SVC_TABLE in a stale state after editing — always restart the daemon or verify the in-memory table was updated.
+## 2026-11-18T18:14:14Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Lab was in build mode with supervisor/TUI under construction; devlab_init.sh had just been run after a reboot (uptime 2 min) and the mapper loop was dead, pidfile stale; signal 36 kills hitting short-lived processes at ~15% rate; both GitHub and GitLab mirrors were checked and found to agree at that point; nutstore parked at 401; loop_watchdog supervises 17 services live; GITHUB_TOKEN and GITLAB_TOKEN present in /root/.profile; the session started with the user invoking Dev-Lab-init greeting.
+
+**What was asked for:**
+- The user was in build mode, working on supervisor + TUI infrastructure, signal-36 hardening, git mirror parity between GitHub and GitLab, and Kazang product catalog parsing for MTN airtime + OTT vouchers; the intent was to stabilize the lab state, fix signal-36 exposure in short-lived git processes, and document the build outcomes for the memory layer.
+
+**What landed:**
+- /root/devlab_init.sh edited: added retry helper (3 tries, parent-shell loop), clear_stale_lock for index.lock removal, commit_all fatal-on-failure; `bash -n` clean
+- /root/master_map.sh edited: new git_retry wrapper; GitHub remote line shows real URL via remote_get_url; regenerated MASTER_MAP shows GitHub mirror + 516 commits
+- /root/savepoint.sh edited: added retry (one signal-36 death had left a truncated tarball)
+- /root/memory_sync.sh edited: new push_mirror helper replaces all 4 push sites; audit.jsonl entry now runs LAST so it records true final outcome; push_retry helper (3 attempts) captures real rc instead of last-pipeline-command rc
+- /root/github_sync.sh edited: surgical fixes to push detection and retry
+- /root/gitlab_sync.sh edited: surgical fixes to push detection and retry; ordering rule: github_sync first, gitlab_sync last
+- wiki/DEVLAB-TUI.md committed with 9 defects documentation, devlab_supervisor.py, devlab_tui.py
+- MEMORY.md and PLAYBOOK.md appended with 2026-10-06 mirror-durability findings (VERIFIED-tagged)
+- Map loop restarted, pid 9479 alive; scan 163 + Mega map completed (rc=0 standalone)
+- Both mirrors pushed and verified: git ls-remote HEAD == local bb76c2b on GitHub and GitLab (GitHub needed retry after two signal-36 kills)
+- All six mirror-durability DEFECTs documented and verified
+
+**Open threads:**
+- Signal 36 (SIGRTMIN+2, exit 164) root cause still UNVERIFIED — documented countermeasures (retries in parent shell, clear_stale_lock) are in place; termux-wake-lock countermeasure unavailable inside proot
+- Background killer interrupted several tool calls mid-session; not all intermediate steps individually re-verified
+- `map_storage.sh` copies /root/sessions/ into memory repo with `cp -ra`, and signal 36 killed that child during init — repo's session copy can lag a scan; flagged rather than patched because a retry there needs a decision about what "in sync" means
+- GitLab may still be behind after the last sync run; not confirmed this round (API verification killed by signal 36)
+- The `To ...` ref lines path is tested and confirmed working, but `To` ref line count = 0 on both remotes when branches are up to date (untested path for a real push of new commits)
+- One thing NOT fixed deliberately: `map_storage.sh` `cp -ra` copy of sessions/ can lag; flagged rather than patched
+
+**Do not repeat:**
+- Do not "fix" the devlab_init exit 164 by ignoring it — it is the known signal 36; retry in parent shell, not subshell
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences"
+- Stale index.lock does NOT clear itself; check `ps -eo pid,comm` for git before removing
+- Do not `git add -A` in shared working tree without explicit `git add <file>` — either scribe can scoop the other's uncommitted work into a commit
+- Do not treat an empty or killed probe as a match — it is INCONCLUSIVE, never "zero" or "absent"
+- Do not manufacture a finding to seem useful; if something is not determinable, write "not determinable"
