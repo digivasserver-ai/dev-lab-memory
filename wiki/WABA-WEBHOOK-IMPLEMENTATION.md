@@ -11,7 +11,27 @@
 
 ## Status
 
-Both are built and syntax-verified (`py_compile` PASS). Neither is supervised yet (WABA Webhook pending SVC_TABLE addition, WABA Cloud API pending WABA credentials).
+**Webhook receiver**: built and selftest PASS re-verified 2026-11-19 20:56Z. Not supervised and
+cannot start yet: `waba_webhook.py` exits unless `WABA_VERIFY_TOKEN` and `META_APP_SECRET` are in
+the environment, and neither is set in `/root/.profile` (VERIFIED 2026-11-19).
+
+**Cloud API client**: `waba_cloud_api.py` as described above is **not on disk** — VERIFIED
+2026-11-19, `/root/whatsapp-waba/` contains only `waba_webhook.py`. Treat the send client as
+unwritten.
+
+### Promotion blockers (VERIFIED 2026-11-19 20:57Z)
+
+| gate | state |
+|---|---|
+| Meta app credentials (App Secret, verify token, phone-number ID, permanent token) | absent — no `META_*`/`WABA_*` vars and no env file; requires Meta developer/business console access (owner) |
+| Public HTTPS callback URL | none — `cloudflared` is installed but `/root/.cloudflared/` has no tunnel config/credentials; the tailnet IP (100.76.192.70) is not publicly reachable |
+| Queue consumer / send path | not implemented (deliberate, pending official-doc verification) |
+| Supervision | absent from `loop_watchdog.sh` SVC_TABLE (correct: it would exit without env) |
+
+Promotion order once the gates clear: set `WABA_VERIFY_TOKEN`/`META_APP_SECRET` -> start the
+receiver -> expose it over a public HTTPS tunnel -> register the callback URL and subscribe the
+`messages` field in the Meta app -> confirm the handshake in `/tmp/waba_webhook.log` -> build the
+queue consumer.
 
 ## Related docs
 
