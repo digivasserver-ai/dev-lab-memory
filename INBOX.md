@@ -13927,3 +13927,8 @@ Do not repeat:
 - Do not treat `$OUT_${n}.mp4` as valid filename construction — variable `OUT` is undefined; always define all vars or use literal prefixes.
 - Do not assume rc=0 from short-lived git/relay processes indicates success — signal 36 kills ~15% of such processes (F-010, F-012).
 - Do not skip `ps -eo pid,comm` checks when clearing stale locks or confirming process liveness.
+## 2026-11-19T21:30:01Z — signal-36 sender captured (VERIFIED); gitlab remote token scrubbed
+
+Signal-36 closed end-to-end: an SA_SIGINFO catcher recorded `sender_uid=9999`, `si_code=-1` (SI_QUEUE); `adb ps` resolved pid 6374 to `1 nobody traced_perf`. Kills measured 10/15 while a Perfetto trace with `linux.perf`+`callstack_sampling` was open; 0/100 and 0/20 when no trace was active. `init.svc.traced_perf` starts on demand and returned to `stopped` on its idle timeout; this session's experiment traces were deleted from `/data/misc/perfetto-traces`. Mitigation unchanged: `trap '' 36` covers every window. Evidence: `wiki/SIGNAL-36.md`, `MEMORY.md`.
+
+Also: `git remote -v` showed a live `glpat-` token inlined in the gitlab remote URL, contradicting gitlab_sync.sh's GIT_ASKPASS design ("never lands in .git/config, remotes, or disk"). Scrubbed to `https://gitlab.com/digivas.server/dev-lab-memory.git`; `gitlab_sync.sh --push-only` then authenticated via askpass and reported parity at a34575e. The token predates this session (also present in /root/.profile); rotation optional per disposable-secret policy.
