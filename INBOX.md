@@ -12919,3 +12919,38 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 **Open threads:** Restart the watchdog daemon so it spawns the feed with the new session id; verify feed log reflects ses_e11e0660... as the target; test hc_ping.sh DOWN branch via a temp copy with a bogus feed pattern; confirm end-to-end by probing the feed's injection API with a marked test message (no JID, system-only, owner-visible).
 
 **Do not repeat:** Do not re-target the feed using --server http://127.0.0.1:49375 (will fail agent resolution — nested desk has sales-desk, not sales-rep). Do not interpret an empty/killed probe as "absent" — treat as INCONCLUSIVE and retry in the parent. Do not commit credential-shaped strings or tokens to the memory repo; both sync scripts enforce secret_scan that aborts on a hit.
+## 2026-11-19T04:00:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- This opencode session (ses_e11e0f579ffeKjJlX7xuydJyEY) was running as a Dev-Ultimate tab in the lab
+- The lab was in a normal operational state with the loop_watchdog supervising 17 services
+- In-house relay traffic was active; admin health pings were flooding the health channel
+- The session began with the user asking about VAS app data and new functions
+- Signal 36 background killer was active (~15% kill rate on short-lived processes, as measured per F-036)
+- No owner intervention was required or expected for this relay session
+
+**What was asked for:**
+- User intent: look at the VAS app (net.kazang.phoenix) and explore new functions
+- The session included messages like "use new skill to look at the VAS app", "veiw new functions", "its in", "its me try again"
+- There was also a build channel message from ses_e11f60ab2ffeLSE9bTWVAtWW8b about OTT catalog data having been logged and relayed to the Sales Rep
+- Admin health checks were the dominant traffic (repeated PING messages from admin in health channel)
+- One stray user message: "go furyher fuck "
+
+**What landed:**
+- No scripts were changed, no files written to the lab repo, no commits or tags created
+- No evidence-bearing files (APKs, dumpsys, keystores, screenshots) were included
+- The session was purely relay-based communication; no autonomous lab work was performed
+- The VAS app was not probed or analyzed; no catalog pull was attempted (catalog was expired, response_code 8 per F-044)
+- No skill was loaded or invoked that would modify the device or catalog state
+
+**Open threads:**
+- VAS app catalog access was expired (response_code 8); re-auth via /root/kazang_reauth.sh is required before catalog/prices can be pulled
+- The user's intent to "look at the VAS app" remains unfulfilled — catalog re-auth is the gate
+- Signal 36 exposure remains at ~15% for short-lived processes; no new mitigation was added
+- No determination was made on whether the session's messages represented actual questions or noise
+
+**Do not repeat:**
+- Do not attempt VAS catalog pull without re-auth (will hit response_code 8, blocked by F-044)
+- Do not treat empty probe results as conclusive (F-012: INCONCLUSIVE, never "zero" or "absent")
+- Do not manufacture findings about VAS app state from relay messages alone; the catalog gate is owner-directed
+- Do not add signal-36 traps unless writing a new script from scratch (trap '' 36 must be first line, F-010)
