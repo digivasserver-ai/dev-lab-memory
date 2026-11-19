@@ -1520,3 +1520,11 @@ Owner decision: "maybe the operator should get it and relay the link instead" + 
 | Live catalog confirms both products exist: `nedbankCashOut` (Money Send, val 0.0), `standardBankInstantMoneyRedeem` (prior RE) | `kazang menu --json` parse + SALES-SYSTEM-UNIFICATION.md | VERIFIED 2026-11-19 |
 | CONFLICT: prior RE (SALES-SYSTEM-UNIFICATION.md:103-111) recorded wallet is DEBITED on success — opposite direction. Flagged in KAZANG-PRODUCT-CATALOG.md; do not assert to customers. | doc comparison | DEFECT/OPEN 2026-11-19 |
 | Verification plan: `kazang session` before/after next real redemption/cashout to measure balance direction; owner statement authoritative for ops until then | — | RECORDED 2026-11-19 |
+
+### First-contact dialog configured for Sales Rep (VERIFIED 2026-11-19)
+Owner: "once we get a hello from a client we should respond with Sawubona welcome to Digivasconnect whatsapp portal take a look at what we have to offer then list products ... try out our next generation in AI Communication".
+| what | evidence | status |
+|---|---|---|
+| Canonical dialog written to `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md` with exact opening text, product list, and hard rules (once per conversation, generic names Rule 13, no invented prices, no spend, wasend verification) | file | VERIFIED 2026-11-19 |
+| Injected into rep prompt via `whatsapp_feed.py` REP_TAIL FIRST-CONTACT DIALOG block, fires only on first inbound greeting | grep + py_compile OK + feed restarted 10:13:22Z with new code | VERIFIED 2026-11-19 |
+| Registered `sales-first-contact-dialog` on-demand reference (49→50 refs) + field guide quick-reference row updated | config parse OK | VERIFIED 2026-11-19 |

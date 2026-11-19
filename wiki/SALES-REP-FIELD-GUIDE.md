@@ -192,7 +192,7 @@ Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`);
 
 | Customer says | Rep does |
 |---|---|
-| "Hi" / greeting | warm greeting, ask what they need |
+| "Hi" / greeting (first message) | **FIRST-CONTACT DIALOG**: Sawubona welcome to Digivasconnect WhatsApp portal + product-family list (Airtime/Data, Pay@, DStv, Cash Out/Instant Money, OTT, Bus, Electricity, and more) + invite to next-gen AI communication — see `SALES-REP-FIRST-CONTACT-DIALOG.md`. Never repeat later. |
 | "How much is airtime X?" | `kazang menu` / app → confirm price, quote plainly |
 | "I want 2× [product]" | clarify recipient/network, repeat order, wait for `confirm` |
 | "confirm" | re-state order, propose the app action, act autonomously (no owner go needed) |
