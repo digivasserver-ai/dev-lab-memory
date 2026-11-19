@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-19T13:57:44+00:00 | scan_id=2093
+Updated: 2026-11-19T14:10:51+00:00 | scan_id=2094
 
 ## Disks
 
@@ -22,7 +22,7 @@ Updated: 2026-11-19T13:57:44+00:00 | scan_id=2093
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
 - Devlab Branding and Images (3452 bytes, 2026-11-18T11:41:47+00:00)
 - Michroma (3452 bytes, 2026-11-18T11:41:46+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (151 bytes, 2026-11-18T14:02:00+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (302 bytes, 2026-11-19T14:01:36+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-11-18T11:41:42+00:00)
 - Resources for Dev (3452 bytes, 2026-11-18T11:41:44+00:00)
 - TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
@@ -48,7 +48,7 @@ Updated: 2026-11-19T13:57:44+00:00 | scan_id=2093
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2093_20261119_135744.md
+- latest terminal_md: /root/sessions/terminal_2094_20261119_141051.md
 - subfolder: /root/sessions/
 
 ## Notes
