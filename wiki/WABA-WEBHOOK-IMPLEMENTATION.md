@@ -11,7 +11,11 @@
    **No conversation engine, state machine or product flows exist yet** — earlier revisions of
    this page described them; they were never written.
 
-2. **WABA Cloud API Client** (`waba_cloud_api.py`) — Meta Graph API client (264 lines). Send message API, message builder API, media upload API. Used for outbound messaging once WABA credentials are available.
+2. **WABA Cloud API Client** (`waba_cloud_api.py`, 305 lines, stdlib `urllib` only) — outbound
+   half: `send_text`, `send_template` (positional + named body parameters), `mark_read`.
+   Built 2026-11-19 strictly from the official pages fetched that day; every field used is
+   verbatim from those pages (endpoint `POST graph.facebook.com/{v27.0}/{Phone-Number-ID}/messages`,
+   bearer header, text/template/read payloads). **No media upload** — deliberately absent.
 
 ## Status
 
@@ -19,9 +23,11 @@
 cannot start yet: `waba_webhook.py` exits unless `WABA_VERIFY_TOKEN` and `META_APP_SECRET` are in
 the environment, and neither is set in `/root/.profile` (VERIFIED 2026-11-19).
 
-**Cloud API client**: `waba_cloud_api.py` as described above is **not on disk** — VERIFIED
-2026-11-19, `/root/whatsapp-waba/` contains only `waba_webhook.py`. Treat the send client as
-unwritten.
+**Cloud API client**: on disk and offline-verified 2026-11-19 21:59Z — `--selftest` runs a local
+mock Graph API and asserts exact path/version, `Authorization: Bearer`, and byte-level payloads
+for text, template (positional and named), read receipt, plus error mapping with no token leak.
+**Live send is untested** (no `WABA_ACCESS_TOKEN`/`WABA_PHONE_NUMBER_ID`). It refuses a `to`
+without `+country code`, per the docs' misdelivery warning.
 
 ### Promotion blockers (VERIFIED 2026-11-19 20:57Z)
 
@@ -109,14 +115,15 @@ Backup of the pre-fix file: `waba_webhook.py.bak-20261119-wamid` (same directory
 - Test server stopped; test state files deleted; only `waba_webhook.py` remains
 
 ## NOT implemented (do not assume)
-- Meta Graph API send endpoint, token strategy, template management, Embedded Signup, analytics, rate-limit handling, media — those need WABA credentials and official-doc verification before coding.
-- No endpoint/field/limit was invented: this receiver only uses the handshake and signature rules explicitly given in the paste.
-- Not supervised by `loop_watchdog.sh` (it is a dev artifact, no persistent service).
+- Template management (create/list/status), Embedded Signup, analytics, rate-limit handling,
+  media upload — those need WABA credentials and further official-doc verification.
+- No endpoint/field outside the fetched official pages was invented.
+- Not supervised by `loop_watchdog.sh` (dev artifacts, no persistent service).
 
 ## Next steps when WABA credentials exist
-1. Verify all fields against `developers.facebook.com/docs/whatsapp/cloud-api/webhooks`
+1. ~~Verify fields against the official docs~~ — DONE 2026-11-19 (webhook payload reference, message API, template fundamentals, mark-as-read)
 2. Add queue consumer + idempotent message handling
-3. Add send client using documented `POST /{Phone-Number-ID}/messages` (verify fields)
+3. ~~Add send client~~ — DONE 2026-11-19 (`waba_cloud_api.py`, offline-verified; run a live send once a token exists)
 4. Add 24-hour window tracking, template approval sync, opt-in/opt-out records
 5. Wire into a venv + wrapper with `trap '' 36`, then supervise if it goes live
 
