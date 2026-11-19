@@ -8,6 +8,7 @@
 - Home has two sections: **SELL** and **PAY** (PAY below fold).
 - Bottom navigation: Home / Favourites / History / Users.
 - Navigation drawer + Add Funds button + product search bar at top.
+- **Wake lock verified (2026-11-19 07:19Z)**: App brought to foreground via `am start -n net.kazang.phoenix/.ui.startup.StartupActivity`. Screen state `mWakefulness=Awake`. Screenshot saved: `/root/artifacts/kazang/kazang_wake_20261119_071940.png`. PID 13698. App is logged in and active, all 9 SELL categories visible.
 
 ## SELL categories (9 visible on home)
 `4Connect Airtime`, `Airtime`, `Data`, `Electricity`, `DStv`, `Gaming`, `Global Airtime`, `4ALL Voucher`, `Bus Travel Booking`
