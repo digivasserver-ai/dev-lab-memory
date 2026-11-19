@@ -126,11 +126,12 @@ identical guard gave 0/30, then 0/100.
 
 ### Honest limits of this finding
 
-- We proved *protecting against* 36 removes the kills (0/300). We did **not** capture the
-  sender in a live trace, so `traced_perf` is identified from three independent sources —
-  AOSP's `reserved_signals.h`, the device's own `traced_perf.rc` comment naming
+- **SUPERSEDED 2026-11-19 — the sender is now captured live; see "Live sender capture"
+  below.** Until that experiment, `traced_perf` was identified from three independent
+  sources — AOSP's `reserved_signals.h`, the device's own `traced_perf.rc` comment naming
   `BIONIC_SIGNAL_PROFILER`, and the daemon running with `capabilities KILL` — not from
-  strace of the kill itself.
+  observation of the kill itself.
+- We proved *protecting against* 36 removes the kills (0/300).
 - The 3/100 residual under `.profile` is explained by the startup window above, not by a
   second killer. It is not fully proven; a competing explanation is a second, rarer
   sender.
@@ -152,6 +153,51 @@ adb shell stop traced_perf
 
 If `stop traced_perf` is denied as expected, the practical mitigation is exactly what
 the experiment above validates: **install `trap '' 36` in our scripts.**
+
+## LIVE SENDER CAPTURE — 2026-11-19 (VERIFIED)
+
+This closes the open gap above: the killer was captured, with its own metadata, in the
+act of signalling one of our processes.
+
+A proot-side catcher (`/tmp/sig36_catch.c`, `sigaction` with `SA_SIGINFO` on 36, children
+spawned by fork+exec) logged, during an active trace window:
+
+```
+SIG36 target=7830 sender_pid=6374 sender_uid=9999 code=-1 sender_comm=?
+```
+
+- `si_code = -1` is **`SI_QUEUE`** — the killer used `sigqueue()`, not `kill()`; a plain
+  signal would report `SI_USER`. Queued signals are what a profiling daemon sends.
+- `sender_uid = 9999` is **`nobody`**, the uid `traced_perf` runs as per its `.rc`.
+- `/proc/6374/comm` is not readable from inside proot (`sender_comm=?`), so the PID was
+  resolved on the device instead: `adb shell ps -A -o PID,PPID,USER,NAME` →
+  **`6374 1 nobody traced_perf`**. Identity observed, not inferred.
+
+### What starts it — and why the kills come and go
+
+`traced_perf` is **not** an always-on daemon on this build:
+
+| state | evidence (2026-11-19) |
+|---|---|
+| idle, no trace active | `getprop init.svc.traced_perf` = `stopped`; kill rate **0/100** (earlier) and **0/20** (re-check) — zero kills |
+| trace starting | a Perfetto trace requesting `linux.perf` + `callstack_sampling` (`perfetto -c … --txt -o /data/misc/perfetto-traces/… --background`) flips `init.svc.traced_perf` to `running` |
+| during the ~30 s window | **10 of 15** `sleep 0.3` children died, shell reporting "Real-time signal 2" |
+| trace ended | service returns to `stopped` after its idle timeout; kill rate back to **0/20** |
+
+So the risk model refines to: **kills happen only while a profiling session with kernel
+stack sampling is open; outside those windows the rate is zero.** That is why incidents
+cluster and why the same command measures 17% in one batch and 3% minutes later — the
+batches differ in whether a window was open, not in the command.
+
+Still open (minor): what opens those sessions during normal lab operation. The default
+logcat buffer names no trigger, and `dumpsys perfetto` does not exist as a service on
+this build. The mitigation is unaffected and stronger for the certainty: `trap '' 36`
+covers the process tree for every window, no matter who opens it.
+
+Housekeeping: the three experiment traces (`sig36{,b,c}.pftrace`) were deleted from
+`/data/misc/perfetto-traces`, and `init.svc.traced_perf` was verified `stopped` and the
+process gone afterwards. `stop traced_perf` from adb shell is EPERM ("Must be root") —
+it was never force-stopped; it exited by its own idle timeout.
 
 ---
 
@@ -377,6 +423,10 @@ proot.
 ---
 
 ## Still unverified
+
+> **SUPERSEDED 2026-11-19:** the root cause and the sender are now confirmed — see
+> "LIVE SENDER CAPTURE" above. The paragraph below is kept as the state of knowledge
+> when it was written, not as a current claim.
 
 **Root cause remains unknown.** Sender unidentified. The signal-36 hypothesis
 space is still open; these measurements describe *what* gets killed and *when*,
