@@ -1,7 +1,7 @@
 # Admin tab — automation on socials + Google Workspace link
 
 **Built**: 2026-11-19 | **Owner ask**: "setup admin tab with automation level on socials and linked to google workspace"
-**Status**: social automation **VERIFIED ON**; Google Workspace **installed + wired, OAuth grant BLOCKED on one human password step**.
+**Status**: social automation **VERIFIED ON**; Google Workspace **OAuth DONE** (account `jp.vds321@gmail.com`, Drive verified live 2026-11-19); remaining Google APIs (Gmail, Calendar, Docs, Sheets, …) must be enabled in project `direct-volt-515215-g7` before their tools work.
 
 ---
 
@@ -51,9 +51,9 @@ internals; no gambling creative without an 18+ line; screenshot proof after ever
 | Package | `workspace-mcp` 2.1.0 (editable install at `/root/google-workspace-mcp`) |
 | Venv | `/root/google-workspace-mcp-venv` |
 | Command | `workspace-mcp --single-user --tool-tier core` (stdio) |
-| OAuth client | Desktop ("installed") client, `/root/.secrets/gdrive_client.json` |
-| Credential store | `/root/.google_workspace_mcp/credentials` (empty until consent) |
-| Account | `Digivas.server@gmail.com` (also the Google account on the phone) |
+| OAuth client | Desktop ("installed") client `direct-volt-515215-g7` / `612256346819-sf7q1a…`, `/root/.secrets/gdrive_client.json` |
+| Credential store | `/root/.google_workspace_mcp/credentials` → `jp.vds321@gmail.com.json` |
+| Account | `jp.vds321@gmail.com` — **VERIFIED 2026-11-19**: the only account that can authorize this client. `Digivas.server@gmail.com` is refused (`client_user_mismatch` on personal-mode clients, `org_internal` on the Tumbleweed internal client). |
 | Tools | 43 (drive, docs, sheets, slides, gmail, calendar, tasks, chat, contacts, forms, apps script) |
 | Registration | `opencode.jsonc` → `mcp.google-workspace`, `enabled: true` |
 
@@ -146,10 +146,20 @@ users (max 100) or publish it. Two costs: a Testing app's refresh token **expire
 production use of the restricted scopes this MCP requests (`gmail.modify`, `drive`) triggers OAuth
 verification. Prefer Personal mode.
 
-### Definition of done
-`search_drive_files(user_google_email="Digivas.server@gmail.com", query="x")` returns a file list
-instead of `ACTION REQUIRED`, and a credential file appears in
-`/root/.google_workspace_mcp/credentials/`.
+### Definition of done — MET 2026-11-19
+`search_drive_files(user_google_email="jp.vds321@gmail.com", query="x")` returned a real file
+(`Fiat Panda 2005 Owner's Manual.pdf`), and `/root/.google_workspace_mcp/credentials/jp.vds321@gmail.com.json`
+exists. Setup took this path in the end:
+
+1. `proven-center-515215-g1` (personal mode): owner is a third account — both phone accounts got `client_user_mismatch`.
+2. `clever-circlet-506613-s4` (Tumbleweed, internal): org-restricted — both phone accounts refused.
+3. `direct-volt-515215-g7` (personal mode, created by jp.vds321): **works**. Client `612256346819-sf7q1a…` installed.
+4. Two helper bugs fixed in `/root/gws_auth.py`: the flow never registered its `state` in the
+   session store (every callback failed "unknown/expired state"), and `prompt` now includes
+   `select_account` so the browser does not silently reuse jp.vds321's session.
+
+Also: `gws_auth_start.sh` does not refresh `/tmp/gws_url_live.txt` — always re-read
+`AUTH_URL=` from `/tmp/gws_auth.log` after a restart, or a stale link gets reopened.
 
 If the listener has died in the meantime (server restarts are frequent here), run
 `/root/bin/gws_auth_start.sh 8123` and re-open the URL it prints — a failed attempt does not consume

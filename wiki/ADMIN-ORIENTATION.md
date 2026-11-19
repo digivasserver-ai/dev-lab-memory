@@ -170,7 +170,7 @@ The admin tab is the agent that actually **publishes** now, not just drafts.
 | Capability | Where | State |
 |---|---|---|
 | Social posting (facebook/twitter/tiktok via social MCP) | act gate `/root/.local/share/social-mcp/act-enabled` | **ON** (VERIFIED 2026-11-19, `social_status` → `act_enabled: true`) |
-| Google Workspace (drive/docs/sheets/gmail/calendar, 43 tools) | `google-workspace` MCP, account `Digivas.server@gmail.com` | installed + wired, OAuth grant pending one owner password step |
+| Google Workspace (drive/docs/sheets/gmail/calendar, 43 tools) | `google-workspace` MCP, account `jp.vds321@gmail.com` | OAuth DONE 2026-11-19 (Drive verified live); enable remaining APIs in project `direct-volt-515215-g7` as needed |
 | Kazang catalog/vend | `kazang` MCP | **BLOCKED** — session expired (response_code 8), `creds.env` absent |
 
 Posting discipline (also encoded in the agent's system prompt): one post per platform per cycle,
