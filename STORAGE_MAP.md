@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-19T17:43:08+00:00 | scan_id=2117
+Updated: 2026-11-19T17:54:43+00:00 | scan_id=2118
 
 ## Disks
 
@@ -16,13 +16,13 @@ Updated: 2026-11-19T17:43:08+00:00 | scan_id=2117
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 188G | 37G | 84% | /sdcard |
 
-## /sdcard/Download (23 entries)
+## /sdcard/Download (24 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
 - Devlab Branding and Images (3452 bytes, 2026-11-18T11:41:47+00:00)
 - Michroma (3452 bytes, 2026-11-18T11:41:46+00:00)
-- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (302 bytes, 2026-11-19T14:01:36+00:00)
+- Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (453 bytes, 2026-11-19T17:52:24+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-11-18T11:41:42+00:00)
 - Resources for Dev (3452 bytes, 2026-11-18T11:41:44+00:00)
 - TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
@@ -41,6 +41,7 @@ Updated: 2026-11-19T17:43:08+00:00 | scan_id=2117
 - sui-zygisk-v13.5.1-release (3452 bytes, 2026-11-18T11:41:44+00:00)
 - terminal-backup-20261118_135547.tar.gz (189702201 bytes, 2026-11-18T14:01:16+00:00)
 - terminal-backup-20261119_133607.tar.gz (176685056 bytes, 2026-11-19T13:43:04+00:00)
+- terminal-backup-20261119_174307.tar.gz (241871974 bytes, 2026-11-19T17:51:40+00:00)
 
 ## .deb highlight
 
@@ -48,7 +49,7 @@ Updated: 2026-11-19T17:43:08+00:00 | scan_id=2117
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2117_20261119_174308.md
+- latest terminal_md: /root/sessions/terminal_2118_20261119_175443.md
 - subfolder: /root/sessions/
 
 ## Notes

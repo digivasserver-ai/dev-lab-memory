@@ -13765,3 +13765,14 @@ Do not repeat:
 - **What landed**: WhatsApp Business Platform AI knowledge documented; MCP configs noted (9-tool social, 22-tool suse-linux, 8-tool kazang, 9-tool meta-business); Google client secrets (client_secret_493372591190-teth) examined; DevLab health alerts recorded; parity 0/0 on commit; devlab init + memory sync commands issued
 - **Open threads**: Full Google MCP status verification; complete WhatsApp portal development; social media MCP registrations; Twitter/TikTok MCP setup
 - **Do not repeat**: Long WhatsApp knowledge paste; repeated "hi" messages; individual competitor analysis notes; standalone "check systems" / "read all docs" turnstiles
+## 2026-11-19T17:52:35Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context:** Dev-Ultimate session (480 user turns) overlapping WhatsApp relay config, WABA webhook dev, admin tab social automation, service count verification, savepoint ops, client_secret management, watchdog health, GitHub/GitLab mirror parity. Lab had 29 supervised services (was 27). Signal 36 background killer at ~15% on short-lived processes. Kazang expired (response_code 8). Four client_secret files found/removed from /sdcard/Download. Mirrors at e059ed2 after re-sync.
+
+**Ask:** WhatsApp relay to sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ`; WABA webhook handshake/HMAC/idempotency/fast-ack (selftest 12 assertions passed); admin tab Google Workspace MCP OAuth (one remaining human step); service count 27→29; savepoint; client_secret relocation; watchdog health check.
+
+**Landed:** `/root/memory_sync.sh` — `push_mirror()` helper (captures output, checks real rc, retries 3×); `audit.jsonl` now runs last. `/root/github_sync.sh` — `clear_stale_lock()`, `push_retry`, fatal commit failure. `/root/gitlab_sync.sh` — same helpers; final push checked, exits 1 with "mirror is BEHIND" message. `/root/devlab_init.sh` — `run_step` helper with 3 tries in parent shell for signal-36 resilience. PLAYBOOK.md appended: Kazang expired, signal-36 background kill, push_retry fix, mirror parity. wiki/ADMIN-TAB-SETUP.md appended: Google Workspace MCP install doc. Mirrors verified at e059ed2.
+
+**Open threads:** Signal 36 root cause still UNVERIFIED. Some savepoint steps not re-verified after daemon restart. WABA webhook pending (dev artifact only). Kazang re-auth owner-gated.
+
+**Do not repeat:** Do not ignore devlab_init exit 164 (signal 36); retry in parent shell via `run_step`. Do not treat rc=164 from `git diff --cached --quiet` as clean. Do not clear `.git/index.lock` without `ps -eo pid,comm` check. Do not manufacture mirror-drift from single API read. Do not commit credential-shaped strings.
