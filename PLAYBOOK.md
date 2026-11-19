@@ -1464,3 +1464,13 @@ Owner asked to RE the app and map functions beyond the first pass.
 | Retrofit paths recovered: `@POST("") ×2` (activate), `@POST("getLinkedAccountList")`, `@POST("pullFunds")`; other catalog calls dynamic | jadx `RetrofitActivateAccountService.java`, `RetrofitMultiStoreService.java` | VERIFIED 2026-11-19 |
 | Written to `wiki/KAZANG-PHOENIX-FUNCTION-MAP.md` + registered as `kazang-function-map` reference | config parse OK | VERIFIED 2026-11-19 |
 | These are operator-app capabilities, NOT CLI features — do not assume `/root/bin/kazang` supports them | — | RECORDED 2026-11-19 |
+
+### Kazang CLI re-auth COMPLETE — live catalog restored (VERIFIED 2026-11-19)
+Owner supplied credentials in chat; written to `/root/.config/kazang/creds.env` (mode 600), `/root/kazang_reauth.sh` run, creds file deleted immediately after (verified absent).
+| what | evidence | status |
+|---|---|---|
+| `authClient` succeeded for operator 8089747082; new `session_uuid 1784244a-91e9-4e8a-899b-b996de9f56f9`; balance R0.01 | reauth output rc=0 | VERIFIED 2026-11-19 |
+| Live catalog verified: **248 products / 19 categories** (same as 2026-11-17 count) | `kazang menu --json`, MCP `kazang_product_menu` (product_count 0 at top-level, 19 category groups with nested products — CLI shapes catalog under `categories[].products`) | VERIFIED 2026-11-19 |
+| Kazang MCP read tools now report valid | `kazang_session_status` → response_code 0 / status valid; `kazang_balance` → 0.01; `kazang_product_menu` → ok | VERIFIED 2026-11-19 |
+| Teams notified: Build to pull catalog / seed bot catalog (rowid 350), Sales Rep may quote verified prices (rowid 351) | in-house relay | VERIFIED 2026-11-19 |
+| Balance still R0.01 — no vend possible until funded; spend remains owner-gated. Credentials deleted per runbook, never committed | `creds.env` absent after reauth; evidence gate | VERIFIED 2026-11-19 |
