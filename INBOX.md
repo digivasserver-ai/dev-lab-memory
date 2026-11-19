@@ -13932,3 +13932,38 @@ Do not repeat:
 Signal-36 closed end-to-end: an SA_SIGINFO catcher recorded `sender_uid=9999`, `si_code=-1` (SI_QUEUE); `adb ps` resolved pid 6374 to `1 nobody traced_perf`. Kills measured 10/15 while a Perfetto trace with `linux.perf`+`callstack_sampling` was open; 0/100 and 0/20 when no trace was active. `init.svc.traced_perf` starts on demand and returned to `stopped` on its idle timeout; this session's experiment traces were deleted from `/data/misc/perfetto-traces`. Mitigation unchanged: `trap '' 36` covers every window. Evidence: `wiki/SIGNAL-36.md`, `MEMORY.md`.
 
 Also: `git remote -v` showed a live `glpat-` token inlined in the gitlab remote URL, contradicting gitlab_sync.sh's GIT_ASKPASS design ("never lands in .git/config, remotes, or disk"). Scrubbed to `https://gitlab.com/digivas.server/dev-lab-memory.git`; `gitlab_sync.sh --push-only` then authenticated via askpass and reported parity at a34575e. The token predates this session (also present in /root/.profile); rotation optional per disposable-secret policy.
+
+## 2026-11-19T22:41:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session had 547 user turns involving in-house relay operations across admin/build/sales/health channels
+- Lab was in active relay mode with multiple product category discussions (Airtime, Data, Pay@, DStv, cash out, OTT)
+- Session involved configuring sales rep approach and payment methods for USSD/OTT flows
+- Device restart event noted mid-session (line 339)
+- Memory sync referenced multiple times (lines 377, 419, 440)
+- Katanga/Kazang session expired (response_code 8) requiring re-auth owner-gated via /root/kazang_reauth.sh
+
+**What was asked for:**
+- Configure and improve the sales rep approach for product catalog and payment flows
+- Set up payment method configuration (Standard Bank instant money, Nedbank cashout, OTT cash out)
+- Define product categories mapped for customer ordering (Airtime, Data, pay bill via pay@, pay DStv, cash out standardbank, cash out nedbank, into OTT)
+- Enable rep to receive payment links from customer
+- Configure Ott product selection in the sales flow
+
+**What landed:**
+- No files written, scripts changed, or commits/tags in this relay-only session
+- Session served as knowledge relay: product catalog mapping, payment method configs, and sales approach documented through conversation
+- Key configs noted: product categories mapped (airtime/data/pay@/pay dstv/cash out/ott), payment methods (standard bank instant money, nedbank cashout), Ott selection enabled
+- Session archive preserved in opencode.db session_message table (548 user turn records)
+
+**Open threads:**
+- Product catalog mapping not yet persisted to permanent lab docs (wiki/android/APP-REGISTRY.md, wiki/KAZANG-PRODUCT-CATALOG.md)
+- Payment method flow for OTT cash out vs Standard Bank instant money not yet verified end-to-end
+- Sales rep link-reception configuration not yet tested with live Kazang session
+- Kazang re-auth flow (response_code 8) still owner-gated, not completed in this session
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive (per F-012, SIGNAL-36 md)
+- Do not re-run kazang_reauth.sh without owner directive (owner-gated, Rule 13)
+- Do not manufacture product prices or spend figures (Rule 13: generic names only)
+- Do not overwrite INBOX.md or commit credential-shaped strings to memory repo

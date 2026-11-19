@@ -1,6 +1,6 @@
 # WABA Webhook Receiver — Cloud API foundation
 
-**Built**: 2026-11-19 | **Location**: `/root/whatsapp-waba/waba_webhook.py` (205 lines, stdlib only)
+**Built**: 2026-11-19 | **Location**: `/root/whatsapp-waba/waba_webhook.py` (234 lines, stdlib only)
 **Source rules**: `wiki/WHATSAPP-BUSINESS-PLATFORM-REFERENCE.md` (owner paste 2026-11-19)
 
 ## Two components
@@ -67,14 +67,23 @@ requests succeed. The ICMP-proxy warnings about `ping_group_range` are harmless.
 Cleanup: tunnel and receiver stopped, `events.jsonl`/`seen_wamids.json` and the probe files
 deleted; only `waba_webhook.py` remains in the directory.
 
-### Defect found while verifying (fix before the consumer)
+### Defect found while verifying — FIXED 2026-11-19 21:50Z
 
-`extract_wamids()` treats **any** key named `id` as a dedup key, so one message yields
-`wamids=2` — the message `wamid` plus the WABA account `id` from `entry[]`. Dedup itself still
-works (the wamid is unique), but the persisted `seen_wamids.json` fills with account/phone ids
-and the per-event `wamids` count is misleading for the queue consumer. Restrict extraction to
-message-level `wamid`/`id` under `entry[].changes[].value.messages[]` when the consumer is
-written; do not "fix" it by deduping less.
+The original `extract_wamids()` treated **any** key named `id` as a dedup key, so one message
+yielded `wamids=2` — the message `wamid` plus the WABA account `id`. Dedup itself still worked
+(the wamid is unique), but `seen_wamids.json` filled with account/phone ids and the per-event
+count misled the future consumer.
+
+Fix: extraction is now structural — only `entry[].changes[].value.messages[].id` and
+`…statuses[].id`. Verified 2026-11-19:
+
+- `--selftest` PASS, now including a realistic fixture with `entry.id`, `metadata.phone_number_id`,
+  `contacts[].wa_id`, a message and a status: yields exactly
+  `["wamid.TEST1", "wamid.STATUS1"]`, account ids excluded; junk/missing structures yield `[]`.
+- Live local signed POST of the same shape → `wamids=2`, `seen_wamids.json` holds only the two
+  message/status ids, one queue row; identical duplicate → `wamids=0`.
+
+Backup of the pre-fix file: `waba_webhook.py.bak-20261119-wamid` (same directory).
 
 ## Related docs
 
@@ -89,7 +98,7 @@ written; do not "fix" it by deduping less.
 | Payload signature validation | `X-Hub-Signature-256` = `sha256=` + HMAC-SHA256(App Secret, **raw body**), `hmac.compare_digest` timing-safe; else 401 |
 | Raw body, not re-serialised JSON | `self.rfile.read(Content-Length)` bytes passed straight to HMAC |
 | Fast ack + async processing | POST validates, enqueues to `events.jsonl`, returns 200 immediately |
-| wamid idempotency | `extract_wamids()` from payload; dedup set persisted atomically to `seen_wamids.json` |
+| wamid idempotency | `extract_wamids()` collects `messages[].id` / `statuses[].id` only (account/phone ids ignored); dedup set persisted atomically to `seen_wamids.json` |
 | Secrets from env only | `WABA_VERIFY_TOKEN`, `META_APP_SECRET` — no secrets in code/logs/repo |
 | Signal-36 / atomic writes | `atomic_write()` uses tmp + `os.replace` + chmod 0644 |
 
