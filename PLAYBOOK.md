@@ -1743,3 +1743,14 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Rendered prompt via `format_prompt(m, rep_mode=True)` contains all four names; `ast.parse` OK | direct import | VERIFIED 2026-11-19 |
 | Live feed restarted by watchdog (9025 → 30955), supervised, watchdog health OK | pgrep + watchdog log | VERIFIED 2026-11-19 |
 | Hard gates unchanged: relay link only, never invent/open customer links, confirm only when balance rises, no PIN/card/CVV/OTP | prompt text | VERIFIED 2026-11-19 |
+
+### Crypto product + 1Voucher rule in WhatsApp UI (RECORDED/OWNER, corrected 2026-11-19 22:31Z)
+| what | evidence | status |
+|---|---|---|
+| Owner asked to add Buy Crypto (SOL, USDT, USDC) to the product list | owner message | VERIFIED 2026-11-19 |
+| First attempt wrongly attached a flat "1Voucher minimum R150" to all payments; owner corrected: **1Voucher pays for crypto, min R150 / max R5000** — the range is specific to crypto, not 1Voucher generally | owner correction message | VERIFIED 2026-11-19 |
+| Fixed `whatsapp_feed.py` `REP_TAIL`: crypto family line now carries "pay with 1Voucher (min R150, max R5000)"; general payment list no longer has flat 1Voucher min. Rendered prompt verified, `ast.parse` OK, backup `.bak-20261119-crypto` | file + format_prompt | VERIFIED 2026-11-19 |
+| Docs updated: `VAS-APP-PRODUCT-MAP.md` (owner correction), `SALES-REP-FIRST-CONTACT-DIALOG.md` (crypto section) | files | VERIFIED 2026-11-19 |
+| Caveat recorded: no verified Kazang/1Voucher crypto-vending function exists yet — rep must say "let me confirm", never invent a rate; no spend | doc note | VERIFIED 2026-11-19 |
+| Live feed restarted by watchdog (30955 → 19699), supervised | pgrep + health | VERIFIED 2026-11-19 |
+| Branded portrait catalog image generation FAILED — insufficient OpenCode model credits (pay-as-you-go), not a technical fault; top-up link was returned. No image file created. | image tool error | VERIFIED 2026-11-19 |

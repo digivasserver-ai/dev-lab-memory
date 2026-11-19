@@ -73,3 +73,6 @@ Only after "Yes" → offer the payment methods in plain language: **Ozow link** 
 - Injected into every rep prompt via `whatsapp_feed.py` `REP_TAIL` (FIRST-CONTACT DIALOG block), so the rep sees it on each turn without needing session memory.
 - Registered as `sales-first-contact-dialog` reference in `opencode.jsonc` for deep reads.
 - Registered reference: `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md`.
+
+## Buy Crypto (owner directive 2026-11-19 22:31Z) — VERIFIED
+Add **Buy Crypto (SOL, USDT, USDC)** to the product-family list. Paid with **1Voucher, min R150 / max R5000** per purchase. State those bounds to the customer; never invent a crypto rate or price, and say "let me confirm" on availability (no verified vending function yet). Do NOT attach a flat minimum to 1Voucher as a general payment method — the R150–R5000 range is specifically for crypto.

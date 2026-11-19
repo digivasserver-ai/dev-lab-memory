@@ -220,6 +220,8 @@ Scrolled to the `LOAD FUNDS` section (header `txtCategoryHeader` = "LOAD FUNDS")
 - Shield Deposit
 - Woolworths Deposit
 
+**Buy Crypto — OWNER CORRECTION (RECORDED/OWNER 2026-11-19 22:31Z):** crypto (SOL, USDT, USDC) is a product family the owner wants offered. It is **paid for with 1Voucher**, with a **minimum of R150 and a maximum of R5000** per purchase. So 1Voucher is both a general payment rail AND specifically the way to pay for crypto; the R150–R5000 range applies to the crypto purchase, NOT to 1Voucher generally. The rep must state these bounds when a customer asks to buy crypto, and never invent a rate or price — confirm live. This is owner-declared intent; there is no verified Kazang/1Voucher crypto-vending function mapped yet, so the rep must say "let me confirm" on availability rather than promise fulfilment.
+
 **Customer-facing payment methods — OWNER-DEFINITIVE (RECORDED/OWNER 2026-11-19 22:23Z):**
 The owner states our payment methods are:
 1. **Ozow link** (Instant EFT; the live links observed were `pay.ozow.io/...` — "owzo.link" in the owner's note refers to this Ozow payment link)
