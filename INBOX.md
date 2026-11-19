@@ -13802,3 +13802,11 @@ The intent was to configure and verify the WhatsApp relay so that all incoming m
 - Do not re-run the signal-36 forensic without the `trap '' 36` safeguard; every script must have `trap '' 36` as the first line.  
 - Do not overwrite INBOX.md; this file is appended to by the caller.  
 - Do not ignore the in-house relay SVC_TABLE line — it must reference the correct sales-rep session ID.
+## 2026-11-19T19:29:19Z — correction: in-house feed default (VERIFIED on disk)
+
+The 2026-11-19T18:58:39Z handoff claimed loop_watchdog.sh's in-house feed SVC_TABLE line was retargeted to the sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ`. **That edit is not on disk.** VERIFIED 2026-11-19T19:29:19Z: the file's mtime was 16:14 (before the claim), and the line defaults to build `ses_e11f60ab2ffeLSE9bTWVAtWW8b`.
+
+- Build is the intended default: sales-rep was default 11:55–12:30 on 2026-11-18 (bak-20261118-feedtarget / bak-20261118-relaytarget), then it moved back to build (bak-20261118-registry, and every later backup) because an untargeted ops note must not land in the customer-facing agent (inhouse_feed.py reroute comment; wiki/INHOUSE-RELAY.md "Feed default retargeted to the build tab").
+- Per-message `target` overrides the default; relay rows 570–580 all carried explicit targets (field manager/admin).
+- Customer routing is unaffected: whatsapp_feed runs `--session ses_e11e06607ffeUkwIvLAobawTSZ --mode rep` with direct-only on; feed cursor 3064 = WhatsApp DB max rowid 3064 (no backlog).
+- No functional change. Added a "BY DESIGN" comment above the SVC_TABLE line; backup `loop_watchdog.sh.bak-20261119-feeddefault`. No restart: running feed pid 12039 already uses the build default.
