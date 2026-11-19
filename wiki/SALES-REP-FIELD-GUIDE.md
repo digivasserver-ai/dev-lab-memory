@@ -182,6 +182,12 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 - Keep a short order record (who/what/qty/amount/time/status) in the session or a
   local notes file under `/root/artifacts/sales/` — never in the memory repo.
 
+## Number format rule (RSA) — added 2026-11-19
+Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`); the same number in international form is `+27xxxxxxxxx` (drop the leading 0, prefix +27). Stripped of formatting they are `27xxxxxxxxx` / `0xxxxxxxxx`.
+- The bridge JIDs use the international form without `+`: `27692979929@s.whatsapp.net` = `+27 69 297 9929`.
+- `0849196650` is a DIFFERENT number (local form) — do not substitute it for a `+27 69…` JID just because both are "SA numbers". Confirm before sending any payment link.
+- Kazang `loadfunds` accepts either form (step-1 dry-run verified for both), but always confirm the exact number with the owner/customer before step 2 (SMS link).
+
 ## 5. Quick reference for the rep
 
 | Customer says | Rep does |

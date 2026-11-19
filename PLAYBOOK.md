@@ -1485,3 +1485,11 @@ Owner gave explicit go ("every sale a customer request has my approval for this"
 | Gates restored OFF immediately after; balance still R0.01 (awaiting customer payment) | flag check + `kazang session` | VERIFIED 2026-11-19 |
 | Sales Rep (rowid 368) + Build (rowid 369) notified: guide customer through SMS link, verify balance rise BEFORE vend, then OTT Any Amount R4 + receipt | in-house relay | VERIFIED 2026-11-19 |
 | NO product vended, NO receipt sent yet — pending payment confirmation. Money moves only via customer's own payment. | — | VERIFIED 2026-11-19 |
+
+### Phone-number format confusion — payment link number clarified (VERIFIED 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| Real payment link was sent to `27692979929` (international form) — correct; owner confirmed the number is `+27 69 297 9929` | `kazang_load_funds` result rc 0 + digit-normalisation check: `+27 69 297 9929` == `27692979929` | VERIFIED 2026-11-19 |
+| `0849196650` is a DIFFERENT local number; only a dry-run was run against it (no SMS, no money) after a misread of the owner's "number is wrong" | dry-run confirmation 147440, balance R0.01 unchanged | VERIFIED 2026-11-19 |
+| Rule added to `SALES-REP-FIELD-GUIDE.md`: RSA local `0xxxxxxxxx` = international `+27xxxxxxxxx` = JID `27xxxxxxxxx`; confirm exact number before step 2 | file updated | VERIFIED 2026-11-19 |
+| Lesson: when owner says "wrong number", ask/normalise formats before re-running — do not assume the alternative number seen earlier is the intended one | — | RECORDED 2026-11-19 |
