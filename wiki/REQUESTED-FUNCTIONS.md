@@ -49,3 +49,21 @@ and whether its APIs are the ones enabled for the wanted services.
 - Single-user mode reads "any credentials from the credentials directory": with
   two account files present, confirm which one a tool call binds to before
   relying on it.
+
+### Update 2026-11-19 18:26 — new OAuth client downloaded
+
+- New client secret found in `/sdcard/Download/` and staged (chmod 600, original
+  `gdrive_client.json` untouched) at:
+  `/root/.secrets/client_secret_19567723801-bm8sh3ab8jvb8f9qedclkrivs48a366b.apps.googleusercontent.com.json`
+- Client: `19567723801-bm8sh3ab8jvb8f9qedclkrivs48a366b...`, **Desktop app**,
+  redirect `http://localhost`, project **`clever-circlet-506613-s4`**.
+- Owner mentioned "Google+ Domains API" alongside the download. That API is
+  retired (Google+ consumer shut down 2019) and does NOT grant Gmail/Drive/
+  Calendar access. The Workspace MCP needs the Gmail, Drive, Docs, Sheets,
+  Slides, Calendar APIs enabled in this project, plus the matching scopes on
+  the OAuth consent screen.
+- Assumption to confirm: "My Project 75570" == `clever-circlet-506613-s4`.
+- Do NOT overwrite `/root/.secrets/gdrive_client.json`: the working
+  `jp.vds321@gmail.com` token is bound to client `612256346819...` (project
+  `direct-volt-515215-g7`). Switching the MCP client path is a separate,
+  reversible change once the project mapping is confirmed.
