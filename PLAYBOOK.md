@@ -1703,3 +1703,12 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Footer "Managed by Prepaid24 - Transact" + Learn more = verified business / official BSP, unlike our companion link | same UI dump | VERIFIED 2026-11-19 |
 | Product overlap with our Kazang/VAS catalog is near-total on core items — breadth is not a differentiator; AI service + voice + trust are | comparison with VAS-APP-PRODUCT-MAP | VERIFIED 2026-11-19 |
 | Recorded in `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4b and `COMPETITOR-ANALYSIS.md` §1 | files | VERIFIED 2026-11-19 |
+
+### Prepaid24 registration + OTT purchase flow (VERIFIED 2026-11-19 20:52Z)
+| what | evidence | status |
+|---|---|---|
+| Owner drove the real bot for 176 s while `screenrecord` captured it; MP4 pulled to `/root/artifacts/captures/prepaid24_session_20261119_205234.mp4` (48,251,241 bytes), 15 frames extracted and read | `ffprobe` duration 176.45 s + frame reads | VERIFIED 2026-11-19 |
+| Observed: reset/identity gate with registered-number confirmation (Yes / No Enter My Number / Register Now); native Register Flow with validation; "number not found" wall; OTT min R10/max R3,000 + Add to Cart; cart with Continue/Remove/Check Out; 4 payment rails (EFT, SmartFund, Ozow, PayShop) | frame reads f_001–f_013 | VERIFIED 2026-11-19 |
+| Competitive deltas: their registration/phone-link gate vs our frictionless conversational sale; native Flows vs our free-form AI; 4 payment rails incl. own wallet vs our Ozow-only + expired Kazang session; BSP trust badge; stated min/max guardrails | comparison with VAS-APP-PRODUCT-MAP | VERIFIED 2026-11-19 |
+| EVIDENCE HANDLING: raw MP4 + frames contain internal lab UI (Termux tabs, system-prompt text) — kept ONLY in `/root/artifacts/captures/`, NOT copied into the git memory repo and NOT for upload | capture location + evidence gate F-014 | VERIFIED 2026-11-19 |
+| Recorded in `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4c | file | VERIFIED 2026-11-19 |

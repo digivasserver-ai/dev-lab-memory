@@ -129,6 +129,34 @@ Footer showed "Managed by Prepaid24 - Transact" + a "Learn more" link — the st
 
 **Takeaways:** near-total product overlap on the core high-frequency items (electricity, airtime/data, DStv, OTT, gaming) — so product breadth is **not** our differentiator. Their edges are the polished native list/button UX, the BSP trust badge and the 15-min idle re-engagement; ours is the AI Sales Rep, the "my friend" voice and spaza-counter positioning.
 
+## 4c. LIVE OTT-voucher purchase + registration flow (VERIFIED 2026-11-19 20:52Z)
+
+Owner drove the real bot while a screen recording was captured (176 s). Frames were read back; all steps below are **observed**, not inferred. Raw MP4/frames stay in `/root/artifacts/captures/` (evidence — never in git).
+
+**Reset / identity gate** — typing `reset` or any free-text greeting returns:
+- "Bot conversation has been reset", then "Welcome to the Prepaid24 WhatsApp purchase channel! 👋 You can use this chat to buy electricity, vouchers and more!"
+- **"Use the buttons below to confirm that [the WhatsApp-linked number, local format] is the number that you are registered with on Prepaid24"** → buttons **Yes** / **No, Enter My Number** / **Register Now**. This is an account-linking anti-fraud gate before any purchase.
+
+**Registration wall (WhatsApp Flow, native in-app form)** — "Register" form with progress bar:
+- Fields: Language (English), Name, Surname, Cell Number, Email, Set Password, Referral Code (optional), Terms & Conditions link, "I Accept" checkbox, Sign Up button.
+- Client-side validation is live: an invalid email showed "Enter a valid email" in red; a masked password was accepted.
+- Selecting "Sign Up Now" when the number is unknown returns **"We could not find your number on our database. 😕"** + buttons **Try Again / Sign Up Now / Contact Support**, then "Signing up with Prepaid24 is easy! 😀 Simply complete the form below."
+
+**Section entry** — each product section greets by name: "Hi there! 👋 This is the OTT section." with a **Let's Go** button (the electricity section said "This is the Prepaid Electricity section").
+
+**OTT Voucher flow** — native form: "The minimum purchase amount is R10 and the maximum is R3,000 per voucher." + Amount field + **Add to Cart**.
+
+**Cart** — "Here are the items in your cart: 1. OTT Vouchers — Amount: R10 — Order Total: R10" + buttons **Continue Shopping / Remove Cart Items / Check Out**.
+
+**Check-out payment options (radio list)** — EFT Payment · Prepaid24 SmartFund · Ozow – Pay by Bank · PayShop – Pay by Bank · Continue Shopping.
+
+**Competitive takeaways (vs Digivas Connect)**
+1. They require **account registration + phone linking before purchase** — we currently sell conversationally with no signup. That is a trust/friction trade-off: their gate adds KYC-style safety and repeat-customer identity; ours is lower-friction but has no customer record. Our order ledger + wamid dedup partially answers this.
+2. They run everything as **native WhatsApp Flows** (multi-step in-app forms, validation, radio lists) — polished but rigid. Our free-form AI rep can handle phrasing they cannot, but cannot render native forms on the companion link.
+3. **Four payment rails** including their own wallet (SmartFund) and Ozow/PayShop — we have Ozow only. A wallet balance is what lets them instant-vend; our R0.01 balance + expired Kazang session is the current blocker.
+4. "Managed by Prepaid24 - Transact" + verified business badge on every screen — BSP trust signal we lack on the companion link.
+5. Min/max guardrails are stated up-front (R10–R3,000) — our product map has denominations but no explicit per-product limits surfaced to customers.
+
 ## 4. Prepaid24 portal flow (inferred from SA market knowledge)
 
 Based on general knowledge of Prepaid24's WhatsApp portal and similar SA prepaid services:
