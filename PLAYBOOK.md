@@ -1687,3 +1687,11 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Live service count refreshed 29 → 30 across live docs after another tab added the `marketing loop`; count remains derived from `loop_watchdog.sh --status` | SVC_TABLE parse = 30 | VERIFIED 2026-11-19 |
 
 - F-015 follow-up (VERIFIED 2026-11-19 17:03Z): a 5th OAuth client JSON appeared on `/sdcard/Download` at 16:47Z after the morning cleanup (admin auth flow still generating clients). Verified-copied to `/root/.secrets/oauth-downloads` (mode 600, sha256 match) and removed the shared copy — 0 remaining, 5 private. Notified admin via relay rowid 540 to save future downloads directly to the private dir, which `gws_use_client.sh` now checks first.
+
+### Prepaid24 WhatsApp chatbot — first LIVE observation (VERIFIED 2026-11-19 19:40Z)
+| what | evidence | status |
+|---|---|---|
+| The linked WhatsApp Business account has a real `Prepaid24 - Transact` bot chat at JID `25276453015621@lid` | `messages.db` chats table + phone WA UI | VERIFIED 2026-11-19 |
+| Bot welcome (12:58Z) is benefit-led with a single "View Products" **interactive button**; a 13:13Z 15-min inactivity nudge offers a `wa.me` human-support link and a "Yes" resume button | uiautomator UI dump of the chat (read-only, nothing sent to the bot) | VERIFIED 2026-11-19 |
+| Companion bridge store held only our outgoing "Hi" (10:56Z), not the bot replies — bridge mirror is incomplete for bot/system chats | `messages.db` query (1 row) vs phone UI | VERIFIED 2026-11-19 |
+| Recorded in `wiki/PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4a; the older §4 flow is explicitly labelled inferred | file | VERIFIED 2026-11-19 |

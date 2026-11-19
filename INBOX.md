@@ -13810,3 +13810,41 @@ The 2026-11-19T18:58:39Z handoff claimed loop_watchdog.sh's in-house feed SVC_TA
 - Per-message `target` overrides the default; relay rows 570–580 all carried explicit targets (field manager/admin).
 - Customer routing is unaffected: whatsapp_feed runs `--session ses_e11e06607ffeUkwIvLAobawTSZ --mode rep` with direct-only on; feed cursor 3064 = WhatsApp DB max rowid 3064 (no backlog).
 - No functional change. Added a "BY DESIGN" comment above the SVC_TABLE line; backup `loop_watchdog.sh.bak-20261119-feeddefault`. No restart: running feed pid 12039 already uses the build default.
+
+## 2026-11-19T19:33:00Z — relayed from Admin (ses_e0c74053affembtDhw1z6P3Ty8)
+
+**Context for a fresh context:**
+- Session started with "test" then "memory sync" commands
+- Lab had active DevLab supervision stack with intermittent DOWN/UP states (pid 6135, then 30453)
+- Tumbleweed access blocked for jp.vds321@gmail.com
+- Multiple in-house relay messages flowing between admin (ses_e11dd62a2ffe9Bsag46RBPQc2g) and ops (ses_e11e0f579ffeKjJlX7xuydJyEY)
+- Signal 36 background killer present (~15% kill rate on short-lived processes)
+- User requested brand awareness work
+
+**What was asked for:**
+- User wanted to "go thorugh emails on ozwo account creation and find out what transpired"
+- Later asked to "come up with a brand considering we need one for brand awearness"
+- Admin role session navigating lab state, health alerts, and relay messages
+- Exploring Kazang/ozow account creation emails and brand development
+
+**What landed:**
+- Session completed with 32 user turns
+- Admin/role identity confirmed and navigated
+- In-house relay messages exchanged between admin and ops sessions
+- DevLab supervision stack health monitored (multiple DOWN/UP cycles)
+- Signal 36 exposure noted (~15% kill rate on short-lived processes)
+- Brand awareness discussion initiated but not completed
+- No scripts changed, no commits, no files written to memory repo
+
+**Open threads:**
+- Brand creation work left incomplete — need brand guidelines/scope
+- Kazang/ozow account creation email review unfinished
+- Signal 36 root cause still unverified (background killer at ~15%)
+- Mirror parity between GitHub and GitLab not checked in this session
+- DevLab init loop health should be verified
+
+**Do not repeat:**
+- Do not re-interpret signal 36 kills as "freeze" — documented as background killer at ~15% on short-lived processes
+- Do not treat rc=164 from git operations as generic failure without checking signal 36
+- Do not overwrite INBOX.md or memory repo files; this is a handoff-only entry
+- Do not skip signal 36 `trap '' 36` protection on new scripts

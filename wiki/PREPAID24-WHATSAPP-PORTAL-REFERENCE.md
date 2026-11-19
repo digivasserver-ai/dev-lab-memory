@@ -86,6 +86,26 @@ From WHATSAPP-BOT-BENCHMARKS.md, the key patterns from real SA WhatsApp portals:
 
 ---
 
+## 4a. LIVE chatbot observation (VERIFIED 2026-11-19 19:40Z)
+
+The linked WhatsApp Business account (`27641725210`) has an actual **Prepaid24 - Transact** bot chat at JID `25276453015621@lid`. Observed read-only on the phone (device-control MCP / uiautomator), no messages sent to the bot.
+
+| time | message | pattern |
+|---|---|---|
+| 12:58 | "Let's get started! 👍 Cover all your prepaid needs with one quick & simple payment, with everything from prepaid electricity, airtime & data to Google Play, Netflix & Uber vouchers. Select the product you'd like to purchase below. ⬇️" | Single welcome message, no bare "Hi" prompt — leads with value + product breadth |
+| 12:58 | interactive button **"View Products"** | Confirms §5b: the real bot uses WhatsApp **interactive buttons**, not plain-text numbered menus |
+| 13:13 | "We see you haven't been active here for 15 minutes. If you need any help or have a question, please reach out to our expert support team via WhatsApp on https://wa.me/message/JGGTMEJFCEJ3I1. Or, simply click Yes to continue where you left off." + button **"Yes"** | **15-minute inactivity re-engagement** with a human-support escalation link + one-tap resume — a pattern not in our current flow |
+
+**Key verified lessons for Digivas Connect**
+1. Real portal opens with a benefit-led statement and a single tappable CTA — not a plain "Hi" + long text menu.
+2. Interactive buttons are in production use here (we can only match this after moving to the official WABA/Cloud API; our companion link sends plain text).
+3. A 15-minute idle trigger with "resume" + human-support link is a first-class retention/support pattern — **we have no equivalent**; candidate for a future automation (respecting Meta's 24-hour window / template rules for business-initiated messages).
+4. Lab caveat: these bot replies were visible in the phone's WA UI but **did not sync into the companion bridge's `messages.db`** (only our outgoing "Hi" at 10:56Z was stored). Do not assume the bridge mirror is complete for bot/system chats; verify on-device when needed.
+
+The older §4 flow below remains **inferred** from SA market knowledge — this section is the verified observation.
+
+---
+
 ## 4. Prepaid24 portal flow (inferred from SA market knowledge)
 
 Based on general knowledge of Prepaid24's WhatsApp portal and similar SA prepaid services:
