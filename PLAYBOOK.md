@@ -1562,3 +1562,14 @@ Owner: "please note admin session relay is ses_e0c74053affembtDhw1z6P3Ty8".
 | New id exists in DB as agent=admin (title Test); previous admin id `ses_e11dd62a2ffe9Bsag46RBPQc2g` also exists as agent=admin | session_v2 query | VERIFIED 2026-11-19 |
 | Registry updated: new id registered role=admin "current, owner-designated"; old id kept role=admin "previous relay emitter" (history) | `session_registry.py register` + refresh, 9 sessions | VERIFIED 2026-11-19 |
 | Honest gap: live relay rows still stamped with the OLD id (12 rows after the owner note) because the supervised `admin_loop_daemon.sh` was launched with that OPENCODE_SESSION_ID; transition to the new id needs a daemon relaunch | relay `/messages?after_rowid=420` sender_session counter | VERIFIED 2026-11-19 |
+
+### Second real customer — OTT R20 funding step 2 executed (VERIFIED 2026-11-19)
+Owner: "all customers are approved" — explicit go for the Sales-Rep-relayed real customer.
+| what | evidence | status |
+|---|---|---|
+| Customer `27817825523@s.whatsapp.net` wants OTT R20, 18+ confirmed (Sales Rep relay) | in-house relay | VERIFIED 2026-11-19 |
+| Live catalog verified OTT R20: OTT category → R20, value 20.0, method `buyVoucher` | `kazang menu --json` walk | VERIFIED 2026-11-19 |
+| Step 1 dry-run: HTTP 200, rc 0, confirmation 147443, no SMS/money; balance R0.01 unchanged | CLI dry-run | VERIFIED 2026-11-19 |
+| Step 2 via gated MCP: response_code 0 "SMS containing payment link sent to 27817825523"; gates restored OFF | MCP result + flag check | VERIFIED 2026-11-19 |
+| NO new Ozow SMS on operator device within 60s (unlike R4 case where it arrived 53s after) — link likely delivered to customer directly; NOT assumed defective | adb SMS inbox newest _id=331 date 11:15Z, before 11:33:49 txn | VERIFIED 2026-11-19 |
+| Sales Rep instructed: ask customer to check SMS, verify balance rise before vend, OTT R20 + receipt; 18+ confirmed | relay (this entry) | VERIFIED 2026-11-19 |
