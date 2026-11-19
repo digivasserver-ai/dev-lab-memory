@@ -49,7 +49,13 @@
 - Auto-responses for common queries
 - Lead qualification and routing
 
-### D. Catalog, CRM & Payment Integrations
+### D. WhatsApp WABA Components (Cloud API Foundation)
+| Component | Purpose | Location |
+|-----------|---------|----------|
+| `waba_webhook.py` | Flask + WABA webhook + conversation engine (state machine + product flows) | `/root/whatsapp-waba/waba_webhook.py` |
+| `waba_cloud_api.py` | Meta Graph API client (send message, message builder, media upload) | `/root/whatsapp-waba/waba_cloud_api.py` |
+
+### E. Catalog, CRM & Payment Integrations
 - Syncs product inventory/pricing to WhatsApp Catalog
 - Logs leads and quotes into CRM
 - Generates payment links (Ozow) or in-chat checkout flows
@@ -159,6 +165,16 @@ The main gap is the WABA connection (official API instead of companion device).
 - [ ] Webhook endpoint (can use in-house relay HTTP, port 8390)
 - [ ] Access token management (OAuth 2.0)
 - [ ] Message templates (submit for approval, 24-48h review)
+
+### Technical requirements (WABA phase)
+
+| Component | Status |
+|-----------|--------|
+| `waba_webhook.py` (Flask + conversation engine) | ✅ Built, Syntax OK |
+| `waba_cloud_api.py` (Graph API client) | ✅ Built, Syntax OK |
+| WABA phone registration | 🔴 Blocked (Meta Business account needed) |
+| WABA credentials | 🔴 Blocked (Meta Cloud API access needed) |
+| WABA Webhook supervision | ⏳ Pending (add to SVC_TABLE) |
 
 ### Technical requirements
 - [ ] Webhook handler for incoming messages (adapt `whatsapp_feed.py`)

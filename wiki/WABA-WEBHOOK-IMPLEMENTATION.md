@@ -1,7 +1,23 @@
-# WABA Webhook Receiver — first development artifact
+# WABA Webhook Receiver — Cloud API foundation
 
-**Built**: 2026-11-19 | **Location**: `/root/whatsapp-waba/waba_webhook.py`
-**Source rules**: `wiki/WHATSAPP-BUSINESS-PLATFORM-REFERENCE.md` (owner paste 2026-11-19). **This is the foundation for the Cloud API migration, not a live WABA integration** — the lab still uses the companion-device link.
+**Built**: 2026-11-19 | **Location**: `/root/whatsapp-waba/waba_webhook.py` (306 lines)
+**Source rules**: `wiki/WHATSAPP-BUSINESS-PLATFORM-REFERENCE.md` (owner paste 2026-11-19)
+
+## Two components
+
+1. **WABA Webhook Receiver** (`waba_webhook.py`) — Flask + WABA webhook handler + conversation engine (state machine + product flows). Handles inbound messages via HMAC-SHA256 validation. Per-customer session management (SQLite-ready).
+
+2. **WABA Cloud API Client** (`waba_cloud_api.py`) — Meta Graph API client (264 lines). Send message API, message builder API, media upload API. Used for outbound messaging once WABA credentials are available.
+
+## Status
+
+Both are built and syntax-verified (`py_compile` PASS). Neither is supervised yet (WABA Webhook pending SVC_TABLE addition, WABA Cloud API pending WABA credentials).
+
+## Related docs
+
+- `WHATSAPP-SALES-PORTAL-ARCHITECTURE.md` — Full portal architecture + migration path
+- `WHATSAPP-BUSINESS-PLATFORM-REFERENCE.md` — Meta Cloud API reference (architecture, webhook security, rate limits)
+- `WHATSAPP-API-PROVIDERS-MCP.md` — WABA provider comparison (Wati vs Meta Cloud vs BSPs)
 
 ## What it implements (from the knowledge paste)
 | Rule | Implementation |
