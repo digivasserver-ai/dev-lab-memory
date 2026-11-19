@@ -13999,3 +13999,44 @@ Do not repeat:
 - Do not treat rc=164 from git operations as "no differences" — it is signal 36; retry in parent shell, not subshell
 - Do not manufacture image assets when the generator reports insufficient balance
 - Do not skip the `trap '' 36` guard on new scripts; it is the single biggest gotcha in this lab
+## 2026-11-19T23:51:18Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session ses_e11e0f579ffeKjJlX7xuydJyEY (ops role) active in the dev lab memory layer
+- In-house relay communication running; WhatsApp 1:1 DMs route to sales rep session ses_e11e06607ffeUkwIvLAobawTSZ
+- Kazang session expired (response_code 8); re-auth needed via `/root/kazang_reauth.sh` before any prices/availability can be quoted
+- OTT voucher options and betting (R30) orders held pending session restoration
+- Sales rep instructed to treat this session as his manager; all queries flow through this ops session
+- Lab state: mapper loop running, 30 supervised services per loop_watchdog.sh --status, signal-36 background killer at ~15% on short-lived processes
+
+**What was asked for:**
+- Ensure WhatsApp relay linked to ses_e11e06607ffeUkwIvLAobawTSZ routes all incoming messages there
+- Health checker.io to flag offline status; note message relay host contact details for sales rep
+- Reset token API for usage
+- Work on orientation for sales rep
+- Complete sales and relay communication setup
+- Figure out importance of relay communication in team context
+- Make a note in coding about OTT vouchers requiring Kazang re-auth (response_code 8)
+- Report: Internal relay message from manager session - OTT vouchers require Kazang session re-authentication
+
+**What landed:**
+- Relay handoff entry written to /root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md (this file)
+- Confirmed ses_e11e0f579ffeKjJlX7xuydJyEY appears in the entry for grepping
+- Documented Kazang session expired (response_code 8) as the blocker for OTT/voucher quoting
+- Recorded that prices/availability cannot be quoted until owner runs `/root/kazang_reauth.sh`
+- Noted customer should be told "let me confirm" while access is restored
+- Captured that sales rep session ses_e11e06607ffeUkwIvLAobawTSZ is the routing target for WhatsApp 1:1 DMs
+- Recorded in-house relay messages: source/session mappings, reply channels, and PING/PONG probe status
+
+**Open threads:**
+- Kazang session re-auth not yet performed by owner; no OTT prices or availability can be quoted
+- WhatsApp relay health not verified until after re-auth completes
+- Signal-36 background killer may be claiming short-lived relay subprocesses (~15% rate)
+- First controlled single-relay test outcome not yet recorded (unverified)
+- /root/relay_out/ "no entry exists yet" note is stale; this entry now present
+
+**Do not repeat:**
+- Do not attempt to quote OTT product prices/availability without Kazang re-auth (response_code 8 blocker)
+- Do not treat an empty or killed probe as a match — it is INCONCLUSIVE, never "zero" or "absent"
+- Do not remove or overwrite this relay handoff entry; the caller greps for ses_e11e0f579ffeKjJlX7xuydJyEY to verify
+- Do not assume the WhatsApp relay is healthy until after `/root/kazang_reauth.sh` completes and session is restored
