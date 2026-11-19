@@ -13089,3 +13089,37 @@ The intent of this session was to relay operational state between lab sessions, 
 - Do not remove stale index.lock without checking `ps -eo pid,comm` for git processes first
 - Do not trust a git push exit code without a retry loop in the parent shell (subshell defeat by signal 36)
 - Do not update wiki docs without first verifying the live product map from the authenticated VAS app (previously produced stale/partial data)
+## 2026-11-19T07:15:11Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- In-house relay session "Dev-Ultimate" with 297 user turns across admin, build, and sales rep roles
+- Lab state: Kazang MCP session expired (response_code 8), no creds.env available, catalog/pricing unavailable
+- Build had previously mapped VAS-app product functions; sales rep awaiting customer action on Ozow funding
+- Signal 36 exposures present throughout (short-lived process kills at ~15% rate)
+
+**What was asked for:**
+- Map out Kazang app functions and airtime/data listings
+- Split-screen context to compare both screens
+- Finish relay and update docs with live catalog data
+- Test customer flow with Ozow deposit: user inputs number+amount, payment link sent, funds show on completion
+- Customer number 0849196650 provided for testing
+
+**What landed:**
+- Kazang MCP server built and verified (27/27 up, session valid after re-auth)
+- Full live catalog pulled: 1119 products / 107 sub-categories, balance R0.01
+- Catalog artifacts committed and saved:
+  - /root/artifacts/kazang/full_catalog_summary.txt
+  - /root/artifacts/kazang/live_catalog_relay.txt
+- VAS-APP-PRODUCT-MAP.md updated: Gaming category expanded 10→13 products (added: Betway Bucks, Hollywood Bets, 1Voucher, OTT Voucher, Bet.co.za, LottoStar, BluVoucher, Marshalls World of Sport, TabGold, YesPlay, Steam, Easyload Voucher)
+- Complete product map committed (ec47b50), pushed to both mirrors (parity 0 0)
+- Live catalog data relayed to Field Manager (rowid 353: MTN airtime 12 denominations R2-R180, MTN voice bundles 6, OTT 11 denominations Any Amount-R1000+, 4Connect 28 denominations R2-R1000, Direct Airtime 4 pinless, Gaming 13 products with prices, Load Funds 13 methods)
+- Sales rep acknowledged: Ozow/load-funds on hold until real customer; no spend without owner go; Rule 13 generic names to customers
+
+**Open threads:**
+- Ozow funding on hold pending real customer ready to purchase
+- OTT R4 tier: no fixed R4 tier in catalog (Any Amount only via buyAnyAmountVoucher, value 0)
+- Customer number 0849196650: awaiting test/confirmation
+- Balance R0.01: no vend possible until funded; explicit owner go required for any spend
+- Signal 36 root cause still unverified; retry-in-parent-shell countermeasures in place
+
+Do not repeat: do not treat rc=164 from git diff --cached --quiet as "no differences"; stale index.lock does not clear itself; do not quote fixed prices without live catalog; do not process any Kazang spend without owner go.
