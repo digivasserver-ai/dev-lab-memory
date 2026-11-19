@@ -1537,3 +1537,11 @@ Owner supplied a sample inbound call-centre script (billing/account inquiry) to 
 | Hard adaptations flagged: sample's DOB/card-digits request FORBIDDEN by our rules; rep cannot process refunds/spend (escalate owner); no hold on WhatsApp (honest ETA); Rule 13 generic names | doc table + field guide | VERIFIED 2026-11-19 |
 | Injected compactly into rep prompt via `whatsapp_feed.py` REP_TAIL (SERVICE FLOW block) — rendered prompt 5924 chars, block present; feed restarted 10:18:12Z | py_compile + format_prompt check + process | VERIFIED 2026-11-19 |
 | Registered `sales-service-flow` on-demand reference (50→51 refs), field guide dispute row updated | config parse OK | VERIFIED 2026-11-19 |
+
+### Kazang session expiry recurring after device restarts (VERIFIED 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| Kazang session expired again ~90 min after the 09:05Z re-auth; admin flagged it, live `productMenu` confirmed response_code 8 | admin relay 10:38:04Z + `kazang menu --json` rc | VERIFIED 2026-11-19 |
+| Re-authenticated with owner-supplied credentials (same secure-helper pattern): fresh UUID `d10b8c9a-4301-46d3-b2e0-9912fb7225a0`, response_code 0, catalog live; creds.env deleted after | reauth output + `kazang menu --json` | VERIFIED 2026-11-19 |
+| Root cause of repeated expiry (TTL vs app-login invalidating CLI session vs device restart) UNVERIFIED — flagged, not guessed | — | INCONCLUSIVE 2026-11-19 |
+| Consequence: product intel loop pauses between re-auths; admin correctly detects and reports. No spend, no outward sends. | — | VERIFIED 2026-11-19 |
