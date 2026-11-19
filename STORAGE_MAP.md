@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-19T18:23:01+00:00 | scan_id=2122
+Updated: 2026-11-19T18:33:01+00:00 | scan_id=2123
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-19T18:23:01+00:00 | scan_id=2122
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 188G | 37G | 84% | /sdcard |
 
-## /sdcard/Download (24 entries)
+## /sdcard/Download (25 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
@@ -30,6 +30,7 @@ Updated: 2026-11-19T18:23:01+00:00 | scan_id=2122
 - Tumbleweed Dev Lab Data (3452 bytes, 2026-09-30T20:22:31+00:00)
 - X (3452 bytes, 2026-11-18T11:41:42+00:00)
 - blockdns (3452 bytes, 2026-11-18T11:41:44+00:00)
+- client_secret_19567723801-bm8sh3ab8jvb8f9qedclkrivs48a366b.apps.googleusercontent.com.json (412 bytes, 2026-11-19T18:24:44+00:00)
 - coders_crux (3452 bytes, 2026-11-18T11:41:46+00:00)
 - deepseek_text_20261119_cbd0b7.txt (8507 bytes, 2026-11-19T12:06:29+00:00)
 - gltch-font (3452 bytes, 2026-11-18T11:41:47+00:00)
@@ -49,7 +50,7 @@ Updated: 2026-11-19T18:23:01+00:00 | scan_id=2122
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2122_20261119_182301.md
+- latest terminal_md: /root/sessions/terminal_2123_20261119_183301.md
 - subfolder: /root/sessions/
 
 ## Notes
