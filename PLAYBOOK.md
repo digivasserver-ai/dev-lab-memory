@@ -1545,3 +1545,12 @@ Owner supplied a sample inbound call-centre script (billing/account inquiry) to 
 | Re-authenticated with owner-supplied credentials (same secure-helper pattern): fresh UUID `d10b8c9a-4301-46d3-b2e0-9912fb7225a0`, response_code 0, catalog live; creds.env deleted after | reauth output + `kazang menu --json` | VERIFIED 2026-11-19 |
 | Root cause of repeated expiry (TTL vs app-login invalidating CLI session vs device restart) UNVERIFIED — flagged, not guessed | — | INCONCLUSIVE 2026-11-19 |
 | Consequence: product intel loop pauses between re-auths; admin correctly detects and reports. No spend, no outward sends. | — | VERIFIED 2026-11-19 |
+
+### Social MCP socket-server NameError — missing import (VERIFIED/DEFECT 2026-11-19)
+Build reported social MCP in the 28-service supervision list; live check showed 27/28 with only a `--stdio` process and no HTTP listener.
+| what | evidence | status |
+|---|---|---|
+| `/root/social_mcp.py --http 8792` crashed its socket-server thread: `NameError: name 'socket' is not defined` at `run_socket_server()` line 296 (`socket.socket(AF_UNIX,...)`); HTTP listener did start but the Unix socket path was dead | `/tmp/social_mcp_http.out` traceback | DEFECT 2026-11-19 |
+| Fix: added `import socket` after `import argparse`; `py_compile` OK; backup `social_mcp.py.bak-20261119-socketimport` | file + compile | VERIFIED 2026-11-19 |
+| Restarted with fixed code: log shows `listening on /root/.local/share/social-mcp/mcp.sock`, `HTTP listening on 127.0.0.1:8792`, no exception; HTTP health `{"ok":true}`; socket file present; act mode OFF | log + curl + ls | VERIFIED 2026-11-19 |
+| Note: watchdog pattern check saw the process "up" while a core thread was dead — same class of fault as earlier MCP/thread defects; a health endpoint (not just pattern) is the reliable check | — | RECORDED 2026-11-19 |
