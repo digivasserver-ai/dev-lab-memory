@@ -12905,3 +12905,17 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 - Do not skip signal-36 retry when running git operations on the memory repo
 - Do not treat empty probe results as conclusive — report INCONCLUSIVE instead
 - Do not commit credential-shaped strings or tokens to any git repo
+## 2026-11-19T02:13:42Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context when started:** Lab had whatsapp_feed.py targeting the nested sales-desk server (:49375, session ses_e14599f49ffeBjpTdeFcPP0ppr) while the in-house feed already targeted ses_e11e06607ffeUkwIvLAobawTSZ. The WhatsApp inbound relay was misaligned — messages would not route to the correct sales-rep session.
+
+**What was asked for:** Retarget the WhatsApp inbound DM feed so all incoming messages route to the Sales-Rep session ses_e11e06607ffeUkwIvLAobawTSZ per owner directive 2026-11-18, and ensure health checks and documentation reflect this.
+
+**What landed:**
+- `/root/loop_watchdog.sh`: rewrote the whatsapp feed SVC_TABLE entry from `--server http://127.0.0.1:49375 --session ses_e14599f49ffeBjpTdeFcPP0ppr` to `--session ses_e11e06607ffeUkwIvLAobawTSZ --mode rep`; added comment explaining why --server is omitted (nested desk defines sales-desk, not sales-rep; main server is required for agent resolution). Verified by diffing /api/config: main=7 sales-rep hits vs nested=2 sales-desk + 0 sales-rep.
+- `/root/whatsapp_feed.py`: IN_HOUSE_CONTACT block already present (lines 179-213); format_prompt already embeds GROUNDING + IN_HOUSE_CONTACT + REP_TAIL when rep_mode=true, so no code change needed.
+- `/root/hc_ping.sh`: whatsapp relay checks already present (feed_up()/bridge_up() functions with 3-second retry; wafeed and wabridge labels in output line). No new edits needed — checks were already wired.
+
+**Open threads:** Restart the watchdog daemon so it spawns the feed with the new session id; verify feed log reflects ses_e11e0660... as the target; test hc_ping.sh DOWN branch via a temp copy with a bogus feed pattern; confirm end-to-end by probing the feed's injection API with a marked test message (no JID, system-only, owner-visible).
+
+**Do not repeat:** Do not re-target the feed using --server http://127.0.0.1:49375 (will fail agent resolution — nested desk has sales-desk, not sales-rep). Do not interpret an empty/killed probe as "absent" — treat as INCONCLUSIVE and retry in the parent. Do not commit credential-shaped strings or tokens to the memory repo; both sync scripts enforce secret_scan that aborts on a hit.
