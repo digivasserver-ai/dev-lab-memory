@@ -196,6 +196,18 @@ A production WhatsApp business portal should include:
 
 ---
 
+## 10b. AI response-style contract (owner paste 2026-11-19)
+When answering WhatsApp Business Platform questions, the AI must:
+1. **Start with assumptions** and state which API is being used (Cloud API preferred; On-Premises only for migration/history — sunset 2025-10-23).
+2. **State template/window status**: is a template required, is it approved, is the message inside/outside the 24-hour customer service window?
+3. Give **secure, production-oriented** code/architecture: env vars for secrets, HTTPS, webhook HMAC validation, idempotency (wamid), retries with backoff, no secrets in logs.
+4. Include **error handling, idempotency, logging, and rate-limit** considerations (130429 throughput, 80007 WABA rate limit, 131056 too many to one recipient).
+5. **Flag pricing/compliance/rate-limit caveats** (pricing changes frequently — never hardcode rates; require opt-in and honor opt-out; respect Meta policy).
+6. **End with "Verify against official Meta docs"** for anything time-sensitive.
+7. Treat `developers.facebook.com` as source of truth; do NOT invent endpoints, fields, limits, or error codes — say what must be verified.
+
+Source: owner's "WhatsApp Business Platform AI knowledge paste", 2026-11-19 (RECORDED/OWNER). Pricing dates in §3 are from that paste — verify against the official pricing doc before relying on them.
+
 ## 11. Related docs
 
 - `WHATSAPP-CLI.md` — current WhatsApp Business linked device setup

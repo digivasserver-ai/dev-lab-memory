@@ -1581,3 +1581,11 @@ Owner: "all customers are approved" — explicit go for the Sales-Rep-relayed re
 | Re-authed with owner-supplied credentials, fresh UUID `ab866b0c-61e1-4fad-831f-7f41221791e3`, catalog live, creds.env deleted | reauth output + session.json mtime 12:11:20Z | VERIFIED 2026-11-19 |
 | Root cause of repeated expiry STILL UNVERIFIED — candidate causes (server-side TTL, app login invalidating CLI session, device restarts) not confirmed; no log holds prior UUIDs for a cadence check | grep of logs + PLAYBOOK (no UUID history) | INCONCLUSIVE 2026-11-19 |
 | Pattern to help future diagnosis: record each re-auth UUID + UTC time in PLAYBOOK (this entry starts it: ab866b0c… @ 12:11Z; earlier d10b8c9a… @ 10:43Z, 2d7c5819… @ 09:05Z) | — | RECORDED 2026-11-19 |
+
+### WhatsApp Business Platform AI knowledge paste recorded (VERIFIED 2026-11-19)
+Owner pasted an authoritative AI-knowledge block for WABA/Cloud API design and troubleshooting.
+| what | evidence | status |
+|---|---|---|
+| Existing `wiki/WHATSAPP-BUSINESS-PLATFORM-REFERENCE.md` already covered 9/10 paste sections (architecture, messaging rules, pricing, rate limits/errors, webhook security, API patterns, portal checklist, security non-negotiables, official URLs) | section-list comparison | VERIFIED 2026-11-19 |
+| Missing section added: §10b AI response-style contract (assumptions/API, template+24h window, secure code, error/idempotency/logging/rate-limit, pricing/compliance caveats, "Verify against official Meta docs"), tagged RECORDED/OWNER with source date | file updated | VERIFIED 2026-11-19 |
+| Paste's pricing dates (conversation pricing retired 2025-07-01; service/utility billable 2026-10-01 with 1000/mo free tier) kept as RECORDED — not independently verified here; official pricing doc is source of truth | doc note | RECORDED 2026-11-19 |
