@@ -264,3 +264,6 @@ Customer pays via Ozow payment URL
 - `KAZANG-MCP.md` — Kazang MCP server (includes `kazang_load_funds`)
 - `CUSTOMER-LANGUAGE-AND-ISSUES.md` — customer payment language patterns
 - `KAZANG-PRODUCT-CATALOG.md` — Ozow Instant EFT in merchant/supplier category
+
+## Customer-facing payment methods (RECORDED/OWNER 2026-11-19 22:23Z)
+Ozow is one of four methods we offer customers: **Ozow link** (Instant EFT), **Standard Bank Instant Money**, **Nedbank Cash Send** (app tile "Nedbank Cashout"), and **1Voucher**. Ozow is the *link-based* rail; the money-transfer and voucher methods are alternatives. See `VAS-APP-PRODUCT-MAP.md` for the authoritative list and naming variants.

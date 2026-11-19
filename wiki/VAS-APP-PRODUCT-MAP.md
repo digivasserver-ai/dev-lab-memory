@@ -220,6 +220,15 @@ Scrolled to the `LOAD FUNDS` section (header `txtCategoryHeader` = "LOAD FUNDS")
 - Shield Deposit
 - Woolworths Deposit
 
+**Customer-facing payment methods — OWNER-DEFINITIVE (RECORDED/OWNER 2026-11-19 22:23Z):**
+The owner states our payment methods are:
+1. **Ozow link** (Instant EFT; the live links observed were `pay.ozow.io/...` — "owzo.link" in the owner's note refers to this Ozow payment link)
+2. **Standard Bank Instant Money**
+3. **Nedbank Cash Send** (the app tile is labelled "Nedbank Cashout" — same rail, owner uses the "Cash Send" name)
+4. **1Voucher** (voucher-based funding/payment; also appears in the Gaming product list)
+
+These are the methods to offer customers and to describe in the rep's guided flow. Note the naming variants (Cash Send vs Cashout, Ozow link vs "owzo.link") so the rep recognises either. Rules unchanged: never invent a price, never confirm payment until the balance actually rises, never ask for PIN/card/CVV/OTP, no spend without owner go.
+
 **Money-transfer redemption as a payment/funding method (RECORDED/OWNER 2026-11-19):** the owner states **Standard Bank Instant Money redemption** and **Nedbank Cashout** ADD to the Kazang wallet balance — treat them as payment/funding methods alongside the deposits above. Live catalog confirms both (`nedbankCashOut` cat `Money Send` val 0.0; `standardBankInstantMoneyRedeem` in prior RE). NOTE: prior RE (`SALES-SYSTEM-UNIFICATION.md`:103-111) recorded these as wallet-DEBITING payouts — conflict flagged; verify with `kazang session` before/after the next real transaction. Internal only, never quoted to customers (Rule 13).
 
 **Gaming category** (`GAMING` header) — 13 products (cross-referenced with SAVEPOINT-v1-20261027 catalog + DIGIVAS-CONNECT-DESCRIPTIONS):

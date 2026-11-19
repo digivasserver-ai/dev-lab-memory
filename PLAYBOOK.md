@@ -1731,3 +1731,7 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | `format_prompt(m, rep_mode=True)` contains the block; `ast.parse` OK | direct import call | VERIFIED 2026-11-19 |
 | Live feed restarted by watchdog (old 8573 → new 9025), still supervised | pgrep + watchdog health OK | VERIFIED 2026-11-19 |
 | Documented in `wiki/SALES-REP-SERVICE-FLOW.md` | file | VERIFIED 2026-11-19 |
+
+### Customer-facing payment methods — owner-definitive (RECORDED/OWNER 2026-11-19 22:23Z)
+- Owner states our payment methods are: **Ozow link** (Instant EFT; live links were `pay.ozow.io/...`, owner wrote "owzo.link"), **Standard Bank Instant Money**, **Nedbank Cash Send** (app tile "Nedbank Cashout"), and **1Voucher** (also in Gaming list).
+- Recorded in `wiki/VAS-APP-PRODUCT-MAP.md` (authoritative list + naming variants) and `wiki/OZOW-INTEGRATION.md`. Hard gates unchanged: no invented prices, confirm payment only when balance rises, no PIN/card/CVV/OTP, no spend without owner go.
