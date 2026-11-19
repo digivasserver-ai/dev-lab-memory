@@ -78,23 +78,82 @@ handler re-creates the flow from `state` alone.
 - `/root/bin/gws_auth_stop.sh` — stops it. It uses a split pattern on purpose: `pkill -f gws_auth.py`
   typed inline matches the caller's own command line and SIGTERMs the shell (hit twice).
 
-### Current state — BLOCKED, one human step
-The auth URL was opened on the phone (Samsung Internet / Klar), the account
-`digivas.server@gmail.com` is prefilled, and the listener is waiting on `127.0.0.1:8123`.
+### ROOT CAUSE FOUND — `Error 403: org_internal` (VERIFIED 2026-11-19)
 
-Google then demands the **account password**. Attempting "Try another way" fell through to
-**Account recovery** asking for an SMS code on a number ending `…50` (US). Both are credentials:
-the lab must not guess, type, store or relay them.
+The password was never the real blocker. The OAuth client's project has a consent screen with
+**user type Internal**, so Google refuses any account outside that project's Google Cloud
+Organization *before* the password step.
 
-**Owner action (≈30 s, on the phone):** the sign-in page is already open →
-tap **Next** → enter the password → approve the consent screen. The callback lands on the proot
-listener and the token is written to `/root/.google_workspace_mcp/credentials/`.
+Reported by the owner as:
 
-If the listener has died by then (server restart), run `/root/bin/gws_auth_start.sh 8123` again and
-re-open the printed URL — the grant is not consumed by a failed attempt.
+```
+Access blocked: Tumbleweed can only be used within its organisation
+jp.vds321@gmail.com
+Error 403: org_internal
+```
 
-**Definition of done**: `search_drive_files(user_google_email="Digivas.server@gmail.com", query="x")`
-returns a file list instead of `ACTION REQUIRED`.
+What that means, per Google's own documentation
+([Manage App Audience](https://support.google.com/cloud/answer/15549945)):
+
+> Projects associated with a Google Cloud Organization can configure **Internal** users to limit
+> authorization requests to members of the organization. … An `org_internal` authorization error is
+> displayed when authorization is requested from users outside the Google Cloud project's parent.
+
+"Our" client is in project **`clever-circlet-506613-s4`** (client id
+`19567723801-tni6b301ijr4394mdgl1hp0e2hpgppoo`). `Tumbleweed` is the **app display name** on the
+consent screen; the project ID is a separate field, so the two strings do not match by design.
+
+Both Google accounts on the phone (`digivas.server@gmail.com`, `jp.vds321@gmail.com`) are consumer
+`@gmail.com` addresses, and a Cloud Organization is tied to a Workspace/Cloud Identity domain — so
+**neither account can ever satisfy an Internal consent screen**. The listener on 8123 never received
+a callback (no `RESULT` line in `/tmp/gws_auth.log`), confirming Google refused before redirecting.
+
+### The fix — new client in Personal mode (recommended)
+
+Google's **Personal** user type fits a single-account headless lab exactly:
+
+> Projects configured with a user type of **Personal** limit authorization requests exclusively to the
+> single Google Account that created the application. … Personal mode apps do not require OAuth app
+> verification, are not subject to the OAuth user cap or 7-day test user token expiration, and do not
+> display the unverified app screen.
+
+The **7-day expiry point is decisive**: an `External` + `Testing` app issues refresh tokens that
+expire after 7 days, which would silently break this MCP every week. Personal mode has no such limit.
+
+Owner steps (browser, ~2 min):
+
+1. Sign in to the console **as the account the MCP should use** — `digivas.server@gmail.com`.
+   Personal mode is bound to whoever creates it.
+2. Open <https://console.cloud.google.com/auth/overview/personal> and create the Personal-mode app
+   (one step also generates the OAuth client).
+3. Download the client JSON (Desktop/`installed` type).
+4. Install it from the lab:
+
+```bash
+/root/bin/gws_use_client.sh --check          # validate only, prints no secrets
+/root/bin/gws_use_client.sh                  # auto-finds newest client_secret*.json
+# or: /root/bin/gws_use_client.sh /path/to/client_secret_xxx.json
+```
+
+`gws_use_client.sh` validates the shape, keeps a timestamped rollback copy, installs the file mode
+600, restarts the listener and prints the auth URL. It never echoes `client_secret`.
+
+### Fallback, if Personal mode is unavailable
+
+Switch the existing app's user type to **External** on
+<https://console.developers.google.com/auth/audience>, then either add both Gmail addresses as test
+users (max 100) or publish it. Two costs: a Testing app's refresh token **expires after 7 days**, and
+production use of the restricted scopes this MCP requests (`gmail.modify`, `drive`) triggers OAuth
+verification. Prefer Personal mode.
+
+### Definition of done
+`search_drive_files(user_google_email="Digivas.server@gmail.com", query="x")` returns a file list
+instead of `ACTION REQUIRED`, and a credential file appears in
+`/root/.google_workspace_mcp/credentials/`.
+
+If the listener has died in the meantime (server restarts are frequent here), run
+`/root/bin/gws_auth_start.sh 8123` and re-open the URL it prints — a failed attempt does not consume
+the grant.
 
 ---
 
@@ -142,7 +201,11 @@ python3 -c "import json,re,pathlib;s=pathlib.Path('/root/.config/opencode/openco
 
 ## 6. Open items
 
-1. **Google OAuth** — waiting on the owner's password entry (above). Nothing else blocks it.
+1. **Google OAuth** — **root cause identified (VERIFIED 2026-11-19): `Error 403: org_internal`**.
+   The client's project has an **Internal** consent screen, which no `@gmail.com` account can
+   satisfy. Password entry was never the blocker. Fix = Personal-mode client (see the root-cause
+   section above); install with `/root/bin/gws_use_client.sh`. Human step: create the client in the
+   console.
 2. **Kazang** — `creds.env` absent; session expired; no vend until both are resolved.
 3. **Meta Business MCP** — act mode still OFF (ads/pages actions gated). Enable with
    `touch /root/.local/share/meta-business-mcp/act-enabled` when the admin should run Meta surfaces.
