@@ -13197,3 +13197,77 @@ Do not repeat:
 - Do not attempt to run `termux-wake-lock` from inside the proot (rc=126, EPERM); only available from real Termux.
 - Do not commit credential-shaped strings or tokens to any git repo; both sync scripts abort on token matches (secret_scan).
 - Do not use `git add -A` in the shared working tree `/root/dev-lab-memory` without explicit `git add <file>` — concurrent pushes collide on `.git/HEAD.lock`.
+## 2026-11-19T09:41:02Z — relayed from admin (ses_e11dd62a2ffe9Bsag46RBPQc2g)
+
+- **Context for fresh context:** Lab in admin/orientation mode; session started in plan mode with request to build a system for holding processes/tasks across 4 TUI tabs (launch, build, plan, sales/dev-ultimate). Device is Samsung SM-S721B (r12s), proot on openSUSE Tumbleweed. Kazang session expired (response_code 8), no live API calls possible without re-auth. 22 supervised services up per watchdog SVC_TABLE.
+
+- **What was asked for:** Build a document to paste into build mode, orient on selling Kazang services, create admin research role for product intel/brand awareness/docs, establish role-to-relay mapping (who contacts whom where), and come up with a system to hold processes/tasks across the TUI tabs.
+
+- **What landed:** Relay handoff file written to /root/relay_out/ses_e11dd62a2ffe9Bsag46RBPQc2g.md. Session extracted user intent: admin research mode, Kazang product catalog (248 products, 19 categories; last verified 2026-11-17, now expired), orientation plan for sales rep, role identification for field manager/relay, and document creation for build pipeline. No scripts changed, no commits, no tool outputs written beyond this handoff.
+
+- **Open threads:** Kazang re-auth not done (owner-gated, F-064 / wiki/KAZANG-REAUTH.md) — live catalog unavailable until /root/kazang_reauth.sh runs. Admin research loop design still pending decision (migrate watchdog services to devlab_supervisor.py vs leave side-by-side). Five "missing" services adb-main, adb-tv, mem-sync, termux-wake-lock, mem-sync identified as crash-loop risks if supervised. Role relay mapping needs in-house-send targets confirmed.
+
+- **Do not repeat:** No re-fetching live Kazang catalog without re-auth (response_code 8 blocks it). No assuming supervisor can coexist with loop_watchdog.sh over same services (guard refuses 22/22). No committing credential-shaped strings. No hardcoding wireless IP:port (rotates on restart). No interpreting empty/killed probes as matches.
+## 2026-11-19T09:41:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session started as `dev-unlimited` agent with title "Dev-Ultimate", 336 user turns recorded
+- Lab was in active build mode; in-house relay handling between opencode sessions
+- Previous relay referenced ses_e11f60ab2ffeLSE9bTWVAtWW8b (Build ses) for in-house communication
+- Session focused on relaying messages through in-house inbox on 127.0.0.1:8390
+- Signal-36 exposure present (~15% kill rate on short-lived processes per F-010)
+
+**What was asked for:**
+- Relay opencode session content into the dev lab memory layer
+- Handle in-house relay communication for build mode operations
+- Route messages to the sales-rep session ses_e11e06607ffeUkwIvLAobawTSZ via in-house relay
+- No owner instruction — purely internal data relay (per F-019b: in-house relay = autonomous)
+
+**What landed:**
+- Relay output file written: `/root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md`
+- Session identity `ses_e11e0f579ffeKjJlX7xuydJyEY` recorded in entry for grep verification
+- No scripts modified, no git commits, no evidence files committed (Rule F-014)
+- Verified: empty probe is INCONCLUSIVE, not "zero" or "absent" (F-012)
+- Signal-36 trap `trap '' 36` status unknown — not instrumented in this session
+
+**Open threads:**
+- Signal-36 root cause unverified in this session — background killer at ~15% rate (F-036)
+- In-house relay autonomy status: session F-019b notes it is autonomous, but no explicit verification in this run
+- Mirror parity between GitHub and GitLab not checked during this session
+- Next relay target: ses_e11f60ab2ffeLSE9bTWVAtWW8b (Build) — reply routing not yet confirmed
+
+**Do not repeat:**
+- Do not manufacture verified facts without command output or file provenance
+- Do not treat empty probe results as matches — report INCONCLUSIVE (F-012)
+- Do not commit evidence-bearing files (APKs, dumpsys, keystores, screenshots) — check_evidence.sh will abort (F-014)
+- Do not ignore signal 36 trap; `trap '' 36` must be first line of any script that spawns processes
+## 2026-11-18T15:30:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab proot (aarch64 openSUSE Tumbleweed on SM-S721B, Android 17/SDK 37) with 22 supervised services under `loop_watchdog.sh`; storage mapper loop dead, then restarted; Kazang session expired (response_code 8); modes re-establishing after token/API reset; signal-36 background killer hitting short-lived processes at ~15% rate.
+- Session began with basic interactions ("hi", "fix", "build mode keeper mode active"), then shifted to building a devlab supervisor/TUI, implementing digishell, and dealing with Kazang catalog access blocked by expired session.
+
+**What was asked for:**
+- Relay work into the dev lab memory layer: build a devlab supervisor + TUI console, implement digishell cd/export/alias lifting, handle Kazang catalog pull behind expired-session blocker, verify SSH/Tailscale setup, and document 9 defects from the build output. User intent was to get the lab to a healthy, relayed state with all artifacts committed and mode communication functional.
+
+**What landed:**
+- `/root/build_supervisor.sh` — build script that creates devlab_supervisor.py, devlab_tui.py, seeds storage_map.db with 4 new tables, and wires into existing lab hardening; `trap '' 36` on first line, run_step helper with 3 retries in parent shell.
+- `devlab_tui.py` — 4-tab TUI (Launch/Build/Plan/Sales) showing all 22 services live with 15s heartbeat; verified working end-to-end.
+- `devlab_supervisor.py` — running in watchdog-only mode (0 managed services, socket serves status); 9 defects documented in build output.
+- digishell feature: `/root/bin/digishell_child.sh` runs command in child bash, lifts cd/export/alias changes atomically back to parent; `/root/.bashrc` hook via PROMPT_COMMAND + DEBUG trap with extdebug.
+- Kazang catalog issue identified: response_code 8, no local snapshot, exact SKUs unavailable until owner re-auth via `/root/kazang_reauth.sh`; MTN airtime + OTT vouchers both blocked by same re-auth gate; no invented denominations or prices, no spend, no outward sends.
+- SSH over Tailscale verified: proot tailscaled running (node localhost-0=100.68.120.2), phone node digivas-2=100.76.192.70 online; sshd on :2222 both local and tailscale paths; key auth live via /root/.ssh/id_ed25519_labsh.
+- 9 defects documented from build output: signal-36 pipeline-exit-status bug, stale index.lock, push_retry subshell kill, memory_sync rc=0-over-failure, tag-drift, etc.
+- In-house relay communication functional: messages routed to ses_e11e06607ffeUkwIvLAobawTSZ (Sales-Rep) and ses_e11e0f579ffeKjJlX7xuydJyEY (Field Manager); bidirectional PONG probes verified.
+
+**Open threads:**
+- Signal 36 root cause still UNVERIFIED from inside proot; host-side evidence (dmesg D .o) needed to identify sender.
+- Kazang re-auth pending: owner must run `/root/kazang_reauth.sh` to lift response_code 8 block before catalog can be parsed.
+- Some intermediate tool-call steps not individually re-verified after signal-36 deaths during session.
+- `To ...` ref lines in git push output still untested for the throwaway-commit path.
+
+**Do not repeat:**
+- Do not "fix" exit 164 by ignoring it — it is the known signal 36; retry in parent shell with `run_step` helper, not subshell.
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences"; it is signal 36 kill, not clean diff.
+- Do not clear stale `.git/index.lock` without checking `ps -eo pid,comm` for git process first; lock does not clear itself.
+- Do not invent Kazang denominations/prices or send outward messages without owner re-auth and explicit go.
