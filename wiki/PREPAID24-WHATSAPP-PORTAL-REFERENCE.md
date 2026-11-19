@@ -152,6 +152,37 @@ Based on general knowledge of Prepaid24's WhatsApp portal and similar SA prepaid
 
 ---
 
+## 5b. WhatsApp interactive messages (dropdown/list selection)
+
+Prepaid24 and similar SA portals use WhatsApp's **interactive message types** for a more polished UX than plain text numbered menus:
+
+### List messages (dropdown-style)
+- WhatsApp Business API supports "list messages" — a dropdown menu with sections and rows
+- Customer taps a button → sees a scrollable list of options → selects one
+- Much better UX than typing a number in plain text
+- Example: "Select a service" → dropdown with Airtime, Data, Electricity, Vouchers, etc.
+
+### Button messages
+- Up to 3 quick-reply buttons below a message
+- Customer taps a button instead of typing
+- Example: "Confirm R30 MTN airtime?" → [Yes] [No] [Change amount]
+
+### How Prepaid24 likely uses these
+1. **Entry**: List message with service categories (Airtime, Data, Electricity, Vouchers, etc.)
+2. **Product selection**: List message with denominations (R5, R10, R20, R30, etc.)
+3. **Confirmation**: Button message (Yes/No/Change)
+4. **Payment**: Link button or text link to Ozow payment page
+
+### Our current approach (plain text)
+- We use plain text numbered menus (works on all WhatsApp clients)
+- Less polished but more compatible (works on companion device link)
+- Interactive messages require WhatsApp Business API (official platform)
+
+### Recommendation
+- **Phase 1 (now)**: Keep plain text numbered menus (works on our companion link)
+- **Phase 2 (future)**: If we move to official WhatsApp Business API, upgrade to list/button messages
+- **Phase 3 (future)**: Full interactive flow with dropdowns and quick-reply buttons
+
 ## 6. Recommended improvements for Digivas Connect WhatsApp flow
 
 Based on Prepaid24 patterns + our own conversation analysis:
