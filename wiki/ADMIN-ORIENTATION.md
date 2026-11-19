@@ -161,3 +161,22 @@ The loop script `/root/admin_loop.sh` runs the four core loops with proper `trap
 | In-house relay | `SENDER_SESSION=$OPENCODE_SESSION_ID /root/inhouse-send "<text>" admin <channel> <target>` |
 | Register session | `/root/bin/python3 /root/session_registry.py register --role admin --label "..."` |
 | List sessions | `/root/bin/python3 /root/session_registry.py list` |
+---
+
+## Social automation + Google Workspace (added 2026-11-19)
+
+The admin tab is the agent that actually **publishes** now, not just drafts.
+
+| Capability | Where | State |
+|---|---|---|
+| Social posting (facebook/twitter/tiktok via social MCP) | act gate `/root/.local/share/social-mcp/act-enabled` | **ON** (VERIFIED 2026-11-19, `social_status` → `act_enabled: true`) |
+| Google Workspace (drive/docs/sheets/gmail/calendar, 43 tools) | `google-workspace` MCP, account `Digivas.server@gmail.com` | installed + wired, OAuth grant pending one owner password step |
+| Kazang catalog/vend | `kazang` MCP | **BLOCKED** — session expired (response_code 8), `creds.env` absent |
+
+Posting discipline (also encoded in the agent's system prompt): one post per platform per cycle,
+brand-pillar content only, generic product names (Rule 13), no price without same-day catalog
+verification, no customer data, 18+ line on any gambling creative, screenshot proof after every
+publish, append to `audit.jsonl`. Kill switch: remove the act file → observe-only immediately.
+
+Full runbook, the MCP verification matrix and the OAuth procedure:
+**`wiki/ADMIN-TAB-SETUP.md`**.
