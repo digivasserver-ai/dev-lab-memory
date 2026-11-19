@@ -1528,3 +1528,12 @@ Owner: "once we get a hello from a client we should respond with Sawubona welcom
 | Canonical dialog written to `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md` with exact opening text, product list, and hard rules (once per conversation, generic names Rule 13, no invented prices, no spend, wasend verification) | file | VERIFIED 2026-11-19 |
 | Injected into rep prompt via `whatsapp_feed.py` REP_TAIL FIRST-CONTACT DIALOG block, fires only on first inbound greeting | grep + py_compile OK + feed restarted 10:13:22Z with new code | VERIFIED 2026-11-19 |
 | Registered `sales-first-contact-dialog` on-demand reference (49→50 refs) + field guide quick-reference row updated | config parse OK | VERIFIED 2026-11-19 |
+
+### WhatsApp service flow from call-centre script (VERIFIED 2026-11-19)
+Owner supplied a sample inbound call-centre script (billing/account inquiry) to improve the rep's approach.
+| what | evidence | status |
+|---|---|---|
+| Adapted to `wiki/SALES-REP-SERVICE-FLOW.md`: 4-step checklist (greeting, discovery, investigation, wrap-up) for WhatsApp | file | VERIFIED 2026-11-19 |
+| Hard adaptations flagged: sample's DOB/card-digits request FORBIDDEN by our rules; rep cannot process refunds/spend (escalate owner); no hold on WhatsApp (honest ETA); Rule 13 generic names | doc table + field guide | VERIFIED 2026-11-19 |
+| Injected compactly into rep prompt via `whatsapp_feed.py` REP_TAIL (SERVICE FLOW block) — rendered prompt 5924 chars, block present; feed restarted 10:18:12Z | py_compile + format_prompt check + process | VERIFIED 2026-11-19 |
+| Registered `sales-service-flow` on-demand reference (50→51 refs), field guide dispute row updated | config parse OK | VERIFIED 2026-11-19 |

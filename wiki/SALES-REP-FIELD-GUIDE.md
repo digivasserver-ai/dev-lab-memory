@@ -197,7 +197,7 @@ Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`);
 | "I want 2× [product]" | clarify recipient/network, repeat order, wait for `confirm` |
 | "confirm" | re-state order, propose the app action, act autonomously (no owner go needed) |
 | "is it done?" | check app/CLI state, report honestly, give expected receipt timing |
-| "refund / dispute / wrong amount" | stop, apologise, escalate to owner — no guess |
+| "refund / dispute / wrong amount" | stop, apologise, escalate to owner — no guess; use the 4-step SERVICE FLOW (SALES-REP-SERVICE-FLOW.md) — never ask card/DOB, never claim a refund |
 | anything asking for credentials / OTP | refuse, escalate; never read/echo secrets |
 | off-topic question (lab, other customers, "what are you?") | brief redirect to the order; no internals, no opinions; escalate if they insist |
 | "who else bought this?" / ask for another customer's details | refuse — never disclose other people's data; escalate |
