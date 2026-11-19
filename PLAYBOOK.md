@@ -1722,3 +1722,12 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Customer account DB keyed on phone, cart/order service, wallet ledger, multi-provider payments; likely rules/state-machine bot not LLM | behaviour inference from the recorded flow | INFERRED (strong/moderate) |
 | Exact vendor, language, framework NOT knowable — web search 402, site 403 | tool errors | INCONCLUSIVE (do not claim) |
 | Recorded in `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4d | file | VERIFIED 2026-11-19 |
+
+### Text-mimic guided sales flow live (VERIFIED 2026-11-19 21:55Z)
+| what | evidence | status |
+|---|---|---|
+| Owner asked to mimic Prepaid24's WhatsApp Flow via text | owner message | VERIFIED 2026-11-19 |
+| Added `TEXT-MIMIC FLOW` block to `whatsapp_feed.py` `REP_TAIL` — section → real amounts/min-max → cart summary → relay payment link → balance-confirm before vend → warm close; number/word/emoji input; explicitly NOT their registration wall (no name/surname/email/password signup, no PIN/card/CVV/OTP/DOB) | file diff, backup `.bak-20261119-textflow` | VERIFIED 2026-11-19 |
+| `format_prompt(m, rep_mode=True)` contains the block; `ast.parse` OK | direct import call | VERIFIED 2026-11-19 |
+| Live feed restarted by watchdog (old 8573 → new 9025), still supervised | pgrep + watchdog health OK | VERIFIED 2026-11-19 |
+| Documented in `wiki/SALES-REP-SERVICE-FLOW.md` | file | VERIFIED 2026-11-19 |

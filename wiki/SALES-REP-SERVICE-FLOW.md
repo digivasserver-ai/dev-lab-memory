@@ -45,3 +45,20 @@
 - Injected compactly into the rep prompt via `whatsapp_feed.py` `REP_TAIL` (SERVICE FLOW block).
 - Registered as `sales-service-flow` on-demand reference in `opencode.jsonc`.
 - Field guide quick-reference row for disputes points here.
+
+## Text-mimic guided flow (owner ask 2026-11-19) — VERIFIED
+
+Owner asked whether we can mimic Prepaid24's WhatsApp Flow **via text** (our companion link cannot render native buttons/Flows). Answer: yes — same structure, our voice and hard gates. Injected into `whatsapp_feed.py` `REP_TAIL` (owner 2026-11-19; backup `.bak-20261119-textflow`), live feed restarted by the watchdog (pid 9025).
+
+| Prepaid24 native step | Our text equivalent |
+|---|---|
+| Section greeting ("This is the OTT section") | Name the section plainly: "Let's do OTT vouchers" |
+| Native list of amounts / min-max note | List only real denominations from the live product map + any stated min/max; never invent a price |
+| Add to Cart form | Short **cart summary**: item, amount, order total |
+| Check-out button | Say you'll send the payment link once the Field Manager provides it (authorized relay link only) |
+| Payment + instant vend | Confirm only when the balance actually rises; never claim payment received or vend on R0.01 |
+| Native Flow input | Accept a number, word or emoji as the choice (KFC pattern) |
+
+**Deliberately NOT copied:** their registration wall — we never ask name/surname/email/password/cell for signup; only the delivery cell actually needed for the product, and never PIN/card/CVV/OTP/DOB. Keep each turn to 4-6 short lines so it reads like a chat, not a form. Rule 13 generic names throughout.
+
+Verified: `format_prompt(m, rep_mode=True)` output contains the `TEXT-MIMIC FLOW` block; `ast.parse` OK; feed process restarted and supervised.
