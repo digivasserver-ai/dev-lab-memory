@@ -1589,3 +1589,13 @@ Owner pasted an authoritative AI-knowledge block for WABA/Cloud API design and t
 | Existing `wiki/WHATSAPP-BUSINESS-PLATFORM-REFERENCE.md` already covered 9/10 paste sections (architecture, messaging rules, pricing, rate limits/errors, webhook security, API patterns, portal checklist, security non-negotiables, official URLs) | section-list comparison | VERIFIED 2026-11-19 |
 | Missing section added: §10b AI response-style contract (assumptions/API, template+24h window, secure code, error/idempotency/logging/rate-limit, pricing/compliance caveats, "Verify against official Meta docs"), tagged RECORDED/OWNER with source date | file updated | VERIFIED 2026-11-19 |
 | Paste's pricing dates (conversation pricing retired 2025-07-01; service/utility billable 2026-10-01 with 1000/mo free tier) kept as RECORDED — not independently verified here; official pricing doc is source of truth | doc note | RECORDED 2026-11-19 |
+
+### WABA webhook receiver — first Cloud API development artifact (VERIFIED 2026-11-19)
+Owner: "learn that and actually understand it" + "and development".
+| what | evidence | status |
+|---|---|---|
+| Built `/root/whatsapp-waba/waba_webhook.py` implementing ONLY the paste's explicit rules: GET handshake, raw-body HMAC-SHA256 timing-safe validation, fast-ack queue, wamid idempotency, env-only secrets, atomic writes | file | VERIFIED 2026-11-19 |
+| `--selftest` PASS: correct sig accepted, wrong secret/malformed rejected, compact re-serialised JSON rejected (proves raw-body signing, not parsed-object signing) | selftest output | VERIFIED 2026-11-19 |
+| Live local test: GET valid 200 CHAL123, bad token 403, unsigned POST 401, signed POST 200 with one queue row + dedup on repeat (wamids=0) | curl + queue/state inspection | VERIFIED 2026-11-19 |
+| No endpoints/fields/limits invented; Graph API send/templates/onboarding NOT implemented (needs credentials + official-doc verification) | doc limits section | RECORDED 2026-11-19 |
+| Dev artifact only — not supervised, no persistent service; test state removed | file listing | VERIFIED 2026-11-19 |
