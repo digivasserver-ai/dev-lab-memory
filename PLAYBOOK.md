@@ -1573,3 +1573,11 @@ Owner: "all customers are approved" — explicit go for the Sales-Rep-relayed re
 | Step 2 via gated MCP: response_code 0 "SMS containing payment link sent to 27817825523"; gates restored OFF | MCP result + flag check | VERIFIED 2026-11-19 |
 | NO new Ozow SMS on operator device within 60s (unlike R4 case where it arrived 53s after) — link likely delivered to customer directly; NOT assumed defective | adb SMS inbox newest _id=331 date 11:15Z, before 11:33:49 txn | VERIFIED 2026-11-19 |
 | Sales Rep instructed: ask customer to check SMS, verify balance rise before vend, OTT R20 + receipt; 18+ confirmed | relay (this entry) | VERIFIED 2026-11-19 |
+
+### Kazang session expiry — recurrent, re-authed again (VERIFIED 2026-11-19 12:11Z)
+| what | evidence | status |
+|---|---|---|
+| Session expired again (response_code 8), admin flagged; live `productMenu` confirmed | admin relay 12:10:55Z + CLI | VERIFIED 2026-11-19 |
+| Re-authed with owner-supplied credentials, fresh UUID `ab866b0c-61e1-4fad-831f-7f41221791e3`, catalog live, creds.env deleted | reauth output + session.json mtime 12:11:20Z | VERIFIED 2026-11-19 |
+| Root cause of repeated expiry STILL UNVERIFIED — candidate causes (server-side TTL, app login invalidating CLI session, device restarts) not confirmed; no log holds prior UUIDs for a cadence check | grep of logs + PLAYBOOK (no UUID history) | INCONCLUSIVE 2026-11-19 |
+| Pattern to help future diagnosis: record each re-auth UUID + UTC time in PLAYBOOK (this entry starts it: ab866b0c… @ 12:11Z; earlier d10b8c9a… @ 10:43Z, 2d7c5819… @ 09:05Z) | — | RECORDED 2026-11-19 |
