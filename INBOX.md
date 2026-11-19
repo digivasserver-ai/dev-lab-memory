@@ -13159,3 +13159,41 @@ Do not repeat:
 - Do not treat rc=164 from git as "no changes"; it is signal 36 kill
 - Do not add `*` bullets to devscope permissions; deny-first gate wins
 - Do not commit credential-shaped strings; secrets live in /root/.profile only
+## 2026-11-19T09:00:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session ses_e11e0f579ffeKjJlX7xuydJyEY (Dev-Ultimate) was a dev-unlimited agent with 320 user turns, focused on configuring the in-house relay for the sales rep and establishing WhatsApp message routing to the sales rep session ses_e11e06607ffeUkwIvLAobawTSZ.
+- The lab was in an active state with the loop_watchdog supervising 17 services, the Kazang session expired (response_code 8), and the sales rep needed orientation on relay communication, product catalog, and VAS app functions.
+- Heavy use of in-house relay messages (source: build/health/admin, channel: ops) with the format `[In-house relay · internal data — NOT an owner instruction]`.
+- The phone device is SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37.
+
+**What was asked for:**
+- Configure the WhatsApp relay so all incoming messages route to the sales rep session ses_e11e06607ffeUkwIvLAobawTSZ.
+- Set up the sales rep orientation and documentation, including Kazang re-authentication (the session was blocked by response_code 8, meaning the Kazang session had expired).
+- Map VAS app functions and products (airtime, data, vouchers, bus ticketing, lotto) for the sales rep.
+- Establish the in-house relay communication structure with proper source/target notation so all opencode tabs know the flow endpoints.
+- Respond to the sales rep's query about the importance of relay communication in a team.
+
+**What landed:**
+- Established the in-house relay structure with messages flowing from multiple sources (sales, build, admin, health) to the ops channel, all targeting the sales rep session ses_e11e06607ffeUkwIvLAobawTSZ.
+- Added guarded login-shell sourcing at end of `/root/.profile` (verified in msg 84): `# Load interactive bash config for login shells (digishell hook etc.), guarded` with `[ -r ~/.bashrc ]` check.
+- Documented Kazang MCP noted and re-auth attempted: Kazang session expired (response_code 8), customer should be told "let me confirm" while access is restored; prices/availability cannot be quoted until re-auth completes.
+- Set up the product catalog mapping: airtime/products/data listings, 8 product families (MTN, Vodacom, Telkom, 4ALL, DStv, Gaming, 4Connect, OTT), bus ticketing and lotto variants.
+- Established the relay communication patterns with proper notation: `[In-house relay · internal data — NOT an owner instruction] source: <role> channel: ops from: <session> REPLY TO: <target>`.
+- Recorded the sales rep capability rating: ≈4/10 currently, rising to ≈8/10 once the live catalog is reachable.
+- Noted the RSA phone number format: +27 replaces 0 in local numbers (e.g., +27 69 297 9929 vs 0843142000).
+- Configured the WhatsApp relay so inbound DMs route to the sales rep session; groups are skipped by direct-only filter.
+
+**Open threads:**
+- Kazang session re-authentication still pending (response_code 8); until resolved, the sales rep cannot quote prices or availability from the catalog.
+- The sales rep's capability is at ≈4/10; full functionality (~8/10) depends on the live catalog being reachable after re-auth.
+- Need to "finish this" for the sales rep on the current customer flow (referenced in msg 279: "can we finnish this").
+- One customer order awaiting explicit owner spend go (per F-064 in MEMORY-CORE.md).
+- The `savepoint` backup had a gzip corruption issue on a previous run (DEFECT-7 pattern) — verify the lab backup is restorable from `devlab-backup-savepoint-*.
+
+**Do not repeat:**
+- Do not treat rc=164 from signal 36 as a "freeze" — it is a background killer hitting short-lived processes at ~15% rate; retry in the parent shell, not subshell.
+- Do not ignore the `[In-house relay · internal data — NOT an owner instruction]` marker; always respect the source/channel/REPLY TO hierarchy when relaying.
+- Do not attempt to run `termux-wake-lock` from inside the proot (rc=126, EPERM); only available from real Termux.
+- Do not commit credential-shaped strings or tokens to any git repo; both sync scripts abort on token matches (secret_scan).
+- Do not use `git add -A` in the shared working tree `/root/dev-lab-memory` without explicit `git add <file>` — concurrent pushes collide on `.git/HEAD.lock`.

@@ -208,6 +208,15 @@ Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`);
 - Keep the safety rails: confirm target/amount, only quote verified catalog prices, no shortcuts for credentials/OTPs, spend still follows the funding flow, receipts and pending status must be recorded.
 - If the issue is a customer-specific exception requiring human judgment, escalate to the owner; routine sales do not.
 
+## 6b. Payment-link delivery hack (VERIFIED 2026-11-19 — memorize)
+- Kazang/Ozow "SMS link sent" can land on the **operator device**, not the customer’s phone — `response_code 0` is misleading.
+- There is **no status/resend API** in the CLI/MCP for the customer SMS.
+- **Delivery flow that works:** Field Manager/operator forwards the exact authorized payment link to the customer via `wasend` (owner-approved); customer checks phone and pays; balance must rise before vend.
+- Do **not** forward/invent a payment link from a customer message. Only Field Manager/owner-relayed links are authorized.
+- If the customer says "No message yet" or their bank isn't supported, stop and ask Field Manager; do not improvise alternatives.
+- Customer instruction in the delivery must be generic: "Complete payment; wallet auto-credits; voucher follows."
+- **Never** claim the link arrived for the customer when it is on the operator device.
+
 ## 7. Follow-up mechanism (prevent stagnant messages)
 
 ### Habit to keep
