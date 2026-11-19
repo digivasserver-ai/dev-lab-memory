@@ -13424,3 +13424,45 @@ Do not repeat:
 - Landed: OZOW-INTEGRATION.md added+pushed; COMPETITOR-ANALYSIS.md added+pushed; WhatsApp Sales Portal Architecture added; Prepaid24 WhatsApp interactive messages updated; Company WhatsApp portal verified active; product catalog parsing resumed after Kazang re-auth; first-contact dialog updated with Prepaid24-style numbered menu + guided selection.
 - Open threads: Signal 36 root cause unverified; real customer order awaiting owner go for funding/payment link; intermediate steps not individually re-verified.
 - Do not repeat: treat rc=164 from git diff as "no differences" (it signals kill); assume mirror parity without running parity check; skip Kazang re-auth before product intel loop.
+## 2026-11-19T12:34:42Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+Context for a fresh context:
+- Lab running with 17 supervised services (loop_watchdog.sh); watchdog HEALTH OK, loop advanced 7s ago
+- WhatsApp feed bridge on 127.0.0.1:8787, polling every ~2s; feed mode=rep active
+- Balance R0.01, no payment/vend yet; two external items pending: customer's R20 payment and admin's Ozow merchant findings
+- Phone Tailscale 100.76.192.70; proot on SM-S721B (r12s), Android 17/SDK 37
+- Three root managers installed (Magisk, APatch, KernelSU-Next); presence ≠ active root
+- Accessibility services ON: app.murinelauncher, com.asdoi.quicktiles, com.symeonchen.wakeupscreen
+
+What was asked for:
+- Session ses_e11e0f579ffeKjJlX7xuydJyEY (Dev-Ultimate, 403 user turns) — WhatsApp relay operations, ensuring inbound messages route to sales-rep ses_e11e06607ffeUkwIvLAobawTSZ, health checks, and customer-facing replies
+
+What landed:
+- No files written, scripts changed, commits, or tags in this session — handoff only
+- Confirmed watchdog healthy (kill -0 on pid 31940 alive), feed running, balance still R0.01
+- Relay count 476 msgs/hr, max_rowid 476 — busy with background PINGs (admin health checks every ~5 min)
+- Two findings flagged for next session:
+  1. Rep deviated from exact first-contact dialog: said "Hi — what would you like to do today?" instead of "Sawubona! Welcome to the Digivasconnect WhatsApp portal..." — note for tone alignment
+  2. Outgoing "🔧 System Message" rows (3014, 3016) observed in bridge data — content appears to be wrapper text; verified via message IDs (A5/A5 prefix = WhatsApp system messages, not bridge sends with 3EB0 prefix); no customer leak confirmed but flagged as possible leak of internal wrapper text
+- No credential-shaped strings, tokens, or keys written anywhere
+
+Open threads:
+- Flag #1: Rep first-contact dialog wording — should the exact "Sawubona! Welcome..." phrasing be enforced?
+- Flag #2: "🔧 System Message" outgoing rows — verify whether wrapper text ever reaches customers; if so, fix bridge/relay to strip it
+- Ongoing: customer's R20 payment and admin's Ozow merchant findings still pending; no action possible without them
+
+Do not repeat:
+- Do not treat rc=164 from signal-36 kills as normal exit — retry in parent shell, not subshell
+- Do not assume empty probe results are "absent" — report INCONCLUSIVE and retry
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
+## 2026-11-19T12:38:25Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context:** Build tab active; supervisor/TUI build in progress; signal-36 killer (~15% on short-lived processes); Kazang catalog blocked (response_code 8); git mirror parity under investigation; in-house relays circulating.
+
+**Ask:** Build/Supervise devlab console (4-tab TUI, 22 services); parse Kazang catalog after re-auth; fix git mirror parity; document & relay findings.
+
+**Landed:** `build_supervisor.sh` + `devlab_tui.py` (4 tabs); `devlab_supervisor.py` (watchdog-only); `storage_map.db` 4 new tables; `trap '' 36` on all new scripts; `memory_sync.sh` patched (`push_mirror()` helper, audit last); `github_sync.sh`/`gitlab_sync.sh` patched (`push_retry`, dead-code tail-rc fixed); Kazang APK RE notes (base URL, channel KazAndroid, ApiResponseCode, BusTicketingApiService); DEFECT-50 corrections (size 12,734,187 bytes; SHA-256 `9171fe8862546d49ee4cc46cc74e4c7fdd32e4da3da9689d95179213fa14b108`); `relay_watch.sh`/`relay_pick.py`; `digishell` improvements.
+
+**Open threads:** Signal-36 root cause UNVERIFIED; Kazang re-auth pending (owner-gated); git mirror may lag after signal-36 kills (ordering: github_sync first, gitlab_sync last); `push_retry` defeated in subshell (must run in parent); three HeyPuter/builder PRs unverified; `termux-wake-lock` unavailable inside proot.
+
+**Do not repeat:** rc=164 from `git diff --cached --quiet` ≠ "no diff"; clear `.git/index.lock` only after `ps -eo pid,comm` shows no git alive; do not run `push_retry` in subshell or nohup; do not invent Kazang denominations/prices; do not assume mirror parity without verifying both remotes via REST API 40-hex sha.
