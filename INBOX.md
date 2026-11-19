@@ -12954,3 +12954,34 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 - Do not treat empty probe results as conclusive (F-012: INCONCLUSIVE, never "zero" or "absent")
 - Do not manufacture findings about VAS app state from relay messages alone; the catalog gate is owner-directed
 - Do not add signal-36 traps unless writing a new script from scratch (trap '' 36 must be first line, F-010)
+## 2026-11-19T04:41:37Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- The lab was in a state where the user was asking about the WhatsApp relay linked to sales rep session `ses_e11e06607ffeUkwIvLAobawTSZ`, needing confirmation that all incoming WhatsApp messages route there and that healthchecks.io would flag offline.
+- Kazang session was expired (`response_code 8`), preventing OTT voucher price/availability quotes.
+- Multiple instruction changes from MASTER_MAP.md, STORAGE_MAP.md, and DEV-PAPERS.md were interleaved during the session.
+
+**What was asked for:**
+- Ensure the WhatsApp relay linked to `ses_e11e06607ffeUkwIvLAobawTSZ` routes all incoming messages from WhatsApp correctly.
+- Confirm healthchecks.io flag status for the relay.
+- Note contact details for the sales rep.
+
+**What landed:**
+- WhatsApp orientation v2.0 reminder sent via `wasend` to `27692979929@s.whatsapp.net` confirming the relay targets `ses_e11e06607ffeUkwIvLAobawTSZ` (Sales-Rep, main server :49374), all 1:1 DMs route via `whatsapp_feed.py --mode rep`.
+- Kazang session expiration confirmed (`response_code 8`) — OTT voucher prices/availability cannot be quoted until owner runs `/root/kazang_reauth.sh`.
+- No spend until re-auth completes; customer told "let me confirm" while access is restored.
+- Catalog check pending re-auth for OTT voucher options.
+- Multiple instruction diffs recorded: MASTER_MAP.md updates (multiple timestamp changes), STORAGE_MAP.md scan_id progressed, DEV-PAPERS.md console+supervisor and roles & relay sections added.
+- Shell probe: `trap '' 36; ls -la /root/inhouse_relay.py /root/inhouse-feed /root/inhouse_send*` completed; grep for contact details in SALES-REP-FIELD-GUIDE.md.
+
+**Open threads:**
+- Kazang session still expired — owner must run `/root/kazang_reauth.sh` before OTT voucher prices can be quoted.
+- OTT voucher catalog not yet checked after re-auth; prices/availability pending.
+- Customer has not yet replied on the OTT voucher thread; will keep posted when available.
+- No pending sales-action file created yet (`/root/artifacts/sales/pending_*.json` empty).
+- Whether to log this as a new pending item is undecided.
+
+**Do not repeat:**
+- Do not treat Kazang `response_code 8` as a temporary state that self-resolves — it requires explicit owner re-auth.
+- Do not quote OTT voucher prices/availability until `/root/kazang_reauth.sh` completes and balance > 0.
+- Do not assume the WhatsApp relay is healthy without confirming `whatsapp_feed.py --mode rep` is running and the bridge connection is up.
