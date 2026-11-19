@@ -1554,3 +1554,11 @@ Build reported social MCP in the 28-service supervision list; live check showed 
 | Fix: added `import socket` after `import argparse`; `py_compile` OK; backup `social_mcp.py.bak-20261119-socketimport` | file + compile | VERIFIED 2026-11-19 |
 | Restarted with fixed code: log shows `listening on /root/.local/share/social-mcp/mcp.sock`, `HTTP listening on 127.0.0.1:8792`, no exception; HTTP health `{"ok":true}`; socket file present; act mode OFF | log + curl + ls | VERIFIED 2026-11-19 |
 | Note: watchdog pattern check saw the process "up" while a core thread was dead — same class of fault as earlier MCP/thread defects; a health endpoint (not just pattern) is the reliable check | — | RECORDED 2026-11-19 |
+
+### Admin session relay id updated (RECORDED/OWNER 2026-11-19)
+Owner: "please note admin session relay is ses_e0c74053affembtDhw1z6P3Ty8".
+| what | evidence | status |
+|---|---|---|
+| New id exists in DB as agent=admin (title Test); previous admin id `ses_e11dd62a2ffe9Bsag46RBPQc2g` also exists as agent=admin | session_v2 query | VERIFIED 2026-11-19 |
+| Registry updated: new id registered role=admin "current, owner-designated"; old id kept role=admin "previous relay emitter" (history) | `session_registry.py register` + refresh, 9 sessions | VERIFIED 2026-11-19 |
+| Honest gap: live relay rows still stamped with the OLD id (12 rows after the owner note) because the supervised `admin_loop_daemon.sh` was launched with that OPENCODE_SESSION_ID; transition to the new id needs a daemon relaunch | relay `/messages?after_rowid=420` sender_session counter | VERIFIED 2026-11-19 |

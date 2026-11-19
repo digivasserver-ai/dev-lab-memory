@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-19T11:20:25Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-19T11:26:19Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -27,7 +27,8 @@
 
 | session id | role | label | owns | updated |
 |---|---|---|---|---|
-| `ses_e11dd62a2ffe9Bsag46RBPQc2g` | admin | Admin tab (research & orchestration) | admin tasks, research, doc generation, socials, brand awareness, orchestration, in-house relay health PINGs and social drafts | 2026-11-19T07:17:28Z |
+| `ses_e11dd62a2ffe9Bsag46RBPQc2g` | admin | Admin tab (previous relay emitter) | admin tasks, research, doc generation, socials, orchestration | 2026-11-19T11:26:18Z |
+| `ses_e0c74053affembtDhw1z6P3Ty8` | admin | Admin relay session (current, owner-designated 2026-11-19) | admin tasks, research, doc generation, socials, brand awareness, orchestration, in-house relay | 2026-11-19T11:26:18Z |
 | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build | Main Build (build-mode tab) | builds, APK triage, product mapping, catalog, prescriptions | 2026-11-18T13:56:20Z |
 | `ses_e11abce9bffeO8XtmyMpINEG2F` | build | Build (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_e14599f49ffeBjpTdeFcPP0ppr` | legacy | STALE nested rep desk |  | 2026-11-18T13:56:27Z |
