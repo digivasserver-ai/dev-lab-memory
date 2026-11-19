@@ -41,8 +41,18 @@ Earlier observed in the app (2026-11-18): On-Net Voice 1d 55min–R5, 5min All-N
 
 **NOTE**: these are app catalog **denominations/prices as displayed**, but the CLI (`/root/bin/kazang`) is still `response_code 8` — the rep/bot cannot vend or re-quote them until CLI re-auth. The customer-facing rule remains generic names only (Rule 13).
 
-### Data (INCONCLUSIVE this pass)
-The Data category was not captured: rapid `node_ref` taps were unstable (8s TTL; taps landed on wrong tiles — e.g. MTN tap opened Cell-C Voice Bundles), and focus flipped to Termux twice. Coordinate taps worked for MTN R2–R60, but Data was not reached before the pass ended. **Not "empty" — unverified.** Re-map Data in a follow-up pass with coordinate taps from the home SELL grid.
+### Data category (mapped 2026-11-19 — owner enabled split-screen, coordinate taps)
+Data has **3 sub-products** (s73): **Data Voucher**, **Direct Data**, **Wi-Fi Voucher**.
+
+**Data Voucher** — 9 providers (s80): Vodacom Bundle Data, Vodacom Social, Cell-C Bundle Data, Cell-C Social, MTN Bundle Data, MTN Social, Telkom Bundle Data, Telkom Social, Lycamobile Data.
+- MTN Bundle Data (s81): 35MB Hour–R3.50, 150MB Hour–R8 (truncated below fold).
+- Telkom Bundle Data (s76): All-Net 150MB + 150MB 6 Months–R27, All-Net 1.2GB + 1.2GB 60d–R79.
+- Direct Data and Wi-Fi Voucher listing detail: INCONCLUSIVE (not drilled this pass).
+
+Method note: split-screen (VAS + Termux) made `ui_snapshot` reliable; `node_ref` taps unstable (8s TTL, wrong tiles), so `adb input tap <x> <y>` by bounds coordinates was used — this worked. All taps were on category tiles or CANCEL; PURCHASE never tapped.
+
+### Earlier focus noise (resolved by split-screen)
+Before split-screen, focus flipped to Termux repeatedly and some snapshots captured only Termux toolbar (ESC/HOME/...) — those were INCONCLUSIVE, not "no products". Owner enabling split-screen fixed it.
 
 ## PAY / LOAD FUNDS section (mapped 2026-11-18 second pass)
 Scrolled to the `LOAD FUNDS` section (header `txtCategoryHeader` = "LOAD FUNDS") — **14 deposit methods**:
