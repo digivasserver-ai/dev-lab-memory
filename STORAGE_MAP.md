@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-19T13:37:54+00:00 | scan_id=2090
+Updated: 2026-11-19T13:57:44+00:00 | scan_id=2093
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-19T13:37:54+00:00 | scan_id=2090
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 187G | 38G | 84% | /sdcard |
 
-## /sdcard/Download (22 entries)
+## /sdcard/Download (23 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
@@ -40,6 +40,7 @@ Updated: 2026-11-19T13:37:54+00:00 | scan_id=2090
 - sui-riru-v13.5.1-release (3452 bytes, 2026-11-18T11:41:43+00:00)
 - sui-zygisk-v13.5.1-release (3452 bytes, 2026-11-18T11:41:44+00:00)
 - terminal-backup-20261118_135547.tar.gz (189702201 bytes, 2026-11-18T14:01:16+00:00)
+- terminal-backup-20261119_133607.tar.gz (176685056 bytes, 2026-11-19T13:43:04+00:00)
 
 ## .deb highlight
 
@@ -47,7 +48,7 @@ Updated: 2026-11-19T13:37:54+00:00 | scan_id=2090
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2090_20261119_133754.md
+- latest terminal_md: /root/sessions/terminal_2093_20261119_135744.md
 - subfolder: /root/sessions/
 
 ## Notes
