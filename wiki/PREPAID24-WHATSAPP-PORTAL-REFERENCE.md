@@ -106,6 +106,29 @@ The older §4 flow below remains **inferred** from SA market knowledge — this 
 
 ---
 
+## 4b. LIVE product menu (VERIFIED 2026-11-19 20:41Z)
+
+Tapping the "View Products" button opened a native WhatsApp **list message** titled "Products" with an image per row and 12 options (in this order):
+
+| # | Product | Ours (Kazang/VAS) |
+|---|---|---|
+| 1 | Prepaid Electricity | yes — Electricity |
+| 2 | Municipal Bill Payments | yes — bill payments / Pay@ |
+| 3 | Prepaid Airtime & Data | yes — Airtime/Direct/Data |
+| 4 | Google Play Gift Codes | partial (gaming/OTT vouchers, not this exact SKU) |
+| 5 | Netflix Vouchers | yes — OTT |
+| 6 | DSTV Account Payments | yes — DStv |
+| 7 | Uber & Uber Eats Vouchers | no |
+| 8 | OTT Vouchers | yes — OTT |
+| 9 | Blu Vouchers | yes (voucher family) |
+| 10 | Gaming Vouchers | yes — Gaming (18+) |
+| 11 | Retail Vouchers | partial |
+| 12 | Microsoft Products | no |
+
+Footer showed "Managed by Prepaid24 - Transact" + a "Learn more" link — the standard **verified-business / BSP** signature, confirming they run on the official WhatsApp Business Platform (not a companion link like ours).
+
+**Takeaways:** near-total product overlap on the core high-frequency items (electricity, airtime/data, DStv, OTT, gaming) — so product breadth is **not** our differentiator. Their edges are the polished native list/button UX, the BSP trust badge and the 15-min idle re-engagement; ours is the AI Sales Rep, the "my friend" voice and spaza-counter positioning.
+
 ## 4. Prepaid24 portal flow (inferred from SA market knowledge)
 
 Based on general knowledge of Prepaid24's WhatsApp portal and similar SA prepaid services:

@@ -15,6 +15,8 @@
 - **Key insight**: Numbered menu entry, guided selection, instant delivery
 - **Reference**: `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` (pattern analysis)
 
+**VERIFIED 2026-11-19 (live bot):** their "View Products" button opens a native WhatsApp list of 12 products — Prepaid Electricity, Municipal Bill Payments, Prepaid Airtime & Data, Google Play Gift Codes, Netflix Vouchers, DSTV Account Payments, Uber & Uber Eats Vouchers, OTT Vouchers, Blu Vouchers, Gaming Vouchers, Retail Vouchers, Microsoft Products — with a "Managed by Prepaid24 - Transact" verified-business footer (official BSP). Product overlap with our Kazang/VAS catalog is near-total on the core items; differentiation must come from AI service, voice and trust, not product count. See `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4a/§4b.
+
 ### WhatsApp-based electricity purchase platform (new entrant)
 - **What**: WhatsApp platform for prepaid electricity purchases
 - **Source**: ITWeb, htxt.africa articles (2026)

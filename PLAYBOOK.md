@@ -1695,3 +1695,11 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Bot welcome (12:58Z) is benefit-led with a single "View Products" **interactive button**; a 13:13Z 15-min inactivity nudge offers a `wa.me` human-support link and a "Yes" resume button | uiautomator UI dump of the chat (read-only, nothing sent to the bot) | VERIFIED 2026-11-19 |
 | Companion bridge store held only our outgoing "Hi" (10:56Z), not the bot replies — bridge mirror is incomplete for bot/system chats | `messages.db` query (1 row) vs phone UI | VERIFIED 2026-11-19 |
 | Recorded in `wiki/PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4a; the older §4 flow is explicitly labelled inferred | file | VERIFIED 2026-11-19 |
+
+### Prepaid24 live product menu captured (VERIFIED 2026-11-19 20:41Z)
+| what | evidence | status |
+|---|---|---|
+| "View Products" button on the real bot opens a native WhatsApp **list message** with 12 products: electricity, municipal bills, airtime/data, Google Play, Netflix, DSTV, Uber/Uber Eats, OTT, Blu, Gaming, Retail, Microsoft | uiautomator dump of the live chat on the phone (read-only browse, no purchase) | VERIFIED 2026-11-19 |
+| Footer "Managed by Prepaid24 - Transact" + Learn more = verified business / official BSP, unlike our companion link | same UI dump | VERIFIED 2026-11-19 |
+| Product overlap with our Kazang/VAS catalog is near-total on core items — breadth is not a differentiator; AI service + voice + trust are | comparison with VAS-APP-PRODUCT-MAP | VERIFIED 2026-11-19 |
+| Recorded in `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4b and `COMPETITOR-ANALYSIS.md` §1 | files | VERIFIED 2026-11-19 |
