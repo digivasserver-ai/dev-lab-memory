@@ -29,6 +29,18 @@ Purchase dialog ("How many vouchers would you like to purchase?") with denominat
 ### OTT vouchers (found via search "OTT")
 `PRODUCTS` result with denominations: **Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000** (and more below fold). Denominations are NOT prices.
 
+## Voucher brands (cross-reference from SAVEPOINT-v1-20261027)
+Betway Bucks, Hollywood Bets, OTT Voucher, Bet.co.za, LottoStar, BluVoucher, Marshalls World of Sport, TabGold, YesPlay, Steam, Uber, Easyload Voucher, 1Voucher
+
+## Bank cash-out (cross-reference)
+Nedbank Cashout, Std Bank Money
+
+## Travel (cross-reference)
+Bus Booking (location, destination, departure date, adults/children/infants)
+
+## Load funds (cross-reference)
+Ozow Instant EFT (phone for SMS link, amount), Add to Balance
+
 ## Airtime & Data listings (mapped 2026-11-19 — device-control UI, read-only)
 ### Airtime Voucher — 14 networks/providers (VERIFIED, snapshot s53/s60)
 MTN · MTN Voice Bundles · Telkom Mobile · Telkom Mobile Voice Bundles · Cell-C · Cell-C Voice Bundles · Vodacom · Vodacom Voice Bundles · Talk360 · Telkom World Call · C-Connect · Capitec Connect · KNECT (SHOPRITE) · RINGAS
@@ -71,7 +83,9 @@ Scrolled to the `LOAD FUNDS` section (header `txtCategoryHeader` = "LOAD FUNDS")
 - Shield Deposit
 - Woolworths Deposit
 
-**Gaming category** (`GAMING` header) — 10 products: **OTT**, Bet.co.za, LottoStar, BluVoucher, Marshalls, TabGold, Yesplay.bet, Steam, Uber, Easyload Gaming.
+**Gaming category** (`GAMING` header) — 13 products (cross-referenced with SAVEPOINT-v1-20261027 catalog + DIGIVAS-CONNECT-DESCRIPTIONS):
+Betway Bucks, Hollywood Bets, OTT Voucher, Bet.co.za, LottoStar, BluVoucher, Marshalls World of Sport, TabGold, YesPlay, Steam, Uber, Easyload Voucher, 1Voucher.
+Gaming products are 18+ regulated — see KAZANG-PRODUCT-CATALOG.md §3 for betting rules (16-digit PIN, non-refundable, escalation via Trusted Centre).
 This confirms OTT vouchers live under Gaming (not a top-level SELL tile), and resolves the earlier "OTT where?" question.
 
 ### Note on mapping method
