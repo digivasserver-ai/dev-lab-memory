@@ -13385,3 +13385,35 @@ Do not repeat:
 **Open threads:** Signal 36 root cause unverified (background killer, not proot); retry loop in subshell defeated by signal 36 (must run in parent shell); Kazang re-auth needed (response_code 8) before catalog/price checks; WhatsApp sales portal architecture needs live flow verification; Prepaid24 approach needs interactive message phase adaptation; mirror parity (GitHub vs GitLab) last verified at 2e908e6 but not re-checked this session.
 
 **Do not repeat:** Do not treat rc=164 from git diff --cached --quiet as "no changes"; do not clear index.lock without checking `ps -eo pid,comm`; do not run push_retry in a subshell; do not assume mirror parity without REST API 40-hex validation; do not proceed with Kazang catalog checks until re-auth completes (response_code 8).
+## 2026-11-19T11:30:00Z — relayed from Admin (ses_e0c74053affembtDhw1z6P3Ty8)
+
+**Context for a fresh context:**
+- The lab was running normally with the loop watchdog supervising 28 services.
+- Session ses_e0c74053affembtDhw1z6P3Ty8 began with the user sending "test".
+- The admin agent is responsible for continuous loops: product intel (15 min), social content (1 hr), doc ingestion (5 min), health/orchestration (5 min).
+- All supervised services were up at the time of the test.
+
+**What was asked for:**
+- User sent "test" to verify system responsiveness and admin availability.
+- Intent: confirm the admin agent is operational and the lab system is healthy.
+
+**What landed:**
+- Admin ran `loop_watchdog.sh --status` and confirmed **28/28 supervised services up**.
+- Noted recent recoveries: kazang MCP and social MCP had restarts but returned to healthy status.
+- Loop heartbeat was 7 seconds ago, well within the 120-second maximum.
+- All four core admin loops confirmed operational:
+  1. PRODUCT INTEL - Catalog monitoring (15-min cycle)
+  2. SOCIAL CONTENT - Content drafting queue (1-hr cycle)
+  3. DOC INGESTION - Wiki/artifact processing (5-min cycle)
+  4. HEALTH/ORCHESTRATION - System health checks (5-min cycle)
+- System fully operational; no defects found.
+
+**Open threads:**
+- Signal 36 (BIONIC_SIGNAL_PROFILER) root cause still UNVERIFIED — documented countermeasures (retries in parent shell, `trap '' 36`) are in place.
+- Background killer hitting short-lived processes at ~15% rate; intermittent effect on tool calls.
+- Not all intermediate steps from the session were individually re-verified.
+
+**Do not repeat:**
+- Do not treat `rc=164` from git operations as a clean bill of health; always retry in the parent shell.
+- Do not ignore signal 36 in short-lived processes — it is the default TERMINATE disposition for `traced_perf`.
+- Do not rely on `[ -s pidfile ]` for liveness — a stale pidfile is non-empty while its process is dead (DEFECT-16).
