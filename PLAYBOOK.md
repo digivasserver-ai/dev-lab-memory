@@ -1675,3 +1675,13 @@ Owner: "update docs and wiki along with other outdated". Live state was re-deriv
 ### Work-check loop closed end-to-end (VERIFIED 2026-11-19 15:17Z)
 - The first live `WORKCHECK:` reply arrived from the current admin session `ses_e0c74053affembtDhw1z6P3Ty8` (relay rowid 511) and the collector logged it to `/root/inhouse/admin_worklog.jsonl` (`collected=1 cursor=513`).
 - Content was on-task: mirror parity verified at `036f855`, no drift; marketing content strategy complete; next step needs owner social-platform authentication. No spend, no posting, no PII.
+
+### F-015 remediation: OAuth client secrets left shared storage (VERIFIED 2026-11-19 16:25Z)
+Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files in `/sdcard/Download` (created 15:50-15:52). The admin tab had already installed the chosen client to `/root/.secrets/gdrive_client.json` at 15:55, so the shared copies were redundant.
+| what | evidence | status |
+|---|---|---|
+| No secret values were in the memory repo — only field-name/helper references in `INBOX.md` and `wiki/ADMIN-TAB-SETUP.md` | `git grep client_secret_` on HEAD + working-tree ID-pattern grep | VERIFIED 2026-11-19 |
+| All four files copied to `/root/.secrets/oauth-downloads/` mode 600 and byte-identical to originals before any deletion (sha256 compare) | `sha256sum` per file, all OK | VERIFIED 2026-11-19 |
+| `gws_use_client.sh` auto-find now checks the private dir first; backup `.bak-20261119-f015`; `--check` still validates and prints no secret | `bash -n` + `gws_use_client.sh --check` | VERIFIED 2026-11-19 |
+| Shared-storage originals removed only after verified copies: 0 remaining on `/sdcard/Download`, 4 private | file counts | VERIFIED 2026-11-19 |
+| Live service count refreshed 29 → 30 across live docs after another tab added the `marketing loop`; count remains derived from `loop_watchdog.sh --status` | SVC_TABLE parse = 30 | VERIFIED 2026-11-19 |

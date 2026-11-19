@@ -31,7 +31,7 @@ role + honest state. Older 2026-11-17 items are kept compactly at the end.
 - **Device**: SM-S721B / `r12s`, **Android 17 / SDK 37** (VERIFIED `getprop`;
   MEMORY-CORE F-001 corrected — older undated "16" claims are historic). Use
   `/root/adb_main.sh`; wireless IP:port rotates, never hardcode. TV = `/root/adb_tv.sh`.
-- **Watchdog**: healthy (`loop_watchdog.sh --health` rc 0), **29 services by
+- **Watchdog**: healthy (`loop_watchdog.sh --health` rc 0), **30 services by
   derived SVC_TABLE count** @ 2026-11-19 (newest: "meta-business MCP"). Never
   quote the count from prose — read `--status`. `pgrep -f` patterns +
   heartbeat+live-pid check; a running daemon keeps its OLD table, so **restart it

@@ -10,7 +10,7 @@ Keeper's lab tab: `ses_e171d2f9bffec4oZWU66tQLp5J`
 |---|---|
 | WhatsApp bridge | connected=true, logged in as `27641725210`, chats=402 |
 | In-house relay | ok=true, count=81 |
-| Watchdog | 29/29 services up (`loop_watchdog.sh --status`, VERIFIED 2026-11-19) |
+| Watchdog | 30/30 services up @ 2026-11-19 (derive with `--status`) (`loop_watchdog.sh --status`, VERIFIED 2026-11-19) |
 | conn_health | supervised, checks bridge+relay every 30s |
 | in-house feed | targets `ses_e171d2f9bffec4oZWU66tQLp5J` (Keeper's lab tab) |
 | Kazang session | **EXPIRED again** (response_code 8, VERIFIED 13:59Z via `kazang menu`); admin reported 13:42Z after a 12:16Z re-auth. `kazang session` shows cached uuid/balance and is NOT proof of liveness — no catalog, no `kazang buy`/`loadfunds` until re-auth |

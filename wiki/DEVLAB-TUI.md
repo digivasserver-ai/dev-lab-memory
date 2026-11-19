@@ -15,14 +15,14 @@
 
 ---
 
-## TUI Layout (4 Tabs; service count DERIVED — 29 @ 2026-11-19, not prose)
+## TUI Layout (4 Tabs; service count DERIVED — 30 @ 2026-11-19, not prose)
 
 ```
 [LAUNCH]  devlab-init, adb-main, adb-tv, termux-wake-lock          → 5/5 up
 [BUILD]   webhook-runner, endpoint-sync                            → 6/6 up
 [PLAN]    mem-sync, healthcheck-loop                               → 5/5 up
 [SALES]   whatsapp-bridge, whatsapp-feed, token-watchdog           → 6/6 up
-[DEV]     All services (master view; count from `--status`)   → 29/29 @ 2026-11-19
+[DEV]     All services (master view; count from `--status`)   → 30/30 @ 2026-11-19
 ```
 
 **Heartbeat**: 15s, single `/proc` walk (zero spawns). Keys: `s` start, `x` stop, `r` restart, `l` logs, `d` toggle desired, `q` quit.

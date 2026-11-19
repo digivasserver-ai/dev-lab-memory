@@ -33,7 +33,7 @@ Registered in `/root/.config/opencode/opencode.jsonc` as `social` (local, stdio,
 
 ## Watchdog supervision
 
-Supervised by `loop_watchdog.sh` as "social MCP" (HTTP on 8792, 29 services total @ 2026-11-19 — verify with `loop_watchdog.sh --status`).
+Supervised by `loop_watchdog.sh` as "social MCP" (HTTP on 8792, 30 services total @ 2026-11-19 — verify with `loop_watchdog.sh --status`).
 
 ## Prerequisites
 

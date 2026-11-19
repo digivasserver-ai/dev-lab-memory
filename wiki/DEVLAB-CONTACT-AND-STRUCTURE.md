@@ -231,7 +231,7 @@
 
 ## 6. Service Architecture (Supervised)
 
-### `loop_watchdog.sh` — 29 services @ 2026-11-19 (Termux-supervised; always derive with `--status`)
+### `loop_watchdog.sh` — 30 services @ 2026-11-19 (Termux-supervised; always derive with `--status`)
 
 | # | Service | Command | Healthcheck |
 |---|---|---|---|
