@@ -1735,3 +1735,11 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 ### Customer-facing payment methods — owner-definitive (RECORDED/OWNER 2026-11-19 22:23Z)
 - Owner states our payment methods are: **Ozow link** (Instant EFT; live links were `pay.ozow.io/...`, owner wrote "owzo.link"), **Standard Bank Instant Money**, **Nedbank Cash Send** (app tile "Nedbank Cashout"), and **1Voucher** (also in Gaming list).
 - Recorded in `wiki/VAS-APP-PRODUCT-MAP.md` (authoritative list + naming variants) and `wiki/OZOW-INTEGRATION.md`. Hard gates unchanged: no invented prices, confirm payment only when balance rises, no PIN/card/CVV/OTP, no spend without owner go.
+
+### Payment methods added to WhatsApp rep UI (VERIFIED 2026-11-19 22:26Z)
+| what | evidence | status |
+|---|---|---|
+| Owner's four customer-facing payment methods (Ozow link, Standard Bank Instant Money, Nedbank Cash Send, 1Voucher) added to `whatsapp_feed.py` `REP_TAIL` checkout step and `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md`; backup `.bak-20261119-payui` | file diff | VERIFIED 2026-11-19 |
+| Rendered prompt via `format_prompt(m, rep_mode=True)` contains all four names; `ast.parse` OK | direct import | VERIFIED 2026-11-19 |
+| Live feed restarted by watchdog (9025 → 30955), supervised, watchdog health OK | pgrep + watchdog log | VERIFIED 2026-11-19 |
+| Hard gates unchanged: relay link only, never invent/open customer links, confirm only when balance rises, no PIN/card/CVV/OTP | prompt text | VERIFIED 2026-11-19 |

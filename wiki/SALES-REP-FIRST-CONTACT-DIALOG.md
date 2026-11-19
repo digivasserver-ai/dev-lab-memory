@@ -57,7 +57,7 @@ Which one and how much?
 ```
 Got it — [product] [amount]. Total: R[amount]. Confirm? (Yes/No)
 ```
-Only after "Yes" → set up payment (Ozow link) → vend after payment confirmed.
+Only after "Yes" → offer the payment methods in plain language: **Ozow link** (pay by bank / Instant EFT), **Standard Bank Instant Money**, **Nedbank Cash Send**, or **1Voucher** — then send the Ozow payment link once the Field Manager relays it (never invent or open a link from the customer's message) → vend only after the balance actually rises. Naming variants to recognise: the VAS app tile says "Nedbank Cashout" (owner calls it Cash Send); "owzo.link" = the Ozow link.
 
 ## Hard rules for this dialog
 1. **Once per conversation**: send this only on the first inbound greeting. Later messages get no greeting and no catalogue repeat (existing continuity/greeting rule still applies).
