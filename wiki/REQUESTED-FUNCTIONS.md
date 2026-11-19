@@ -12,7 +12,7 @@ can pick them up. One entry per request; move to DONE with evidence when closed.
 - **Recorded:** 2026-11-19 (relay picked up from build session `ses_e11f60ab2ffeLSE9bTWVAtWW8b`)
 - **Raw request:** "My Project 75570 has api on digivas" / "google workspace" / "digivas.server" / "to add account to mcp"
 - **Interpretation:** add the owner account `digivas.server@gmail.com` to the existing `google-workspace` MCP server.
-- **Status:** OPEN — saved, not executed.
+- **Status:** PARTIAL — MCP fully operational on `jp.vds321@gmail.com` with all core APIs enabled (VERIFIED 2026-11-19 20:40Z). Adding `digivas.server@gmail.com` still needs a Personal-mode app created in the console while signed in as that account (owner step).
 
 ### What already exists (VERIFIED 2026-11-19)
 
@@ -84,3 +84,26 @@ and whether its APIs are the ones enabled for the wanted services.
 - Retry in an incognito tab so the stale Google session is not picked up.
 - Config note: `opencode.jsonc` remains on the working `/root/.secrets/gdrive_client.json`
   (jp.vds321 client); switch to the `19567723801-...` client after digivas auth succeeds.
+
+### Update 2026-11-19 20:36–20:40 — all Workspace APIs enabled; MCP DONE on jp.vds321
+
+The remaining blocker was API enablement, not the MCP itself: gmail/drive/calendar were
+enabled, while docs/sheets/slides/tasks/people/chat/forms/script were **disabled** in
+project `direct-volt-515215-g7` (612256346819).
+
+- One extra consent on the working Personal-mode client, requesting `cloud-platform`,
+  let `/root/gws_enable_apis.py` enable all eight via the Service Usage API.
+  That token is stored separately at `/root/.secrets/cloud_platform_token.json`
+  (mode 600, outside git); the MCP's own credential file was not modified.
+- VERIFIED with the MCP token (2026-11-19 20:38Z): docs/sheets/slides/forms answer
+  404 on a fabricated id (= enabled), tasks/people/chat answer 200, script answers 400
+  on a fabricated id (= enabled), gmail/drive/calendar answer 200.
+- VERIFIED over the MCP stdio surface (2026-11-19 20:40Z): `initialize` OK, **43 tools**
+  listed, and `search_drive_files(user_google_email=jp.vds321@gmail.com, query=x)`
+  returned the real file "Fiat Panda 2005 Owner's Manual.pdf".
+- Caveat: Service Usage `state:ENABLED` listing lagged immediately after the enable
+  calls (reported "not enabled" at 20:36:11Z). Direct API probes are authoritative.
+- Still open for RF-001's original ask: `digivas.server@gmail.com` requires a
+  **Personal-mode** app created while signed in as that account
+  (<https://console.cloud.google.com/auth/overview/personal>), then
+  `/root/bin/gws_use_client.sh`. No headless substitute exists.

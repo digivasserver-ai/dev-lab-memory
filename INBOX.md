@@ -13873,3 +13873,35 @@ The 2026-11-19T18:58:39Z handoff claimed loop_watchdog.sh's in-house feed SVC_TA
 - Do not assume `creds.env` presence — it is absent; do not manufacture a price
 - Do not conflate the two mirrors: they are now at parity; if drift reappears, run `memory sync` rather than manual git push
 - Do not omit `trap '' 36` as first line of any new script — verified pattern from this session's shell commands
+## 2026-11-19T20:36:45Z — relayed from Admin (ses_e0c74053affembtDhw1z6P3Ty8)
+
+Context for a fresh context:
+- Admin session established with full lab MCP tool access (Kazang, Social, Device Control)
+- Lab in degraded state: watchdog health alerts (DOWN/UP cycles from signal 36 kills), stale git mirrors, mapper loop restart needed
+- Session began with "test" then "memory sync", quickly moved to brand/marketing work and in-house relay communication
+- Signal 36 (BIONIC_SIGNAL_PROFILER) causing ~15% short-lived process kills; trap '' 36 not yet applied in this session's scripts
+
+What was asked for:
+- Administer the admin session: understand capabilities, relay work via in-house channels, assist with brand/marketing content, monitor lab health
+- User requested brand concept development (madam and eve comic, spaza shop origin story, south African context)
+- Assist with product intelligence and social/brand maintenance loops
+
+What landed:
+- Admin session capabilities documented (5 continuous loops: product intelligence, social/brand maintenance, document pipeline, health/orchestration, marketing & brand awareness)
+- In-house relay messages dispatched to ops (ses_e11e0f579ffeKjJlX7xuydJyEY) and sales (ses_e11e06607ffeUkwIvLAobawTSZ) channels
+- Brand concept: "madam and eve" spaza shop origin, Thandi character, friend as cashier irony, R20 electricity purchase, my friend's portal (Digivas Connect)
+- Signal 36 awareness recorded; health check patterns noted (pgrep -f pattern detection, tmp+mv atomic writes)
+- No scripts modified, no commits made, no tags added in this session
+
+Open threads:
+- Signal 36 root cause still UNVERIFIED — background killer at ~15% on short-lived processes, sender unverified
+- Watchdog health cycle continuity: DOWN/UP patterns need sustained monitoring
+- Brand concept needs further development (product name, pricing, OTT/voucher integration)
+- Relay workflow between admin → field manager → sales rep not fully automated
+- madam and eve comic adaptation into Digivas Connect marketing assets not completed
+
+Do not repeat:
+- Do not ignore signal 36 exit 164 as generic freeze — it is BIONIC_SIGNAL_PROFILER, retry in parent shell
+- Do not treat rc=164 from git diff --cached --quiet as "no changes"
+- Do not relay credential-shaped strings, tokens, or keys via in-house relay
+- Do not skip trap '' 36 on new scripts; exposure = process count, not length

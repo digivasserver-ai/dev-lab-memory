@@ -1,7 +1,7 @@
 # Admin tab — automation on socials + Google Workspace link
 
 **Built**: 2026-11-19 | **Owner ask**: "setup admin tab with automation level on socials and linked to google workspace"
-**Status**: social automation **VERIFIED ON**; Google Workspace **OAuth DONE** (account `jp.vds321@gmail.com`, Drive verified live 2026-11-19); remaining Google APIs (Gmail, Calendar, Docs, Sheets, …) must be enabled in project `direct-volt-515215-g7` before their tools work.
+**Status**: social automation **VERIFIED ON**; Google Workspace **DONE** (account `jp.vds321@gmail.com`, Drive verified live 2026-11-19); all core APIs enabled in project `direct-volt-515215-g7` on 2026-11-19 20:36Z — Gmail, Drive, Calendar, Docs, Sheets, Slides, Tasks, People, Chat, Forms, Apps Script — and the MCP verified with 43 tools. Adding the `digivas.server@gmail.com` account remains an optional console step (Personal-mode app).
 
 ---
 
@@ -211,11 +211,11 @@ python3 -c "import json,re,pathlib;s=pathlib.Path('/root/.config/opencode/openco
 
 ## 6. Open items
 
-1. **Google OAuth** — **root cause identified (VERIFIED 2026-11-19): `Error 403: org_internal`**.
-   The client's project has an **Internal** consent screen, which no `@gmail.com` account can
-   satisfy. Password entry was never the blocker. Fix = Personal-mode client (see the root-cause
-   section above); install with `/root/bin/gws_use_client.sh`. Human step: create the client in the
-   console.
+1. **Google Workspace MCP** — **DONE 2026-11-19 20:36Z**: all core APIs enabled on
+   `direct-volt-515215-g7` and the MCP verified (43 tools, live Drive call). See
+   REQUESTED-FUNCTIONS.md RF-001 for the evidence. The `org_internal` root cause now applies
+   only to the optional `digivas.server@gmail.com` account: it needs a **Personal-mode** app
+   created in the console while signed in as that account, then `/root/bin/gws_use_client.sh`.
 2. **Kazang** — `creds.env` absent; session expired; no vend until both are resolved.
 3. **Meta Business MCP** — act mode still OFF (ads/pages actions gated). Enable with
    `touch /root/.local/share/meta-business-mcp/act-enabled` when the admin should run Meta surfaces.
