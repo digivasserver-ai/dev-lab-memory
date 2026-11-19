@@ -29,6 +29,21 @@ Purchase dialog ("How many vouchers would you like to purchase?") with denominat
 ### OTT vouchers (found via search "OTT")
 `PRODUCTS` result with denominations: **Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000** (and more below fold). Denominations are NOT prices.
 
+## Airtime & Data listings (mapped 2026-11-19 — device-control UI, read-only)
+### Airtime Voucher — 14 networks/providers (VERIFIED, snapshot s53/s60)
+MTN · MTN Voice Bundles · Telkom Mobile · Telkom Mobile Voice Bundles · Cell-C · Cell-C Voice Bundles · Vodacom · Vodacom Voice Bundles · Talk360 · Telkom World Call · C-Connect · Capitec Connect · KNECT (SHOPRITE) · RINGAS
+
+**MTN** denominations (snapshot s55, header `MTN`): **R2, R5, R10, R15, R20, R30, R50, R60** (truncated below fold — more likely). This is the customer's earlier MTN airtime ask, now answered at item level.
+**Telkom Mobile** denominations (s42): R5, R10, R20, R30, R50, R100, R250.
+**Telkom Mobile Voice Bundles** (s44): Voice 10min 7d–R5.50, 20min 7d–R9.50, 25min 30d–R16, 50min 30d–R32, 100min 30d–R63, 200min 30d–R105.
+**Cell-C Voice Bundles** (s48): Voice 10min 1d–R5, 20min 1d–R9, 15min 7d–R10, 35min 7d–R19, 50min 7d–R25, 100min 7d–R39, 90min 30d–R50, 240min 30d–R99.
+Earlier observed in the app (2026-11-18): On-Net Voice 1d 55min–R5, 5min All-Net Daily–R3.50, 30min All-Net Daily–R10, 60min All-Net Daily–R12, 70min All-Net Weekly–R30, 120min All-Net Daily–R20.
+
+**NOTE**: these are app catalog **denominations/prices as displayed**, but the CLI (`/root/bin/kazang`) is still `response_code 8` — the rep/bot cannot vend or re-quote them until CLI re-auth. The customer-facing rule remains generic names only (Rule 13).
+
+### Data (INCONCLUSIVE this pass)
+The Data category was not captured: rapid `node_ref` taps were unstable (8s TTL; taps landed on wrong tiles — e.g. MTN tap opened Cell-C Voice Bundles), and focus flipped to Termux twice. Coordinate taps worked for MTN R2–R60, but Data was not reached before the pass ended. **Not "empty" — unverified.** Re-map Data in a follow-up pass with coordinate taps from the home SELL grid.
+
 ## PAY / LOAD FUNDS section (mapped 2026-11-18 second pass)
 Scrolled to the `LOAD FUNDS` section (header `txtCategoryHeader` = "LOAD FUNDS") — **14 deposit methods**:
 - Ozow Instant EFT (the 2-step `requestPaymentURL` flow, product 20066 in the CLI)
