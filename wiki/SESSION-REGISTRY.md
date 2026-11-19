@@ -21,7 +21,7 @@
 | `field_manager_session` | `ses_e11e0f579ffeKjJlX7xuydJyEY` | field manager - relay/flow supervision, ops answers |
 | `owner_tui_session` | `ses_e157920e5ffez18XptiQmXZE6Q` | owner's TUI - final authority, spend approval |
 | `kazang_status` | `expired (response_code 8) - re-auth owner-gated via /root/kazang_reauth.sh` | live supply status the rep must respect |
-| `admin_session` | `ses_e11dd62a2ffe9Bsag46RBPQc2g` |  |
+| `admin_session` | `ses_e0c74053affembtDhw1z6P3Ty8` | current admin tab (owner-designated 2026-11-19) |
 
 ## Registered sessions
 
