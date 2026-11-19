@@ -13848,3 +13848,28 @@ The 2026-11-19T18:58:39Z handoff claimed loop_watchdog.sh's in-house feed SVC_TA
 - Do not treat rc=164 from git operations as generic failure without checking signal 36
 - Do not overwrite INBOX.md or memory repo files; this is a handoff-only entry
 - Do not skip signal 36 `trap '' 36` protection on new scripts
+## 2026-11-19T19:55:08Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:** The lab was in a mixed state — WhatsApp feed running but pointing to wrong session, Kazang session expired (response_code 8, creds.env absent), in-house relay operational but not yet routed to Sales Rep. Main server config included sales-rep agent; mirrors were divergent (2 commits apart). Last scan was 2133 @ 2026-11-19T19:49:50+00:00, disk at 83%.
+
+**What was asked for:** Retarget the WhatsApp relay linked to ses_e11e06607ffeUkwIvLAobawTSZ so all incoming messages from WhatsApp route there, and note message relay in-house contact details for the sales rep. The session needed orientation on selling Kazang services and relay communication importance in a team.
+
+**What landed:**
+- WhatsApp relay retargeted: `loop_watchdog.sh` SVC_TABLE whatsapp feed entry changed from previous target to `ses_e11e06607ffeUkwIvLAobawTSZ --mode rep`; verified via `pgrep -af` and feed log `14:35:20Z injected rowid=97 -> ses_e11e06607ffeUkwIvLAobawTSZ source=sales`
+- In-house relay confirmed operational: both directions live (field manager ↔ sales-rep), PING from `ses_e11e0f579ffeKjJlX7xuydJyEY` field manager returned `PONG — ses_e11e0f579ffeKjJlX7xuydJyEY field manager up; relay live both directions`
+- BUILD-ORIENTATION-KAZANG.md delivered and announced to Build Mode via relay (`rowid 111`)
+- Kazang session status documented: `response_code 8` (session expired), no `creds.env` — cannot confirm exact R4 OTT price; don't invent pricing. Owner must provide credentials via `/root/kazang_reauth.sh`
+- Several docs committed: `wiki/BUILD-ORIENTATION-KAZANG.md`, `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md` (guided numbered product selection + confirm-before-commit), `wiki/PREPAID24-WHATSAPP-PORTAL-REFERENCE.md`, `wiki/WHATSAPP-SALES-PORTAL-ARCHITECTURE.md`, `wiki/COMPETITOR-ANALYSIS.md`, `wiki/OZOW-INTEGRATION.md`, `wiki/SALES-REP-SERVICE-FLOW.md`
+- Mirrors at parity: both GitHub and GitLab show 0/0 unpushed commits after sync
+- Admin session registered: `ses_e0c74053affembtDhw1z6P3Ty8` as role `admin` in in-house relay
+
+**Open threads:**
+- Kazang re-auth: owner must run `/root/kazang_reauth.sh` to restore catalog access; until then, cannot confirm exact OTT pricing (R4 fixed tiers + Any Amount buyAnyAmountVoucher exist in live menu, but exact price unverified)
+- Mirror parity: last sync left GitHub 0 behind, GitLab 0 behind — confirmed clean; monitor after next auto-sync
+- Signal-36 exposure: `trap '' 36` is installed as first line pattern; no new processes killed observed in this session
+
+**Do not repeat:**
+- Do not re-try catalog/price verification without re-auth — `response_code 8` is definitive until owner re-auth completes
+- Do not assume `creds.env` presence — it is absent; do not manufacture a price
+- Do not conflate the two mirrors: they are now at parity; if drift reappears, run `memory sync` rather than manual git push
+- Do not omit `trap '' 36` as first line of any new script — verified pattern from this session's shell commands
