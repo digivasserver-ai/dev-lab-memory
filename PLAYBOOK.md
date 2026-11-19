@@ -1754,3 +1754,11 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Caveat recorded: no verified Kazang/1Voucher crypto-vending function exists yet — rep must say "let me confirm", never invent a rate; no spend | doc note | VERIFIED 2026-11-19 |
 | Live feed restarted by watchdog (30955 → 19699), supervised | pgrep + health | VERIFIED 2026-11-19 |
 | Branded portrait catalog image generation FAILED — insufficient OpenCode model credits (pay-as-you-go), not a technical fault; top-up link was returned. No image file created. | image tool error | VERIFIED 2026-11-19 |
+
+### Branded portrait catalog image produced locally (VERIFIED 2026-11-19 22:40Z)
+| what | evidence | status |
+|---|---|---|
+| AI image generation failed on insufficient OpenCode credits | tool error | VERIFIED 2026-11-19 |
+| Local fallback: PIL drawing with Android system fonts (`DroidSansMono.ttf`, `DroidSans-Bold.ttf` pulled from `/system/fonts`) rendered a 1080x1920 PNG at `/root/artifacts/captures/digivas_connect_catalog_portrait.png` (115,685 bytes) | file + visual read | VERIFIED 2026-11-19 |
+| Content matches BRAND.md (Dracula #1E1E2E bg, #FF79C6 signal, > caret glyph) and the current catalog incl. Buy Crypto (SOL/USDT/USDC) and "Crypto via 1Voucher: min R150, max R5000" | image read | VERIFIED 2026-11-19 |
+| Chromium SVG/HTML screenshot attempts produced invisible text (no fonts in proot) — abandoned; PIL is the working path | failed renders | VERIFIED 2026-11-19 |
