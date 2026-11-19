@@ -13021,3 +13021,71 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 - Do not expose internal relay docs, session ids, error codes, or 'response_code 8' to the customer. Customer-facing text only: product answer or 'let me confirm'.
 - Do not treat each WhatsApp message as a new conversation — continuity rule: ONE ongoing conversation, greeting used once only.
 - Do not run `kazang buy`/`loadfunds` without explicit owner go (spend fully automated per owner directive 2026-11-18, but auth prerequisite unmet).
+## 2026-11-19T06:54:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+The lab was in a state of ongoing in-house relay activity between admin, build, and ops sessions. A Kazang session had expired (response_code 8), requiring re-authentication. The dev-Ultimate session (ses_e11e0f579ffeKjJlX7xuydJyEY) was actively participating in relay operations, with particular focus on sales rep orientation, Kazang VAS product catalog mapping, and completing pending sales tasks. Multiple other sessions (sales-rep, build, admin, health) were generating in-house relay data through the in-house relay channel on 127.0.0.1:8390.
+
+**What was asked for:**
+The intent of this session was to relay operational state between lab sessions, complete sales preparation work, and map Kazang VAS app functions. Specific tasks included: verifying Kazang session status (response_code 8 = expired), working on sales rep capability orientation (rated 4/10 → 8/10), preparing dev-Ult and relay orientation, and looking at VAS app product listings and airtime data. The user also needed to "run the command and get him up to date with comleting sales."
+
+**What landed:**
+- `/root/.profile` updated with guarded login-shell sourcing at end (VERIFIED): added `# Load interactive` section to ensure proper shell initialization
+- In-house relay messages propagated from ops session (ses_e11e0f579ffeKjJlX7xuydJyEY) to admin/health channels with status updates
+- Sales rep capability assessment documented (≈4/10 current, ≈8/10 after improvements)
+- TMUX usage confirmation and test execution
+- "wrap to lab" directive processed
+- VAS app product exploration initiated ("use new skill to look at the VAS app")
+- Memory sync/async state examined
+- Various health channel status messages relayed
+
+**Open threads:**
+- Kazang session re-authentication remains pending (response_code 8) — full re-auth via `/root/kazang_reauth.sh` required before catalog prices can be checked
+- Sales rep capability at ≈8/10 but still needs final validation
+- VAS app product catalog mapping not fully completed
+- Several health channel status streams still active but may need consolidation
+- TMUX session state needs final confirmation ("confirm tmux usage" was noted but not fully resolved)
+
+**Do not repeat:**
+- Do not re-process the Kazang session expiry (response_code 8) without running the full re-auth runbook
+- Do not re-attempt VAS app product lookup without first completing Kazang re-auth
+- Do not re-relay health channel status dumps unless there is a new data point
+- Do not re-run the tmux confirm/test cycle unless session state changes
+## 2026-11-19T06:52:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- opencode session ses_e11f60ab2ffeLSE9bTWVAtWW8b was in "Build" mode, focused on Termux boot setup and Kazang VAS product catalog mapping
+- The lab had just completed a memory sync (both mirrors at parity, last commit a99922e)
+- Signal-36 background killer was active (~15% kill rate on short-lived processes)
+- The session began by adding Termux boot keeper, then shifted to extracting and relaying the live VAS product catalog
+
+**What was asked for:**
+- Set up Termux boot persistence (keeper mode + boot entry)
+- Map the full product catalog from the authenticated Kazang Phoenix VAS app (net.kazang.phoenix)
+- Relay the live product data to the Sales Rep and Field Manager sessions
+- Update documentation with the complete product map across all Kazang-related wiki files
+
+**What landed:**
+- Termux boot Keeper script installed and verified (60s keeper interval, guard absent, control correct)
+- Full gaming product list from VAS app mapped and committed:
+  - Betway Bucks, Hollywood Bets, OTT Voucher, Betting products (4 total)
+  - Written to KAZANG-PHOENIX-RE.md with live endpoint data from device-control MCP
+  - Updated BUILD-ORIENTATION-KAZANG.md with complete product family map (8 families, 248 products/19 categories)
+  - Added live findings section to KAZANG-PRODUCT-CATALOG.md with OTT denominations and gaming products
+- Relay messages sent via in-house relay:
+  - Field Manager ses_e11f60ab2ffeLSE9bTWVAtWW8b → live catalog data from Lesaka VAS
+  - Sales Rep ses_e11e06607ffeUkwIvLAobawTSZ → OTT voucher info acknowledged
+- Mirror parity verified: both GitHub and GitLab at a99922e, 0/0 unpushed commits
+- audit.jsonl updated with final outcome (result recorded after push, not before)
+
+**Open threads:**
+- Signal-36 root cause still unverified (background killer at ~15% on short-lived processes; sender UNVERIFIED)
+- Full product catalog for non-gaming categories (airtime, data, vouchers, electricity etc.) not yet fully mapped — only gaming category was extracted from the live UI
+- The VAS app session was expired (response_code 8); re-auth required for future catalog pulls
+- Full Termux boot applier script not yet written to /sdcard/DevLab-Apps/ (only keeper mode configured)
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no changes" — it is signal 36 (exit 164 = Real-time signal 2)
+- Do not remove stale index.lock without checking `ps -eo pid,comm` for git processes first
+- Do not trust a git push exit code without a retry loop in the parent shell (subshell defeat by signal 36)
+- Do not update wiki docs without first verifying the live product map from the authenticated VAS app (previously produced stale/partial data)
