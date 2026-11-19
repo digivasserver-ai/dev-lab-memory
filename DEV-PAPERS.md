@@ -21,6 +21,7 @@ Read in this order:
 6. GITHUB.md / GITLAB.md — gh + glab CLIs, two private versioned mirrors
 7. CREDENTIALS.md — disposable-key swap runbook (chmod is not enforced here)
 8. SUSE.md (@suse-linux) — local SUSE/openSUSE MCP server: zypper, OBS, wiki, system info
+8a-zypper. wiki/ZYPPER-REPO-REFRESH-FIX.md — **why every `zypper ref` failed (FIXED 2026-11-19)**: the error `Cannot read input. Bad stream or EOF.` was an unanswered GPG key-trust prompt, not a broken repo; the `media.1/media` 404 red herring, the `rpm --import` fix with fingerprint check, and the second defect it hid (a `terminfo-ghostty` vendor mismatch from the disabled zig OBS repo). PLAYBOOK DEFECT-51.
 8a. wiki/HF-INFERENCE.md (@hf-mcp-server) — HuggingFace in this lab: `hf-mcp-server` MCP **VERIFIED WORKING 2026-10-10** (4 tools, session-id reuse required), Inference Providers **BLOCKED (402 no credits)** so the function-calling guide is RECORDED not runnable, and why the same entry read `anonymous` in an already-running opencode session. Probe: `/root/hf_probe.sh`
 9. LEAKS.md — leak hunt + history scrub: "leak scan", "scrub history"
 9a. wiki/CONTRIBUTED-WORK.md — ledger of work contributed to third-party projects and recognition given (owner-reported external actions tagged RECORDED, build artifacts VERIFIED with SHA-256). First entry: aShellYou build + owner-reported 5-star rating
