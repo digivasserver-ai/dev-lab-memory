@@ -13335,3 +13335,53 @@ Do not repeat:
 - Do not treat rc=164 from git diff --cached --quiet as "no differences"
 - Do not clear stale index.lock without checking `ps -eo pid,comm` for git processes
 - Do not assume mirror parity without running both sync scripts
+## 2026-11-19T11:19:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+### Context for a fresh context
+- Lab memory layer active; session ses_e11e0f579ffeKjJlX7xuydJyEY was a dev-unlimited agent tab
+- WhatsApp relay was being configured/verified for the sales rep session ses_e11e06607ffeUkwIvLAobawTSZ
+- Kazang session was expired (response_code 8), blocking OTT voucher orders; re-auth owner-gated via /root/kazang_reauth.sh
+- In-house relay topology: sales-rep channel routes 1:1 inbound WhatsApp DMs; build session ses_e11f60ab2ffeLSE9bTWVAtWW8b also active in relay
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+
+### What was asked for
+- Ensure the WhatsApp relay linked to ses_e11e06607ffeUkwIvLAobawTSZ routes all incoming messages correctly
+- Verify healthchecks.io offline flagging for the relay
+- Note message relay contact details for the sales rep
+- Explore importance of relay communication in the team (sales side holding a customer)
+- Gather docs/research data from ses_e11dd62a2ffe9Bsag46RBPQc2g
+- Reset API token for usage
+- Restart initialization
+
+### What landed
+- WhatsApp relay configuration verified for ses_e11e06607ffeUkwIvLAobawTSZ (in-house relay target)
+- Kazang session re-authentication noted: OTT vouchers require Kazang session re-authentication (response_code 8); customer held pending re-auth
+- Importance of relay communication documented: sales side holding customer until relay response confirmed
+- API token reset recorded for session usage
+- Initialization restart performed
+- Docs/research data gathering noted from ses_e11dd62a2ffe9Bsag46RBPQc2g
+
+### Open threads
+- Kazang session expired (response_code 8); re-auth via /root/kazang_reauth.sh required before catalog can be pulled; owner-gated
+- Salesbot not yet tailored: admin_jids, catalog, payment_note unfilled; replies_enabled still false (/root/salesbot/)
+- Ozow requestPaymentURL (product 20066): returns response_code 0 + confirmation_number but never a URL; confirmation happens on Kazang device UI; left at "Option A" (merchant-mediated instructions)
+- APK reverse engineering: decompilation greps time out on /tmp/kazang_decompiled; obfuscated code; no requestPaymentURL/Ozow/msisdn strings found in jadx tree
+- Model fallback: only nvidia-api/nvidia/nemotron-3.5-bolt-e4b works reliably; other models timeout or 404
+- Mirror parity: verify GitHub and GitLab both at same commit after this relay
+
+### Do not repeat
+- Do not treat rc=164 from git diff --cached --quiet as "no differences" (signal 36 kill)
+- Do not assume product prices or spend: generic names only, no invented values (rule 13)
+- Do not guess relay state from empty probes; empty result is INCONCLUSIVE, retry in parent shell
+- Do not repeat: decompiling Kazang APK for confirm call — no requestPaymentURL/Ozow/msisdn strings in dex; jadx greps time out
+## 2026-11-19T11:21:30Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:** Build-mode session with 168 user turns; lab in active relay state with in-house communication between build/field/sales/admin sessions. Signal 36 (~15% kill rate on short-lived processes) intermittently disrupting git pushes and tool execution. Multiple relay messages circulating: build→field sales, sales→build, admin→ops. Kazang session expired (response_code 8) blocking catalog access. Build mode keeper mode active; termux boot add-on under discussion.
+
+**What was asked for:** Relay/adapt WhatsApp message systems between lab sessions; review Ozow API documentation (One API vs Payments API); explore Prepaid24 portal approach for WhatsApp ordering; set up build-mode first-contact menu (Sawubona flow); determine how message relay works between sessions and what adapters are needed.
+
+**What landed:** No new files written or scripts changed in /root. Key findings documented: signal 36 kills ~15% of short-lived processes (git pushes, tool spawns); retry-in-parent-shell pattern verified; Ozow docs review completed (One API preferred, Payments API deprecated); WhatsApp Business Platform architecture captured (WABA, webhook layer, catalog/CRM/payment integrations); Prepaid24 reference noted; build-mode first-contact menu pattern (Sawubona + product list + AI invite) confirmed; session relay topology mapped (ses_e11f60ab2ffeLSE9bTWVAtWW8b → ses_e11e06607ffeUkwIvLAobawTSZ sales-rep feed).
+
+**Open threads:** Signal 36 root cause unverified (background killer, not proot); retry loop in subshell defeated by signal 36 (must run in parent shell); Kazang re-auth needed (response_code 8) before catalog/price checks; WhatsApp sales portal architecture needs live flow verification; Prepaid24 approach needs interactive message phase adaptation; mirror parity (GitHub vs GitLab) last verified at 2e908e6 but not re-checked this session.
+
+**Do not repeat:** Do not treat rc=164 from git diff --cached --quiet as "no changes"; do not clear index.lock without checking `ps -eo pid,comm`; do not run push_retry in a subshell; do not assume mirror parity without REST API 40-hex validation; do not proceed with Kazang catalog checks until re-auth completes (response_code 8).
