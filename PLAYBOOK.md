@@ -1599,3 +1599,11 @@ Owner: "learn that and actually understand it" + "and development".
 | Live local test: GET valid 200 CHAL123, bad token 403, unsigned POST 401, signed POST 200 with one queue row + dedup on repeat (wamids=0) | curl + queue/state inspection | VERIFIED 2026-11-19 |
 | No endpoints/fields/limits invented; Graph API send/templates/onboarding NOT implemented (needs credentials + official-doc verification) | doc limits section | RECORDED 2026-11-19 |
 | Dev artifact only — not supervised, no persistent service; test state removed | file listing | VERIFIED 2026-11-19 |
+
+### tmux devlab session + sshd restored (VERIFIED 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| tmux 3.8 installed but server/session absent; recreated persistent `devlab` session | `TMUX_TMPDIR=/run/tmux tmux ls` before/after | VERIFIED 2026-11-19 |
+| First `/proc/net/tcp` probe was Permission denied — a killed/denied probe is INCONCLUSIVE, not "no listener"; direct connect corrected it | socket `create_connection` → ConnectionRefusedError on 127.0.0.1 and 100.76.192.70:2222 | VERIFIED 2026-11-19 |
+| sshd started; banner SSH-2.0-OpenSSH_10.6; SSH key auth + `tmux ls` over SSH works | ssh `-i id_ed25519_labsh -p 2222` → SSH_OK + devlab session | VERIFIED 2026-11-19 |
+| sshd + tmux NOT supervised by watchdog → idempotent boot guard added to `/root/boot_tasks.sh`, backup `.bak-20261119-tmuxsshd`, `bash -n` OK | file + syntax check | VERIFIED 2026-11-19 |
