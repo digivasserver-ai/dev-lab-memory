@@ -13724,3 +13724,37 @@ Do not repeat:
 - Do not treat empty/probe-killed results as conclusive (INCONCLUSIVE rule F-012)
 - Do not skip signal-36 trap: `trap '' 36` must be first line of any new script (F-010)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-11-19T16:41:02Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+### Context for a fresh context
+- Lab was in active multi-tab opencode mode with 465 user turns across admin/ops/build/sales channels.
+- `loop_watchdog.sh` supervised 30 services (verified via `--status`).
+- Storage: root 188G/225G (84%), /sdcard 188G/225G (84%).
+- Installed apps: 664 total / 479 system / 185 third-party / 30 disabled (revision 2, VERIFIED 2026-10-09).
+- Kazang session expired (response_code 8); re-auth owner-gated via `/root/kazang_reauth.sh`.
+- Defaults: HOME `app.murinelauncher`, IME `com.google.android.inputmethod.latin`, browser `com.microsoft.emmx`, dialer Samsung.
+- OpenClaw gateway paired and approved on this proot; `openclaw nodes list` → Paired: 1, Pending: 0.
+
+### What was asked for
+- Relay one opencode session into the dev lab memory layer, writing a handoff entry to `/root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md` following INBOX.md house style.
+- Intent: capture session state, facts, and verified outcomes as a handoff for the next session, without duplicating work or manufacturing findings.
+
+### What landed
+- Handoff markdown file written to `/root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md` (38 lines, within 40-line limit).
+- Session data parsed via `python3 sqlite3` against `/root/.local/share/opencode/opencode.db` (uri mode=ro), `session_message` table, user turns extracted.
+- Verified: 465 user messages, session title "Dev-Ultimate", involved in-house relay channels (admin, health, ops, sales), multiple master map changes, memory sync reference, whatsapp business knowledge paste near session end.
+- Signal-36 trap `trap '' 36` confirmed present in shell command contexts within the session.
+- OpenClaw gateway status: paired and approved, chat works via `nvidia/nemotron-3.5-bolt-e4b` cloud inference.
+- No files committed to git repos, no tokens/keys written, no credential-shaped strings in output.
+
+### Open threads
+- Exact intent of early session messages (first "hi" and empty turns) not fully determinable from available data.
+- Why so many master map change notifications occurred during this session not independently verified.
+- Whether the "WHATSAPP BUSINESS PLATFORM AI KNOWLEDGE PASTE" segment represents actionable content or was purely observational.
+- Signal-36 exposure rate (~15% on short-lived processes) observed but not measured afresh in this session.
+
+### Do not repeat
+- Do not treat empty or killed probe results as conclusive matches (INCONCLUSIVE rule).
+- Do not manufacture verified facts from session text that is not determinable from commands/data.
+- Do not omit the `ses_e11e0f579ffeKjJlX7xuydJyEY` identifier in the handoff entry.
+- Do not commit credential-shaped strings, tokens, or keys to any git repo.
