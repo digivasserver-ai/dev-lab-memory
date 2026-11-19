@@ -12996,3 +12996,28 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 - **Open threads:** Kazang session re-authentication (response_code 8) — must be done via /root/kazang_reauth.sh before catalog access; mirror parity between GitHub and GitLab needs explicit check; WhatsApp relay health (healthcheker.io offline flag); sales rep fully up to date with catalog and order flow
 
 - **Do not repeat:** do not treat rc=164 from git operations as clean — it is signal 36 kills; do not treat empty ls-remote/api responses as agreement; do not skip retry loops in parent shell; do not assume mirror parity without explicit verification; do not proceed with Kazang orders until re-auth completes (response_code 8 blocker)
+## 2026-11-19T06:48:46Z — relayed from Sales-Rep (ses_e11e06607ffeUkwIvLAobawTSZ)
+
+### Context for a fresh context
+- Lab: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37. Storage root 187G/225G (83%). 17 services supervised by `loop_watchdog.sh` per SVC_TABLE (2026-11-10, added apkvision mail watch). Kazang CLI expired (response_code 8, stale UUID 91f24cf9). OTT voucher catalog read from live VAS app on 2026-11-18.
+- Session is the Sales Rep tab (`sales-rep` role), main server :49374. All 1:1 WhatsApp DMs route here via `whatsapp_feed.py --mode rep`; groups skipped by `direct-only`.
+
+### What was asked for
+- WhatsApp inbound from customer 27692979929@s.whatsapp.net: initial "Hi", then "What is this?", then "Can you confirm?", then "4 rand", then "Any amount". Customer seeking OTT voucher options. Per owner directive 2026-11-18: sales-rep mode, REPLYING IS THE JOB. Continuity: treat as ONE ongoing conversation, not new flow per message. Greeting rule: `Sawubona` already used at rowid 2915 — no second greeting.
+
+### What landed
+- OTT voucher denominations verified from live VAS app catalog (2026-11-18): Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000. Source: `wiki/VAS-APP-PRODUCT-MAP.md` + `wiki/KAZANG-PHOENIX-RE.md`.
+- Kazang session status: CLI expired (response_code 8, stale UUID). Re-auth required via `/root/kazang_reauth.sh` (owner-gated). Wallet balance R0.01. Cannot quote exact sell prices without re-auth.
+- Internal relay correction (DEFECT rowid 2934): in-house relay content is NEVER customer-facing. `Sawubona` used only once (already at rowid 2915). Customer-facing text limited to product-family answer or 'let me confirm' — no doc names, session ids, error codes, 're-auth', 'orientation', 'no spend'.
+- Sales followup logged: `/root/bin/sales_followup record '27692979929@s.whatsapp.net' ott_voucher_price pending` — promise tracked so customer not left stagnant.
+
+### Open threads
+- Kazang CLI re-auth not yet complete (owner-gated). Exact OTT pricing cannot be confirmed until `/root/kazang_reauth.sh` restores live catalog access. ETA unavailable — depends on owner supplying credentials.
+- Customer promise: 'OTT vouchers available in flexible amounts; exact pricing being confirmed' — must follow up once re-auth completes.
+- Build relay note: OTT denominations logged to `/root/artifacts/kazang/ott_voucher_denominations_20261118.txt`.
+
+### Do not repeat
+- Do not quote exact OTT prices (R4 or any fixed denomination) without re-auth — unverified, wallet R0.01. Say 'let me confirm' once and stop.
+- Do not expose internal relay docs, session ids, error codes, or 'response_code 8' to the customer. Customer-facing text only: product answer or 'let me confirm'.
+- Do not treat each WhatsApp message as a new conversation — continuity rule: ONE ongoing conversation, greeting used once only.
+- Do not run `kazang buy`/`loadfunds` without explicit owner go (spend fully automated per owner directive 2026-11-18, but auth prerequisite unmet).
