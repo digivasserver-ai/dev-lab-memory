@@ -107,3 +107,12 @@ project `direct-volt-515215-g7` (612256346819).
   **Personal-mode** app created while signed in as that account
   (<https://console.cloud.google.com/auth/overview/personal>), then
   `/root/bin/gws_use_client.sh`. No headless substitute exists.
+
+### Update 2026-11-19 — interim gateway for future use (VERIFIED)
+
+- **Decision (owner):** use `jp.vds321@gmail.com` (currently authorized on MCP, `direct-volt-515215-g7`) for now and use a shared Drive folder as the handoff/gateway for Digivas content, instead of adding `digivas.server@gmail.com` credentials to the MCP at this time.
+- **Gateway folder:** `Digivas MAi\` (ID `1vYvG_jrnpJN9A0fA38OkNS_Ub18Aj_2t`, link https://drive.google.com/drive/folders/1vYvG_jrnpJN9A0fA38OkNS_Ub18Aj_2t).
+  - Shared with `jp.vds321@gmail.com` (writer access); last edited by `digivas.server@gmail.com` (VERIFIED via `search_drive_files`, 2026-11-19).
+  - Contents checked 2026-11-19: empty at time of check (not evidence of future state).
+- **Operating rule:** `digivas.server@gmail.com` places/copies files into `Digivas MAi\`; the lab works on them via the `jp.vds321@gmail.com` MCP identity. Access is limited to items in that shared folder (and anything else shared with `jp.vds321@gmail.com`), not to `digivas.server@gmail.com`’s private Drive.
+- **To revisit direct MCP auth for `digivas.server@gmail.com`:** follow RF-001 (console/audience/API fixes for project 75570 / `clever-circlet-506613-s4` as applicable, Personal-mode client owned by that account, then `gws_use_client.sh` and consent). Keep current `direct-volt`/`jp.vds321` setup intact unless deliberately switched.
