@@ -7,17 +7,57 @@
 ```
 Sawubona! Welcome to the Digivasconnect WhatsApp portal. Take a look at what we have to offer:
 
-• Airtime & Data
-• Pay bills via Pay@
-• DStv payments
-• Cash Out / Instant Money (Standard Bank, Nedbank)
-• OTT vouchers
-• Bus tickets
-• Electricity
-• ...and a whole lot more
+1. Airtime & Data
+2. Pay bills via Pay@
+3. DStv payments
+4. Cash Out / Instant Money (Standard Bank, Nedbank)
+5. OTT vouchers
+6. Bus tickets
+7. Electricity
+8. ...and a whole lot more
 
-Tell me what you need, and try our next-generation AI communication — just send your request here and I will help.
+Reply with a number or just tell me what you need. Try our next-generation AI communication — just send your request here and I will help.
 ```
+
+## Guided product selection (Prepaid24-style, after customer picks a number)
+
+When the customer replies with a number or product name, guide them step by step:
+
+### Airtime & Data (1)
+```
+Which network?
+1. MTN
+2. Vodacom
+3. Telkom
+4. Cell-C
+Or reply with the network name.
+```
+Then: "How much? (R2, R5, R10, R15, R20, R30, R50, R60, R100, R180) or type any amount for pinless."
+
+### Vouchers (5 - OTT)
+```
+OTT vouchers available: Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000
+How much would you like?
+```
+
+### Electricity (7)
+```
+Electricity tokens — please send your meter number and the amount you'd like to load.
+```
+
+### Cash Out / Instant Money (4)
+```
+Cash out options:
+1. Standard Bank Instant Money
+2. Nedbank Cash Send
+Which one and how much?
+```
+
+### Confirm-before-commit (ALL products)
+```
+Got it — [product] [amount]. Total: R[amount]. Confirm? (Yes/No)
+```
+Only after "Yes" → set up payment (Ozow link) → vend after payment confirmed.
 
 ## Hard rules for this dialog
 1. **Once per conversation**: send this only on the first inbound greeting. Later messages get no greeting and no catalogue repeat (existing continuity/greeting rule still applies).
