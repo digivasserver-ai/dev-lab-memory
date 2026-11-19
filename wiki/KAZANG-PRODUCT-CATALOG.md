@@ -10,16 +10,44 @@ from — replaces the invented product list. VERIFIED via webfetch 2026-11-17.
 product names only (airtime, vouchers, bill payment) — never name backend
 providers, endpoints, or the platform internals listed here.
 
-## Live catalog findings (2026-11-18, via device-control UI, read-only)
+## Live catalog findings (2026-11-18/19, via device-control UI, read-only)
 
-**OTT Voucher denominations found** (searched 'OTT' in Lesaka VAS app SELL catalog):
-Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000 (more below fold).
+### Home SELL categories (9)
+`4Connect Airtime`, `Airtime`, `Data`, `Electricity`, `DStv`, `Gaming`, `Global Airtime`, `4ALL Voucher`, `Bus Travel Booking`
 
-**Home SELL categories visible**: 4Connect Airtime, Airtime, Data, Electricity, DStv, Gaming, Global Airtime, 4ALL Voucher, Bus Travel Booking.
+### OTT Voucher denominations (found via search "OTT")
+Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000 (more below fold)
 
-**Balance**: R0.01 (session expired). **CLI status**: response_code 8 (stale UUID 91f24cf9) — cannot quote exact sell prices via bot.
+### Airtime (drilled in)
+- **Airtime Voucher** (14 providers): MTN, MTN Voice Bundles, Telkom Mobile, Telkom Mobile Voice Bundles, Cell-C, Cell-C Voice Bundles, Vodacom, Vodacom Voice Bundles, Talk360, Telkom World Call, C-Connect, Capitec Connect, KNECT (SHOPRITE), RINGAS
+- **Direct Airtime** → Vodacom Pinless, Telkom Pinless, MTN Pinless, Cell-C Pinless + Voice Bundles for each
+- **MTN Pinless Airtime**: data-entry form (Phone + Amount) — no fixed denominations
+- **MTN Airtime Voucher**: R2, R5, R10, R15, R20, R30, R50, R60
+- **Telkom Mobile**: R5, R10, R20, R30, R50, R100, R250
+- **Telkom Mobile Voice Bundles**: 10min 7d-R5.50, 20min 7d-R9.50, 25min 30d-R16, 50min 30d-R32, 100min 30d-R63, 200min 30d-R105
+- **Cell-C Voice Bundles**: 10min 1d-R5, 20min 1d-R9, 15min 7d-R10, 35min 7d-R19, 50min 7d-R25, 100min 7d-R39, 90min 30d-R50, 240min 30d-R99
+- **4Connect Airtime**: R2, R5, R10, R12, R15, R20, R25, R29
 
-**Rule**: denominations != sell price. Do NOT quote exact prices to customers until CLI re-auth restores catalog access. Sales Rep: tell customer we have OTT voucher options (Any Amount, R5–R1000) and will confirm exact pricing once catalog access is fully restored.
+### Data (drilled in)
+- **3 sub-products**: Data Voucher, Direct Data, Wi-Fi Voucher
+- **Data Voucher (9 providers)**: Vodacom Bundle Data, Vodacom Social, Cell-C Bundle Data, Cell-C Social, MTN Bundle Data, MTN Social, Telkom Bundle Data, Telkom Social, Lycamobile Data
+- **MTN Bundle Data**: 35MB Hour-R3.50, 150MB Hour-R8
+- **Telkom Bundle Data**: All-Net 150MB+150MB 6mo-R27, All-Net 1.2GB+1.2GB 60d-R79
+
+### Gaming (13 products, 18+ regulated)
+Betway Bucks, Hollywood Bets, OTT Voucher, Bet.co.za, LottoStar, BluVoucher, Marshalls World of Sport, TabGold, YesPlay, Steam, Uber, Easyload Voucher, 1Voucher
+
+### Global Airtime (8+ countries)
+Bangladesh, DRC, Ethiopia, Kenya, Malawi, Mozambique, Nigeria, Pakistan (+more)
+
+### LOAD FUNDS (14 deposit methods)
+Ozow Instant EFT, Bank Deposit, Boxer Deposit, Builders Warehouse Deposit, Cambridge Deposit, EasyPay, Game Deposit, Jumbo Deposit, Lewis Deposit, Makro Deposit, Pick N Pay Deposit, Rhino Deposit, Shield Deposit, Woolworths Deposit
+
+### Balance & state
+App wallet balance: R0,01 | CLI: response_code 8 (stale UUID 91f24cf9) — cannot quote exact sell prices via bot
+
+### Rule
+Denominations != sell price. Do NOT quote exact prices to customers until CLI re-auth restores catalog access. Sales Rep: tell customer we have OTT voucher options (Any Amount, R5–R1000) and will confirm exact pricing once catalog access is fully restored.
 
 ---
 

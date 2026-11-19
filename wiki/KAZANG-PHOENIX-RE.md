@@ -66,6 +66,59 @@ Both local files are byte-identical to the on-device APK. The reported hash is a
 
 ---
 
+## 3b) Live product map (VERIFIED from device-control UI, 2026-11-18/19)
+
+The app's product catalog is dynamic (fetched via `productMenu`), not hardcoded. The following was mapped by navigating the authenticated app via the `device-control` MCP skill (`ui_snapshot`, `tap`, `type`) — observe/act gated, no purchases made. Full detail in `wiki/VAS-APP-PRODUCT-MAP.md`.
+
+### SELL categories (9 visible on home)
+`4Connect Airtime`, `Airtime`, `Data`, `Electricity`, `DStv`, `Gaming`, `Global Airtime`, `4ALL Voucher`, `Bus Travel Booking`
+
+### Airtime (drilled in)
+- **Airtime Voucher** (14 providers): MTN, MTN Voice Bundles, Telkom Mobile, Telkom Mobile Voice Bundles, Cell-C, Cell-C Voice Bundles, Vodacom, Vodacom Voice Bundles, Talk360, Telkom World Call, C-Connect, Capitec Connect, KNECT (SHOPRITE), RINGAS
+- **Direct Airtime** → networks: Vodacom Pinless, Telkom Pinless, MTN Pinless, Cell-C Pinless + Voice Bundles for each
+- **MTN Pinless Airtime**: data-entry form (Phone + Amount, SUBMIT) — no fixed denominations; amount is user-entered
+- **MTN Airtime Voucher denominations**: R2, R5, R10, R15, R20, R30, R50, R60 (more below fold)
+- **Telkom Mobile**: R5, R10, R20, R30, R50, R100, R250
+- **Telkom Mobile Voice Bundles**: 10min 7d-R5.50, 20min 7d-R9.50, 25min 30d-R16, 50min 30d-R32, 100min 30d-R63, 200min 30d-R105
+- **Cell-C Voice Bundles**: 10min 1d-R5, 20min 1d-R9, 15min 7d-R10, 35min 7d-R19, 50min 7d-R25, 100min 7d-R39, 90min 30d-R50, 240min 30d-R99
+- **4Connect Airtime**: R2, R5, R10, R12, R15, R20, R25, R29 (more below fold)
+
+### Data (drilled in)
+- **3 sub-products**: Data Voucher, Direct Data, Wi-Fi Voucher
+- **Data Voucher providers (9)**: Vodacom Bundle Data, Vodacom Social, Cell-C Bundle Data, Cell-C Social, MTN Bundle Data, MTN Social, Telkom Bundle Data, Telkom Social, Lycamobile Data
+- **MTN Bundle Data**: 35MB Hour-R3.50, 150MB Hour-R8
+- **Telkom Bundle Data**: All-Net 150MB+150MB 6mo-R27, All-Net 1.2GB+1.2GB 60d-R79
+
+### OTT Vouchers (under Gaming, found via search "OTT")
+Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000
+
+### Gaming (13 products, 18+ regulated)
+Betway Bucks, Hollywood Bets, OTT Voucher, Bet.co.za, LottoStar, BluVoucher, Marshalls World of Sport, TabGold, YesPlay, Steam, Uber, Easyload Voucher, 1Voucher
+
+### Global Airtime (8+ countries)
+Bangladesh, DRC, Ethiopia, Kenya, Malawi, Mozambique, Nigeria, Pakistan (+more)
+
+### LOAD FUNDS (14 deposit methods)
+Ozow Instant EFT, Bank Deposit, Boxer Deposit, Builders Warehouse Deposit, Cambridge Deposit, EasyPay, Game Deposit, Jumbo Deposit, Lewis Deposit, Makro Deposit, Pick N Pay Deposit, Rhino Deposit, Shield Deposit, Woolworths Deposit
+
+### API function flow (end-to-end)
+1. `authClient` (POST) → login → {session_uuid, session_id, status, balance}
+2. `productMenu` (POST) → catalog → {balance, product_list{products[], categories[]}}
+3. `executeProduct` (POST /{method} or /executeProduct) → vend → voucher/pin/receipt
+4. `getLoadFundsCategory` (POST) → load funds list
+5. `activateClient` / `sendCode` (POST '') → account activation (dynamic paths)
+
+### Hosts
+api.kazang.net (main API), pushy.kazang.net (push/MQTT), loopback.kazang.net (test), proxy.kazang.net, cdn.kazang.net, api.smileidentity.com (KYC), kazang.freshdesk.com (support)
+
+### Shell triggering
+`kazang login` → authClient | `kazang productMenu` → productMenu | `kazang buy <method>` → executeProduct
+
+### Session state
+App: logged in (balance R0.01, operator digivas.server) | CLI: expired (response_code 8, stale UUID 91f24cf9) | Re-auth: /root/kazang_reauth.sh
+
+---
+
 ## 4) Limits / what's not fully recoverable from this static pass
 
 - **HTTP paths not annotated** for `BusTicketingApiService`, `LottoApiService`, and `RetrofitActivateAccountService` (`@POST("")`) in this jadx build; their **operator functions and request/response types are known**, but the exact wire path strings for those specific calls are not exposed by annotations here (and `requestPaymentURL`/`executeProduct`/`authClient`/`productMenu` are partly known from CLI/dex, partly dynamic). I did **not** fabricate them.
