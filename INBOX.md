@@ -13310,3 +13310,28 @@ Do not repeat:
 - Do not clear stale index.lock without checking `ps -eo pid,comm` for git process
 - Do not run `push_retry` inside a subshell or command substitution — it defeats the retry
 - Do not assume mirrors are in sync after a single `memory sync` — verify with `git rev-list --count origin/master..master` and same for gitlab/master
+## 2026-11-19T11:12:08Z — relayed from Sales-Rep (ses_e11e06607ffeUkwIvLAobawTSZ)
+
+**Context for a fresh context:** Sales-rep mode session with 100 user turns. Lab actively processing WhatsApp inbound for Digivas Connect sales desk. Live kazang catalog (248 products/19 categories), first-contact dialog and service flow being configured, competitor analysis and Prepaid24 reference in progress. Signal-36 background killer (~15% on short-lived processes) still unverified root cause.
+
+**What was asked for:** Handle WhatsApp inbound messages through the sales-rep flow: greet once (Sawubona), identify product+target+amount, confirm, owner go for spend, vend, receipt. Configure first-contact dialog, service flow (4-step checklist), product menus, competitor analysis, Prepaid24 reference, and Kazang/Ozow load-funds integration. Manage live catalog lookups and customer replies.
+
+**What landed:**
+- First-contact dialog verified active (rendered in rep prompt, feed restarted 10:13Z)
+- Service flow 4-step checklist configured and injected into prompt (verified 10:18Z)
+- COMPETITOR-ANALYSIS.md committed (24325bc, parity 0 0)
+- PREPAID24-WHATSAPP-PORTAL-REFERENCE.md committed (fb2df24, parity 0 0)
+- OZOW-INTEGRATION.md committed (86f9b0a, parity 0 0)
+- Sales Rep first-contact dialog updated with Prepaid24-style numbered menu + guided product selection (2295597, parity 0 0)
+- Live kazang catalog accessible: 248 products across 19 categories
+- Kazang session valid, OZOW load-funds step 2 complete (response_code 0)
+
+**Open threads:**
+- Signal-36 root cause unverified — background killer at ~15% on short-lived processes
+- Several tool calls interrupted mid-session; not all intermediate steps individually re-verified
+- Mirror parity (GitHub vs GitLab) still being confirmed after multiple sync runs
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no differences"
+- Do not clear stale index.lock without checking `ps -eo pid,comm` for git processes
+- Do not assume mirror parity without running both sync scripts
