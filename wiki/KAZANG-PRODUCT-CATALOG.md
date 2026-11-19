@@ -146,6 +146,12 @@ uses were absent; both are now documented:
 
 Portal tree also confirmed (VERIFIED 2026-11-18): 9 top-level categories; VAS folder = Bus Travel Booking (1), DSTV (3), Gaming (2), SRD (1); How-to Guides (84); Call Center Processes 2026 (21); For the Vendors (11); Escalation Contacts for Zambia/Botswana/Namibia; Device Product Summaries (8); Software Assist/Granary (1). Our 8 families map to these — with #9/#10 above now closed.
 
+## Owner's money-move note (RECORDED/OWNER 2026-11-19) — pending live balance verification
+Owner states: **Standard Bank Instant Money redemption and Nedbank Cashout ADD to the Kazang wallet balance** (i.e. they are funding/credit operations, not just customer payouts).
+- Live catalog confirms both exist: `nedbankCashOut` (cat `Money Send`, val 0.0, variable) and `standardBankInstantMoneyRedeem` (prior RE; `SALES-SYSTEM-UNIFICATION.md` §money-send).
+- **CONFLICT flagged**: our 2026-11-17 static RE doc (`SALES-SYSTEM-UNIFICATION.md` lines 103-111) recorded that the wallet is *debited* on success for both. The owner's live operational knowledge now says the opposite. Do NOT assert either to a customer — this is internal only.
+- **Verification plan**: on the next real transaction, run `kazang session` before and after the redemption/cashout and record the actual balance direction. Until then treat the owner's statement as authoritative for ops but UNVERIFIED by balance measurement.
+
 ## Operational note (VERIFIED 19:39Z)
 The LIVE Kazang CLI session is expired (`response_code 8: "Session expired.
 Please log in again"`) — `kazang menu` returning 0 products is a CLI bug that

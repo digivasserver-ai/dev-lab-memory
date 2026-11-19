@@ -1512,3 +1512,11 @@ Owner decision: "maybe the operator should get it and relay the link instead" + 
 | Customer text used generic wording ("R4 airtime/voucher top-up"), no lab internals, no raw system details (Rule 13) | sent message text | VERIFIED 2026-11-19 |
 | Teams notified: Sales Rep rowid 377 (guide payment, verify balance before vend), Build rowid 378 (monitor credit) | in-house relay | VERIFIED 2026-11-19 |
 | Gates remain OFF; balance R0.01 pending payment; NO vend until balance rises | flag check + kazang session | VERIFIED 2026-11-19 |
+
+### Owner note: Instant Money redemption / Nedbank Cashout add to balance (RECORDED/OWNER 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| Owner stated Standard Bank Instant Money redemption and Nedbank Cashout ADD to the Kazang wallet balance | owner chat 2026-11-19 | RECORDED/OWNER 2026-11-19 |
+| Live catalog confirms both products exist: `nedbankCashOut` (Money Send, val 0.0), `standardBankInstantMoneyRedeem` (prior RE) | `kazang menu --json` parse + SALES-SYSTEM-UNIFICATION.md | VERIFIED 2026-11-19 |
+| CONFLICT: prior RE (SALES-SYSTEM-UNIFICATION.md:103-111) recorded wallet is DEBITED on success — opposite direction. Flagged in KAZANG-PRODUCT-CATALOG.md; do not assert to customers. | doc comparison | DEFECT/OPEN 2026-11-19 |
+| Verification plan: `kazang session` before/after next real redemption/cashout to measure balance direction; owner statement authoritative for ops until then | — | RECORDED 2026-11-19 |
