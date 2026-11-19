@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-19T13:59:21Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-19T14:01:24Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -20,7 +20,7 @@
 | `plan_mode_session` | `ses_e11dd62a2ffe9Bsag46RBPQc2g` | plan tab - designs, research, doc generation |
 | `field_manager_session` | `ses_e11e0f579ffeKjJlX7xuydJyEY` | field manager - relay/flow supervision, ops answers |
 | `owner_tui_session` | `ses_e157920e5ffez18XptiQmXZE6Q` | owner's TUI - final authority, spend approval |
-| `kazang_status` | `re-authenticated 2026-11-19 (admin report response_code 0); live session_uuid ab866b0c-61e1-4fad-831f-7f41221791e3, balance R0.01 — no spend until balance confirms` | live supply status the rep must respect |
+| `kazang_status` | `EXPIRED again (response_code 8) - VERIFIED 2026-11-19 13:59Z via 'kazang menu'; admin reported expiry 13:42:53Z after a 12:16Z re-auth. NOTE: 'kazang session' prints cached uuid/balance even when expired - use 'kazang menu' as the liveness probe. Re-auth: /root/kazang_reauth.sh (owner-gated).` | live supply status the rep must respect |
 | `admin_session` | `ses_e0c74053affembtDhw1z6P3Ty8` |  |
 
 ## Registered sessions

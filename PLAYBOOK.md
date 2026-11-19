@@ -1631,3 +1631,11 @@ Owner: "update docs and wiki along with other outdated". Live state was re-deriv
 | `DEV-PAPERS` gained the **20 registered references** that existed in `opencode.jsonc` (52 refs) but were absent from the entry-point reading order — including meta-business, WABA webhook, VAS/Kazang maps, session-registry | config-vs-doc diff | VERIFIED 2026-11-19 |
 | `SESSION-REGISTRY.md` is generated ("do not hand-edit"): fixed the SOURCE `/root/inhouse/sessions.json` `_flow.admin_session` → new owner-designated id, and `kazang_status` → re-auth 2026-11-19 + R0.01 balance, then ran `session_registry.py refresh` (9 sessions, 15 flow keys) | generated doc lines 23-24 | VERIFIED 2026-11-19 |
 | A first probe reported "no listener on 2222" from a denied `/proc/net/tcp` read; corrected by direct socket test. Same rule applied here: no count was taken from a denied/killed probe | Permission denied / exit 143 | VERIFIED 2026-11-19 |
+
+### Interrupted save point completed manually (VERIFIED 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| `/root/savepoint.sh` was aborted by a server restart after the tarball stage; no tag, no savepoint audit line, no final push | log 0 bytes, no `savepoint-20261119_133607` tag, grep of /sdcard audit JSONL = 0 | VERIFIED 2026-11-19 |
+| Tarball is restorable: 21,708 listed entries, 21,500 files extracted to a temp dir | `tar tzf \| wc -l` + `tar xzf` + `find` | VERIFIED 2026-11-19 |
+| Remaining script steps were completed from the script's own sequence (audit → commit → tag → tag-only → push-only), not by re-running the backup | savepoint.sh lines 60-90 | VERIFIED 2026-11-19 |
+| Kazang expired again: `kazang menu` → `response_code 8: Session expired`; **the 12:16Z re-auth lasted ~1.5 h**. `kazang session` prints cached uuid/balance even while expired, so it is NOT a liveness probe — use `kazang menu` | `kazang menu` output 13:59Z; admin relay 13:42:53Z | VERIFIED 2026-11-19 |

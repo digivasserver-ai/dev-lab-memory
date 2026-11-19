@@ -13,7 +13,7 @@ Keeper's lab tab: `ses_e171d2f9bffec4oZWU66tQLp5J`
 | Watchdog | 29/29 services up (`loop_watchdog.sh --status`, VERIFIED 2026-11-19) |
 | conn_health | supervised, checks bridge+relay every 30s |
 | in-house feed | targets `ses_e171d2f9bffec4oZWU66tQLp5J` (Keeper's lab tab) |
-| Kazang session | re-auth reported 2026-11-19 (response_code 0); live `session_uuid ab866b0c-61e1-4fad-831f-7f41221791e3`, balance R0.01 — no `kazang buy`/`loadfunds` until balance confirms |
+| Kazang session | **EXPIRED again** (response_code 8, VERIFIED 13:59Z via `kazang menu`); admin reported 13:42Z after a 12:16Z re-auth. `kazang session` shows cached uuid/balance and is NOT proof of liveness — no catalog, no `kazang buy`/`loadfunds` until re-auth |
 | Kazang balance | R0.01 |
 
 ## Customer conversation state (customer `34283234304034`)
