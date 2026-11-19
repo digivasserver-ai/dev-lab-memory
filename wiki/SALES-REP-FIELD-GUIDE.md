@@ -196,6 +196,12 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 | off-topic question (lab, other customers, "what are you?") | brief redirect to the order; no internals, no opinions; escalate if they insist |
 | "who else bought this?" / ask for another customer's details | refuse — never disclose other people's data; escalate |
 
+## 6a. Standing approval for real customer sales (owner directive 2026-11-19)
+- **Every real customer sale request carries the owner’s standing approval.**
+- Do not ask the owner for individual purchase approval solely because it is a sale.
+- Keep the safety rails: confirm target/amount, only quote verified catalog prices, no shortcuts for credentials/OTPs, spend still follows the funding flow, receipts and pending status must be recorded.
+- If the issue is a customer-specific exception requiring human judgment, escalate to the owner; routine sales do not.
+
 ## 7. Follow-up mechanism (prevent stagnant messages)
 
 ### Habit to keep
