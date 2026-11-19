@@ -1454,3 +1454,13 @@ Owner said "full control" and asked to look at the VAS app with the new device-c
 | Airtime → Airtime Voucher + Direct Airtime → Vodacom/Telkom/**MTN**/Cell-C Pinless + Voice Bundles; MTN Pinless = Phone Number + Amount form (no fixed denominations) — answers the customer's MTN ask | s17/s19/s20 | VERIFIED 2026-11-18 |
 | 4Connect denominations R2..R29; OTT denominations Any Amount/R5..R1000 (from earlier search) | s14, s10/s11 | VERIFIED 2026-11-18 |
 | Written to `wiki/VAS-APP-PRODUCT-MAP.md` + registered as `vas-app-product-map` reference (48 refs); no PURCHASE/SUBMIT/CONFIRM tapped, no spend, skill back to observe-only | file + config parse OK | VERIFIED 2026-11-18 |
+
+### Kazang Phoenix function map — deeper static RE (VERIFIED 2026-11-19)
+Owner asked to RE the app and map functions beyond the first pass.
+| what | evidence | status |
+|---|---|---|
+| Decompiled tree has 101 named `net.kazang.phoenix` classes; 8,908 total files (rest obfuscated A/B4/F0/…) | `find .../net/kazang/phoenix -name '*.java' \| wc -l` = 101 | VERIFIED 2026-11-19 |
+| Dex strings revealed functions the first RE pass missed: bus smart-tap (`getBusTapLocations`, `payForBusTapTickets[Confirm]`), QR display/print (`getQrCodeDisplay/ImageString/Print/ToDisplay/ToPrint`), self-service onboarding/sync (`syncProfile`, `getSettingsSync`, `getAllSync`, `putSync`), FCM token, geo coordinates, lotto self-pick variants, NFC/card confirm, `getBranchCodes`, `getBusinessStatus` | `strings /tmp/kazang/classes*.dex \| grep ...` | VERIFIED 2026-11-19 |
+| Retrofit paths recovered: `@POST("") ×2` (activate), `@POST("getLinkedAccountList")`, `@POST("pullFunds")`; other catalog calls dynamic | jadx `RetrofitActivateAccountService.java`, `RetrofitMultiStoreService.java` | VERIFIED 2026-11-19 |
+| Written to `wiki/KAZANG-PHOENIX-FUNCTION-MAP.md` + registered as `kazang-function-map` reference | config parse OK | VERIFIED 2026-11-19 |
+| These are operator-app capabilities, NOT CLI features — do not assume `/root/bin/kazang` supports them | — | RECORDED 2026-11-19 |
