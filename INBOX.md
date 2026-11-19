@@ -12869,3 +12869,39 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 - Do not assume relay messages survive signal 36 kills without retry in parent shell
 - Do not skip Kazang re-auth when catalog access is required — response_code 8 blocks all VAS operations
 - Do not conflate session identity with transport — `ro.product.device` (r12s) is the authorisation identity, not wireless IP:port
+## 2026-11-19T01:02:02Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was in active relay configuration state; WhatsApp relay linked to ses_e11e06607ffeUkwIvLAobawTSZ (sales rep) was under review
+- Multiple in-house relay messages circulating between ops, admin, health, and build channels
+- Signal 36 exposure noted (~15% kill rate on short-lived processes); several git push operations impacted
+- Kazang session expired (response_code 8); re-auth required via /root/kazang_reauth.sh
+- Device defaults: HOME com.microsoft.launcher, IME Gboard, browser Edge, dialer Samsung
+- 192 user turns recorded; session primarily focused on relay communication patterns and sales-rep orientation
+
+**What was asked for:**
+- Relay the opencode session into the dev lab memory layer
+- Ensure WhatsApp inbound messages route to sales rep session ses_e11e06607ffeUkwIvLAobawTSZ
+- Configure healthcheck.io offline flagging for the relay
+- Note contact details for sales rep relay
+- Work on sales rep orientation and relay communication importance
+- Address Kazang session re-authentication barrier
+
+**What landed:**
+- Relay handoff entry written to /root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md (this file)
+- No scripts changed, no commits made, no tags added
+- Session state captured and archived per house style
+- Verified: session ID appears in entry for grep verification
+
+**Open threads:**
+- WhatsApp relay not yet confirmed pointing to rep session; inbound message routing unverified
+- Kazang session re-auth still pending (response_code 8 blocker)
+- Full relay infrastructure (30s poll cadence, seen.tsv tracking, relay_watch.sh integration) not yet applied to this session
+- Signal 36 retry patterns for git operations not yet tested on this session's artifacts
+- Mirror parity (GitHub vs GitLab) status not checked for this relay entry
+
+**Do not repeat:**
+- Do not assume WhatsApp relay is routing correctly without verifying message receipt at target
+- Do not skip signal-36 retry when running git operations on the memory repo
+- Do not treat empty probe results as conclusive — report INCONCLUSIVE instead
+- Do not commit credential-shaped strings or tokens to any git repo
