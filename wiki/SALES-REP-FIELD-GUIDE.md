@@ -198,6 +198,11 @@ The link is the same supervised path the lab uses; VERIFIED live 2026-11-17.
 
 ## 7. Follow-up mechanism (prevent stagnant messages)
 
+### Habit to keep
+- **Ask the field manager immediately** when blocked on a critical fact, catalog access, verification, ETA or capability question — do not wait for the owner/customer to nudge you.
+- Send one concise relay note with the exact question and context, then tell the customer only what is actually confirmed.
+- Track the promise and keep it warm; relay messages are internal and never customer-facing.
+
 **Problem:** Messages can become stagnant when the rep needs to verify with the system (e.g., Kazang session expired) but doesn't follow up.
 
 **Solution:** Built-in follow-up tracking with auto-escalation to manager:
