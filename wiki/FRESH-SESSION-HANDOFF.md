@@ -1,19 +1,19 @@
 # Fresh Session Handoff — Dev-Unlimited Sales-Rep
 
-Current date: 2026-11-18. Session: dev-unlimited, sales-rep mode ACTIVE.
+Current date: 2026-11-19. Session: dev-unlimited, sales-rep mode ACTIVE.
 Owner's TUI session: `ses_e157920e5ffez18XptiQmXZE6Q`
 Keeper's lab tab: `ses_e171d2f9bffec4oZWU66tQLp5J`
 
-## System status (VERIFIED 2026-11-18 09:20Z)
+## System status (VERIFIED 2026-11-19 13:30Z)
 
 | Component | Status |
 |---|---|
 | WhatsApp bridge | connected=true, logged in as `27641725210`, chats=402 |
 | In-house relay | ok=true, count=81 |
-| Watchdog | 22/22 services up |
+| Watchdog | 29/29 services up (`loop_watchdog.sh --status`, VERIFIED 2026-11-19) |
 | conn_health | supervised, checks bridge+relay every 30s |
 | in-house feed | targets `ses_e171d2f9bffec4oZWU66tQLp5J` (Keeper's lab tab) |
-| Kazang session | EXPIRED (response_code 8) — no catalog access, no `kazang buy`/`loadfunds` |
+| Kazang session | re-auth reported 2026-11-19 (response_code 0); live `session_uuid ab866b0c-61e1-4fad-831f-7f41221791e3`, balance R0.01 — no `kazang buy`/`loadfunds` until balance confirms |
 | Kazang balance | R0.01 |
 
 ## Customer conversation state (customer `34283234304034`)

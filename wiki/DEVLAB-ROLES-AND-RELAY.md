@@ -111,12 +111,12 @@
 
 ### 2.4 DEVLAB OPS (Infrastructure Role)
 
-**Persistent**: `loop_watchdog.sh` (22 services) + `devlab_supervisor` (TUI/daemon)
+**Persistent**: `loop_watchdog.sh` (29 services @ 2026-11-19 — derive with `--status`) + `devlab_supervisor` (TUI/daemon)
 
 **Responsibilities**:
 | Area | Duty |
 |---|---|
-| **Supervision** | All 22 services healthy (heartbeat 15s) |
+| **Supervision** | All 29 services healthy @ 2026-11-19 (heartbeat 15s; derive count from `--status`) |
 | **Boot Recovery** | Termux:Boot → devlab_keepalive → devlab_ensure_stack |
 | **Signal-36 Hardening** | `trap '' 36`, atomic writes, batch probes, parent-shell retries |
 | **Mirror Parity** | GitHub = GitLab at same commit (`--push-only` reconcile) |
@@ -272,7 +272,7 @@ EOF
 # Supervisor status (all services)
 echo '{"cmd":"status_all"}' | socat - UNIX-CONNECT:/run/devlab-supervisor.sock
 
-# Watchdog status (22 services)
+# Watchdog status (29 services @ 2026-11-19)
 /root/loop_watchdog.sh --status
 
 # Quick health

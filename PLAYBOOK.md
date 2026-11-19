@@ -1620,3 +1620,14 @@ Build added `meta-business MCP` to `loop_watchdog.sh` SVC_TABLE (`... --http 879
 | Final state: 29/29 up, supervision gap none; meta-business HTTP pid 26602, heartbeat writing from 26143 | `loop_watchdog.sh --status` + heartbeat | VERIFIED 2026-11-19 |
 | WABA webhook dev artifact default port changed 8793 → 8794 to avoid colliding with meta-business MCP; selftest still PASS | file + `--selftest` | VERIFIED 2026-11-19 |
 Rule reinforced: **after editing SVC_TABLE, restart the watchdog daemon** — `--status` showing the new service does NOT mean the daemon supervises it.
+
+### Docs/wiki stale-fact sweep (VERIFIED 2026-11-19)
+Owner: "update docs and wiki along with other outdated". Live state was re-derived (`loop_watchdog.sh --status` = 29/29, SVC_TABLE = 29 entries, `getprop` = Android 17 / SDK 37). Dated historic entries were left as the record of their time; only live-state docs were corrected.
+| what | evidence | status |
+|---|---|---|
+| Live docs updated from 22/28 → **29 derived** services: `BUILD-AND-ROLE-BRIEF`, `FRESH-SESSION-HANDOFF`, `DEVLAB-TUI`, `DEVLAB-CONTACT-AND-STRUCTURE`, `DEVLAB-ROLES-AND-RELAY`, `SOCIAL-MCP`, `DEV-PAPERS` items 26+27, `MEMORY-CORE` F-036 | `loop_watchdog.sh --status` 29/29 + SVC_TABLE count 29 | VERIFIED 2026-11-19 |
+| F-036 now also carries the reload rule: `--status` reads the live file but a running daemon keeps its old table — restart it after editing SVC_TABLE | meta-business MCP incident above | VERIFIED 2026-11-19 |
+| Live device docs corrected Android 16 / SDK 36 → **17 / SDK 37**: `TERMUX-ADB-SAMSUNG`, `SYSTEM-ARCHITECTURE`, `AUTOMATION-PLAYBOOK` (2 places); dated probe docs got a historic-state note (`PURESHELL-ANDROID` §5, `ADB-AUTOMATION-HANDBOOK` header) | `getprop ro.build.version.release=17`, sdk=37 (2026-11-18) | RECORDED 2026-11-19 |
+| `DEV-PAPERS` gained the **20 registered references** that existed in `opencode.jsonc` (52 refs) but were absent from the entry-point reading order — including meta-business, WABA webhook, VAS/Kazang maps, session-registry | config-vs-doc diff | VERIFIED 2026-11-19 |
+| `SESSION-REGISTRY.md` is generated ("do not hand-edit"): fixed the SOURCE `/root/inhouse/sessions.json` `_flow.admin_session` → new owner-designated id, and `kazang_status` → re-auth 2026-11-19 + R0.01 balance, then ran `session_registry.py refresh` (9 sessions, 15 flow keys) | generated doc lines 23-24 | VERIFIED 2026-11-19 |
+| A first probe reported "no listener on 2222" from a denied `/proc/net/tcp` read; corrected by direct socket test. Same rule applied here: no count was taken from a denied/killed probe | Permission denied / exit 143 | VERIFIED 2026-11-19 |

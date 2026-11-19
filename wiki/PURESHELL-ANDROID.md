@@ -135,7 +135,7 @@ PATH. `--library-path` is mandatory, not cosmetic: the stub's RUNPATH points at
 its symbols: `forkpty`, `openpty`, `login_tty`, `ptsname`, `grantpt`, `unlockpt`,
 `posix_openpt` all present.
 
-## 5. Device capability probe results (S24 FE, Android 16 / SDK 36)
+## 5. Device capability probe results (S24 FE, Android 16 / SDK 36 at capture time — device is now Android 17 / SDK 37, VERIFIED 2026-11-18)
 
 Everything checked over wireless ADB (`adb-R5CY63RDARF-AZMGra._adb-tls-connect._tcp`).
 

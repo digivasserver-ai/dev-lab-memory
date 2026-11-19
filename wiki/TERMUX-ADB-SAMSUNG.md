@@ -10,7 +10,7 @@ result, not recollection.
 
 | property | value |
 |---|---|
-| model | `SM-S721B` (Galaxy S24), Android 16 |
+| model | `SM-S721B` (Galaxy S24 FE), **Android 17 / SDK 37** (VERIFIED 2026-11-18 `getprop`; this row was Android 16 / SDK 36 before the upgrade) |
 | build | `S721BXXSEDZH9` / `BP4A.251205.006.S721BXXSEDZH9` |
 | SoC | `s5e9945` (Exynos 2400) |
 | kernel | `6.1` (`ro.kernel.version`) |

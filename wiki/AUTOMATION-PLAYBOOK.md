@@ -34,7 +34,7 @@ Define automation sequences as YAML playbooks. Execute them from the proot via A
                      │
                      ▼
 ┌─────────────────────────────────────────────────────┐
-│  Android Phone (SM-S721B, Android 16)              │
+│  Android Phone (SM-S721B, Android 17 / SDK 37)     │
 │  - apps, deeplinks, notifications                   │
 └─────────────────────────────────────────────────────┘
 ```
@@ -216,7 +216,7 @@ steps:
 - `/root/android_ctl.sh` — all shell commands via ADB
 - `/root/playbook_run.sh` — playbook executor (list/validate/run/--dry-run), verified live
 - `/root/playbooks/*.yaml` — 4 example playbooks, all validated, 3 executed live
-- ADB connected to SM-S721B (Android 16, no root), reached via
+- ADB connected to SM-S721B (Android 17 / SDK 37 since 2026-11-18, no root), reached via
   `/root/adb_main.sh`. Both tools above read `${ADB:-adb}`, so they follow the
   shell's `$ADB`: the phone by default, the AI PONT TV only if you
   `export ADB=/root/adb_tv.sh`. Verified 2026-10-05 — previously `$ADB` was

@@ -27,14 +27,16 @@ role + honest state. Older 2026-11-17 items are kept compactly at the end.
   STALE as relay targets. Detail: `TWO-MODEL-LINK.md`, `WHATSAPP-CLI.md`,
   `SALES-SYSTEM-UNIFICATION.md`, `DEVLAB-CONTACT-AND-STRUCTURE.md`.
 
-## Live state (2026-11-18 ~09:20Z)
+## Live state (2026-11-19 ~13:30Z)
 - **Device**: SM-S721B / `r12s`, **Android 17 / SDK 37** (VERIFIED `getprop`;
   MEMORY-CORE F-001 corrected — older undated "16" claims are historic). Use
   `/root/adb_main.sh`; wireless IP:port rotates, never hardcode. TV = `/root/adb_tv.sh`.
-- **Watchdog**: healthy (`loop_watchdog.sh --health` rc 0), **22 services by
-  derived SVC_TABLE count** (newest: "conn health"). Never quote the count from
-  prose — read `--status`. `pgrep -f` patterns + heartbeat+live-pid check; a
-  running daemon keeps its old table, so restart it after editing SVC_TABLE.
+- **Watchdog**: healthy (`loop_watchdog.sh --health` rc 0), **29 services by
+  derived SVC_TABLE count** @ 2026-11-19 (newest: "meta-business MCP"). Never
+  quote the count from prose — read `--status`. `pgrep -f` patterns +
+  heartbeat+live-pid check; a running daemon keeps its OLD table, so **restart it
+  after editing SVC_TABLE** — `--status` showing a service does not mean the
+  daemon supervises it (VERIFIED 2026-11-19).
 - **Process hold**: chain is Termux app → `bash -l` → `devlab_keepalive.sh` →
   proot (`--no-kill-on-exit`) → `devlab_ensure_stack.sh` → watchdog → services.
   Wake lock held, doze whitelist present, phantom-process killer disabled.

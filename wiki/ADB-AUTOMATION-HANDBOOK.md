@@ -1,6 +1,6 @@
 # ADB Automation Handbook — Proot → Android Commands
 
-**Created:** 2026-10-09 | **Device:** SM-S721B (Galaxy S24 FE, Android 16) | **Proot:** openSUSE Tumbleweed aarch64
+**Created:** 2026-10-09 | **Device:** SM-S721B (Galaxy S24 FE, Android 16 at creation; now Android 17 / SDK 37, VERIFIED 2026-11-18) | **Proot:** openSUSE Tumbleweed aarch64
 
 ---
 

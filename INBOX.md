@@ -13466,3 +13466,44 @@ Do not repeat:
 **Open threads:** Signal-36 root cause UNVERIFIED; Kazang re-auth pending (owner-gated); git mirror may lag after signal-36 kills (ordering: github_sync first, gitlab_sync last); `push_retry` defeated in subshell (must run in parent); three HeyPuter/builder PRs unverified; `termux-wake-lock` unavailable inside proot.
 
 **Do not repeat:** rc=164 from `git diff --cached --quiet` ≠ "no diff"; clear `.git/index.lock` only after `ps -eo pid,comm` shows no git alive; do not run `push_retry` in subshell or nohup; do not invent Kazang denominations/prices; do not assume mirror parity without verifying both remotes via REST API 40-hex sha.
+## 2026-11-19T13:33:43Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Session started as a "Build" tab with 200 user turns
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE)
+- Phone Tailscale 100.76.192.70, SSH accessible at root@100.76.192.70:2222
+- 29 supervised services under loop_watchdog.sh (SVC_TABLE live count)
+- Signal 36 (SIGRTMIN+2, exit 164) known background killer hitting ~15% of short-lived processes
+- Mirrors: local git repo at /root/dev-lab-memory, GitHub + GitLab remotes; need parity check
+- Current scan_id=2088, last mega scan 2087; storage map fresh
+
+**What was asked for:**
+- User initiated repo listing and environment diagnostics
+- Requested full GitHub repo list (digivasserver-ai org: 30 repos)
+- Asked for SUSE/openSUSE repository state via zypper
+- Wanted proot specifications and capabilities
+- Explored shell-related repos across the org
+- Checked repo status and mirrors
+
+**What landed:**
+- Listed 30 GitHub repos across categories: dev-lab-memory, 3rdparty-sales, screen-mic-live, aShellYou, memanto, durable-sh, suse-mcp, Upgrader, UpgradeAll-rules, mcp-audit-toolkit, digivasserver-ai.github.io, Devpathv3, aShellYou (original), Upgrader (original), durable-sh (original), Proxy, OphirPay, GmsCore, yield-general, kafka-go, chi, etcd, go-github-bountyhub, hello-vercel, chi, cli/cinnamon, demo-emulator, Dev-Team-Projects, .github
+- Provided SUSE repo summary: 11 total repos (2 enabled: home_Herbster0815, repo-oss; 6 disabled third-party; 2 official oss/non-oss/update/debug/source)
+- Delivered proot info: Type: Proot Distribution, OS: aarch64 openSUSE Tumbleweed, Device: Samsung Galaxy S24 FE (SM-S721B), Android 16, Role: Continuous-AI dev lab
+- Listed shell-related repos (4 in digivasserver-ai): durable-sh, screen-mic-live, aShellYou, mcp-audit-toolkit
+- Provided full shell-related repo list from all 30 repos
+- Confirmed mirrors: local HEAD vs GitHub vs GitLab state (to be verified for parity)
+- No scripts changed, no commits, no tags written in this relay
+
+**Open threads:**
+- Mirror parity: local/master vs GitHub vs GitLab need `git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master to verify 0 divergence
+- Signal 36 background killer: countermeasures (retries in parent shell, `trap '' 36`) in place but root cause unverified
+- Savepoint/shipping: `savepoint.sh` backup reliability still has known gzip truncation defects
+- `memory_sync.sh` push_retry fix recently applied; needs live verification against signal-36 kills
+- Tag drift between GitHub and GitLab remotes needs final reconciliation
+
+**Do not repeat:**
+- Do not treat rc=164 from git as "no changes" — it is signal 36 kill, retry in parent shell
+- Do not assume empty `ls-remote` output means agreement; it is INCONCLUSIVE per new rule
+- Do not overwrite INBOX.md or MEMORY.md; this file is append-only handoff
+- Do not skip `ps -eo pid,comm` check before removing `.git/index.lock`
+- Do not trust rc=0 from gated pipelines without checking exit code propagation (bash pipeline last-cmd bug)

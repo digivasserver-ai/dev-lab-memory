@@ -9,7 +9,7 @@ This is the single source of truth for how the dev lab's pieces fit together.
 
 | Fact | Detail |
 |------|--------|
-| Host | Samsung SM-S721B (S24 FE), Android 16, SDK 36, Exynos 2400, aarch64 |
+| Host | Samsung SM-S721B (S24 FE), **Android 17 / SDK 37** (VERIFIED 2026-11-18), Exynos 2400, aarch64 |
 | Container | openSUSE Tumbleweed proot inside Termux, no root, locked bootloader, SELinux Enforcing |
 | Kernel | 6.1.157-android14-11, /dev/kvm present but SELinux-denied (no real VM kernel) |
 | Storage | /data f2fs inline_data, 224G /data (33% used), /sdcard shared fuse |
