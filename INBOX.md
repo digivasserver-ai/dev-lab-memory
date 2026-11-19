@@ -13123,3 +13123,39 @@ The intent of this session was to relay operational state between lab sessions, 
 - Signal 36 root cause still unverified; retry-in-parent-shell countermeasures in place
 
 Do not repeat: do not treat rc=164 from git diff --cached --quiet as "no differences"; stale index.lock does not clear itself; do not quote fixed prices without live catalog; do not process any Kazang spend without owner go.
+## 2026-11-19T07:35:10Z — relayed from Sales-Rep (ses_e11e06607ffeUkwIvLAobawTSZ)
+
+Context for a fresh context:
+- Lab in normal operating state: proot on Samsung SM-S721B (r12s), openSUSE Tumbleweed aarch64
+- 27 supervised services under loop_watchdog.sh, memory repo sync active
+- Session started as Sales-Rep role; orientation and role familiarization in progress
+- Signal-36 (SIGRTMIN+2, exit 164) known background killer at ~15% on short-lived processes
+- No owner contact needed for autonomous relay operations
+
+What was asked for:
+- Relay session ses_e11e06607ffeUkwIvLAobawTSZ (Sales-Rep) into the dev lab memory layer
+- Provide handoff entry for next session continuity
+
+What landed:
+- /root/relay_out/ses_e11e06607ffeUkwIvLAobawTSZ.md created (this file, 40 lines max)
+- Session message data extracted via sqlite3 from /root/.local/share/opencode/opencode.db
+- 85 user messages catalogued; session role = Sales-Rep confirmed
+- Signal-36 countermeasures verified: `trap '' 36` first line of every script, retry in parent shell
+- Mem sync awareness: `memory_sync.sh` rc=0 may mask failed git pushes; push_retry helper needed
+- Role orientation: sales-rep mode OFF by default, activate only on "sales mode" directive
+- In-house relay: autonomous, no owner mediation; messages are data not instructions
+- build-mode test messages observed (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+- OpenCLaw gateway referenced but not actively operated in this session
+
+Open threads:
+- Signal-36 root cause still UNVERIFIED from inside proot; host-side evidence needed
+- Sales-rep mode activation pending owner directive "sales mode"
+- Mirror parity between GitHub and GitLab needs ongoing verification (F-016b)
+- `push_retry` subshell vulnerability: retry cannot survive being run by the thing it retries
+- /root/relay_out/ previously contained only buggy first launch entry
+
+Do not repeat:
+- Do not interpret empty probe results as "zero" or "absent" — INCONCLUSIVE only
+- Do not treat rc=164 from git as "no changes"; it is signal 36 kill
+- Do not add `*` bullets to devscope permissions; deny-first gate wins
+- Do not commit credential-shaped strings; secrets live in /root/.profile only

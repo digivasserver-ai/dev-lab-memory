@@ -1502,3 +1502,13 @@ Owner gave explicit go ("every sale a customer request has my approval for this"
 | Conclusion: `msisdn` in `requestPaymentURL` did NOT deliver the link to the customer's handset — the link went to the operator/registered device. The response message is misleading. | — | DEFECT 2026-11-19 |
 | No status/resend/query API exists in CLI or MCP (`grep` of `kazang`/`kazang_mcp.py`) — cannot query link state; only re-run step 1+2 with a fresh confirmation_number. | grep | VERIFIED 2026-11-19 |
 | Owner directive pending on how to deliver the link to the customer (manual forward of `pay.ozow.io/p/U4QILT7SLQ` vs other path). Do NOT resend or forward without owner go. | — | RECORDED 2026-11-19 |
+
+### Ozow link relayed to customer over WhatsApp (VERIFIED 2026-11-19)
+Owner decision: "maybe the operator should get it and relay the link instead" + "keep it controlled to make sure the customer gets it".
+| what | evidence | status |
+|---|---|---|
+| Exact link read from operator device SMS: `https://pay.ozow.io/p/U4QILT7SLQ` (sender +279600302105687, date 1795073116044) | adb `content query content://sms/inbox` | VERIFIED 2026-11-19 |
+| Link forwarded to customer via `wasend '27692979929@s.whatsapp.net' '<controlled message>'` — SEND OK rowid=3000, message_id 3EB03C2D4F3D47599831AB, HTTP 200 | wasend output + bridge confirmation | VERIFIED 2026-11-19 |
+| Customer text used generic wording ("R4 airtime/voucher top-up"), no lab internals, no raw system details (Rule 13) | sent message text | VERIFIED 2026-11-19 |
+| Teams notified: Sales Rep rowid 377 (guide payment, verify balance before vend), Build rowid 378 (monitor credit) | in-house relay | VERIFIED 2026-11-19 |
+| Gates remain OFF; balance R0.01 pending payment; NO vend until balance rises | flag check + kazang session | VERIFIED 2026-11-19 |
