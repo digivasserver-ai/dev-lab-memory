@@ -1474,3 +1474,14 @@ Owner supplied credentials in chat; written to `/root/.config/kazang/creds.env` 
 | Kazang MCP read tools now report valid | `kazang_session_status` → response_code 0 / status valid; `kazang_balance` → 0.01; `kazang_product_menu` → ok | VERIFIED 2026-11-19 |
 | Teams notified: Build to pull catalog / seed bot catalog (rowid 350), Sales Rep may quote verified prices (rowid 351) | in-house relay | VERIFIED 2026-11-19 |
 | Balance still R0.01 — no vend possible until funded; spend remains owner-gated. Credentials deleted per runbook, never committed | `creds.env` absent after reauth; evidence gate | VERIFIED 2026-11-19 |
+
+### First live Ozow deposit triggered — real customer OTT R4 (VERIFIED 2026-11-19)
+Owner gave explicit go ("every sale a customer request has my approval for this") for the Sales-Rep-relayed real customer.
+| what | evidence | status |
+|---|---|---|
+| Customer `27692979929@s.whatsapp.net` wants OTT Any Amount R4, said yes (Sales Rep relay rowid 359) | in-house relay | VERIFIED 2026-11-19 |
+| Dry-run step 1 with real number + R4: HTTP 200, response_code 0, confirmation 147438, no SMS, balance R0.01 unchanged | `kazang loadfunds --dry-run 27692979929 4` | VERIFIED 2026-11-19 |
+| Gates enabled temporarily (act ON, owner ON), MCP `kazang_load_funds(27692979929, 4)` → step 2 complete, response_code 0, "Payment request successful. SMS containing payment link sent to 27692979929... account topped up automatically" | MCP tool result | VERIFIED 2026-11-19 |
+| Gates restored OFF immediately after; balance still R0.01 (awaiting customer payment) | flag check + `kazang session` | VERIFIED 2026-11-19 |
+| Sales Rep (rowid 368) + Build (rowid 369) notified: guide customer through SMS link, verify balance rise BEFORE vend, then OTT Any Amount R4 + receipt | in-house relay | VERIFIED 2026-11-19 |
+| NO product vended, NO receipt sent yet — pending payment confirmation. Money moves only via customer's own payment. | — | VERIFIED 2026-11-19 |
