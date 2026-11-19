@@ -220,6 +220,8 @@ Scrolled to the `LOAD FUNDS` section (header `txtCategoryHeader` = "LOAD FUNDS")
 - Shield Deposit
 - Woolworths Deposit
 
+**Money-transfer redemption as a payment/funding method (RECORDED/OWNER 2026-11-19):** the owner states **Standard Bank Instant Money redemption** and **Nedbank Cashout** ADD to the Kazang wallet balance — treat them as payment/funding methods alongside the deposits above. Live catalog confirms both (`nedbankCashOut` cat `Money Send` val 0.0; `standardBankInstantMoneyRedeem` in prior RE). NOTE: prior RE (`SALES-SYSTEM-UNIFICATION.md`:103-111) recorded these as wallet-DEBITING payouts — conflict flagged; verify with `kazang session` before/after the next real transaction. Internal only, never quoted to customers (Rule 13).
+
 **Gaming category** (`GAMING` header) — 13 products (cross-referenced with SAVEPOINT-v1-20261027 catalog + DIGIVAS-CONNECT-DESCRIPTIONS):
 Betway Bucks, Hollywood Bets, OTT Voucher, Bet.co.za, LottoStar, BluVoucher, Marshalls World of Sport, TabGold, YesPlay, Steam, Uber, Easyload Voucher, 1Voucher.
 Gaming products are 18+ regulated — see KAZANG-PRODUCT-CATALOG.md §3 for betting rules (16-digit PIN, non-refundable, escalation via Trusted Centre).
