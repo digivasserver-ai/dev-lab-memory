@@ -1474,14 +1474,3 @@ Owner supplied credentials in chat; written to `/root/.config/kazang/creds.env` 
 | Kazang MCP read tools now report valid | `kazang_session_status` → response_code 0 / status valid; `kazang_balance` → 0.01; `kazang_product_menu` → ok | VERIFIED 2026-11-19 |
 | Teams notified: Build to pull catalog / seed bot catalog (rowid 350), Sales Rep may quote verified prices (rowid 351) | in-house relay | VERIFIED 2026-11-19 |
 | Balance still R0.01 — no vend possible until funded; spend remains owner-gated. Credentials deleted per runbook, never committed | `creds.env` absent after reauth; evidence gate | VERIFIED 2026-11-19 |
-
-### Ozow funding ON HOLD pending real customer (VERIFIED 2026-11-19)
-Owner directive: "let wait for a customer and test" — do NOT initiate wallet funding / SMS payment link until a REAL customer request arrives.
-| what | evidence | status |
-|---|---|---|
-| Re-auth complete, session valid `1784244a…` (response_code 0), live catalog 1119 products / 107 categories | MCP `kazang_session_status`/`kazang_product_menu`, Build relay 354 | VERIFIED 2026-11-19 |
-| Dry-run step 1 VERIFIED for test `0600000000` R50 (conf 147433) and validated customer number `0849196650` R50 test (conf 147434) — both HTTP 200, response_code 0, NO SMS, balance unchanged R0.01 | `kazang loadfunds --dry-run` before/after balance | VERIFIED 2026-11-19 |
-| Owner gave blanket approval for sales/customer requests BUT no real amount supplied; R50 was a test placeholder only — must not send link with guessed amount | owner chat: "every sale a customer request has my approval for this" + "let wait for a customer and test" | VERIFIED 2026-11-19 |
-| Teams informed: Sales Rep rowid 360 (hold, OTT R4 enquiry already answered, await customer decision), Build rowid 361 (hold, keep artifacts ready) | in-house relay | VERIFIED 2026-11-19 |
-| Gates remain OFF: MCP act=OFF, owner-gate=OFF; no SMS link minted, no money moved | flag check `kazang-mcp/act-enabled`, `owner-gate-enabled` | VERIFIED 2026-11-19 |
-| Flow when customer ready: real number + amount → step 1 (dry-run) → show confirmation → explicit owner go → enable owner gate → step 2 (SMS link) → customer pays → balance rises | CLI/MCP code: `requestPaymentURL` (product 20066, amount=rands×100) → `requestPaymentURLConfirm` (owner-gated) | RECORDED 2026-11-19 |
