@@ -13688,3 +13688,39 @@ Do not repeat:
 - Do not trust rc=0 from git push without checking exit code — signal 36 may have killed the subprocess
 - Do not re-fetch Kazang catalog without re-auth (session expired, response_code 8)
 - Do not omit signal-36 trap (`trap '' 36`) in any new script
+## 2026-11-19T16:30:32Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+### Context for a fresh context
+- Lab state at session start: proot on Samsung SM-S721B (aarch64 openSUSE Tumbleweed, Android 17), devlab supervision stack cycling UP/DOWN (last: DOWN - writer pid gone 23s old at 16:15, recovered to UP-ok 41s by 16:16)
+- 30 supervised services per loop_watchdog.sh SVC_TABLE (meta-business MCP added 2026-11-17, count verified 2026-11-19)
+- Always-on memory layer loaded: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST
+- Session opened with "hi", focused on build/development work across relay channels (build/field/ops/admin)
+
+### What was asked for
+- Build-oriented session engineering a WhatsApp sales portal/MCP integration and admin tab automation
+- Reverse-engineer Kazang app endpoints/products for operator offering
+- Setup Google Workspace MCP link and social automation ON (per ADMIN-TAB-SETUP)
+- Resolve Tumbleweed project error and DevLab supervision stack stability
+- Multiple in-house relay exchanges: build→field→ops→admin channels on MCP, Kazang, Google
+
+### What landed
+- No direct file writes or script changes in /root from this session (relay-only knowledge work)
+- Session concluded with "i downloaded the json" — user downloaded a credential JSON (sensitive; do not commit)
+- Key references recorded: DevLab Supervisor + TUI Build Document; ADMIN-TAB-SETUP.md for Google Workspace; INHOUSE-RELAY.md for channel protocol
+- Kazang RE discussed: static RE of net.kazang.phoenix (ANDROID-RE-REFERENCES.md); product catalog expired (response_code 8, KAZANG-REAUTH.md)
+- Google MCP status verified: hf-mcp-server working (4 tools, token from /root/.profile); adb reverse wrong for OAuth callback (shared loopback)
+- Tumbleweed error noted: access blocked (organisation-restricted); project error referenced but not debugged in-session
+
+### Open threads
+- Google Workspace MCP OAuth: headless auth helper /root/gws_auth.py exists; one remaining human step (Google password) not completed
+- Kazang session expired (response_code 8): re-auth required via /root/kazang_reauth.sh before catalog/prices usable
+- WhatsApp portal build: design discussed but no code produced in this session; scope confirmed: take & record orders, autonomy fully, customer-side confirm only
+- DevLab supervision stack: writer pid cycles DOWN/UP; root cause (proot-distro --kill-on-exit append) documented F-039b; --no-kill-on-exit fix applied but writer still flips
+- MCP integration: Google/Facebook/Meta Business Suite connection pipeline not completed; in-house relay messages remain at "discuss" stage
+
+### Do not repeat
+- Do not attempt kazang catalog/price checks without re-auth (response_code 8 blocker — KAZANG-REAUTH.md)
+- Do not hardcode wireless IP:port for ADB (rotates every restart; use /root/adb_main.sh product:r12s identity F-002)
+- Do not treat empty/probe-killed results as conclusive (INCONCLUSIVE rule F-012)
+- Do not skip signal-36 trap: `trap '' 36` must be first line of any new script (F-010)
+- Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
