@@ -13758,3 +13758,10 @@ Do not repeat:
 - Do not manufacture verified facts from session text that is not determinable from commands/data.
 - Do not omit the `ses_e11e0f579ffeKjJlX7xuydJyEY` identifier in the handoff entry.
 - Do not commit credential-shaped strings, tokens, or keys to any git repo.
+## 2026-11-19T17:43:08Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+- **Context**: Build session on WhatsApp portal/MCP setup, social media integrations (Facebook/Twitter/TikTok), Google MCP status; devlab supervision stack fluctuating (UP/DOWN alerts at 15:20, 15:25, 15:36, 15:40)
+- **What was asked**: Set up WhatsApp Business Platform MCP, configure Facebook/Meta Business Suite & Ads Manager, Twitter and TikTok MCPs; verify Google MCP credentials; update docs; run devlab init and memory sync
+- **What landed**: WhatsApp Business Platform AI knowledge documented; MCP configs noted (9-tool social, 22-tool suse-linux, 8-tool kazang, 9-tool meta-business); Google client secrets (client_secret_493372591190-teth) examined; DevLab health alerts recorded; parity 0/0 on commit; devlab init + memory sync commands issued
+- **Open threads**: Full Google MCP status verification; complete WhatsApp portal development; social media MCP registrations; Twitter/TikTok MCP setup
+- **Do not repeat**: Long WhatsApp knowledge paste; repeated "hi" messages; individual competitor analysis notes; standalone "check systems" / "read all docs" turnstiles
