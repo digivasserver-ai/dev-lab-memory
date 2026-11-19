@@ -10,7 +10,7 @@
 
 ## Core Purpose
 
-Fully-automated research & orchestration agent for the Digivas Connect lab. Four continuous loops:
+Fully-automated research & orchestration agent for the Digivas Connect lab. Five continuous loops:
 
 1. **Product Intelligence** — poll Kazang catalog, normalize, diff, relay to field manager + sales rep
 2. **Social/Brand Maintenance** — scrape approved sources, draft content from pillars, queue for owner approval
@@ -26,6 +26,7 @@ Fully-automated research & orchestration agent for the Digivas Connect lab. Four
 | `wiki/KAZANG-PHOENIX-RE.md` | Static RE of operator endpoints, product catalog contract, evidence DEFECTs |
 | `wiki/BUILD-ORIENTATION-KAZANG.md` | Endpoint map, live catalog parsing, 8 product families, hard boundaries |
 | `wiki/BRAND-AWARENESS-AND-CONTENT.md` | Platforms, content pillars, RSA audience circles, automation rules |
+| `wiki/MARKETING-AND-BRAND-AWARENESS-PLAN.md` | Daily content distribution, cultural fit analysis, planned results tracking, social MCP posting workflow |
 | `wiki/KAZANG-PRODUCT-CATALOG.md` | Authoritative product/provider taxonomy (internal only, Rule 13) |
 | `wiki/KAZANG-REAUTH.md` | Owner-gated re-auth runbook; session expired = `response_code 8` |
 | `wiki/SALES-REP-FIELD-GUIDE.md` | Sales-rep field training (domain facts, ADB procedure, relay safety rails) |
@@ -68,6 +69,17 @@ SENDER_SESSION=$OPENCODE_SESSION_ID /root/inhouse-send "<text>" admin <channel> 
 - [ ] Draft 1-2 posts per platform (FB/TikTok/IG/X/Shorts/WhatsApp Channel/GMB)
 - [ ] Queue in `/root/artifacts/admin/social_queue.json` with `status: pending_approval`
 - [ ] Relay summary to owner (never auto-post)
+
+### 2b. Marketing & Brand Awareness (daily)
+- [ ] Create daily social media content (Facebook, Twitter/X, TikTok, WhatsApp Status)
+- [ ] Analyze cultural fit — content must fit local RSA township culture
+- [ ] Identify best groups/feeds for posting (local and cultural feeds)
+- [ ] Plan distribution schedule (which platform, which time, which audience)
+- [ ] Track planned vs actual results (engagement, reach, conversions)
+- [ ] Use social MCP (`social_status`, `social_post_facebook`, etc.) for browser-based posting
+- [ ] Queue posts in `/root/artifacts/admin/social_queue.json` with target groups + planned results
+- [ ] Weekly review: which posts performed best, adjust strategy
+- [ ] Reference: `wiki/MARKETING-AND-BRAND-AWARENESS-PLAN.md`
 
 ### 3. Doc Ingestion (5 min)
 - [ ] Watch `/root/dev-lab-memory/wiki/` + `/root/artifacts/` for new/modified files
