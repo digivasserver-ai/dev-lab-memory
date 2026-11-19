@@ -1712,3 +1712,13 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Competitive deltas: their registration/phone-link gate vs our frictionless conversational sale; native Flows vs our free-form AI; 4 payment rails incl. own wallet vs our Ozow-only + expired Kazang session; BSP trust badge; stated min/max guardrails | comparison with VAS-APP-PRODUCT-MAP | VERIFIED 2026-11-19 |
 | EVIDENCE HANDLING: raw MP4 + frames contain internal lab UI (Termux tabs, system-prompt text) — kept ONLY in `/root/artifacts/captures/`, NOT copied into the git memory repo and NOT for upload | capture location + evidence gate F-014 | VERIFIED 2026-11-19 |
 | Recorded in `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4c | file | VERIFIED 2026-11-19 |
+
+### Prepaid24 development/architecture inference (RECORDED 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| Official WhatsApp Business Platform (Cloud API), not a companion link — "Business Account" header + "Managed by Prepaid24 - Transact" footer | phone UI, frame reads | VERIFIED 2026-11-19 |
+| Uses WhatsApp Flows (native validated forms), interactive lists and reply buttons | phone UI; Meta Flows docs | VERIFIED in UI / RECORDED product identity |
+| wa.me/message/JGGTMEJFCEJ3I1 = Click-to-WhatsApp business link | webfetch resolved to "Start Support Query" | VERIFIED 2026-11-19 |
+| Customer account DB keyed on phone, cart/order service, wallet ledger, multi-provider payments; likely rules/state-machine bot not LLM | behaviour inference from the recorded flow | INFERRED (strong/moderate) |
+| Exact vendor, language, framework NOT knowable — web search 402, site 403 | tool errors | INCONCLUSIVE (do not claim) |
+| Recorded in `PREPAID24-WHATSAPP-PORTAL-REFERENCE.md` §4d | file | VERIFIED 2026-11-19 |

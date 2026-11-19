@@ -157,6 +157,25 @@ Owner drove the real bot while a screen recording was captured (176 s). Frames w
 4. "Managed by Prepaid24 - Transact" + verified business badge on every screen — BSP trust signal we lack on the companion link.
 5. Min/max guardrails are stated up-front (R10–R3,000) — our product map has denominations but no explicit per-product limits surfaced to customers.
 
+## 4d. How they likely built it — architecture inference (RECORDED 2026-11-19)
+
+Honest boundary: the **exact vendor, language and framework are NOT knowable from outside** — public web search returned 402, `prepaid24.co.za` returns 403. What follows separates what was **observed** from what Meta's docs say such artifacts imply.
+
+| artifact observed on the bot | what it proves | confidence |
+|---|---|---|
+| Chat header says **"Business Account"**; every screen footer "Managed by Prepaid24 - Transact · Learn more" | Official **WhatsApp Business Platform (Cloud API)**, onboarded with a business identity — NOT a personal/companion link like ours | VERIFIED in UI (2026-11-19) |
+| Native multi-step in-app forms with progress bar, client-side email validation, radio lists, Amount field, "Add to Cart" | **WhatsApp Flows** (Meta's structured-interaction product) — defined/configured Flow JSON, not plain text. Meta docs: `developers.facebook.com/.../whatsapp/flows/` | VERIFIED in UI; RECORDED that this is the Flows product |
+| "Products" screen was a scrollable list with an image per row | **Interactive list message** (Cloud API) rather than typed text | VERIFIED in UI |
+| "View Products", "Let's Go", "Yes" replies appeared as tappable grey button bubbles | **Interactive reply buttons** (Cloud API) | VERIFIED in UI |
+| Support link `https://wa.me/message/JGGTMEJFCEJ3I1` resolves to a WhatsApp "Start Support Query" page | **Click-to-WhatsApp short link** / business profile entry — typical of a BSP onboarding or FB/IG click-to-chat ad | VERIFIED (webfetch) |
+| "confirm that [number] is the number registered with Prepaid24" + "could not find your number on our database" | A **server-side customer account DB keyed on phone number**, with registration + lookup — not a stateless FAQ bot | INFERRED (strong) |
+| OTT min/max guardrails, cart, 4 payment rails incl. their own "SmartFund" wallet | Backend order/cart service + payment orchestration + ** wallet ledger**. The wallet is what enables instant vending after payment | INFERRED (strong) |
+| Reply texts are exact, deterministic, state-machine like (reset → welcome → confirm → section → amount → cart → checkout) | Likely a **rules/flow-engine chatbot**, not a free-form LLM agent — contrasts with our AI Sales Rep | INFERRED (moderate) |
+
+**Likely stack shape (inference, notVerified):** Meta Cloud API (possibly via a BSP/tech provider — the "Managed by" footer is consistent with BSP onboarding) → webhook receiver → conversation state machine → customer DB + wallet + catalog → payment providers (Ozow, PayShop, EFT) → Flows/list/button message templates. Backend language/vendor unknown.
+
+**What we can copy without their vendor:** the *patterns* — account/phone identity gate, stated min/max guardrails, explicit cart summary before checkout, multiple payment rails, native-flow UX once we are on WABA, and a wallet so vending is instant. Our differentiator stays the AI rep + "my friend" voice.
+
 ## 4. Prepaid24 portal flow (inferred from SA market knowledge)
 
 Based on general knowledge of Prepaid24's WhatsApp portal and similar SA prepaid services:
