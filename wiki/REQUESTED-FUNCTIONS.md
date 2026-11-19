@@ -67,3 +67,20 @@ and whether its APIs are the ones enabled for the wanted services.
   `jp.vds321@gmail.com` token is bound to client `612256346819...` (project
   `direct-volt-515215-g7`). Switching the MCP client path is a separate,
   reversible change once the project mapping is confirmed.
+
+### Update 2026-11-19 18:4x — target account corrected; blocked by org_internal
+
+- Correct target account: **digivas.server@gmail.com** (the earlier jp.vds321 hint was wrong).
+- Confirmed hierarchy: org **digivas-server-org** > project **"My Project 75570"** (`clever-circlet-506613-s4`).
+- First consent attempt failed for two reasons:
+  1. Browser reused the `jp.vds321@gmail.com` session (login_hint is only a hint).
+  2. The app "Tumbleweed" consent screen is **Internal** -> Google returned
+     `403: org_internal` (blocks every @gmail.com account regardless of session).
+- Required console fix in "My Project 75570":
+  - Google Auth Platform -> Audience -> **Make external**.
+  - Audience -> Test users -> add `digivas.server@gmail.com`.
+  - Ensure Gmail/Drive/Calendar/Docs/Sheets/Slides APIs + scopes are enabled
+    (Google+ Domains API is retired and does not cover these).
+- Retry in an incognito tab so the stale Google session is not picked up.
+- Config note: `opencode.jsonc` remains on the working `/root/.secrets/gdrive_client.json`
+  (jp.vds321 client); switch to the `19567723801-...` client after digivas auth succeeds.

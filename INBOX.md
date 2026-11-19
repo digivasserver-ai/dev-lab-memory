@@ -13776,3 +13776,29 @@ Do not repeat:
 **Open threads:** Signal 36 root cause still UNVERIFIED. Some savepoint steps not re-verified after daemon restart. WABA webhook pending (dev artifact only). Kazang re-auth owner-gated.
 
 **Do not repeat:** Do not ignore devlab_init exit 164 (signal 36); retry in parent shell via `run_step`. Do not treat rc=164 from `git diff --cached --quiet` as clean. Do not clear `.git/index.lock` without `ps -eo pid,comm` check. Do not manufacture mirror-drift from single API read. Do not commit credential-shaped strings.
+## 2026-11-19T18:58:39Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**  
+The lab was in a state where the WhatsApp relay needed proper routing configuration. The in-house relay system was being set up with the sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ` as the target for incoming WhatsApp messages. The session began with the user ensuring all incoming WhatsApp messages from the companion device route to the sales-rep session and that healthchecks.io would flag offline status. The lab's relay topology involved multiple opencode tabs (main server, nested 49375 server) and the need to wire contact details into the relay format.
+
+**What was asked for:**  
+The intent was to configure and verify the WhatsApp relay so that all incoming messages from the WhatsApp Business companion device (linked to phone 27641725210) are routed to the sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ`. This included ensuring the in-house relay feed targets the correct session, wiring IN_HOUSE_CONTACT details into whatsapp_feed.py, and understanding the relay communication importance within the team structure. The user also wanted to make note of the sales-rep's responsibility for the WhatsApp relay and his role as the person incharge of both wholesale and retail operations.
+
+**What landed:**  
+- Edited `loop_watchdog.sh` to update the SVC_TABLE line targeting the in-house feed to reference `ses_e11e06607ffeUkwIvLAobawTSZ` (the sales-rep session), and added an explanatory comment above the line explaining why no `--server` flag is needed.
+- Edited `whatsapp_feed.py` to add `IN_HOUSE_CONTACT` field and wire it into `format_prompt`, so the contact details are included in the prompt format for in-house relay messages.
+- Verified that `ses_e11e06607ffeUkwIvLAobawTSZ` is the "Sales-Rep" session per the session table query, and confirmed the main lab server config includes `sales-rep` while the nested 49375 server returns the same session list.
+- Documented the relay topology: main server (`opencode serve --service`) and nested 49375 server, with the in-house feed SVC_TABLE already targeting the sales-rep session.
+- Confirmed that `06672792380` is a customer LID (257066727923803), not the sales-rep contact.
+
+**Open threads:**  
+- The signal-36 exposure problem remains partially unverified — the session touched on signal-36 but did not resolve the root cause of children being killed system-wide.  
+- `termux-wake-lock` cannot be run from inside the proot (EPERM), only from real Termux, so any freeze-countermeasure using it is not available at runtime.  
+- The exact source of signal-36 kills system-wide (git helpers, tar, RPM scriptlets, bg.sh) was not identified in this session.  
+- The `IN_HOUSE_CONTACT` format in whatsapp_feed.py was updated but the full contact details payload was not verified against the actual data structure.
+
+**Do not repeat:**  
+- Do not assume `termux-wake-lock` works from inside the proot — it does not (tested EPERM).  
+- Do not re-run the signal-36 forensic without the `trap '' 36` safeguard; every script must have `trap '' 36` as the first line.  
+- Do not overwrite INBOX.md; this file is appended to by the caller.  
+- Do not ignore the in-house relay SVC_TABLE line — it must reference the correct sales-rep session ID.
