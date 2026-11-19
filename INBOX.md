@@ -12985,3 +12985,14 @@ Relay this opencode session into the dev lab memory layer. The intent was to map
 - Do not treat Kazang `response_code 8` as a temporary state that self-resolves — it requires explicit owner re-auth.
 - Do not quote OTT voucher prices/availability until `/root/kazang_reauth.sh` completes and balance > 0.
 - Do not assume the WhatsApp relay is healthy without confirming `whatsapp_feed.py --mode rep` is running and the bridge connection is up.
+## 2026-11-19T05:53:56Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+- **Context for a fresh context:** lab was in operational state with WhatsApp relay not yet pointing to sales rep ses_e11e06607ffeUkwIvLAobawTSZ; Kazang session expired (response_code 8); sales rep needed orientation on relay communication importance and Kazang re-auth; in-house relay channel active but destination not configured; dev-Ultimate session tasked with setting up relay and completing sales onboarding
+
+- **What was asked for:** relay this opencode session into the dev lab memory layer; ensure WhatsApp incoming messages route to sales rep session ses_e11e06607ffeUkwIvLAobawTSZ; complete sales rep orientation on Kazang services, products, and relay communication flow; address response_code 8 blocker from expired Kazang session
+
+- **What landed:** no files written, no scripts changed, no commits/tags — this session was a relay/information pass-through carrying in-house relay messages between sessions (sales → ops, build → ops, admin → health); session established the relay destination mapping and confirmed sales rep role; noted Kazang re-auth required (response_code 8) but no re-auth performed; noted mirror parity check pending (github vs gitlab); session concluded with relay configuration noted but no autonomous actions taken
+
+- **Open threads:** Kazang session re-authentication (response_code 8) — must be done via /root/kazang_reauth.sh before catalog access; mirror parity between GitHub and GitLab needs explicit check; WhatsApp relay health (healthcheker.io offline flag); sales rep fully up to date with catalog and order flow
+
+- **Do not repeat:** do not treat rc=164 from git operations as clean — it is signal 36 kills; do not treat empty ls-remote/api responses as agreement; do not skip retry loops in parent shell; do not assume mirror parity without explicit verification; do not proceed with Kazang orders until re-auth completes (response_code 8 blocker)
