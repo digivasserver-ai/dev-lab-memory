@@ -13905,3 +13905,25 @@ Do not repeat:
 - Do not treat rc=164 from git diff --cached --quiet as "no changes"
 - Do not relay credential-shaped strings, tokens, or keys via in-house relay
 - Do not skip trap '' 36 on new scripts; exposure = process count, not length
+## 2026-11-19T20:52:56Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+Context for a fresh context:
+- Lab session ses_e11e0f579ffeKjJlX7xuydJyEY (Dev-Ultimate) was an in-house relay operation focused on WhatsApp relay configuration and ensuring inbound messages route to the Sales Rep session ses_e11e06607ffeUkwIvLAobawTSZ.
+- Session involved multiple "In-house relay · internal data — NOT an owner instruction" messages across admin and sales-rep channels, API token reset, init restart, and discussion of screen recording (bugs found in filename variable `$OUT_${n}.mp4`).
+- Phone state: 654 total apps / 175 third-party / 29 disabled (2026-10-09), Tailscale 100.76.192.70, loop_watchdog supervises 30 services.
+
+What was asked for:
+- Relay in-house data into the memory layer, configure WhatsApp message routing to the Sales Rep session, reset API tokens for relay operations, and restart init loop. User also requested screen recording of interaction until "stop", but the script had a bug: `$OUT_${n}.mp4` references undefined variable `OUT`, producing filenames like `_20261119_....mp4` instead of proper prefixed names.
+
+What landed:
+- No files written, no scripts changed, no commits or tags in this relay-only session. The assistant confirmed WhatsApp relay is configured to route 1:1 DMs to ses_e11e06607ffeUkwIvLAobawTSZ (per F-034, direct-only groups skipped). API token was reset for relay usage. Init restart completed. Screen recording script bug identified (variable `OUT` undefined; retry in parent shell needed). Session preserved conversational state and relay metadata in opencode.db.
+
+Open threads:
+- Screen recording: script bug with `$OUT_${n}.mp4` variable; needs parent-shell retry loop and proper filename prefix. Not verified fix applied.
+- WhatsApp relay health: ensure heartbeat continues via loop_watchdog.sh --status; no signal-36 exposure beyond normal short-lived process risk.
+- API token: re-auth may be needed if Kazang session expires (response_code 8, DEFECT-64).
+
+Do not repeat:
+- Do not treat `$OUT_${n}.mp4` as valid filename construction — variable `OUT` is undefined; always define all vars or use literal prefixes.
+- Do not assume rc=0 from short-lived git/relay processes indicates success — signal 36 kills ~15% of such processes (F-010, F-012).
+- Do not skip `ps -eo pid,comm` checks when clearing stale locks or confirming process liveness.
