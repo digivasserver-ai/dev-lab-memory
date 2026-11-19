@@ -1493,3 +1493,12 @@ Owner gave explicit go ("every sale a customer request has my approval for this"
 | `0849196650` is a DIFFERENT local number; only a dry-run was run against it (no SMS, no money) after a misread of the owner's "number is wrong" | dry-run confirmation 147440, balance R0.01 unchanged | VERIFIED 2026-11-19 |
 | Rule added to `SALES-REP-FIELD-GUIDE.md`: RSA local `0xxxxxxxxx` = international `+27xxxxxxxxx` = JID `27xxxxxxxxx`; confirm exact number before step 2 | file updated | VERIFIED 2026-11-19 |
 | Lesson: when owner says "wrong number", ask/normalise formats before re-running — do not assume the alternative number seen earlier is the intended one | — | RECORDED 2026-11-19 |
+
+### Ozow payment link SMS delivery finding — link landed on OPERATOR device (VERIFIED/DEFECT 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| Step 2 returned response_code 0 "SMS sent to 27692979929", but customer reported "No message yet" (bridge rowid 2996) | Sales Rep relay + bridge | VERIFIED 2026-11-19 |
+| The `[KAZANG FUNDS]` SMS with Ozow link `https://pay.ozow.io/p/U4QILT7SLQ` is in the **operator device's** SMS inbox (`content://sms/inbox`), sender `+279600302105687` (Kazang gateway), timestamp 07:25:16Z = 53 s after the step-2 call | adb `content query --uri content://sms/inbox`; timestamp math | VERIFIED 2026-11-19 |
+| Conclusion: `msisdn` in `requestPaymentURL` did NOT deliver the link to the customer's handset — the link went to the operator/registered device. The response message is misleading. | — | DEFECT 2026-11-19 |
+| No status/resend/query API exists in CLI or MCP (`grep` of `kazang`/`kazang_mcp.py`) — cannot query link state; only re-run step 1+2 with a fresh confirmation_number. | grep | VERIFIED 2026-11-19 |
+| Owner directive pending on how to deliver the link to the customer (manual forward of `pay.ozow.io/p/U4QILT7SLQ` vs other path). Do NOT resend or forward without owner go. | — | RECORDED 2026-11-19 |
