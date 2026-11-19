@@ -13417,3 +13417,10 @@ Do not repeat:
 - Do not treat `rc=164` from git operations as a clean bill of health; always retry in the parent shell.
 - Do not ignore signal 36 in short-lived processes — it is the default TERMINATE disposition for `traced_perf`.
 - Do not rely on `[ -s pidfile ]` for liveness — a stale pidfile is non-empty while its process is dead (DEFECT-16).
+## 2026-11-19T12:05:00Z — relayed from Digivas Connect WhatsApp platform setup (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+- Context: Kazang session expired (response_code 8), product intel loop paused; re-authenticated (response_code 0) loop resumed. Build working on Ozow integration, Prepaid24 WhatsApp portal, competitor analysis, WhatsApp Sales Portal Architecture. Real customer 27817825523@s.whatsapp.net wants OTT R20 (18+ confirmed).
+- Asked for: Relay opencode session into dev lab memory layer; configure sales rep first-contact dialog + product menu; document Ozow/Prepaid24/Competitor/WhatsApp API provider findings.
+- Landed: OZOW-INTEGRATION.md added+pushed; COMPETITOR-ANALYSIS.md added+pushed; WhatsApp Sales Portal Architecture added; Prepaid24 WhatsApp interactive messages updated; Company WhatsApp portal verified active; product catalog parsing resumed after Kazang re-auth; first-contact dialog updated with Prepaid24-style numbered menu + guided selection.
+- Open threads: Signal 36 root cause unverified; real customer order awaiting owner go for funding/payment link; intermediate steps not individually re-verified.
+- Do not repeat: treat rc=164 from git diff as "no differences" (it signals kill); assume mirror parity without running parity check; skip Kazang re-auth before product intel loop.
