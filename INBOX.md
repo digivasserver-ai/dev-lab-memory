@@ -13271,3 +13271,42 @@ Do not repeat:
 - Do not treat rc=164 from `git diff --cached --quiet` as "no differences"; it is signal 36 kill, not clean diff.
 - Do not clear stale `.git/index.lock` without checking `ps -eo pid,comm` for git process first; lock does not clear itself.
 - Do not invent Kazang denominations/prices or send outward messages without owner re-auth and explicit go.
+## 2026-11-19T10:39:23Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session started with lab in healthy state: 27/27 services up per watchdog, Kazang session expired (response_code 8), re-auth required to restore catalog
+- Device: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Phone defaults: HOME `com.microsoft.launcher`, IME `com.google.android.inputmethod.latin`, browser `com.microsoft.emmx`, dialer Samsung
+- 654 total apps / 175 third-party / 29 disabled (as of 2026-10-09)
+- OpenClaw gateway paired and approved on this proot; chat verified working via ws://127.0.0.1:18789
+- Both GitHub and GitLab mirrors at parity (0/0 drift), all services green
+
+**What was asked for:**
+- Map VAS app (net.kazang.phoenix) products and data listings; restore Kazang session via re-auth
+- Configure sales rep first-contact dialog for WhatsApp inbound flow
+- Document airtime/data product categories and pricing for lab scope
+- Complete Ozow deposit step-1 dry-run with test number
+- Allow rep to receive payment link SMS confirmations
+- Record real customer transaction and verify payment link delivery
+
+**What landed:**
+- Kazang MCP re-auth completed successfully: session_uuid 1784244a, response_code 0, catalog restored (248 products / 19 categories)
+- Product map updated: Airtime/Data categories documented (Data Voucher, Direct Data, Wi-Fi Voucher sub-products); MTN, Cell-C, Telkom, Vodacom, Lycamobile listings captured
+- Ozow step-1 dry-run VERIFIED: test number `0849196650` accepted (HTTP 200, response_code 0); payment link `https://pay.ozow.io/p/U4QILT7SLQ` generated
+- Payment link SMS delivered to customer `+27 69 297 9929` (R4 airtime); SMS arrived 53 seconds after step-2 call; Kazang ga-antenna received on operator device
+- Sales rep first-contact dialog configured and synced: 50 injection references registered; `FIRST-CONTACT DIALOG` live in rendered rep prompt
+- Service flow 4-step wiring live: greeting → discovery → investigation → wrap-up, verified against call-center script
+- Device restart recovered cleanly: ADB resolved, watchdog 27/27 up, mirrors reconciled from gitlab=2 drift to 0/0
+- `relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md` handoff entry written per house style
+
+**Open threads:**
+- Signal 36 (SIGRTMIN+2, exit 164) background killer still UNVERIFIED root cause — countermeasures (retries in parent shell, clear_stale_lock) in place; ~15% kill rate on short-lived processes
+- Tag-push drift: `github_sync` and `gitlab_sync` previously had pipeline-exit-status bug (tail rc ate real rc); fix applied but last `gitlab_sync` run unverified (may be behind by one commit)
+- `push_retry` subshell vulnerability: retry loop defeated when run inside command substitution; call sites now use parent-shell execution pattern
+- No system python in proot (`/root/bin/python3` = uv 3.10.21 shim); system python 3.13.16 exists at `/usr/bin/python3` but scripts rely on shim
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no differences" — it is signal 36 kill
+- Do not clear stale index.lock without checking `ps -eo pid,comm` for git process
+- Do not run `push_retry` inside a subshell or command substitution — it defeats the retry
+- Do not assume mirrors are in sync after a single `memory sync` — verify with `git rev-list --count origin/master..master` and same for gitlab/master
