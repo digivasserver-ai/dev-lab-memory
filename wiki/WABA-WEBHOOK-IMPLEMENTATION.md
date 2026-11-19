@@ -47,3 +47,5 @@ Both are built and syntax-verified (`py_compile` PASS). Neither is supervised ye
 3. Add send client using documented `POST /{Phone-Number-ID}/messages` (verify fields)
 4. Add 24-hour window tracking, template approval sync, opt-in/opt-out records
 5. Wire into a venv + wrapper with `trap '' 36`, then supervise if it goes live
+
+**Port note (2026-11-19):** default port changed 8793 → 8794 — 8793 is now owned by the supervised meta-business MCP HTTP service. Selftest re-run PASS after the change.

@@ -1607,3 +1607,16 @@ Owner: "learn that and actually understand it" + "and development".
 | First `/proc/net/tcp` probe was Permission denied — a killed/denied probe is INCONCLUSIVE, not "no listener"; direct connect corrected it | socket `create_connection` → ConnectionRefusedError on 127.0.0.1 and 100.76.192.70:2222 | VERIFIED 2026-11-19 |
 | sshd started; banner SSH-2.0-OpenSSH_10.6; SSH key auth + `tmux ls` over SSH works | ssh `-i id_ed25519_labsh -p 2222` → SSH_OK + devlab session | VERIFIED 2026-11-19 |
 | sshd + tmux NOT supervised by watchdog → idempotent boot guard added to `/root/boot_tasks.sh`, backup `.bak-20261119-tmuxsshd`, `bash -n` OK | file + syntax check | VERIFIED 2026-11-19 |
+
+### meta-business MCP stayed DOWN after SVC_TABLE edit — stale watchdog table (VERIFIED 2026-11-19)
+Build added `meta-business MCP` to `loop_watchdog.sh` SVC_TABLE (`... --http 8793`) and committed 77a7e40, but the running daemon was never restarted.
+| what | evidence | status |
+|---|---|---|
+| `loop_watchdog.sh --status` showed 28/29 up, `meta-business MCP DOWN`, while `/root/meta_business_mcp.py --stdio` (pid 24409) was alive | status + pgrep | VERIFIED 2026-11-19 |
+| Daemon pid 4151 starttime 1199200 ticks vs tmux server created 13:15:38 = 1222894 ticks → daemon predates the SVC_TABLE edit at 13:15:35; `--status` reads the live file but the daemon keeps its in-memory table | `/proc/<pid>/stat` field 22 + `stat -c %y` | VERIFIED 2026-11-19 |
+| A fresh `--http 8793` instance starts fine in foreground → not a code fault, a supervision gap | `timeout 3 python3 meta_business_mcp.py --http 8793` → ready + HTTP listening | VERIFIED 2026-11-19 |
+| First `/proc/net/tcp` / huge-glob probes were denied/timed out → INCONCLUSIVE, not evidence of absence | Permission denied / exit 143 | VERIFIED 2026-11-19 |
+| Restarted daemon (new pid 26143); two stale daemons had to be cleared — pid 3979 was ptrace-stopped (`t`), survived SIGTERM, removed only with SIGKILL | `/proc/3979/stat` state `t`, kill -9 | VERIFIED 2026-11-19 |
+| Final state: 29/29 up, supervision gap none; meta-business HTTP pid 26602, heartbeat writing from 26143 | `loop_watchdog.sh --status` + heartbeat | VERIFIED 2026-11-19 |
+| WABA webhook dev artifact default port changed 8793 → 8794 to avoid colliding with meta-business MCP; selftest still PASS | file + `--selftest` | VERIFIED 2026-11-19 |
+Rule reinforced: **after editing SVC_TABLE, restart the watchdog daemon** — `--status` showing the new service does NOT mean the daemon supervises it.
