@@ -1,11 +1,15 @@
 # WABA Webhook Receiver — Cloud API foundation
 
-**Built**: 2026-11-19 | **Location**: `/root/whatsapp-waba/waba_webhook.py` (306 lines)
+**Built**: 2026-11-19 | **Location**: `/root/whatsapp-waba/waba_webhook.py` (205 lines, stdlib only)
 **Source rules**: `wiki/WHATSAPP-BUSINESS-PLATFORM-REFERENCE.md` (owner paste 2026-11-19)
 
 ## Two components
 
-1. **WABA Webhook Receiver** (`waba_webhook.py`) — Flask + WABA webhook handler + conversation engine (state machine + product flows). Handles inbound messages via HMAC-SHA256 validation. Per-customer session management (SQLite-ready).
+1. **WABA Webhook Receiver** (`waba_webhook.py`) — `ThreadingHTTPServer` + `BaseHTTPRequestHandler`
+   (no Flask, no framework): GET verification handshake, raw-body HMAC-SHA256 validation,
+   timing-safe compare, fast 200 + queue append, wamid dedup persisted to `seen_wamids.json`.
+   **No conversation engine, state machine or product flows exist yet** — earlier revisions of
+   this page described them; they were never written.
 
 2. **WABA Cloud API Client** (`waba_cloud_api.py`) — Meta Graph API client (264 lines). Send message API, message builder API, media upload API. Used for outbound messaging once WABA credentials are available.
 
@@ -24,14 +28,53 @@ unwritten.
 | gate | state |
 |---|---|
 | Meta app credentials (App Secret, verify token, phone-number ID, permanent token) | absent — no `META_*`/`WABA_*` vars and no env file; requires Meta developer/business console access (owner) |
-| Public HTTPS callback URL | none — `cloudflared` is installed but `/root/.cloudflared/` has no tunnel config/credentials; the tailnet IP (100.76.192.70) is not publicly reachable |
+| Public HTTPS callback URL | **partial milestone 2026-11-19**: a Cloudflare quick tunnel did serve the receiver publicly and passed the full handshake/auth suite (see below). But quick-tunnel URLs are ephemeral and rotate with no uptime guarantee, so a durable Meta callback still needs a **named tunnel** — `/root/.cloudflared/` holds no credentials and `cloudflared tunnel login` needs the owner's Cloudflare account. Tailnet IP is not publicly reachable. |
 | Queue consumer / send path | not implemented (deliberate, pending official-doc verification) |
 | Supervision | absent from `loop_watchdog.sh` SVC_TABLE (correct: it would exit without env) |
 
 Promotion order once the gates clear: set `WABA_VERIFY_TOKEN`/`META_APP_SECRET` -> start the
-receiver -> expose it over a public HTTPS tunnel -> register the callback URL and subscribe the
-`messages` field in the Meta app -> confirm the handshake in `/tmp/waba_webhook.log` -> build the
-queue consumer.
+receiver -> serve it over a **named** tunnel (quick tunnel proven; `cloudflared tunnel login`
+needed) -> register the callback URL and subscribe the `messages` field in the Meta app ->
+confirm the handshake in `/tmp/waba_webhook.log` -> build the queue consumer.
+
+## Ingress verification 2026-11-19 (VERIFIED)
+
+Proved the receiver works through a real public HTTPS URL, using Cloudflare quick tunnels and
+probe credentials (`WABA_VERIFY_TOKEN=tunnel-probe-verify`, a throwaway app secret; nothing was
+written to disk and the tunnel was up ~2 minutes).
+
+| public request | result |
+|---|---|
+| `GET /webhook?hub.mode=subscribe&hub.verify_token=<ok>&hub.challenge=CHAL123` | **200 `CHAL123`** |
+| same with wrong token | 403 |
+| unsigned POST | 401 |
+| POST signed with the probe secret | 200, queue row written |
+| exact duplicate POST | 200, `wamids=0`, still one queue row |
+
+**Operational finding that will bite again:** in this proot the default connector never registers.
+`cloudflared tunnel --url ...` prints a `*.trycloudflare.com` URL, but logs stop at
+"ICMP proxy will use … for IPv4" and the public URL answers Cloudflare error **1033**. Cause:
+the proot has **no IPv6** (`curl -6` → 000) while `region1.v2.argotunnel.com` resolves AAAA
+first, so the connector hangs. The working invocation is:
+
+```
+cloudflared tunnel --edge-ip-version 4 --protocol http2 --url http://127.0.0.1:8794 --no-autoupdate
+```
+
+With that, registration logs `Registered tunnel connection … location=jnb04` and public
+requests succeed. The ICMP-proxy warnings about `ping_group_range` are harmless.
+
+Cleanup: tunnel and receiver stopped, `events.jsonl`/`seen_wamids.json` and the probe files
+deleted; only `waba_webhook.py` remains in the directory.
+
+### Defect found while verifying (fix before the consumer)
+
+`extract_wamids()` treats **any** key named `id` as a dedup key, so one message yields
+`wamids=2` — the message `wamid` plus the WABA account `id` from `entry[]`. Dedup itself still
+works (the wamid is unique), but the persisted `seen_wamids.json` fills with account/phone ids
+and the per-event `wamids` count is misleading for the queue consumer. Restrict extraction to
+message-level `wamid`/`id` under `entry[].changes[].value.messages[]` when the consumer is
+written; do not "fix" it by deduping less.
 
 ## Related docs
 

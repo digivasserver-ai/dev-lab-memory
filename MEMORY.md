@@ -25,6 +25,7 @@ Updated: 2026-10-07 00:5xZ | owner: digivas.server@gmail.com | SOLE FOCUS: MCP-a
 - Fix: `trap '' 36` — SIG_IGN inherited across fork+exec, cannot be reset by children
 - Verified: 0/300 kills with trap vs 10-15% without
 - **Sender captured live 2026-11-19:** SA_SIGINFO catcher recorded `sender_uid=9999 code=-1` (SI_QUEUE); `adb ps` resolved the PID to `nobody traced_perf`. Kills occur only while a Perfetto trace with `linux.perf`+`callstack_sampling` is open (10/15 in-window vs 0/100, 0/20 idle; service `init.svc.traced_perf` runs on demand and stops on idle timeout). Detail: `wiki/SIGNAL-36.md`
+- **Proot has no IPv6** (VERIFIED 2026-11-19): `curl -6` → 000 while `curl -4` works, and Cloudflare tunnel hostnames resolve AAAA first, so `cloudflared tunnel --url …` issues a URL but never registers (public side → error 1033). Works with `cloudflared tunnel --edge-ip-version 4 --protocol http2 …`. Detail: `wiki/WABA-WEBHOOK-IMPLEMENTATION.md`
 - 10 wrappers in `/root/` (cargo, rustc, rustup, gcc, bash, sh, xargs)
 - `.profile.d/arm-build.sh` auto-loads on login
 
