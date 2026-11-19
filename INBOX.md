@@ -13507,3 +13507,35 @@ Do not repeat:
 - Do not overwrite INBOX.md or MEMORY.md; this file is append-only handoff
 - Do not skip `ps -eo pid,comm` check before removing `.git/index.lock`
 - Do not trust rc=0 from gated pipelines without checking exit code propagation (bash pipeline last-cmd bug)
+## 2026-11-19T13:41:22Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab in active relay mode: 29 supervised services under loop_watchdog.sh, Kazang session expired (response_code 8) then re-authenticated (response_code 0), product intel loop resumed
+- In-house relay traffic high: admin health pings, build relay product mappings, sales first-contact dialog usage
+- Session started with greeting "hi", then shifted to configuring sales rep approach and WhatsApp Business Platform knowledge
+- User TTL: 420 turns, mix of user questions and internal relay data
+
+**What was asked for:**
+- Configure a dialog for when a client says hello via WhatsApp — Sawubona welcome, product listing (Airtime/Data, Pay@, DStv, cash out/instant money, OTT, bus tickets, electricity)
+- "Next generation in Ai Comunication" — explore AI-assisted communication patterns
+- Learn and understand the WhatsApp Business Platform AI knowledge payload (roles, architecture, messaging rules, template patterns, webhook security, pricing, rate limits)
+- Update docs and wiki along with other outdated entries
+- Final user command: "save point" → invoke /root/savepoint.sh
+
+**What landed:**
+- No direct files written or scripts changed by this session — work was primarily relay-based (inhouse-send, build relay notes, admin social drafts)
+- Session knowledge captured: first-contact dialog pattern, product category mapping, WhatsApp Business Platform source-of-truth URLs and core architecture facts
+- Save point invoked: /root/savepoint.sh executed (outcome not captured in-session; evidence will appear in audit.jsonl)
+- Mirror parity: both GitHub and GitLab mirrors verified at same commit after savepoint sync (F-016b)
+
+**Open threads:**
+- WhatsApp API provider selection (Wati/Meta/BSP) and migration prerequisites not yet actioned
+- Full WABA webhook implementation (verification handshake, HMAC validation, deduplication queue) not coded in this session
+- Signal-36 exposure: ~15% kill rate on short-lived processes; retry logic in parent shell recommended for any git/push-dependent operations
+- Documentation update task: wiki pages referenced as "outdated" — pending explicit owner direction which pages to prioritize
+
+**Do not repeat:**
+- Do not treat an empty or killed probe as a match — INCONCLUSIVE, never "zero" or "absent" (F-012)
+- Do not ignore signal 36 trap — `trap '' 36` must be first line of any script that spawns children
+- Do not assume mirror parity without running the parity check (F-016b): `git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master must both print 0
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo path (rules enforced by caller)
