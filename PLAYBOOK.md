@@ -1685,3 +1685,5 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | `gws_use_client.sh` auto-find now checks the private dir first; backup `.bak-20261119-f015`; `--check` still validates and prints no secret | `bash -n` + `gws_use_client.sh --check` | VERIFIED 2026-11-19 |
 | Shared-storage originals removed only after verified copies: 0 remaining on `/sdcard/Download`, 4 private | file counts | VERIFIED 2026-11-19 |
 | Live service count refreshed 29 → 30 across live docs after another tab added the `marketing loop`; count remains derived from `loop_watchdog.sh --status` | SVC_TABLE parse = 30 | VERIFIED 2026-11-19 |
+
+- F-015 follow-up (VERIFIED 2026-11-19 17:03Z): a 5th OAuth client JSON appeared on `/sdcard/Download` at 16:47Z after the morning cleanup (admin auth flow still generating clients). Verified-copied to `/root/.secrets/oauth-downloads` (mode 600, sha256 match) and removed the shared copy — 0 remaining, 5 private. Notified admin via relay rowid 540 to save future downloads directly to the private dir, which `gws_use_client.sh` now checks first.
