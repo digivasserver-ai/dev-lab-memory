@@ -147,3 +147,21 @@ python3 -c "import json,re,pathlib;s=pathlib.Path('/root/.config/opencode/openco
 3. **Meta Business MCP** — act mode still OFF (ads/pages actions gated). Enable with
    `touch /root/.local/share/meta-business-mcp/act-enabled` when the admin should run Meta surfaces.
 4. **TikTok** — app not installed; `social_post_tiktok` can only use the web upload path.
+
+## Hourly admin work check (added 2026-11-19)
+
+The admin relay was one-way health PINGs only. It now asks the admin tab once an hour whether work is outstanding.
+
+| piece | path / contract |
+|---|---|
+| hourly caller | `/root/admin_workcheck.sh` — called from `admin_loop.sh` `main()` (no new supervised service; the daemon re-runs the script each 300 s pass) |
+| gate | `/root/artifacts/admin/last_work_check` (epoch, advanced only after a successful send); `FORCE_WORKCHECK=1` bypasses for a test |
+| board + log | `/root/inhouse/admin_workboard.jsonl` (open tasks), `/root/inhouse/admin_worklog.jsonl` (collected replies), `admin_workcheck.cursor` — all atomically written, outside git |
+| helper | `/root/bin/python3 /root/admin_workboard.py <add|collect|list|summary|next-task|prepare>`; `/root/bin/admin-task "<text>"` for any tab to queue a task |
+| ask target | `ses_e0c74053affembtDhw1z6P3Ty8` (owner-designated current admin tab), source `ops`, channel `ops` |
+| reply contract | admin replies `WORKCHECK: <status>` in `ops` to `ses_e11e0f579ffeKjJlX7xuydJyEY`; only messages whose `sender_session` has role `admin` in `sessions.json` are collected |
+| safe task rotation | mirror parity, stale-doc sweep, social draft review, `kazang menu` liveness (read-only, **never** re-auth), watchdog health — no spend, no posting, no customer data |
+
+**VERIFIED 2026-11-19:** offline collector test collected exactly the admin `WORKCHECK:` row and ignored a non-admin row; one forced live send produced relay rowid 510 targeted at the current admin session; the hourly gate suppressed an immediate second send. The running `admin_loop_daemon.sh` picks up the new `admin_loop.sh` on its next pass — no restart required.
+
+Note: a `kazang menu` check is read-only; the session expired again at 13:42Z and re-auth stays owner-gated via `/root/kazang_reauth.sh`.

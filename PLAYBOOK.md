@@ -1639,3 +1639,12 @@ Owner: "update docs and wiki along with other outdated". Live state was re-deriv
 | Tarball is restorable: 21,708 listed entries, 21,500 files extracted to a temp dir | `tar tzf \| wc -l` + `tar xzf` + `find` | VERIFIED 2026-11-19 |
 | Remaining script steps were completed from the script's own sequence (audit → commit → tag → tag-only → push-only), not by re-running the backup | savepoint.sh lines 60-90 | VERIFIED 2026-11-19 |
 | Kazang expired again: `kazang menu` → `response_code 8: Session expired`; **the 12:16Z re-auth lasted ~1.5 h**. `kazang session` prints cached uuid/balance even while expired, so it is NOT a liveness probe — use `kazang menu` | `kazang menu` output 13:59Z; admin relay 13:42:53Z | VERIFIED 2026-11-19 |
+
+### Hourly admin work check wired into the in-house relay (VERIFIED 2026-11-19)
+| what | evidence | status |
+|---|---|---|
+| Built `/root/admin_workboard.py` (board, reply log, cursor, safe-task rotation) and `/root/admin_workcheck.sh` (hourly, self-gating), plus `/root/bin/admin-task` wrapper; called from `admin_loop.sh` `main()` with backup `.bak-20261119-workcheck` | files + `bash -n` + `py_compile` | VERIFIED 2026-11-19 |
+| Offline collector test: an admin `WORKCHECK:` row was logged, a non-admin row ignored, cursor advanced and a second pass collected 0 | temp-file test with `ADMIN_WORK_*` overrides (no live relay writes) | VERIFIED 2026-11-19 |
+| Live: forced send → relay rowid 510, source=ops/channel=ops, target `ses_e0c74053affembtDhw1z6P3Ty8`, board-empty branch with a safe task; immediate second run sent nothing | relay `/messages` + `/tmp/admin_workcheck.log` | VERIFIED 2026-11-19 |
+| No new supervised service — the existing `admin research loop` daemon re-runs `admin_loop.sh` each 300 s pass, so the new call takes effect without a restart | `pgrep admin_loop_daemon.sh` + wrapper loop | VERIFIED 2026-11-19 |
+| Boundaries: no spend, no social posting, no PII, no secrets; only role=admin senders' `WORKCHECK:` replies are collected | code contract | VERIFIED 2026-11-19 |

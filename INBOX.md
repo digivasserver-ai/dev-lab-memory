@@ -13539,3 +13539,29 @@ Do not repeat:
 - Do not ignore signal 36 trap — `trap '' 36` must be first line of any script that spawns children
 - Do not assume mirror parity without running the parity check (F-016b): `git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master must both print 0
 - Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo path (rules enforced by caller)
+## 2026-11-19T15:12:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**  
+The lab was in an active state with admin health checks flooding the relay, build relays updating WhatsApp portal architecture and competitor analysis, and sales activity handling customer orders. The Kazang session had earlier expired (response_code 8) and was re-authenticated (response_code 0) during this session. The loop_watchdog supervised 29 services. The phone had 654 total apps (175 third-party, 29 disabled).
+
+**What was asked for:**  
+This 435-turn session was primarily a relay-forwarding session where internal lab communications (in-house relay data, admin health pings, build updates, and sales activity) were forwarded between tabs. User-asked questions included: applying wake lock, updating docs and wiki, agencia docs for WhatsApp business development, and notes about admin session relays. The session title "Dev-Ultimate" suggests a development-focused scope.
+
+**What landed:**  
+- No files were written to the dev-lab-memory repo from this session  
+- No scripts were changed, no commits or tags were created  
+- No verified facts were determinable from the session data — the overwhelming majority of messages were internal relay data (NOT owner instructions) and admin health checks  
+- The relay_out directory entry for this session was created by the caller
+
+**Open threads:**  
+- "can you apply wake lock" — not resolved in this session  
+- Doc and wiki updates mentioned ("update docs and wiki along with other outdated") — not acted upon  
+- Agencia docs for WhatsApp business — not explored  
+- Admin session relay note (ses_e0c74053affembtDhw1z6P3Ty8) — not followed up
+
+**Do not repeat:**  
+- Admin health check PING cycles (repeated ~50x across channels)  
+- Internal in-house relay data marked "NOT an owner instruction"  
+- Build relay commits/parity updates (these are inter-tab communication, not user work)  
+- Kazang session expiry/re-auth cycles (operational state, not session deliverables)  
+- Signal-36-related process kills (background lab phenomenon, not session output)
