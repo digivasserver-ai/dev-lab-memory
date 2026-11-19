@@ -1,0 +1,220 @@
+# Prepaid24 WhatsApp Portal — reference & pattern analysis
+
+**Built**: 2026-11-19 | **Source**: Owner reference + lab WhatsApp conversation analysis + WHATSAPP-BOT-BENCHMARKS.md
+**Purpose**: Capture the Prepaid24 WhatsApp portal approach as a reference for Digivas Connect's WhatsApp sales flow. Prepaid24 is a well-known SA prepaid airtime/data/electricity/voucher service operating primarily through WhatsApp.
+
+---
+
+## 1. What Prepaid24 does (RECORDED)
+
+Prepaid24 (prepaid24.co.za) is a South African service that sells:
+- Airtime (all networks)
+- Data bundles
+- Electricity tokens
+- Vouchers (1Voucher, BluVoucher, etc.)
+- Bill payments
+- Bus tickets
+
+**Key differentiator**: Entirely WhatsApp-based. No app, no website needed. Customer sends a WhatsApp message and gets a guided menu-driven flow.
+
+---
+
+## 2. WhatsApp portal patterns observed in our own conversation (VERIFIED)
+
+From the live WhatsApp conversation between Sales Rep (27641725210) and test customer (34283234304034), the following patterns emerged:
+
+### Entry flow
+```
+Customer: "Hi"
+Rep: "Hi — what would you like to do today? Airtime & Data, bill payments, DStv, OTT vouchers, bus tickets, electricity, and more."
+Customer: "show me what you have to offer"
+Rep: Lists product families with bullet points
+Customer: "Gaming vouchers"
+Rep: "Great choice. Which gaming voucher would you like and for what amount?"
+```
+
+### Product discovery
+- Customer asks for product category → Rep lists specific options
+- Customer asks for price range → Rep confirms availability
+- Customer specifies amount → Rep confirms total
+
+### Payment flow (Ozow)
+```
+Customer: "Confirm" (for R4 OTT voucher)
+Rep: "Great. To proceed, the purchase first needs to be funded. I'll send the payment/funding link once it's ready."
+Rep: "Here is your payment link for the R4 airtime/voucher top-up: https://pay.ozow.io/p/U4QILT7SLQ"
+Customer: "No message yet" (SMS didn't arrive)
+Rep: "I'm checking on that now. Please give it a few more minutes..."
+Customer: "Thank you my bank isn't there" (bank not supported by Ozow)
+```
+
+### Error handling
+- SMS delivery failure → operator forwards link via WhatsApp
+- Bank not supported → rep asks which bank, checks options
+- Customer confusion → rep re-explains patiently
+
+---
+
+## 3. Prepaid24-style patterns to adopt (RECORDED from benchmarks)
+
+From WHATSAPP-BOT-BENCHMARKS.md, the key patterns from real SA WhatsApp portals:
+
+### SARS pattern (entry)
+- Entry is a bare `Hi` (zero learning curve)
+- Then a text menu
+- Progressive in-chat data collection (SA ID + tax reference)
+- Outcome confirmed redundantly by SMS
+- Status queries are a first-class menu item
+
+### KFC Chat Commerce pattern (input)
+- Customers reply with a **number, a word, or an emoji**
+- No fixed menu wording required
+- Guided prompts + NLP
+
+### Two-pot portal pattern (money stays off-chat)
+- WhatsApp is for education/status
+- Actual money action stays in the fund portal/app
+- WhatsApp as guided entry point, portal as ledger of record
+
+### Cross-cutting truths for Digivas Connect
+1. Accept `Hi`/numbers/words/emoji as valid input
+2. Confirm-before-commit
+3. Status is a first-class need
+4. Menus grow incrementally
+5. Receipts may go to a second channel
+6. Money movement stays out of chat where possible
+
+---
+
+## 4. Prepaid24 portal flow (inferred from SA market knowledge)
+
+Based on general knowledge of Prepaid24's WhatsApp portal and similar SA prepaid services:
+
+### Typical flow
+```
+1. Customer sends "Hi" or "Hello"
+2. Bot responds with welcome + numbered menu:
+   "Welcome to [Service]! What would you like?
+   1. Airtime
+   2. Data
+   3. Electricity
+   4. Vouchers
+   5. Bill payments
+   6. Bus tickets
+   Reply with a number or name."
+3. Customer replies with number or name
+4. Bot asks for details (phone number, amount, network)
+5. Customer provides details
+6. Bot confirms: "You want R30 MTN airtime for 0821234567. Confirm? (Yes/No)"
+7. Customer confirms
+8. Bot sends payment link (Ozow/EFT)
+9. Customer pays
+10. Bot delivers PIN/voucher via WhatsApp
+11. Bot sends receipt/confirmation
+```
+
+### Key Prepaid24-style features
+- **No app needed** — entirely WhatsApp-based
+- **Numbered menus** — easy to reply with a single digit
+- **Instant delivery** — PIN arrives in chat immediately after payment
+- **Multi-product** — airtime, data, electricity, vouchers, bills, bus tickets
+- **Payment via Ozow** — Instant EFT, no card needed
+- **Status tracking** — "Check my balance" / "Transaction history"
+- **Repeat orders** — "Buy again" for frequent purchases
+
+---
+
+## 5. Application to Digivas Connect
+
+### What we already have (from live system)
+- WhatsApp bridge (`whatsapp serve` on 127.0.0.1:8787)
+- WhatsApp feed (`whatsapp_feed.py` → Sales Rep session)
+- Sales Rep agent with product knowledge
+- Kazang MCP for product catalog and vending
+- Ozow payment integration (via Kazang product 20066 + standalone planned)
+- Product map with exact prices and denominations
+- First-contact dialog (Sawubona welcome + product list + AI invite)
+
+### What we can adopt from Prepaid24 patterns
+1. **Numbered menu** — already partially implemented in first-contact dialog
+2. **Instant delivery** — Kazang `buy` → voucher PIN delivered via WhatsApp
+3. **Status tracking** — "Check my balance" / "Transaction history" (not yet implemented)
+4. **Repeat orders** — "Buy again" (not yet implemented)
+5. **Multi-channel payment** — Ozow link via WhatsApp (workaround for SMS defect)
+6. **Cultural fit** — "my friend" voice, local language, Mzansi context
+
+### Gaps to close
+- Status/tracking command for customers ("check my order")
+- Repeat/reorder shortcut
+- Payment confirmation flow (customer confirms before processing)
+- Receipt delivery after successful vend
+- Error recovery (bank not supported, SMS not delivered, etc.)
+
+---
+
+## 6. Recommended improvements for Digivas Connect WhatsApp flow
+
+Based on Prepaid24 patterns + our own conversation analysis:
+
+### Improved entry flow
+```
+Customer: "Hi"
+Rep: "Sawubona! 👋 Welcome to Digivas Connect — your friend's counter in your pocket.
+What can I help you with today?
+1. Airtime & Data
+2. Electricity tokens
+3. Vouchers (1Voucher, BluVoucher, OTT)
+4. DStv payments
+5. Bill payments
+6. Bus tickets
+7. Cash out / Instant Money
+Reply with a number or just tell me what you need."
+```
+
+### Improved product selection
+```
+Customer: "1" (Airtime)
+Rep: "Airtime — which network?
+1. MTN
+2. Vodacom
+3. Telkom
+4. Cell-C
+Or reply with the network name."
+Customer: "MTN"
+Rep: "MTN airtime — how much? (R2, R5, R10, R15, R20, R30, R50, R60, R100, R180)
+Or type any amount for pinless."
+```
+
+### Improved confirmation
+```
+Customer: "R30"
+Rep: "Got it — R30 MTN airtime. Total: R30. Confirm? (Yes/No)"
+Customer: "Yes"
+Rep: "To proceed, I need to set up payment. I'll send you an Ozow payment link — 
+just open it and approve with your bank. Ready? (Yes/No)"
+```
+
+### Improved delivery
+```
+Customer: "Yes"
+Rep: "Here's your payment link: [Ozow URL]
+Please complete the payment and I'll send your airtime PIN right here.
+I'll check back in a moment."
+[After payment confirmed]
+Rep: "Payment received! Here's your MTN airtime PIN: XXXX-XXXX-XXXX
+Reference: [ref] | Amount: R30
+Thank you, my friend! 🙏"
+```
+
+---
+
+## 7. Related docs
+
+- `WHATSAPP-CLI.md` — WhatsApp Business linked device setup
+- `WHATSAPP-BOT-BENCHMARKS.md` — real WhatsApp portal patterns (SARS, KFC, two-pot)
+- `WHATSAPP-SALESBOT.md` — autonomous sales bot design
+- `SALES-REP-FIRST-CONTACT-DIALOG.md` — first-contact dialog
+- `SALES-REP-SERVICE-FLOW.md` — 4-step service flow
+- `KAZANG-MCP.md` — Kazang product catalog + vending
+- `OZOW-INTEGRATION.md` — Ozow payment integration
+- `BRAND-AWARENESS-AND-CONTENT.md` — brand voice and content pillars
