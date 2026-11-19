@@ -1648,3 +1648,7 @@ Owner: "update docs and wiki along with other outdated". Live state was re-deriv
 | Live: forced send → relay rowid 510, source=ops/channel=ops, target `ses_e0c74053affembtDhw1z6P3Ty8`, board-empty branch with a safe task; immediate second run sent nothing | relay `/messages` + `/tmp/admin_workcheck.log` | VERIFIED 2026-11-19 |
 | No new supervised service — the existing `admin research loop` daemon re-runs `admin_loop.sh` each 300 s pass, so the new call takes effect without a restart | `pgrep admin_loop_daemon.sh` + wrapper loop | VERIFIED 2026-11-19 |
 | Boundaries: no spend, no social posting, no PII, no secrets; only role=admin senders' `WORKCHECK:` replies are collected | code contract | VERIFIED 2026-11-19 |
+
+### Work-check loop closed end-to-end (VERIFIED 2026-11-19 15:17Z)
+- The first live `WORKCHECK:` reply arrived from the current admin session `ses_e0c74053affembtDhw1z6P3Ty8` (relay rowid 511) and the collector logged it to `/root/inhouse/admin_worklog.jsonl` (`collected=1 cursor=513`).
+- Content was on-task: mirror parity verified at `036f855`, no drift; marketing content strategy complete; next step needs owner social-platform authentication. No spend, no posting, no PII.
