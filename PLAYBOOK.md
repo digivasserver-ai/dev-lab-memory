@@ -1383,6 +1383,29 @@ The pasted static RE report (never committed) claimed APK size `13,093,092 bytes
 Both local files are byte-identical to the on-device APK. The reported hash is the real hash with `3da` dropped; the size matches no file anywhere. Corrected doc written as `wiki/KAZANG-PHOENIX-RE.md` with the right evidence line.
 
 
+### DEFECT-51 — every `zypper ref` failed, and the error blamed the repo when the real fault was an unanswered GPG prompt (found & fixed 2026-11-19)
+
+`zypper ref` ended with `Error retrieving metadata for 'home_Herbster0815': Cannot read input. Bad
+stream or EOF.` The repository was **never broken**. zypper pulled the repo's signing key, did not
+find it in the RPM keyring, and asked `Do you want to reject the key, trust temporarily, or trust
+always? [r/t/a/?] (r):`. With no TTY the read failed and zypper reported that failure as a metadata
+error, which points at the wrong component.
+
+| Step | Evidence | Status |
+|---|---|---|
+| Misdiagnosis: `media.1/media` returns 404 on that repo, read as "repo deleted" | `curl` → 404 (1083 B) — but `repodata/repomd.xml` → **200**, valid XML | RED HERRING |
+| Real cause: the prompt above the error is a GPG key-trust question | full `zypper ref` output, 8 lines above the error | VERIFIED 2026-11-19 |
+| Key served over TLS matches the prompt fingerprint exactly | `curl .../repodata/repomd.xml.key` → `gpg --show-keys` → `29C7 F844 3514 9C42 EE43 8FF0 02BD 4948 C9EC 0F20` | VERIFIED 2026-11-19 |
+| Fix: `rpm --import` that key → refresh clean | `rpm -qa 'gpg-pubkey*'` lists `gpg-pubkey-c9ec0f20-670cfefc`; `zypper ref` → `All repositories have been refreshed.` | VERIFIED 2026-11-19 |
+| Second defect it was hiding: `terminfo-ghostty-1.3.1-47.91` from the disabled `devel:languages:zig` repo, while `ghostty` is the distro 1.3.1-2.2 build | `zypper dup --dry-run` Problem block; `rpm -qi` on both | VERIFIED 2026-11-19 |
+| Fixed by a deliberate vendor change + downgrade onto the distro copy | `--allow-vendor-change --oldpackage --from openSUSE-Tumbleweed-Oss`; afterwards `rpm -qi terminfo-ghostty` → 1.3.1-2.2 / vendor openSUSE; `dup --dry-run` has no Problem block | VERIFIED 2026-11-19 |
+| Neither repo had an installed package depending on it: `home_Herbster0815` supplied **zero** installed packages, so disabling it was never necessary | `zypper packages --installed-only --repo home_Herbster0815` → empty | VERIFIED 2026-11-19 |
+
+**Rule**: run `zypper --non-interactive` in every script so an unanswered prompt fails loudly
+instead of being reported as a repository fault. And read the lines above a zypper error before
+touching repo config — a 404 on `media.1/media` is normal for OBS `rpm-md` repos. Runbook:
+`wiki/ZYPPER-REPO-REFRESH-FIX.md`.
+
 ### Admin research loop — one-shot vs supervisor + sender identity leak (VERIFIED/DEFECT 2026-11-18)
 | what | evidence | status |
 |---|---|---|

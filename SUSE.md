@@ -89,3 +89,19 @@ Note: killing the MCP process mid-session does not make opencode respawn it — 
 | remove_packages | force/cascade unreachable | mapped (PR #2), not exercised live (destructive) |
 
 Local branch `local/tumbleweed-fixes` carries all three fixes: 253 passed, 1 pre-existing fail. Restart opencode to load the dispatcher and command-detection fixes into the running server.
+
+## Repo refresh troubleshooting (added 2026-11-19)
+
+`zypper ref` failing with `Error retrieving metadata for '<repo>': Cannot read input. Bad stream or
+EOF.` is usually **not** a broken repository — it is an interactive GPG key-trust prompt with no
+terminal attached. Read the lines above the error.
+
+Key facts for this lab (VERIFIED 2026-11-19): `home_Herbster0815` serves **zero** installed
+packages; its `media.1/media` 404s (normal for OBS `rpm-md`) while `repodata/repomd.xml` serves 200
+and is valid. The refresh only needed the OBS key imported (`rpm --import` of
+`repodata/repomd.xml.key`, fingerprint `29C7 F844 3514 9C42 EE43 8FF0 02BD 4948 C9EC 0F20`).
+`zypper ref` then ends with `All repositories have been refreshed.`
+
+Do not diagnose from `suse-ops-server`'s repo tooling alone — it reports configuration, not refresh
+state. Full runbook and the second defect it was masking (`terminfo-ghostty` vendor mismatch):
+`wiki/ZYPPER-REPO-REFRESH-FIX.md`, PLAYBOOK DEFECT-51.
