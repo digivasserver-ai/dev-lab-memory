@@ -139,6 +139,16 @@ ZAR1,999 / ZAR150–ZAR3,500 ranges. MiniPay's **Mini Apps** menu lists `Buy CEL
 the earlier capture. Do not assert a cash-out rail from this miniapp. All USDT figures above are
 displayed observations, **not quotable rates**; stock and pricing are dynamic.
 
+## 3d. Fee rule for crypto purchases (owner 2026-11-20)
+
+**5% fee on crypto purchases of airtime, gift cards and flights** (RECORDED from the owner). This
+applies to buying those items with crypto in the wider-range platform; the displayed USDT prices in
+§§3b–3c are **before** this fee unless the screen says otherwise — the captures did not show a
+fee line, so do not state a rounded total to a customer. Whether this 5% **stacks** with the 5%
+1Voucher payment fee or the 10% direct crypto-to-bank payout is **UNVERIFIED** — never quote a
+combined figure. The approved customer-facing disclosure is the short line in
+`wiki/SALES-REP-FIRST-CONTACT-DIALOG.md`.
+
 ## 4. Relation to the money rails
 
 The owner's chain was Kazang → MTN MoMo → 1Voucher → Flash / Solflare / bank → cash. MiniPay adds
