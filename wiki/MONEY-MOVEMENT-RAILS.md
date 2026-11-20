@@ -67,7 +67,9 @@ to 1Voucher and from there into Flash and Solflare and spot bank app into cash."
 | leg | fee | evidence |
 |---|---|---|
 | 1Voucher → Flash deposit | **3%** | RECORDED (owner), not evidenced in app RE |
-| 1Voucher → Solflare crypto | **a fee exists, amount not stated** | RECORDED (partial) — never invent a number |
+| 1Voucher → Solflare crypto | **5%** | RECORDED (owner 2026-11-20: "5% transaction fee applied to all crypto transactions") |
+| **Any crypto transaction** (buy, cash out, eWallet ↔ crypto) | **5%** | RECORDED (owner 2026-11-20) |
+| **Crypto → bank, direct** | **10%** | RECORDED (owner 2026-11-20) — a separate, higher fee than the general 5% |
 | 1Voucher → bank deposit | **5%** | RECORDED (owner), consistent with the lab's earlier "1Voucher 5%" business rule |
 | Kazang → MoMo → 1Voucher | not stated | INCONCLUSIVE |
 | Ozow / bank transfer charges | gateway/bank may charge; Ozow itself charges the consumer nothing per its FAQ | RECORDED from public FAQ — re-verify |
