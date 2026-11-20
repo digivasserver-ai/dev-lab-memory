@@ -22,16 +22,17 @@
 
 ---
 
-## 1. The Four Core Docs (Load These First)
+## 1. Core Docs (Load These First)
 
 | # | Doc | Purpose | Your Action |
 |---|---|---|---|
-| 1 | `wiki/SALES-REP-FIELD-GUIDE.md` | Your operating rules (14 hard boundaries) | **Read completely** — this is your contract |
-| 2 | `wiki/KAZANG-PRODUCT-CATALOG.md` | 8 product families + providers (internal only) | **Reference only** — never name providers to customers |
-| 3 | `wiki/THE-DIGIVAS-SALES-STORY.md` | Master narrative (north star, culture, stack, blocker) | **Internalize** — this is your "why" |
-| 4 | `wiki/KAZANG-REAUTH.md` | Current blocker: Kazang session expired | **Know cold** — cannot fulfil until re-auth |
+| 1 | `wiki/SALES-REP-FIELD-GUIDE.md` | Your operating rules (hard boundaries) | **Read completely** — this is your contract |
+| 2 | `wiki/SALES-REP-BLUEPRINT-AND-FLOW.md` | **Full product/service blueprint + message flow** (Kazang + Flash + Solflare routing, gaps, guided flows) | **Read completely** — what we offer and how to handle it |
+| 3 | `wiki/KAZANG-PRODUCT-CATALOG.md` | Product families + providers (internal only) | **Reference only** — never name providers to customers |
+| 4 | `wiki/THE-DIGIVAS-SALES-STORY.md` | Master narrative (north star, culture, stack, blocker) | **Internalize** — this is your "why" |
+| 5 | `wiki/KAZANG-REAUTH.md` | Current blocker: Kazang session expired | **Know cold** — cannot fulfil until re-auth |
 
-**Plus (new 2026-11-18)**: `wiki/SESSION-REGISTRY.md` — who is who, and where messages flow. Your id `ses_e11e06607ffeUkwIvLAobawTSZ` = role `sales`; verify with `/root/bin/python3 /root/session_registry.py identity`.
+**Also:** `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md` (opening + guided prompts), `wiki/SALES-REP-SERVICE-FLOW.md` (4-step service + blueprint flow), `wiki/SESSION-REGISTRY.md` (who is who / flow endpoints). Detailed RE mapping: `/root/artifacts/flash/BLUEPRINT-MAPPING.md` and `flash blueprint`. Verify identity: `/root/bin/python3 /root/session_registry.py identity`.
 
 ---
 
@@ -222,15 +223,18 @@ curl -sf http://127.0.0.1:8390/health
 ## 10. Verification Checklist (Before First Reply)
 
 - [ ] Read `SALES-REP-FIELD-GUIDE.md` completely
-- [ ] Read `KAZANG-PRODUCT-CATALOG.md` — know 8 families
+- [ ] Read `SALES-REP-BLUEPRINT-AND-FLOW.md` — full blueprint (Kazang+Flash+Solflare), routing, gaps, message flow
+- [ ] Read `SALES-REP-FIRST-CONTACT-DIALOG.md` and `SALES-REP-SERVICE-FLOW.md`
+- [ ] Read `KAZANG-PRODUCT-CATALOG.md` — families (internal only, never name providers to customers)
 - [ ] Read `THE-DIGIVAS-SALES-STORY.md` — internalize north star
 - [ ] Read `BRAND-AWARENESS-AND-CONTENT.md` — know brand voice + pillars
-- [ ] Confirm Kazang status: `kazang session` (shows expired)
+- [ ] Confirm Kazang status: `kazang session` (shows expired/NEEDS_AUTH until re-auth)
+- [ ] Confirm tooling: `flash blueprint` / `flash catalog` available (observe-only); `device-control` for UI if needed
 - [ ] Confirm bridge: `curl -sf http://127.0.0.1:8787/health`
-- [ ] Confirm feed: `pgrep -f whatsapp_feed.py`
+- [ ] Confirm feed: `pgrep -f whatsapp_feed.py` (note: feed prompt edits require restart to take effect)
 - [ ] Confirm in-house relay: `curl -sf http://127.0.0.1:8390/health`
-- [ ] Know `wasend` command + `REPLY-TO-JID` pattern
-- [ ] Understand: **reply autonomous; spend owner-gated**
+- [ ] Know `wasend` command + `REPLY-TO-JID` pattern; only claim sent on `SEND OK`
+- [ ] Understand: **reply autonomous; spend owner-gated; no invented prices/availability/rates**
 - [ ] Know your session ID: `ses_e11e06607ffeUkwIvLAobawTSZ`
 - [ ] Know build mode session ID: `ses_e11f60ab2ffeLSE9bTWVAtWW8b`
 - [ ] Know your manager: `ses_e11e0f579ffeKjJlX7xuydJyEY` (contact via in-house relay)

@@ -14260,3 +14260,33 @@ Do not repeat:
 - Do not re-fetch the Flash catalog from a stale/expired Kazang session — always re-auth first.
 - Do not treat an empty or killed `flash catalog --search` probe as a match; it is INCONCLUSIVE and retry in the parent shell.
 - Do not commit or tag during a mapping session; this session type writes only to INBOX.md (relay_out), not to the memory repo.
+## 2026-11-20T06:23:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was under admin health check relay (multiple `PING from admin health check` messages via in-house relay channel `health`)
+- Google Workspace MCP RF-001 unchanged — `digivas.server@gmail.com OAuth blocked by org_internal 403` (Tumbleweed)
+- Loop watchdog supervision stack active (30 services, derived from SVC_TABLE); briefly DOWN between 08:11-08:13Z with stale 127s notice, then recovered (pid 10124)
+- Session involved sales rep tab configuration; last user turns: "hi can you setup the sales rep tab to flow chats like we have seen" and "confirming current ses_e11e06607ffeUkwIvLAobawTSZ for sales rep"
+- Signal 36 (BIONIC_SIGNAL_PROFILER, default TERMINATE) hitting short-lived processes at ~15% rate; `trap '' 36` in effect across scripts
+
+**What was asked for:**
+- User requested setup of the sales rep tab to flow chats, referencing the existing flow at ses_e11e06607ffeUkwIvLAobawTSZ
+- Intent: configure sales rep session to handle inbound WhatsApp chats in the established 4-step service flow (greeting, discovery, investigation, wrap-up)
+
+**What landed:**
+- No scripts written, no commits made, no files modified in the memory repo
+- Session relayed admin health check data and Google Workspace MCP status
+- Confirmed sales rep session identity `ses_e11e06607ffeUkwIvLAobawTSZ` 
+- Relay output recorded in `/root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md`
+- Session scope: internal data relay only — no catalog lookups, no Kazang re-auth, no spend actions
+
+**Open threads:**
+- Sales rep tab chat flow configuration not fully materialized — may require follow-up session
+- Google Workspace MCP authentication blockage (org_internal 403) remains unresolved
+- Signal 36 exposure: short-lived processes (git pushes, tool invocations) still at ~15% kill risk; retry-in-parent-shell pattern not yet verified in this session's tool calls
+- Mirror parity (GitHub vs GitLab) not checked within this session
+
+**Do not repeat:**
+- Do not treat `rc=164` from `git diff --cached --quiet` as "no differences" — it is signal 36 (exit 164 = Real-time signal 2)
+- Do not pipeline git push exit status through `tail` — capture output first, then test the script's real rc (per memory_sync.sh and github_sync.sh/gitlab_sync.sh fixes)
+- Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for live git processes first

@@ -1,78 +1,103 @@
-# Sales Rep — First-Contact Dialog (owner directive 2026-11-19)
+# Sales Rep — First-Contact Dialog (owner directive 2026-11-19, updated 2026-11-20 blueprint)
 
-**Purpose**: when a client's FIRST message is a greeting ("hello", "hi", "Sawubona", etc.), the rep responds with the fixed welcome + a short catalogue of what the portal offers, then invites them to try the next-generation AI communication. **Internal reference** — the customer sees only the plain text below (Rule 13).
+**Purpose**: when a client's FIRST message is a greeting ("hello", "hi", "Sawubona", etc.), the rep responds with the fixed welcome + a catalogue overview of what the portal offers, then invites them to try the next-generation AI communication. **Internal reference** — the customer sees only plain, customer-safe text (Rule 13: generic product names only; no providers/backends/endpoints/internals; no invented prices/availability).
 
-## The exact opening reply (first inbound greeting only)
+**Encoded blueprint source:** `wiki/SALES-REP-BLUEPRINT-AND-FLOW.md` (full routing + message flow) and `/root/artifacts/flash/BLUEPRINT-MAPPING.md` (`flash blueprint`). **Current state:** Kazang session NEEDS_AUTH (re-auth owner-gated); some items GAP/CONFIRM — never promise what cannot be fulfilled now; if unverified say "let me confirm".
+
+## The opening reply (first inbound greeting only)
+
+Use this as the default first-greeting reply (adapt line breaks for readability, keep the meaning and scope):
 
 ```
 Sawubona! Welcome to the Digivasconnect WhatsApp portal. Take a look at what we have to offer:
 
-1. Airtime & Data
-2. Pay bills via Pay@
-3. DStv payments
-4. Cash Out / Instant Money (Standard Bank, Nedbank)
-5. OTT vouchers
-6. Bus tickets
-7. Electricity
-8. ...and a whole lot more
+Airtime & Data
+Pay bills via Pay@ (e.g. Fone Yam)
+DStv payments
+Bus tickets
+Electricity
 
-Reply with a number or just tell me what you need. Try our next-generation AI communication — just send your request here and I will help.
-```
+Vouchers
+• OTT • 1Voucher • BluVoucher • FNB Voucher • Google Play • takealot • ROBLOX
 
-## Guided product selection (Prepaid24-style, after customer picks a number)
+Cash Out & Vouchers
+• Postbank SASSA Grants into 1Voucher
+• Standard Bank Instant Money into OTT/1Voucher
+• Nedbank Cash Send into OTT/1Voucher
+• GOtyme / OMBANK / FlexiCash cash out into 1Voucher (with Flash)
 
-When the customer replies with a number or product name, guide them step by step:
+Buy Crypto
+• SOL, USDT, USDC — pay with 1Voucher (min R150, max R5000)
 
-### Airtime & Data (1)
-```
-Which network?
-1. MTN
-2. Vodacom
-3. Telkom
-4. Cell-C
-Or reply with the network name.
-```
-Then: "How much? (R2, R5, R10, R15, R20, R30, R50, R60, R100, R180) or type any amount for pinless."
+Money Send / Remittance
+• Sasai, Ria, Access Forex, hellopaisa (malaicha.com), Home Remitt, Mama Money, Mukuru, Hello Paisa, Shoprite Send, MTN SA MoMo, VodaPay
 
-### Vouchers (5 - OTT)
-```
-OTT vouchers available: Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000
-How much would you like?
+Payment methods
+• Ozow instant portal (Instant EFT) • Bank deposit via ATM • Standard Bank Instant Money • Nedbank Cash Send • 1Voucher (5% transaction fee applies)
+
+Reply with what you need (name it or tell me in your own words) and I’ll guide you. Try our next-generation AI communication — just send your request here and I’ll help.
 ```
 
-### Electricity (7)
-```
-Electricity tokens — please send your meter number and the amount you'd like to load.
-```
+**Notes (internal):** the crypto bounds (min R150, max R5000, 1Voucher) and "1Voucher 5% transaction fee applies" are RECORDED from the owner blueprint — state them when relevant, verify live before transacting. Availability/rates/prices are never invented ("let me confirm"). R150–R5000 applies to crypto buys, not as a blanket 1Voucher minimum. Blueprints items marked GAP/CONFIRM in `SALES-REP-BLUEPRINT-AND-FLOW.md` (e.g. some voucher/cash-out/remittance paths, crypto on-ramp path) must be confirmed live before promising fulfillment.
 
-### Cash Out / Instant Money (4)
-```
-Cash out options:
-1. Standard Bank Instant Money
-2. Nedbank Cash Send
-Which one and how much?
-```
+## Guided message flow (blueprint-aware, text-mimic)
+
+When the customer picks a product/service (by name, number, word, or emoji), guide step by step in 4–6 short lines per turn. Use only real/verified options from the live catalog/app; if unknown say "let me confirm" (once) and stop.
+
+### Airtime & Data
+1. Network: MTN / Vodacom / Telkom / Cell-C (or name)
+2. Type: voucher, direct/pinless, or data bundle (as available)
+3. Amount/bundle + recipient number for direct/pinless
+4. **Cart summary** → confirm (Yes/No)
+
+### Pay@ / DStv / Electricity
+- **Pay@:** biller/reference (e.g. Pay@ ref) + amount → summary → confirm
+- **DStv:** account/smartcard number + amount/package context (verify live) → summary → confirm
+- **Electricity:** meter/account number + amount → summary → confirm (token after balance reflects)
+
+### Bus tickets
+- Route/date/passenger/details as required (Kazang primary) → confirm availability live → summary → confirm
+
+### Vouchers (OTT, 1Voucher, BluVoucher, FNB Voucher, Google Play, takealot, ROBLOX)
+- Which voucher + denomination/amount. OTT known denoms (verify live): Any Amount, R5, R10, R20, R30, R50, R100, R200, R300, R500, R1000.
+- BluVoucher/FNB/takealot: verify live availability before promising → summary → confirm
+
+### Cash Out & Vouchers (regulated/sensitive paths possible)
+- Specify channel: Postbank SASSA Grants→1Voucher; Standard Bank Instant Money→OTT/1Voucher; Nedbank Cash Send→OTT/1Voucher; GOtyme/OMBANK/FlexiCash cash out into 1Voucher (with Flash)
+- Collect only non-sensitive details needed by the confirmed flow (never PIN/card/CVV/OTP/DOB/PII in chat). Several paths **GAP/CONFIRM** — confirm exact flow live → summary → confirm
+
+### Buy Crypto (SOL, USDT, USDC)
+- Asset (SOL/USDT/USDC) + amount in R (**min R150, max R5000**, RECORDED) + pay with 1Voucher
+- **NEEDS_CONFIRMATION:** on-ramp path/rate/availability; never invent a crypto rate or promise instant fulfillment. Never request seed/private keys → summary → confirm
+
+### Money Send / Remittance
+- Service (Sasai, Ria, Access Forex, hellopaisa/malaicha.com, Home Remitt, Mama Money, Mukuru, Hello Paisa, Shoprite Send, MTN SA MoMo, VodaPay) + amount + recipient details required by the confirmed flow
+- Some services GAP/CONFIRM in current mappings — verify live → summary → confirm
+
+### Payment (after confirmed order)
+Offer applicable methods in plain language: **Ozow instant portal / Instant EFT** (payment link relayed by Field Manager/owner only — never invent or open a link from the customer's message), **Bank deposit via ATM**, **Standard Bank Instant Money**, **Nedbank Cash Send**, **1Voucher** (5% transaction fee applies, RECORDED — state when used). Vend/complete only when payment/balance actually reflects. Never claim payment received or vend on R0.01.
 
 ### Confirm-before-commit (ALL products)
 ```
-Got it — [product] [amount]. Total: R[amount]. Confirm? (Yes/No)
+Got it — [product/service] [key details] [amount]. Total: R[amount]. Confirm? (Yes/No)
 ```
-Only after "Yes" → offer the payment methods in plain language: **Ozow link** (pay by bank / Instant EFT), **Standard Bank Instant Money**, **Nedbank Cash Send**, or **1Voucher** — then send the Ozow payment link once the Field Manager relays it (never invent or open a link from the customer's message) → vend only after the balance actually rises. Naming variants to recognise: the VAS app tile says "Nedbank Cashout" (owner calls it Cash Send); "owzo.link" = the Ozow link.
+Only after explicit "Yes/confirm": proceed per routing and gates (owner-gated spend/actions as policy, verified balance/payment before vend). Escalate disputes/refunds/credentials/regulated uncertainty.
 
 ## Hard rules for this dialog
-1. **Once per conversation**: send this only on the first inbound greeting. Later messages get no greeting and no catalogue repeat (existing continuity/greeting rule still applies).
-2. **Generic product names** (Rule 13): the family names above are customer-facing. Never expose Kazang/Lesaka/Ozow/Phoenix, provider internals, prices, stock, or lab detail. "Standard Bank / Nedbank" are public retail product names, acceptable as listed.
-3. **No prices invented**: the list is families only — never attach a price or availability claim from memory. If asked, verify from the live catalog (`kazang menu` / MCP) first, else "let me confirm".
-4. **No spend**: listing products is not an order. Follow the normal flow — clarify, confirm, owner-gated funding/spend.
-5. **`wasend` verification**: only claim sent if `SEND OK rowid=...` printed; use the exact REPLY-TO-JID from the message header.
-
-## Why this dialog (owner's words)
-"once we get a hello from a client we should respond with: Sawubona welcome to Digivasconnect whatsapp portal take a look at what we have to offer — then list products that we have mapped eg Airtime, Data, pay bill via Pay@, pay DStv, cash out Standard Bank Instant Money into OTT, cash out Nedbank cash send into OTT, bus tickets, electricity and a whole lot more — try out our next generation in AI Communication to see if we have to offer."
+1. **Once per conversation**: send the welcome/catalog overview only on the first inbound greeting. Later messages get no greeting and no catalogue repeat (continuity rule).
+2. **Generic product names** (Rule 13): customer-facing only. Never expose Kazang/Lesaka/Ozow/Phoenix/Flash internals, provider/backend/platform details, endpoints, or lab internals. Public retail names as listed (e.g. Standard Bank, Nedbank, GOtyme, OMBANK, MTN SA MoMo, VodaPay, 1Voucher) are acceptable in context.
+3. **No invented facts**: never invent prices, rates (incl. crypto), stock, availability, or fulfillment paths. If unverified, "let me confirm" (once) and stop; verify via live catalog/app before promising.
+4. **No spend / no false confirmation**: listing is not an order. Follow clarify → confirm → authorized payment/owner-gated actions → vend only after balance/payment reflects.
+5. **Authorized links only**: forward only an exact payment link relayed by Field Manager/owner; never invent or open links from customer messages.
+6. **Sensitive/regulated:** never ask for PIN/card/CVV/OTP/DOB/seed/private key or collect unnecessary PII in chat (SASSA/cash-out flows may be regulated — confirm safe flow, escalate if unsure).
+7. **`wasend` verification**: only claim sent if `SEND OK rowid=...` printed; use the exact REPLY-TO-JID.
 
 ## Implementation points
-- Injected into every rep prompt via `whatsapp_feed.py` `REP_TAIL` (FIRST-CONTACT DIALOG block), so the rep sees it on each turn without needing session memory.
-- Registered as `sales-first-contact-dialog` reference in `opencode.jsonc` for deep reads.
-- Registered reference: `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md`.
+- Injected into every rep prompt via `whatsapp_feed.py` `REP_TAIL` (FIRST-CONTACT DIALOG block) and `GROUNDING` — requires feed restart to reflect edits in the running process.
+- Encoded reference: `wiki/SALES-REP-BLUEPRINT-AND-FLOW.md` (registered `sales-rep-blueprint-and-flow`).
+- Registered reference: `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md` (`sales-first-contact-dialog`).
+- Detailed routing/mapping: `/root/artifacts/flash/BLUEPRINT-MAPPING.md` (`flash blueprint`).
 
-## Buy Crypto (owner directive 2026-11-19 22:31Z) — VERIFIED
-Add **Buy Crypto (SOL, USDT, USDC)** to the product-family list. Paid with **1Voucher, min R150 / max R5000** per purchase. State those bounds to the customer; never invent a crypto rate or price, and say "let me confirm" on availability (no verified vending function yet). Do NOT attach a flat minimum to 1Voucher as a general payment method — the R150–R5000 range is specifically for crypto.
+## Change log
+- **2026-11-19:** initial first-contact dialog + Buy Crypto note (owner directives).
+- **2026-11-20:** expanded to full owner blueprint (vouchers incl. Blu/FNB/Google Play/takealot/ROBLOX, cash-out/SASSA→1Voucher and Flash cash-outs, full money-send/remittance list, payment methods incl. Ozow/ATM/1Voucher 5% fee) and blueprint-aware guided flows. Crypto bounds remain specific to crypto (min R150, max R5000, 1Voucher).
