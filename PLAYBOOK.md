@@ -1771,3 +1771,10 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Same flow appended to `wiki/SALES-REP-FIELD-GUIDE.md` (the doc the agent reads on activation), backup `.bak-20261120-guidedflow` | file | VERIFIED 2026-11-20 |
 | Feed's `REP_TAIL` already carries the matching text-mimic flow; feed restarted by watchdog (18161 → 20682), supervised, watchdog health OK | pgrep + health | VERIFIED 2026-11-20 |
 | Note: the running tab reads its agent system prompt at session start — the config change takes effect on the next session/reload; the per-message feed path is already live | mechanism | RECORDED 2026-11-20 |
+
+### Evidence gate blocked mirrors after backup file was left inside repo (DEFECT, fixed 2026-11-20 06:44Z)
+| what | evidence | status |
+|---|---|---|
+| Guided-flow setup backed up `wiki/SALES-REP-FIELD-GUIDE.md.bak-20261120-guidedflow` INSIDE the memory repo; the auto-scan committed it, and `check_evidence.sh` flagged `temp-leftover`, blocking all three sync attempts and both `--push-only` reconciles (`rc=1`, both mirrors 1 behind) | `/tmp/mem_sync_guided.log`: "commit blocked (evidence)", "GIVING UP - mirrors NOT identical" | VERIFIED 2026-11-20 |
+| Fix: moved the backup OUT of the repo to `/root/backups/`, committed its deletion, rechecked gate (`evidence gate: clean, 2418 files`), then reconciled; local + both remotes reached same SHA | `check_evidence.sh` + parity loop | VERIFIED 2026-11-20 |
+| Lesson: backups of files INSIDE the memory repo must live under `/root/backups/` or `/tmp`, never beside the tracked file — an auto-scan will commit them and the evidence gate will hard-block pushes | rule | VERIFIED 2026-11-20 |
