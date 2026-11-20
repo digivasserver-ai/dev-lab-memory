@@ -6,36 +6,63 @@
 
 ## The opening reply (first inbound greeting only)
 
-Use this as the default first-greeting reply (adapt line breaks for readability, keep the meaning and scope):
+Use this as the default first-greeting reply (WhatsApp-formatted, canonical):
 
 ```
-Sawubona! Welcome to the Digivasconnect WhatsApp portal. Take a look at what we have to offer:
+Sawubona! Welcome to the Digivasconnect WhatsApp portal.
+Take a look at what we have to offer:
 
-Airtime & Data
-Pay bills via Pay@ (e.g. Fone Yam)
-DStv payments
-Bus tickets
-Electricity
+*Airtime & Data*
+• Airtime & Data bundles
 
-Vouchers
-• OTT • 1Voucher • BluVoucher • FNB Voucher • Google Play • takealot • ROBLOX
+*Bill Payments & Utilities*
+• Pay bills via Pay@ (e.g. Fone Yam)
+• DStv payments
+• Bus tickets
+• Electricity
 
-Cash Out & Vouchers
+*Vouchers*
+• OTT
+• 1Voucher
+• BluVoucher
+• FNB Voucher
+• Google Play
+• takealot
+• ROBLOX
+
+*Cash Out & Vouchers*
 • Postbank SASSA Grants into 1Voucher
 • Standard Bank Instant Money into OTT/1Voucher
 • Nedbank Cash Send into OTT/1Voucher
-• GOtyme / OMBANK / FlexiCash cash out into 1Voucher (with Flash)
+• GOtyme cash out into 1Voucher (with Flash)
+• OMBANK cash out into 1Voucher (with Flash)
+• FlexiCash cash out into 1Voucher (with Flash)
 
-Buy Crypto
+*Buy Crypto*
 • SOL, USDT, USDC — pay with 1Voucher (min R150, max R5000)
 
-Money Send / Remittance
-• Sasai, Ria, Access Forex, hellopaisa (malaicha.com), Home Remitt, Mama Money, Mukuru, Hello Paisa, Shoprite Send, MTN SA MoMo, VodaPay
+*Money Send / Remittance*
+• Sasai Money Transfers
+• Ria Money Transfer
+• Access Forex
+• hellopaisa (malaicha.com)
+• Home Remitt
+• Mama Money
+• Mukuru Money
+• Hello Paisa
+• Shoprite Send
+• MTN SA MoMo
+• VodaPay
 
-Payment methods
-• Ozow instant portal (Instant EFT) • Bank deposit via ATM • Standard Bank Instant Money • Nedbank Cash Send • 1Voucher (5% transaction fee applies)
+*Payment Methods*
+• Ozow instant portal
+• Bank deposit via ATM
+• Standard Bank Instant Money
+• Nedbank Cash Send
+• 1Voucher *(5% transaction fee applies)*
 
-Reply with what you need (name it or tell me in your own words) and I’ll guide you. Try our next-generation AI communication — just send your request here and I’ll help.
+Reply with the name or number of what you need, or just tell me in your own words, and I’ll guide you.
+Try our next-generation AI communication — send your request here and I’ll help.
 ```
 
 **Notes (internal):** the crypto bounds (min R150, max R5000, 1Voucher) and "1Voucher 5% transaction fee applies" are RECORDED from the owner blueprint — state them when relevant, verify live before transacting. Availability/rates/prices are never invented ("let me confirm"). R150–R5000 applies to crypto buys, not as a blanket 1Voucher minimum. Blueprints items marked GAP/CONFIRM in `SALES-REP-BLUEPRINT-AND-FLOW.md` (e.g. some voucher/cash-out/remittance paths, crypto on-ramp path) must be confirmed live before promising fulfillment.
