@@ -46,19 +46,34 @@
 - Registered as `sales-service-flow` on-demand reference in `opencode.jsonc`.
 - Field guide quick-reference row for disputes points here.
 
-## Text-mimic guided flow (owner ask 2026-11-19) — VERIFIED
+## Blueprint-aware message flow (encoded 2026-11-20)
 
-Owner asked whether we can mimic Prepaid24's WhatsApp Flow **via text** (our companion link cannot render native buttons/Flows). Answer: yes — same structure, our voice and hard gates. Injected into `whatsapp_feed.py` `REP_TAIL` (owner 2026-11-19; backup `.bak-20261119-textflow`), live feed restarted by the watchdog (pid 9025).
+**Canonical reference:** `wiki/SALES-REP-BLUEPRINT-AND-FLOW.md` (full blueprint, routing Kazang+Flash+Solflare, gaps). This section summarizes the guided text flow the rep must follow for the owner's blueprint.
 
-| Prepaid24 native step | Our text equivalent |
+Guided plain-text experience (no native buttons/Flows): same structure, our voice and hard gates. Accept a number, word, or emoji as the choice. 4–6 short lines per turn.
+
+| Step | Rep action |
 |---|---|
-| Section greeting ("This is the OTT section") | Name the section plainly: "Let's do OTT vouchers" |
-| Native list of amounts / min-max note | List only real denominations from the live product map + any stated min/max; never invent a price |
-| Add to Cart form | Short **cart summary**: item, amount, order total |
-| Check-out button | Say you'll send the payment link once the Field Manager provides it (authorized relay link only) |
-| Payment + instant vend | Confirm only when the balance actually rises; never claim payment received or vend on R0.01 |
-| Native Flow input | Accept a number, word or emoji as the choice (KFC pattern) |
+| 1. Greet (first inbound only) | First-contact dialog once (full blueprint overview) — never repeat later |
+| 2. Identify | Product/family + key details (network/meter/ref/account/recipient/route/asset/service) + amount/denomination |
+| 3. Guide & narrow | Show only real/verified options from live catalog/app; state known bounds (e.g. crypto min R150/max R5000, 1Voucher). If unverified: "let me confirm" once, stop |
+| 4. Cart summary | One short line: item, key details, amount, total |
+| 5. Confirm | Explicit "Yes/confirm" before any action |
+| 6. Payment | Offer applicable methods plainly: Ozow instant portal/Instant EFT (authorized relay link only), bank deposit via ATM, Standard Bank Instant Money, Nedbank Cash Send, 1Voucher (5% fee applies, RECORDED) — as relevant. Never invent/open customer-sent links; never ask PIN/card/CVV/OTP/DOB |
+| 7. Fulfill & verify | Vend/complete only when prerequisites met and payment/balance actually reflects (never claim received or vend on R0.01). Route via Kazang/Flash/UI per mapping; follow owner-gated spend/action policy |
+| 8. Close | Plain outcome + expected receipt/timing; warm close; track pending promises |
 
-**Deliberately NOT copied:** their registration wall — we never ask name/surname/email/password/cell for signup; only the delivery cell actually needed for the product, and never PIN/card/CVV/OTP/DOB. Keep each turn to 4-6 short lines so it reads like a chat, not a form. Rule 13 generic names throughout.
+### Category-specific flow cues
+- **Airtime & Data:** network → type (voucher/direct/pinless/bundle) → amount/bundle → recipient for direct/pinless.
+- **Pay@ / DStv:** biller/ref or smartcard/account + amount.
+- **Electricity:** meter/account + amount (token after balance reflects).
+- **Bus tickets:** route/date/passenger/details; confirm availability (Kazang primary).
+- **Vouchers (OTT, 1Voucher, BluVoucher, FNB, Google Play, takealot, ROBLOX):** voucher + denomination/amount (OTT denoms incl. Any Amount R5–R1000, verify live). Blu/FNB/takealot verify live.
+- **Cash-out & vouchers (incl. SASSA→1Voucher, Std/Nedbank→OTT/1Voucher, GOtyme/OMBANK/FlexiCash→1Voucher with Flash):** specify channel/amount/destination; no sensitive PII/credentials in chat; many paths GAP/CONFIRM — confirm exact flow live.
+- **Buy Crypto (SOL/USDT/USDC):** asset + amount R150–R5000 (RECORDED), pay with 1Voucher; on-ramp/rate **NEEDS_CONFIRMATION**; never invent rate, never request seed/private key.
+- **Money Send/Remittance (Sasai, Ria, Access Forex, hellopaisa/malaicha.com, Home Remitt, Mama Money, Mukuru, Hello Paisa, Shoprite Send, MTN SA MoMo, VodaPay):** service + amount + required recipient details; verify per-service availability/flow live.
+- **Payment in:** Ozow, bank deposit/ATM, Standard Bank Instant Money, Nedbank Cash Send, 1Voucher (5% fee RECORDED). Balance-direction for some money-move items UNVERIFIED.
 
-Verified: `format_prompt(m, rep_mode=True)` output contains the `TEXT-MIMIC FLOW` block; `ast.parse` OK; feed process restarted and supervised.
+**Deliberately NOT copied from reference flows:** registration walls — never ask name/surname/email/password for signup; only delivery details actually needed, never PIN/card/CVV/OTP/DOB/seed/private key. Rule 13 generic names throughout.
+
+**Wiring:** injected/encoded via `whatsapp_feed.py` `GROUNDING` + `REP_TAIL` (FIRST-CONTACT DIALOG, TEXT-MIMIC/BLUEPRINT FLOW, SERVICE FLOW) — edits require feed restart to affect the running process. Doc refs: `sales-rep-blueprint-and-flow`, `sales-first-contact-dialog`, `sales-service-flow`. `ast.parse` OK after edit.
