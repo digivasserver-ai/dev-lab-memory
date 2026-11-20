@@ -30,6 +30,14 @@ Take a look at what we have to offer:
 • takealot
 • ROBLOX
 
+*Travel & Digital Goods*
+• Flights
+• Stays
+• Gift cards
+• eSIM
+• Data bundles
+• Cash out crypto
+
 *Cash Out & Vouchers*
 • Postbank SASSA Grants into 1Voucher
 • Standard Bank Instant Money into OTT/1Voucher
@@ -85,7 +93,7 @@ fee applies where an incorrect reference is supplied** and that **providing corr
 the customer's responsibility**. Keep it factual; never add invented fees or a combined/stacked
 figure. **2026-11-20 (third update): 5% fee on crypto purchases of airtime, gift cards and flights**
 — added to the disclosure line; stacking with the 1Voucher 5% / 10% bank payout is UNVERIFIED.
-Route support requests to the Field Manager/owner.
+Route support requests to the Field Manager/owner. **Wider range (VERIFIED UI 2026-11-20):** flights, stays, gift cards, eSIM, data bundles and crypto cash-out were mapped in the wider-range platform (`wiki/MINIPAY-ONRAMP.md` §§3b–3d); availability, fees and stock are dynamic — say "let me confirm", never quote a displayed price as a promise.
 
 **Notes (internal):** the crypto bounds (min R270, max R5000, 1Voucher) and "1Voucher 5% transaction fee applies" are RECORDED from the owner blueprint — state them when relevant, verify live before transacting. Availability/rates/prices are never invented ("let me confirm"). R270–R5000 applies to crypto buys, not as a blanket 1Voucher minimum. Blueprints items marked GAP/CONFIRM in `SALES-REP-BLUEPRINT-AND-FLOW.md` (e.g. some voucher/cash-out/remittance paths, crypto on-ramp path) must be confirmed live before promising fulfillment.
 

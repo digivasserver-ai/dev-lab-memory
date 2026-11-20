@@ -109,6 +109,21 @@ the owner supplies it. Full chain and fees: `wiki/MONEY-MOVEMENT-RAILS.md`.
 
 ---
 
+### 2.8 Wider range — travel & digital goods (mapped 2026-11-20)
+| Family | Status | Notes |
+|---|---|---|
+| Flights | MAPPED (UI) | AMS→JNB sample; fare + taxes shown in USDT; tickets issued by airline via IATA partner; fees/timing UNVERIFIED |
+| Stays | MAPPED (UI, category only) | form not mapped |
+| Gift cards | MAPPED (UI catalogue) | many brands, ZAR/USD ranges, some out of stock; −1% badge seen |
+| eSIM | MAPPED (UI, category only) | form not mapped |
+| Data bundles | MAPPED (UI) | Telkom catalogue with live USDT prices; dynamic |
+| Cash out crypto | NOT MAPPED | only the wallet's Withdraw button seen; owner's 10% direct crypto→bank fee is a separate business rule |
+| Crypto purchases (airtime/gift cards/flights) | FEE RECORDED | 5% owner 2026-11-20; stacking UNVERIFIED |
+
+Detail and evidence: `wiki/MINIPAY-ONRAMP.md` §§3b–3d. Rule 13: generic names to customers only.
+
+---
+
 ## 3. Fulfillment routing (quick decision)
 
 - **Airtime/Data:** Kazang or Flash (prefer live session/catalog/product fit).
