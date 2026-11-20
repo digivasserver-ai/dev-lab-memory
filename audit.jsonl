@@ -1380,3 +1380,4 @@
 {"ts": "2026-11-20T14:30:54Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts":"2026-11-20T14:31:03Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-11-20T14:31:10Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"behind","detail":"final audit push failed rc=0 (local=0a0ef23 remote=6ae0f62) after ok was logged; re-run gitlab_sync.sh --push"}
+{"ts":"2026-11-20T14:32:13Z","agent":"opencode","action":"memory_sync","result":"degraded","head":"ba4661c","parity":"mirror-drift"}
