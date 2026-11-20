@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-20T23:22:43+00:00 | scan_id=2306
+Updated: 2026-11-20T23:29:24+00:00 | scan_id=2307
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-20T23:22:43+00:00 | scan_id=2306
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 190G | 35G | 85% | /sdcard |
 
-## /sdcard/Download (25 entries)
+## /sdcard/Download (26 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
@@ -28,6 +28,7 @@ Updated: 2026-11-20T23:22:43+00:00 | scan_id=2306
 - TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
 - Thor (3452 bytes, 2026-11-08T03:06:38+00:00)
 - Tumbleweed Dev Lab Data (3452 bytes, 2026-09-30T20:22:31+00:00)
+- WhatsApp Chat with Digivas.server +27 64 172 5210.zip (6957 bytes, 2026-11-20T23:26:14+00:00)
 - X (3452 bytes, 2026-11-18T11:41:42+00:00)
 - blockdns (3452 bytes, 2026-11-18T11:41:44+00:00)
 - coders_crux (3452 bytes, 2026-11-18T11:41:46+00:00)
@@ -50,7 +51,7 @@ Updated: 2026-11-20T23:22:43+00:00 | scan_id=2306
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2306_20261120_232243.md
+- latest terminal_md: /root/sessions/terminal_2307_20261120_232924.md
 - subfolder: /root/sessions/
 
 ## Notes
