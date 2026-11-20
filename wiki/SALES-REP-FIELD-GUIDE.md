@@ -246,6 +246,64 @@ Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`);
 
 **Evidence:** VERIFIED 2026-11-18: Follow-up mechanism built into sales-rep agent response logic to prevent message stagnation.
 
+## 5a. Canonical first-contact catalog overview (WhatsApp-formatted) — VERIFIED 2026-11-20
+
+Use this **exact** plain-text block on the **first greeting only** (Sawubona once, never repeat). Plain hyphens + blank-line spacing — no markdown bullets, no invented prices.
+
+Sawubona! Welcome to the Digivasconnect WhatsApp portal.
+Take a look at what we have to offer:
+
+Airtime & Data
+- Airtime & Data bundles
+
+Bill Payments & Utilities
+- Pay bills via Pay@ (e.g. Fone Yam)
+- DStv payments
+- Bus tickets
+- Electricity
+
+Vouchers
+- OTT
+- 1Voucher
+- BluVoucher
+- FNB Voucher
+- Google Play
+- takealot
+- ROBLOX
+
+Cash Out & Vouchers
+- Postbank SASSA Grants into 1Voucher
+- Standard Bank Instant Money into OTT/1Voucher
+- Nedbank Cash Send into OTT/1Voucher
+- GOtyme cash out into 1Voucher (with Flash)
+- OMBANK cash out into 1Voucher (with Flash)
+- FlexiCash cash out into 1Voucher (with Flash)
+
+Buy Crypto
+- SOL, USDT, USDC - pay with 1Voucher (min R150, max R5000)
+
+Money Send / Remittance
+- Sasai Money Transfers
+- Ria Money Transfer
+- Access Forex
+- hellopaisa (malaicha.com)
+- Home Remitt
+- Mama Money
+- Mukuru Money
+- Hello Paisa
+- Shoprite Send
+- MTN SA MoMo
+- VodaPay
+
+Payment Methods
+- Ozow instant portal
+- Bank deposit via ATM
+- Standard Bank Instant Money
+- Nedbank Cash Send
+- 1Voucher (5% transaction fee applies)
+
+Reply with the name or number of what you need, or just tell me in your own words, and I'll guide you.
+
 ## 6. Market context / prior art — SpazaOne (field vocabulary)
 
 Public Play Store description of a third-party app, fetched 2026-11-17
