@@ -70,6 +70,12 @@ Try our next-generation AI communication — send your request here and I’ll h
 
 **2026-11-20 owner update:** crypto minimum changed R150 → R270; three crypto rails added (cash out to FNB eWallet, deposit eWallet into crypto, buy crypto with 1Voucher); payment methods gained "pay with Crypto". Verbatim owner source: `/root/artifacts/sales/OWNER-CATALOG-20261120.md`.
 
+**Fees (internal, owner 2026-11-20 CLARIFIED):** 5% when paying with 1Voucher (including crypto
+buys), 10% for a direct crypto → bank payout. The earlier "5% on all crypto transactions" wording
+was clarified to "5% Fee paying with 1Voucher" — do not apply it to crypto moves not paid with a
+voucher; stacking is UNVERIFIED. Fee disclosure in the customer-facing welcome is a **policy
+decision still pending** — do not add it to the template without an owner instruction.
+
 **Notes (internal):** the crypto bounds (min R270, max R5000, 1Voucher) and "1Voucher 5% transaction fee applies" are RECORDED from the owner blueprint — state them when relevant, verify live before transacting. Availability/rates/prices are never invented ("let me confirm"). R270–R5000 applies to crypto buys, not as a blanket 1Voucher minimum. Blueprints items marked GAP/CONFIRM in `SALES-REP-BLUEPRINT-AND-FLOW.md` (e.g. some voucher/cash-out/remittance paths, crypto on-ramp path) must be confirmed live before promising fulfillment.
 
 ## Guided message flow (blueprint-aware, text-mimic)

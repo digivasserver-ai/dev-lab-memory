@@ -73,7 +73,7 @@ Legend: **MAPPED** = evidenced in catalog/RE/docs · **AVAILABLE** = present but
 ### 2.5 Buy Crypto (SOL, USDT, USDC)
 | Item | Kazang | Flash | Solflare | Status / notes |
 |---|---|---|---|---|
-| Buy Crypto (SOL, USDT, USDC) — pay with 1Voucher (min R270, max R5000) | GAP/CONFIRM | GAP/CONFIRM (on-ramp not in snapshot) | MAPPED (wallet role: hold/send/receive) | **Flow NEEDS_CONFIRMATION:** 1Voucher→crypto on-ramp/partner path not evidenced. **Bounds RECORDED from blueprint:** min R270, max R5000 (verify live). Solflare for custody/receive; never ask for seed/keys; never invent crypto rates |
+| Buy Crypto (SOL, USDT, USDC) — pay with 1Voucher (min R270, max R5000) | GAP/CONFIRM | GAP/CONFIRM (on-ramp not in snapshot) | MAPPED (wallet role: hold/send/receive) | **Flow NEEDS_CONFIRMATION:** 1Voucher→crypto on-ramp/partner path not evidenced (MiniPay/Daimo lead in `wiki/MINIPAY-ONRAMP.md`). **Bounds RECORDED from blueprint:** min R270, max R5000 (verify live). **Fees (owner 2026-11-20, clarified): 5% when paying with 1Voucher (incl. crypto buys), 10% direct crypto → bank.** Solflare for custody/receive; never ask for seed/keys; never invent crypto rates |
 
 **Customer-facing:** "Buy Crypto (SOL, USDT, USDC) — pay with 1Voucher (min R270, max R5000)" (availability/rate: "let me confirm")
 

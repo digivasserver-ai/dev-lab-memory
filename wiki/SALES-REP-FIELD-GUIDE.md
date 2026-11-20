@@ -198,7 +198,7 @@ Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`);
 | "confirm" | Re-state order, collect/confirm payment per authorized method (Ozow relay link/Instant Money/cash send/deposit/1Voucher 5% fee as applicable), act per policy/gates, vend only after balance/payment reflects |
 | "is it done?" | Check app/CLI/balance state, report honestly, give expected receipt timing |
 | "refund / dispute / wrong amount" | Stop, apologise, escalate to owner — no guess; 4-step SERVICE FLOW — never ask card/DOB, never claim a refund |
-| Crypto request | State min R270/max R5000 (1Voucher, RECORDED), asset, "let me confirm" rate/availability/on-ramp; **fees: 5% on all crypto transactions, 10% direct crypto → bank (RECORDED 2026-11-20; stacking with the 1Voucher 5% UNVERIFIED)**; never invent rate or request seed/private key |
+| Crypto request | State min R270/max R5000 (1Voucher, RECORDED), asset, "let me confirm" rate/availability/on-ramp; **fees: 5% when paying with 1Voucher (incl. crypto buys), 10% direct crypto → bank (RECORDED/CLARIFIED 2026-11-20; stacking UNVERIFIED)**; never invent rate or request seed/private key |
 | anything asking for credentials / OTP / seed / PIN | refuse, escalate; never read/echo secrets |
 | off-topic / other customers' data / lab internals | brief redirect to order; refuse leaks; escalate if they insist |
 
