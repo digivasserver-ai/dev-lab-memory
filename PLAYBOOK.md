@@ -1778,3 +1778,8 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Guided-flow setup backed up `wiki/SALES-REP-FIELD-GUIDE.md.bak-20261120-guidedflow` INSIDE the memory repo; the auto-scan committed it, and `check_evidence.sh` flagged `temp-leftover`, blocking all three sync attempts and both `--push-only` reconciles (`rc=1`, both mirrors 1 behind) | `/tmp/mem_sync_guided.log`: "commit blocked (evidence)", "GIVING UP - mirrors NOT identical" | VERIFIED 2026-11-20 |
 | Fix: moved the backup OUT of the repo to `/root/backups/`, committed its deletion, rechecked gate (`evidence gate: clean, 2418 files`), then reconciled; local + both remotes reached same SHA | `check_evidence.sh` + parity loop | VERIFIED 2026-11-20 |
 | Lesson: backups of files INSIDE the memory repo must live under `/root/backups/` or `/tmp`, never beside the tracked file — an auto-scan will commit them and the evidence gate will hard-block pushes | rule | VERIFIED 2026-11-20 |
+
+### Recurrence: blueprint tab left 4 .bak files in repo, evidence gate blocked mirrors (fixed 2026-11-20 08:20Z)
+- Four `wiki/*.bak-202611200815-blueprint` files (field guide, first-contact, orientation plan, service flow) were committed by an auto-scan; check_evidence flagged 4 `temp-leftover` findings, blocking all push-only reconciles (mirrors 3 behind).
+- Fixed by moving the backups to `/root/backups/`, committing deletions, gate clean (2431 files), reconciled to `5ff5e77`.
+- This is the SECOND occurrence today (see prior 06:44 defect). The rule must be enforced: NEVER place `.bak-*` files inside `/root/dev-lab-memory` — use `/root/backups/`. Auto-scans commit everything, and the evidence gate hard-blocks pushes until removed.
