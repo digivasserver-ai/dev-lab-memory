@@ -96,7 +96,7 @@ card → USDT via Cashramp, handoff to Solflare through `miniapp.daimo.com`), FN
 **two-way bridge** between cash and crypto in the owner's model. Exact fees, the on-ramp path and
 settlement times are still **UNVERIFIED** — never quote them.
 
-**Flight funding (owner RECORDED 2026-11-20):** a flight on the wider-range platform can also be funded by a **customer cash deposit into MiniPay** or by an **owner-side USD transfer** — not only the customer's own crypto. Channel details, bank details/reference, USD rail, rate and timing are **UNVERIFIED**; escalate to the Field Manager/owner. Internal only — never promise the customer that we will pay from our side. Detail: `wiki/MINIPAY-ONRAMP.md` §3e.
+**Flight funding (owner RECORDED 2026-11-20):** a flight on the wider-range platform can also be funded by a **customer EFT / bank-transfer or eWallet deposit into MiniPay** or by an **owner-side USD transfer** — not only the customer's own crypto. EFT/eWallet bank details/reference, USD rail, rate and timing are **UNVERIFIED**; escalate to the Field Manager/owner. Internal only — never promise the customer that we will pay from our side. Detail: `wiki/MINIPAY-ONRAMP.md` §3e.
 
 ## 4. Rep-facing rules
 

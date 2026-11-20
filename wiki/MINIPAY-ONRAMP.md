@@ -151,18 +151,19 @@ combined figure. The approved customer-facing disclosure is the short line in
 
 ## 3e. Funding a flight purchase from the owner's side (RECORDED 2026-11-20)
 
-The owner added that flights on this wider-range platform **can also be paid for by cash deposits
-into MiniPay**, and that **he can transfer USD from his side** to fund them. So a flight is not
+The owner added that flights on this wider-range platform **can also be paid for by EFT /
+bank-transfer or eWallet deposits into MiniPay**, and that **he can transfer USD from his side** to
+fund them. So a flight is not
 limited to the customer's own crypto balance:
 
 ```
-customer cash deposit ──▶ MiniPay wallet ──▶ flight purchase (USDT-priced)
+customer EFT / eWallet deposit ───────▶ MiniPay wallet ──▶ flight purchase (USDT-priced)
 owner USD transfer    ──▶ MiniPay wallet ──▶ flight purchase (USDT-priced)
 customer's own crypto ──▶ MiniPay wallet ──▶ flight purchase (USDT-priced)
 ```
 
 Evidence tags: the **existence** of these two extra funding routes is OWNER-RECORDED. Everything
-else is **UNVERIFIED**: which cash-deposit channel/bank details/reference format applies, the USD
+else is **UNVERIFIED**: the EFT/eWallet bank details and reference format, the USD
 transfer rail and address/network, conversion rate and timing, and any fee beyond the recorded 5%
 crypto-purchase fee. Do not quote any of those until the owner supplies them. This is **internal
 operational knowledge** — never offer to a customer "I'll pay from my side" as a promise; route it
