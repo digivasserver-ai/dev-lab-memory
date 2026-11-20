@@ -14040,3 +14040,28 @@ Do not repeat:
 - Do not treat an empty or killed probe as a match — it is INCONCLUSIVE, never "zero" or "absent"
 - Do not remove or overwrite this relay handoff entry; the caller greps for ses_e11e0f579ffeKjJlX7xuydJyEY to verify
 - Do not assume the WhatsApp relay is healthy until after `/root/kazang_reauth.sh` completes and session is restored
+## 2026-11-20T00:57:29Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session began while the DevLab supervision stack was UP (pid 6135, stable at 22s). Stack later experienced a brief DOWN period (writer pid 6135 gone, 23s old stamp at 16:15:24Z) then recovered with new pid 30453 by 16:16:05Z.
+- Lab state: 654 total apps / 175 third-party / 29 disabled (F-040). Kazang session expired (response_code 8, holding R30 betting + R4 1Voucher orders per F-064).
+- User session ses_e11e0f579ffeKjJlX7xuydJyEY is a dev-unlimited agent tab collaborating via in-house relay.
+
+**What was asked for:**
+- AI assisted with WhatsApp Business platform development context. User requested: (1) competitive analysis ("what the competition has made"), (2) WhatsApp flow design/ imitation via text, (3) payment method catalog (1voucher, standard bank instant money, nedbank cash send, crypto USDT/USDC, owzo.link). A full "BEGIN WHATSAPP BUSINESS PLATFORM AI KNOWLEDGE PASTE" was injected (last updated 2026-11-19) providing authoritative context for designing, coding, reviewing and troubleshooting WhatsApp business AI. User also explored mimicking WhatsApp flow through text-based interaction and identified payment methods for inclusion.
+
+**What landed:**
+- No files written, no scripts changed, no commits or tags in the memory repo.
+- No tool output or API calls were generated during this relay — the session was primarily relay-based data exchange between opencode tabs via in-house in-house relay.
+- The WhatsApp Business knowledge paste (last updated 2026-11-19) was the primary knowledge source ingested, covering platform purpose, design patterns, and troubleshooting patterns.
+- Payment methods documented: owzo.link, standard bank instant money, nedbank cash send, 1voucher (min R150, max R5000), sol (SOL), usdt, usdc.
+
+**Open threads:**
+- No unwritten work or deliberate non-fixes. The session was a relay handoff of WhatsApp Business AI design context and payment method cataloging.
+- Competitive analysis output was not persisted beyond the session context.
+- WhatsApp flow mimicry via text was discussed but not coded or committed.
+
+**Do not repeat:**
+- No dead ends or corrections to document — this was a pure relay handoff of existing knowledge.
+- The WhatsApp Business AI knowledge paste (2026-11-19) is the authoritative source; do not re-generate or re-paste unless specifically needed for a new design context.
+- Payment method details (1voucher min R150 max R5000, crypto USDT/USDC) are session-specific and should not be re-purposed without re-verification.
