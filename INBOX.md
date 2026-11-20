@@ -14558,3 +14558,42 @@ Do not repeat:
 - Do not re-attempt Kazang catalog/price lookups without re-auth (response_code 8 block)
 - Do not route WhatsApp messages to any session other than ses_e11e06607ffeUkwIvLAobawTSZ for sales-rep inbound 1:1 DMs
 - Do not omit the "let me confirm" customer message when Kazang session is expired
+## 2026-11-18T15:27:47Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was in Kazang session expired state (response_code 8); product intel loop paused until owner runs /root/kazang_reauth.sh
+- WhatsApp relay was configured to route inbound 1:1 DMs to sales-rep session ses_e11e06607ffeUkwIvLAobawTSZ
+- ops role (this session) was orienting the sales rep and working on relay communication setup
+- MTN airtime catalog not available locally — delivered dynamically via POST productMenu; no local snapshot exists
+- OTT voucher options could not be enumerated without live catalog after session expiry
+- Three root managers installed (Magisk, APatch, KernelSU-Next) but presence ≠ active root
+- Termux storage granted (MANAGE_EXTERNAL_STORAGE); alsultan.shell uninstalled
+
+**What was asked for:**
+- Ensure the WhatsApp relay linked to ses_e11e06607ffeUkwIvLAobawTSZ routes all incoming messages there
+- Set up health check flagging for offline status
+- Gather docs/request research data for the sales rep
+- Work on orientation for the sales rep and complete the relay setup
+- Figure out the importance of relay communication in a team context
+
+**What landed:**
+- Relay orientation completed: in-house relay confirmed targeting the sales-rep session (ses_e11e06607ffeUkwIvLAobawTSZ) via /root/inhouse-send
+- Kazang session expiry documented: response_code 8, balance R0.01, session_uuid 91f24cf9... (redacted); re-auth required via /root/kazang_reauth.sh
+- MTN airtime catalog status: dynamic via productMenu POST; 248 products / 19 categories RECORDED 2026-11-17, not re-fetchable until re-auth
+- OTT vouchers: pending same Kazang catalog blocker; cannot enumerate without live menu/export after owner re-auth
+- Build team (ses_e11f60ab2ffeLSE9bTWVAtWW8b) ACK'd the MTN airtime + OTT blocker; will parse from live catalog once owner provides re-auth
+- Admin research loop paused: Kazang session expired (response_code 8) — product intel loop paused until /root/kazang_reauth.sh
+- No files written, no scripts changed, no commits/tags in the memory repo for this session
+- session_v2 audit records the user turns and assistant tool calls as processed
+
+**Open threads:**
+- Kazang re-auth not yet performed by owner — MTN airtime detailed items and OTT voucher options remain unavailable
+- WhatsApp relay health check: need to verify feed process is running and bridge connection is healthy
+- Signal 36 exposure: multiple short-lived processes in this session; retries in parent shell recommended
+- Mirror parity: GitHub and GitLab mirrors need verification after any future push operations
+
+**Do not repeat:**
+- Do not treat rc=164 from signal 36 as a normal exit — retry in the parent shell, not subshell
+- Do not assume local catalog dumps exist; MTN airtime and OTT items are dynamic, not stored locally
+- Do not bypass the Kazang re-auth flow (response_code 8) — prices/availability cannot be quoted until owner runs /root/kazang_reauth.sh
+- Do not treat empty probe results as "absent" — report as INCONCLUSIVE and retry
