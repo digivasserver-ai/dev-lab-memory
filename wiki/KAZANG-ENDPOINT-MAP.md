@@ -223,12 +223,27 @@ so it is the cheapest possible probe of an endpoint's required parameters.
   (likely a diagnostic endpoint on another service). Unverified, not fabricated.
 - Request **body** for each family is only known where the probe named a field (`product_id`,
   `page_length`). The rest needs a live session (blocked on `wiki/KAZANG-REAUTH.md`, `rc 8`).
-- The live **flow capture** was INCONCLUSIVE, not empty: `/root/kazang_flow_recorder.py` watched
-  uid 10430 for 182 cycles (15 min, 4 s) and recorded **0 connection events**. The app was reported
-  open on the DeX virtual display (displayId 6, `overlay:1920x1080`), but no Kazang-owned TCP
-  connection appeared during the window, so nothing here can be said about screen→endpoint order.
-  Root or a pinning bypass would be needed to see URL paths from the device; the smali table above
-  is the evidence that answered the question instead.
+- **Live flow captures (2026-11-20).** Round 1 (`/root/kazang_flow_recorder.py`, 15 min, uid 10430)
+  and a 3-minute combined scrape (`/root/kazang_session_scrape.py`, 80 events,
+  `/root/artifacts/flash/flow_scrape_20261120.jsonl`) saw **no Kazang traffic** because the app on
+  the DeX screen was **Flash Trader, uid 10431** — `net.kazang.phoenix` is **uid 10430** (VERIFIED
+  via `pm list packages -U`). The `102.132.99.60` rows belonged to **uid 10386 = Termux**, the
+  lab's own probe traffic. Round 2 (3 min, 178 events,
+  `/root/artifacts/kazang/flow_scrape_round2_20261120.jsonl`, SHA-256
+  `edce665ce0cfe798f58629943f4f220f55017ed47c55c39224c2be480fef5e4c`) did capture Kazang:
+  uid **10430** opened HTTPS connections (plus a `:30721` MQTT/push socket, matching the dex
+  string `ssl://pushy-mqtt.kazang.net:30721`), and the screen sequence was **login → product map
+  → an MTN cash-in form → a Kazang receipt**. The cash-in portion belongs to a different app,
+  `com.momosa` (MTN MoMo, **uid 10036**), so do not attribute its screens or traffic to Phoenix.
+- **Promising next capture:** the Phoenix app logs through an OkHttp LoggingInterceptor — round 2
+  captured `I OkHttp:` lines including `<-- END HTTP`, response headers and a JSON body starting
+  `{"response_code":`. Those lines were truncated to 180 chars by the recorder and then rotated out
+  of the logcat buffer before a full read, so **no URL was recovered**. The recorder now keeps 600
+  chars and also filters `-->`/`<--`; another 3-minute window during active navigation may yield
+  the real request URLs. This is a lead, not a result — do not claim it works until captured.
+- URL paths remain invisible purely from the socket table; the smali table above is still the
+  evidence for the endpoint literals. All artifacts contain **customer PII** (phone numbers, a
+  name) and stay internal — never quote them to a customer or commit them to the memory repo.
 
 ---
 

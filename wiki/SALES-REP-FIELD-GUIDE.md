@@ -351,3 +351,37 @@ Run each conversation like the Prepaid24 WhatsApp portal, but in plain text and 
 Accept a **number, word or emoji** as the choice (KFC pattern). Keep each turn to **4–6 short lines** so it reads like a chat, not a form. Do NOT copy their registration wall — never ask name/surname/email/password for signup, only the delivery cell actually needed, never PIN/card/CVV/OTP/DOB. Hard gates unchanged: on-topic only, no PII/lab leaks, no invented prices, no spend without owner go, rule 13 generic names.
 
 Backups: `opencode.jsonc.bak-20261120-guidedflow`, field guide `.bak-20261120-guidedflow`.
+
+## Kazang MCP tool use — verified 2026-11-20 (in the agent prompt too)
+
+The Kazang MCP now exposes **11 tools**, three of them new. Endpoints are VERIFIED from the APK
+smali and live-probed; full table in `wiki/KAZANG-ENDPOINT-MAP.md`.
+
+| step | tool | gate | rep behaviour |
+|---|---|---|---|
+| 1. ground the catalog | `kazang_product_menu` (or `kazang_catalog_cached` when live is down) | none | only source of real denominations, balance and each product's `method`; never invent a price |
+| 2. what can I call? | `kazang_endpoints` | none | returns 44 allowlisted paths + the 4 vend patterns; `family` / `mutating_only` filters |
+| 3. read-only lookup | `kazang_call(path, params)` | read-only paths open | e.g. `accountHistory` needs **both** `product_id` and `page_length`; unknown paths return `UNKNOWN_PATH` and are never attempted |
+| 4. vend | `kazang_buy(method, params)` | **act flag** | returns `confirmation_number`; only after cart summary + explicit customer `confirm` + a real balance rise |
+| 5. complete the vend | `kazang_confirm(method, confirmation_number)` | **act flag** | `POST /{method}Confirm` — this is the step that completes the order |
+| 6. funding | `kazang_load_funds` | act + owner gate for step 2 | step 2 sends a real SMS link; never bypass the gate |
+
+Hard rules when using these tools:
+- `kazang_call` is an **allowlist**, not an arbitrary URL sender. `UNKNOWN_PATH` is a stop sign,
+  not a prompt to try another spelling.
+- `POLICY_DENIED`, `NO_SESSION`, `SESSION_EXPIRED` are states to **report**, not obstacles to work
+  around. Every live call currently returns `SESSION_EXPIRED` (`rc 8`) until re-auth — the rep can
+  still take and record orders, but must not promise a completed vend.
+- `executeProduct` does not exist as a route (verified 404); the `kazang_buy` fallback that used it
+  was removed. There is no balance endpoint — balance comes with `productMenu`.
+- 27 of 44 paths are mutating and stay behind the act flag, including `pullFunds`, all bus
+  pay/reserve/cancel, lotto, operator changes and every credential path.
+- Rule 13 still applies: never quote an endpoint, provider name, path or internal price to a
+  customer. These tools are internal plumbing.
+
+Encoded in three places, all updated 2026-11-20: the `sales-rep` agent prompt in
+`/root/.config/opencode/opencode.jsonc` (backup `.bak-20261120-mcptools`), the feed's `REP_TAIL` in
+`/root/whatsapp_feed.py` (backup `.bak-20261120-mcptools`, feed restarted and verified up at pid
+12128), and this guide. The opencode config was re-parsed and validated after the prompt edit.
+
+Backup before this edit: `SALES-REP-FIELD-GUIDE.md.bak-20261120-mcptools`.
