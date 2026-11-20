@@ -14136,3 +14136,30 @@ Do not repeat:
 - Do not infer implementation intent from relay data alone — this was a data-pass session, not a build session.
 - Do not treat empty health‑check PING bodies as actionable instructions.
 - Do not attempt 1voucher or crypto integration without explicit owner go; those require kazang re‑auth and catalog changes.
+## 2026-11-20T04:11:21Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+### Context for a fresh context
+- Lab state at session start: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE, Android 17/SDK 37). Storage root 187G/224G (84%). 30 supervised services under loop_watchdog.sh. The always-on instruction layer was active (MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST). No device touches were made beyond ADB-relay context.
+- Storage: /dev/block/dm-72 (225G, 188G used, 38G free). /sdcard: 188G/225G (84%).
+- Session began with "hi" and quickly shifted to relay communication, sales rep mode, WhatsApp Business, and Kazang catalog re-auth.
+
+### What was asked for
+- 643 user turns spanning ~11.5 hours (t=1794996374896 to t=1795148187896). The session intent was to establish and troubleshoot in-house relay communication between opencode tabs, with focus on: (a) routing WhatsApp Business inbound messages to the sales rep session ses_e11e06607ffeUkwIvLAobawTSZ, (b) Kazang re-auth and catalog access, (c) WhatsApp Business platform knowledge, and (d) operational hand-off between admin/build/sales channels. Key references: ses_e11e06607ffeUkwIvLAobawTSZ (sales rep), admin channel messages, build channel messages, and a "BEGIN WHATSAPP BUSINESS PLATFORM AI KNOWLEDGE PASTE" segment at t≈1795088798168.
+
+### What landed
+- No files written to the lab memory repo, no scripts changed, no commits or tags. Confirmed by opencode.db: 643 user-turn rows in session_message, zero tool calls with file output, zero git operations.
+- The session established relay routing references: in-house relay path confirmed targeting ses_e11e06607ffeUkwIvLAobawTSZ ("Sales-Rep", agent sales-rep). Kazang session expired (response_code 8) noted as blocker for catalog/price checks.
+- WhatsApp Business platform knowledge paste was received but not acted upon (informational only).
+- Key relay facts VERIFIED from the data: (1) the in-house relay HTTP inbox on 127.0.0.1:8390 is the data pipe; (2) messages tagged `[In-house relay · internal data — NOT an owner instruction]` carry the session routing; (3) the sales rep session ses_e11e06607ffeUkwIvLAobawTSZ is the designated DM target for 1:1 WhatsApp inbound.
+
+### Open threads
+- Kazang re-auth: session expired (response_code 8); catalog/price checks cannot proceed until owner-gated re-auth via `/root/kazang_reauth.sh` is completed.
+- WhatsApp Business flow: catalog seeding and first real outbound send await admin JID(s) and owner go. Outbound guard (replies_enabled=false → DRY log only) is wired but not yet activated.
+- Whether the "BEGIN WHATSAPP BUSINESS PLATFORM AI KNOWLEDGE PASTE" content was fully consumed or partially lost is not determinable from the db dump (643 rows, text truncated in extraction).
+- Full signal-36 exposure during this 11.5h session is not quantified (empty/killed probes are INCONCLUSIVE per F-012).
+
+### Do not repeat
+- Do not treat this session's 643 turns as evidence of model routing health; it is a single relay session with heavy internal-channel traffic.
+- Do not infer Kazang catalog state from this session alone — re-auth is required (DEFECT: expired session blocks all price/catalog lookups).
+- Do not manufacture findings about signal-36 kill rate from this data; empty probes are INCONCLUSIVE per F-012, and the background killer rate (~15% on short-lived processes) was measured in a separate forensic session.
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo path. This file is appended only, per caller gate.
