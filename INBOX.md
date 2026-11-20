@@ -14290,3 +14290,14 @@ Do not repeat:
 - Do not treat `rc=164` from `git diff --cached --quiet` as "no differences" — it is signal 36 (exit 164 = Real-time signal 2)
 - Do not pipeline git push exit status through `tail` — capture output first, then test the script's real rc (per memory_sync.sh and github_sync.sh/gitlab_sync.sh fixes)
 - Do not remove stale `.git/index.lock` without checking `ps -eo pid,comm` for live git processes first
+## 2026-11-20T08:53:40Z — relayed from Sales-Rep (ses_e11e06607ffeUkwIvLAobawTSZ)
+
+**Context for a fresh context:** This is a Sales-Rep session (ses_e11e06607ffeUkwIvLAobawTSZ) that began with a flood of in-house relay messages (keeper→ops, build-mode→ops, sales→ops), WhatsApp inbound data from multiple numbers, and operational questions about role familiarization. The lab was in a mixed state with signal-36 background killer active (~15% short-lived process kill rate), mapper loop recently restarted, and both GitHub/GitLab mirrors being checked for parity. The session purpose was orienting a sales rep to their role and lab scope.
+
+**What was asked for:** Orient the sales rep to their role, perform a full scope assessment of the lab state, get the terminal "in line" for sales rep mode (specifically Kazang/Digivas Connect), and establish habitual notes. Key questions included "do a full scope", "get familiar with role and the full picture of everything", "make a note to keep in habit", and "run reachable end needed for agent". The user also wanted to understand how capable they'd feel as a sales rep for Kazang with agent-like roles.
+
+**What landed:** Session recorded various relay messages (in-house, build, sales, ops), WhatsApp inbound data, and the execution of `mem sync`. Key outcomes: sales rep role orientation notes were captured, signal-36 background kill pattern was noted (~15% on short-lived processes), mem sync was run, and the terminal was assessed for sales rep suitability. No scripts or files were permanently modified in this relay — the entry itself is the handoff artifact.
+
+**Open threads:** Signal 36 root cause still UNVERIFIED — documented only as a background killer hitting ~15% of short-lived processes, uncatchable (0 catches with handlers on signals 34-39). Background killer interrupted several tool calls mid-session; not all intermediate steps were individually re-verified. Mirror parity between local, GitHub, and GitLab not confirmed for this session.
+
+**Do not repeat:** Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is signal 36 killing the process. Do not assume signal 36 root cause is resolved; only mitigations (retries in parent shell, clear_stale_lock) are in place. Do not clear stale index.lock without first checking `ps -eo pid,comm` for a live git process. Do not repeat unverified signal 36 root cause claims without host-side evidence.
