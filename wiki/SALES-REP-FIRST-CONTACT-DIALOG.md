@@ -64,6 +64,8 @@ Take a look at what we have to offer:
 • 1Voucher *(5% transaction fee applies)*
 • pay with Crypto
 
+*A small fee applies when paying with 1Voucher (5%), and direct crypto-to-bank payouts carry a 10% fee. Other bank charges may apply.*
+
 Reply with the name or number of what you need, or just tell me in your own words, and I’ll guide you.
 Try our next-generation AI communication — send your request here and I’ll help.
 ```
