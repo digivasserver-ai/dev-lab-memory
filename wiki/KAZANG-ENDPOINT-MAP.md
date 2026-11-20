@@ -8,7 +8,7 @@ Two independent methods, kept separate because they prove different things:
    `net.kazang.phoenix`. jadx's tree for this APK emitted only 103 files under `net/kazang` and
    silently dropped every `Retrofit*Service` class — which is exactly where the path literals live.
    apktool keeps every class, so the annotations are readable verbatim.
-   Script: `/root/kazang_extract_endpoints.py` → **43 annotated methods across 11 interfaces**.
+   Script: `/root/kazang_extract_endpoints.py` → **53 annotated methods across 12 interfaces**.
 2. **Live:** `POST` to each recovered path under the real base with a **dummy `session_uuid`** and a
    control path (`zzz_no_such_path_control`) to calibrate what "absent" looks like.
    Script: `/root/kazang_endpoint_probe.py`.
@@ -107,9 +107,9 @@ Note what is **absent**: there is no `executeProduct` route. The vend call is
 | `getCustomerInfo` | `travel/bus/tap/getCustomerInfo` |
 | `updateCustomerInfo` | `travel/bus/tap/updateCustomerInfo` |
 
-(The smart-tap interface is larger than the plain bus one — 10 methods. The full literal table for it
-is in `/tmp/kz_endpoints.tsv` regenerable from the extractor; the entries above come from the
-`RetrofitBusSmartTapService` annotation block.)
+The smart-tap interface is the largest in the app — 10 methods, all literal. Note its `getBusTrips`
+is a **different path** from the plain bus `getBusTrips`: `travel/bus/tap/getBusTrips` vs
+`travel/bus/getBusTrips`. Two families, similar names, different routes.
 
 ### Lotto — `RetrofitLottoService`
 | method | path |
@@ -219,8 +219,6 @@ so it is the cheapest possible probe of an endpoint's required parameters.
 
 ## 6. Remaining unknowns (honest)
 
-- The **exact literals** of the `RetrofitBusSmartTapService` block are only partly transcribed above
-  from the 43-row extraction; run `/root/kazang_extract_endpoints.py` to regenerate the full table.
 - `echo-service` exists as an annotation but is not routed on this base — its real host is unknown
   (likely a diagnostic endpoint on another service). Unverified, not fabricated.
 - Request **body** for each family is only known where the probe named a field (`product_id`,
@@ -233,7 +231,7 @@ so it is the cheapest possible probe of an endpoint's required parameters.
 ```bash
 trap '' 36
 apktool d -f -o /tmp/kz_smali /root/artifacts/spot/phoenix_base.apk   # ~3 min, rc 0
-/root/bin/python3 /root/kazang_extract_endpoints.py                    # 43 methods / 11 interfaces
+/root/bin/python3 /root/kazang_extract_endpoints.py                    # 53 methods / 12 interfaces
 /root/bin/python3 /root/kazang_endpoint_probe.py                       # live existence + required fields
 ```
 

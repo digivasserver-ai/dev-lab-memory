@@ -27,6 +27,7 @@ BASE = "https://api.kazang.net/apimanager/api_rest/v1/"
 UA = "kazang-cli/1.0 (Lesaka VAS API client)"
 
 PATHS = [
+    # -- function names as they appear in the decompile (most are NOT paths) --
     "productMenu",
     "getBalance",
     "executeProduct",
@@ -37,6 +38,17 @@ PATHS = [
     "getBusTrips",
     "getBusTripSummary",
     "playLottoZambia",
+    # -- literal @POST values recovered from the smali decode
+    #    (/root/kazang_extract_endpoints.py) - read-only / non-mutating only --
+    "travel/bus/getBusLocations",
+    "travel/bus/getBusTrips",
+    "travel/bus/getBusTripSummary",
+    "accountHistory",
+    "journalEntryDetails",
+    "getLinkedAccountHistory",
+    "transactionHistoryQuery",
+    "getMyProfile",
+    "echo-service",
     "zzz_no_such_path_control",
 ]
 
