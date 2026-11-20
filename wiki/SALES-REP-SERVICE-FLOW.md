@@ -56,7 +56,7 @@ Guided plain-text experience (no native buttons/Flows): same structure, our voic
 |---|---|
 | 1. Greet (first inbound only) | First-contact dialog once (full blueprint overview) — never repeat later |
 | 2. Identify | Product/family + key details (network/meter/ref/account/recipient/route/asset/service) + amount/denomination |
-| 3. Guide & narrow | Show only real/verified options from live catalog/app; state known bounds (e.g. crypto min R150/max R5000, 1Voucher). If unverified: "let me confirm" once, stop |
+| 3. Guide & narrow | Show only real/verified options from live catalog/app; state known bounds (e.g. crypto min R270/max R5000, 1Voucher). If unverified: "let me confirm" once, stop |
 | 4. Cart summary | One short line: item, key details, amount, total |
 | 5. Confirm | Explicit "Yes/confirm" before any action |
 | 6. Payment | Offer applicable methods plainly: Ozow instant portal/Instant EFT (authorized relay link only), bank deposit via ATM, Standard Bank Instant Money, Nedbank Cash Send, 1Voucher (5% fee applies, RECORDED) — as relevant. Never invent/open customer-sent links; never ask PIN/card/CVV/OTP/DOB |
@@ -70,7 +70,7 @@ Guided plain-text experience (no native buttons/Flows): same structure, our voic
 - **Bus tickets:** route/date/passenger/details; confirm availability (Kazang primary).
 - **Vouchers (OTT, 1Voucher, BluVoucher, FNB, Google Play, takealot, ROBLOX):** voucher + denomination/amount (OTT denoms incl. Any Amount R5–R1000, verify live). Blu/FNB/takealot verify live.
 - **Cash-out & vouchers (incl. SASSA→1Voucher, Std/Nedbank→OTT/1Voucher, GOtyme/OMBANK/FlexiCash→1Voucher with Flash):** specify channel/amount/destination; no sensitive PII/credentials in chat; many paths GAP/CONFIRM — confirm exact flow live.
-- **Buy Crypto (SOL/USDT/USDC):** asset + amount R150–R5000 (RECORDED), pay with 1Voucher; on-ramp/rate **NEEDS_CONFIRMATION**; never invent rate, never request seed/private key.
+- **Buy Crypto (SOL/USDT/USDC):** asset + amount R270–R5000 (RECORDED), pay with 1Voucher; on-ramp/rate **NEEDS_CONFIRMATION**; never invent rate, never request seed/private key.
 - **Money Send/Remittance (Sasai, Ria, Access Forex, hellopaisa/malaicha.com, Home Remitt, Mama Money, Mukuru, Hello Paisa, Shoprite Send, MTN SA MoMo, VodaPay):** service + amount + required recipient details; verify per-service availability/flow live.
 - **Payment in:** Ozow, bank deposit/ATM, Standard Bank Instant Money, Nedbank Cash Send, 1Voucher (5% fee RECORDED). Balance-direction for some money-move items UNVERIFIED.
 

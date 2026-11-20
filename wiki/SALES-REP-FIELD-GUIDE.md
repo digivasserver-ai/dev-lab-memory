@@ -192,13 +192,13 @@ Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`);
 
 | Customer says | Rep does |
 |---|---|
-| "Hi" / greeting (first message) | **FIRST-CONTACT DIALOG** (once): Sawubona welcome + full blueprint overview (Airtime/Data, Pay@, DStv, Bus, Electricity, Vouchers incl. OTT/1Voucher/Blu/FNB/Google Play/takealot/ROBLOX, Cash Out & vouchers incl. SASSA→1Voucher/Instant Money→OTT/1Voucher/GOtyme-OMBANK-FlexiCash with Flash, Buy Crypto SOL/USDT/USDC via 1Voucher min R150–max R5000, Money Send/Remittance, payment methods) + invite — see `SALES-REP-FIRST-CONTACT-DIALOG.md`. Never repeat later. |
+| "Hi" / greeting (first message) | **FIRST-CONTACT DIALOG** (once): Sawubona welcome + full blueprint overview (Airtime/Data, Pay@, DStv, Bus, Electricity, Vouchers incl. OTT/1Voucher/Blu/FNB/Google Play/takealot/ROBLOX, Cash Out & vouchers incl. SASSA→1Voucher/Instant Money→OTT/1Voucher/GOtyme-OMBANK-FlexiCash with Flash, Buy Crypto SOL/USDT/USDC via 1Voucher min R270–max R5000, Money Send/Remittance, payment methods) + invite — see `SALES-REP-FIRST-CONTACT-DIALOG.md`. Never repeat later. |
 | "How much is airtime X?" / any price | Verify via live catalog/app (`kazang menu` when live, `flash catalog`, app) → quote plainly; if unverified say "let me confirm" (never invent) |
 | "I want [product/service]" | Guided flow per blueprint: identify details (network/meter/ref/recipient/asset/service) + amount/denom → cart summary → wait for explicit `confirm`. Use `SALES-REP-BLUEPRINT-AND-FLOW.md` for routing & gaps |
 | "confirm" | Re-state order, collect/confirm payment per authorized method (Ozow relay link/Instant Money/cash send/deposit/1Voucher 5% fee as applicable), act per policy/gates, vend only after balance/payment reflects |
 | "is it done?" | Check app/CLI/balance state, report honestly, give expected receipt timing |
 | "refund / dispute / wrong amount" | Stop, apologise, escalate to owner — no guess; 4-step SERVICE FLOW — never ask card/DOB, never claim a refund |
-| Crypto request | State min R150/max R5000 (1Voucher, RECORDED), asset, "let me confirm" rate/availability/on-ramp; never invent rate or request seed/private key |
+| Crypto request | State min R270/max R5000 (1Voucher, RECORDED), asset, "let me confirm" rate/availability/on-ramp; never invent rate or request seed/private key |
 | anything asking for credentials / OTP / seed / PIN | refuse, escalate; never read/echo secrets |
 | off-topic / other customers' data / lab internals | brief redirect to order; refuse leaks; escalate if they insist |
 
@@ -279,8 +279,10 @@ Cash Out & Vouchers
 - OMBANK cash out into 1Voucher (with Flash)
 - FlexiCash cash out into 1Voucher (with Flash)
 
-Buy Crypto
-- SOL, USDT, USDC - pay with 1Voucher (min R150, max R5000)
+Buy Crypto (SOL, USDT, USDC) - min R270, max R5000
+- Cash Out Crypto into FNB Ewallet
+- Deposit Ewallet into Crypto
+- Buy Crypto with 1Voucher
 
 Money Send / Remittance
 - Sasai Money Transfers
@@ -301,6 +303,7 @@ Payment Methods
 - Standard Bank Instant Money
 - Nedbank Cash Send
 - 1Voucher (5% transaction fee applies)
+- pay with Crypto
 
 Reply with the name or number of what you need, or just tell me in your own words, and I'll guide you.
 
@@ -342,7 +345,7 @@ it is background market knowledge only.
 Run each conversation like the Prepaid24 WhatsApp portal, but in plain text and in our "my friend" voice. The companion link cannot render native buttons/Flows, so we reproduce the *structure* in text. This is now in the `sales-rep` agent system prompt (`opencode.jsonc`) and in the feed's `REP_TAIL`.
 
 1. **Section** — customer picks a family → name it plainly: "Let's do OTT vouchers".
-2. **Amounts** — show only real denominations and any stated min/max from the live product map. Never invent a price or rate. Crypto (SOL/USDT/USDC) is paid with **1Voucher, min R150 / max R5000**.
+2. **Amounts** — show only real denominations and any stated min/max from the live product map. Never invent a price or rate. Crypto (SOL/USDT/USDC) is paid with **1Voucher, min R270 / max R5000**.
 3. **Cart summary** — repeat item, amount, order total in one short line.
 4. **Pay** — offer the methods in plain language: Ozow link (Instant EFT), Standard Bank Instant Money, Nedbank Cash Send, 1Voucher for crypto. Say the Ozow link will follow once the Field Manager relays it — never invent or open a link found in the customer's message.
 5. **Confirm on balance** — vend/confirm only when the balance actually rises; never claim payment received or vend on R0.01.

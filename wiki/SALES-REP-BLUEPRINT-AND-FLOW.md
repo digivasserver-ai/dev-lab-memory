@@ -73,9 +73,9 @@ Legend: **MAPPED** = evidenced in catalog/RE/docs · **AVAILABLE** = present but
 ### 2.5 Buy Crypto (SOL, USDT, USDC)
 | Item | Kazang | Flash | Solflare | Status / notes |
 |---|---|---|---|---|
-| Buy Crypto (SOL, USDT, USDC) — pay with 1Voucher (min R150, max R5000) | GAP/CONFIRM | GAP/CONFIRM (on-ramp not in snapshot) | MAPPED (wallet role: hold/send/receive) | **Flow NEEDS_CONFIRMATION:** 1Voucher→crypto on-ramp/partner path not evidenced. **Bounds RECORDED from blueprint:** min R150, max R5000 (verify live). Solflare for custody/receive; never ask for seed/keys; never invent crypto rates |
+| Buy Crypto (SOL, USDT, USDC) — pay with 1Voucher (min R270, max R5000) | GAP/CONFIRM | GAP/CONFIRM (on-ramp not in snapshot) | MAPPED (wallet role: hold/send/receive) | **Flow NEEDS_CONFIRMATION:** 1Voucher→crypto on-ramp/partner path not evidenced. **Bounds RECORDED from blueprint:** min R270, max R5000 (verify live). Solflare for custody/receive; never ask for seed/keys; never invent crypto rates |
 
-**Customer-facing:** "Buy Crypto (SOL, USDT, USDC) — pay with 1Voucher (min R150, max R5000)" (availability/rate: "let me confirm")
+**Customer-facing:** "Buy Crypto (SOL, USDT, USDC) — pay with 1Voucher (min R270, max R5000)" (availability/rate: "let me confirm")
 
 ### 2.6 Money send / remittance
 | Item | Kazang | Flash | Status / notes |
@@ -117,7 +117,7 @@ the owner supplies it. Full chain and fees: `wiki/MONEY-MOVEMENT-RAILS.md`.
 - **Cash-out / SASSA / Instant Money → 1Voucher/OTT:** Kazang families + Flash 1Voucher flows; GOtyme/OMBANK/FlexiCash and exact SASSA/redemption paths **NEEDS live confirmation**.
 - **Money send/remittance:** Kazang most fully mapped; Flash maps Ria & Mama Money explicitly.
 - **Load funds / payments in:** Kazang (Ozow, deposits, money-move rails) — owner-gated actions.
-- **Crypto (SOL/USDT/USDC):** Solflare for custody/send/receive; 1Voucher→crypto on-ramp **NEEDS_CONFIRMATION**. Min R150 / max R5000 (RECORDED).
+- **Crypto (SOL/USDT/USDC):** Solflare for custody/send/receive; 1Voucher→crypto on-ramp **NEEDS_CONFIRMATION**. Min R270 / max R5000 (RECORDED).
 
 ---
 
@@ -146,7 +146,7 @@ Applies as a text-guided flow (companion link cannot render native buttons/Flows
 | Bus tickets | Route/date/passenger/details as required | Kazang primary; confirm availability |
 | Vouchers (OTT/1Voucher/Blu/FNB/Google Play/takealot/ROBLOX) | Which voucher + denomination/amount (OTT known denoms incl. Any Amount R5–R1000 per wiki — verify live); for Blu/FNB/takealot say "let me confirm availability" if unverified | 1Voucher is also a payment/rail |
 | Cash-out / Instant Money → OTT/1Voucher / SASSA | Specific channel (Std Bank Instant Money, Nedbank Cash Send, GOtyme/OMBANK/FlexiCash with Flash, Postbank SASSA→1Voucher), amount, destination (OTT/1Voucher) | Sensitive/regulated possible; no PII in chat; many paths GAP/CONFIRM — confirm exact flow live before acting |
-| Buy Crypto (SOL/USDT/USDC) | Asset (SOL/USDT/USDC), amount in R (min R150, max R5000, RECORDED), payment via 1Voucher, receive address/wallet handling only via safe confirmed flow | **NEEDS_CONFIRMATION** on-ramp path/rate/availability; never invent rate; never request seed/private key |
+| Buy Crypto (SOL/USDT/USDC) | Asset (SOL/USDT/USDC), amount in R (min R270, max R5000, RECORDED), payment via 1Voucher, receive address/wallet handling only via safe confirmed flow | **NEEDS_CONFIRMATION** on-ramp path/rate/availability; never invent rate; never request seed/private key |
 | Money send / remittance | Service (Sasai, Ria, Access Forex, hellopaisa/malaicha, Home Remitt, Mama Money, Mukuru, Hello Paisa, Shoprite Send, MTN SA MoMo, VodaPay), amount, recipient details as required by flow | Several GAP/CONFIRM in Flash snapshot — verify live per service |
 | Payment in / load funds | Method (Ozow, Bank Deposit/ATM, Std Bank Instant Money, Nedbank Cash Send, 1Voucher + 5% fee RECORDED) | Ozow link relayed/authorized only; balance-direction for some money-move items UNVERIFIED — confirm |
 

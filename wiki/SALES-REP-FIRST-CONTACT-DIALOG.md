@@ -38,8 +38,10 @@ Take a look at what we have to offer:
 • OMBANK cash out into 1Voucher (with Flash)
 • FlexiCash cash out into 1Voucher (with Flash)
 
-*Buy Crypto*
-• SOL, USDT, USDC — pay with 1Voucher (min R150, max R5000)
+*Buy Crypto (SOL, USDT, USDC)* — min R270, max R5000
+• Cash Out Crypto into FNB Ewallet
+• Deposit Ewallet into Crypto
+• Buy Crypto with 1Voucher
 
 *Money Send / Remittance*
 • Sasai Money Transfers
@@ -60,12 +62,15 @@ Take a look at what we have to offer:
 • Standard Bank Instant Money
 • Nedbank Cash Send
 • 1Voucher *(5% transaction fee applies)*
+• pay with Crypto
 
 Reply with the name or number of what you need, or just tell me in your own words, and I’ll guide you.
 Try our next-generation AI communication — send your request here and I’ll help.
 ```
 
-**Notes (internal):** the crypto bounds (min R150, max R5000, 1Voucher) and "1Voucher 5% transaction fee applies" are RECORDED from the owner blueprint — state them when relevant, verify live before transacting. Availability/rates/prices are never invented ("let me confirm"). R150–R5000 applies to crypto buys, not as a blanket 1Voucher minimum. Blueprints items marked GAP/CONFIRM in `SALES-REP-BLUEPRINT-AND-FLOW.md` (e.g. some voucher/cash-out/remittance paths, crypto on-ramp path) must be confirmed live before promising fulfillment.
+**2026-11-20 owner update:** crypto minimum changed R150 → R270; three crypto rails added (cash out to FNB eWallet, deposit eWallet into crypto, buy crypto with 1Voucher); payment methods gained "pay with Crypto". Verbatim owner source: `/root/artifacts/sales/OWNER-CATALOG-20261120.md`.
+
+**Notes (internal):** the crypto bounds (min R270, max R5000, 1Voucher) and "1Voucher 5% transaction fee applies" are RECORDED from the owner blueprint — state them when relevant, verify live before transacting. Availability/rates/prices are never invented ("let me confirm"). R270–R5000 applies to crypto buys, not as a blanket 1Voucher minimum. Blueprints items marked GAP/CONFIRM in `SALES-REP-BLUEPRINT-AND-FLOW.md` (e.g. some voucher/cash-out/remittance paths, crypto on-ramp path) must be confirmed live before promising fulfillment.
 
 ## Guided message flow (blueprint-aware, text-mimic)
 
@@ -94,7 +99,7 @@ When the customer picks a product/service (by name, number, word, or emoji), gui
 - Collect only non-sensitive details needed by the confirmed flow (never PIN/card/CVV/OTP/DOB/PII in chat). Several paths **GAP/CONFIRM** — confirm exact flow live → summary → confirm
 
 ### Buy Crypto (SOL, USDT, USDC)
-- Asset (SOL/USDT/USDC) + amount in R (**min R150, max R5000**, RECORDED) + pay with 1Voucher
+- Asset (SOL/USDT/USDC) + amount in R (**min R270, max R5000**, RECORDED) + pay with 1Voucher
 - **NEEDS_CONFIRMATION:** on-ramp path/rate/availability; never invent a crypto rate or promise instant fulfillment. Never request seed/private keys → summary → confirm
 
 ### Money Send / Remittance
@@ -127,4 +132,4 @@ Only after explicit "Yes/confirm": proceed per routing and gates (owner-gated sp
 
 ## Change log
 - **2026-11-19:** initial first-contact dialog + Buy Crypto note (owner directives).
-- **2026-11-20:** expanded to full owner blueprint (vouchers incl. Blu/FNB/Google Play/takealot/ROBLOX, cash-out/SASSA→1Voucher and Flash cash-outs, full money-send/remittance list, payment methods incl. Ozow/ATM/1Voucher 5% fee) and blueprint-aware guided flows. Crypto bounds remain specific to crypto (min R150, max R5000, 1Voucher).
+- **2026-11-20:** expanded to full owner blueprint (vouchers incl. Blu/FNB/Google Play/takealot/ROBLOX, cash-out/SASSA→1Voucher and Flash cash-outs, full money-send/remittance list, payment methods incl. Ozow/ATM/1Voucher 5% fee) and blueprint-aware guided flows. Crypto bounds remain specific to crypto (min R270, max R5000, 1Voucher).

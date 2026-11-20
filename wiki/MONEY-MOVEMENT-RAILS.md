@@ -73,6 +73,21 @@ to 1Voucher and from there into Flash and Solflare and spot bank app into cash."
 | Ozow / bank transfer charges | gateway/bank may charge; Ozow itself charges the consumer nothing per its FAQ | RECORDED from public FAQ — re-verify |
 | **Immediate payments** | owner does not know if possible or what they cost | **INCONCLUSIVE** — "let me confirm", never promise instant settlement |
 
+## 3b. Crypto rails added by the owner's catalogue update (2026-11-20)
+
+The owner's pasted catalogue adds three crypto movements (verbatim source:
+`/root/artifacts/sales/OWNER-CATALOG-20261120.md`):
+
+- **Cash Out Crypto into FNB Ewallet** — crypto → FNB eWallet.
+- **Deposit Ewallet into Crypto** — the reverse direction, eWallet → crypto.
+- **Buy Crypto with 1Voucher** — the hub's crypto leg, now explicitly listed.
+- Crypto bounds changed: **min R270** (was R150), **max R5000** — `R150` is superseded everywhere.
+
+Combined with the MiniPay capture (`wiki/MINIPAY-ONRAMP.md`: MoMo / FNB eWallet / bank transfer /
+card → USDT via Cashramp, handoff to Solflare through `miniapp.daimo.com`), FNB eWallet is now a
+**two-way bridge** between cash and crypto in the owner's model. Exact fees, the on-ramp path and
+settlement times are still **UNVERIFIED** — never quote them.
+
 ## 4. Rep-facing rules
 
 1. **Ozow first** for loading the Kazang wallet; bank details for Flash are a fallback when needed.
