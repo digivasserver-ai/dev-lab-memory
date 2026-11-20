@@ -14421,3 +14421,29 @@ Do not repeat:
 - **Landed**: SIGNAL-36.md updated with "LIVE SENDER CAPTURE" section; mirrors converged at f835fe9; 30/30 services up. INBOX.md entry recorded. GitLab token removed from .git/config.
 - **Open threads**: External gates only: RF-001 digivas Personal-mode OAuth (owner console step); WABA promotion (Meta creds + public HTTPS ingress). Sales rep tab encoding incomplete.
 - **Do not repeat**: Never inline auth tokens in .git/config; always use --push-only after token changes; always trap '' 36 on new scripts.
+## 2026-11-20T10:38:21Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session arrived via in-house relay from admin health channel; lab supervision stack was UP (pid 10124, stable 25s) after a brief DOWN period earlier at 08:11Z (stale 127s, max 120s watchdog lapse).
+- Device: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37, Tailscale 100.76.192.70.
+- 30 supervised services under loop_watchdog.sh; mapper loop running, health checks active.
+- Memory layer intact: MASTER_MAP.md, STORAGE_MAP.md, sessions/LATEST.md all current (scan 2231). Both GitHub and GitLab mirrors at identical commit.
+
+**What was asked for:**
+- Session content consisted of automated health ping messages from admin (health channel) and ops (ops channel), plus a user query "hi can you setup the sales rep tab to flow chats like we have seen" and confirmation of ses_e11e06607ffeUkwIvLAobawTSZ for sales rep mode.
+- No explicit build/implementation task was given; the session carried internal lab communication data (health statuses, social draft counts, workspace MCP workchecks).
+
+**What landed:**
+- Relay output file written: `/root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md` (this handoff entry, 38 lines).
+- No scripts changed, no commits, no tags — this is a read-only relay pass.
+- Confirmed lab state: all 30 watchdog services up, mirrors synchronized, no signal-36-induced failures in this session.
+
+**Open threads:**
+- Signal 36 (BIONIC_SIGNAL_PROFILER, exit 164) background killer remains unverified root cause; countermeasures (trap '' 36, retry in parent shell, atomic writes) are in place but not tested in this session.
+- The sales-rep tab configuration query was noted but no action taken — requires owner directive to activate sales-rep mode or implement the flow.
+- Mirror parity should continue to be verified (`git -C /root/dev-lab-memory rev-list --count origin/master..master` and same for gitlab/master).
+
+**Do not repeat:**
+- Do not treat rc=164 from short-lived git processes as a real failure without retry; exposure = process count, not length.
+- Do not assume a healthy `[ -s pidfile ]` indicates liveness — use `kill -0` pattern check instead.
+- Do not commit evidence-bearing files (APKs, dumpsys, keystores, screenshots, IMEIs) — both sync scripts enforce the check_evidence gate.
