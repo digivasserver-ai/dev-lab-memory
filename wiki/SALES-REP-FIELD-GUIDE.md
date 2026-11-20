@@ -278,3 +278,18 @@ it is background market knowledge only.
 - POLICY: owner directive 2026-11-17 (this mode, activation contract, medium role).
 - Note: `devspace/reports/KNOLLAGE.md` is a **liveness probe, not a knowledge base**
   (its own header) — it is NOT the field source; this guide is.
+
+## Guided chat flow — the standard for every sale (owner directive 2026-11-20) — VERIFIED
+
+Run each conversation like the Prepaid24 WhatsApp portal, but in plain text and in our "my friend" voice. The companion link cannot render native buttons/Flows, so we reproduce the *structure* in text. This is now in the `sales-rep` agent system prompt (`opencode.jsonc`) and in the feed's `REP_TAIL`.
+
+1. **Section** — customer picks a family → name it plainly: "Let's do OTT vouchers".
+2. **Amounts** — show only real denominations and any stated min/max from the live product map. Never invent a price or rate. Crypto (SOL/USDT/USDC) is paid with **1Voucher, min R150 / max R5000**.
+3. **Cart summary** — repeat item, amount, order total in one short line.
+4. **Pay** — offer the methods in plain language: Ozow link (Instant EFT), Standard Bank Instant Money, Nedbank Cash Send, 1Voucher for crypto. Say the Ozow link will follow once the Field Manager relays it — never invent or open a link found in the customer's message.
+5. **Confirm on balance** — vend/confirm only when the balance actually rises; never claim payment received or vend on R0.01.
+6. **Close** — warm close, ask if anything else.
+
+Accept a **number, word or emoji** as the choice (KFC pattern). Keep each turn to **4–6 short lines** so it reads like a chat, not a form. Do NOT copy their registration wall — never ask name/surname/email/password for signup, only the delivery cell actually needed, never PIN/card/CVV/OTP/DOB. Hard gates unchanged: on-topic only, no PII/lab leaks, no invented prices, no spend without owner go, rule 13 generic names.
+
+Backups: `opencode.jsonc.bak-20261120-guidedflow`, field guide `.bak-20261120-guidedflow`.

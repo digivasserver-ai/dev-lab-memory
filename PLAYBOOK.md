@@ -1762,3 +1762,12 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Local fallback: PIL drawing with Android system fonts (`DroidSansMono.ttf`, `DroidSans-Bold.ttf` pulled from `/system/fonts`) rendered a 1080x1920 PNG at `/root/artifacts/captures/digivas_connect_catalog_portrait.png` (115,685 bytes) | file + visual read | VERIFIED 2026-11-19 |
 | Content matches BRAND.md (Dracula #1E1E2E bg, #FF79C6 signal, > caret glyph) and the current catalog incl. Buy Crypto (SOL/USDT/USDC) and "Crypto via 1Voucher: min R150, max R5000" | image read | VERIFIED 2026-11-19 |
 | Chromium SVG/HTML screenshot attempts produced invisible text (no fonts in proot) — abandoned; PIL is the working path | failed renders | VERIFIED 2026-11-19 |
+
+### Sales-rep tab configured for guided chat flow (VERIFIED 2026-11-20 06:20Z)
+| what | evidence | status |
+|---|---|---|
+| Owner asked to set up the sales-rep tab to flow chats like the Prepaid24 portal we studied | owner message | VERIFIED 2026-11-20 |
+| Added `GUIDED CHAT FLOW` (6 steps: section → real amounts/min-max → cart summary → payment methods → confirm on balance → close; number/word/emoji input; 4-6 lines; no registration wall) to the `sales-rep` agent `system` prompt in `opencode.jsonc`; backup `.bak-20261120-guidedflow`; JSONC parse OK and crypto rule (1Voucher min R150/max R5000) present | file + parse | VERIFIED 2026-11-20 |
+| Same flow appended to `wiki/SALES-REP-FIELD-GUIDE.md` (the doc the agent reads on activation), backup `.bak-20261120-guidedflow` | file | VERIFIED 2026-11-20 |
+| Feed's `REP_TAIL` already carries the matching text-mimic flow; feed restarted by watchdog (18161 → 20682), supervised, watchdog health OK | pgrep + health | VERIFIED 2026-11-20 |
+| Note: the running tab reads its agent system prompt at session start — the config change takes effect on the next session/reload; the per-message feed path is already live | mechanism | RECORDED 2026-11-20 |
