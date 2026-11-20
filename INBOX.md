@@ -14235,3 +14235,28 @@ Do not repeat:
 - Do not quote prices or availability until owner re-auth clears the Kazang session blocker.
 - Do not treat an empty or killed probe as a match — INCONCLUSIVE, retry in parent shell (signal-36 risk).
 - Do not commit credential-shaped strings or tokens to the memory repo; both sync scripts enforce secret_scan on commit.
+## 2026-11-20T07:55:22Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was in active build mode; session focused on mapping app functions across Kazang, Flash, Solflare, and 1Voucher for a blueprint. Previous sessions had already mapped Kazang (via net.kazang.phoenix) and Flash (via MCP/jadx); this session needed Solflare and 1Voucher details. Signal 36 exposure was present from spawned processes; `trap '' 36` was in effect.
+
+**What was asked for:**
+- Map app functions from Kazang, Flash, Solflare (`com.solflare.mobile`), and 1Voucher (`onevoucher.flash.com.a1voucher`) to blueprint items. The blueprint heavily features 1Voucher, OTT, cash-outs, and crypto. Gather function/flow details for Solflare (crypto wallet) and 1Voucher (payment provider) to complete the mapping, noting that Kazang CLI was expired and Flash MCP was observe-only.
+
+**What landed:**
+- Shell commands ran to resolve Solflare activity: `dumpsys package` showed `com.solflare.mobile/.MainActivity` with profileinstaller actions (SAVE_PROFILE, INSTALL_PROFILE, SKIP_FILE, BENCHMARK_OPERATION); `cmd package resolve-activity` confirmed the main activity intent filter.
+- Shell commands ran for 1Voucher: `cmd package resolve-activity` confirmed `onevoucher.flash.com.a1voucher/com.flash.flashpay.android.MainActivity` as the launch activity.
+- Flash MCP catalog searches executed for: OTT, Blu, FNB, takealot, Google, Ria, Mukuru, Ozow, SASSA, Nedbank, Standard, 1Voucher, DStv, Bus, Electric, Pay@, cash, Transfer, Sikhona, Shoprite, MTN, Momo, Airtime, Data — 25 searches total, all returned `ok: true` with category/sub-category counts from the Jadx CMS build artifact (`/root/artifacts/flash/re/jadx/resources/assets/cms_build.json`).
+- Assistant produced a structured mapping document with blueprint items, app/channel, function/flow, access, and status for each app (Kazang, Flash, Solflare, 1Voucher), noting that Kazang session was expired (response_code 8) and re-auth was pending.
+- No files committed, no scripts changed, no tags applied — this was a knowledge-mapping session only.
+
+**Open threads:**
+- Kazang session expired (response_code 8); re-auth via `/root/kazang_reauth.sh` required before catalog prices can be checked or orders fulfilled.
+- 1Voucher flow not fully explored — need to verify provider contract and crypto-to-1Voucher routing.
+- Solflare as a crypto wallet: further detail needed on whether it integrates with 1Voucher or serves a separate flow.
+- Flash catalog may have newer product entries since the 2024-11-07 build; a fresh fetch post-reauth would surface any changes.
+
+**Do not repeat:**
+- Do not re-fetch the Flash catalog from a stale/expired Kazang session — always re-auth first.
+- Do not treat an empty or killed `flash catalog --search` probe as a match; it is INCONCLUSIVE and retry in the parent shell.
+- Do not commit or tag during a mapping session; this session type writes only to INBOX.md (relay_out), not to the memory repo.
