@@ -53,6 +53,29 @@ MiniPay (10381) ──▶ miniapp.daimo.com (miniapp) ──▶ Solflare (10406)
 Still unknown: the exact fee, the on-ramp's API endpoints, whether 1Voucher is accepted directly
 here or only via MoMo/FNB eWallet, and whether the Daimo host is used for all offers or only this one.
 
+## 3b. "Buy Flight Tickets" opens a third-party commerce miniapp (VERIFIED 2026-11-20)
+
+The owner pointed at a **Buy Flight Tickets** tile in MiniPay. `device-control` snapshot (82 nodes)
+showed it opens a **Cryptorefills** miniapp — explicit footer: *"Operated by Big Dream Ventures
+B.V., Keizersgracht 482, 1017 EG Amsterdam, the Netherlands. KvK 63338149, VAT
+NL855193062B01. This app is not operated by Opera or MiniPay."*
+
+**Navigation categories inside the miniapp:** `Flights`, `Stays`, `Gift cards`, `eSIM`,
+`Mobile top up`. So the "wider range" the owner mentioned is real: travel, accommodation, gift
+cards, eSIM and airtime, paid with crypto.
+
+The screen on capture was the **MTN mobile top-up product** ("MTN Credits mobile_recharge"):
+"Top up any MTN prepaid number in South Africa. Pick an amount and the credit either lands on the
+number directly or arrives as a recharge PIN by email, usually within minutes, no account or ID
+check. **Pay with USDT, USDC or USDm**." Form fields: Amount, Quantity, Estimated price in USDT,
+South African phone number, `Add to cart` / `Buy now`, FAQ, 4.28/5 from 7 ratings.
+
+Evidence limits: a tap on `Flights` did not change the snapshot — INCONCLUSIVE (stale 8 s node ref
+or a webview hit-target issue), so the **flight search form itself was not mapped**. No amount was
+entered, no cart action, no purchase. Fees, settlement times, refund rules and airline/ticket
+providers are **UNVERIFIED** — do not promise any of them to a customer. Rule 13: never pitch the
+third-party app by name; "we can help with travel" only after the flow is verified.
+
 ## 4. Relation to the money rails
 
 The owner's chain was Kazang → MTN MoMo → 1Voucher → Flash / Solflare / bank → cash. MiniPay adds
