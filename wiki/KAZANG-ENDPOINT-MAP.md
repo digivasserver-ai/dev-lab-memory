@@ -173,7 +173,7 @@ is the evidence, not the absence of an error.
 | `travel/bus/getBusLocations` | 200 | `2` `'product_id'` | exists |
 | `travel/bus/getBusTrips` | 200 | `2` `'product_id'` | exists |
 | `travel/bus/getBusTripSummary` | 200 | `2` `'product_id'` | exists |
-| `accountHistory` | 200 | `2` `'product_id'` | exists |
+| `accountHistory` | 200 | `2` `'product_id'` | exists; adding `product_id` moves validation to `page_length`, and supplying **both** advances to rc 8 — so it needs both fields |
 | `journalEntryDetails` | 200 | `2` `'product_id'` | exists |
 | `getLinkedAccountHistory` | 200 | `2` **`'page_length'`** | exists; requires `page_length`, not `product_id` |
 | `transactionHistoryQuery` | 200 | **`33`** Transaction History Query Failed: Invalid session queried | exists; **new response code** |
@@ -223,10 +223,49 @@ so it is the cheapest possible probe of an endpoint's required parameters.
   (likely a diagnostic endpoint on another service). Unverified, not fabricated.
 - Request **body** for each family is only known where the probe named a field (`product_id`,
   `page_length`). The rest needs a live session (blocked on `wiki/KAZANG-REAUTH.md`, `rc 8`).
+- The live **flow capture** was INCONCLUSIVE, not empty: `/root/kazang_flow_recorder.py` watched
+  uid 10430 for 182 cycles (15 min, 4 s) and recorded **0 connection events**. The app was reported
+  open on the DeX virtual display (displayId 6, `overlay:1920x1080`), but no Kazang-owned TCP
+  connection appeared during the window, so nothing here can be said about screen→endpoint order.
+  Root or a pinning bypass would be needed to see URL paths from the device; the smali table above
+  is the evidence that answered the question instead.
 
 ---
 
-## 7. Reproduction
+## 7. MCP integration — what the sales rep can now call
+
+`/root/kazang_mcp.py` was extended 2026-11-20 (backup `kazang_mcp.py.bak-20261120-endpoints`) from 8 to
+**11 tools**. New:
+
+| tool | what it does | gate |
+|---|---|---|
+| `kazang_endpoints` | returns the whole catalogue (44 static paths + the 4 vend patterns), filterable by `family` or `mutating_only` | none (no network, no session) |
+| `kazang_call` | calls one **allowlisted** path with `params`, injecting the standard envelope | read-only paths: none; mutating paths: act flag |
+| `kazang_confirm` | `POST /{method}Confirm` with `confirmation_number` + `previous_confirmation_number` | act flag |
+
+Added safety properties:
+
+- **Allowlist, not arbitrary URLs.** `kazang_call` refuses anything not in the verified catalogue
+  with `UNKNOWN_PATH`, so a typo or a hostile catalog string cannot turn into a POST to an arbitrary
+  route. The only dynamic paths are vend methods (`is_vend=true`), which are still act-gated.
+- **27 of 44 paths are classified mutating** and stay behind the act flag — including `pullFunds`,
+  all pay/reserve/cancel operations, lotto, operator changes, and every credential path.
+- `kazang_buy` no longer falls back to `executeProduct` (that route is a verified 404). It now
+  returns the vend's `confirmation_number` and a `next_step` pointing at `kazang_confirm`, which is
+  the real second half of the flow.
+- **Verified live through the MCP itself** after the server reconnect: `kazang_endpoints({family:
+  "bus"})` returned 6 paths with the right mutating flags, and the harness confirmed
+  `UNKNOWN_PATH` / `POLICY_DENIED` / `POLICY_DENIED` for unknown, mutating and confirm calls. All
+  read-only calls currently stop at `SESSION_EXPIRED` (`rc 8`) until re-auth.
+- `kazang_balance` still maps to the dead `getBalance` name in the tool description, but its
+  implementation already calls `productMenu` — that is the only balance source and is correct.
+
+**Sales-rep flow after re-auth:** `kazang_product_menu` → pick `method` → `kazang_buy(method,
+params)` → read `confirmation_number` → `kazang_confirm(method, confirmation_number)` → hand the
+voucher/receipt to the customer. Never call a mutating path outside act mode; never spend on a
+customer's say-so alone (owner gate still applies to `kazang_load_funds` step 2).
+
+## 8. Reproduction
 
 ```bash
 trap '' 36
