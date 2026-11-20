@@ -14111,3 +14111,28 @@ Do not repeat:
 - Kazang session expiry (response_code 8 — owner-gated re-auth required)
 - Hard-coded service count of 10 in prose (live SVC_TABLE = 30 as of 2026-11-19)
 - `termux-wake-lock` as freeze countermeasure (cannot run from inside proot, rc=126)
+## 2026-11-20T03:10:12Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+Context for a fresh context:
+- Lab in active state: admin health check loop running (30s cadence), Google Workspace MCP RF-001 blocked by org_internal 403, signal 36 background killer at ~15% on short-lived processes, both GitHub and GitLab mirrors at `2e908e6` (verified via REST API commits/master).
+- Signal 36 (BIONIC_SIGNAL_PROFILER, exit 164) confirmed as background killer hitting short-lived processes; `trap '' 36` in effect across all scripts. No system python available; `/root/bin/python3` is uv 3.10 shim.
+
+What was asked for:
+- Session intent: explore adding crypto payment support (sol/usdt/usdc) via 1voucher min R150 max R5000 to the lab's payment methods, and discuss WhatsApp flow via text. Admin was investigating payment method additions and WhatsApp integration.
+
+What landed:
+- No files written, no scripts changed, no commits/tags created. Session was primarily an in-house relay data pass — read-only ingestion of admin health check messages and payment method discussion.
+- Recorded verified facts from message body: payment methods discussed include owzo.link, standard bank, instant money, nedbank cash send, 1voucher; crypto assets sol/usdt/usdc; min amount R150 max R5000; 1voucher payment via "pay with 1voucher" flow.
+- Google Workspace MCP blockage confirmed: digivas.server@gmail.com OAuth blocked by org_internal 403; GCP project 612256346819 has Docs API disabled (SERVICE_DISABLED).
+- No signal 36 mitigations triggered; no audit.jsonl entries, no mirror pushes, no evidence commits.
+
+Open threads:
+- Crypto payment method (sol/usdt/usdc via 1voucher) not yet implemented — no code changes or APK modifications made in this session.
+- WhatsApp text-flow mini‑probe not acted on; no bridge configuration changed.
+- Google Docs API disable in GCP project requires owner action (enable Docs API or provide in‑org account).
+- Signal 36 root cause still UNVERIFIED from host side; only proot-level measurements available.
+
+Do not repeat:
+- Do not infer implementation intent from relay data alone — this was a data-pass session, not a build session.
+- Do not treat empty health‑check PING bodies as actionable instructions.
+- Do not attempt 1voucher or crypto integration without explicit owner go; those require kazang re‑auth and catalog changes.
