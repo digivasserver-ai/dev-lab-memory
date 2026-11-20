@@ -235,12 +235,24 @@ so it is the cheapest possible probe of an endpoint's required parameters.
   string `ssl://pushy-mqtt.kazang.net:30721`), and the screen sequence was **login → product map
   → an MTN cash-in form → a Kazang receipt**. The cash-in portion belongs to a different app,
   `com.momosa` (MTN MoMo, **uid 10036**), so do not attribute its screens or traffic to Phoenix.
-- **Promising next capture:** the Phoenix app logs through an OkHttp LoggingInterceptor — round 2
-  captured `I OkHttp:` lines including `<-- END HTTP`, response headers and a JSON body starting
-  `{"response_code":`. Those lines were truncated to 180 chars by the recorder and then rotated out
-  of the logcat buffer before a full read, so **no URL was recovered**. The recorder now keeps 600
-  chars and also filters `-->`/`<--`; another 3-minute window during active navigation may yield
-  the real request URLs. This is a lead, not a result — do not claim it works until captured.
+- **The OkHttp-log lead is closed (negative).** Round 2 captured `I OkHttp:` lines with
+  `<-- END HTTP`, response headers and a JSON body starting `{"response_code":`, but they occurred
+  during the MTN cash-in step, which belongs to `com.momosa` (uid 10036), not Phoenix. Round 3
+  (221 events) and round 4 (255 events,
+  `/root/artifacts/kazang/flow_scrape_round4_20261120.jsonl`, SHA-256
+  `dc0ee9bf9271c3f6abcd183569285785206f46161a318264b99921b2b83719d7`) ran with 600-char lines and
+  explicit `-->`/`<--` filtering while Phoenix was demonstrably in the foreground — and produced
+  **no OkHttp request/response lines at all** (only SurfaceFlinger, AccessibilityNodeInfoDumper,
+  AconfigPackage and io_stats). Do not claim the app logs its URLs. The smali table is the only
+  evidence for Kazang path literals.
+- Round 4's UI did capture real Phoenix screens with `--windows`: login (`User`, `Password`,
+  `Lesaka VAS`), the SELL home (`4ALL Voucher`, `Bus Travel Booking`, `DStv`, `Electricity`,
+  `Gaming`, `Global Airtime`, `R0,00`), a Bank Deposit form (`ABSA`, `FNB`, `Nedbank`, `SUBMIT`),
+  the **LOAD FUNDS** list (`Ozow Instant EFT`, `Bank Deposit`, `Boxer Deposit`, `Builders Warehouse
+  Deposit`, `Cambridge Deposit`, `EasyPay`, `Game Deposit`, `Jumbo Deposit`, `Lewis Deposit`,
+  `Makro Deposit`, `History`, `Home`, `Favourites`) and an airtime form ("How many vouchers would
+  you like to purchase?", `MTN`, `PURCHASE`). This confirms the earlier product-map inventory from
+  a second, independent capture. No money was spent and nothing was submitted.
 - URL paths remain invisible purely from the socket table; the smali table above is still the
   evidence for the endpoint literals. All artifacts contain **customer PII** (phone numbers, a
   name) and stay internal — never quote them to a customer or commit them to the memory repo.
