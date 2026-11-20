@@ -10,75 +10,73 @@ Use this as the default first-greeting reply (WhatsApp-formatted, canonical):
 
 ```
 Sawubona! Welcome to the Digivasconnect WhatsApp portal.
+
 Take a look at what we have to offer:
 
-*Airtime & Data*
-• Airtime & Data bundles
+Airtime & Data
+Airtime & Data bundles
 
-*Bill Payments & Utilities*
-• Pay bills via Pay@ (e.g. Fone Yam)
-• DStv payments
-• Bus tickets
-• Electricity
+Bill Payments & Utilities
+Pay bills via Pay@ - Fone Yam
+DStv payments
+Bus tickets
+Electricity
 
-*Vouchers*
-• OTT
-• 1Voucher
-• BluVoucher
-• FNB Voucher
-• Google Play
-• takealot
-• ROBLOX
+Vouchers
+OTT
+1Voucher
+BluVoucher
+FNB Voucher
+Google Play
+takealot
+ROBLOX
 
-*Travel & Digital Goods*
-• Flights
-• Stays
-• Gift cards
-• eSIM
-• Data bundles
-• Cash out crypto
+Travel & Digital Goods
+Flights
+Stays
+Gift cards
+eSIM
+Data bundles
+Cash out crypto
 
-*Cash Out & Vouchers*
-• Postbank SASSA Grants into 1Voucher
-• Standard Bank Instant Money into OTT/1Voucher
-• Nedbank Cash Send into OTT/1Voucher
-• GOtyme cash out into 1Voucher (with Flash)
-• OMBANK cash out into 1Voucher (with Flash)
-• FlexiCash cash out into 1Voucher (with Flash)
+Cash Out & Vouchers
+Postbank SASSA Grants into 1Voucher
+Standard bank instant money into OTT/1Voucher
+Nedbank cash send into OTT/1Voucher
+GOtyme cash out into 1Voucher with Flash
+OMBANK cash out 1Voucher with Flash
+FlexiCash cash out into 1Voucher with Flash
 
-*Buy Crypto (SOL, USDT, USDC)* — min R270, max R5000
-• Cash Out Crypto into FNB Ewallet
-• Deposit Ewallet into Crypto
-• Buy Crypto with 1Voucher
+Buy Crypto (SOL, USDT, USDC) - min R270, max R5000
+Cash Out Crypto into FNB Ewallet
+Deposit Ewallet into Crypto
+Buy Crypto with 1Voucher
 
-*Money Send / Remittance*
-• Sasai Money Transfers
-• Ria Money Transfer
-• Access Forex
-• hellopaisa (malaicha.com)
-• Home Remitt
-• Mama Money
-• Mukuru Money
-• Hello Paisa
-• Shoprite Send
-• MTN SA MoMo
-• VodaPay
+MONEY SEND
+Sasai Money Transfers
+Ria Money Transfer
+Access Forex
+hellopaisa (malaicha.com)
+Home Remitt
+Mama Money Payment
+Mukuru Money
+Hello Paisa Payment
+Shoprite Send
+MTN SA MoMo
+VodaPay
 
-*Payment Methods*
-• Ozow instant portal
-• Bank deposit via ATM
-• Standard Bank Instant Money
-• Nedbank Cash Send
-• 1Voucher *(5% transaction fee applies)*
-• pay with Crypto
+payment methods
+Ozow instant portal
+Bank Deposit Via ATM
+Standard Bank Instant money
+Nedbank cash send
+1Voucher (5% transaction fee applies)
+pay with Crypto
 
-*Support*
-• Leave a message for support and we'll assist
+Support
+Leave a message for support and we'll assist
 
-*A small fee applies when paying with 1Voucher (5%), and a 5% fee applies to crypto purchases of airtime, gift cards and flights; direct crypto-to-bank payouts carry a 10% fee. Other bank charges may apply. A 10% admin fee applies where an incorrect reference is supplied — please check your details, as providing correct information is the customer's responsibility.*
-
-Reply with the name or number of what you need, or just tell me in your own words, and I’ll guide you.
-Try our next-generation AI communication — send your request here and I’ll help.
+A small fee applies when paying with 1Voucher (5%), and a 5% fee applies to crypto purchases of airtime, gift cards and flights; direct crypto-to-bank payouts carry a 10% fee. Other bank charges may apply. A 10% admin fee applies where an incorrect reference is supplied — please check your details, as providing correct information is the customer's responsibility.
 ```
 
 **2026-11-20 owner update:** crypto minimum changed R150 → R270; three crypto rails added (cash out to FNB eWallet, deposit eWallet into crypto, buy crypto with 1Voucher); payment methods gained "pay with Crypto". Verbatim owner source: `/root/artifacts/sales/OWNER-CATALOG-20261120.md`.
