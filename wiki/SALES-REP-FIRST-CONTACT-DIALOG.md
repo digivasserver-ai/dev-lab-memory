@@ -91,11 +91,32 @@ figure. Route support requests to the Field Manager/owner.
 
 When the customer picks a product/service (by name, number, word, or emoji), guide step by step in 4–6 short lines per turn. Use only real/verified options from the live catalog/app; if unknown say "let me confirm" (once) and stop.
 
-### Airtime & Data
-1. Network: MTN / Vodacom / Telkom / Cell-C (or name)
-2. Type: voucher, direct/pinless, or data bundle (as available)
-3. Amount/bundle + recipient number for direct/pinless
-4. **Cart summary** → confirm (Yes/No)
+### Airtime & Data — drill down by sub-department (owner 2026-11-20)
+
+1. **Sub-department first:** Airtime (**Voucher / Direct-Pinless / Voice Bundles**), **4Connect
+   Airtime**, Data (**Data Voucher / Direct Data / Wi-Fi Voucher**), or Global Airtime.
+   Never jump straight to "how much?" — the product shape changes the next question.
+2. **Network / provider:**
+   - Airtime Voucher (14, VERIFIED UI): MTN, MTN Voice Bundles, Telkom Mobile, Telkom Voice
+     Bundles, Cell-C, Cell-C Voice Bundles, Vodacom, Vodacom Voice Bundles, Talk360, Telkom World
+     Call, C-Connect, Capitec Connect, KNECT (SHOPRITE), RINGAS.
+   - Direct / Pinless: Vodacom, Telkom, MTN, Cell-C — **amount is user-entered, no fixed
+     denominations**.
+   - Data Voucher (9, VERIFIED UI): Vodacom Bundle Data, Vodacom Social, Cell-C Bundle Data,
+     Cell-C Social, MTN Bundle Data, MTN Social, Telkom Bundle Data, Telkom Social, Lycamobile Data.
+3. **Denomination / bundle** — quote only from the live map. Last VERIFIED catalog (2026-11-19,
+   `wiki/VAS-APP-PRODUCT-MAP.md`): MTN voucher R2/R5/R10/R15/R20/R30/R50/R60/R100/R129/R149/R180;
+   Vodacom R2/R5/R10/R12/R29/R55/R110/R275; Telkom R5/R10/R20/R30/R50/R100/R250;
+   Cell-C R5/R10/R20/R25/R30/R35/R50/R70/R100/R150; 4Connect R2/R5/R10/R12/R15/R20/R25/R29
+   (+ R30/R35/R50/R55 in catalog); MTN Bundle Data 35MB Hour–R3.50, 150MB Hour–R8; Telkom
+   All-Net 150MB+150MB 6mo–R27, 1.2GB+1.2GB 60d–R79.
+4. **Delivery detail:** recipient cell for direct/pinless, meter/account where applicable, or
+   confirmation of the voucher denomination.
+5. **Cart summary → explicit confirm → vend only on a real balance rise.**
+
+**Hard rule:** the MCP session is `rc 8`, so those figures are a **2026-11-19 snapshot**. Re-verify
+with `kazang_product_menu` / the live app before quoting. Never invent a provider, bundle or price.
+Direct Data and Wi-Fi Voucher listings were INCONCLUSIVE in the 19 Nov pass — say "let me confirm".
 
 ### Pay@ / DStv / Electricity
 - **Pay@:** biller/reference (e.g. Pay@ ref) + amount → summary → confirm

@@ -312,6 +312,21 @@ A small fee applies when paying with 1Voucher (5%), and direct crypto-to-bank pa
 
 Reply with the name or number of what you need, or just tell me in your own words, and I'll guide you.
 
+### Airtime / Data sub-departments (owner 2026-11-20 — drill before quoting)
+
+Flow: **sub-department → provider/network → denomination/bundle → delivery detail → cart → confirm.**
+
+- **Airtime:** Voucher (14 providers), Direct-Pinless (Vodacom / Telkom / MTN / Cell-C,
+  user-entered amount, no fixed denominations), Voice Bundles; **4Connect**; **Data** (Data Voucher
+  / Direct Data / Wi-Fi Voucher — 9 Data Voucher providers); **Global Airtime**.
+- Full provider lists and the last VERIFIED denominations/prices (2026-11-19 snapshot):
+  `wiki/VAS-APP-PRODUCT-MAP.md`. Representative: MTN voucher R2–R180, Vodacom R2–R275, Telkom
+  R5–R250, Cell-C R5–R150, 4Connect R2–R29+; MTN Bundle Data 35MB Hour–R3.50 / 150MB Hour–R8;
+  Telkom All-Net 150MB+150MB 6mo–R27 / 1.2GB+1.2GB 60d–R79.
+- **MCP session is rc 8** — re-verify against `kazang_product_menu` / the live app before quoting;
+  never invent a provider, bundle or price. Direct Data / Wi-Fi Voucher detail is INCONCLUSIVE —
+  say "let me confirm".
+
 ## 6. Market context / prior art — SpazaOne (field vocabulary)
 
 Public Play Store description of a third-party app, fetched 2026-11-17

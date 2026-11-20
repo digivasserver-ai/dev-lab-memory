@@ -139,7 +139,7 @@ Applies as a text-guided flow (companion link cannot render native buttons/Flows
 
 | Family | Ask for / guide | Extra notes |
 |---|---|---|
-| Airtime & Data | Network (MTN/Vodacom/Telkom/Cell-C or name), type (voucher/direct/pinless/data bundle), amount or bundle; for direct/pinless get recipient number | No invented bundles/prices |
+| Airtime & Data | **Drill by sub-department:** Airtime (Voucher / Direct-Pinless / Voice Bundles), 4Connect Airtime, Data (Data Voucher / Direct Data / Wi-Fi Voucher), Global Airtime → then network/provider → then denomination/bundle → recipient cell or account | Airtime Voucher has 14 providers; Data Voucher has 9 (full lists in `wiki/VAS-APP-PRODUCT-MAP.md` §Airtime/Data). Direct/Pinless is user-entered amount, no fixed denoms. Last VERIFIED catalog 2026-11-19; current session rc 8 — re-verify live, no invented bundles/prices |
 | Pay@ bills | Biller/ref (e.g. Fone Yam/Pay@ ref), amount | Confirm ref carefully |
 | DStv | Account/smartcard number, amount/package context if known | Verify live |
 | Electricity | Meter/account number, amount | Token vend after confirmation/balance |
