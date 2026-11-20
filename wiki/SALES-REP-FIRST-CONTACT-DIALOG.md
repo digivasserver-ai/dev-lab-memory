@@ -64,7 +64,10 @@ Take a look at what we have to offer:
 • 1Voucher *(5% transaction fee applies)*
 • pay with Crypto
 
-*A small fee applies when paying with 1Voucher (5%), and direct crypto-to-bank payouts carry a 10% fee. Other bank charges may apply.*
+*Support*
+• Leave a message for support and we'll assist
+
+*A small fee applies when paying with 1Voucher (5%), and direct crypto-to-bank payouts carry a 10% fee. Other bank charges may apply. A 10% admin fee applies where an incorrect reference is supplied — please check your details, as providing correct information is the customer's responsibility.*
 
 Reply with the name or number of what you need, or just tell me in your own words, and I’ll guide you.
 Try our next-generation AI communication — send your request here and I’ll help.
@@ -76,8 +79,11 @@ Try our next-generation AI communication — send your request here and I’ll h
 buys), 10% for a direct crypto → bank payout. The earlier "5% on all crypto transactions" wording
 was clarified to "5% Fee paying with 1Voucher" — do not apply it to crypto moves not paid with a
 voucher; stacking is UNVERIFIED. **Owner approved disclosure 2026-11-20:** the canonical welcome now states
-the 5% 1Voucher fee and the 10% direct crypto-to-bank fee. Keep it factual; never add invented
-fees or a combined/stacked figure.
+the 5% 1Voucher fee and the 10% direct crypto-to-bank fee. **2026-11-20 (second update):** a
+**Support** option (leave a message for assistance) was added, plus disclosure that a **10% admin
+fee applies where an incorrect reference is supplied** and that **providing correct information is
+the customer's responsibility**. Keep it factual; never add invented fees or a combined/stacked
+figure. Route support requests to the Field Manager/owner.
 
 **Notes (internal):** the crypto bounds (min R270, max R5000, 1Voucher) and "1Voucher 5% transaction fee applies" are RECORDED from the owner blueprint — state them when relevant, verify live before transacting. Availability/rates/prices are never invented ("let me confirm"). R270–R5000 applies to crypto buys, not as a blanket 1Voucher minimum. Blueprints items marked GAP/CONFIRM in `SALES-REP-BLUEPRINT-AND-FLOW.md` (e.g. some voucher/cash-out/remittance paths, crypto on-ramp path) must be confirmed live before promising fulfillment.
 

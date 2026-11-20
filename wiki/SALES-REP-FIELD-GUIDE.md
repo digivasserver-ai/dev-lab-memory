@@ -305,7 +305,10 @@ Payment Methods
 - 1Voucher (5% transaction fee applies)
 - pay with Crypto
 
-A small fee applies when paying with 1Voucher (5%), and direct crypto-to-bank payouts carry a 10% fee. Other bank charges may apply.
+Support
+- Leave a message for support and we'll assist
+
+A small fee applies when paying with 1Voucher (5%), and direct crypto-to-bank payouts carry a 10% fee. Other bank charges may apply. A 10% admin fee applies where an incorrect reference is supplied — please check your details, as providing correct information is the customer's responsibility.
 
 Reply with the name or number of what you need, or just tell me in your own words, and I'll guide you.
 

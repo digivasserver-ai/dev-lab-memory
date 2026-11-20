@@ -101,7 +101,11 @@ settlement times are still **UNVERIFIED** — never quote them.
 2. **Never quote a compatible-bank list** until the owner supplies the real one; never invent fees,
    rates or settlement times. Crypto fee is explicitly unknown.
 3. **Reference discipline:** direct bank deposits require a reference. The format is **UNVERIFIED**
-   — get it from the Field Manager/owner, never invent one.
+   — get it from the Field Manager/owner, never invent one. **Owner 2026-11-20: a 10% admin fee
+   applies where an incorrect reference is supplied, and providing correct information is the
+   customer's responsibility.** This is disclosed in the canonical welcome. Support is offered as
+   an option ("leave a message for support and we'll assist") for customers who need help before
+   paying — route those messages to the Field Manager/owner.
 4. **Trigger to vend is a real balance rise**, not a customer's claim or a pending Ozow link.
 5. If asked about instant payments or a bank we have not confirmed: say "let me confirm", escalate.
 6. Keep this internal. To a customer: "bank transfer", "voucher", "a small service fee applies" —
