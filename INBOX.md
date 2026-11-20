@@ -14523,3 +14523,38 @@ Do not repeat:
 
 **Do not repeat:**
 - Do not treat rc=164 from git operations as "ok" — always check parent-shell exit code, not subshell or pipeline tail. Do not rely on stale index.lock clearance without `ps -eo pid,comm` verification. Do not manufacture mirror-agreement claims from empty `ls-remote` or API bodies; use 40-hex sha validation or report INCONCLUSIVE. Do not skip signal-36 trap in new scripts.
+## 2026-11-20T13:00:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab phone: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot on Termux
+- 30 supervised services via loop_watchdog.sh, including WhatsApp bridge + salesbot
+- Kazang session expired (response_code 8) — re-auth required via `/root/kazang_reauth.sh`
+- WhatsApp Business linked companion device 27641725210, patched CLI, `whatsapp serve` bridge on 127.0.0.1:8787
+- Sales rep session ses_e11e06607ffeUkwIvLAobawTSZ handles inbound 1:1 WhatsApp DMs
+- This session (ses_e11e0f579ffeKjJlX7xuydJyEY, "Dev-Ultimate", 753 user turns) focused on relay configuration
+
+**What was asked for:**
+- Ensure the WhatsApp relay linked to ses_e11e06607ffeUkwIvLAobawTSZ routes all incoming messages there
+- Set up healthchecks.io to flag offline status
+- Configure sales rep session as the destination for all inbound WhatsApp 1:1 DMs
+- Address Kazang session expiry (response_code 8) blocking OTT voucher options and price/availability quotes
+- Work on orientation for sales rep relay communication
+
+**What landed:**
+- Relay topology confirmed: in-house relay routes sales-rep DMs to ses_e11e06607ffeUkwIvLAobawTSZ (ops channel)
+- Kazang session expiry (response_code 8) identified as blocker for OTT voucher flows; re-auth needed via `/root/kazang_reauth.sh`
+- OTT voucher options cannot be quoted until Kazang session re-authenticated — customer told "let me confirm"
+- Build-side ping/probe (3/3) completed: session reachability check confirmed
+- No files written to git repo, no scripts changed, no commits/tags generated (handoff only)
+- Session state documented for next relay continuity
+
+**Open threads:**
+- Kazang re-auth not yet run — owner must execute `/root/kazang_reauth.sh` to restore session before OTT prices/availability can be quoted
+- Full WhatsApp relay flow (beyond 1:1 DMs to ses_e11e06607ffeUkwIvLAobawTSZ) not yet verified for group messages
+- Sales rep orientation docs not yet gathered from ses_e11dd62a2ffe9Bsag46RBPQc2g
+- healthchecks.io offline flagging configuration not explicitly confirmed
+
+**Do not repeat:**
+- Do not re-attempt Kazang catalog/price lookups without re-auth (response_code 8 block)
+- Do not route WhatsApp messages to any session other than ses_e11e06607ffeUkwIvLAobawTSZ for sales-rep inbound 1:1 DMs
+- Do not omit the "let me confirm" customer message when Kazang session is expired

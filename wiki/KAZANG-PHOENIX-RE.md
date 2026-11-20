@@ -31,6 +31,14 @@ Both local files are byte-identical to the on-device APK. The reported hash is a
 
 ## 2) Operator endpoints / functions (VERIFIED from CLI + decompiled models/services; HTTP paths noted where explicit)
 
+> **CORRECTION 2026-11-20 — read `wiki/KAZANG-ENDPOINT-MAP.md` before using this table.** A live
+> probe against the real API proved that several names in this table are **functions, not paths**:
+> `getBalance`, `executeProduct`, `getLoadFundsCategory`, `getBusLocations`, `getBusTrips`,
+> `getBusTripSummary` and `playLottoZambia` all return **HTTP 404** on
+> `/apimanager/api_rest/v1/`, while `productMenu`, `pullFunds` and `getLinkedAccountList` return
+> 200 + JSON and therefore **do** exist. CamelCase guesses are not the wire names for those
+> families — do not build a client on them.
+
 | Function (operator) | Endpoint / path | Request (key fields) | Notes |
 |---|---|---|---|
 | Login | POST `authClient` | username, operator, password, serial_number, channel, timestamp, client_version, client_device_name, client_device_serial, client_os_version, previous_confirmation_number, push_token | Returns session_uuid, session_id, status, balance. (`/root/bin/kazang login`; `authClient` in dex strings.) Session persisted client-side. |
