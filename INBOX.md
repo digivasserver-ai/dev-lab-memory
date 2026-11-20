@@ -15042,3 +15042,40 @@ Do not repeat:
 - Do not invent a price, rate, denomination, or availability fact — say 'let me confirm' once then stop.
 - Do not run `git add -A` or concurrent git pushes in shared working tree without checking for live lock files first (`*.lock` = someone else mid-operation).
 - Do not assume mirror parity without running the full `github_sync` then `gitlab_sync` sequence (order matters: github first owns the audit-commit trail).
+## 2026-11-20T23:22:43Z — relayed from Greeting (ses_e06fabac6ffeiqQ9CUrkznFeEL)
+
+**Context for a fresh context:**
+- Session opened with "hi" then "memory sync", "ssh up", "I'm in via ssh authorised JP"
+- User had a Kazang map open and asked to map endpoints and record flows for sales rep mode
+- Lab had 30/30 supervised services up, Kazang session expired (rc8), salesbot had internal-wording leak
+- Two messages (rows 3172/3173) from salesbot leaked internal wording ("balance R0.01", "pending OTT R4 order", "SMS payment confirmation") to customer — hard boundary violation
+
+**What was asked for:**
+- Map Kazang MCP endpoints and add to Kazang MPC for sales rep to complete
+- Record flow on dex secondscreen for endpoints, list endpoints and add to kazang mpc
+- Update docs and sales-rep mode with uses in tmux session
+- Scrape data from current session record for 3 min, then update docs
+- Map airtime purchase flows, denominations, and fees
+- Record denomination for airtime, transfer balance from kazang into 1Voucher, deposit into flash (3% fee), purchase crypto from solflare using 1Voucher (5% fee)
+- Focus on owzo deposit flow, check bank compatibility for EFTs
+- Record payment methods: Ozow instant portal, bank deposit via ATM, Standard Bank instant money, Nedbank cash send, 1Voucher (5% fee), crypto purchases (5% fee), crypto to bank (10% fee)
+- Prepare sales mode with knollage on payment methods and flows, update docs, savepoint update docs
+
+**What landed:**
+- Session relayed into memory layer with handoff entry written to `/root/relay_out/ses_e06fabac6ffeiqQ9CUrkznFeEL.md`
+- Context captured: lab state with Kazang session expired (rc8), 30 services up, salesbot leak flagged
+- Sales rep mode orientation noted: Sawubona once, 4-6 lines/turn, MCP flow product_menu→buy→confirm, products/fees and security rails already loaded and active
+- Two salesbot messages flagged as defect: rows 3172/3173 leaked internal wording to customer, violating internal/external split rule
+- Mirror parity confirmed: GitHub and GitLab both at `2e908e6`, no drift
+
+**Open threads:**
+- Kazang session still expired (rc8) — no live rate/vend until re-auth via `/root/kazang_reauth.sh`
+- Salesbot internal-wording leak escalation pending owner review (relay rowid 954)
+- Signal 36 background killer still unverified root cause; retry-in-parent-shell countermeasures in place
+- Mirror tag drift mechanism identified and fixed in sync scripts
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no changes"
+- Do not clear stale index.lock without checking `ps -eo pid,comm` for live git process
+- Do not assume salesbot outbound is safe after stack restart — two messages leaked internal wording
+- Do not skip re-auth before attempting live kazang vend operations
