@@ -14822,3 +14822,43 @@ Do not repeat:
 - Do not invent denominations/prices or attempt outward sends without owner explicit go
 - Do not treat "response_code 8" as anything other than session expiry requiring owner re-auth
 - Do not conflate the 30-supervised-service count with remembered numbers — derive from `loop_watchdog.sh --status`
+## 2026-11-20T18:20:15Z — relayed from Sales-Rep (ses_e11e06607ffeUkwIvLAobawTSZ)
+
+**Context for a fresh context:**
+- Lab in active sales-rep mode; WhatsApp inbound messages routing to this session (ses_e11e06607ffeUkwIvLAobawTSZ)
+- Kazang Phoenix session expired (response_code 8); live catalog unreachable until re-auth
+- Supervision stack fluctuating (multiple UP/DOWN health notices during session); watchdog daemon running with live SVC_TABLE
+- Session spanned 2026-11-18 to 2026-11-20 with many relay operations and customer interactions
+
+**What was asked for:**
+- Guide sales-rep through product catalog and WhatsApp flows: airtime/data, OTT vouchers, bill payments, cash out, crypto buy, money send
+- Build guided-first-contact catalog overview for WhatsApp (Rule 13: generic names only, no invented prices/spend)
+- Resolve Kazang session expiration to re-fetch live product catalog (248 products, 107 sub-categories, balance R0.01)
+- Configure first-contact dialog and suspicious-attempt blocking (3 attempts → Field Ops relay + blocked status)
+- Document OZOW integration, competitor analysis, and competitor reference artifacts
+
+**What landed:**
+- `wiki/SALES-REP-FIELD-GUIDE.md` updated: §5a canonical first-contact catalog overview (plain text, no markdown bullets, fixed typos/duplicates, grouped product families with real denominations); §5b suspicious-attempt blocking rule (3 attempts → notify Field Ops, record status:blocked)
+- OTT voucher options confirmed: Any Amount, R5/R10/R20/R30/R50/R100/R200/R300/R500/R1000 (min age 18+, non-refundable); R4 not a fixed option but Any Amount R4 plausible
+- Crypto buy via 1Voucher corrected: min R270 / max R5000 (was R150/max R5000 in earlier drafts)
+- OZOW-INTEGRATION.md new doc: standalone Ozow payments, API/QR/Instant EFT options, Digivas Connect integration
+- COMPETITOR-ANALYSIS.md new doc: key differentiators (24/7 AI rep, voice/culture lead, voice-first menus, confirm-before-commit)
+- Build relay acks (rowids 331,335,338,343,347,357,363,365,366,373,377,383,395,408,414,416,419,431,436,441,444,448,451,455,459,461,471,488)
+- Field manager directives acked (rowids 365→366, 373→377, 383, 395→397)
+- Customer OTT R20 confirmed (18+ age); relayed to Field Manager; payment link forwarded; customer notified via SMS
+- First-contact dialog configured and injected into rep prompt
+- Suspicious-attempt tracking added to field guide §5b
+- Memory sync completed: both GitHub and GitLab mirrors at parity; audit.jsonl updated
+
+**Open threads:**
+- Kazang session re-auth still pending (response_code 8); live catalog not reachable without explicit owner go
+- OTT voucher exact pricing still cannot be confirmed without live catalog access
+- Payment-link delivery mechanism noted as "hack" in §6b — owner may wish to formalize
+- Signal-36 background killer still unverified root cause; retry loops in place for git pushes and short-lived processes
+- Mirror parity needs re-verification after any new commits
+
+**Do not repeat:**
+- Do not treat rc=164 from git operations as "no changes" — it is signal 36 kill; retry in parent shell
+- Do not attempt index.lock removal without checking `ps -eo pid,comm` for live git processes first
+- Do not quote internal financial details (prices, fees, balances) to customers — Rule 13 generic names only
+- Do not skip the retry loop for short-lived processes; exposure = spawn count, not process length
