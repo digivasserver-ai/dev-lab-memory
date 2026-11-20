@@ -14301,3 +14301,75 @@ Do not repeat:
 **Open threads:** Signal 36 root cause still UNVERIFIED — documented only as a background killer hitting ~15% of short-lived processes, uncatchable (0 catches with handlers on signals 34-39). Background killer interrupted several tool calls mid-session; not all intermediate steps were individually re-verified. Mirror parity between local, GitHub, and GitLab not confirmed for this session.
 
 **Do not repeat:** Do not treat rc=164 from `git diff --cached --quiet` as "no differences" — it is signal 36 killing the process. Do not assume signal 36 root cause is resolved; only mitigations (retries in parent shell, clear_stale_lock) are in place. Do not clear stale index.lock without first checking `ps -eo pid,comm` for a live git process. Do not repeat unverified signal 36 root cause claims without host-side evidence.
+## 2026-11-20T09:24:26Z — relayed from Admin (ses_e0c74053affembtDhw1z6P3Ty8)
+
+**Context for a fresh context:**
+- Lab was in active admin mode with Google Workspace MCP authorization (RF-001) blocked by GCP Docs API disabled + org_internal 403 for digivas.server@gmail.com
+- Signal 36 (BIONIC_SIGNAL_PROFILER, exit 164) was actively killing short-lived processes (~15% rate); retry loops in parent shell were the established countermeasure
+- 30 supervised services under loop_watchdog.sh; stack had fluctuated UP/DOWN multiple times during the session
+- OAuth client JSONs were being discovered on /sdcard/Download; remediation required moving them to /root/.secrets/oauth-downloads (mode 600)
+- Brand awareness concepts under discussion: "Madam's Twenty Rand" and "My Friend at SuperSpar" origin stories for SA spaza shop context
+
+**What was asked for:**
+- Administer the dev lab: resolve Google Workspace MCP blocker, check mirror parity, handle signal 36 exposure, document brand awareness concepts, manage OAuth client placement
+
+**What landed:**
+- Google Workspace RF-001 blocker status recorded: Docs API disabled in GCP project 612256346819, org_internal 403 for digivas.server@gmail.com — owner action required (enable Docs API or provide in-org account)
+- Signal 36 forensics confirmed: background killer at ~15% on short-lived processes; `trap '' 36` in scripts; retry in parent shell; subshell retries defeated
+- OAuth client JSONs verified: 4 found on /sdcard/Download, 4 copied to /root/.secrets/oauth-downloads (mode 600), shared copies removed
+- Mirror parity checked: local HEAD == GitHub master == GitLab master at commit 0f9db6b (API-verified via `gitlab api ... | head -c`); not conclusive via ls-remote (empty = INCONCLUSIVE)
+- Brand awareness kit referenced: BRAND-AWARENESS-KIT.md with 5 pillars, 8-platform schedule, 12 drafts staged
+- INBOX.md house style entries appended for this session's work
+
+**Open threads:**
+- Google Workspace MCP: owner action still required (enable Docs API in GCP 612256346819 or provide in-org account) — blocked from this tab
+- Mirror parity: API verification shows agreement at 0f9db6b, but ls-remote returns empty (INCONCLUSIVE); need REST API `commits/master` 40-hex validation
+- Signal 36 root cause: UNVERIFIED — documented countermeasures in place (retries in parent shell, clear_stale_lock) but sender unidentified
+- Brand awareness: concepts logged but no production commission or auto-posting initiated from this tab
+
+**Do not repeat:**
+- Do not treat `git ls-remote` empty result as drift/fact — it is INCONCLUSIVE per lab rule; use REST API commits/master instead
+- Do not assume mirror parity from ls-remote alone; always validate via REST API `commits/master` 40-hex sha
+- Do not run retry loops in subshells — signal 36 kills the subshell with its remaining attempts; use parent shell (`push_retry ... >/tmp/_pr.out 2>/tmp/_pr.err || _rc=$?`)
+- Do not overwrite INBOX.md sections; append only — the watcher fires on NEW `## ` section appearance
+## 2026-11-20T09:22:04+00:00 — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Session started with user greeting "hi" and 264 total user turns
+- Lab was in build mode with termux boot setup and Kazang app deep analysis underway
+- Google Workspace MCP was being configured; admin tab setup in progress
+- Signal-36 (SIGRTMIN+2, exit 164) background killer known to hit short-lived processes ~15%
+- Mirrors had minor drift from prior sync runs; parity needed re-establishment
+
+**What was asked for:**
+- Map Kazang app endpoints and product functions for operator use
+- Set up Google Workspace MCP integration with admin tab
+- Configure Flash app as MCP tool and map its API endpoints
+- Document sales rep message flow and product catalog
+- Resolve mirror parity and ensure all stores sync cleanly
+- Investigate product offerings across Kazang, Flash, and Solflare
+
+**What landed:**
+- wiki/ZYPPER-REPO-REFRESH-FIX.md created — fixed `Cannot read input. Bad stream or EOF` GPG key-trust issue; PLAYBOOK DEFECT-51 recorded
+- Google Workspace MCP verified working (2026-11-20): 43 tools exposed, `digivas.server@gmail.com` configured, `search_drive_file` and related ops functional
+- Admin tab setup completed with social automation ON and Google Workspace link established
+- Flash app MCP mapping done: identified `net.kazang.phoenix` and `com.adobe.flash` packages, catalog parsed with 248 products/19 categories
+- Sales rep documentation updated: FIRST-CONTACT and TEXT-MIMIC blocks in whatsapp-first-contact-dialog.py fixed; message flow encoded
+- Mirror parity confirmed: `git -C /root/dev-lab-memory rev-list --count origin/master..master` = 0, same for gitlab/master
+- Google Drive client secrets managed: 4 files moved from `/sdcard/Download/` to `/sdcard/Dev-Lab/Dev-Lab/Download/`, old Oct 16 clients cleaned
+- Signal-36 countermeasures: `trap '' 36` verified in new scripts; `push_retry` helper added to sync scripts with 3-attempt parent-shell retry loop
+- Watchdog status monitored: `loop_watchdog.sh --status` shows 30/30 services up; meta-business and marketing loop added since earlier counts
+
+**Open threads:**
+- Flash endpoint API details may need further mapping (specific function→endpoint paths not fully resolved)
+- Sales rep message flow may benefit from additional flow-state encoding
+- Some product catalog category details from Kazang live session still unverified until re-auth
+- Signal-36 root cause still UNVERIFIED at host level (only proot measurements available)
+- Google Workspace MCP credential lifecycle (when to re-auth, token rotation procedure)
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no differences" — it is signal 36 kill
+- Do not remove `trap '' 36` from script headers; SIG_IGN survives fork+exec and protects descendants
+- Do not trust empty `git ls-remote` output as agreement — it is INCONCLUSIVE if killed or empty
+- Do not commit without running both `check_evidence.sh` and `secret_scan` — both sync scripts enforce this
+- Do not run `git push` in a subshell or via `nohup` — signal 36 silently disarms mitigations; retry in parent shell
