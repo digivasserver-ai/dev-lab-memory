@@ -109,6 +109,36 @@ fee remains a separate RECORDED business rule in `wiki/MONEY-MOVEMENT-RAILS.md`.
 UI text in this round. Rule 13: never pitch the third-party app by name to a customer; say "let me
 confirm" until fees and settlement are verified.
 
+## 3c. Airtime purchase form + Telkom data catalogue (VERIFIED 2026-11-20)
+
+Third 3-minute capture, owner navigating: `/root/artifacts/minipay/flow_scrape_airtime_20261120.jsonl`
+(306 events, SHA-256 `ed9b41561d966546b5be0b45db6e02cd04ece041f3431f769f7d543768b8d38e`,
+20 connections from MiniPay uid 10381).
+
+**Purchase form (VERIFIED):** `Amount` (R), `Quantity`, `Estimated price` (starts `0.00 USDT`),
+`Points you earn`, **`South African phone number to refill`** (pre-filled from the MiniPay profile
+— a real number appears in the artifact; **PII, internal only**), `Add to cart` / `Buy now`, and the
+guard text `Enter an amount to continue` / `Enter a phone number to continue`. The miniapp also
+declares `No permissions requested` — "This mini app doesn't have access to any system permissions
+on your phone." No amount was entered, no cart action, no purchase.
+
+**Telkom Mobile data bundles with live USDT prices (VERIFIED display, point-in-time):**
+35 MB 1 Month **0.49** · FreeMe 200 MB 7 Days **1.28** · 500 MB Daily Streaming **1.35** ·
+2 GB Daily Streaming **3.40** · 500 MB 1 Month **4.61** · Daily Dose 3.5 GB **3.52** ·
+All Net 1.5 GB + 1.5 GB **5.70** · Daily Dose 6 GB **6.08** · 3 GB Weekly Streaming **6.72** ·
+LTE 10 GB (R149) **9.54** · 5 GB Weekly Streaming **10.11** · Daily Dose 15 GB **11.19** ·
+FreeMe 3500 MB 61 Days **12.79** · 10 GB Monthly Streaming **18.81** · 25 GB Monthly Streaming
+**23.88** · All Network 20 GB 6 Months **38.32** (all USDT).
+
+**Other VERIFIED UI:** gift-card category showed a **−1%** discount badge alongside the ZAR100–
+ZAR1,999 / ZAR150–ZAR3,500 ranges. MiniPay's **Mini Apps** menu lists `Buy CELO`, `Commons`,
+`Finance`, `Forti`, `Kiln`, `Rewards`, `Shopping`, `Universal basic income`, `Utility`, and
+"Build habits, earn rewards".
+
+**Still not captured:** the **cash-out crypto** screen — only the wallet's `Withdraw` button from
+the earlier capture. Do not assert a cash-out rail from this miniapp. All USDT figures above are
+displayed observations, **not quotable rates**; stock and pricing are dynamic.
+
 ## 4. Relation to the money rails
 
 The owner's chain was Kazang → MTN MoMo → 1Voucher → Flash / Solflare / bank → cash. MiniPay adds

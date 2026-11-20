@@ -69,6 +69,7 @@ to 1Voucher and from there into Flash and Solflare and spot bank app into cash."
 | 1Voucher → Flash deposit | **3%** | RECORDED (owner), not evidenced in app RE |
 | 1Voucher → Solflare crypto (buying crypto with 1Voucher) | **5%** | RECORDED / CLARIFIED (owner 2026-11-20: "5% Fee paying with 1Voucher") |
 | **Paying with 1Voucher** (any leg, including crypto purchases) | **5%** | RECORDED — the fee attaches to **1Voucher as the payment method**, not to every crypto movement |
+| **Crypto purchases — airtime, gift cards, flights** | **5%** | RECORDED (owner 2026-11-20) — the fee applies when crypto is used to buy these items in the wider-range platform (see `wiki/MINIPAY-ONRAMP.md`) |
 | **Crypto → bank, direct** | **10%** | RECORDED (owner 2026-11-20) — separate, higher payout fee |
 | 1Voucher → bank deposit | **5%** | RECORDED (owner), consistent with the lab's earlier "1Voucher 5%" business rule |
 | Kazang → MoMo → 1Voucher | not stated | INCONCLUSIVE |
