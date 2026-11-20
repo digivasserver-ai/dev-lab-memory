@@ -14458,3 +14458,14 @@ Do not repeat:
 - **Open threads:** Sales rep chat flow configuration not yet implemented. Signal 36 root cause unverified (background killer, ~15% short-lived process kill rate). Lab supervision stack liveness depends on `loop_watchdog.sh --status` pattern checks, not pidfiles. No git actions taken in this session.
 
 - **Do not repeat:** Do not treat rc=164 from git diff --cached --quiet as "no differences". Do not clear stale index.lock without checking `ps -eo pid,comm` for git processes first. Do not assume `[ -s pidfile ]` indicates liveness — use `kill -0 $(cat pidfile)` or watchdog pattern. Signal 36 kills ~15% of short-lived processes; retry in parent shell, not subshell.
+## 2026-11-20T17:05:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab session began with user setting up Google MPC integration and admin tab. Watchdog health notices appeared (stack DOWN 127s, then UP 25s). User discussed integrating Flash and solflare with kazang, mapping API endpoints, and documenting to GitHub private repo. Kazang app was noted to close when opened. User also explored tmux, SSH access, and live streaming across displays.
+
+- **What was asked for**: Setup Google MPC and admin tab; map functions and endpoints between kazang/flash/solflare apps; document work to GitHub; resolve Kazang app crash-on-open; implement tmux/SSH for remote access; configure live streaming from phone to Dex display.
+
+- **What landed**: No files written, scripts changed, or commits/tags verified from this session data. The session consisted of user queries and AI responses about MPC setup, function mapping, and lab configuration — no tangible outputs were produced within the session itself.
+
+- **Open threads**: Kazang app closes on launch (likely single-instance guard); Google MPC admin tab not yet configured; Flash/solflare function endpoints未 mapped; live streaming setup from phone to Dex display; tmux SSH access password not resolved; memory sync repo parity check needed.
+
+- **Do not repeat**: Signal-36 kill exposure (trap '' 36 requirement); watchdog DOWN health notices — always check `--status` before acting; Kazang session expired (response_code 8) requires re-auth via `/root/kazang_reauth.sh`; do not assume app install state from presence alone.
