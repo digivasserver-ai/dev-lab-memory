@@ -452,6 +452,19 @@ compatible** — the list is UNVERIFIED, so never promise a bank works; say "let
 escalate. Chain: Kazang → MTN MoMo → 1Voucher → Flash (3% fee, RECORDED) / Solflare (fee amount
 unknown) / bank app → cash (5% fee, RECORDED). Direct deposits need a reference (format UNVERIFIED).
 Vend only on a real balance rise, never on a customer's claim or a pending link.
+
+## Outbound leak guard (added 2026-11-20)
+Two leaked messages (rows 3172/3173) exposed internal wording ("balance R0.01", "pending OTT R4
+order", "won't vend", "SMS payment confirmation") to a customer. Attribution is INCONCLUSIVE, so the
+fix is at the send path, not the agent:
+- `/root/bin/wasend` now runs `/root/bin/wasend_guard.py` before any bridge POST — internal wording
+  is blocked (rc 7) and logged to `/root/artifacts/sales/wasend_guard.log`. Override for owner use:
+  `WASEND_INTERNAL_OK=1`.
+- `/root/whatsapp_feed.py` now scans every new `is_from_me` row and alerts ops on a match.
+- The rep prompt and feed tail carry an explicit LEAK PREVENTION rule: never dump internal state
+  into a customer reply; on "clear chat" or internal-mechanics questions, answer only that it can't
+  be shared and redirect to products.
+- Agent-to-agent messages belong on `inhouse-send`, not `wasend`.
 **Wider-range platform:** Opera MiniPay (`wiki/MINIPAY-ONRAMP.md`) was mapped 2026-11-20 — it accepts MoMo, FNB eWallet, bank transfer and card, shows a **minimum of R262**, and hands off to Solflare via a miniapp host. Never quote its live rate or host to a customer. Spot (`za.co.wigroup.spot.prod`) was seen running but is **not mapped** yet. Products added 2026-11-20 from the wider-range platform: flights, stays, gift cards, eSIM, data bundles and crypto cash-out — VERIFIED UI, dynamic fees/stock, never quote without re-checking. Flights can also be funded by a customer EFT / bank-transfer or eWallet deposit into MiniPay or an owner-side USD transfer (owner RECORDED 2026-11-20; rails/reference/rate UNVERIFIED) — internal only, escalate, never promise. MiniPay also exposes a **Buy Flight Tickets** tile opening a third-party commerce miniapp with Flights / Stays / Gift cards / eSIM / Mobile top up, payable in crypto (VERIFIED UI, `wiki/MINIPAY-ONRAMP.md` §3b) — the flight form, fees and settlement are **UNVERIFIED**, so say "let me confirm" and never name the provider to a customer.
 
 Backup before this edit: `SALES-REP-FIELD-GUIDE.md.bak-20261120-mcptools`.
