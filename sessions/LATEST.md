@@ -1,9 +1,9 @@
-# LATEST scan 2264 @ 2026-11-20T16:02:43+00:00
+# LATEST scan 2265 @ 2026-11-20T16:12:21+00:00
 
-terminal: /root/sessions/terminal_2264_20261120_160243.md
+terminal: /root/sessions/terminal_2265_20261120_161221.md
 
 ## disks
-- /: 189G/225G (85%)
+- /: 189G/225G (84%)
 - /dev: 2.5M/2.7G (1%)
 - /linkerconfig/ld.config.txt: 1.4M/3.4G (1%)
 - /vendor: 1.3G/1.3G (100%)
@@ -11,6 +11,6 @@ terminal: /root/sessions/terminal_2264_20261120_160243.md
 - /product: 1.6G/1.6G (100%)
 - /odm: 676K/676K (100%)
 - /apex: 32K/3.4G (1%)
-- /sdcard: 189G/225G (85%)
+- /sdcard: 189G/225G (84%)
 
 ## .deb
