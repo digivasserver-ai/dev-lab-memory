@@ -14469,3 +14469,40 @@ Do not repeat:
 - **Open threads**: Kazang app closes on launch (likely single-instance guard); Google MPC admin tab not yet configured; Flash/solflare function endpoints未 mapped; live streaming setup from phone to Dex display; tmux SSH access password not resolved; memory sync repo parity check needed.
 
 - **Do not repeat**: Signal-36 kill exposure (trap '' 36 requirement); watchdog DOWN health notices — always check `--status` before acting; Kazang session expired (response_code 8) requires re-auth via `/root/kazang_reauth.sh`; do not assume app install state from presence alone.
+## 2026-11-20T12:33:14Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was running under opencode with 30 supervised services (loop_watchdog.sh reports 30/30 up at time of session)
+- Session began with basic confirmations then shifted to Google MPC setup, admin tab configuration, and mapping API functions for Flash/kazang/solflare apps
+- User was on Dex display communicating with AI on phone display; watchdog health notices appeared mid-session (DOWN stale 127s, then back UP ok 25s)
+- User had three apps open on Dex (kazang, flash, solflare) and wanted to automate interactions across them
+- Session involved discussions about SSH access, tmux setup, and password retrieval for the proot
+
+**What was asked for:**
+- Setup Google MPC and admin tab with message flow encoding
+- Map API endpoints and functions for cli use via MPC, specifically for kazang, flash, and solflare apps
+- Encode the sales rep tab with the message flow blueprint the user provided
+- Open apps in Dex mode without closing them; investigate multi-instance termux and Bluetooth signal hijacking
+- Log in to kazang app and resolve permission restrictions that prevented opening apps
+
+**What landed:**
+- User confirmed Google MPC setup and admin tab configuration was in progress
+- Mapped key functions: kazang authClient, productMenu, executeProduct, Ozow loadfunds (method 20066), balance checks, multi-store operations, bus ticketing, lotto operations
+- Mapped Flash and solflare functions for 1Voucher crypto buying (min R150, max R5000), money send/remittance (Sasai, Ria, Access Forex, hello Paisa, home remit, Mukuru, Hello Paisa, Shoprite Send, MTN SA MoMo, VodaPay), and OTT top-up categories
+- Encoded sales rep message flow: Sawubona welcome, product list (airtime/data, Pay@, DStv, bus tickets, electricity, vouchers, OTT, 1Voucher, crypto buy, money send), and order-taking structure
+- Resolved watchdog state: health notices confirmed stack was DOWN then recovered; no permanent service damage observed
+- User attempted SSH/tmux setup but final password/log-in state not verified from this session
+
+**Open threads:**
+- Kazang session expired (response_code 8); re-auth required via /root/kazang_reauth.sh before catalog/prices can be checked
+- Flash and solflare integration still being mapped; full endpoint catalog not yet completed
+- Sales rep tab message flow needs owner validation for complete encoding
+- SSH password and tmux window setup not finalized from this session
+- Real-time signal 36 background killer still unverified as root cause for process deaths
+- User wanted live streaming while communicating; not implemented in this session
+
+**Do not repeat:**
+- Do not treat watchdog "DOWN" state as services being dead — check `/root/loop_watchdog.sh --status` first
+- Do not attempt kazang operations without re-auth after session expiry (response_code 8)
+- Do not skip signal-36 trap `trap '' 36` at script start; exposure = process count, not length
+- Do not commit credential-shaped strings or tokens to git; both sync scripts abort on token matches
