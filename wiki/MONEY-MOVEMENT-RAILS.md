@@ -84,6 +84,9 @@ The owner's pasted catalogue adds three crypto movements (verbatim source:
 - **Deposit Ewallet into Crypto** — the reverse direction, eWallet → crypto.
 - **Buy Crypto with 1Voucher** — the hub's crypto leg, now explicitly listed.
 - Crypto bounds changed: **min R270** (was R150), **max R5000** — `R150` is superseded everywhere.
+- **Fees (owner 2026-11-20): 5% on ALL crypto transactions; 10% for a direct crypto → bank
+  payout.** This supersedes the earlier "crypto fee amount unknown" note. Whether the 5% crypto fee
+  **stacks** with the 5% 1Voucher fee is **UNVERIFIED** — never quote a combined figure.
 
 Combined with the MiniPay capture (`wiki/MINIPAY-ONRAMP.md`: MoMo / FNB eWallet / bank transfer /
 card → USDT via Cashramp, handoff to Solflare through `miniapp.daimo.com`), FNB eWallet is now a
