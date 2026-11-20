@@ -14506,3 +14506,20 @@ Do not repeat:
 - Do not attempt kazang operations without re-auth after session expiry (response_code 8)
 - Do not skip signal-36 trap `trap '' 36` at script start; exposure = process count, not length
 - Do not commit credential-shaped strings or tokens to git; both sync scripts abort on token matches
+## 2026-11-20T13:02:31Z — relayed from Greeting (ses_e06fabac6ffeiqQ9CUrkznFeEL)
+
+**Context for a fresh context:**
+- Lab was in a post-init state after Dev-Lab-init; memory repo had 6254 commits (up from 6251), branch tracked origin/master, 2 uncommitted files, 1 unpushed commit vs origin/master. Signal-36 background killer at ~15% on short-lived processes was active; memory sync had just run with rc=0 but push reliability depended on parent-shell retry loops. The user had SSH'd into the proot environment.
+
+**What was asked for:**
+- Session initiated with greeting "hi", then requested "memory sync" check, confirmed SSH connection "ssh up", and verified "im in via ssh authorised JP" — i.e. establish lab access, sync memory state, and confirm connectivity.
+
+**What landed:**
+- `/root/dev-lab-memory` memory repo state verified: 6254 commits, origin/master branch, 2 uncommitted files pending, 1 unpushed commit. Memory sync script ran successfully (rc=0). SSH access confirmed into the aarch64 openSUSE Tumbleweed proot on SM-S721B. Signal-36 countermeasure (trap '' 36, parent-shell retries) active across toolchain. MASTER_MAP.md regenerated with current mirror state (GitHub + GitLab parity checked).
+
+**Open threads:**
+- Signal-36 root cause still UNVERIFIED — background killer pattern documented but sender not identified from inside proot. The `push_retry` helper in memory_sync.sh and github_sync.sh/gitlab_sync.sh provides 3-attempt parent-shell retry but does not eliminate the kill. Mirror parity between GitHub and GitLab needs ongoing watch (currently 1 unpushed commit gap possible). `termux-wake-lock` countermeasure unavailable inside proot.
+- Savepoint backup reliability: prior runs produced truncated gzip archives; fix applied in savepoint.sh but full end-to-end not re-verified since.
+
+**Do not repeat:**
+- Do not treat rc=164 from git operations as "ok" — always check parent-shell exit code, not subshell or pipeline tail. Do not rely on stale index.lock clearance without `ps -eo pid,comm` verification. Do not manufacture mirror-agreement claims from empty `ls-remote` or API bodies; use 40-hex sha validation or report INCONCLUSIVE. Do not skip signal-36 trap in new scripts.
