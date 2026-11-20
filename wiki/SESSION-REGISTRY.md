@@ -1,13 +1,13 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-20T19:06:47Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-20T19:16:33Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
 
 | endpoint | value | note |
 |---|---|---|
-| `whatsapp_inbound_target` | `ses_e11e06607ffeUkwIvLAobawTSZ` | WhatsApp 1:1 DMs land in this session (owner directive 2026-11-18) |
+| `whatsapp_inbound_target` | `ses_e05a4e30affe5izYMQVi1CgY1G` | WhatsApp 1:1 DMs land in this session (owner directive 2026-11-18) |
 | `whatsapp_business_user` | `27641725210` | linked WhatsApp Business number (companion device) |
 | `whatsapp_bridge` | `http://127.0.0.1:8787` | whatsapp serve HTTP bridge (Bearer token file) |
 | `whatsapp_feed` | `/root/whatsapp_feed.py --mode rep` | injector: bridge -> session prompt, --mode rep |
@@ -34,8 +34,9 @@
 | `ses_e14599f49ffeBjpTdeFcPP0ppr` | legacy | STALE nested rep desk |  | 2026-11-18T13:56:27Z |
 | `ses_e11e0f579ffeKjJlX7xuydJyEY` | ops | Field Manager (relay/flow supervision) | relay routing, healthchecks, flow endpoints, ops answers, docs | 2026-11-18T13:56:13Z |
 | `ses_e157920e5ffez18XptiQmXZE6Q` | owner | Owner TUI (final authority) | spend approval, policy, credentials | 2026-11-18T13:59:17Z |
-| `ses_e11e06607ffeUkwIvLAobawTSZ` | sales | Sales Rep (customer-facing) | whatsapp relay replies, order intake, customer conversation | 2026-11-18T13:56:20Z |
 | `ses_e11f43bbfffeX4m1Vq6aJg6leu` | sales | Sales (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
+| `ses_e05a4e30affe5izYMQVi1CgY1G` | sales | Sales Rep (customer-facing) — ACTIVE | whatsapp relay replies, order intake, customer conversation | 2026-11-20T19:15:54Z |
+| `ses_e11e06607ffeUkwIvLAobawTSZ` | sales-retired | Sales Rep (SUPERSEDED 2026-11-20) | whatsapp relay replies, order intake, customer conversation | 2026-11-20T19:15:54Z |
 
 ## Rules
 
