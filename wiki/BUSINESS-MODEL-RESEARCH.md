@@ -37,6 +37,13 @@
 | **Merchant & Supplier Payments** | "Merchant payment" / "Supplier payment" | Ozow Instant EFT, Kazang Pay, VCD, supplier payments (BAT, Clover, etc.) | Ozow, Kazang, major suppliers |
 | **Bus / Travel** | "Bus tickets" | Ticketpro, QuickBus, MyCiti | Ticketpro, QuickBus, MyCiti |
 | **Devices & Operations** | *Internal only* | Timpa devices, device lock, rental, TID updates, blind vending | Kazang hardware |
+| **Travel & Digital Goods** (added 2026-11-20) | "Flights" / "Stays" / "Gift cards" / "eSIM" / "Data bundles" / "Cash out crypto" | Flights (AMS→JNB sample, fare + taxes in USDT), stays, gift cards (retail/gaming/utility brands), eSIM, data bundles, mobile top-up, crypto cash-out | Wider-range crypto commerce miniapp inside the linked wallet — third party, VERIFIED UI in `wiki/MINIPAY-ONRAMP.md` §§3b–3e; Rule 13: never name it to a customer |
+
+**Wider-range notes:** 5% fee on crypto purchases of airtime, gift cards and flights (owner RECORDED
+2026-11-20); funding by customer **EFT/eWallet deposit into the wallet** or **owner-side USD
+transfer** (owner RECORDED; rails/reference/rate UNVERIFIED, internal only). Flight tickets are
+issued by the airline via an IATA-accredited partner (VERIFIED UI). Availability, prices and stock
+are dynamic — never quote without re-verifying.
 
 ### 2.1 Product Constraints
 | Constraint | Detail |

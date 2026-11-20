@@ -1,10 +1,10 @@
-# LATEST scan 2284 @ 2026-11-20T18:34:50+00:00
+# LATEST scan 2285 @ 2026-11-20T18:51:14+00:00
 
-terminal: /root/sessions/terminal_2284_20261120_183450.md
+terminal: /root/sessions/terminal_2285_20261120_185114.md
 
 ## disks
 - /: 190G/225G (85%)
-- /dev: 2.6M/2.7G (1%)
+- /dev: 2.5M/2.7G (1%)
 - /linkerconfig/ld.config.txt: 1.4M/3.4G (1%)
 - /vendor: 1.3G/1.3G (100%)
 - /system: 7.3G/7.3G (100%)
