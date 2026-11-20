@@ -70,11 +70,44 @@ number directly or arrives as a recharge PIN by email, usually within minutes, n
 check. **Pay with USDT, USDC or USDm**." Form fields: Amount, Quantity, Estimated price in USDT,
 South African phone number, `Add to cart` / `Buy now`, FAQ, 4.28/5 from 7 ratings.
 
-Evidence limits: a tap on `Flights` did not change the snapshot — INCONCLUSIVE (stale 8 s node ref
-or a webview hit-target issue), so the **flight search form itself was not mapped**. No amount was
-entered, no cart action, no purchase. Fees, settlement times, refund rules and airline/ticket
-providers are **UNVERIFIED** — do not promise any of them to a customer. Rule 13: never pitch the
-third-party app by name; "we can help with travel" only after the flow is verified.
+The first tap on `Flights` was INCONCLUSIVE (stale 8 s node ref), so a **second, 3-minute capture**
+was run with the owner navigating: `/root/artifacts/minipay/flow_scrape_crypto_20261120.jsonl`
+(383 events, SHA-256 `1f2cca4fe146590beb9a7639b2f6f56d2a10478460d4beb234b9a62c59bc42ed`,
+26 HTTPS connections from MiniPay uid 10381). It completed the mapping:
+
+**Flight search (VERIFIED UI, one sample search):**
+- `Book flights with USDT` — "Search hundreds of airlines and pay with USDT, USDC or USDm.
+  **Tickets are issued directly by the airline via our IATA-accredited partner.**"
+- Form: Origin **Amsterdam Airport Schiphol (AMS)** → Destination **Johannesburg (JNB)**,
+  `One way` / `Return trip`, `Only direct flights`, Departure date, `1 x economy`.
+- Airport pick-lists included JNB, DUR (King Shaka / Durban), JFK, Burbank (BUR), Columbus
+  (CMH), Durango (DRO), Kraków (KRK) — a global catalogue, not SA-only.
+- Results: `By South African Airways`, `Direct`, `1h 10m`, departure times 07:30 / 08:40 /
+  09:10 / 10:20 / 14:40 / 15:50 / 16:55 / 18:05, "From **252.96**".
+- Price breakdown: **Fare 165.84 USDT + Fare taxes 87.13 USDT = 252.96 USDT** for `1 adult`;
+  `Baggage` with carry-on `Free` and checked bag; `Confirm and proceed`.
+
+**Gift cards (VERIFIED catalogue):** Roblox (800–10 000 Robux), Amazon.co.za, PlayStation Store,
+Steam, Woolworths, Kinguin US, Xbox, Apex Legends for XBOX, Minecraft, Minecraft Minecoins,
+NordVPN, NordPass, Netflix, Discord Nitro, Fortnite, Free Fire, Razer Gold USD, IMO Messenger;
+displayed ranges `$5 – $1 000`, `ZAR100 – ZAR1,999`, `ZAR150 – ZAR3,500`, `$200`, `$59.99`,
+`$1 – $20`, `$1 – $200`, `ZAR250 – ZAR1,000`; some items `Out of stock`. Footer: "Built by
+Cryptorefills / Provided under their terms and conditions".
+
+**Other top-ups (VERIFIED):** Mobile top-up spans MTN, **CellC**, **Telkom**, **Lyca mobile**;
+data bundles included `500MB Once-off Daily Streaming Bundle` at **1.35 USDT** and `35 MB 1 Month`
+at **0.49 USDT**; form requires a South African phone number. FAQ confirms payment with
+USDT/USDC/USDm even where the network does not accept crypto directly, with delivery by phone or
+email. MiniPay wallet shows `Deposit` / `Withdraw` and a Black Friday 5% cashback promo on the
+MiniPay Card.
+
+**Evidence limits:** every price above is a **live observation at one moment**, not a rate to quote
+— flight fares and stock are dynamic. **No amount was entered, no cart action, no purchase, no
+confirmation.** The literal "cash-out crypto" screen was **not** captured (only the wallet's
+`Withdraw` button) — do not claim a specific cash-out rail here; the owner's 10% direct crypto→bank
+fee remains a separate RECORDED business rule in `wiki/MONEY-MOVEMENT-RAILS.md`. No URLs appeared in
+UI text in this round. Rule 13: never pitch the third-party app by name to a customer; say "let me
+confirm" until fees and settlement are verified.
 
 ## 4. Relation to the money rails
 

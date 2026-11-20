@@ -14862,3 +14862,14 @@ Do not repeat:
 - Do not attempt index.lock removal without checking `ps -eo pid,comm` for live git processes first
 - Do not quote internal financial details (prices, fees, balances) to customers — Rule 13 generic names only
 - Do not skip the retry loop for short-lived processes; exposure = spawn count, not process length
+## 2026-11-20T18:25:00Z — relayed from Greeting (ses_e06fabac6ffeiqQ9CUrkznFeEL)
+
+Context: Session started as greeting (35 user turns) on Samsung SM-S721B proot, aarch64 openSUSE Tumbleweed; lab state: memory sync in progress, savepoint not yet run, MiniPay crypto capabilities under exploration
+
+What was asked for: User greeted ("hi"), then requested memory sync and savepoint operations; explored MiniPay screen for flight booking with crypto via Cryptorefills miniapp; wanted 3-minute scrape of crypto options (cashout, giftcard)
+
+What landed: memory_sync.sh completed rc=0, parity OK both mirrors (GitHub + GitLab at c472fe5); savepoint.sh ran: tag savepoint-20261120_170035 → 27bc1fd, backup 274M verified (287300586 bytes, 32438 files); both mirrors at parity, tag pushed to GitHub and GitLab; MiniPay UI snapshot captured: "Buy Flight Tickets" opens Cryptorefills miniapp (Big Dream Ventures B.V., Amsterdam); categories: Flights, Stays, Gift cards, eSIM, Mobile top up; MTN mobile top-up product: pay with USDT/USDC/USDm, instant delivery, no account/ID check; 3-min crypto scrape script launched, still running at /tmp/minipay_crypto_scrape_20261120.jsonl (21 cycles, 383 events)
+
+Open threads: Flight form not fully mapped (Flights tap did not navigate; INCONCLUSIVE due to stale node refs); crypto giftcard/cashout details still being explored in scrape; savepoint tag force-updated twice during run (expected sync-script behavior, no data loss)
+
+Do not repeat: Concurrent git sync operations (risk of parity drift — F-016b documented); Signal-36 exposure without trap '' 36 (exit 164 risk); interpreting empty/killed probes as "zero" or "absent" (INCONCLUSIVE rule F-012)
