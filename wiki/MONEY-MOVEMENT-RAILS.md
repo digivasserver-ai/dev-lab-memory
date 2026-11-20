@@ -67,9 +67,9 @@ to 1Voucher and from there into Flash and Solflare and spot bank app into cash."
 | leg | fee | evidence |
 |---|---|---|
 | 1Voucher → Flash deposit | **3%** | RECORDED (owner), not evidenced in app RE |
-| 1Voucher → Solflare crypto | **5%** | RECORDED (owner 2026-11-20: "5% transaction fee applied to all crypto transactions") |
-| **Any crypto transaction** (buy, cash out, eWallet ↔ crypto) | **5%** | RECORDED (owner 2026-11-20) |
-| **Crypto → bank, direct** | **10%** | RECORDED (owner 2026-11-20) — a separate, higher fee than the general 5% |
+| 1Voucher → Solflare crypto (buying crypto with 1Voucher) | **5%** | RECORDED / CLARIFIED (owner 2026-11-20: "5% Fee paying with 1Voucher") |
+| **Paying with 1Voucher** (any leg, including crypto purchases) | **5%** | RECORDED — the fee attaches to **1Voucher as the payment method**, not to every crypto movement |
+| **Crypto → bank, direct** | **10%** | RECORDED (owner 2026-11-20) — separate, higher payout fee |
 | 1Voucher → bank deposit | **5%** | RECORDED (owner), consistent with the lab's earlier "1Voucher 5%" business rule |
 | Kazang → MoMo → 1Voucher | not stated | INCONCLUSIVE |
 | Ozow / bank transfer charges | gateway/bank may charge; Ozow itself charges the consumer nothing per its FAQ | RECORDED from public FAQ — re-verify |
@@ -84,9 +84,11 @@ The owner's pasted catalogue adds three crypto movements (verbatim source:
 - **Deposit Ewallet into Crypto** — the reverse direction, eWallet → crypto.
 - **Buy Crypto with 1Voucher** — the hub's crypto leg, now explicitly listed.
 - Crypto bounds changed: **min R270** (was R150), **max R5000** — `R150` is superseded everywhere.
-- **Fees (owner 2026-11-20): 5% on ALL crypto transactions; 10% for a direct crypto → bank
-  payout.** This supersedes the earlier "crypto fee amount unknown" note. Whether the 5% crypto fee
-  **stacks** with the 5% 1Voucher fee is **UNVERIFIED** — never quote a combined figure.
+- **Fees (owner 2026-11-20, CLARIFIED): 5% when paying with 1Voucher** (including when buying
+  crypto), **10% for a direct crypto → bank payout.** The owner's earlier wording "5% transaction
+  fee applied to all crypto transactions" was clarified to "5% Fee paying with 1Voucher" — so do
+  **not** apply 5% to crypto movements that are not paid with 1Voucher. Stacking (e.g. 1Voucher 5%
+  plus another fee) is **UNVERIFIED** — never quote a combined figure.
 
 Combined with the MiniPay capture (`wiki/MINIPAY-ONRAMP.md`: MoMo / FNB eWallet / bank transfer /
 card → USDT via Cashramp, handoff to Solflare through `miniapp.daimo.com`), FNB eWallet is now a
