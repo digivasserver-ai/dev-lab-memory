@@ -45,7 +45,7 @@ SENDER_SESSION=$OPENCODE_SESSION_ID /root/inhouse-send "<text>" admin <channel> 
 | Channel | Target Session | Role |
 |---------|----------------|------|
 | `ops` | `ses_e11e0f579ffeKjJlX7xuydJyEY` | field manager (Dev-Ultimate) |
-| `sales` | `ses_e11e06607ffeUkwIvLAobawTSZ` | sales rep (Sales-Rep) |
+| `sales` | `ses_e05a4e30affe5izYMQVi1CgY1G` | sales rep (Sales-Rep) |
 
 **Message format:** structured, tagged (VERIFIED/RECORDED/DEFECT), actionable. Example:
 ```

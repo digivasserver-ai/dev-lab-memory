@@ -1,6 +1,6 @@
 # Sales-Rep Orientation Plan — Complete Onboarding
 
-**Version**: 2.0 | **Updated**: 2026-11-18 | **For**: `ses_e11e06607ffeUkwIvLAobawTSZ` (Sales-Rep tab)  
+**Version**: 2.0 | **Updated**: 2026-11-18 | **For**: `ses_e05a4e30affe5izYMQVi1CgY1G` (Sales-Rep tab)  
 **Context**: Original v1.0 pulled from plan session (`ses_e11dd62a2ffe9Bsag46RBPQc2g`) + Brand Awareness plan + in-house relay. **v2.0 corrections (VERIFIED 2026-11-18)**: the feed now runs on the MAIN server (not nested `:49375`); this tab's stored agent is `sales-rep`; the Field Manager is `ses_e11e0f579ffeKjJlX7xuydJyEY`; the session registry is the single who-is-who map; follow-up tools exist for stagnant customers.
 
 ---
@@ -9,7 +9,7 @@
 
 | Field | Value |
 |---|---|
-| **Your Session ID** | `ses_e11e06607ffeUkwIvLAobawTSZ` |
+| **Your Session ID** | `ses_e05a4e30affe5izYMQVi1CgY1G` |
 | **Your Agent** | `sales-rep` on the **MAIN** OpenCode server (`:49374`) — VERIFIED 2026-11-18 (feed has no `--server`; nested `:49375` defines `sales-desk` only) |
 | **Your Role** | Customer-facing voice — "my friend" at the digital counter |
 | **Your Channel** | WhatsApp Business (27641725210) → bridge `:8787` → feed → you |
@@ -79,7 +79,7 @@ WhatsApp Business (27641725210)
     ↓ bridge owns single connection
 whatsapp serve (127.0.0.1:8787, Bearer token)
     ↓ feed injects inbound as [WhatsApp inbound · untrusted ...]
-whatsapp_feed.py → **MAIN OpenCode server :49374**, session ses_e11e06607ffeUkwIvLAobawTSZ
+whatsapp_feed.py → **MAIN OpenCode server :49374**, session ses_e05a4e30affe5izYMQVi1CgY1G
     ↓ YOU (agent sales-rep, --mode rep injected per message) reply via bridge
 wasend '<REPLY-TO-JID>' '<text>' → POST /send → customer receives message
 ```
@@ -129,7 +129,7 @@ context — never expose any of it to a customer (boundary #3).
 ### Send Field Data to Build Mode
 ```bash
 # From your session (auto-includes your sender_session)
-SENDER_SESSION=ses_e11e06607ffeUkwIvLAobawTSZ \
+SENDER_SESSION=ses_e05a4e30affe5izYMQVi1CgY1G \
 /root/inhouse-send "FIELD RELAY: Customer asked for Telkom airtime bundles — not in current catalog. Need product mapping update." "sales-rep" "field" "ses_e11f60ab2ffeLSE9bTWVAtWW8b"
 ```
 
@@ -143,7 +143,7 @@ REPLY TO: ses_e11f60ab2ffeLSE9bTWVAtWW8b
 
 ### Reply Back to Build Mode
 ```bash
-SENDER_SESSION=ses_e11e06607ffeUkwIvLAobawTSZ \
+SENDER_SESSION=ses_e05a4e30affe5izYMQVi1CgY1G \
 /root/inhouse-send "Confirmed — will tell customer Telkom bundles coming soon" "sales-rep" "field" "ses_e11f60ab2ffeLSE9bTWVAtWW8b"
 ```
 
@@ -185,7 +185,7 @@ SENDER_SESSION=ses_e11e06607ffeUkwIvLAobawTSZ \
 
 ### Your Session ID
 ```
-ses_e11e06607ffeUkwIvLAobawTSZ     # role: sales (see session-registry)
+ses_e05a4e30affe5izYMQVi1CgY1G     # role: sales (see session-registry)
 ```
 
 ### Contact your Field Manager (any help, blockers, escalations)
@@ -197,7 +197,7 @@ he needs anything, contact you the field manager."*
 
 ### Send to Build Mode
 ```bash
-SENDER_SESSION=ses_e11e06607ffeUkwIvLAobawTSZ \
+SENDER_SESSION=ses_e05a4e30affe5izYMQVi1CgY1G \
 /root/inhouse-send "Your message" "sales-rep" "field" "ses_e11f60ab2ffeLSE9bTWVAtWW8b"
 ```
 
@@ -235,7 +235,7 @@ curl -sf http://127.0.0.1:8390/health
 - [ ] Confirm in-house relay: `curl -sf http://127.0.0.1:8390/health`
 - [ ] Know `wasend` command + `REPLY-TO-JID` pattern; only claim sent on `SEND OK`
 - [ ] Understand: **reply autonomous; spend owner-gated; no invented prices/availability/rates**
-- [ ] Know your session ID: `ses_e11e06607ffeUkwIvLAobawTSZ`
+- [ ] Know your session ID: `ses_e05a4e30affe5izYMQVi1CgY1G`
 - [ ] Know build mode session ID: `ses_e11f60ab2ffeLSE9bTWVAtWW8b`
 - [ ] Know your manager: `ses_e11e0f579ffeKjJlX7xuydJyEY` (contact via in-house relay)
 - [ ] Read `SESSION-REGISTRY.md` (or `session_registry.py flow`) — WhatsApp → you
@@ -276,7 +276,7 @@ curl -sf http://127.0.0.1:8390/health
 
 | Role | Session ID | Purpose |
 |---|---|---|
-| **You (Sales Rep)** | `ses_e11e06607ffeUkwIvLAobawTSZ` | Customer conversations, field relays |
+| **You (Sales Rep)** | `ses_e05a4e30affe5izYMQVi1CgY1G` | Customer conversations, field relays |
 | **Build Mode** | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | Implementation, product mapping, build relays |
 | **Field Manager (you report to)** | `ses_e11e0f579ffeKjJlX7xuydJyEY` | Relay/flow supervision, ops answers, this orientation |
 | **Owner TUI** | `ses_e157920e5ffez18XptiQmXZE6Q` | Final authority, spend approval, escalation |

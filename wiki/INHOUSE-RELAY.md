@@ -182,7 +182,7 @@ Verified 2026-11-18: rowid 88 stored `sender_session=ses_e11f60ab2ffe…`,
 | session | role |
 |---|---|
 | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build (VERIFIED: its own `$OPENCODE_SESSION_ID`) |
-| `ses_e11e06607ffeUkwIvLAobawTSZ` | sales (RECORDED: was the feed default) |
+| `ses_e05a4e30affe5izYMQVi1CgY1G` | sales (RECORDED: was the feed default) |
 
 Not a secret; contains no credentials. An unlisted session simply renders with an
 empty role.

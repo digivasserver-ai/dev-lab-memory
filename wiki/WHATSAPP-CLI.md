@@ -244,10 +244,10 @@ EOF
 
 ## Relay retarget 2026-11-18 (owner directive) — all DMs to the Sales-Rep session
 
-- **Target**: `ses_e11e06607ffeUkwIvLAobawTSZ` — title "Sales-Rep", agent
+- **Target**: `ses_e05a4e30affe5izYMQVi1CgY1G` — title "Sales-Rep", agent
   `sales-rep`, **MAIN** OpenCode server. Launch command (in `loop_watchdog.sh`
   SVC_TABLE, 23-service table): `/root/bin/python3 /root/whatsapp_feed.py
-  --session ses_e11e06607ffeUkwIvLAobawTSZ --mode rep`.
+  --session ses_e05a4e30affe5izYMQVi1CgY1G --mode rep`.
 - **Why no `--server :49375`**: the nested desk config defines only the
   `sales-desk` agent; the target session's stored agent is `sales-rep`, which
   exists only in the main server config. VERIFIED 2026-11-18 by diffing
@@ -265,7 +265,7 @@ EOF
   (`wafeed=DOWN`) or the bridge `/health` does not report `"connected":true`
   (`wabridge=DOWN`), instead of waiting for the 600 s grace window.
 - **Evidence (VERIFIED 2026-11-18)**: feed log
-  `feed starting session=ses_e11e06607ffeUkwIvLAobawTSZ mode=rep agent=sales-rep`;
+  `feed starting session=ses_e05a4e30affe5izYMQVi1CgY1G mode=rep agent=sales-rep`;
   one feed process; `loop_watchdog.sh --status` 23/23 up; real ping
   `UP ... wafeed=up wabridge=up (ping=200)`; DOWN-branch self-test (feed pattern
   and bridge URL pointed at a closed port) returned rc=1 and logged

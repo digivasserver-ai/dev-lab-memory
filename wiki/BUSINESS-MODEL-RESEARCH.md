@@ -145,7 +145,7 @@ Customer: "Std Bank Money R200 to 082xxxxxxx"
 
 | Role | Session | Responsibility |
 |---|---|---|
-| **Sales Rep** | `ses_e11e06607ffeUkwIvLAobawTSZ` | Customer conversations, autonomous replies, field relays |
+| **Sales Rep** | `ses_e05a4e30affe5izYMQVi1CgY1G` | Customer conversations, autonomous replies, field relays |
 | **Main Build** | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | Build/extract/implement/patch/evolve, product mapping |
 | **Developer** | (Function) | Integration extract → product mapping (Kazang/Ozow/API) |
 | **DevLab Ops** | `ses_e171d2f9bffec4oZWU66tQLp5J` | Supervision (23 services), boot recovery, mirror parity |
@@ -261,11 +261,11 @@ Customer: "Std Bank Money R200 to 082xxxxxxx"
 - Load: `SALES-REP-FIELD-GUIDE.md`, `KAZANG-PRODUCT-CATALOG.md`, `THE-DIGIVAS-SALES-STORY.md`, `KAZANG-REAUTH.md`
 - Brand: Nando's lane — warm, cheeky, local
 - Blocker: "Kazang re-connect needs supervisor approval"
-- Relay: `SENDER_SESSION=ses_e11e06607ffeUkwIvLAobawTSZ /root/inhouse-send "..." "sales-rep" "field" "ses_e11f60ab2ffeLSE9bTWVAtWW8b"`
+- Relay: `SENDER_SESSION=ses_e05a4e30affe5izYMQVi1CgY1G /root/inhouse-send "..." "sales-rep" "field" "ses_e11f60ab2ffeLSE9bTWVAtWW8b"`
 
 ### If You're Main Build
 - Extract from integration → map products → deliver to Sales Rep
-- Relay: `SENDER_SESSION=ses_e11f60ab2ffeLSE9bTWVAtWW8b /root/inhouse-send "BUILD RELAY: Telkom bundles added" "build-mode" "ops" "ses_e11e06607ffeUkwIvLAobawTSZ"`
+- Relay: `SENDER_SESSION=ses_e11f60ab2ffeLSE9bTWVAtWW8b /root/inhouse-send "BUILD RELAY: Telkom bundles added" "build-mode" "ops" "ses_e05a4e30affe5izYMQVi1CgY1G"`
 
 ### If You're DevLab Ops
 - Monitor: `/root/loop_watchdog.sh --status` (23 services)

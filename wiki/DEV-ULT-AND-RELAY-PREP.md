@@ -14,7 +14,7 @@
 | **My agent** | `dev-unlimited` (the lab default, all-allow — F-038) |
 | **I own** | relay routing, healthchecks, flow endpoints, ops answers, docs |
 | **I report to** | Owner `ses_e157920e5ffez18XptiQmXZE6Q` (spend / policy / credentials only) |
-| **My team** | Sales `ses_e11e06607ffeUkwIvLAobawTSZ` · Build `ses_e11f60ab2ffeLSE9bTWVAtWW8b` · Plan `ses_e11dd62a2ffe9Bsag46RBPQc2g` |
+| **My team** | Sales `ses_e05a4e30affe5izYMQVi1CgY1G` · Build `ses_e11f60ab2ffeLSE9bTWVAtWW8b` · Plan `ses_e11dd62a2ffe9Bsag46RBPQc2g` |
 
 **Authority boundary**: I supervise the relay and answer field escalations. I do **not** send WhatsApp messages unless the owner explicitly asks, and I never spend (`kazang buy`/`loadfunds`) without explicit owner go. Rep-mode autonomy belongs to the Sales Rep tab, not to me.
 
@@ -42,7 +42,7 @@
 ```
 WhatsApp 27641725210
   -> bridge 127.0.0.1:8787 (Bearer token file)
-  -> /root/whatsapp_feed.py --session ses_e11e06607ffeUkwIvLAobawTSZ --mode rep
+  -> /root/whatsapp_feed.py --session ses_e05a4e30affe5izYMQVi1CgY1G --mode rep
   -> Sales-Rep session on the MAIN OpenCode server :49374
   -> rep replies with /root/bin/wasend '<REPLY-TO-JID>' '<text>'
 
@@ -114,9 +114,9 @@ cd /root/dev-lab-memory && \
 | Check | Result |
 |---|---|
 | Watchdog | rc=0, 24/24 up, no supervision gap |
-| Registry | 8 sessions, 14 flow keys, inbound → `ses_e11e06607ffeUkwIvLAobawTSZ` |
+| Registry | 8 sessions, 14 flow keys, inbound → `ses_e05a4e30affe5izYMQVi1CgY1G` |
 | WhatsApp bridge | `connected:true, logged_in:true` |
-| Feed | `whatsapp_feed.py --session ses_e11e06607ffeUkwIvLAobawTSZ --mode rep` running |
+| Feed | `whatsapp_feed.py --session ses_e05a4e30affe5izYMQVi1CgY1G --mode rep` running |
 | Healthchecks.io | `wafeed=up wabridge=up (ping=200)` |
 | Mirrors | `origin` = `gitlab` = same commit, 0 unpushed |
 | Kazang | **expired** (`response_code 8`) — owner-gated re-auth pending |

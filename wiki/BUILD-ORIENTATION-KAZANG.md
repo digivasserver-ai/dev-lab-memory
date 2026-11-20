@@ -11,7 +11,7 @@
 |---|---|
 | **Your session** | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` (registry role `build`) |
 | **You own** | builds, APK triage, product mapping, catalog parsing, patches |
-| **You receive** | FIELD RELAY from Sales Rep `ses_e11e06607ffeUkwIvLAobawTSZ` (product gaps / customer requests) |
+| **You receive** | FIELD RELAY from Sales Rep `ses_e05a4e30affe5izYMQVi1CgY1G` (product gaps / customer requests) |
 | **You answer** | BUILD RELAY back to Sales Rep + Field Manager `ses_e11e0f579ffeKjJlX7xuydJyEY` |
 | **Hard gates** | never invent denominations/prices; never spend; no outward WhatsApp sends; Rule 13 (generic names to customers) |
 
@@ -125,9 +125,9 @@ App: logged in (balance R0.01, operator digivas.server) | CLI: expired (response
 2. **Parse, don't guess**: read `product_list.products[]`; keep `id`, `category`, `method`, `value`, `provider`, `name`, `privilegeLevelValue`. Flatten category products the way the CLI does.
 3. **Filter the two queued asks**: (a) airtime where provider/network is MTN — list every item with denomination + `method`; (b) voucher family entries for OTT — same detail.
 4. **Report honestly**: if a field is absent in the export, say so; never infer a price from a similar product. Tag VERIFIED for parsed rows, RECORDED for the 248/19 prior count.
-5. **Relay results** to `ses_e11e06607ffeUkwIvLAobawTSZ` (Sales Rep) **and** `ses_e11e0f579ffeKjJlX7xuydJyEY` (Field Manager) via:
+5. **Relay results** to `ses_e05a4e30affe5izYMQVi1CgY1G` (Sales Rep) **and** `ses_e11e0f579ffeKjJlX7xuydJyEY` (Field Manager) via:
    ```bash
-   /root/inhouse-send "<results>" build field ses_e11e06607ffeUkwIvLAobawTSZ
+   /root/inhouse-send "<results>" build field ses_e05a4e30affe5izYMQVi1CgY1G
    /root/inhouse-send "<results>" build field ses_e11e0f579ffeKjJlX7xuydJyEY
    ```
 6. **Close the loop**: Sales Rep quotes using generic names; customer-facing text must contain no doc names, paths, error codes, or "re-auth" wording (INTERNAL/EXTERNAL SPLIT guard).

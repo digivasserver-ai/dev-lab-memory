@@ -17,7 +17,7 @@
 | **ADB TV** | `/root/adb_tv.sh` (Changhong DVB99OB, 32-bit) |
 | **WhatsApp Business** | 27641725210 (companion device, patched `whatsapp-cli`) |
 | **WhatsApp Bridge** | `whatsapp serve` → 127.0.0.1:8787 (Bearer token) |
-| **WhatsApp Relay Target (Sales Rep)** | `ses_e11e06607ffeUkwIvLAobawTSZ` — title "Sales-Rep", agent `sales-rep`, **MAIN** OpenCode server. ALL 1:1 inbound DMs route here (`whatsapp_feed.py --mode rep`). Set 2026-11-18 per owner directive; supervised in `loop_watchdog.sh` SVC_TABLE |
+| **WhatsApp Relay Target (Sales Rep)** | `ses_e05a4e30affe5izYMQVi1CgY1G` — title "Sales-Rep", agent `sales-rep`, **MAIN** OpenCode server. ALL 1:1 inbound DMs route here (`whatsapp_feed.py --mode rep`). Set 2026-11-18 per owner directive; supervised in `loop_watchdog.sh` SVC_TABLE |
 | **In-house Relay (internal contact / escalation)** | `127.0.0.1:8390` (`/root/inhouse_relay.py`, Bearer token `/root/inhouse/token`); producer `/root/inhouse-send "<text>" [source] [channel] [target]`; feed injects into an OpenCode session as untrusted data. Used by the rep to reach the owner/lab without touching WhatsApp |
 | **Nested Sales Desk** | http://127.0.0.1:49375 (agent `sales-desk`) — kept for isolation; it does **not** define `sales-rep`, so it cannot host the current relay target |
 | **Main OpenCode** | http://127.0.0.1:49374 (agent `dev-unlimited`) |

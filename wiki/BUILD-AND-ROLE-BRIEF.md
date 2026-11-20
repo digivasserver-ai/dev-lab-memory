@@ -20,7 +20,7 @@ role + honest state. Older 2026-11-17 items are kept compactly at the end.
 - **Sessions**: lab/dev `ses_e171d2f9bffec4oZWU66tQLp5J` (in-house relay target,
   model `build`); owner TUI `ses_e157920e5ffez18XptiQmXZE6Q` (agent
   `dev-unlimited`); **WhatsApp relay target (2026-11-18 owner directive)**
-  `ses_e11e06607ffeUkwIvLAobawTSZ` — title "Sales-Rep", agent `sales-rep`, on
+  `ses_e05a4e30affe5izYMQVi1CgY1G` — title "Sales-Rep", agent `sales-rep`, on
   the MAIN OpenCode server (the nested `:49375` desk config has no `sales-rep`
   agent). All 1:1 inbound DMs route there. Older nested desk session
   `ses_e14599f49ffeBjpTdeFcPP0ppr` and `ses_e88d69861ffemf8YBGFCjApxWN` are
