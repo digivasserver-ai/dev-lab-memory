@@ -14065,3 +14065,10 @@ Do not repeat:
 - No dead ends or corrections to document — this was a pure relay handoff of existing knowledge.
 - The WhatsApp Business AI knowledge paste (2026-11-19) is the authoritative source; do not re-generate or re-paste unless specifically needed for a new design context.
 - Payment method details (1voucher min R150 max R5000, crypto USDT/USDC) are session-specific and should not be re-purposed without re-verification.
+## 2026-11-20T01:29:42Z — relayed from Admin (ses_e0c74053affembtDhw1z6P3Ty8)
+
+- Context: Admin tab active via in-house relay; carrying work checks, brand awareness discussions, Signal-36/WABA status updates across ops channel
+- Asked: Marketing concepts (video scripts, origin stories), admin task selection, brand video ideas (Madam's Twenty Rand, My Friend at SuperSpar), Signal-36 closure, Google Workspace RF-001 status
+- Landed: Signal-36/SIGNAL-36.md + MEMORY.md recorded (background killer ~15% on short-lived processes, not "freeze"); WABA gate VERIFIED (cloudflared tunnel handshake 200 CHAL123, bad token 403, signed POST 200); extract_wamids() structural fix (messages[].id / statuses[].id only); 4 OAuth clients verified-copied to /root/.secrets/oauth-downloads (mode 600); gws_use_client.sh updated to check private dir FIRST; 4 shared-storage originals removed (0 remaining); mirrors converged at 6ba6332; brand concepts logged (BRAND-AWARENESS-KIT.md); RF-001 blocker logged (Docs API disabled GCP 612256346819 + org_internal 403 for digivas.server@gmail.com)
+- Open threads: RF-001 needs owner (enable Docs API in GCP 612256346819 or provide in-org account); image key reset 2026-12-01; new client_secret JSON appeared on /sdcard/Download at 16:47Z/18:24Z → must be copied to /root/.secrets/oauth-downloads/ and shared copy removed
+- Do not repeat: Signal-36 as "freeze" (measured: ~15% short-lived killer, uncatchable, empty stderr on victims); termux-wake-lock freeze theory (falsified); re-do WABA dedup without structural fix; commit glpat-tokens into git
