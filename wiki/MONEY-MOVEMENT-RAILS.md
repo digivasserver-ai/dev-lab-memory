@@ -48,6 +48,13 @@ to 1Voucher and from there into Flash and Solflare and spot bank app into cash."
 - The R0.01 MoMo move observed in round 2 is the owner's demonstration of the **Kazang → MoMo**
   leg. The cash-in UI belongs to `com.momosa` (uid 10036), not Phoenix.
 - **1Voucher is the hub**: it feeds Flash, Solflare and the bank/cash leg.
+- **Solflare leg now partly evidenced (2026-11-20):** a separate capture of **Opera MiniPay**
+  (`com.opera.minipay`, uid 10381) showed the on-ramp handoff
+  "Continue in Solflare to complete your payment" → **miniapp.daimo.com** → Solflare (uid 10406).
+  MiniPay accepts **MoMo**, **FNB eWallet**, bank transfer and card at entry, with a displayed
+  **minimum of R262** and presets R400/R800/R1 000; the offer shown was 1 USDT = 17,54 ZAR via
+  Cashramp (a live observation, never a quoted rate). Full detail:
+  `wiki/MINIPAY-ONRAMP.md`. The exact on-ramp fee is still **UNKNOWN**.
 - "spot bank app" was not expanded — it may be a named banking app or a description of a bank app.
   **UNVERIFIED; ask the owner** before documenting a specific bank.
 - Cash-send / Instant Money **redeem functions also add to balance**, so they are a **source of

@@ -390,5 +390,6 @@ compatible** — the list is UNVERIFIED, so never promise a bank works; say "let
 escalate. Chain: Kazang → MTN MoMo → 1Voucher → Flash (3% fee, RECORDED) / Solflare (fee amount
 unknown) / bank app → cash (5% fee, RECORDED). Direct deposits need a reference (format UNVERIFIED).
 Vend only on a real balance rise, never on a customer's claim or a pending link.
+**Wider-range platform:** Opera MiniPay (`wiki/MINIPAY-ONRAMP.md`) was mapped 2026-11-20 — it accepts MoMo, FNB eWallet, bank transfer and card, shows a **minimum of R262**, and hands off to Solflare via a miniapp host. Never quote its live rate or host to a customer. Spot (`za.co.wigroup.spot.prod`) was seen running but is **not mapped** yet.
 
 Backup before this edit: `SALES-REP-FIELD-GUIDE.md.bak-20261120-mcptools`.
