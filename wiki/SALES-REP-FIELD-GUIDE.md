@@ -384,4 +384,11 @@ Encoded in three places, all updated 2026-11-20: the `sales-rep` agent prompt in
 `/root/whatsapp_feed.py` (backup `.bak-20261120-mcptools`, feed restarted and verified up at pid
 12128), and this guide. The opencode config was re-parsed and validated after the prompt edit.
 
+**Money rails (owner 2026-11-20 — `wiki/MONEY-MOVEMENT-RAILS.md`):** Ozow Instant EFT into Kazang
+is the primary top-up (product 20066, two-step, owner-gated SMS link). **Some banks are not Ozow-
+compatible** — the list is UNVERIFIED, so never promise a bank works; say "let me confirm" and
+escalate. Chain: Kazang → MTN MoMo → 1Voucher → Flash (3% fee, RECORDED) / Solflare (fee amount
+unknown) / bank app → cash (5% fee, RECORDED). Direct deposits need a reference (format UNVERIFIED).
+Vend only on a real balance rise, never on a customer's claim or a pending link.
+
 Backup before this edit: `SALES-REP-FIELD-GUIDE.md.bak-20261120-mcptools`.

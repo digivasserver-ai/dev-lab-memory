@@ -102,6 +102,11 @@ Legend: **MAPPED** = evidenced in catalog/RE/docs · **AVAILABLE** = present but
 | Nedbank Cash Send (payment in) | MAPPED in money-move/load context | GAP/CONFIRM | Balance direction UNVERIFIED |
 | 1Voucher (5% transaction fee applies) | Accepted in ecosystem (conceptual) | MAPPED broadly | **Fee is business rule RECORDED from blueprint** (verify/policy-configure; not evidenced in RE) |
 
+**Ozow is the primary inbound rail** (owner focus 2026-11-20): Kazang load-funds product 20066,
+two-step `requestPaymentURL` → `Confirm`, owner-gated SMS link, `kazang_load_funds`. **Some banks
+are not compatible with Ozow** — which ones is UNVERIFIED; never quote a compatible-bank list until
+the owner supplies it. Full chain and fees: `wiki/MONEY-MOVEMENT-RAILS.md`.
+
 ---
 
 ## 3. Fulfillment routing (quick decision)
