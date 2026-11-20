@@ -14072,3 +14072,42 @@ Do not repeat:
 - Landed: Signal-36/SIGNAL-36.md + MEMORY.md recorded (background killer ~15% on short-lived processes, not "freeze"); WABA gate VERIFIED (cloudflared tunnel handshake 200 CHAL123, bad token 403, signed POST 200); extract_wamids() structural fix (messages[].id / statuses[].id only); 4 OAuth clients verified-copied to /root/.secrets/oauth-downloads (mode 600); gws_use_client.sh updated to check private dir FIRST; 4 shared-storage originals removed (0 remaining); mirrors converged at 6ba6332; brand concepts logged (BRAND-AWARENESS-KIT.md); RF-001 blocker logged (Docs API disabled GCP 612256346819 + org_internal 403 for digivas.server@gmail.com)
 - Open threads: RF-001 needs owner (enable Docs API in GCP 612256346819 or provide in-org account); image key reset 2026-12-01; new client_secret JSON appeared on /sdcard/Download at 16:47Z/18:24Z → must be copied to /root/.secrets/oauth-downloads/ and shared copy removed
 - Do not repeat: Signal-36 as "freeze" (measured: ~15% short-lived killer, uncatchable, empty stderr on victims); termux-wake-lock freeze theory (falsified); re-do WABA dedup without structural fix; commit glpat-tokens into git
+## 2026-11-20T02:00:21Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab running aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE, Android 17/SDK 37)
+- Sales-rep mode active; session targeting WhatsApp relay to ses_e11e06607ffeUkwIvLAobawTSZ
+- loop_watchdog.sh supervising 30 services; DevLab health notices showed stack UP/DOWN cycles
+- Kazang session expired (response_code 8); re-auth owner-gated via /root/kazang_reauth.sh
+- Phone defaults: HOME com.microsoft.launcher, IME Gboard, browser Edge, dialer Samsung
+- 654 total apps / 175 third-party / 29 disabled (as of 2026-10-09)
+
+**What was asked for:**
+- Sales-rep onboarding and orientation for Kazang/Lesaka VAS services and WhatsApp Business
+- Configure WhatsApp relay to route all incoming messages to ses_e11e06607ffeUkwIvLAobawTSZ
+- Set up health checker.io to flag offline status
+- Build sales rep dialogue flow (Sawubona greeting, product listing: airtime/data, Pay@, DStv, cash out/Instant Money, OTT, bus, electricity)
+- Map VAS app functions (airtime networks, balance/multi-store, bus ticketing, lotto, QR display/print)
+- Research payment methods: Ozow, standard bank instant money, Nedbank cash send, 1voucher
+- Competitive research and documentation updates
+
+**What landed:**
+- Session relay entry written to /root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md
+- No scripts changed, no commits, no files modified in the memory repo
+- Session context captured: 613 user messages covering WhatsApp relay, Kazang products, sales dialogue, payment methods, competition research
+- Lab state documented: watchdog status, Kazang session expiry, phone defaults, app inventory
+
+**Open threads:**
+- WhatsApp relay fully confirmed routing to ses_e11e06607ffeUkwIvLAobawTSZ (healthcheck not verified)
+- Kazang re-auth required (session expired, response_code 8) before catalog/prices can be checked
+- Sales rep dialogue flow finalized (Sawubona greeting + product list in progress)
+- 1voucher min amount R150 / max R5000 payment flow needs confirmation
+- Competition research (HeyPuter/builder MCP client) unverified in this session context
+- Watchdog SVC_TABLE drift from prose counts (was hard-coded 10, live count 30 as of 2026-11-19)
+
+**Do not repeat:**
+- Signal-36 process kills (background killer at ~15% on short-lived processes, not a "freeze")
+- Watchdog downtime incidents ( PID 6135 cycles UP/DOWN — not a persistent failure)
+- Kazang session expiry (response_code 8 — owner-gated re-auth required)
+- Hard-coded service count of 10 in prose (live SVC_TABLE = 30 as of 2026-11-19)
+- `termux-wake-lock` as freeze countermeasure (cannot run from inside proot, rc=126)
