@@ -14447,3 +14447,14 @@ Do not repeat:
 - Do not treat rc=164 from short-lived git processes as a real failure without retry; exposure = process count, not length.
 - Do not assume a healthy `[ -s pidfile ]` indicates liveness — use `kill -0` pattern check instead.
 - Do not commit evidence-bearing files (APKs, dumpsys, keystores, screenshots, IMEIs) — both sync scripts enforce the check_evidence gate.
+## 2026-11-20T10:00:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+- **Context for a fresh context:** Admin session with 738 user turns focused on health monitoring and sales rep tab setup. Lab had DevLab supervision stack experiencing intermittent UP/DOWN states (detected at ~08:11Z and ~08:13Z). User asked to "setup the sales rep tab to flow chats like we have seen" and confirmed current ses_e11e06607ffeUkwIvLAobawTSZ for sales rep.
+
+- **What was asked for:** Configure the sales rep tab to flow chats like previous sessions observed. User intent was to enable the sales rep mode (ses_e11e06607ffeUkwIvLAobawTSZ) with chat flow following established patterns.
+
+- **What landed:** Session confirmed sales rep session ses_e11e06607ffeUkwIvLAobawTSZ status. DevLab health alerts captured (stack DOWN 127s stale, then UP ok). No scripts changed, no commits, no files written — this is a relay handoff only. Key observation: signal 36 (BIONIC_SIGNAL_PROFILER, exit 164) was hitting short-lived processes at ~15% rate throughout session.
+
+- **Open threads:** Sales rep chat flow configuration not yet implemented. Signal 36 root cause unverified (background killer, ~15% short-lived process kill rate). Lab supervision stack liveness depends on `loop_watchdog.sh --status` pattern checks, not pidfiles. No git actions taken in this session.
+
+- **Do not repeat:** Do not treat rc=164 from git diff --cached --quiet as "no differences". Do not clear stale index.lock without checking `ps -eo pid,comm` for git processes first. Do not assume `[ -s pidfile ]` indicates liveness — use `kill -0 $(cat pidfile)` or watchdog pattern. Signal 36 kills ~15% of short-lived processes; retry in parent shell, not subshell.
