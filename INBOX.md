@@ -14719,3 +14719,35 @@ Do not repeat:
 - Do not re-attempt sales-mode activation without confirming Kazang re-auth (response_code 8 blocker per KAZANG-REAUTH.md).
 - Do not treat DevLab supervision stack "UP" as permanent — it cycles; use `loop_watchdog.sh --status` for live state.
 - Do not skip signal-36 trap (`trap '' 36`) on any new script; exposure = process count, not length.
+## 2026-11-20T14:58:14Z — relayed from Greeting (ses_e06fabac6ffeiqQ9CUrkznFeEL)
+
+**Context for a fresh context:**
+- Lab was in active state with mapper loop running (scan 2257 @ 2026-11-20T15:01:46+00:00, / root 189G/225G 85% used)
+- Signal 36 (BIONIC_SIGNAL_PROFILER, exit 164) known to kill short-lived processes at ~15% rate; `trap '' 36` convention in effect
+- INBOX.md had recent entries from prior relay sessions; shared-worktree hazard aware (no `git add -A` concurrently)
+- phone Tailscale 100.76.192.70, proot aarch64 openSUSE Tumbleweed, SDK 37
+
+**What was asked for:**
+- User started with greeting ("hi") then proceeded through 20 turns mapping Kazang endpoints and airtime denominations
+- Requested: map Kazang app endpoints, record flow for 3min session, update docs and Sales-Rep Mode with tmux uses, scrape current session data, verify airtime denominations, go through all denominations slowly
+- Underlying intent: document Kazang MPC endpoints for Sales-Rep mode completion and flash mapping workflow
+
+**What landed:**
+- Session relay entry written to `/root/relay_out/ses_e06fabac6ffeiqQ9CUrkznFeEL.md` (this file)
+- No scripts changed, no commits, no tags — pure handoff entry
+- Session data extracted from `/root/.local/share/opencode/opencode.db` via sqlite3 query:
+  `select data from session_message where session_id='ses_e06fabac6ffeiqQ9CUrkznFeEL' and type='user'`
+- 20 user turns recorded with timestamps (epoch ms 1795179235678–1795186694095)
+- Session title: "Greeting"; user turn count: 20
+
+**Open threads:**
+- Signal 36 root cause unverified (background killer at ~15% on short-lived processes; retry in parent shell convention)
+- Whether airtime denomination mapping was fully completed — last user turn "go through all of them slowly " left open
+- Dex secondscreen flow recording not confirmed as executed
+- Kazang MPC integration for Sales-Rep mode — no evidence it was added or updated
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no differences" (signal 36 false-clean)
+- Do not remove stale index.lock without checking `ps -eo pid,comm` for git process first
+- Do not assume empty dumpsys/ADB probe as "absent" — INCONCLUSIVE only
+- Do not run `opencode run` without `--standalone` from inside a server session (attaches to live session)
