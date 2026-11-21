@@ -2408,3 +2408,6 @@
 {"ts": "2026-11-21T06:04:49Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
 {"ts": "2026-11-21T06:04:49Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-11-21T06:04:49Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-21T06:04:56Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "auto-commit", "result": "ok"}
+{"ts": "2026-11-21T06:05:46Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh: push-only: origin at b33fdda (parity OK)", "result": "ok"}
+{"ts": "2026-11-21T06:06:36Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh: push-only: gitlab at b33fdda (parity OK)", "result": "ok"}
