@@ -15274,3 +15274,28 @@ Do not repeat:
 - empty probe = INCONCLUSIVE, never "absent" (F-012)
 - chmod 600 not a defence plan in proot (F-015)
 - conflating the three maps: MASTER_MAP.md vs STORAGE_MAP.md vs memory repo (F-017)
+## 2026-11-21T23:15:50Z — relayed from Phone ADB control script (ses_dffa329b7ffe1q6cVhiLx160jA)
+
+**Context for a fresh context:**
+- Lab was in a normal operating state: memory layer active, MASTER_MAP.md regenerated, loop_watchdog.sh supervising 31 services, both GitHub and GitLab mirrors in sync at `2e908e6`.
+- The phone was accessible via ADB at wireless 192.168.1.49:5555 and USB serial R5CY63RDARF.
+- Session contained a bash script for phone ADB control with multiple subcommands.
+
+**What was asked for:**
+- A phone ADB control script that leverages phone resources via ADB, with subcommands for shell access, file transfer, exec-out, info gathering, termux launching, port forwarding, scrcpy, hotspot enablement, and internet reverse forwarding.
+
+**What landed:**
+- Session message read from `/root/.local/share/opencode/opencode.db` (session_v2, user turn, type='user').
+- Script content captured: `#!/usr/bin/env bash` phone extension link using ADB, with 15 subcommands (shell, exec, push, pull, cp|copy, info, termux, run, forward, reverse, scrcpy, hotspot, internet).
+- Phone details documented: wireless address 192.168.1.49:5555, USB serial R5CY63RDARF.
+- No files written to the memory repo, no scripts changed, no commits or tags.
+
+**Open threads:**
+- ADB subcommand functionality not tested end-to-end in this session.
+- Phone connectivity (wireless vs USB) not verified beyond the script's documented addresses.
+- Script extensions or integration with lab ops not explored.
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in the parent shell.
+- Do not ignore the `trap '' 36` requirement on every new script.
+- Do not read an empty or killed probe result as "absent" — it is INCONCLUSIVE.
