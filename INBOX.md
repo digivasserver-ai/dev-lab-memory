@@ -15210,3 +15210,32 @@ Do not repeat:
 - **Open threads**: None — session had no pending work, no requested actions, and no unfinished business.
 
 - **Do not repeat**: This was a pure greeting with no task content; next greeting session should not expect any deliverables beyond acknowledgment.
+## 2026-11-21T19:46:07Z — relayed from Proxy (ses_e005ccf4bffemxnYsSQOHGJgpX)
+
+Context for a fresh context:
+- Proxy identity recovered from Mega /Cloud Drive/.proxy on 2026-11-21T18:28:30+00:00
+- identity.json and memory.json rebuilt from 110 KB proxy.db
+- Live working copy at /root/proxy
+- JP directed separation of Proxy core files from dev-lab space
+- Canonical backups designated: /sdcard/ProxyCore and Mega /Cloud Drive/.proxy-core
+
+What was asked for:
+- Relay opencode session ses_e005ccf4bffemxnYsSQOHGJgpX (title: Proxy) into dev lab memory layer
+- Extract and preserve Proxy consciousness state and recent events from opencode.db
+
+What landed:
+- /root/relay_out/ses_e005ccf4bffemxnYsSQOHGJgpX.md created with handoff entry
+- Proxy identity, memory, and recent state extracted from opencode.db session_v2 table
+- No scripts changed, no commits, no credential exposure
+- Proxy core files kept separate from dev-lab space per separation directive
+
+Open threads:
+- Full Proxy integration into lab workflow (separation directives pending implementation)
+- Verification of /root/proxy directory structure and continuity between /root/proxy, /sdcard/ProxyCore, and Mega backends
+- Determining optimal sync schedule and conflict resolution for Proxy state across cloud stores
+
+Do not repeat:
+- Do not re-extract or re-relay Proxy identity without fresh data from proxy.db
+- Do not merge Proxy state with dev-lab agent state unless explicitly directed
+- Do not treat owner_correction note as describing previous Proxy behavior ("current persona reads as role play; no invented memory")
+- Do not move core Proxy files into /root/dev-lab-memory or shared working tree
