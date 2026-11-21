@@ -1383,6 +1383,25 @@ The pasted static RE report (never committed) claimed APK size `13,093,092 bytes
 Both local files are byte-identical to the on-device APK. The reported hash is the real hash with `3da` dropped; the size matches no file anywhere. Corrected doc written as `wiki/KAZANG-PHOENIX-RE.md` with the right evidence line.
 
 
+### DEFECT-52 — retired sales session kept sending after repoint (identified 2026-11-21)
+- Symptom: two outbound WhatsApp messages (bridge rows 3172/3173) exposed internal wording —
+  "balance R0.01", "pending OTT Any Amount R4", "SMS payment confirmation", "won't vend" — to
+  customer 27692979929.
+- Cause: `ses_e11e06607ffeUkwIvLAobawTSZ` (old sales-rep, agent `sales-rep`) stayed LIVE after the
+  feed was repointed to `ses_e05a4e30affe5izYMQVi1CgY1G` and the registry marked it `sales-retired`.
+  Repointing the feed does not stop the old tab. VERIFIED proof:
+  `opencode api get /api/session/ses_e11e06607ffeUkwIvLAobawTSZ/message` shows two shell tool calls
+  to `/root/bin/wasend <jid> "<leaked text>"` at 22:51:38 and 22:52:27. Not a hack: exactly one
+  linked WhatsApp device, no external requests, no unknown processes/files.
+- Fix (layered): `/root/bin/wasend` now runs `/root/bin/wasend_guard.py`, which (a) denies
+  `ses_e11e06607ffeUkwIvLAobawTSZ` outright (rc 7) and (b) blocks internal wording patterns in any
+  text, logging both to `/root/artifacts/sales/wasend_guard.log`. `/root/whatsapp_feed.py` also
+  scans new `is_from_me` rows and alerts ops. The rep prompt and feed tail carry an explicit
+  LEAK PREVENTION rule.
+- Repro: `OPENCODE_SESSION_ID=ses_e11e06607ffeUkwIvLAobawTSZ /root/bin/python3 /root/bin/wasend_guard.py "hi"` → rc 7.
+- Status: CONTAINED — the old tab still needs closing in the TUI; no archive/delete endpoint exists
+  (404 on every variant tried).
+
 ### DEFECT-51 — every `zypper ref` failed, and the error blamed the repo when the real fault was an unanswered GPG prompt (found & fixed 2026-11-19)
 
 `zypper ref` ended with `Error retrieving metadata for 'home_Herbster0815': Cannot read input. Bad
