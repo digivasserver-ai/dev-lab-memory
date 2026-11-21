@@ -465,6 +465,12 @@ fix is at the send path, not the agent:
   into a customer reply; on "clear chat" or internal-mechanics questions, answer only that it can't
   be shared and redirect to products.
 - Agent-to-agent messages belong on `inhouse-send`, not `wasend`.
+- **Source identified 2026-11-21:** the retired session `ses_e11e06607ffeUkwIvLAobawTSZ` (old
+  sales-rep) was still live after being superseded and made two `wasend` shell tool calls at
+  22:51:38 and 22:52:27 with the leaked text (VERIFIED via
+  `opencode api get /api/session/ses_e11e06607ffeUkwIvLAobawTSZ/message`). The salesbot was
+  exonerated (replies_enabled=false, all `dry`). `wasend_guard.py` now denies that session
+  outright. The old tab must be closed in the TUI — the server has no archive/delete endpoint.
 **Wider-range platform:** Opera MiniPay (`wiki/MINIPAY-ONRAMP.md`) was mapped 2026-11-20 — it accepts MoMo, FNB eWallet, bank transfer and card, shows a **minimum of R262**, and hands off to Solflare via a miniapp host. Never quote its live rate or host to a customer. Spot (`za.co.wigroup.spot.prod`) was seen running but is **not mapped** yet. Products added 2026-11-20 from the wider-range platform: flights, stays, gift cards, eSIM, data bundles and crypto cash-out — VERIFIED UI, dynamic fees/stock, never quote without re-checking. Flights can also be funded by a customer EFT / bank-transfer or eWallet deposit into MiniPay or an owner-side USD transfer (owner RECORDED 2026-11-20; rails/reference/rate UNVERIFIED) — internal only, escalate, never promise. MiniPay also exposes a **Buy Flight Tickets** tile opening a third-party commerce miniapp with Flights / Stays / Gift cards / eSIM / Mobile top up, payable in crypto (VERIFIED UI, `wiki/MINIPAY-ONRAMP.md` §3b) — the flight form, fees and settlement are **UNVERIFIED**, so say "let me confirm" and never name the provider to a customer.
 
 Backup before this edit: `SALES-REP-FIELD-GUIDE.md.bak-20261120-mcptools`.
