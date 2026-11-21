@@ -15079,3 +15079,21 @@ Do not repeat:
 - Do not clear stale index.lock without checking `ps -eo pid,comm` for live git process
 - Do not assume salesbot outbound is safe after stack restart — two messages leaked internal wording
 - Do not skip re-auth before attempting live kazang vend operations
+## 2026-11-20T23:33:06Z — relayed from Greeting (ses_e06fabac6ffeiqQ9CUrkznFeEL)
+
+**Context:** Lab running normal stack of 30 supervised services. Leaked messages (rows 3172/3173) appeared in WhatsApp salesbot outbound; owner typed "dont leak info via chat i dont want to be hacked" + "how much money dose this platform make" directly into customer chat at 20:07. Investigation triggered to determine if intrusion or internal activity.
+
+**What was asked for:** Forensic sweep to check for hack/intrusion — examine processes, files, webhook runner, WhatsApp device state, cron, sshd, shell history, and correlate with the 22:48–22:56 activity window.
+
+**What landed:**
+- No evidence of compromise: exactly 1 WhatsApp linked device (`27641725210:1@s.whatsapp.net`, business "Digivas Connect", platform `smba`) — no rogue device paired
+- Webhook runner (:8322): no external POSTs in 22:50–22:54 window
+- `/root/bin` changes: only assistant's own edits (`wasend`, `wasend_guard.py`, `whatsapp_feed.py`); no unknown new files
+- No cron jobs, no sshd logs, no unusual processes — all are known lab scripts (watchdog, feed, mapper, relay, bridge)
+- Files modified 22:48–22:56 all explained by lab's own stack restart: `/root/revive_watchdog.sh` at 22:48 (restarted watchdog + feed at 22:49), `/etc/profile.d/termux-profile.sh` at 22:52 (written by every proot login), `endpoint_sync.log`/`adb_endpoint.txt`/`token_watchdog jsonl` (normal loops)
+- Sent correction relay to Field Manager (relay rowid 963) with evidence: `/root/salesbot/config.json` has `replies_enabled: false`; `salesbot.db.outbound` 116/116 rows `dry` (only menu text); `salesbot.log` shows DRY sends only. Leaked text appears nowhere in any salesbot artifact. Attribution in rowid 954 is wrong — salesbot did NOT send it.
+- Installed send-path guard: `/root/bin/wasend_guard.py` (rc 7) + `/root/whatsapp_feed.py` outbound scanner alerts on new `is_from_me` rows
+
+**Open threads:** True sender of rows 3172/3173 remains INCONCLUSIVE — bridge store has no `sending-session` field. Could not differentiate between internal agent error or phone itself. Also flagging: owner's "dont leak info via chat... from owner" was typed directly into the customer chat at 20:07 (customer saw it); future owner notes should use relay, not customer thread.
+
+**Do not repeat:** Do not attribute leaks to salesbot without evidence (salesbot has `replies_enabled: false`, all outbound rows are `dry`). Do not pause/kill salesbot on false attribution — guard already at send path + prompt + outbound scanner prevents recurrence. Owner instructions belong in relay/terminal, not customer thread.
