@@ -98,6 +98,26 @@ settlement times are still **UNVERIFIED** — never quote them.
 
 **Flight funding (owner RECORDED 2026-11-20):** a flight on the wider-range platform can also be funded by a **customer EFT / bank-transfer or eWallet deposit into MiniPay** or by an **owner-side USD transfer** — not only the customer's own crypto. EFT/eWallet bank details/reference, USD rail, rate and timing are **UNVERIFIED**; escalate to the Field Manager/owner. Internal only — never promise the customer that we will pay from our side. Detail: `wiki/MINIPAY-ONRAMP.md` §3e.
 
+## 3c. All payment-in methods (mapped 2026-11-21 from the live API)
+
+The welcome lists six, but the Kazang **Load Funds** family holds **13 products / 14 named methods**
+— use them when a customer says "my bank isn't on Ozow":
+
+| method | API call | what the customer needs |
+|---|---|---|
+| Ozow Instant EFT | `requestPaymentURL` → `…Confirm` (product 20066) | an EFT-enabled bank, msisdn, amount; SMS link (owner-gated) |
+| Cash deposit — **any retail tile**: Bank Deposit, Boxer, Builders Warehouse, Cambridge, Game, Jumbo, Lewis, Makro, Pick N Pay, Rhino, Shield, Woolworths | `vendorCashDeposit` (**reference, amount, payment_reference**) | deposit at the till **with a reference** — wrong reference = 10% admin fee |
+| Cash deposit with fee | `vendorCashDepositWithFee` (reference, amount, fee, payment_reference) | same, fee explicit |
+| Cash deposit via QR | `vendorCashDepositQR` (amount, payment_reference) | scan; **no reference field**, so say "keep the reference" |
+| EasyPay | `getEasyPayDepositNumber` | kiosk payment of the returned number |
+| EFT / eWallet into MiniPay | (separate platform) | owner-held rails; UNVERIFIED |
+| 1Voucher | buy → `redeemVoucher` (pin) | 5% fee |
+| Crypto | (separate platform) | customer's own USDT/USDC/USDm; 5% on purchases |
+
+Full detail (params per family, both directions) in
+`wiki/PRODUCTS-AND-FLOWS-END-TO-END.md` §4. **Cash-out rails require a voucher/PIN** — never collect
+those in chat; device UI / owner only.
+
 ## 4. Rep-facing rules
 
 1. **Ozow first** for loading the Kazang wallet; bank details for Flash are a fallback when needed.
