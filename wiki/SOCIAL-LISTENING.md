@@ -67,7 +67,12 @@ follow-up.
 - **Facebook groups** — group posts seen and most-active authors.
 - **Prospects** — handles with ≥2 posts/7d, scored on volume + engagement
   (public handle/profile URL only; no phone/email harvesting — POPIA).
-- **Health** — walls/errors in the last 24 h.
+  Phone numbers and e-mail addresses in captured post text are replaced with
+  `[phone redacted]` / `[email redacted]` by `store.redact()` before the DB or
+  raw JSONL is written.
+- **Health** — walls/errors in the last 24 h. Phone-app collectors raise
+  `WallError` (clickable login/checkpoint label) and the run is recorded as a
+  `detection_wall`, so a session expiry cannot silently scrape an empty feed.
 
 Relay text (≤1500 chars) goes to the **ACTIVE sales** session resolved from
 `/root/inhouse/sessions.json`; the loop refuses to relay twice per day
@@ -77,6 +82,17 @@ Relay text (≤1500 chars) goes to the **ACTIVE sales** session resolved from
 
 `loop_watchdog.sh` entry: `social listening|/root/social_listen/loop.sh|...|social_listen|300`.
 Loop cadence 600 s: collect → refresh digest → relay once after `digest_at`.
+
+## Verified against real dumps
+
+VERIFIED 2026-11-21: `x_app.parse_tweets()` and `fb_app.parse_posts()` were run
+offline against the phone dumps `/tmp/probes/x_search.xml` and
+`/tmp/probes/fb_groups.xml` — X yields handle/text/time/likes/replies/reposts/
+impressions; FB yields author from the combined marker
+`"Name•39m•Shared with: Public group"`, body text, comments; ads (`Ad•…`) and
+the ad header name are excluded. Numeric parsing handles SA decimal commas
+(`6,3K` = 6300, `1,234` = 1234). Metric counts sit two nodes after their label
+node (`Like`, spacer, `360`), which the parser accounts for.
 
 ## Known defects / gotchas
 
