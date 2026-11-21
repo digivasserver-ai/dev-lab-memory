@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-21T05:20:18Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-21T05:50:23Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -34,9 +34,9 @@
 | `ses_e14599f49ffeBjpTdeFcPP0ppr` | legacy | STALE nested rep desk |  | 2026-11-18T13:56:27Z |
 | `ses_e11e0f579ffeKjJlX7xuydJyEY` | ops | Field Manager (relay/flow supervision) | relay routing, healthchecks, flow endpoints, ops answers, docs | 2026-11-18T13:56:13Z |
 | `ses_e157920e5ffez18XptiQmXZE6Q` | owner | Owner TUI (final authority) | spend approval, policy, credentials | 2026-11-18T13:59:17Z |
+| `ses_e11e06607ffeUkwIvLAobawTSZ` | sales | sales-rep-active | whatsapp relay replies, order intake, customer conversation | 2026-11-21T05:29:59Z |
 | `ses_e11f43bbfffeX4m1Vq6aJg6leu` | sales | Sales (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_e05a4e30affe5izYMQVi1CgY1G` | sales | Sales Rep (customer-facing) — ACTIVE | whatsapp relay replies, order intake, customer conversation | 2026-11-20T19:15:54Z |
-| `ses_e11e06607ffeUkwIvLAobawTSZ` | sales-retired | Sales Rep (SUPERSEDED 2026-11-20) | whatsapp relay replies, order intake, customer conversation | 2026-11-20T19:15:54Z |
 
 ## Rules
 
