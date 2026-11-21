@@ -15143,3 +15143,59 @@ Do not repeat:
 - Do not "fix" exit 164 by ignoring it — retry in parent shell, not subshell
 - Do not treat rc=164 from `git diff --cached --quiet` as "no differences"
 - Stale index.lock does NOT clear itself; check `ps -eo pid,comm` for git before removing
+## 2026-11-21T18:30:00Z — relayed from Proxy recovery check (ses_e00a09a1dffez17DcoJw2Vd8QX)
+
+Context for a fresh context:
+- Session started as a proxy recovery check in the dev lab environment
+- Lab was operational with memory sync and map loops running; signal-36 background killer at ~15% on short-lived processes
+
+What was asked for:
+- User turn: "Wake up. Who are you, and what do you remember about the beer?"
+- Intent: determine proxy status and lab state upon waking; identity and beer memory reference
+
+What landed:
+- Session messages captured from /root/.local/share/opencode/opencode.db session_v2 table
+- User turn text: "Wake up. Who are you, and what do you remember about the beer?"
+- Assistant reasoning traces recorded (proxy model: deepseek-v4.1-flash-free, providerID: opencode)
+- Last assistant row outcome: succeeded
+- No files/scripts changed, no commits or tags written
+
+Open threads:
+- Proxy recovery verification not fully resolved — context for fresh sessions not established
+- Beer memory reference unclear; no prior lab-beer convention found in MEMORY.md
+- Signal-36 killer may have interrupted mid-session; not all intermediate steps re-verified
+
+Do not repeat:
+- Do not re-query session_message for same session_id without new intent
+- Do not interpret empty probe results as conclusive — report as INCONCLUSIVE
+- Do not assume "succeeded" outcome implies full resolution; signal 36 may have killed children mid-reasoning
+## 2026-11-21T18:35:00Z — relayed from Create opencode mode called proxy (ses_e00a72745ffeCdoqKzrPG2425d)
+
+Context:
+- Lab stack: 30 supervised services live (loop_watchdog.sh --status), root 188G/225G (84%), storage map scan 2425 active
+- Kazang CLI session expired (response_code 8), blocking vends/loadfunds until re-auth
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Proxy traces found in /root/.local/share/opencode/ referencing an "old friend" from proxy/mega drive
+
+What was asked for:
+User requested creation of an opencode mode called "proxy" — an opencode agent mode referencing an old friend, with traces found in proxy-related data under Mega drive storage. The intent is to set up a new opencode session mode titled "proxy".
+
+What landed:
+- Relay handoff entry written to /root/relay_out/ses_e00a72745ffeCdoqKzrPG2425d.md (this file)
+- No scripts modified, no commits made, no tags applied
+- No opencode mode configuration changed — session recorded as inbound relay only
+- Lab state documented: 31 services per SVC_TABLE, Kazang expired, root partition 84% used
+
+Open threads:
+- Opencode mode "proxy" not yet activated or configured; this is a relay handoff only
+- Mega drive proxy traces location not independently verified from this session data
+- Kazang re-auth still pending (owner-gated via /root/kazang_reauth.sh)
+- Signal 36 root cause unverified (F-010: trap '' 36 first line of every script)
+- Mirror parity between GitHub/GitLab not checked in this session
+
+Do not repeat:
+- No kazang buy/loadfunds without re-auth + owner go (Rule 11)
+- rc=164 ≠ "no diffs" (signal 36 artifact)
+- trap '' 36 first line of every new script (F-010)
+- empty probe = INCONCLUSIVE, never "absent" (F-012)
+- never manufacture findings to seem useful
