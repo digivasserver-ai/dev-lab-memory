@@ -96,11 +96,31 @@ node (`Like`, spacer, `360`), which the parser accounts for.
 
 ## Known defects / gotchas
 
-- **DEFECT (2026-11-21) — tbp CLI start path picks firefox.** `tbp start
-  --browser chromium` still resolves to firefox ("Missing required binaries:
-  firefox"). `collector.ensure_browser()` therefore launches the daemon
-  directly (`python -m src.daemon run --browser chromium`, cwd
-  `/root/termux-browser-pilot`). Use `collector.py health`, not `tbp start`.
+- **FIXED (2026-11-21 17:35Z) — every `tbp` call fell back to firefox.** The
+  CLI attaches the same parent parser to every subparser, so a flag placed
+  *before* the subcommand (`tbp --browser chromium eval ...`) is overwritten by
+  the subparser default (`auto` → firefox). Callers now put the flag *after*
+  the subcommand (`tbp eval --browser chromium ...`); `collector.py`,
+  `marketing/publisher.py`, `marketing/metrics.py` and `social_mcp.py` were
+  fixed. The old symptom was a spray of `src.daemon start --browser firefox`
+  processes colliding with the Chromium session lock, leaving the collector
+  restarting the browser forever (0 posts, empty digest).
+- **Browser recovery is lock-aware.** `collector.ensure_browser()` pings the
+  daemon over `~/.tbp/daemon.sock` directly (no CLI auto-start), treats
+  `/root/.tbp_browser.lock` as authoritative, kills the daemon's session,
+  clears sock/pid/lock, then starts `python -m src.daemon run --browser
+  chromium`. Restarts are serialised by `/root/artifacts/admin/tbp-browser.lock`,
+  so the loop, a webhook run and a manual `collector.py health` cannot kill
+  each other's daemon.
+- **VERIFIED 2026-11-21 — TikTok search works logged out; `/tag/` pages do
+  not.** A dry run collected 35 cards: `spaza` 12, `amapiano` 12, `joburg` 11.
+  `/tag/<name>` answered with `networkErrorText [5101] [500]` (0 cards), so a
+  tag now falls back to `search?q=#tag`; an empty search is reloaded once (a
+  cold browser can miss the first render). `_wait_results` waits 45 s.
+- **X/FB app collectors are parser-verified offline only** (see "Verified
+  against real dumps"); the first live run happens after 22:30 SAST when the
+  app window opens. A wall there means re-login in the app, then confirm with
+  `collector.py run --platform x --force-window --dry`.
 - **VERIFIED 2026-11-21 — X session probe in `marketing/publisher.py`
   false-positives**: search redirects to `/i/jf/onboarding/web?...mode=login`,
   which the old check missed. Collector detection covers the URL; the
