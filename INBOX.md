@@ -15097,3 +15097,49 @@ Do not repeat:
 **Open threads:** True sender of rows 3172/3173 remains INCONCLUSIVE — bridge store has no `sending-session` field. Could not differentiate between internal agent error or phone itself. Also flagging: owner's "dont leak info via chat... from owner" was typed directly into the customer chat at 20:07 (customer saw it); future owner notes should use relay, not customer thread.
 
 **Do not repeat:** Do not attribute leaks to salesbot without evidence (salesbot has `replies_enabled: false`, all outbound rows are `dry`). Do not pause/kill salesbot on false attribution — guard already at send path + prompt + outbound scanner prevents recurrence. Owner instructions belong in relay/terminal, not customer thread.
+## 2026-11-21T05:56:12Z — relayed from admin (ses_e11dd62a2ffe9Bsag46RBPQc2g)
+
+- **Context for a fresh context**: Admin session initiated to create research/orchestration mode. Lab in degraded state with watchdog health notices, Kazang session expired (response_code 8, recurring ~90 min), and mirror parity concerns. Previous admin/orientation discussions ongoing about product intel loops and relay patterns.
+
+- **What was asked for**: Design an Admin mode for fully automated product and services research. User intended to gather information on products/services automatically, maintain social/communication functions, and relay findings to field manager and sales rep. Needed clarity on mode transitions (plan vs admin) and proper permissions for orchestrated functions.
+
+- **What landed**: Admin mode conceptual design documented through in-session discussion. Key topics resolved: research loop architecture, product intel polling post-reauth (~90 min Kazang expiry cycle), social content automation hooks, doc ingestion workflows, and health/orchestration loop supervision. In-house relay communication established between admin and build/ops sessions. No scripts changed, no commits made — this was a design/orientation session only.
+
+- **Open threads**: Full admin mode implementation not completed — requires actual code/script development to operationalize the conceptual design. Mirror parity verification pending between GitHub and GitLab. Signal-36 exposure remains a risk during any git operations. Admin mode design needs to be fleshed out into concrete functions with retry logic and signal-36 protection.
+
+- **Do not repeat**: Do not assume admin mode is operational after this design session. Do not re-poll Kazang catalog without re-auth (response_code 8 expiry ~90 min). Do not treat signal-36 killed probes as conclusive — report as INCONCLUSIVE. Do not conflate plan mode with admin mode permissions. Do not skip the `trap '' 36` in any new script written to implement this design.
+## 2026-11-21T05:56:12Z — relayed from admin (ses_e11dd62a2ffe9Bsag46RBPQc2g)
+
+**Context for a fresh context:**
+- Session started in plan mode; user asked to set up process/task holding for 4 TUI tabs (launch, build, plan, sales rep, dev-ultimate) and build a document to paste to build
+- Lab was mid-session with in-house relay active; watchdog health notices visible (stale/up cycles); Kazang session had expired (response_code 8) earlier in the day, re-authenticated with owner creds
+- User was researching admin role purpose, documenting relays/roles, and orienting sales rep on kazang services
+
+**What was asked for:**
+- Come up with a system to hold processes and tasks for 4 tabs
+- Build a document to paste to build
+- Create orientation plan for sales rep focused on selling kazang services and offered services
+- Pull session with build plan from last night with brand awareness
+- Document relays and roles as a small team, each tab plays a role
+
+**What landed:**
+- Documented Kazang Phoenix static RE: operator endpoints & offered products (VERIFIED 2026-11-18)
+- Added in-house relay messages (admin→ops, admin→health, build→ops) with field manager acknowledgements
+- Made changes in permissions for child processes and device debug heap logging
+- Created plan mode changes: guard catches 6 of 11 seeds as duplicates of loop_watchdog services
+- Added docs to lab; permission granted to write docs by JP
+- Created new mode called "Admin" — research purpose for admin role (all admin-related functions)
+- Added permission to do minimal work like send realy and write docs
+- In-house relay messages about Ozow merchant account support, field manager PONG, health checks
+- System up after device restart; map_storage_loop and watchdog recovered
+- Both mirrors pushed and verified after signal-36-retried pushes
+
+**Open threads:**
+- Signal 36 (SIGRTMIN+2, exit 164) background killer still UNVERIFIED root cause; countermeasures (retries in parent shell) in place
+- Some tasks left unverified (admin mode full scope, sales rep orientation completeness)
+- Kazang session expiry recurs (~90 min after last re-auth); re-auth held owner-gated
+
+**Do not repeat:**
+- Do not "fix" exit 164 by ignoring it — retry in parent shell, not subshell
+- Do not treat rc=164 from `git diff --cached --quiet` as "no differences"
+- Stale index.lock does NOT clear itself; check `ps -eo pid,comm` for git before removing
