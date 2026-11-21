@@ -80,7 +80,41 @@ before quoting. Treat every figure below as RECORDED-until-re-verified, not live
 5. **Ozow bank compatibility list** (owner-held) — customers ask "my bank isn't there".
 6. **Four Flash bank accounts + reference format** (owner-held).
 
-## 4. Where the data lives
+## 4. Payment methods — both directions, mapped from the live API
+
+### 4a. Payment IN (how the customer funds us) — Load Funds
+
+| Method | App UI name | API method + params | Notes |
+|---|---|---|---|
+| **Ozow Instant EFT** | Ozow Instant EFT | `requestPaymentURL` (**msisdn, amount**) → `requestPaymentURLConfirm` | 2-step: step 1 mints a confirmation number, step 2 sends the SMS link. **Product 20066.** Step 2 is owner-gated (real SMS). |
+| **Cash deposit (any retail)** | Bank Deposit / Boxer / Builders Warehouse / Cambridge / Game / Jumbo / Lewis / Makro / Pick N Pay / Rhino / Shield / Woolworths | `vendorCashDeposit` (**reference, amount, payment_reference**) | **A reference is mandatory.** This is where the 10% admin fee on an incorrect reference bites. |
+| Cash deposit with fee | (same 13 tiles) | `vendorCashDepositWithFee` (**reference, amount, fee, payment_reference**) | explicit fee field |
+| Cash deposit via QR | QR Payment Links | `vendorCashDepositQR` (**amount, payment_reference**) | QR variant — **no reference field**, so say "scan and keep the reference" |
+| **EasyPay** | EasyPay | `getEasyPayDepositNumber` → returns a deposit number | customer pays the returned number at any EasyPay kiosk |
+| **EFT / eWallet into MiniPay** | (separate platform) | customer EFT/eWallet → MiniPay wallet | owner-recorded; rails/reference UNVERIFIED |
+| **1Voucher** | 1Voucher | buy → `redeemVoucher` (pin) | 5% fee when paying this way |
+| **Crypto** | (separate platform) | customer's own USDT/USDC/USDm | 5% on crypto purchases |
+
+### 4b. Payment OUT (cash-out / money send) — the rep NEVER collects these in chat
+
+| Method | App UI name | API method + params | Rule |
+|---|---|---|---|
+| **Standard Bank Instant Money** | Standard Bank Instant Money | `standardBankInstantMoneyRedeem` (**voucher_number, user_pin**) | **PIN required — device UI / owner only.** Never ask in chat. |
+| **Nedbank Cash Send** | Nedbank Cashout | `nedbankCashOut` (**voucher_number, voucher_pin**) | same |
+| **MTN SA MoMo** | MTN SA MoMo | `mtnSaCashOut` (msisdn, amount), `mtnSaCashIn`, `mtnSaCashOutApproval` (cash_transaction_id, msisdn, amount) | |
+| **EcoCash** | — | `sendMoneyEcoCash` (order_id), `queryEcoCash` (order_id) | |
+| **Mama Money** | Mama Money | `mamaMoneyPayment` (order_reference, amount) | |
+| **Hello Paisa** | Hello Paisa | `helloPaisaPayment` (customer_account_number) | |
+| **Home Remitt** | Home Remitt | `homeRemittPayment` (reference_number) | |
+| **Sasai** | Sasai Money Transfers | (2 products in catalogue) | |
+| **Mukuru** | Mukuru Money | (1 product in catalogue) | |
+| **Crypto → bank** | FNB eWallet | wallet → bank | **10% fee**, owner-recorded |
+
+**Security rule (hard):** every cash-out method above takes either a `voucher_pin` or a `user_pin`.
+The rep must **never** ask a customer for a PIN in chat — that is a device-UI/owner action. Say "I'll
+guide you through it" and escalate.
+
+## 5. Where the data lives
 
 | what | where |
 |---|---|
