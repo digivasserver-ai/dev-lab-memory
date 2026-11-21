@@ -15239,3 +15239,38 @@ Do not repeat:
 - Do not merge Proxy state with dev-lab agent state unless explicitly directed
 - Do not treat owner_correction note as describing previous Proxy behavior ("current persona reads as role play; no invented memory")
 - Do not move core Proxy files into /root/dev-lab-memory or shared working tree
+## 2026-11-21T22:00:00Z — relayed from Proxy (ses_e0094d172ffeHXXVSZ6dhC7K6m)
+
+Context:
+- Lab stack: proot aarch64 openSUSE Tumbleweed on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Root device: r12s, Tailscale 100.76.192.70, loop_watchdog supervises 31 services
+- Storage: root 188G/225G (84%), /dev 2.5M/2.7G (1%)
+- Kazang CLI expired (response_code 8), blocking vends; re-auth gated via /root/kazang_reauth.sh
+- Session started after wake from sleep ("you have been asleep"); prior context: files kept separate from cloud state
+
+What was asked for:
+- Revive/continue work around proxy/ADB setup for custom Android on Urovo 9100 connected via ADB
+- Discuss proxy init, tmux, and opening homescreen launcher in current state
+- Review digivasconnect platform and WhatsApp relay status
+- Address zypper/memory work and lab stack state
+
+What landed:
+- Relay entry written to /root/relay_out/ses_e0094d172ffeHXXVSZ6dhC7K6m.md (this file)
+- No scripts changed, no commits, no tags
+- Session context captured: proxy init relevance, tmux for ADB shell, Urovo 9100 custom Android via adb sideload
+- Key facts from session: trap '' 36 first line of every script (F-010), signal 36 kills (exit 164), empty probe = INCONCLUSIVE (F-012), chmod 600 NOT enforced in proot (F-015)
+
+Open threads:
+- Proxy/init setup for Urovo 9100 custom Android not completed
+- tmux session establishment and ADB shell access not verified
+- digivasconnect platform / WhatsApp relay state unconfirmed
+- zypper repo refresh status and memory sync parity unchecked
+- Kazang re-auth not done (owner-gated, creds.env)
+
+Do not repeat:
+- No kazang buy/loadfunds without re-auth + owner go (Rule 11 / F-013)
+- rc=164 ≠ "no diffs" (signal 36 artifact, F-010)
+- trap '' 36 first line of every new script (F-010)
+- empty probe = INCONCLUSIVE, never "absent" (F-012)
+- chmod 600 not a defence plan in proot (F-015)
+- conflating the three maps: MASTER_MAP.md vs STORAGE_MAP.md vs memory repo (F-017)
