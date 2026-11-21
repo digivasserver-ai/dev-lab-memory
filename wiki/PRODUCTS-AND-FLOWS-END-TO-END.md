@@ -10,7 +10,7 @@ customers; this page is internal.
 |---|---|
 | top-level categories | 19 (Airtime, Data, Electricity, DStv, Gaming, Global Airtime, 4Connect Airtime, 4ALL Voucher, Bus Travel Booking, Money Send, Load Funds, Pay Suppliers, Bill Payments, Lesaka Transfer, Lesaka Pay Advance, SuperWallet, QR Payment Links, Reports, Security) |
 | sub-categories | **107** |
-| products | **1 119** |
+| products | **1,119** |
 | vend methods in the API surface | **125** (each with a parameter schema) |
 
 ⚠️ The catalogue is a **2026-11-19 snapshot**. The MCP session is now `rc 8` (expired), so prices,

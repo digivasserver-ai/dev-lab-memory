@@ -188,6 +188,22 @@ Customers and the owner quote local numbers as `0xxxxxxxxx` (e.g. `0843142000`);
 - `0849196650` is a DIFFERENT number (local form) — do not substitute it for a `+27 69…` JID just because both are "SA numbers". Confirm before sending any payment link.
 - Kazang `loadfunds` accepts either form (step-1 dry-run verified for both), but always confirm the exact number with the owner/customer before step 2 (SMS link).
 
+## 4b. Full catalogue & end-to-end flow (added 2026-11-21)
+
+Before quoting any product, denomination or price, load `wiki/PRODUCTS-AND-FLOWS-END-TO-END.md`:
+
+- **What we hold:** 19 top-level categories, **107 sub-categories, 1,119 products, 125 vend methods**
+  (snapshot VERIFIED live 2026-11-19, `response_code 0`). Grouped into the 9 customer-facing families.
+- **What to collect per family** — from the API's own parameter schemas: pinless airtime = msisdn +
+  amount; data = msisdn; electricity = meter number + amount; DStv = account/smartcard; supplier =
+  customer account number (+ amount); money send = provider-specific reference; load funds =
+  **reference + amount**.
+- **The 13-step flow** (greeting → family → sub-department → provider → denomination → details →
+  cart → payment method → link/reference → balance rise → vend → confirm → receipt) with the exact
+  step where it currently stops.
+- **Blockers:** live catalog access (session `rc 8`), funds (wallet R0.01), and act-gated vend/confirm.
+  Steps 5 and 10-13 are blocked until re-auth; 1-4, 6-9, 13 work now.
+
 ## 5. Quick reference for the rep
 
 | Customer says | Rep does |
