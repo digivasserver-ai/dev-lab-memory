@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-22T09:23:28+00:00 | scan_id=2476
+Updated: 2026-11-22T09:36:11+00:00 | scan_id=2477
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-22T09:23:28+00:00 | scan_id=2476
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 188G | 37G | 84% | /sdcard |
 
-## /sdcard/Download (36 entries)
+## /sdcard/Download (39 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
@@ -44,6 +44,8 @@ Updated: 2026-11-22T09:23:28+00:00 | scan_id=2476
 - coders_crux (3452 bytes, 2026-11-18T11:41:46+00:00)
 - deepseek_text_20261119_cbd0b7.txt (8507 bytes, 2026-11-19T12:06:29+00:00)
 - gltch-font (3452 bytes, 2026-11-18T11:41:47+00:00)
+- macrodroid-6-2-5 (1).apk (22797686 bytes, 2026-11-22T09:26:32+00:00)
+- macrodroid-6-2-5.apk (74658322 bytes, 2026-11-22T09:29:19+00:00)
 - magisk-enable-blurs (3452 bytes, 2026-11-18T11:41:46+00:00)
 - platform-tools-latest-linux (3452 bytes, 2026-10-03T12:36:29+00:00)
 - sprite_coder (1) (3452 bytes, 2026-11-18T11:41:46+00:00)
@@ -54,6 +56,7 @@ Updated: 2026-11-22T09:23:28+00:00 | scan_id=2476
 - terminal-backup-20261119_133607.tar.gz (176685056 bytes, 2026-11-19T13:43:04+00:00)
 - terminal-backup-20261119_174307.tar.gz (241871974 bytes, 2026-11-19T17:51:40+00:00)
 - terminal-backup-20261120_170035.tar.gz (287300586 bytes, 2026-11-20T17:10:41+00:00)
+- uptodown-app-store-7-45.apk (15798356 bytes, 2026-11-22T09:26:24+00:00)
 
 ## .deb highlight
 
@@ -61,7 +64,7 @@ Updated: 2026-11-22T09:23:28+00:00 | scan_id=2476
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2476_20261122_092328.md
+- latest terminal_md: /root/sessions/terminal_2477_20261122_093611.md
 - subfolder: /root/sessions/
 
 ## Notes
