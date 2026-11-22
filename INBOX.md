@@ -15428,3 +15428,34 @@ Do not repeat:
 - Do not attribute salesbot wording leaks to the sales session without verifying bridge sender — retired sessions may still be processing
 - Do not pause/kill salesbot on basis of INCONCLUSIVE bridge-store attribution (already DRY-guarded by wasend_guard.py)
 - Do not hardcode Kazang endpoint URLs or reuse passwords in chat (/root/bin/kazang_creds_set.sh is the one-time human step)
+## 2026-11-22T12:06:16Z — relayed from OpenCode MCP server blocked by Cloudflare challenge (ses_dfcdeda19ffeNH7NgFj9AAz6LH)
+
+Context for a fresh context:
+- opencode session ses_dfcdeda19ffeNH7NgFj9AAz6LH was active, investigating why an OpenCode component failed in the current project
+- MCP server stack-mcp-server was configured and attempting to connect, but failed with "Connection closed: MCP server process exited with code 1"
+- The error included a Cloudflare challenge page (cf_chl_opt JavaScript challenge) indicating the MCP server process was being blocked at the network level
+- Lab was in normal operating state; no other active defects or signal-36 incidents at time of session
+
+What was asked for:
+- Investigate the OpenCode MCP server failure root cause
+- Examine project and global OpenCode configuration, startup/loading behavior, required environment variables or credentials, dependencies, and logs
+- Identify why the MCP server process exited with code 1, particularly any Cloudflare/network challenge interference
+- Recommend a fix without exposing credentials
+
+What landed:
+- Session messages retrieved from /root/.local/share/opencode/opencode.db (session_v2 table, user turns)
+- First user turn contained the full failure report including Cloudflare challenge script and MCP connection error
+- Second user turn was a brief "." acknowledgement
+- No files were written to the lab memory layer (relay output directory only)
+- No scripts were changed, no commits were made, no tags were created
+- The session was a pure investigation/relay with no actionable outputs beyond the handoff entry itself
+
+Open threads:
+- Cloudflare challenge blocking the MCP server process — root cause not determinable from this session data alone; may require network-level diagnostics (proxy, firewall, CDN routing) outside the proot environment
+- MCP server process exit code 1 could stem from multiple causes (config, credential, network, Cloudflare interposition); no single finding was isolated
+- The Cloudflare script content was visible in the error output but its trigger condition (origin IP, User-Agent, etc.) was not confirmed
+
+Do not repeat:
+- Do not infer or manufacture a specific Cloudflare challenge trigger (IP, UA, referrer) from the partial script dump
+- Do not expose or reuse any credential-shaped strings that appeared in the session (none were determinable anyway)
+- Do not attempt to re-run or reproduce this session's investigation from this handoff alone; the session-specific context (project config, env) is not captured here
