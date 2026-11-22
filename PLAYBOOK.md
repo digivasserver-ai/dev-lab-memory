@@ -1802,3 +1802,11 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 - Four `wiki/*.bak-202611200815-blueprint` files (field guide, first-contact, orientation plan, service flow) were committed by an auto-scan; check_evidence flagged 4 `temp-leftover` findings, blocking all push-only reconciles (mirrors 3 behind).
 - Fixed by moving the backups to `/root/backups/`, committing deletions, gate clean (2431 files), reconciled to `5ff5e77`.
 - This is the SECOND occurrence today (see prior 06:44 defect). The rule must be enforced: NEVER place `.bak-*` files inside `/root/dev-lab-memory` — use `/root/backups/`. Auto-scans commit everything, and the evidence gate hard-blocks pushes until removed.
+
+### Blocker sweep 2026-11-22: auto-reauth consolidation + image-gen credit (VERIFIED)
+| what | evidence | status |
+|---|---|---|
+| Build corrected the auto-reauth location: it is `/root/bin/kazang_autoauth.sh` wired into `/root/devlab_watch.sh` ("periodic init loop"), NOT admin_loop.sh — rate-limited 15 min, `response_code 41` lockout guard, escalates to Field Manager when no creds | `/root/devlab_watch.sh:155`, script header | VERIFIED 2026-11-22 |
+| My admin_loop.sh auto-reauth addition (5-min, no rate limit) could double-retry a wrong password and trip `41` — reverted from `.bak-20261122-autoreauth`; one supervised mechanism remains | `grep kazang_reauth.sh --auto` = 0; `bash -n` OK | VERIFIED 2026-11-22 |
+| Kazang still expired (rc8), creds still absent — one-time human step `/root/bin/kazang_creds_set.sh`; autoauth self-heals afterwards | `kazang menu`, both creds paths absent | VERIFIED 2026-11-22 |
+| Image generation: workspace model list has **no** image-capable model (query "image"=0, filter for image/h3/flux/dall/seedream=0); the image tool's model is credit-billed — earlier error: "Insufficient balance ... Top up at opencode.ai/console/wrk_01KSZWZEYA42FZTB56453ZXK1W/billing?credits=1". Blocked until credit top-up or the Dec 1 reset | `tools.opencode.models` queries + image tool error | VERIFIED 2026-11-22 |
