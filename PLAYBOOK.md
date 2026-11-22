@@ -1873,3 +1873,15 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Freeze is observable: `ps -A -o PID,STAT,NAME` works (header + rows returned), so a real freeze/unfreeze can be confirmed by a STAT change rather than assumed | `ps` output | VERIFIED 2026-11-22 |
 | **Nothing was actually frozen.** Blast-radius caveat recorded: `u0_a386` processes (bash/node/openclaw-gateway/adb) are **Termux, which holds the whole lab** (MEMORY-CORE F-055), and `za.co.wigroup.spot.prod` / `de.hohnepeople.keepadb` may be the owner's own apps — never freeze a target without the owner naming it | `ps -A -o USER,NAME` listing | RECORDED |
 | Separate lab meaning of "freeze": `/tmp/ai_memory_pause` pauses the AI memory layer v2 (its kill switch) — different mechanism, unrelated to apps | MEMORY-CORE F-037 | RECORDED |
+
+### Webhook runner start→die loop — port 8322 squatted, moved to 8323 (VERIFIED/DEFECT 2026-11-22)
+| what | evidence | status |
+|---|---|---|
+| Runner in `START FAILED` / 120 s backoff loop: `OSError [Errno 98] Address already in use` binding `0.0.0.0:8322` | `/tmp/loop_watchdog.out` webhook lines ≤ 21:04:34Z | DEFECT 2026-11-22 |
+| Squatter is a different Node-built service (GET `{"error":"Not found"}` cap-N, POST trigger `accepted`, no `/health`, HTTP/1.1 keep-alive) — not our lowercase-error runner | direct curl on 8322 vs 8323 | VERIFIED 2026-11-22 |
+| Cannot evict as uid 2000 (no root, Shizuku shares uid, `am force-stop` kills all lab services F-055) → relocated via built-in `WEBHOOK_PORT` default 8323; watchdog keys on cmdline not port | `server.py`/`loop_watchdog.sh` grep | VERIFIED 2026-11-22 |
+| Second defect: `stop.sh` used `curl /health` for \"port free\" — curl exits 0 on 404, so a squatter read as free; replaced with Python bind test | rewritten `stop.sh`; `bash -n` OK | VERIFIED 2026-11-22 |
+| Functional callers moved to 8323: `playbook_engine.py`, `session_registry.py`, `demo.sh`, `test_endpoint.sh`, `webhook-runner/README.md` | all syntax checks OK; backup `playbook_engine.py.bak-20261122-port8323` | VERIFIED 2026-11-22 |
+| `start.sh` healthy: `/health` 200 with token, 401 without; trigger bogus code returns our `not_found` shape (≠ squatter); stop→start clean; watchdog `webhook runner up (pid 17587)`; no new failures after 21:04:34Z | start/stop/health/status probes | VERIFIED 2026-11-22 |
+| Rule: prove a port free by binding it, never by an HTTP code; relocate a collision you cannot safely evict; check failure timestamps before blaming a live service | — | RECORDED |
+| Full detail: `wiki/WEBHOOK-RUNNER-PORT-MOVE.md` | — | RECORDED |
