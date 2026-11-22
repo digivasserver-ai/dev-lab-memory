@@ -15299,3 +15299,14 @@ Do not repeat:
 - Do not treat exit status 164 (signal 36) as a clean exit; retry in the parent shell.
 - Do not ignore the `trap '' 36` requirement on every new script.
 - Do not read an empty or killed probe result as "absent" — it is INCONCLUSIVE.
+## 2026-11-22T00:09:51Z — relayed from Admin (ses_e0c74053affembtDhw1z6P3Ty8)
+
+- **Context for fresh context**: Lab in admin mode; devlab supervision stack fluctuating (multiple DOWN/UP alerts from stale heartbeats); 30+ supervised services monitored by loop_watchdog.sh; Kazang session expired (response_code 8); memory repo at 6996 commits, 2 unpushed vs gitlab/master; signal-36 exposure active across processes.
+
+- **What was asked for**: Admin session intended to develop brand/brand awareness concepts for South African market; create advert videos/posters; discuss concepts like "madam and eve" comic sketch, superspar/spaza shop scenarios; work on WhatsApp portal/adverts; refine brand identity for Kazang/Lesaka VAS context.
+
+- **What landed**: Signal-36 probe closed and recorded (live sender capture, idle-vs-window risk model); mirrors synced; WABA public ingress gate exercised; admin relay messages with ops channel recorded; social-listening scrapers picked up (facebook/twitter/tiktok); WhatsApp portal progress noted (cursor init at rowid 1339, no sends yet); brand concept drafting occurred (madam rushing to superspar, R20 electricity theme); South African cultural references documented (madam and eve, nando's peri-peri lane); USB mention at session close (not further investigated).
+
+- **Open threads**: WhatsApp portal advert creation not completed; brand finalization pending owner review; signal-36 exposure mitigation not fully resolved (retry logic in parent); USB device status unverified; Kazang re-auth still required (response_code 8) before catalog pricing can resume; mirror parity: GitHub 1 commit behind gitlab/master (verified via rev-list).
+
+- **Do not repeat**: Do not re-run signal-36 probe without parent retry; do not interpret empty probe results as conclusive; do not commit without secret_scan and check_evidence.sh passing; do not bypass signal-36 trap '' 36; do not assume mirror parity without rev-list check; do not proceed with Kazang operations until re-auth completed (owner-gated via /root/kazang_reauth.sh).
