@@ -182,6 +182,13 @@ Applies as a text-guided flow (companion link cannot render native buttons/Flows
 ## 6. Wiring / where this is encoded
 - This doc: `wiki/SALES-REP-BLUEPRINT-AND-FLOW.md` (registered reference `sales-rep-blueprint-and-flow`).
 - Detailed RE mapping: `/root/artifacts/flash/BLUEPRINT-MAPPING.md` and `flash blueprint`.
+- **⚠️ Wrong-company warning (VERIFIED 2026-11-22):** `github.com/flash-oss/flash-developer-doc`
+  is **Flash Payments of Sydney, Australia** (`developer.flash-payments.com`, "international
+  payments platform") — **not** our Flash. Ours is the South African one: `flash.co.za`
+  ("Flash | Payments, Airtime, Data & Vouchers in South Africa") with endpoints
+  `rb-api-gateway.flash.co.za` / `api.flash-internal.flash-group.com`. Do not clone or mine that
+  repo — wrong host, wrong auth model, wrong wallets. Operation-level paths for our Flash come
+  from the smali pass or the in-app flow; there is no public SA Flash developer-docs repo.
 - Rep prompt injection: `whatsapp_feed.py` `GROUNDING` + `REP_TAIL` (blueprint-aware, requires feed restart to take effect in running process).
 - First contact: `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md`. Service flow: `wiki/SALES-REP-SERVICE-FLOW.md`. Field guide/orientation updated to reference this.
 - Tooling: `flash` CLI/MCP (observe-only), `kazang` CLI/MCP (**11 tools**, NEEDS_AUTH — `rc 8`), `device-control` MCP.
