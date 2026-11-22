@@ -1819,3 +1819,12 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Creds stored `/root/.secrets/kazang_creds.env` mode 600 via the secure setter; supervised `/root/bin/kazang_autoauth.sh` keeps the session alive (no more recurring rc8 stall) | file + devlab_watch wiring | VERIFIED 2026-11-22 |
 | Registry `_flow.kazang_status` + SESSION-REGISTRY.md + MEMORY-CORE F-064 updated | files | VERIFIED 2026-11-22 |
 | Security: creds were pasted in chat (now in opencode.db/log) — disposable by policy, should be rotated later via the swap runbook; never repeat | note | VERIFIED 2026-11-22 |
+
+### ADB link restore 2026-11-22: TLS `CERTIFICATE_UNKNOWN` from a stale known_hosts (VERIFIED)
+| what | evidence | status |
+|---|---|---|
+| Symptom: phone posted a fresh endpoint but `adb connect` failed with `tls_connection.cpp:291 Post-handshake SSL_peek failed [SSLV3_ALERT_CERTIFICATE_UNKNOWN]` and autoconnect logged "no adb device - enable Wireless debugging" while mDNS `_adb-tls-connect` was healthy — i.e. **TLS, not discovery** | `/tmp/adb.0.log`, `/root/autoconnect.log` 09:02–09:05 | VERIFIED 2026-11-22 |
+| Fix: back up + remove the stale cached peer cert `/root/.android/adb_known_hosts.pb` (52 B, last written 2026-11-17), `adb kill-server`, reconnect | `adb_known_hosts.pb.bak-20261122-cert` kept; device then came up as `emulator-5554 device product:r12sxxx device:r12s` | VERIFIED 2026-11-22 |
+| `wiki/ADB-LINK-VIA-SHELL.md` diagnosis table did NOT list this case (it says empty devices + mDNS present = revoked auth, needing a 6-digit re-pair). Re-pairing would NOT have fixed it — the failure was before auth | runbook lines 22–29 vs observed log | DEFECT-REPORTED (runbook gap, now documented here) |
+| Shizuku start command from owner works **executed directly**, NOT under `sh` (the .so is an ELF executable; `sh <so>` produces binary-as-shell-script syntax errors) | `adb shell <path>` -> `shizuku_server pid is 9423 ... exit with 0`; `sh <path>` -> `syntax error: unexpected ')'` | VERIFIED 2026-11-22 |
+| Shizuku confirmed alive: two `shizuku_plus_server` (9423, 9450) as `shell` uid + app proc 19394; `android_ctl.sh info` returns display/battery/mem | adb `ps -A`, `android_ctl.sh info` | VERIFIED 2026-11-22 |
