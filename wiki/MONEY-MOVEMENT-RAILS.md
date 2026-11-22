@@ -57,8 +57,13 @@ to 1Voucher and from there into Flash and Solflare and spot bank app into cash."
   `wiki/MINIPAY-ONRAMP.md`. The exact on-ramp fee is still **UNKNOWN**.
 - "spot bank app" was not expanded — it may be a named banking app or a description of a bank app.
   **UNVERIFIED; ask the owner** before documenting a specific bank.
-- Cash-send / Instant Money **redeem functions also add to balance**, so they are a **source of
-  payment**, not only a payout (RECORDED; previously flagged as balance-direction UNVERIFIED).
+- Cash-send / Instant Money redeem direction is **UNVERIFIED and conflicting** — the owner says
+  redemption **ADDS** to the wallet (a source of payment), while the earlier RE
+  (`VAS-APP-PRODUCT-MAP.md`:234, from `SALES-SYSTEM-UNIFICATION.md`) recorded the same functions as
+  wallet-**debiting** payouts. **Do not assert either direction** until measured: snapshot
+  `kazang session` before and after the first real redemption (baseline captured 2026-11-22:
+  `session_uuid 52c00a29-1884-4512-9aff-bdfaf02ff103`, balance R0.00,
+  `/root/artifacts/kazang/redeem-direction/`; helper `/root/bin/kazang_balance_snapshot.sh`).
 - Kazang remains the **main** account; **Flash is used when needed**; **EFT into Kazang is
   preferred** (owner preference, RECORDED).
 
