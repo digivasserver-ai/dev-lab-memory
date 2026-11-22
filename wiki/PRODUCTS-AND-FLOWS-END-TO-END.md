@@ -60,15 +60,15 @@ so the deeper tree will differ too).
 1  greeting (Sawubona once)                WORKS — plain-text canonical welcome
 2  family pick (numbered menu)             WORKS — 9 families incl. Travel & Digital Goods
 3  sub-department (Airtime/Data/Vouchers/…) WORKS — drill-down scripted
-4  provider/network                        WORKS — lists from the 2026-11-19 snapshot
-5  denomination / bundle                   ⚠ BLOCKED — needs live catalog (session rc 8)
+4  provider/network                        WORKS — 14 airtime providers / 9 data providers / global
+5  denomination / bundle                   WORKS — LIVE catalog (251 products / 19 categories, rc 0)
 6  collect recipient/account details       WORKS — schema table above
 7  cart summary + explicit confirm         WORKS — repeat item, details, amount, total
 8  payment method                          WORKS — Ozow / EFT-eWallet / bank deposit / 1Voucher / crypto
 9  link + reference                        ⚠ PARTIAL — Ozow step 1 works; step 2 (SMS) owner-gated
-10 balance actually rises                  ⚠ BLOCKED — wallet R0.01, no live funds
-11 vend (POST /{method})                   ⚠ BLOCKED — act gate + session rc 8
-12 confirm (POST /{method}Confirm)         ⚠ BLOCKED — same
+10 balance actually rises                  ⚠ NEEDS FUNDS — wallet R0.00; act gate ON, session live
+11 vend (POST /{method})                   READY — act flag set; needs balance + explicit owner go
+12 confirm (POST /{method}Confirm)         READY — act flag set; same
 13 receipt / delivery to customer           WORKS once 11-12 clear
 ```
 
