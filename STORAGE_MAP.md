@@ -1,13 +1,13 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-22T16:04:09+00:00 | scan_id=2527
+Updated: 2026-11-22T16:20:12+00:00 | scan_id=2529
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
 | /dev/block/dm-72 | 225G | 189G | 37G | 84% | / |
-| /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
+| /dev | 2.7G | 14M | 2.6G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
@@ -16,7 +16,7 @@ Updated: 2026-11-22T16:04:09+00:00 | scan_id=2527
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 189G | 37G | 84% | /sdcard |
 
-## /sdcard/Download (41 entries)
+## /sdcard/Download (42 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
@@ -57,6 +57,7 @@ Updated: 2026-11-22T16:04:09+00:00 | scan_id=2527
 - terminal-backup-20261119_133607.tar.gz (176685056 bytes, 2026-11-19T13:43:04+00:00)
 - terminal-backup-20261119_174307.tar.gz (241871974 bytes, 2026-11-19T17:51:40+00:00)
 - terminal-backup-20261120_170035.tar.gz (287300586 bytes, 2026-11-20T17:10:41+00:00)
+- terminal-output.txt (594 bytes, 2026-11-22T16:15:02+00:00)
 - termux-float-app_v0.17.0_github.debug.apk (6331174 bytes, 2026-11-22T12:22:12+00:00)
 - uptodown-app-store-7-45.apk (15798356 bytes, 2026-11-22T09:26:24+00:00)
 
@@ -66,7 +67,7 @@ Updated: 2026-11-22T16:04:09+00:00 | scan_id=2527
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2527_20261122_160409.md
+- latest terminal_md: /root/sessions/terminal_2529_20261122_162012.md
 - subfolder: /root/sessions/
 
 ## Notes
