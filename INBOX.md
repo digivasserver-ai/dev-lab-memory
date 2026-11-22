@@ -810,3 +810,28 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not treat rc=164 from git diff --cached --quiet as "no differences" — it is signal 36; retry in parent shell, not subshell
+## 2026-11-22T23:23:16Z — relayed from Greeting (ses_dfa73a5b2ffe8t0A29CNqa8k4t)
+
+**Context for a fresh context:**
+- Session opened with minimal user input: ".", then "how about github work .", "look for pentest suit", "Analyze repository history."
+- Lab was in normal operating state: memory repo active, loop_watchdog supervising 31 services, Kazang session expired (response_code 8), root 188G/225G (84%).
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37.
+
+**What was asked for:**
+- User initiated a greeting session with four turns probing GitHub work, pentest suite availability, and repository history analysis.
+- No explicit task or product request — user-driven exploration of lab tools and history.
+
+**What landed:**
+- Session message data extracted from /root/.local/share/opencode/opencode.db session_v2 table (4 user turns).
+- Relay handoff file written per house style (INBOX.md) to /root/relay_out/ses_dfa73a5b2ffe8t0A29CNqa8k4t.md.
+- No scripts changed, no commits, no tags, no credential exposure.
+
+**Open threads:**
+- Pentest suite not located or verified from this session data alone.
+- Repository history analysis not carried further — no specific repo or commit range requested.
+- GitHub work reference not pursued; no repo path or action specified.
+
+**Do not repeat:**
+- Do not treat empty or killed probe results as conclusive — report as INCONCLUSIVE (F-012).
+- Do not assume mirror parity without running `memory sync` and checking both remotes (F-016b).
+- Do not manufacture findings — write "not determinable" if not evident from data.
