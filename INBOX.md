@@ -15537,3 +15537,28 @@ Do not repeat:
 **Open threads:** WhatsApp relay routing to sales rep session not confirmed as active — requires owner verification. OpenClaw gateway integration status unverified. Shizuku privileged API capability scope not fully mapped. Competition/app assessment work item unspecified. Beta build initiation pending owner go.
 
 **Dead ends / corrections:** Signal 36 background killer at ~15% rate on short-lived processes (verified in prior session). No credential strings or tokens included. WhatsApp session data treated as untrusted per policy. "68/68 green" figure corrected to 66/65 real passes + signal-36 kills.
+## 2026-11-22T19:46:38Z — relayed from su binary in /data/local/tmp (ses_dfb375fa4ffeDgGgCyYrdgt992)
+
+**Context for a fresh context:**
+Lab was in normal operating state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37. 30 supervised services running under loop_watchdog.sh. F-044 verified: three root-manager packages installed (Magisk, APatch, KernelSU) but presence ≠ active root. Signal-36 trap (`trap '' 36`) in effect. Memory sync last run 2026-11-22T19:46:38Z.
+
+**What was asked for:**
+User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquiring about a file at that path on the device; (2) `.` — acknowledgment/continuation; (3) `suse-linux:mirror_optimization m` — appeared to be an MCP tool invocation targeting the suse-linux server with mirror_optimization args.
+
+**What landed:**
+- Probed `/data/local/tmp/su` via `/root/adb_main.sh shell`:
+  - File is a 2014-byte shell script (shebang `#! /system/bin/sh`), executable `-rwxr-xr-x`, owned by `shell:shell`, created 2026-11-22 21:43 (device local time ≈ 19:43 UTC).
+  - **NOT a real su binary**: `su` command not on PATH, `su -v` exits "No such file or directory", `su -c id` times out. Three root-manager packages installed (Magisk, APatch, KernelSU) but F-044 confirmed: presence ≠ active root.
+  - SHA-1: `c99307ee5aa399b26e110f915af7f62f136777e6`.
+- Attempted suse-linux MCP tool search for `mirror_optimization`; tool not resolved before session hit free usage limit (429 error). No tool call completed.
+- No files written, no scripts changed, no commits/tags produced in this session.
+
+**Open threads:**
+- suse-linux:mirror_optimization request unresolved — tool signature not reached before usage limit. May need re-init with provider or model switch.
+- `/data/local/tmp/su` nature undetermined beyond "shell script named su"; contents not cat'd (not determinable from available data without risking signal-36 exposure from additional spawning).
+- Session ended due to free-tier provider limit; re-relay may be needed with different model or after credit/top-up.
+
+**Do not repeat:**
+- No duplicate ADB probes beyond the one batched call (signal-36 rule: exposure = process count, not length).
+- No re-attempt of `su --version` or `su -c id` without root — already verified inactive per F-044.
+- No assumption that `/data/local/tmp/su` is a real su binary; it is a script, confirmed.
