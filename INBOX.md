@@ -15459,3 +15459,14 @@ Do not repeat:
 - Do not infer or manufacture a specific Cloudflare challenge trigger (IP, UA, referrer) from the partial script dump
 - Do not expose or reuse any credential-shaped strings that appeared in the session (none were determinable anyway)
 - Do not attempt to re-run or reproduce this session's investigation from this handoff alone; the session-specific context (project config, env) is not captured here
+## 2026-11-22T14:30:37Z — relayed from (untitled) (ses_dfcb105c5ffeGLX0nt8ks9ecbC)
+
+- **Context for a fresh context**: Lab was at steady state — 2026-11-22 snapshot, memory repo active, loop_watchdog supervising 31 services, Kazang re-auth completed 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…). Phone: SM-S721B, aarch64 openSUSE Tumbleweed proot, ADB via `/root/adb_main.sh`.
+
+- **What was asked for**: Relay one opencode session into the dev lab memory layer. Session contained a single user message "hi" with timestamp 1795351837894.
+
+- **What landed**: Markdown handoff file written to `/root/relay_out/ses_dfcb105c5ffeGLX0nt8ks9ecbC.md` per house style of INBOX.md. No scripts changed, no commits, no tags. Session data logged as RECORDED.
+
+- **Open threads**: None — session had only one user turn ("hi"), no follow-up actions, no scripts to run, no facts to verify beyond the relay write itself.
+
+- **Do not repeat**: This was a minimal relay with no determinable outcomes beyond the handoff write; next relay of this session will produce identical entry.
