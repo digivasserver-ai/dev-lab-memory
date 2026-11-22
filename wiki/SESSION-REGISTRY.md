@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-22T20:37:43Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-22T21:07:44Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -15,7 +15,7 @@
 | `inhouse_producer` | `/root/inhouse-send <text> [source] [channel] [target-session]` | how to post into the relay |
 | `opencode_main` | `http://127.0.0.1:49374` | main OpenCode server (holds the sales-rep agent) |
 | `opencode_nested_sales_desk` | `http://127.0.0.1:49375` | isolated desk (defines sales-desk only, no sales-rep) |
-| `webhook_runner` | `http://127.0.0.1:8322` | script runner :8322 |
+| `webhook_runner` | `http://127.0.0.1:8322` | script runner :8323 |
 | `build_mode_session` | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build tab - product mapping, catalog, patches |
 | `plan_mode_session` | `ses_e11dd62a2ffe9Bsag46RBPQc2g` | plan tab - designs, research, doc generation |
 | `field_manager_session` | `ses_e11e0f579ffeKjJlX7xuydJyEY` | field manager - relay/flow supervision, ops answers |
