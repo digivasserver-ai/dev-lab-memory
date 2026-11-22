@@ -182,13 +182,19 @@ Applies as a text-guided flow (companion link cannot render native buttons/Flows
 ## 6. Wiring / where this is encoded
 - This doc: `wiki/SALES-REP-BLUEPRINT-AND-FLOW.md` (registered reference `sales-rep-blueprint-and-flow`).
 - Detailed RE mapping: `/root/artifacts/flash/BLUEPRINT-MAPPING.md` and `flash blueprint`.
-- **⚠️ Wrong-company warning (VERIFIED 2026-11-22):** `github.com/flash-oss/flash-developer-doc`
-  is **Flash Payments of Sydney, Australia** (`developer.flash-payments.com`, "international
-  payments platform") — **not** our Flash. Ours is the South African one: `flash.co.za`
-  ("Flash | Payments, Airtime, Data & Vouchers in South Africa") with endpoints
-  `rb-api-gateway.flash.co.za` / `api.flash-internal.flash-group.com`. Do not clone or mine that
-  repo — wrong host, wrong auth model, wrong wallets. Operation-level paths for our Flash come
-  from the smali pass or the in-app flow; there is no public SA Flash developer-docs repo.
+- **⚠️ WRONG COMPANY — CONFIRMED 2026-11-22 (do not clone or mine this):**
+  `github.com/flash-oss/flash-developer-doc` is **Flash Payments, Sydney, Australia**. Verified by
+  cloning it and checking content, not metadata alone:
+  | signal | that repo | our Flash |
+  |---|---|---|
+  | our domains / packages / endpoints | **zero** mentions of `flash.co.za`, `flash-group.com`, `rb-api-gateway`, `onegateway-nfa`, `com.flash.flashtrader`, `onevoucher` | all of them |
+  | API style | **GraphQL** | **REST** (`cms/1.0/api`, `trader/onegateway-nfa/1.0/api`) |
+  | currency | **AUD ×250, NZD ×2, ZAR ×0** | ZAR |
+  | rails | BSB, Virtual Account Number, local AU transfers, FX senders/recipients | airtime/data/DStv/electricity/vouchers trader app |
+  | host | `*.flash-payments.com.au` (UAT + prod) | `*.flash.co.za`, `*.flash-group.com` |
+  Consequence: operation-level paths for **our** Flash must come from the smali pass or the in-app
+  flow — there is no public SA Flash developer-docs repo (`developer.flash.co.za` does not resolve,
+  no ZA Flash GitHub org). The clone was deleted; nothing from it is used.
 - Rep prompt injection: `whatsapp_feed.py` `GROUNDING` + `REP_TAIL` (blueprint-aware, requires feed restart to take effect in running process).
 - First contact: `wiki/SALES-REP-FIRST-CONTACT-DIALOG.md`. Service flow: `wiki/SALES-REP-SERVICE-FLOW.md`. Field guide/orientation updated to reference this.
 - Tooling: `flash` CLI/MCP (observe-only), `kazang` CLI/MCP (**11 tools**, NEEDS_AUTH — `rc 8`), `device-control` MCP.
