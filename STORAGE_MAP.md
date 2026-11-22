@@ -1,34 +1,34 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-22T22:36:06+00:00 | scan_id=2573
+Updated: 2026-11-22T22:42:41+00:00 | scan_id=2574
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 191G | 34G | 85% | / |
-| /dev | 2.7G | 6.3M | 2.7G | 1% | /dev |
+| /dev/block/dm-72 | 225G | 191G | 34G | 86% | / |
+| /dev | 2.7G | 3.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 191G | 34G | 85% | /sdcard |
+| /storage/emulated/0 | 225G | 191G | 34G | 86% | /sdcard |
 
-## /sdcard/Download (36 entries)
+## /sdcard/Download (38 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 36 files, 1623661513 bytes
+- total: 38 files, 1624013257 bytes
 - `.gz`: 6 file(s), 1621302009 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
+- `.ko`: 2 file(s), 351744 bytes
 - `.log`: 1 file(s), 133824 bytes
-- `.(no ext)`: 16 file(s), 55232 bytes
+- `(no extension)`: 16 file(s), 55232 bytes
 - `.txt`: 5 file(s), 50303 bytes
+- `.other`: 3 file(s), 10356 bytes
 - `.zip`: 1 file(s), 6957 bytes
-- `.1-release`: 2 file(s), 6904 bytes
-- `.td8da33_047388fa853ab29964ac50507f22756906dbcfeec23e60ba66366e6c3a8890e803cbd15aa278be6851aed94770493675`: 1 file(s), 3452 bytes
 - `.jsonl`: 1 file(s), 906 bytes
 - size rank 1: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
 - size rank 2: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
@@ -42,7 +42,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2573_20261122_223606.md
+- latest terminal_md: /root/sessions/terminal_2574_20261122_224241.md
 - subfolder: /root/sessions/
 
 ## Notes
