@@ -1861,3 +1861,14 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Related state in the same pass: call blocking OFF (`block_unwanted_call=0`, `block_unwanted_call_type=1`), `block_usb_lock=0`; app-protection install scan agreed (`appprotection_permission_function_install_auto_scan_agreed=true`) | `settings list system/secure` | VERIFIED 2026-11-22 |
 | **Caveat on interpretation:** the `rampart_*` keys are Samsung-internal and undocumented. "OFF" is inferred from the whole set agreeing on `0`, **NOT** cross-checked against the Settings UI (Settings → Security and privacy → Auto Blocker). If the UI shows ON, the key reading is wrong and this row must be corrected | note | RECORDED (interpretation UNVERIFIED) |
 | Not toggled: enabling `rampart_main_switch_enabled=1` would start blocking unknown-source installs + ADB command injection — the exact workflow in use — so the toggle was deliberately left to the owner | note | RECORDED |
+
+### App/process FREEZE capability on this phone (VERIFIED 2026-11-22)
+| what | evidence | status |
+|---|---|---|
+| **Process freeze** exists natively for shell uid, no Shizuku/Shizuku+ needed: `am freeze [--sticky] <PROCESS>` and `am unfreeze [--sticky] <PROCESS>` — help text: "Freeze a process ... until an unfreeze is triggered via shell" | `am help` / `cmd activity help` output | VERIFIED 2026-11-22 |
+| Command really reaches ActivityManager: `am freeze com.lab.does.not.exist` -> `Error: could not find process`, **rc=255** (nonexistent target = zero-risk reachability test) | command output | VERIFIED 2026-11-22 |
+| **Package suspend** also available and reversible: `cmd package suspend PACKAGE` / `cmd package unsuspend PACKAGE`; nonexistent target -> `IllegalArgumentException: Unknown target package`, **rc=1** | `cmd package help` + invocation | VERIFIED 2026-11-22 |
+| **Force-stop** available: `am force-stop [--user ...] <PACKAGE>` | `cmd activity help` | VERIFIED 2026-11-22 |
+| Freeze is observable: `ps -A -o PID,STAT,NAME` works (header + rows returned), so a real freeze/unfreeze can be confirmed by a STAT change rather than assumed | `ps` output | VERIFIED 2026-11-22 |
+| **Nothing was actually frozen.** Blast-radius caveat recorded: `u0_a386` processes (bash/node/openclaw-gateway/adb) are **Termux, which holds the whole lab** (MEMORY-CORE F-055), and `za.co.wigroup.spot.prod` / `de.hohnepeople.keepadb` may be the owner's own apps — never freeze a target without the owner naming it | `ps -A -o USER,NAME` listing | RECORDED |
+| Separate lab meaning of "freeze": `/tmp/ai_memory_pause` pauses the AI memory layer v2 (its kill switch) — different mechanism, unrelated to apps | MEMORY-CORE F-037 | RECORDED |
