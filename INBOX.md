@@ -15397,3 +15397,34 @@ Do not repeat:
 - Google Workspace MCP: digivas.server@gmail.com org_internal 403, jp.vds321@gmail.com creds but Docs API disabled
 
 **Do not repeat**: Do not re-attribute the internal-wording leak to the salesbot — source was retired session ses_e11e06607ffeUkwIvLAobawTSZ. Do not trust an empty/killed probe as "absent" (signal 36 exposure = process count, not length). Do not skip wasend_guard.py guard (blocks internal wording, rc 7). Do not vend on balance R0.00.
+## 2026-11-22T11:48:36Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Session ses_e11e0f579ffeKjJlX7xuydJyEY is the "Dev-Ultimate" sales-rep role tab (908 user turns)
+- Lab Kazang session was expired (rc=8, no creds); auto-reauth wired via /root/devlab_watch.sh + /root/bin/kazang_autoauth.sh
+- Salesbot internal-wording leak incident (rows 3172/3173) incorrectly attributed to sales session; root cause: retired session ses_e11e06607ffeUkwIvLAobawTSZ still had active bridge connection
+- Channel: in-house relay ops, with messages flowing between build, sales-rep, and admin sessions
+- watchdog supervision: 31 long-lived services; health checks via loop_watchdog.sh --status
+
+**What was asked for:**
+- Relay inbound in-house data into the dev lab memory layer for the sales-rep session
+- Document session state, Kazang re-auth status, leak attribution correction, and system health
+- No customer-facing actions required; observational handoff only
+
+**What landed:**
+- Kirhandff written to /root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md (this file)
+- No scripts changed, no commits, no tags
+- Verified facts: Kazang session self-healed end-to-end (durable creds at /root/.secrets/kazang_creds.env, autoauth rc=0, 251 products/19 categories, balance R0.00) — confirmed 2026-11-22T01:14:13Z
+- Leak source corrected: rows 3172/3173 sent by retired session ses_e11e06607ffeUkwIvLAobawTSZ, not salesbot; wasend_guard.py now blocks internal wording (rc 7)
+- Salesbot send path hardened: only registered sales session ses_e05a4e30affe5izYMQVi1CgY1G may send; all other sessions get rc 7 + BLOCKED-SESSION log entry
+
+**Open threads:**
+- X/FB app collectors in social listening still parser-verified offline only; first live run pending
+- Google Workspace MCP RF-001 still blocked (org_internal 403, Docs API disabled) — owner action required
+- Image generation blocked until Dec 1 per user directive
+- Signal-36 exposure still plateaus at ~99.97% kill chance per 60-spawn run; retry-in-parent pattern remains
+
+**Do not repeat:**
+- Do not attribute salesbot wording leaks to the sales session without verifying bridge sender — retired sessions may still be processing
+- Do not pause/kill salesbot on basis of INCONCLUSIVE bridge-store attribution (already DRY-guarded by wasend_guard.py)
+- Do not hardcode Kazang endpoint URLs or reuse passwords in chat (/root/bin/kazang_creds_set.sh is the one-time human step)
