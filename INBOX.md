@@ -15470,3 +15470,24 @@ Do not repeat:
 - **Open threads**: None — session had only one user turn ("hi"), no follow-up actions, no scripts to run, no facts to verify beyond the relay write itself.
 
 - **Do not repeat**: This was a minimal relay with no determinable outcomes beyond the handoff write; next relay of this session will produce identical entry.
+## 2026-11-22T14:00:00Z — relayed from Greeting (ses_dfcb105c5ffeGLX0nt8ks9ecbC)
+
+Context:
+- Lab stack: 30 supervised services live (loop_watchdog.sh --status), root 188G/225G (84%), /dev 2.5M/2.7G (1%)
+- Kazang CLI expired (response_code 8), blocking vends; re-auth requires /root/kazang_reauth.sh
+- Session started with "hi" then dots, shifted to authentication design intent
+- User wanted AI to act as "me in authentication": secure, key-holder role with off-book communication
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+
+What landed:
+- Relay entry written to /root/relay_out/ses_dfcb105c5ffeGLX0nt8ks9ecbC.md
+- No scripts changed, no commits, no tool outputs produced
+- Session intent documented: authentication mode design, off-book comms, sandbox lab simulation wish
+
+Open threads:
+- Authentication mode not implemented; scope (passwords/keys storage, matrix/comm method) unspecified
+- Kazang re-auth not done (owner-gated, creds.env)
+- Signal 36 root cause UNVERIFIED (exposure = spawn count, not process length)
+- Mirror parity between GitHub/GitLab unchecked
+- Sandbox lab simulation setup not initiated
+- Offline lab mode not configured
