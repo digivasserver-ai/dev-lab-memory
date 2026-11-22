@@ -16,6 +16,7 @@ Every row is a real call through the MCP surface, not a config read.
 | `device-control` | `accessibility_status()` | `enabled: true` |
 | `kazang` | `kazang_session_status()` | **`ok:false` — `SESSION_EXPIRED`, response_code 8** |
 | `google-workspace` | `search_drive_files(user_google_email=…)` | 43 tools registered; call answered `ACTION REQUIRED: Google Authentication Needed` (expected — no token yet) |
+| `stack-mcp-server` | `mcp-remote` → `initialize` over stdio | **BLOCKED — Cloudflare challenge.** Config entry is valid and `mcp-remote` runs (Node v24.22.3, npm reachable), but both a raw MCP handshake (HTTP 403, `text/html`) and `mcp-remote` itself (`SdkHttpError … Just a moment…`) get Stack Overflow's Cloudflare JS challenge. Registered in `opencode.jsonc` with `enabled: false` on purpose — do not enable until the endpoint is reachable from a different egress. Verified 2026-11-21. |
 
 ### Kazang finding (DEFECT)
 The Kazang session expired again (it was valid at 12:58 with balance R0.01). Re-auth cannot run
