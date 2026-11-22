@@ -1851,3 +1851,13 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | Baseline for comparison: plain shell uid **cannot** read Termux private storage | `adb shell ls /data/data/com.termux/files` -> `Permission denied` | VERIFIED 2026-11-22 |
 | A one-shot `adb shell <libshizuku.so>` server dies when the session ends (adbd reaps the pgroup) — `shizuku_up.sh` exists to hold the connection for 86400s; `autoconnect.sh` re-runs it every 60s, which is also why **STOP self-reverses** | `shizuku_up.sh` header + `shizuku_up.log` showing `killed 15699/15702` right after our STOP | VERIFIED 2026-11-22 |
 | Deliberately NOT executed (destructive/unneeded): `plus reboot`, `spoof`, `appops`, `am freeze/stop/clear` | note | RECORDED |
+
+### Samsung Auto Blocker (RAMPART) state read 2026-11-22
+| what | evidence | status |
+|---|---|---|
+| Samsung's "Auto Blocker" is a **built-in One UI security feature** (internally the `rampart_*` Secure settings keys), NOT a separate installed app — no third-party blocker/spam app exists on the phone | `pm list packages -3 | grep -iE 'block|spam|truecaller|callfilter'` empty; local `INSTALLED-APPS-20261009` snapshot has no match | VERIFIED 2026-11-22 |
+| **Auto Blocker reads as OFF**: `rampart_main_switch_enabled=0`, `rampart_auto_enabled_switch_enabled=0`, `rampart_strict_protection_switch_enabled=0`, `rampart_snapshot_adb_enabled=0`, `rampart_snapshot_adb_wifi_enabled=0`, `rampart_enabled_message_guard=0` | `settings list secure \| grep rampart` | VERIFIED 2026-11-22 (value read) |
+| It has **never blocked anything**: `rampart_blocked_adb_cmd/at_cmd/commands/keystring/unknown_apps` all `=0` and `rampart_is_reset_by_at_command=0` — so today's sideloaded APKs (Shizuku+, CleanBar, alogcat, ManifestViewer) were not intercepted | same command | VERIFIED 2026-11-22 |
+| Related state in the same pass: call blocking OFF (`block_unwanted_call=0`, `block_unwanted_call_type=1`), `block_usb_lock=0`; app-protection install scan agreed (`appprotection_permission_function_install_auto_scan_agreed=true`) | `settings list system/secure` | VERIFIED 2026-11-22 |
+| **Caveat on interpretation:** the `rampart_*` keys are Samsung-internal and undocumented. "OFF" is inferred from the whole set agreeing on `0`, **NOT** cross-checked against the Settings UI (Settings → Security and privacy → Auto Blocker). If the UI shows ON, the key reading is wrong and this row must be corrected | note | RECORDED (interpretation UNVERIFIED) |
+| Not toggled: enabling `rampart_main_switch_enabled=1` would start blocking unknown-source installs + ADB command injection — the exact workflow in use — so the toggle was deliberately left to the owner | note | RECORDED |
