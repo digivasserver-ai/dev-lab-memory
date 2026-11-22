@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-22T01:03:24Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-22T01:10:01Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -20,7 +20,7 @@
 | `plan_mode_session` | `ses_e11dd62a2ffe9Bsag46RBPQc2g` | plan tab - designs, research, doc generation |
 | `field_manager_session` | `ses_e11e0f579ffeKjJlX7xuydJyEY` | field manager - relay/flow supervision, ops answers |
 | `owner_tui_session` | `ses_e157920e5ffez18XptiQmXZE6Q` | owner's TUI - final authority, spend approval |
-| `kazang_status` | `EXPIRED again (response_code 8) - VERIFIED 2026-11-19 13:59Z via 'kazang menu'; admin reported expiry 13:42:53Z after a 12:16Z re-auth. NOTE: 'kazang session' prints cached uuid/balance even when expired - use 'kazang menu' as the liveness probe. Re-auth: /root/kazang_reauth.sh (owner-gated).` | live supply status the rep must respect |
+| `kazang_status` | `RE-AUTHENTICATED 2026-11-22 (response_code 0) - live session_uuid 4d9c8fcd-673a-4afb-831f-79624ffbbd29; catalog 251 products / 19 categories; balance R0.00. Auto-reauth supervised via /root/bin/kazang_autoauth.sh (devlab_watch periodic init loop). Vend only when balance actually rises.` | live supply status the rep must respect |
 | `admin_session` | `ses_e0c74053affembtDhw1z6P3Ty8` |  |
 
 ## Registered sessions

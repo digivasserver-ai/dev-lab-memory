@@ -67,7 +67,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-061 [V] Termux setup script staged in `/sdcard/Download/`, never executed — no working transport
 - F-062 [V] 10 apps removed 2026-10-09; function-gap analysis in `wiki/android/APP-REGISTRY.md`
 - F-063 [V] process-hold hardening staged 2026-11-18 in Termux (60 s keeper + new keeper guard + boot entry), runtime applier **PENDING owner** (`sh ~/devlab_apply_hardening.sh`); scripts mirrored in `tools/devlab-process-hold/`, detail `wiki/TERMUX-PROCESS-HOLD.md`
-- F-064 [V] Kazang live session expired (`response_code 8`); re-auth owner-gated via `/root/kazang_reauth.sh` (`wiki/KAZANG-REAUTH.md`). Rep cannot check catalog/prices until then; held R30 betting + R4 1Voucher orders await explicit owner spend go
+- F-064 [V] Kazang session **re-authenticated 2026-11-22** (response_code 0; `session_uuid 4d9c8fcd…`; catalog 251 products / 19 categories; balance R0.00). Re-auth is now **self-healing**: durable creds in `/root/.secrets/kazang_creds.env` (mode 600, one-time `/root/bin/kazang_creds_set.sh`) + supervised `/root/bin/kazang_autoauth.sh` (devlab_watch periodic init loop, 15-min backoff, `41` lockout guard). Re-auth runbook `wiki/KAZANG-REAUTH.md`. NOTE: Kazang username is the **operator number**, not the Google `jp…` account; the password was the second token. Vend only when the balance actually rises. Still no spend until owner go.
 
 ## Data-call economics (measured 2026-10-09)
 - F-070 [S] **read locally, never re-derive.** local file read 0.37 ms · trivial adb `echo` 155 ms · `pm list packages -3` 219 ms · `dumpsys package` 6.1 s + 12 MB write

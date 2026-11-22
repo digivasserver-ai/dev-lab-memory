@@ -1810,3 +1810,12 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | My admin_loop.sh auto-reauth addition (5-min, no rate limit) could double-retry a wrong password and trip `41` — reverted from `.bak-20261122-autoreauth`; one supervised mechanism remains | `grep kazang_reauth.sh --auto` = 0; `bash -n` OK | VERIFIED 2026-11-22 |
 | Kazang still expired (rc8), creds still absent — one-time human step `/root/bin/kazang_creds_set.sh`; autoauth self-heals afterwards | `kazang menu`, both creds paths absent | VERIFIED 2026-11-22 |
 | Image generation: workspace model list has **no** image-capable model (query "image"=0, filter for image/h3/flux/dall/seedream=0); the image tool's model is credit-billed — earlier error: "Insufficient balance ... Top up at opencode.ai/console/wrk_01KSZWZEYA42FZTB56453ZXK1W/billing?credits=1". Blocked until credit top-up or the Dec 1 reset | `tools.opencode.models` queries + image tool error | VERIFIED 2026-11-22 |
+
+### Kazang re-auth completed; auto-reauth now self-healing (VERIFIED 2026-11-22 01:20Z)
+| what | evidence | status |
+|---|---|---|
+| Owner supplied creds; first mapping (user=Jpvds321, password=autherised) FAILED `response_code 3` incorrect username/password; correct mapping is **user=operator number `8089747082`, password=`Jpvds321`** | `kazang login` outputs | VERIFIED 2026-11-22 |
+| Login OK — `session_uuid 4d9c8fcd-673a-4afb-831f-79624ffbbd29`; `kazang menu` → balance R0.00, 251 products / 19 categories | CLI output | VERIFIED 2026-11-22 |
+| Creds stored `/root/.secrets/kazang_creds.env` mode 600 via the secure setter; supervised `/root/bin/kazang_autoauth.sh` keeps the session alive (no more recurring rc8 stall) | file + devlab_watch wiring | VERIFIED 2026-11-22 |
+| Registry `_flow.kazang_status` + SESSION-REGISTRY.md + MEMORY-CORE F-064 updated | files | VERIFIED 2026-11-22 |
+| Security: creds were pasted in chat (now in opencode.db/log) — disposable by policy, should be rotated later via the swap runbook; never repeat | note | VERIFIED 2026-11-22 |
