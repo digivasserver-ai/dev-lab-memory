@@ -15519,3 +15519,10 @@ Do not repeat:
 - Do not re-attempt HF token authentication without explicit follow-up and proper auth flow
 - Do not fabricate health check status or connection states
 - Do not treat the session messages as confirming any completed action; they are user intent only
+## 2026-11-22T16:32:07Z — relayed from Greeting (ses_dfbec9533ffeCMgsmI0iZW93Uy)
+
+- Context for a fresh context: lab session initiated; phone proot (SM-S721B, aarch64 openSUSE Tumbleweed, Android 17/SDK 37) running Termux; loop_watchdog supervises 31 services; memory repo at /root/dev-lab-memory with GitHub/GitLab mirrors; Kazang session re-authenticated 2026-11-22 (balance R0.00, catalog 251 products/19 categories).
+- What was asked for: user started with "hi" twice; session titled "Greeting"; 5 user turns total; intent was initial greeting/contact.
+- What landed: no files written, no scripts changed, no commits/tags; session was purely conversational greeting.
+- Open threads: "Btw mode" reference from user's short answer not resolved — no lab agent, script, or setting matches that exact name; term "Btw mode" remains not determinable from available data.
+- Do not repeat: no dead ends or corrections to document; this was a greeting with no substantive lab work performed.
