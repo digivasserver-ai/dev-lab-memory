@@ -15491,3 +15491,31 @@ Open threads:
 - Mirror parity between GitHub/GitLab unchecked
 - Sandbox lab simulation setup not initiated
 - Offline lab mode not configured
+## 2026-11-22T15:30:00Z — relayed from Memory sync (ses_dfc23400bffeP3p43LZf2DUGDn)
+
+Context for a fresh context:
+- Lab session ses_dfc23400bffeP3p43LZf2DUGDn started with user wanting to relay into the dev lab memory layer
+- User had split screen with Hugging Face browser visible
+- No particular degraded state observed; lab was operational
+
+What was asked for:
+- Relay this opencode session into the dev lab memory layer
+- Authenticate a new Hugging Face API token (user mentioned "authenticate a new token" and "use the authent to authent the hf api")
+- Add health check list for linked connections (user asked "can we add health check list for linked connecten that has full pass authent and ones needed updating")
+
+What landed:
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (type='user', session_id match)
+- Handoff markdown file written to /root/relay_out/ses_dfc23400bffeP3p43LZf2DUGDn.md
+- No scripts changed, no commits, no tags, no verified facts beyond the relay itself
+- Messages: "mem sync", HF token auth intent, health check status check, health check list request
+
+Open threads:
+- HF API authentication not verified — user intended to authenticate but no tool calls executed in this session
+- Health check list for linked connections not implemented — requested but no action taken
+- Exact state of "linked connections" needing update not determinable from available data
+- Whether health check.io was actually linked or needed updating remains unclear
+
+Do not repeat:
+- Do not re-attempt HF token authentication without explicit follow-up and proper auth flow
+- Do not fabricate health check status or connection states
+- Do not treat the session messages as confirming any completed action; they are user intent only
