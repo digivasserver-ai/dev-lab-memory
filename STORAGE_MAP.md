@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-22T17:35:24+00:00 | scan_id=2537
+Updated: 2026-11-22T17:44:50+00:00 | scan_id=2538
 
 ## Disks
 
@@ -16,13 +16,14 @@ Updated: 2026-11-22T17:35:24+00:00 | scan_id=2537
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 189G | 36G | 85% | /sdcard |
 
-## /sdcard/Download (44 entries)
+## /sdcard/Download (46 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
 - CleanBar-v1.4.0.apk (1410893 bytes, 2026-11-22T08:15:38+00:00)
 - Devlab Branding and Images (3452 bytes, 2026-11-18T11:41:47+00:00)
 - Kazang Smart API 2.pdf (1587099 bytes, 2026-11-22T00:38:05+00:00)
+- Magisk-31.1(31100).apk (10679283 bytes, 2026-11-22T17:38:20+00:00)
 - ManifestViewer_1.0.6_APKPure (1).apk (98196 bytes, 2026-11-22T08:09:47+00:00)
 - ManifestViewer_1.0.6_APKPure.apk (531253 bytes, 2026-11-22T08:10:26+00:00)
 - Michroma (3452 bytes, 2026-11-18T11:41:46+00:00)
@@ -50,6 +51,7 @@ Updated: 2026-11-22T17:35:24+00:00 | scan_id=2537
 - macrodroid-6-2-5 (1).apk (22797686 bytes, 2026-11-22T09:26:32+00:00)
 - macrodroid-6-2-5.apk (74658322 bytes, 2026-11-22T09:29:19+00:00)
 - magisk-enable-blurs (3452 bytes, 2026-11-18T11:41:46+00:00)
+- magisk_log_2026-11-22T19.38.23.log (133824 bytes, 2026-11-22T17:38:23+00:00)
 - platform-tools-latest-linux (3452 bytes, 2026-10-03T12:36:29+00:00)
 - sprite_coder (1) (3452 bytes, 2026-11-18T11:41:46+00:00)
 - sprite_coder (2) (3452 bytes, 2026-11-18T11:41:46+00:00)
@@ -69,7 +71,7 @@ Updated: 2026-11-22T17:35:24+00:00 | scan_id=2537
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2537_20261122_173524.md
+- latest terminal_md: /root/sessions/terminal_2538_20261122_174450.md
 - subfolder: /root/sessions/
 
 ## Notes
