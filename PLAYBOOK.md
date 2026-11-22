@@ -1828,3 +1828,12 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | `wiki/ADB-LINK-VIA-SHELL.md` diagnosis table did NOT list this case (it says empty devices + mDNS present = revoked auth, needing a 6-digit re-pair). Re-pairing would NOT have fixed it — the failure was before auth | runbook lines 22–29 vs observed log | DEFECT-REPORTED (runbook gap, now documented here) |
 | Shizuku start command from owner works **executed directly**, NOT under `sh` (the .so is an ELF executable; `sh <so>` produces binary-as-shell-script syntax errors) | `adb shell <path>` -> `shizuku_server pid is 9423 ... exit with 0`; `sh <path>` -> `syntax error: unexpected ')'` | VERIFIED 2026-11-22 |
 | Shizuku confirmed alive: two `shizuku_plus_server` (9423, 9450) as `shell` uid + app proc 19394; `android_ctl.sh info` returns display/battery/mem | adb `ps -A`, `android_ctl.sh info` | VERIFIED 2026-11-22 |
+
+### adb_main.sh resolver could pick an OFFLINE transport (DEFECT found + FIXED 2026-11-22)
+| what | evidence | status |
+|---|---|---|
+| `resolve()` matched only `product:$PRODUCT` (`awk '$0 ~ "product:" p {print $1; exit}'`, 3 call sites) — no `$2=="device"` state test — so with a stale offline r12s transport present it returned the OFFLINE one while working transports existed | observed live: `adb_main.sh --target` -> `192.168.1.23:34665` (offline) while `37889` + `emulator-5554` were `device` | VERIFIED 2026-11-22 |
+| Effect: any caller of `adb_main.sh --target` would target a dead transport and fail with "device offline", masking the fact the phone was actually reachable | `adb -s <target> shell` -> `adb: device offline` | VERIFIED 2026-11-22 |
+| Fix: all 3 awk sites now require `$2=="device" &&`; backup `adb_main.sh.bak-20261122-offlinetarget`; `bash -n` OK | patch output "patched 3 awk matchers", `grep -c` = 3 | VERIFIED 2026-11-22 |
+| Unit test on a synthetic `adb devices -l` dump: OLD picked the offline line, NEW picked the `device` line; PASS | inline awk comparison | VERIFIED 2026-11-22 |
+| Live after fix: `--target` -> `192.168.1.23:37889`, `adb shell` -> `PROBE_OK` + `getprop ro.product.device` = `r12s` | command output | VERIFIED 2026-11-22 |
