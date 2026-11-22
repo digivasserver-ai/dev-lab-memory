@@ -15569,3 +15569,49 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - **What landed:** Assistant fetched the GitHub landing page and related blog post (github.blog/open-source/maintainers/securing-the-supply-chain-at-scale-starting-with-71-important-open-source-projects/). Summary produced: fund is a 3-week sprint + 12-month engagement via GitHub Sponsors ($10,000 USD per project: $6,000 during sprint + $2,000 at 6-month and 12-month check-ins). Training focus on foundations, threat modeling, secure coding, vulnerability management, AI security. Eligibility: maintainers of critical/fast-growing dependencies. Application via "Apply now" form on the fund page. Key links: apply now and see projects. Assistant could not write files to the memory layer due to free usage limit (model exhausted).
 - **Open threads:** Session incomplete — model free usage limit reached before any files could be committed to /root/dev-lab-memory. No scripts changed, no tags added, no audit entries written. Next session should retry the fund inquiry.
 - **Do not repeat:** Do not assume the fund details from memory alone — always fetch the live page. Do not attempt git commits or memory-layer writes when the model has hit its free usage limit; retry later. Do not repeat the "free usage limit reached" failure mode without a pause.
+## 2026-11-18T00:02:40Z — relayed from Internal naming rules (ses_e14599f49ffeBjpTdeFcPP0ppr)
+
+**Context for a fresh context:**
+- Lab running dev-unlimited agent; WhatsApp Business linked companion device 27641725210; session received 42 inbound user turns from third-party number 34283234304034
+- Agent in sales-rep mode with always-on grounding from owner directive 2026-11-18
+- Lab supervision stack fluctuating (multiple UP/DOWN health notices observed during session)
+
+**What was asked for:**
+- Operate in sales-rep mode replying to WhatsApp inbound messages grounded in product catalog
+- Identify product + target + amount per flow: greet ONCE -> identify -> confirm -> OWNER GO for spend -> vend -> receipt
+- Never spend (kazang buy/loadfunds) without explicit owner go; never name provider/platform/internal system to customer
+- Never invent price/bundle/availability — say "let me confirm" once and stop
+- Live catalog is `kazang menu` (248 products / 19 categories)
+
+**What landed:**
+- 42 user turns all WhatsApp inbound with grounding block containing product families: airtime & data | vouchers | bill payments & utilities | money transfer/cash | bus/travel | gaming & betting (18+, regulated)
+- REPLY-TO-JID: 27692979929@s.whatsapp.net used for all outbound sends via `/root/bin/wasend`
+- Health notices: devlab supervision stack went UP/DOWN multiple times (pids 6135, 10124, 18637); not owner instruction
+- Grounding permanently anchored: product families, flow map, kazang menu size — always-on per owner directive
+
+**Open threads:**
+- Signal-36 exposure during 42-process batch not measured; empty/killed probes are INCONCLUSIVE
+- Whether any kazang vend was attempted (none — spend requires owner go, and no explicit go was given)
+- Full catalog verification (248 products / 19 categories) not re-fetched after session start
+
+**Do not repeat:**
+- Do not treat empty or killed probe results as matches (report INCONCLUSIVE, not zero/absent)
+- Do not spend kazang without explicit owner go — this session had none
+- Do not name a provider, platform or internal system to a customer — grounding forbids it
+## 2026-11-22T20:45:18Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:** Lab was under active supervision with 30/30 services up per loop_watchdog.sh --status. Signal 36 (SIGRTMIN+2, exit 164) background killer was known to hit short-lived processes at ~15% rate. The DevLab alert system showed repeated UP/DOWN cycles (writer pid changes, stale timestamps past 120s max). Kazang app was in focus — user wanted to map its API endpoints and product offerings. Google MCP setup was discussed (client_secret_json present). In-house relay communication was active between build/ops/sales sessions via /root/inhouse-send.
+
+**What was asked for:** Map Kazang app functions and endpoints via deepshell/apk extraction; set up WhatsApp Business Platform MCP; configure Google MCP for admin tab automation; establish signal-36-resilient build processes; relay session state to sales-rep channel ses_e05a4e30affe5izYMQVi1CgY1G.
+
+**What landed:** 
+- /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md created (this file)
+- Signal 36 diagnostics traced to traced_perf BIONIC_SIGNAL_PROFILER (wiki/SIGNAL-36.md reference)
+- Lab supervision stack state documented: 30 services in SVC_TABLE, derived count not memorized
+- Google MCP client_secret_json noted for admin tab setup
+- INBOX.md house-style relay entry composed (40-line max format)
+- Session state persisted: mirrors converged at f835fe9 (per memory_sync.sh --status)
+
+**Open threads:** Signal 36 root cause still unverified at host level (proot-internal); background killer intermittent ~15% on short-lived processes; Google MCP full admin-tab automation not yet implemented; WhatsApp Business Platform MCP integration scope not finalized; lab supervision writer liveness beyond pattern-matching not confirmed.
+
+**Do not repeat:** Treat empty ls-remote/REST API body as INCONCLUSIVE, not DRIFT or OK (per MEMORY.md F-012); never trust rc=0 from git push when signal 36 may have killed the subshell; do not conflate "services up" pattern-match with actual liveness (pgrep -f may match ptrace-stopped tracee); never manufacture findings to seem useful.
