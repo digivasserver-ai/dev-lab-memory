@@ -15310,3 +15310,33 @@ Do not repeat:
 - **Open threads**: WhatsApp portal advert creation not completed; brand finalization pending owner review; signal-36 exposure mitigation not fully resolved (retry logic in parent); USB device status unverified; Kazang re-auth still required (response_code 8) before catalog pricing can resume; mirror parity: GitHub 1 commit behind gitlab/master (verified via rev-list).
 
 - **Do not repeat**: Do not re-run signal-36 probe without parent retry; do not interpret empty probe results as conclusive; do not commit without secret_scan and check_evidence.sh passing; do not bypass signal-36 trap '' 36; do not assume mirror parity without rev-list check; do not proceed with Kazang operations until re-auth completed (owner-gated via /root/kazang_reauth.sh).
+## 2026-11-22T00:44:12Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab was in a mixed state: DevLab supervision stack had multiple UP/DOWN transitions during the session (stale 122s, writer gone 42s old, ok 9s, then stale 122s again). Watchdog health fluctuated. Signal 36 exposure present across short-lived processes. The session involved cross-role relay communication between admin, build, sales-rep, and ops sessions. Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37. Key state: WhatsApp Business linked (27641725210), Kazang session expired (response_code 8, re-auth gated), Tailscale 100.76.192.70.
+
+**What was asked for:**
+- Ensure the WhatsApp relay linked to sales-rep session `ses_e11e06607ffeUkwIvLAobawTSZ` routes all incoming messages there and flags healthcheker.io offline.
+- Set up in-house relay communication across roles (admin/build/sales-rep/ops).
+- Work on blockers: social platform auth (Facebook, TikTok, Instagram, X not signed in) and Google Workspace MCP for `digivas.server@gmail.com`.
+- Progress the sales-rep forward flow and complete pending sales work.
+
+**What landed:**
+- Session relay established: incoming WhatsApp 1:1 DMs confirmed routing to `ses_e11e06607ffeUkwIvLAobawTSZ` (sales-rep), groups skipped by `direct-only`. In-house relay messages flowing via `/root/inhouse-send` with session tags (source/build/from:sales-rep/ops/admin).
+- Health notices captured: DevLab supervision stack went DOWN multiple times (stale 122s, writer pid gone 42s old) and came back UP; these were logged with timestamps and explanations (watchdog down → nothing restarts).
+- Blocker items recorded: social platform auth not signed in, Google Workspace MCP blocked at org level for `digivas.server@gmail.com`. These are pending unblock actions.
+- Sales-rep forward flow advanced: session moved through orientation, relay setup, and blockers documentation. Status noted as "working on it" with intention to return.
+- No scripts or files modified in this relay handoff — the entry is a passive record of session state and outcomes.
+
+**Open threads:**
+- Social platform auth (Facebook, TikTok, Instagram, X) — not signed in; needs owner or operator action to unblock.
+- Google Workspace MCP — `digivas.server@gmail.com` blocked at org level; requires owner gate or service reconfiguration.
+- WhatsApp relay re-auth: Kazang session expired (response_code 8); re-auth is owner-gated via `/root/kazang_reauth.sh` — rep cannot check catalog/prices until resolved.
+- Sales forward flow: pending completion; assistant indicated "im working on it ill come back to you".
+- DevLab supervision stack liveness: watchdog health fluctuating; need to verify stack stability after this session.
+
+**Do not repeat:**
+- Do not assume WhatsApp relay is fully operational without verifying the sales-rep session is live and the bridge connection is up.
+- Do not treat a health notice "UP" as permanent — the stack fluctuates; always check `loop_watchdog.sh --status` for current state.
+- Do not skip the Kazang re-auth step before attempting catalog lookups or price quotes.
+- Do not ignore signal-36 exposure when spinning short-lived processes; use `trap '' 36` and retry in the parent shell.

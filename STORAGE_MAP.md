@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-22T00:30:26+00:00 | scan_id=2457
+Updated: 2026-11-22T00:44:12+00:00 | scan_id=2459
 
 ## Disks
 
@@ -16,17 +16,19 @@ Updated: 2026-11-22T00:30:26+00:00 | scan_id=2457
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 189G | 36G | 85% | /sdcard |
 
-## /sdcard/Download (27 entries)
+## /sdcard/Download (29 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
 - Devlab Branding and Images (3452 bytes, 2026-11-18T11:41:47+00:00)
+- Kazang Smart API 2.pdf (1587099 bytes, 2026-11-22T00:38:05+00:00)
 - Michroma (3452 bytes, 2026-11-18T11:41:46+00:00)
 - Nutstore-坚果云-Agent-WebMCP-调用审计日志-2026-09-30T18-36-58-490Z.jsonl (604 bytes, 2026-11-20T17:11:26+00:00)
 - POST-TUMBLEWEED (3452 bytes, 2026-11-18T11:41:42+00:00)
 - Proof of payment.pdf (0 bytes, 2026-11-21T21:53:41+00:00)
 - Resources for Dev (3452 bytes, 2026-11-18T11:41:44+00:00)
 - TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
+- The Kazang WEB API v1.pdf (514827 bytes, 2026-11-22T00:40:24+00:00)
 - Thor (3452 bytes, 2026-11-08T03:06:38+00:00)
 - Tumbleweed Dev Lab Data (3452 bytes, 2026-09-30T20:22:31+00:00)
 - WhatsApp Chat with Digivas.server +27 64 172 5210.zip (6957 bytes, 2026-11-20T23:26:14+00:00)
@@ -52,7 +54,7 @@ Updated: 2026-11-22T00:30:26+00:00 | scan_id=2457
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2457_20261122_003026.md
+- latest terminal_md: /root/sessions/terminal_2459_20261122_004412.md
 - subfolder: /root/sessions/
 
 ## Notes
