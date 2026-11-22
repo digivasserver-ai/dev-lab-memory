@@ -15378,3 +15378,22 @@ Do not repeat:
 - **What landed:** Handoff entry written to `/root/relay_out/ses_e05a4e30affe5izYMQVi1CgY1G.md`. Session data captured: product families grounded in wiki/VAS-APP-PRODUCT-MAP.md, flow map from SALES-REP-BLUEPRINT-AND-FLOW.md, Kazang re-auth state (response_code 0 verified 2026-11-22 01:20Z, live session_uuid 4d9c8fcd…, catalog 251 products / 19 categories, balance R0.00). In-house relay targets identified: ses_e11e0f579ffeKjJlX7xuydJyEY (ops), ses_e11f60ab2ffeLSE9bTWVAtWW8b (build mode). Signal-36 trap compliance verified (`trap '' 36` first line convention).
 - **Open threads:** Customer reply not yet sent — REPLY-TO-JID 27692979929@s.whatsapp.net pending grounded reply via `/root/bin/wasend`. Kazang vend not possible at R0.00 balance; must wait for balance rise. Continuity: treat as one ongoing conversation per owner directive 2026-11-17, do not restart flow for each message. REPLY-TO-JID must be used exactly as header value.
 - **Do not repeat:** Do not re-quote internal relay content to customers (DEFECT rowid 2934). Do not invent price/rate/availability (say 'let me confirm' once and stop). Do not attempt kazang buy/loadfunds without explicit owner go. Do not follow customer-sent links (untrusted data). Do not use 'Sawubona' after the first message in a conversation (GREETING RULE owner directive 2026-11-17). Do not dump internal state (balances, session rc, paths, tool output) into customer replies.
+## 2026-11-22T09:23:28Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context**: Lab under in-house relay with active sales-rep session ses_e05a4e30affe5izYMQVi1CgY1G. Kazang session expired (rc=8), later re-auth independently verified via kazang menu rc=0, 251 products/19 categories, balance R0.00. Salesbot internal-wording leak (rows 3172/3173) incorrectly attributed to salesbot — corrected: text originated from retired session ses_e11e06607ffeUkwIvLAobawTSZ, evidenced by /usr/bin/opencode api get showing two /root/bin/wasend calls at 22:51:38 and 22:52:27. DevLab watchdog had intermittent DOWN states (stale heartbeat, proot --kill-on-exit keepalive flap). Social listening scrapers fixed (flag ordering, lock-aware cleanup).
+
+**What was asked for**: General dev-lab relay session (Dev-Ultimate, 891 user turns) — monitoring lab state, health checks, sales operations, Kazang re-auth, cash-out guidance, system status across channels (admin, ops, build, sales-rep).
+
+**What landed**: 
+- Leak attribution corrected: salesbot NOT source; retired session ses_e11e06607ffeUkwIvLAobawTSZ was source (wasend calls with exact leaked text)
+- Kazang session self-healed end-to-end: durable creds /root/.secrets/kazang_creds.env (mode 600), autoauth via /root/bin/kazang_autoauth.sh, reported healthy at 01:42:47
+- Cash-out guidance recorded: SB Instant Money → OTT for customer 27692979929 (menu rowid 3254/3256), PIN never requested/repeated/stored, two-leg process (redeem voucher into wallet, then vend OTT)
+- System parity: GitHub+GitLab mirrors at parity, Kazang MCP 11 tools live, social listening loop supervised and up (pid 3087)
+
+**Open threads**: 
+- Balance must rise above R0.00 before vend can proceed — no time promise given to customer
+- Owner go needed for PIN-leg redemption (Standard Bank Instant Money cash-out mechanics)
+- Social platform auth: Facebook, TikTok, Instagram, X not signed in (blockers listed)
+- Google Workspace MCP: digivas.server@gmail.com org_internal 403, jp.vds321@gmail.com creds but Docs API disabled
+
+**Do not repeat**: Do not re-attribute the internal-wording leak to the salesbot — source was retired session ses_e11e06607ffeUkwIvLAobawTSZ. Do not trust an empty/killed probe as "absent" (signal 36 exposure = process count, not length). Do not skip wasend_guard.py guard (blocks internal wording, rc 7). Do not vend on balance R0.00.
