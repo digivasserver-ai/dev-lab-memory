@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-22T16:31:01+00:00 | scan_id=2530
+Updated: 2026-11-22T16:40:56+00:00 | scan_id=2531
 
 ## Disks
 
@@ -16,7 +16,7 @@ Updated: 2026-11-22T16:31:01+00:00 | scan_id=2530
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 189G | 37G | 84% | /sdcard |
 
-## /sdcard/Download (42 entries)
+## /sdcard/Download (44 entries)
 
 - .td8da33_047388FA853AB29964AC50507F22756906DBCFEEC23E60BA66366E6C3A8890E803CBD15AA278BE6851AED94770493675 (3452 bytes, 2026-10-02T15:02:31+00:00)
 - APKVISION (3452 bytes, 2026-11-18T11:35:12+00:00)
@@ -32,6 +32,8 @@ Updated: 2026-11-22T16:31:01+00:00 | scan_id=2530
 - Resources for Dev (3452 bytes, 2026-11-18T11:41:44+00:00)
 - Shizuku+-Drop-In-v13.6.0.r2551.apk (8420046 bytes, 2026-11-22T07:43:14+00:00)
 - TeraBox (3452 bytes, 2026-11-12T11:57:28+00:00)
+- Termux_GUI logcat (1).txt (15245 bytes, 2026-11-22T16:37:25+00:00)
+- Termux_GUI logcat.txt (25849 bytes, 2026-11-22T16:37:15+00:00)
 - The Kazang WEB API v1.pdf (514827 bytes, 2026-11-22T00:40:24+00:00)
 - Thor (3452 bytes, 2026-11-08T03:06:38+00:00)
 - Tumbleweed Dev Lab Data (3452 bytes, 2026-09-30T20:22:31+00:00)
@@ -67,7 +69,7 @@ Updated: 2026-11-22T16:31:01+00:00 | scan_id=2530
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2530_20261122_163101.md
+- latest terminal_md: /root/sessions/terminal_2531_20261122_164056.md
 - subfolder: /root/sessions/
 
 ## Notes
