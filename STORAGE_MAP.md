@@ -1,13 +1,13 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-22T20:21:36+00:00 | scan_id=2558
+Updated: 2026-11-22T20:34:43+00:00 | scan_id=2559
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
 | /dev/block/dm-72 | 225G | 190G | 35G | 85% | / |
-| /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
+| /dev | 2.7G | 4.1M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
 | /system | 7.3G | 7.3G | 0 | 100% | /system |
@@ -61,7 +61,7 @@ Updated: 2026-11-22T20:21:36+00:00 | scan_id=2558
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2558_20261122_202136.md
+- latest terminal_md: /root/sessions/terminal_2559_20261122_203443.md
 - subfolder: /root/sessions/
 
 ## Notes

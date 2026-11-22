@@ -282,3 +282,14 @@ owner wants is `/sys/block/zram0/mem_limit`, which needs root - see
 
 Trap: **`/proc/swaps` is Permission denied** for the shell uid on this handset. Read
 `SwapTotal` from `/proc/meminfo` instead, or `dumpsys meminfo`.
+
+## Correction 2026-11-22 — CPU caps are DYNAMIC; SU bridge cannot lift them
+
+- `scaling_max_freq` is not a fixed policy constant: cpu0/4/7 read **1959000 / 2592000 /
+  2900000** at 20:24Z, while an earlier same-day sample had cpu7 at **2304000** — the
+  governor moves the caps with thermal/load state, so any static "capped at X MHz"
+  reading is a snapshot, not a policy constant.
+- A write attempt through the Shizuku+ SU bridge (`echo 3110000 >
+  /sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq`, uid 2000) **silently no-ops** —
+  rish swallows stderr, caps unchanged on direct re-read. Lifting caps still requires the
+  Device care UI or real root. See wiki/SHIZUKU-SU-BRIDGE.md for the full audit.

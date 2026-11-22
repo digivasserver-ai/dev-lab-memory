@@ -32,3 +32,29 @@ verified in-session (owner-typed path; likely same-day work from another tab).
 - Security: world-writable `/data/local/tmp` holds an executable named `su`; anyone
   with shell can edit the wrapper. Keep it as a detection-satisfier, never treat its
   success as root.
+
+## Halted root-gated projects re-audited THROUGH the bridge (VERIFIED 2026-11-22)
+
+**Verdict: nothing revives.** The bridge = uid 2000 shell = identical privilege to the
+existing `adb_main.sh` path, so every documented root-gated halt stays halted:
+
+| halted item | bridge result |
+|---|---|
+| zram `mem_limit` cap (F-054) | Permission denied (side-effect file capture) |
+| CPU cap lift (tuning) | write silently no-ops, caps unchanged; caps are DYNAMIC (1959/2592/2900 MHz vs earlier 2304000 sample — correction appended to SM-S721B-TUNING.md) |
+| `/data/adb` (Magisk/KSU/APatch dirs) | Permission denied |
+| `/proc/1/environ` | Permission denied |
+| USB SSD raw dev `/dev/block/sdg` | node absent at probe time (USB-DRIVE.md halt stands) |
+| NET_RAW / wifi monitor mode | structurally out — shell CapBnd lacks NET_RAW (captured id confirms same shell creds) |
+| KVM / real kernel | SELinux-denied (PLAYBOOK 2026-10-06) — unchanged |
+
+What it DOES change: legacy root **apps** that accept a custom su path now pass
+detection (spoofed Magisk version) and run at shell level; and `plus` CLI su/storage
+effects became observable via side-effect files (PLAYBOOK row resolved). The `plus` CLI
+binary itself was not found on disk in /root/bin, /root/salesbot, /root/webhook-runner,
+/root/devspace (maxdepth 2) — location INCONCLUSIVE, resolution independent of it.
+
+**Probe trap:** rish swallows stderr and interleaves its "Waiting for Shizuku
+authorization" banner — never read absence of output as absence of effect or permission.
+Verify by side-effect files: `su -c "cmd > /data/local/tmp/f.txt 2>&1"`, then read f.txt
+with plain adb.
