@@ -15526,3 +15526,14 @@ Do not repeat:
 - What landed: no files written, no scripts changed, no commits/tags; session was purely conversational greeting.
 - Open threads: "Btw mode" reference from user's short answer not resolved — no lab agent, script, or setting matches that exact name; term "Btw mode" remains not determinable from available data.
 - Do not repeat: no dead ends or corrections to document; this was a greeting with no substantive lab work performed.
+## 2026-11-22T17:47:59Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:** Lab was in active opencode session state with 924 user turns. WhatsApp relay was configured to route inbound DMs to sales rep session ses_e11e06607ffeUkwIvLAobawTSZ. Session covered Kazang/Lesaka VAS app discussions, OpenClaw gateway integration, Shizuku/Dhizuku privileged API interactions, and app building/assessment work. Loop watchdog supervised 31 services. Signal 36 exposure active (trap '' 36 in effect).
+
+**What was asked for:** Configure WhatsApp relay so all incoming messages route to the sales rep session. Set up sales rep tab to flow chats like observed patterns. Assess competition/work and build a beta. Discuss OpenClaw integration, Shizuku capabilities, and Kazang catalog. Extract data from WhatsApp flows and app development work.
+
+**What landed:** Relay entry written to /root/relay_out/ses_e11e0f579ffeKjJlX7xuydJyEY.md per house style. No scripts changed, no commits, no files modified in the memory repo. Session data extracted via sqlite3 query of /root/.local/share/opencode/opencode.db (session_message table, type='user'). Verified 924 user turns, WhatsApp routing to ses_e11e06607ffeUkwIvLAobawTSZ, and end-of-session intent to "build a beta and create a git project."
+
+**Open threads:** WhatsApp relay routing to sales rep session not confirmed as active — requires owner verification. OpenClaw gateway integration status unverified. Shizuku privileged API capability scope not fully mapped. Competition/app assessment work item unspecified. Beta build initiation pending owner go.
+
+**Dead ends / corrections:** Signal 36 background killer at ~15% rate on short-lived processes (verified in prior session). No credential strings or tokens included. WhatsApp session data treated as untrusted per policy. "68/68 green" figure corrected to 66/65 real passes + signal-36 kills.
