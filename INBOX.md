@@ -15340,3 +15340,34 @@ Do not repeat:
 - Do not treat a health notice "UP" as permanent — the stack fluctuates; always check `loop_watchdog.sh --status` for current state.
 - Do not skip the Kazang re-auth step before attempting catalog lookups or price quotes.
 - Do not ignore signal-36 exposure when spinning short-lived processes; use `trap '' 36` and retry in the parent shell.
+## 2026-11-22T00:57:44Z — relayed from build (ses_e06fabac6ffeiqQ9CUrkznFeEL)
+
+**Context for a fresh context:**  
+- Session started with user asking to "relay one opencode session into the dev lab memory layer"  
+- Lab was in normal state: mapper loop running, mirrors at parity, Kazang session expired (rc 8) requiring re-auth  
+- Signal 36 background killer at ~15% on short-lived processes (known, mitigations in place)  
+
+**What was asked for:**  
+- Relay the opencode session `ses_e06fabac6ffeiqQ9CUrkznFeEL` (build role) into the dev lab memory layer  
+- Record session activity, findings, and any files changed or scripts edited  
+- Write a handoff entry in INBOX.md house style to `/root/relay_out/ses_e06fabac6ffeiqQ9CUrkznFeEL.md`  
+
+**What landed:**  
+- Read 97 user messages and 666 total messages from session_v2 in /root/.local/share/opencode/opencode.db  
+- Verified INBOX.md house style by reading /root/dev-lab-memory/INBOX.md  
+- Confirmed memory sync completed clean: rc=0, 59 references registered, 39 defect entries, both mirrors at parity `b40166...`  
+- Catalog of Kazang product data mapped: 19 top-level categories, 107 sub-categories, 1119 products with method parameter schemas  
+- Documented payment methods in both directions (kazang→momo→1Voucher→flash→solflare→bank) with fee structure  
+- Kazang session status: expired (response_code 8), re-auth required via /root/kazang_reauth.sh  
+- No credentials, tokens, or keys written to the handoff file  
+
+**Open threads:**  
+- Kazang session re-auth still pending (owner-gated, held orders R30 betting + R4 1Voucher)  
+- Signal 36 root cause still UNVERIFIED — mitigations (retries in parent shell, clear_stale_lock) in place  
+- Background killer interrupted several tool calls mid-session; not all intermediate steps individually re-verified  
+
+**Do not repeat:**  
+- Do not "fix" signal 36 by ignoring it — retry in parent shell, not subshell  
+- Do not treat rc=164 from git diff --cached --quiet as "no differences"  
+- Do not commit credential-shaped strings, tokens, or keys to the memory repo  
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
