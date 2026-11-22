@@ -116,6 +116,13 @@ Dhizuku) can now perform shell/DO-class actions, and we can drive it through wha
 
 ## 6. Standing facts
 
+- **Root is NOT active** (VERIFIED 2026-11-22 17:5xZ, after the Magisk APK appeared):
+  `adb shell su -c id -u` → `/system/bin/sh: su: inaccessible or not found`; `magisk -c` → none.
+  Three managers are installed — `com.topjohnwu.magisk`, `me.weishu.kernelsu`, `me.bmax.apatch` —
+  but none is granting. `ro.boot.verifiedbootstate=green`, `ro.boot.veritymode=enforcing`,
+  `isAB=false`, `isSAR=true`, `ramdisk=true`. The `/sdcard/Download/magisk_log_*.log` dropped at
+  17:38 is only Magisk's **device-info dump**, not an install log — it proves the app ran its
+  diagnostics, nothing more. Do not read that file as evidence of root.
 - Kazang session is LIVE but the wallet is **R0.00** (`/root/bin/kazang_balance_snapshot.sh` →
   balance 0.00), so no vend can be exercised end-to-end until funds land. Redeem-direction
   measurement remains blocked on a real customer redemption.
