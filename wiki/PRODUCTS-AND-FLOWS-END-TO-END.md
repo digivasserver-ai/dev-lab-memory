@@ -13,9 +13,13 @@ customers; this page is internal.
 | products | **1,119** |
 | vend methods in the API surface | **125** (each with a parameter schema) |
 
-⚠️ The catalogue is a **2026-11-19 snapshot**. The MCP session is now `rc 8` (expired), so prices,
-stock and new/removed products must be re-verified via `kazang_product_menu` / the Phoenix app
-before quoting. Treat every figure below as RECORDED-until-re-verified, not live.
+⚠️ **Update 2026-11-22: the session is LIVE again** (`response_code 0`, `session_uuid 4d9c8fcd…`,
+balance **R0.00**, **251 products / 19 categories** as counted by `kazang menu`; full tree snapshot
+saved to `/root/artifacts/kazang/full_catalog_summary_20261122.txt`). Re-auth is now self-healing
+via `/root/kazang_creds_set.sh` + `/root/bin/kazang_autoauth.sh`, so this page no longer describes a
+blocked system — but re-run `kazang_product_menu` on the day of quoting, because the catalog
+changes without notice (25 Nov count differs from the Nov-19 export: 251 vs 248 at the top level,
+so the deeper tree will differ too).
 
 ## 1. Families → what sits under each (107 sub-categories, mapped)
 
