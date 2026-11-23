@@ -20,6 +20,20 @@ Anything `RECORDED` becomes `VERIFIED` only when someone re-runs its reproductio
 
 ## 1. Implementations
 
+### Work-profile browsers + USB ADB Python helper (2026-11-23)
+| what | evidence | status |
+|---|---|---|
+| 5 full browsers made available on the **Island work profile** (user 10) via `pm install-existing --user 10` — no APK download needed because each was already installed for user 0 | Chrome, Firefox, Edge (`com.microsoft.emmx`), Opera, Samsung Internet all returned `installed for user: 10`; `pm list packages --user 10` confirms all 5 (user 10 previously had only WebView) | VERIFIED 2026-11-23 |
+| The phone's Android side was **already** configured for USB ADB — no setting change needed | `settings get global adb_enabled` → 1; `getprop sys.usb.config` → `mtp,adb`; `init.svc.adbd` → running; `ps -A` shows `adbd` pid 11563 | VERIFIED 2026-11-23 |
+| The proot **cannot** open USB device nodes even as uid 0 — a proot/SELinux limit, not a missing driver | `ls -ld /dev/bus/usb` → `Permission denied`; `ls /dev/bus/usb/001` → `No such file or directory`; but the same path over `adb shell` lists `001`/`002` with populated node trees | VERIFIED 2026-11-23 |
+| `/root/usb_adb.py` — Python USB-ADB helper (signal-36 protected, single process, explicit USB-transport resolution) | `python3 /root/usb_adb.py info` → SM-S721B / Android 17 / SDK 37 / 677 packages over `emulator-5554`; `shell "echo hello from usb adb"` → `hello from usb adb` | VERIFIED 2026-11-23 |
+| The USB transport appears in `adb devices -l` as **`emulator-5554`**, alongside the wireless `192.168.1.45:<rotating-port>` — same physical phone, two transports | `adb devices -l` lists both with `product:r12sxxx model:SM_S721B device:r12s`; transport_id 1 (USB) vs 2 (wireless) | VERIFIED 2026-11-23 |
+| `usb_adb.py` added to the `savepoint.sh` tar list so it is backed up from now on | backup `/root/savepoint.sh.bak-20261123-usb-adb`; `savepoint-20261123_173627` → `95f6438b`, 48,312,275 bytes / 5,630 files extracted, both mirrors `0` behind | VERIFIED 2026-11-23 |
+| `termux-usb` is a **dead end from inside the proot** — it execs `am`→`app_process`, which the proot cannot run | `termux-usb -l` → `exec: /system/bin/app_process: Operation not permitted`; `run-as com.termux …` → `package not debuggable` | VERIFIED 2026-11-23 |
+| Device-side USB identity is **unreadable without root** — `lsusb` on the phone returns empty output (exit 0), so it is INCONCLUSIVE, not "no USB devices" | `/system/bin/lsusb` → empty; `/sys/bus/usb/devices/*/idVendor` → `Permission denied` for uid 2000; `/proc/bus/usb/devices` does not exist; no `su` on device (`/system/xbin/su`, `/sbin/su` absent, `/data/adb/*` denied) | VERIFIED 2026-11-23 |
+
+Detail doc: `wiki/USB-ADB-AND-WORK-PROFILE.md`.
+
 ### Nested sales desk cutover + WhatsApp LID→JID fix (2026-11-17)
 | what | evidence | status |
 |---|---|---|
