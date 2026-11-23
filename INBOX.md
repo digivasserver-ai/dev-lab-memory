@@ -928,3 +928,34 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not launch a second `loop_watchdog.sh --daemon` — duplicate guard bypassed by manual launch (see INBOX rotated sections)
 - Do not treat empty or killed probe as match; retry in parent per signal-36 rules (DEFECT-15/16)
 - Do not quote invented prices or spend; all product names generic per Rule 13
+## 2026-11-23T15:22:03Z — relayed from Install browser on work profile (ses_df7065a86ffeslpnx91kAJaXEZ)
+
+**Context for a fresh context:**
+- Session opened with user requesting browser installation on work profile
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Lab stack: 31 supervised services per loop_watchdog.sh --status
+- Memory repo active at /root/dev-lab-memory, GitHub+GitLab mirrors
+- Signal-36 exposure present (trap '' 36 first-line guard in effect)
+
+**What was asked for:**
+- Install a browser on the work profile of the Android device
+- User made 3 turns: "can you install a brouser on my work peofile", 
+  "can you install a brouser on my work peofiles", and "."
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (3 user turns)
+- No scripts modified, no commits, no tags applied — pure relay/handoff entry
+- Intent recorded: browser installation on work profile
+- Lab state documented at session start
+
+**Open threads:**
+- Browser-on-work-profile task not completed — no tooling invoked to install or configure a browser
+- Work profile creation/identification not verified from this session data
+- Signal-36 exposure: trap '' 36 in effect; any future script must include it as first line
+- Mirror parity between GitHub/GitLab not checked in this session
+
+**Do not repeat:**
+- Do not treat empty/killed probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip `trap '' 36` on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings — write "not determinable" if not evident from data
