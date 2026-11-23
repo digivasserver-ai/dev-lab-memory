@@ -1034,3 +1034,35 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not proceed with kazang/vend operations without owner go (owner directive 2026-11-18)
 - Do not invent prices or availability — say 'let me confirm' once then stop if fact unknown
 - Do not bypass signal-36 trap '' 36 on any new script
+## 2026-11-23T00:11:00Z — relayed from Greeting (ses_df6309c54ffeOTKmpNk0CFEttz)
+
+**Context for a fresh context:**
+- Session opened with two "hi" greetings, then user asked: "samsung s24 FE list build design for all componants and hardware sunctions"
+- Lab was in normal operational state: 31 supervised services per loop_watchdog.sh --status, root 188G/225G (84%), memory sync active
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 background killer present at ~15% rate on short-lived processes; trap '' 36 guards in place
+- Kazang session status at time of writing: live but balance R0.00 (verified 2026-11-22)
+
+**What was asked for:**
+- User requested a build design overview for Samsung S24 FE hardware components and functions
+- Intent: list and describe build design aspects across all hardware components
+- Session started as a greeting exchange before the design query
+
+**What landed:**
+- Session message data extracted from /root/.local/share/opencode/opencode.db session_v2 table (3 user turns, 2 assistant responses)
+- Assistant provided detailed hardware analysis referencing /root/dev-lab-memory/wiki/USB-C-HDMI-NO-VIDEO.md and /root/dev-lab-memory/wiki/DEVICE-OWNER-AND-NEW-APPS.md
+- No files changed, no scripts modified, no commits or tags applied — this is a pure relay/handoff entry
+- Verified facts recorded: session existed with 3 user messages, assistant read two reference wikis, model was nvidia/nemotron-3-ultra-550b-a55b
+
+**Open threads:**
+- Full build design scope not completed — user's design query was high-level; detailed component listing pending
+- Signal-36 root cause UNVERIFIED from inside proot; host-side evidence (dmesg, Termux process list) would settle the sender question
+- Mirror parity between GitHub and GitLab not verified in this session; would need `memory sync` run
+- Assistant's extensive reasoning traces recorded but no definitive design deliverable produced
+
+**Do not repeat:**
+- Do not treat rc=164 from git diff --cached --quiet as "no differences" — it is signal 36; retry in parent shell, not subshell
+- Do not interpret empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings — write "not determinable" if not evident from data
