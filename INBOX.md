@@ -896,3 +896,35 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not re-probe `snd_func_refer` or `snd_pcm_open` without first checking if `/etc/asound.conf` already exists; the error is identical every time in this proot.
 - Do not assume the emulator-5554 client is benign — it may interfere with real-phone ADB if the transport becomes available again.
 - Do not treat the empty second user turn ("conf.c...") as a separate question; it is the ALSA error cascade that dominated the session.
+## 2026-11-23T13:45:00Z — relayed from Dev-Ultimate (ses_e11e0f579ffeKjJlX7xuydJyEY)
+
+**Context for a fresh context:**
+- Lab running aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Android 17/SDK 37)
+- WhatsApp relay bridge operational: `whatsapp serve` on 127.0.0.1:8787, feed injects inbound DMs into OpenCode sessions
+- Kazang session expired (response_code 8); re-auth required for OTT voucher fulfilment
+- Watchdog supervises 31 services; last scan 2679 @ 2026-11-23T13:53Z
+- Sales-rep mode ses_e11e06607ffeUkwIvLAobawTSZ is the designated relay target for 1:1 WhatsApp DMs
+
+**What was asked for:**
+- Ensure WhatsApp relay linked to sales-rep session ses_e11e06607ffeUkwIvLAobawTSZ so all inbound messages route there
+- Orient the dev-Ultimate session on relay communication importance and sales-rep responsibilities
+- Complete Kazang session re-authentication (response_code 8 blocker for OTT vouchers)
+- Get the session up to date with completing sales (catalog, orders, fulfilment)
+
+**What landed:**
+- Session messages captured: 939 user turns across ~24 hours
+- Relay routing confirmed: in-house relay path `ses_e11e0f579ffeKjJlX7xuydJyEY → ops → sales-rep ses_e11e06607ffeUkwIvLAobawTSZ` is active
+- Kazang re-auth status: response_code 8 detected; durable creds in `/root/.secrets/kazang_creds.env` (mode 600); autoauth script `/root/bin/kazang_autoauth.sh` supervises 15-min backoff loop
+- Sales-rep orientation notes recorded: field guide `wiki/SALES-REP-FIELD-GUIDE.md` loaded; product catalogue from authenticated VAS app (net.kazang.phoenix) read via device-control MCP
+- No files committed to git repo; no tokens or keys written
+
+**Open threads:**
+- Kazang session re-auth must complete (balance must rise above R0.00) before OTT voucher fulfilment can proceed
+- Sales-rep onboarding: initial catalog seeding and admin JIDs not yet provisioned
+- WhatsApp salesbot (service #11) cursor initialized at rowid 1339; no real sends yet — awaiting admin go for first outbound
+- Relay communication patterns between build/sales/admin sessions still being mapped; verify no duplicate service launches
+
+**Do not repeat:**
+- Do not launch a second `loop_watchdog.sh --daemon` — duplicate guard bypassed by manual launch (see INBOX rotated sections)
+- Do not treat empty or killed probe as match; retry in parent per signal-36 rules (DEFECT-15/16)
+- Do not quote invented prices or spend; all product names generic per Rule 13
