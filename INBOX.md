@@ -871,3 +871,28 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not clear stale index.lock without checking `ps -eo pid,comm` for live git process
 - Do not assume salesbot outbound is safe after stack restart — two messages leaked internal wording
 - Do not skip re-auth before attempting live kazang vend operations
+## 2026-11-23T13:04:12Z UTC — relayed from Help reaching focus goals (ses_df78db4f6ffeFQkn92dR79KSRu)
+
+### Context for a fresh context
+- Lab running on aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Android 17/SDK 37); phone ADB link down (`adb_main.sh: no r12s transport`). A stray `adb -s emulator-5554` client has been alive ~1h06m.
+- Session started with user focused on reaching goals; two user turns captured before relay.
+
+### What was asked for
+- User sought help reaching focus goals; the session contained discussion of an ALSA sound-config error (`conf.c:5214:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file`) that kept appearing in the session output.
+- The error is cosmetic: the proot has no usable sound card (`/dev/snd` Permission denied), so any program opening ALSA's `default` PCM cascades failure through `snd_func_card_inum` → `snd_func_refer`, printing exactly that line.
+
+### What landed
+- Verified root cause: `snd_pcm_open("default")` exits rc=-2; `snd_pcm_open("null")` exits rc=0. Confirmed via `/root/bin/python3` probe of `libasound.so.2`.
+- OpenCode itself has `libasound` mapped (PID 22239 `opencode` TUI); this is the emitter.
+- Fix confirmed: a minimal `/etc/asound.conf` with `pcm.!default { type null }` + `ctl.!default { type null }` maps `default` → `null`, silencing the cascade. No write was applied (plan mode); the diagnostic proof is in the Python probe.
+- Also noted: phone ADB link is down; the emulator-5554 client may need attention if device access is required.
+
+### Open threads
+- Applying the `/etc/asound.conf` fix requires switching to build/plan agent; not performed in this relay.
+- Phone ADB restoration (`/root/adb_main.sh`) if downstream tasks need device access.
+- Whether the ALSA error is the user's primary blocker or incidental to their focus goals — not determinable from this session alone.
+
+### Do not repeat
+- Do not re-probe `snd_func_refer` or `snd_pcm_open` without first checking if `/etc/asound.conf` already exists; the error is identical every time in this proot.
+- Do not assume the emulator-5554 client is benign — it may interfere with real-phone ADB if the transport becomes available again.
+- Do not treat the empty second user turn ("conf.c...") as a separate question; it is the ALSA error cascade that dominated the session.
