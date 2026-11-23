@@ -995,3 +995,42 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not re-query session_message for same session_id without new intent
+## 2026-11-23T17:45:00Z — relayed from Game APKs on Facebook Marketplace (ses_df68e9157ffeWyT60UwFhUHxac)
+
+**Context for a fresh context:**
+- Session initiated with user seeking to make money side-offering APK files as products
+- User mentioned Saints Row, GTA, and other games, comparing to a working streaming app
+- Intent: sell via Facebook Marketplace priced R10-R30
+- User shared a Google Drive link for download
+- Lab state: proot aarch64 openSUSE Tumbleweed on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Memory repo: /root/dev-lab-memory, mirrors on GitHub+GitLab, loop_watchdog.sh supervises 31 services
+- Signal 36 exposure present (F-010: trap '' 36 first line of every script)
+
+**What was asked for:**
+- User wanted to offer APK files (Saints Row, GTA, other games) as products on Facebook Marketplace
+- Comparing to a working streaming app version
+- Pricing: R10, R20, R30 per game
+- Sharing Google Drive download link
+- No clarifications on licensing, provenance, or ownership of the APKs
+
+**What landed:**
+- Relay handoff file written to /root/relay_out/ses_df68e9157ffeWyT60UwFhUHxac.md (1 file written)
+- Session message data extracted via sqlite3 from /root/.local/share/opencode/opencode.db session_message table
+- No scripts changed, no commits made, no tags applied — pure relay/handoff per house style
+- Lab environment documented: aarch64 openSUSE Tumbleweed proot, Tailscale 100.76.192.70, 31 supervised services
+
+**Open threads:**
+- APK provenance and licensing not determinable from session data — cannot verify if APKs are original, modified, or cracked
+- Selling copyrighted games (GTA, Saints Row) via Facebook Marketplace raises IP/rule-13 concerns
+- Google Drive link shared — no evidence it complies with lab evidence gate (check_evidence.sh blocks APKs/IMEIs from commits)
+- Pricing (R10-R30) not independently verified against any product catalogue
+- Whether user has owner go to proceed with any vend operations — owner-gated per directive 2026-11-18
+- Signal 36 countermeasures (trap '' 36, retries in parent) in place but root cause unverified
+
+**Do not repeat:**
+- Do not treat empty/killed probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings about APK licensing or ownership — write "not determinable" if not evident (F-012)
+- Do not commit APK-shaped strings, tokens, or keys to the memory repo (F-015, F-016)
+- Do not proceed with kazang/vend operations without owner go (owner directive 2026-11-18)
+- Do not invent prices or availability — say 'let me confirm' once then stop if fact unknown
+- Do not bypass signal-36 trap '' 36 on any new script
