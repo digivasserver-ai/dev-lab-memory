@@ -1885,3 +1885,47 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | `start.sh` healthy: `/health` 200 with token, 401 without; trigger bogus code returns our `not_found` shape (≠ squatter); stop→start clean; watchdog `webhook runner up (pid 17587)`; no new failures after 21:04:34Z | start/stop/health/status probes | VERIFIED 2026-11-22 |
 | Rule: prove a port free by binding it, never by an HTTP code; relocate a collision you cannot safely evict; check failure timestamps before blaming a live service | — | RECORDED |
 | Full detail: `wiki/WEBHOOK-RUNNER-PORT-MOVE.md` | — | RECORDED |
+
+### One UI containers: profile owner was already set, multi-user is capped, quiet mode is unscriptable (VERIFIED 2026-11-23)
+| what | evidence | status |
+|---|---|---|
+| Island is already `Profile Owner (User 10)` — the owner's failing `dpm` call was redundant, not blocked by policy | `dumpsys device_policy`; `cmd user list -v` → user 10 `type=profile.MANAGED (running) (profile-owner)` | VERIFIED 2026-11-23 |
+| Two mechanical bugs in that command: `--name` is not an option on this build, and `--user 0` is `full.SYSTEM`, which cannot take a profile owner | `dpm help`; `IllegalArgumentException: Unknown option: --name` at `DevicePolicyManagerServiceShellCommand.parseArgs` | VERIFIED 2026-11-23 |
+| Cap: One UI ships **one** switchable user, so "clean second Android user" is not implementable here | `pm get-max-users` → `Maximum supported switchable users: 1`; `pm create-user Mainland` → `ServiceSpecificException ... full.SECONDARY. Maximum number of that type already exists. (code 6)`; `setprop fw.max_users 4` → refused (needs root) | LIMITATION VERIFIED 2026-11-23 |
+| Cap: quiet mode cannot be driven from the lab, only from Island's own UI | `am stop-user 10` → `Switch failed: -4 (Can't stop user 10 - one of its related users can't be stopped)`; `WORK_PROFILE_SETTINGS` and `SHOW_WORK_PROFILE_SETTINGS` → `No activities found` | LIMITATION VERIFIED 2026-11-23 |
+| Working primitive to move an app between spaces without reinstalling: `cmd package install-existing --user <id> <pkg>` (splits handled, data does not migrate) | clone + revert of `com.opera.minipay` into user 10 | VERIFIED 2026-11-23 |
+| Non-primitive to stop using: `pm disable-user` does **not** remove a package from enumeration, so it is not an app-list scrub | `com.firsttouchgames.dls7` still counted by `pm list packages` while `disabled-user` | VERIFIED 2026-11-23 |
+| Banks pass on genuine device integrity here, not on container luck: locked + green + `user` build, no `su`, no frida/magisk process → the Magisk/KernelSU/APatch APKs are inert samples | `ro.boot.flash.locked=1`, `ro.boot.verifiedbootstate=green`, `command -v su` empty, `ps -A` clean | VERIFIED 2026-11-23 |
+| Device-global tells no container hides: `adb_enabled=1`, `de.hohnepeople.keepadb`, `tailscaled` (u0_a386), Shizuku + DHizuku | `settings get global adb_enabled` → 1; `pm list packages -3 --user 0` | VERIFIED 2026-11-23 |
+| `pm grant` success is silent for `development`-bit permissions — verify with dumpsys, never by empty output | `GET_APP_OPS_STATS` `prot=signature\|privileged\|development`, `granted=true` ×2 | VERIFIED 2026-11-23 |
+| Full detail | `wiki/ONE-UI-CONTAINERS-AND-USER-LIMITS.md` | RECORDED |
+
+### DEFECT-53 — two scope docs still call the phone Android 16 while it reports Android 17 / SDK 37 (found & fixed 2026-11-23)
+- Symptom: `/root/AGENTS.md` ("Galaxy S24 FE, Android 16") and `/root/devscope/devices.md:33`
+  ("Android 16") disagree with the live device.
+- Cause: OS rolled forward; the prose was never re-read. Same class of staleness that made
+  the service count a derived value instead of a remembered one.
+- Fix: both lines corrected to `Android 17 (SDK 37)` with the property that proves it, so the
+  next reader re-runs `getprop` instead of trusting the number. VERIFIED 2026-11-23:
+  `getprop ro.build.version.release` → `17`, `getprop ro.build.version.sdk` → `37`.
+
+### DEFECT-54 — GoTyme was removed from the device while three docs treat the route as live (OPEN 2026-11-23)
+- Symptom: `za.co.gotyme` 1.15.0 (versionCode 284) is in `wiki/PACKAGE-INVENTORY.md:295` and
+  `wiki/android/INSTALLED-APPS-20261009/installed_apps_3p.txt:184`, was present in
+  `pm list packages -3 --user 0` at ~08:35Z, and is **gone** by 11:39Z — no user has it
+  (`-u` included), no `/data/app/*/*gotyme*`, no APK in `/sdcard/Download`, no
+  `dumpsys activity exit-info` records.
+- Cause: unknown and deliberately not guessed. Nothing in this session's command log uninstalls
+  it (only `disable-user`/`enable` on `dls7` and an `install-existing`/`uninstall` pair on
+  `com.opera.minipay` in **user 10**, all restored); `pm create-user` and `setprop` both failed
+  and were no-ops.
+- Impact: `wiki/SALES-REP-FIELD-GUIDE.md:211` and `:334` ("GOtyme cash out into 1Voucher with
+  Flash") and `wiki/SA-FUNDING-ROUTES-VERIFIED.md:44` ("company bank account (have, GoTyme)")
+  describe an on-device route that cannot execute until the app returns. Uninstall also breaks
+  GoTyme device binding, so restore = Play reinstall **plus re-enrolment** (OTP/ID), not a tap.
+- Action taken: Play listing opened on-device via `market://details?id=za.co.gotyme`; it landed
+  on `com.android.internal.app.ResolverActivity` (Play vs Galaxy Store chooser) — needs an
+  owner choice, then the enrolment flow.
+- Rule: an app-dependent route must be re-checked with `pm list packages` immediately before it
+  is quoted to a customer. Inventory counts in `wiki/ANDROID-INSTALLED-APPS.md` already carry
+  this caveat; the failure was quoting the *route* without re-checking the *app*.
