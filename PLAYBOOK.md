@@ -1900,6 +1900,25 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 | `pm grant` success is silent for `development`-bit permissions — verify with dumpsys, never by empty output | `GET_APP_OPS_STATS` `prot=signature\|privileged\|development`, `granted=true` ×2 | VERIFIED 2026-11-23 |
 | Full detail | `wiki/ONE-UI-CONTAINERS-AND-USER-LIMITS.md` | RECORDED |
 
+### One UI edge-to-edge: the top band is already gone, the bottom 135 px is the only border, and `navigation_mode` cannot be flipped from the lab (VERIFIED 2026-11-23)
+| what | evidence | status |
+|---|---|---|
+| Panel geometry measured from the display driver, not the datasheet: 1080x2340 = **71.0 x 154.0 mm**, 6.68 in, **386 ppi**, pixel pitch 0.0658 mm, corner radius 113 px = 7.43 mm | `dumpsys display` → `386.366 x 385.948 dpi`; `ro.sf.lcd_density=450` (scale 2.8125, 384x832 dp) | VERIFIED 2026-11-23 |
+| Front camera is a **68x68 px (4.47 mm) circle, dead centre**: x 506-574, y 24-92, centre 3.82 mm below the glass, inside a 92 px (6.05 mm / 32.7 dp) top band | `dumpsys window \| grep Cutout` → `insets=Rect(0,92-0,0)`, `boundingRect=Rect(506,24-574,92)`, `cutoutSpec r=12.0889dp` | VERIFIED 2026-11-23 |
+| The top is **already borderless** in a fullscreen app: status inset reported hidden and the app receives the whole panel | `InsetsSource type=statusBars frame=[0,0][1080,92] visible=false`; `mAppBounds=Rect(0,0-1080,2340)` (Termux foreground — proves that app, not device-wide) | VERIFIED 2026-11-23 |
+| The only real border is the bottom bar: **135 px = 48 dp = 8.88 mm = 5.77% of panel height** | `InsetsSource type=navigationBars frame=[0,2205][1080,2340] visible=true`, `insetsSize=Insets{bottom=135}` | VERIFIED 2026-11-23 |
+| Nothing is lost to curvature on this phone — it is a flat panel, so there is no waterfall dead zone to fight | `waterfall=Insets{left=0,top=0,right=0,bottom=0}` | VERIFIED 2026-11-23 |
+| No resolution lever exists: the panel is fixed FHD+, there is no WQHD mode to lose | `supportedModes` lists only 1080x2340 @ 120.00001 Hz and @ 60 Hz | VERIFIED 2026-11-23 |
+| `global policy_control=immersive.status=*` is already present on this device and is **not** honoured device-wide — do not build on the AOSP global-immersive trick | `settings list global` | VERIFIED 2026-11-23 |
+| Cutout and corner radius are firmware, not settings: both live in overlay-protected `config_*` resources, unreachable without root (see the containers doc) | RECORDED, `wiki/ONE-UI-CONTAINERS-AND-USER-LIMITS.md` | RECORDED |
+| Edge-to-edge is an **app-side** win, not a system-side one: `enableEdgeToEdge()` + `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS`, or `WindowInsetsControllerCompat.hide(systemBars())` with transient-bar behaviour, all without root | RECORDED (API contract) + the live inset reads above | RECORDED |
+| Two limits that are physical: paint in x 506-574 / y 24-92 is behind the camera module, and the bottom 135 rows stay gesture-owned (`back_gesture_inset_scale_left/right=1.0`) — full-bleed there is paint-only, never a tap target | `dumpsys window` cutout + gesture insets | VERIFIED 2026-11-23 |
+| `dim_screen` lives in the **system** table, not secure/global: it is the "Dim screen" quick-settings latch; `global auto_dim_screen=1` is Samsung's battery auto-dim | `settings get system dim_screen` → 1; secure/global reads returned null | VERIFIED 2026-11-23 |
+| The Developer-options mutations in today's `settings_change_history` window are **all unset** — no colour hazard is active (`simulate_color_space`, `force_msaa`, `disable_overlays`, `app_process_limit` → null). Animation scales are inconsistent but harmless to clarity (1.5 / 0.0 / 0.5) | `settings get global <key>` per key | VERIFIED 2026-11-23 |
+| Clarity profile applied: weight 300→0, `bold_text` 1→0, Extra dim off, brightness 26%→43%, refresh 0→1. **Size was never the problem** (`font_scale=1.0`, `font_size=2`); at 386 ppi a 12sp label is a 33.8 px em — tune weight, not size | `/root/display_clarity.sh --apply` then `--status` readback | VERIFIED 2026-11-23 |
+| Subpixel limit, honestly scoped: pixel geometry was measured, the emitter matrix was not. Dynamic AMOLED 2X at FHD+ is RGBG, so nominal 386 ppi overstates real colour resolution and FreeType is grayscale-AA only | RECORDED (panel architecture), geometry VERIFIED above | RECORDED |
+| Full detail | `wiki/ONE-UI-EDGE-TO-EDGE-AND-INSETS.md` | RECORDED |
+
 ### DEFECT-53 — two scope docs still call the phone Android 16 while it reports Android 17 / SDK 37 (found & fixed 2026-11-23)
 - Symptom: `/root/AGENTS.md` ("Galaxy S24 FE, Android 16") and `/root/devscope/devices.md:33`
   ("Android 16") disagree with the live device.
@@ -1929,3 +1948,29 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 - Rule: an app-dependent route must be re-checked with `pm list packages` immediately before it
   is quoted to a customer. Inventory counts in `wiki/ANDROID-INSTALLED-APPS.md` already carry
   this caveat; the failure was quoting the *route* without re-checking the *app*.
+
+### DEFECT-55 — `settings put secure navigation_mode` writes, reads back, and does nothing; the bottom 135 px bar survives the lab's best lever (OPEN 2026-11-23)
+- Symptom: `navigation_mode` 0 -> 2 and `navigation_bar_gesture_hint` 1 -> 0 both confirmed by
+  `settings get`, yet `navigationBars frame=[0,2205][1080,2340] visible=true` was unchanged and the
+  back/recents/home buttons were still rendered in `screencap`.
+- Cause: One UI rebuilds `NavigationBar0` from its own Settings screen, not from a raw provider
+  write. The value lands; nothing re-lays-out the window. (Same class as quiet mode being
+  untappable from the lab in DEFECT terms - a settings write is not always a state change.)
+- Rule: **a `settings put` that reads back is not proof of effect.** Prove it on the consumer:
+  re-read the inset/window dumpsys, or screenshot. Applies to every device-state change the lab makes.
+- Workaround: owner taps Settings -> Display -> **Navigation system** -> Swipe gestures; or drive
+  that screen, or restart SystemUI (~2 s status-bar flicker) when the phone is idle. Both writes
+  were **reverted** (`navigation_mode=0`, `gesture_hint=1`) rather than left half-applied, because
+  the owner was actively typing in Termux at the time.
+- Note: even in gesture mode the 48 dp inset is likely to persist as a gesture area, so the app-side
+  edge-to-edge recipe - not the nav mode - is what actually paints those rows.
+
+### DEFECT-56 — a single `modeId` read was presented as proof of 120 Hz; under Adaptive it is a sample, not a certificate (found & fixed 2026-11-23)
+- Symptom: after `refresh_rate_mode` 0 -> 1, `dumpsys display` showed `modeId 2 -> 1` and the lab
+  reported 120 Hz "proven". Re-read later in the same session: `modeId 2` again.
+- Cause: Adaptive refresh idles the panel at 60 Hz (`modeId 2`) and climbs to 120 Hz (`modeId 1`)
+  only during animation. Sampling a dynamic value and quoting it as a settled state.
+- Fix: the wiki now states the mapping and the caveat - a lone `modeId` read proves which mode is
+  *selected*, never the instantaneous rate. Sample during a scroll or drop the claim.
+- Rule: before quoting any value as evidence, ask whether it is a **setting** or a **telemetry
+  reading**. Telemetry needs a sampling window, and the doc must say so.
