@@ -89,8 +89,10 @@ $PREFIX/bin/pactl list short sinks                  # AAudio_sink  module-aaudio
 ```
 
 A null sink would also return rc 0, so `RUNNING` on an `aaudio-sink` is the
-proof that matters. Audibility itself is not machine-verifiable here; the
-owner heard the tone.
+proof that matters. **Audibility itself is UNVERIFIED** — no instrument here can
+confirm sound left the speaker, and the owner has not yet reported hearing it.
+The chime (`attention.sound: true`) is the human acceptance test; until it is
+heard, treat "audio works" as *the stack is correct*, not *sound was heard*.
 
 The supervised daemon (started by the watchdog, not by hand) re-passed all of
 the above after restart.
