@@ -1095,3 +1095,34 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not repeat this relay without fresh session data from opencode.db
+## 2026-11-24T07:47:31Z — relayed from Image reading support (ses_df383617effer6IC0EE8tu0loR)
+
+**Context for a fresh context:** The lab was in its normal state: Samsung SM-S721B (S24 FE, SDK 37, Android 17) proot on openSUSE Tumbleweed, 30 supervised services, dev-unlimited agent mode, Kazang session re-authenticated 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…). The user's session started with 4 turns asking about reading images via ADB cache from Samsung Notes, mentioning metadata in an image, and selecting all notes and sharing as image.
+
+**What was asked for:** The user wanted to know if I could read images via ADB cache from Samsung Notes on the phone, specifically asking about: (1) reading an image from Samsung Notes cache over ADB, (2) metadata in an image, and (3) sharing all notes as an image. The intent was practical device automation — grab an image from Samsung Notes and examine its metadata.
+
+**What landed:**
+- Probed Samsung Notes data directory `/data/data/com.samsung.android.app.notes/` → Permission denied for shell uid 2000 (F-044: root-manager presence ≠ active root confirmed)
+- `run-as com.samsung.android.app.notes` → "package not debuggable", cannot access internal storage
+- Screenshots via `android_ctl.sh shot` captured foreground; initial attempts showed OpenCode TUI, not Samsung Notes
+- Launched Samsung Notes via ADB; note list showed 1 account "Digivas.ser…" with 1 note, but note canvas was genuinely blank/white
+- Attempted "share as image" from Samsung Notes → produced truncated `.tmp` files in WhatsApp Business `.Shared` directory (`.enc.tmp` files, incomplete JPEGs)
+- Recovered `a.jpg` (946×1280) and `c.jpg` (1254×1254) from `.Shared` — both TRUNCATED (no JPEG EOI `ffd9`), no EXIF metadata
+- Camera images (from device DCIM) have full EXIF: Samsung Galaxy S24 FE, firmware S721BXXSFEZJ1, timestamp 2026:11:23 11:30:57+02:00, orientation 6, ICC profile, XMP from Google Photos, exposure settings (ISO 2500, focal length), HDR gain map — but **GPS IFD absent**
+- Found that Samsung Notes stores all attachments in app-private encrypted storage; shell uid 2000 cannot read `/data/data/...`
+- Share-as-image from Samsung Notes strips metadata and produces partial/truncated output; shared payloads land in WhatsApp Business `.Shared` as `.enc.tmp` files in progress
+- `find /sdcard -type f -mmin -120` returned empty = INCONCLUSIVE (toybox find permission stops on Android/data); verified `find /sdcard/DCIM -name "*.png"` works (0 PNGs, only .jpgs)
+- WhatsApp Business share left partial files; full download requires `whatsapp download <msg-id> --chat <JID>` CLI command (not yet exercised)
+
+**Open threads:**
+- The exact location/completed state of the shared image — share attempts were incomplete/.tmp; user may need to re-share deliberately to get a complete file
+- Whether a completed share-to-file existence (e.g. via "Save to Files" in share sheet) is present on shared storage; not yet verified
+- How to reliably extract images from Samsung Notes internal storage (requires root / UI export; not available via shell uid 2000)
+- Whether the user's note actually contains content (on this device the note is blank/white; may differ per user)
+
+**Do not repeat:**
+- Do not re-probe `/data/data/com.samsung.android.app.notes/` without root — permission denied for uid 2000 (lab rule F-044)
+- Do not treat an empty `find` over /sdcard as "no files" — it is INCONCLUSIVE per F-012 (signal-36 / exposure = spawn count); use targeted `-maxdepth` scans instead
+- Do not assume `run-as` will work — gate: package not debuggable (verified 2026-11-22)
+- Do not report truncated `.tmp` files as complete images — they are partial write artifacts (verified by tail checking for `ffd9` EOI marker)
+- Do not skip the `whatsapp download` CLI path if the user later wants the full shared media from WhatsApp Business
