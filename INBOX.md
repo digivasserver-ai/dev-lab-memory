@@ -1066,3 +1066,32 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-11-24T00:00:00Z — relayed from Samsung Cloud shared note invite (ses_df3b2af49ffe0mzVX3vtWt79fT)
+
+**Context for a fresh context:**
+- Session opened with Samsung Cloud shared note invite link and Mega cloud login request
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervises 31 services, memory repo at /root/dev-lab-memory, mirrors on GitHub+GitLab
+- Signal-36 protections (trap '' 36) in place across processes
+
+**What was asked for:**
+- Join Samsung Cloud shared note: https://groupshare.samsungcloud.com/invitation/notecoedit/UzhHCvE2ow
+- Log into Mega cloud to focus on gathering metadata from compressed data file called "papers"
+- No assistant tool calls were made in this session; 2 user turns recorded
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (2 user turns)
+- Handoff entry written to /root/relay_out/ses_df3b2af49ffe0mzVX3vtWt79fT.md per house style (INBOX.md)
+- No files changed, no scripts modified, no commits or tags in the memory repo
+- User intent documented: Samsung Cloud shared note access and Mega cloud metadata gathering
+
+**Open threads:**
+- Mega cloud login and "papers" file access not verified beyond session text
+- Samsung Cloud shared note acceptance flow not explored
+- No scripts or commits produced from this session
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not repeat this relay without fresh session data from opencode.db
