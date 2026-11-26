@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-26T08:31:51Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-26T09:01:51Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
