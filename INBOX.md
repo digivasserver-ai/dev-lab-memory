@@ -1126,3 +1126,37 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume `run-as` will work — gate: package not debuggable (verified 2026-11-22)
 - Do not report truncated `.tmp` files as complete images — they are partial write artifacts (verified by tail checking for `ffd9` EOI marker)
 - Do not skip the `whatsapp download` CLI path if the user later wants the full shared media from WhatsApp Business
+## 2026-11-26T16:02:22Z — relayed from Xiaomi Redmi 3 ROM prep (ses_de76ec67affe1X6U6XikZkNesw)
+
+**Context for a fresh context:**
+- Session started with user downloading a ROM for "xaimi redme3" (identified as Redmi 3 / ido, MSM8936) intending to flash via sdcard
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37, Tailscale 100.76.192.70, loop_watchdog supervises 32 services
+- Memory repo at /root/dev-lab-memory, mirrors on GitHub+GitLab, signal-36 protections in place (trap '' 36, retry-in-parent)
+- User asked: "can you prep the rom"
+
+**What was asked for:**
+- Prepare/prep the downloaded Redmi 3 ROM for flashing via sdcard
+- Verify integrity, extract, and make flash-ready
+
+**What landed:**
+- ROM extracted to `/root/artifacts/ido-rom/ido_xhdpi_global_images_V9.6.2.0.LAIMIFD_20180813.0000.00_5.1_global/` (2.1 GB, 29 files, verified against archive)
+- `MANIFEST.sha256` generated with per-image SHA-256, all 22/22 images pass `sha256sum -c`
+- `FLASH-RUNBOOK.md` written in the ROM dir documenting package nature, integrity checks, and two flashing routes
+- MD5 of tgz matches filename suffix `d59f3258390e7cc5b9fe22452c7b0060` (VERIFIED)
+- EDL manifest refs (20 files from `rawprogram0.xml`) all present on disk (VERIFIED)
+- `fastboot devices` returns empty — proot cannot open `/dev/bus/usb` (permission denied); no device attached to host phone's USB port
+- Session recorded extensive reasoning on fastboot vs EDL routes, partition maps, and sdcard limitations
+
+**Open threads:**
+- User needs to decide which flashing route to take (see runbook); no flash attempted from this proot
+- If bootloader is unlocked → Route A: `fastboot oem device-info` then `./flash_all.sh`
+- If bootloader is locked → Route B: EDL/9008 via MiFlash or QFIL with `prog_emmc_firehose_8936.mbn`
+- Whether user has a Windows/Linux PC, and whether the Redmi 3's bootloader is unlocked
+- sdcard can only transport the tgz to a PC; it cannot be flashed from sdcard with this package format
+
+**Do not repeat:**
+- Do not treat sdcard flashing as viable — this is a fastboot/EDL package, not a recovery zip; Mi Recovery and TWRP refuse the format
+- Do not assume mirror parity without running `memory sync` and checking `git rev-list --count origin/master..master` vs `gitlab/master`
+- Do not interpret empty probe results as conclusive — signal 36 exposure = process count, not length; empty git diff = INCONCLUSIVE
+- Do not commit credential-shaped strings, tokens, or keys to the memory repo
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
