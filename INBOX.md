@@ -1160,3 +1160,42 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not interpret empty probe results as conclusive — signal 36 exposure = process count, not length; empty git diff = INCONCLUSIVE
 - Do not commit credential-shaped strings, tokens, or keys to the memory repo
 - Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
+## 2026-11-26T17:23:44Z — relayed from Building LLM from LEBA data (ses_de7313ee5ffey2HiEzmxVslXZL)
+
+**Context for a fresh context:**
+- Session opened with user asking to "open filepath to emulated storage and look at LEBA file and the txt document i want to build a llm off data and related data"
+- Lab was in active state: 31 supervised services per watchdog, root 188G/225G (84%), memory sync running
+- Kazang session expired (response_code 8), blocking vends until re-auth
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- User intent: build an LLM from the LEBA data archive (426 PDF pages, ~2MB text, 45 Notes PDFs)
+- OpenCode session in dev-unlimited mode with signal-36 protections active
+
+**What was asked for:**
+- Open emulated storage and examine LEBA files (PDFs and text documents)
+- Build an LLM from the LEBA data and related lab data
+- Index/corpus build to make the data searchable
+- Split merged PDF discovery (579-page "book" = 504 book pages + 75 pages owner docs)
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, 1 user turn)
+- Corpus build scripts updated: build_corpus.py split the merged PDF at page 505 (SPLIT_AT = {"thelinuxcommandline_261126_125529_261126_131017.pdf": 505})
+- The 579-page "book" was found to be a merged scrapbook: pages 1-504 are *The Linux Command Line* (2nd edition), pages 505-579 are owner's own documents (Kazang Online API v1.0, Parts to Purpose letters, NPC registration guide, business emails)
+- Before the split, every citation of that material incorrectly read "thelinuxcommandline.pdf"
+- Two book copies turned out to be the same edition → chunk dedupe collapsed them to one (844 chunks)
+- README.md updated with split discovery (9 → 43 LEBA PDF docs, 5 584 total chunks vs prior 5 570)
+- wiki/LEBA-CORPUS-AND-LOCAL-LLM.md updated with the split finding (VERIFIED 2026-11-26)
+- ask.py retrieval tested: kazang online api error codes returned relevant Zamtel/Spenn taxonomy
+
+**Open threads:**
+- Ollama model pull incomplete (at 65%, ~5 min remaining at time of relay); model not yet available for local backend
+- OCR of 348 screenshots in progress (20/348 complete at time of relay; ~28s each)
+- Full corpus rebuild with OCR integration not yet run
+- Mirror parity between GitHub/GitLab not verified in this session
+- Signal-36 root cause still UNVERIFIED from inside proot; host-side evidence (dmesg, Termux process list) would settle
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell, not subshell
+- Do not treat empty or killed probe results as "absent" — report as INCONCLUSIVE (F-012)
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not invent findings to seem useful; write "not determinable" if not evident from data
+- Do not proceed with kazang vend operations until re-auth completed (response_code 8 blocker)
