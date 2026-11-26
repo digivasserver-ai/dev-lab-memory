@@ -1199,3 +1199,26 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not skip `trap '' 36` first line on any new script (F-010)
 - Do not invent findings to seem useful; write "not determinable" if not evident from data
 - Do not proceed with kazang vend operations until re-auth completed (response_code 8 blocker)
+## 2026-11-26T18:17:02Z — relayed from USB device tree paths listing (ses_de6f16561ffe5XGbOxiUU6GDAK)
+
+**Context for a fresh context:** Lab environment running on Samsung SM-S721B (Galaxy S24 FE) with Android 16 / SDK 37. Main device currently offline at 192.168.1.49:42985. Session started with user sharing USB device tree output from `/sys/bus/usb/devices/` showing topology (bus 1 with hub at 1-1, ports 1-1.2 through 1-1.4). Goal was to identify an "Android 9100i" device from the paths.
+
+**What was asked for:** User shared USB device paths listing and noted "one is a android 9100i". Intent was to identify and potentially interact with an Android 9100i device connected via USB in the lab environment.
+
+**What landed:** 
+- Analyzed USB device tree output: multiple buses, hubs at 1-1, devices on ports 1-1.1 through 1-1.4
+- Confirmed main lab device is SM-S721B Galaxy S24 FE, not Android 9100i
+- Checked ADB status: device offline, emulator-5554 present
+- Reviewed USB-ADB-AND-WORK-PROFILE.md documentation for context
+- Determined USB paths shown are from a host computer's USB tree, not the lab phone
+- No Android 9100i device found in the lab's ADB or USB configuration
+
+**Open threads:** 
+- The actual identity/origin of the "Android 9100i" reference remains unclear — may be from a different host system
+- Need clarification on whether user wants to connect an Android 9100i device to this lab environment
+- USB access from proot is limited (cannot open /dev/bus/usb even as uid 0)
+
+**Do not repeat:** 
+- Do not attempt direct `/sys/bus/usb/devices` access from proot (permission denied)
+- Do not assume USB paths from host sysfs map to lab phone devices
+- Do not interpret empty probe results as conclusive (INCONCLUSIVE per F-012)
