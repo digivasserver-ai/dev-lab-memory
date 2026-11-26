@@ -1233,3 +1233,32 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 **Open threads:** Backup operation itself not executed; device wipe preparation steps unverified; Kazang re-auth status (response_code 8) not addressed.
 
 **Do not repeat:** Do not treat signal-36 exit 164 as clean exit; do not skip trap '' 36 on new scripts; do not assume mirror parity without rev-list check; do not proceed with kazang operations without re-auth (response_code 8 blocker).
+## 2026-11-26T21:48:01Z — relayed from CV for job applications (ses_de63112f6ffebpoLDGxcg6c0V5)
+
+**Context for a fresh context:**
+- Session opened with user asking to create a CV for job applications
+- Lab was in normal operational state: 31 services supervised by loop_watchdog.sh, root 188G/225G (84%), /dev 2.5M/2.7G (1%)
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- No prior scripts, files, or commits from this session; pure relay handoff
+
+**What was asked for:**
+- Create a CV for job applications
+- User wanted help populating CV content from available storage data
+- Three user turns: intent to create CV, repeated intent, request to look at storage data and fill in rest
+
+**What landed:**
+- Session message data extracted from /root/.local/share/opencode/opencode.db session_v2 table (3 user turns)
+- Relay handoff file written to /root/relay_out/ses_de63112f6ffebpoLDGxcg6c0V5.md per house style (INBOX.md)
+- No scripts changed, no commits made, no tags applied
+- No files written to the memory repo, no credential exposure
+
+**Open threads:**
+- CV content population from storage data not completed — user requested storage lookup but no further action taken
+- Deeper exploration of storage data and CV formatting pending future session
+- Signal-36 background killer present at ~15% on short-lived processes (known, mitigations in place)
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in the parent shell
+- Do not ignore the `trap '' 36` requirement on every new script
+- Do not read an empty or killed probe result as "absent" — it is INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful; write "not determinable" if not evident from data
