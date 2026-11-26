@@ -92,8 +92,8 @@ Three decisions worth remembering:
 
 | item | value |
 |---|---|
-| index | `/root/leba-corpus/leba.db`, 172.6 MB, 74 593 chunks |
-| chunks by kind | opencode-session 94 229 · lab-wiki 3 774 · gmail 3 510 · leba-pdf 1 953 · brand 692 · leba-ocr 235 → ~350 · owner-pdf 182 · research 37 · vendor-pdf 29 |
+| index | `/root/leba-corpus/leba.db`, 195 MB, 83 693 chunks, ~25 M tokens |
+| chunks by kind | opencode-session 94 229 · mega 18 654 · lab-wiki 3 778 · gmail 4 249 · leba-pdf 1 953 · gdrive 1 245 · brand 692 · leba-ocr 347 · owner-pdf 182 · research 37 · vendor-pdf 29 |
 | retrieval | < 100 ms, FTS5 bm25 |
 | answer (remote) | `nvidia/nemotron-3-ultra-550b-a55b`, ~5-20 s, cited — **refused for gmail/gdrive/owner-pdf kinds unless `--allow-remote-pii`** |
 | answer (local) | `ollama` 0.40.16 serving CPU-only on `127.0.0.1:11434`, `qwen3:0.6b` |
@@ -110,18 +110,23 @@ OCR chunks are tagged `leba-ocr` so they can be excluded from a query.
 
 ## 4. Why not train (the arithmetic)
 
-Unique text ≈ **2.4 M chars ≈ 600 K tokens**.
+**Corrected 2026-11-26 21:5x: the corpus is no longer 600 K tokens.**
+Extracting every OpenCode session (78 M chars), Mega (10 M) and Gmail (3.5 M)
+took the index to **≈100 M chars ≈ 25 M tokens** of unique text. That changes the
+answer, so the earlier paragraph is kept for the record and corrected below:
 
-* GPT-2 small saw ~9 B tokens — this is **15 000× less**.
-* A LoRA that changes style needs 10-100 M in-domain tokens.
-* Hardware: Exynos 2400, 7 GB RAM, no GPU. `ollama` runs CPU inference
-  (verified: `inference compute id=cpu total="7.1 GiB" available="2.5 GiB"`);
-  a 0.5 B LoRA here is a multi-day CPU job that would memorise, not learn.
-
-So the deliverable is retrieval, not weights. The training route stays open and
-is one command away: `export_jsonl.py` emits `{"text","meta"}` lines ready for
-continued pre-training / LoRA on rented GPU. The pipeline is not the limit; the
-corpus size is.
+- ~~600 K tokens~~ → **25 M tokens**, and it is *in-domain*: the owner's own
+  sessions, mail, notes and repos, not scraped prose.
+- GPT-2 saw ~9 B tokens — still **360× less**, and a 1 B model's base capability
+  comes from that 9 B. 25 M tokens cannot teach a model to reason; it can teach
+  it *voice, vocabulary and domain facts*.
+- Hardware: Exynos 2400, 7 GB RAM, no GPU. `ollama` runs CPU inference (verified:
+  `inference compute id=cpu total="7.1 GiB" available="2.5 GiB"`); a 0.5-1 B LoRA
+  here is a multi-day CPU job, and on a rented GPU a 25 M-token domain LoRA on a
+  1-3 B base is a few hours and genuinely useful.
+- So the honest answer is now: **retrieval is what works today on-device; a
+  domain LoRA is a real, priced option for later**, and `export_jsonl.py` is the
+  bridge (it emits `{"text","meta"}` lines ready for either).
 
 ## 5. Operate
 
