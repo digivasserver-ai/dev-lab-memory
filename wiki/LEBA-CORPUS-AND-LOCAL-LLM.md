@@ -1,0 +1,124 @@
+# LEBA corpus → grounded local LLM
+
+**Built 2026-11-26. Owner ask: "build an LLM off the data and related data".**
+Delivered: a retrieval index over every text source the lab owns, plus a
+grounded answer step that runs on a local model or a remote one. **No model was
+trained** — §4 gives the arithmetic for why that is correct at this size, not a
+cop-out.
+
+Owner doc and code: `/root/leba-corpus/` (`README.md`, `build_corpus.py`,
+`ocr_batch.py`, `ask.py`, `export_jsonl.py`), CLI `leba-ask`.
+
+---
+
+## 1. The data (VERIFIED 2026-11-26, `ls`/`du`/`pypdf`)
+
+`/sdcard/LEBA` — 409 files, 298 MB:
+
+| kind | n | content |
+|---|---|---|
+| `.jpg` | 348 | phone screenshots: Termux, Chrome/Edge, Samsung Notes, bank apps, X/Facebook |
+| `.pdf` | 52 | 45 Samsung Notes exports, 1 voice transcript (11 pp), 2 copies of *The Linux Command Line*, 1 PyTorch note |
+| `.docx` | 1 | same book, **vector-drawn: 5 791 chars of path coordinates, no text** |
+
+* 1 426 PDF pages → **2.00 M chars** of text layer
+* **1.83 M of those chars are two copies of one book** (504 pp + 579 pp editions)
+* the 45 Notes PDFs total ≈ 180 K chars — the owner's own material: AI
+  conversations, a computer-refurbishment charity business plan ("Parts to
+  Purpose"), an 11-page voice transcript, notes on syntax / binary / PyTorch
+
+**Finding (VERIFIED 2026-11-26): the 579-page "book" is a merged scrapbook.**
+Pages 1-504 are *The Linux Command Line*; pages 505-579 are the owner's own
+documents appended to the same PDF — Kazang Online API v1.0, the Parts to Purpose
+donor and school-handover letters, an NPC registration guide, business emails.
+Before the split every citation of that material read "thelinuxcommandline.pdf".
+`SPLIT_AT` now cuts at page 505 and labels the tail `merged-scrapbook.pdf`
+(91 chunks); the two book copies are the same edition, so chunk dedupe collapsed
+them to one (844 chunks).
+
+"Related data" pulled in: the lab wiki (`/root/dev-lab-memory/**/*.md`, 191 docs),
+`/sdcard/Dev-Lab` brand/copy docs (54), and 4 DeepSeek research exports.
+
+## 2. What the pipeline does
+
+```
+PDF text ──┐
+screenshot OCR ──┤→ clean → redact secrets → 1 400-char chunks (250 overlap)
+lab wiki ──┤    → SHA-256 chunk dedupe → SQLite FTS5 (bm25)
+brand docs ──┤    → ask.py: retrieve top-k → grounded, cited answer
+research ──┘
+```
+
+* `leba-ask "question"` — retrieve + answer with `[n]` citations.
+* `--retrieve-only` — chunks only, no model.
+* `--kind lab-wiki|leba-pdf|leba-ocr|brand|research` — scope the search.
+* `--backend auto|ollama|nvidia|none`.
+
+Three decisions worth remembering:
+
+1. **Chunk dedupe by SHA-256** — two book editions + repeated paragraphs:
+   9 757 raw chunks → 5 584 unique.
+2. **Junk filter by measurement** — the first build indexed `NOTICE.txt`
+   (1.43 M chars of Apache licence, 1 207 chunks) and `gamecontrollerdb.txt`
+   (0.76 M of SDL mappings); both outranked real answers. `SKIP_NAMES` plus a
+   base64 / long-line / printable-ratio test removed 4 200 chunks.
+3. **Redaction at ingest** — 5 secret-shaped strings (live `nvapi-…` keys inside
+   screenshotted curl commands) became `[REDACTED:kind]`. The index holds no key.
+
+## 3. Verified state
+
+| item | value |
+|---|---|
+| index | `/root/leba-corpus/leba.db`, 12.9 MB, 5 584 chunks (grows with OCR) |
+| chunks by kind | lab-wiki 3 767 · leba-pdf 1 953 · brand 692 · research 37 · leba-ocr (growing) |
+| retrieval | < 100 ms, FTS5 bm25 |
+| answer (remote) | `nvidia/nemotron-3-ultra-550b-a55b`, ~5-20 s, cited |
+| answer (local) | `ollama` 0.40.16 serving CPU-only on `127.0.0.1:11434`, `qwen3:0.6b` |
+| OCR | ~25 s/screenshot, resumable, ~2.4 h for 348 |
+
+Spot checks that hit the right source: `aapt2 arm64` → `GTA-SAMP-ARM64-BUILD.md`
++ `EXPOSURE-DRAFTS.md`; `Parts to Purpose` → the charity note; `Ken Thompson` →
+the Unix-history research export; `binary place value` → the syntax/binary note.
+
+**OCR quality caveat (VERIFIED):** tesseract on dark-mode terminal screenshots is
+noisy — `Grok 4.5 xAI |x Bad key` survives, but tables degrade to `kkk`/`yee`.
+Inverting to light-on-dark before OCR is the known improvement, not yet applied.
+OCR chunks are tagged `leba-ocr` so they can be excluded from a query.
+
+## 4. Why not train (the arithmetic)
+
+Unique text ≈ **2.4 M chars ≈ 600 K tokens**.
+
+* GPT-2 small saw ~9 B tokens — this is **15 000× less**.
+* A LoRA that changes style needs 10-100 M in-domain tokens.
+* Hardware: Exynos 2400, 7 GB RAM, no GPU. `ollama` runs CPU inference
+  (verified: `inference compute id=cpu total="7.1 GiB" available="2.5 GiB"`);
+  a 0.5 B LoRA here is a multi-day CPU job that would memorise, not learn.
+
+So the deliverable is retrieval, not weights. The training route stays open and
+is one command away: `export_jsonl.py` emits `{"text","meta"}` lines ready for
+continued pre-training / LoRA on rented GPU. The pipeline is not the limit; the
+corpus size is.
+
+## 5. Operate
+
+```bash
+leba-ask "what did I write about aapt2 on arm64"
+leba-ask --retrieve-only -k 5 "signal 36"
+cd /root/leba-corpus && /root/bin/python3 build_corpus.py   # rebuild index (~10 s)
+./ocr_run.sh                                                # resume OCR
+```
+
+`build_corpus.py` writes `leba.db.tmp` then `os.replace` (atomic, signal-36
+safe). `ocr_run.sh` sets `trap '' 36` and retries; `ocr_batch.py` skips
+already-written images, so a kill costs one screenshot.
+
+## 6. Next steps (not done)
+
+1. Invert + autocontrast before OCR, then re-run once (quality, ~2.4 h).
+2. Supervise `ollama serve` in `loop_watchdog.sh` SVC_TABLE (restart the daemon
+   afterwards — it keeps its old in-memory table).
+3. Expose `ask.py` as an MCP tool (`leba_search`) so every session can query it
+   the way `device-control` exposes UI actions.
+4. Optional: embed with a small ONNX model for semantic recall; BM25 misses
+   paraphrase today.
