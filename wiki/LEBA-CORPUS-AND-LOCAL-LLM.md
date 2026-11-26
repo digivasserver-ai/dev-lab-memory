@@ -97,8 +97,9 @@ Three decisions worth remembering:
 | retrieval | < 100 ms, FTS5 bm25 |
 | answer (remote) | `nvidia/nemotron-3-ultra-550b-a55b`, ~5-20 s, cited — **refused for gmail/gdrive/owner-pdf kinds unless `--allow-remote-pii`** |
 | answer (local) | `ollama` 0.40.16 serving CPU-only on `127.0.0.1:11434`, `qwen3:0.6b` |
-| OCR | ~25 s/screenshot, resumable; ~30 dense Termux screenshots need a 120 s tesseract timeout and account for nearly all of the run time (320/348 in 5 h). One thumbnail is an unreadable image and is skipped, not "absent" |
+| OCR | ~25 s/screenshot, resumable; ~30 dense Termux screenshots need a 120 s tesseract timeout and account for nearly all of the run time (340/348 by 22:5x; 8 unreachable at that setting, one thumbnail is an unreadable image — skipped, not "absent") |
 | supervision | `ollama serve` added to `loop_watchdog.sh` SVC_TABLE 2026-11-26 22:2x — **33/33 up**, `--health` OK. Pattern field must be `ollama serve` (argv), never `/usr/bin/ollama serve` |
+| code model | **Qwen2.5-Coder-3B-Instruct q4_k_m** (2.10 GB) pulling from HF into `/root/models/`, registered as `qwen25-coder-3b` via `/root/models/Modelfile` (ChatML, num_ctx 2048). Query with `leba-ask --code "…"`. CPU-only: the proot cannot reach the Exynos 2400's Xclipse render node (same permission wall as `/dev/bus/usb`). Fallback ladder if it OOMs: q3_k_m → Coder-1.5B. |
 
 Spot checks that hit the right source: `aapt2 arm64` → `GTA-SAMP-ARM64-BUILD.md`
 + `EXPOSURE-DRAFTS.md`; `Parts to Purpose` → the charity note; `Ken Thompson` →

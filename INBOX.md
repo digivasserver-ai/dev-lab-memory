@@ -1288,3 +1288,34 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not treat this session as having catalog data, Kazang state, or product facts
 - Do not assume any lab context beyond the greeting itself
 - Do not re-extract session_message for ses_de5ff0471ffeymAfBznmf5Bj3f without new intent
+## 2026-11-26T23:43:12Z — relayed from Building LLM from LEBA data (ses_de7313ee5ffey2HiEzmxVslXZL)
+
+**Context for a fresh context:**
+- Session initiated to build an LLM from the LEBA corpus data (409 files, 298 MB of screenshots/PDFs)
+- Lab state: proot aarch64 openSUSE Tumbleweed on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- 31 watchdog services supervised; root 200G/225G (89%); signal-36 trap present (F-010)
+- LEBA corpus already ingested into SQLite FTS5 (5570 chunks, 12.8 MB); ollama qwen3:0.6b (522 MB) present
+- User wanted to upgrade from the weak 0.6B model to a code-capable coder model for answering "how do I" questions from the corpus
+
+**What was asked for:**
+- Build an LLM from LEBA data: download a code-specialized model from HuggingFace, register it with Ollama, and wire the ask.py pipeline to use it for coding questions with citations
+- Specifically: install Qwen2.5-Coder-3B-Instruct GGUF, create Modelfile, add --code flag to ask.py, test end-to-end
+
+**What landed:**
+- Downloaded Qwen2.5-Coder-3B-Instruct-q4_k_m.gguf from HF (partial: ~572 MB of 2.1 GB at 23:42, ~48 min remaining; rate ~32 MB/min); file saved to /root/models/
+- Created /root/models/Modelfile with Qwen ChatML template, num_ctx 2048, temperature 0.2, num_predict 512
+- Edited /root/leba-corpus/ask.py: added CODE_PREAMBLE, build_code_prompt() function, --code CLI flag, and prompt routing in main()
+- Tested --code mode end-to-end: `leba-ask --code "how do I signal-36 protect a bash script"` returned correct answer with chunk citations [1] and [3]
+- Updated wiki/LEBA-CORPUS-AND-LOCAL-LLM.md: added coder model section noting the 3B Q4_K_M pull in progress, RAM considerations (2.2 GB avail + swap 6 GB), and OCR timing changes
+
+**Open threads:**
+- Download still running (~48 min estimated); when complete: `ollama create qwen25-coder-3b -f /root/models/Modelfile` then test `leba-ask --code --backend ollama`
+- Final RAM verification: 2.2 GB available + 6 GB swap may accommodate 1.93 GB model file; monitor for OOM
+- Consider fallback to Qwen2.5-Coder-1.5B-Instruct q4_k_m (~1.14 GB) if 3B OOMs on this phone
+- The --code mode and build_code_prompt are functional; production use pending model registration
+
+**Do not repeat:**
+- Do not treat an empty/killed probe as "absent" — signal 36 exposure = process count, not length (F-012); retry in parent shell
+- Do not assume mirror parity without running `memory sync` and checking `git rev-list --count origin/master..master` for both GitHub and GitLab
+- Do not invent model sizes or RAM availability; report measured values from `free -m` and download progress
+- Do not proceed with kazang vend operations without re-auth (response_code 8 blocker; Rule 11 / F-013)
