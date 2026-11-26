@@ -2085,3 +2085,8 @@
 {"ts":"2026-11-26T10:16:51Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-11-26T10:16:53Z","agent":"opencode","action":"gitlab_sync","repo":"digivas.server/dev-lab-memory","result":"ok"}
 {"ts": "2026-11-26T10:17:16Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh: push-only: gitlab at 30d811b (parity OK)", "result": "ok"}
+{"ts": "2026-11-26T10:21:08Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 86% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-11-26T10:21:08Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-26T10:21:08Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-26T10:21:08Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-26T10:21:08Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.93", "result": "ok"}
