@@ -2335,3 +2335,4 @@
 {"ts": "2026-11-26T13:23:08Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
 {"ts": "2026-11-26T13:23:10Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "auto-commit", "result": "ok"}
 {"ts": "2026-11-26T13:24:47Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh rc=1: fatal: unable to access 'https://github.com/digivasserver-ai/dev-lab-memory.git/': Could not resolve host: github.com\npush-only FAILED rc=128 for origin", "result": "error"}
+{"ts": "2026-11-26T13:26:17Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh rc=1: fatal: unable to access 'https://gitlab.com/digivas.server/dev-lab-memory.git/': Could not resolve host: gitlab.com\npush-only FAILED rc=128 for gitlab", "result": "error"}
