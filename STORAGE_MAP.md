@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-26T11:00:18+00:00 | scan_id=2881
+Updated: 2026-11-26T11:19:33+00:00 | scan_id=2882
 
 ## Disks
 
@@ -16,23 +16,23 @@ Updated: 2026-11-26T11:00:18+00:00 | scan_id=2881
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 193G | 32G | 86% | /sdcard |
 
-## /sdcard/Download (42 entries)
+## /sdcard/Download (36 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 42 files, 2225433167 bytes
+- total: 36 files, 2434721491 bytes
 - `.gz`: 8 file(s), 1736855040 bytes
-- `.mp4`: 1 file(s), 485302056 bytes
+- `.mp4`: 1 file(s), 694611092 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
 - `.apk`: 1 file(s), 564672 bytes
 - `.ko`: 2 file(s), 351744 bytes
 - `.log`: 1 file(s), 133824 bytes
-- `(no extension)`: 16 file(s), 55232 bytes
 - `.txt`: 5 file(s), 50303 bytes
-- `.other`: 3 file(s), 10356 bytes
+- `(no extension)`: 12 file(s), 41424 bytes
 - `.zip`: 1 file(s), 6957 bytes
+- `.other`: 1 file(s), 3452 bytes
 - `.jsonl`: 1 file(s), 1057 bytes
-- size rank 1: 485302056 bytes (modified 2026-11-26T11:00:18+00:00)
+- size rank 1: 694611092 bytes (modified 2026-11-26T11:19:33+00:00)
 - size rank 2: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
 - size rank 3: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
 - size rank 4: 287300586 bytes (modified 2026-11-20T17:10:41+00:00)
@@ -44,7 +44,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2881_20261126_110018.md
+- latest terminal_md: /root/sessions/terminal_2882_20261126_111933.md
 - subfolder: /root/sessions/
 
 ## Notes
