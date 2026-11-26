@@ -1262,3 +1262,29 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not ignore the `trap '' 36` requirement on every new script
 - Do not read an empty or killed probe result as "absent" — it is INCONCLUSIVE (F-012)
 - Do not manufacture findings to seem useful; write "not determinable" if not evident from data
+## 2026-11-26T22:43:12Z — relayed from Greeting (ses_de5ff0471ffeymAfBznmf5Bj3f)
+
+**Context for a fresh context:**
+- Session opened with user message "hi" (1 user turn total)
+- No broader lab state extractable from this minimal session data
+- Session began as a pure greeting with no task or product request
+
+**What was asked for:**
+- User initiated with "hi" — greeting-only intent
+- No catalog mapping, no Kazang operations, no scope discovery requested
+- No sales-rep mode activation or relay configuration expected
+
+**What landed:**
+- Session message extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn)
+- Relay handoff file created per house style (INBOX.md)
+- No files changed, no scripts modified, no commits or tags written
+- No credentials, tokens, or keys present in session data
+
+**Open threads:**
+- None — session had no pending work, no requested actions, and no unfinished business
+- No follow-up needed beyond acknowledgment
+
+**Do not repeat:**
+- Do not treat this session as having catalog data, Kazang state, or product facts
+- Do not assume any lab context beyond the greeting itself
+- Do not re-extract session_message for ses_de5ff0471ffeymAfBznmf5Bj3f without new intent
