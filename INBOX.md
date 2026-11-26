@@ -1222,3 +1222,14 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not attempt direct `/sys/bus/usb/devices` access from proot (permission denied)
 - Do not assume USB paths from host sysfs map to lab phone devices
 - Do not interpret empty probe results as conclusive (INCONCLUSIVE per F-012)
+## 2026-11-26T21:11:00Z — relayed from Backup useful data for device wipe (ses_de654661dffe2EqJxHwmmcxOSw)
+
+**Context for a fresh context:** Lab in normal operating state (30 supervised services, root 188G/225G, Kazang session expired rc8, Tailscale 100.76.192.70). Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37.
+
+**What was asked for:** User intended to backup anything useful and prepare for a device wipe on storage. One-turn session with no further actions specified.
+
+**What landed:** Relay handoff entry written to /root/relay_out/ses_de654661dffe2EqJxHwmmcxOSw.md per INBOX.md house style. No scripts changed, no commits, no tags. User turn text extracted: "id like to backup anything usefull and prepare for a device wipe on storage".
+
+**Open threads:** Backup operation itself not executed; device wipe preparation steps unverified; Kazang re-auth status (response_code 8) not addressed.
+
+**Do not repeat:** Do not treat signal-36 exit 164 as clean exit; do not skip trap '' 36 on new scripts; do not assume mirror parity without rev-list check; do not proceed with kazang operations without re-auth (response_code 8 blocker).

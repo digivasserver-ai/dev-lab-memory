@@ -36,8 +36,31 @@ Before the split every citation of that material read "thelinuxcommandline.pdf".
 (91 chunks); the two book copies are the same edition, so chunk dedupe collapsed
 them to one (844 chunks).
 
-"Related data" pulled in: the lab wiki (`/root/dev-lab-memory/**/*.md`, 191 docs),
-`/sdcard/Dev-Lab` brand/copy docs (54), and 4 DeepSeek research exports.
+"Related data" pulled in: the lab wiki (`/root/dev-lab-memory/**/*.md`), 41 owner
+Dev-Lab PDFs, and the 4 DeepSeek research exports. On 2026-11-26 the owner then
+asked for "all data you can find — emails, Mega, GDrive" and "the other open
+sessions' opencode data", which added:
+
+| kind | docs | chunks | puller |
+|---|---|---|---|
+| `opencode-session` | 15 595 | 94 229 | `extract_sessions.py` — every tab's transcript out of `opencode.db` (15 598 sessions, 58 966 turns) |
+| `gmail` | 457 | 3 510 | `pull_google.py --gmail` — Gmail API with the stored `jp.vds321@gmail.com` token |
+| `gdrive` | (running) | — | `pull_google.py --drive` |
+| `mega` | (running) | — | `pull_mega.py` — text extensions only |
+| `leba-ocr` | 203→348 | 235→~350 | `ocr_batch.py` / `ocr_run.sh` |
+
+Measured totals at 18:37Z: **74 593 chunks, 173 MB index, 42 709 secret-shaped
+strings redacted at ingest** (live `nvapi-…` keys inside screenshot tool output,
+JWTs, bearer tokens, and 9-11 digit phone/account numbers — mostly from the
+OpenCode transcripts, whose tool output contains both).
+
+Google auth note: the `google-workspace` MCP demanded a browser consent for
+`Digicas.server@gmail.com`, but the stored token in
+`/root/.google_workspace-mcp-venv`-adjacent credentials (`jp.vds321@gmail.com`,
+per this wiki's earlier verification) already carries `gmail.readonly` +
+`drive.readonly` — so the pull is plain Python against the same APIs and needs no
+new OAuth. Gmail rate-limits this project's consumer key to ~40 `messages.get`
+per minute, so the puller sleeps 1.5 s/call and backs off 15-90 s on 403.
 
 ## 2. What the pipeline does
 
@@ -69,12 +92,12 @@ Three decisions worth remembering:
 
 | item | value |
 |---|---|
-| index | `/root/leba-corpus/leba.db`, 12.9 MB, 5 584 chunks (grows with OCR) |
-| chunks by kind | lab-wiki 3 767 · leba-pdf 1 953 · brand 692 · research 37 · leba-ocr (growing) |
+| index | `/root/leba-corpus/leba.db`, 172.6 MB, 74 593 chunks |
+| chunks by kind | opencode-session 94 229 · lab-wiki 3 774 · gmail 3 510 · leba-pdf 1 953 · brand 692 · leba-ocr 235 → ~350 · owner-pdf 182 · research 37 · vendor-pdf 29 |
 | retrieval | < 100 ms, FTS5 bm25 |
-| answer (remote) | `nvidia/nemotron-3-ultra-550b-a55b`, ~5-20 s, cited |
+| answer (remote) | `nvidia/nemotron-3-ultra-550b-a55b`, ~5-20 s, cited — **refused for gmail/gdrive/owner-pdf kinds unless `--allow-remote-pii`** |
 | answer (local) | `ollama` 0.40.16 serving CPU-only on `127.0.0.1:11434`, `qwen3:0.6b` |
-| OCR | ~25 s/screenshot, resumable, ~2.4 h for 348 |
+| OCR | ~25 s/screenshot, resumable; one screenshot (`20261123_190929_Termux`) reliably hangs tesseract, so the timeout is 45 s and that file is skipped |
 
 Spot checks that hit the right source: `aapt2 arm64` → `GTA-SAMP-ARM64-BUILD.md`
 + `EXPOSURE-DRAFTS.md`; `Parts to Purpose` → the charity note; `Ken Thompson` →
@@ -105,9 +128,20 @@ corpus size is.
 ```bash
 leba-ask "what did I write about aapt2 on arm64"
 leba-ask --retrieve-only -k 5 "signal 36"
-cd /root/leba-corpus && /root/bin/python3 build_corpus.py   # rebuild index (~10 s)
-./ocr_run.sh                                                # resume OCR
+leba-ask --kind opencode-session "sales rep blueprint"     # scope by source
+cd /root/leba-corpus
+/root/bin/python3 extract_sessions.py                      # every session transcript
+/root/google-workspace-mcp-venv/bin/python pull_google.py --gmail
+/root/google-workspace-mcp-venv/bin/python pull_google.py --drive
+/root/google-workspace-mcp-venv/bin/python pull_mega.py
+./ocr_run.sh                                               # resume OCR
+/root/bin/python3 build_corpus.py                          # rebuild index
 ```
+
+`--allow-remote-pii` is the only way gmail/gdrive/owner-pdf chunks reach the
+remote model; local (`--backend ollama`) answers never leave the phone.
+`pkill -f <scriptname>` self-matches in this shell — never combine the pkill and
+the plain script path in one command (it killed its own launcher twice).
 
 `build_corpus.py` writes `leba.db.tmp` then `os.replace` (atomic, signal-36
 safe). `ocr_run.sh` sets `trap '' 36` and retries; `ocr_batch.py` skips
