@@ -1779,3 +1779,30 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not skip `trap '' 36` first line on any new script (F-010)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both git remotes
+## 2026-11-27T18:01:16Z — relayed from (untitled) (ses_de1d9f2e1fferRn6hbENhidt4L)
+
+### Context for a fresh context
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17 / SDK 37.
+- Storage state at session start: last local scan 3065 @ 2026-11-27T17:57:16Z; root filesystem 204G/225G (91%); 432 disks, 57022 files recorded in storage_map.db; MASTER_MAP.md updated moments ago.
+- Active services: 34 long-lived services supervised by loop_watchdog.sh per its live SVC_TABLE.
+- Instruction layer: always-on references (MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST) loaded; no project files were open prior to this session.
+
+### What was asked for
+- User turn: "Investigate storage implementation in this lab. Read and ground findings in: /root/map_storage.sh, /root/map_storage_loop.sh, /root/map_mega.py, /root/master_map.sh, /root/savepoint.sh, /root/memory_sync.sh, sqlite3 schema of /root/storage_map.db, /root/STORAGE_MAP.md, /root/dev-lab-memory/MASTER_MAP.md. Identify concrete opportunities for shrinking data: dedupe, compression, retention/pruning, smaller representations, log rotation, tarball policy, DB vacuum/compaction, temp cleanup. Tag each finding VERIFIED (with command/file evidence), RECORDED, or DEFECT. Write concise actionable report to /tmp/opencode/storage-shrink-report.md and print short summary."
+- Intent: storage architecture audit across the four stores (local /root, Mega, GitHub, GitLab) with focus on deduplication, compression, retention pruning, DB compaction, and temp cleanup; each finding to be tagged VERIFIED/RECORDED/DEFECT with evidence.
+
+### What landed
+- No actionable report produced at /tmp/opencode/storage-shrink-report.md — the file does not exist on disk after the session concluded.
+- No scripts changed, no commits, no tags recorded in the memory repo.
+- The session completed with 2 message rows in opencode.db (user turn + assistant acknowledgment), but the requested report was not written and the summary was not printed.
+- Key files referenced for grounding: map_storage.sh, map_storage_loop.sh, map_mega.py, master_map.sh, savepoint.sh, memory_sync.sh, STORAGE_MAP.md, MASTER_MAP.md, storage_map.db schema — all present and verifiable, but the analysis and tagging work was not carried through to output.
+
+### Open threads
+- The storage-shrink-report.md report remains undone; the investigative reads of the referenced files are incomplete in terms of output generation.
+- Opportunities for deduplication, compression, retention/pruning, DB vacuum/compaction, log rotation, and tarball policy across the four stores are theoretically identifiable from the live data but have not been tagged or documented.
+- Next session should begin by re-reading the grounding files and producing the tagged report to /tmp/opencode/storage-shrink-report.md.
+
+### Do not repeat
+- Do not assume the report was generated just because the grounding files were read; verify /tmp/opencode/storage-shrink-report.md exists before considering the task complete.
+- Do not re-probe storage_map.db schema or re-read the listed files without a clear output target, to avoid spinning up signal-36 exposure needlessly (batch probes, trap '' 36, atomic writes).
+- Do not manufacture VERIFIED/RECORDED/DEFECT tags without command-level evidence; an empty probe is INCONCLUSIVE per F-012.
