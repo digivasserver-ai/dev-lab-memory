@@ -66,6 +66,40 @@ be replayed into a different screen. Replay speed `--speed` never shortens
 per-gesture `ms`. Kill switch for callers: don't call `play`. Nothing in
 `taprec` writes to the device outside `input tap`/`input swipe`.
 
+### The focus bug is a hardening-relevant finding, not just a bug
+
+The first `focus()` version truncated `dumpsys window` with `head -2`. Android
+emits `mCurrentFocus=null` **first**, then `mFocusedApp=<other app>`, and only
+then `mCurrentFocus=Window{… <real app>}`. It therefore returned
+`com.android.systemui` when `com.android.settings` was focused, defeating the
+package guard. Fixed; re-verified live.
+
+But correcting `focus()` is **not sufficient**, and this is the part worth
+carrying elsewhere:
+
+- `input tap` injects **raw coordinates**. Android does not promise they reach
+  the focused app.
+- A second app holding `android.permission.SYSTEM_ALERT_WINDOW` can layer a
+  window on top (clickjacking / overlay redirection). `focus()` can report app A
+  while the tap lands on app B.
+- On this device **macrion** (`io.github.vibhor1102.macrion`, SmartAutoClicker)
+  has `SYSTEM_ALERT_WINDOW: allow` — and it is the same kind of app you would
+  run alongside `taprec`. `com.android.systemui` holds it too. Currently no
+  `TYPE_APPLICATION_OVERLAY` window is on screen (checked), but the permission
+  exists.
+- `mDisableSecureWindows=false`, so `FLAG_SECURE` **is** honoured; nothing here
+  disables it.
+
+**Hardening applied:** `taprec play` now also checks `overlays()` and refuses
+when any `TYPE_APPLICATION_OVERLAY`, `TYPE_ACCESSIBILITY_OVERLAY`,
+`TYPE_SYSTEM_ALERT` or `TYPE_SYSTEM_OVERLAY` window is present. Focus check +
+overlay check, both fail-closed; `--force` overrides.
+
+**Further hardening that is NOT applied:** verify the tap target by taking a
+fresh UI dump before injecting (costs 7.8 s); dispatch gestures through the
+accessibility API instead of raw coordinates; and never auto-replay a payment
+flow.
+
 ## DeX / second-screen note
 
 This phone is currently in **DeX touchpad mode**: `com.android.systemui/
