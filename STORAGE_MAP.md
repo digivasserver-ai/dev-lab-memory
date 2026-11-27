@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-27T09:28:10+00:00 | scan_id=3009
+Updated: 2026-11-27T09:42:13+00:00 | scan_id=3010
 
 ## Disks
 
@@ -16,11 +16,11 @@ Updated: 2026-11-27T09:28:10+00:00 | scan_id=3009
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 205G | 21G | 92% | /sdcard |
 
-## /sdcard/Download (41 entries)
+## /sdcard/Download (42 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 41 files, 3975054078 bytes
+- total: 42 files, 3975057530 bytes
 - `.gz`: 9 file(s), 1738952192 bytes
 - `.tgz`: 1 file(s), 1242978419 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
@@ -31,7 +31,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.ko`: 2 file(s), 351744 bytes
 - `.log`: 1 file(s), 133824 bytes
 - `.txt`: 8 file(s), 77224 bytes
-- `(no extension)`: 8 file(s), 27616 bytes
+- `(no extension)`: 9 file(s), 31068 bytes
 - `.zip`: 1 file(s), 6957 bytes
 - `.other`: 1 file(s), 3452 bytes
 - `.jsonl`: 1 file(s), 1057 bytes
@@ -48,7 +48,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_3009_20261127_092810.md
+- latest terminal_md: /root/sessions/terminal_3010_20261127_094213.md
 - subfolder: /root/sessions/
 
 ## Notes
