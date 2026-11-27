@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-27T01:14:47+00:00 | scan_id=2953
+Updated: 2026-11-27T01:31:16+00:00 | scan_id=2954
 
 ## Disks
 
@@ -16,15 +16,16 @@ Updated: 2026-11-27T01:14:47+00:00 | scan_id=2953
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 203G | 22G | 91% | /sdcard |
 
-## /sdcard/Download (37 entries)
+## /sdcard/Download (38 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 37 files, 3822896887 bytes
+- total: 38 files, 3935453919 bytes
 - `.gz`: 8 file(s), 1736855040 bytes
 - `.tgz`: 1 file(s), 1242978419 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
 - `.appimage`: 1 file(s), 137144108 bytes
+- `.deb`: 1 file(s), 112557032 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
 - `.apk`: 1 file(s), 564672 bytes
 - `.ko`: 2 file(s), 351744 bytes
@@ -42,11 +43,11 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## .deb highlight
 
-- none found
+- /sdcard/Download/.pending-1796347819-opera-stable_140.0.6074.36_amd64.deb (112557032 bytes, 2026-11-27T01:31:16+00:00)
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2953_20261127_011447.md
+- latest terminal_md: /root/sessions/terminal_2954_20261127_013116.md
 - subfolder: /root/sessions/
 
 ## Notes

@@ -1319,3 +1319,31 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume mirror parity without running `memory sync` and checking `git rev-list --count origin/master..master` for both GitHub and GitLab
 - Do not invent model sizes or RAM availability; report measured values from `free -m` and download progress
 - Do not proceed with kazang vend operations without re-auth (response_code 8 blocker; Rule 11 / F-013)
+## 2026-11-27T01:35:00Z — relayed from Greeting (ses_de562331effeNVkGJo7inhhaxz)
+
+**Context for a fresh context:**
+- Session opened with "hi" then "." — a keepalive/ping-style exchange with no specific task or product request
+- Lab environment: proot aarch64 openSUSE Tumbleweed on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Tailscale 100.76.192.70, loop_watchdog supervising 30 services
+- signal-36 protections in place (trap '' 36 first line of every script per F-010)
+
+**What was asked for:**
+- Greeting/keepalive session initiation
+- No specific task, product inquiry, or catalog formatting request
+- User turns: "hi" and "." — acknowledgment only
+
+**What landed:**
+- Relay handoff file written to /root/relay_out/ses_de562331effeNVkGJo7inhhaxz.md per house style (INBOX.md)
+- Session message data extracted via `sqlite3 /root/.local/share/opencode/opencode.db "SELECT data FROM session_message WHERE session_id='ses_de562331effeNVkGJo7inhhaxz' AND type='user'"`
+- No files changed, no scripts modified, no commits made, no tags applied
+- Confirmed lab environment: 654 apps (175 third-party, 29 disabled), Tailscale 100.76.192.70, ADB main shop accessible
+
+**Open threads:**
+- None — session had no pending work, no requested actions, and no unfinished business
+- No follow-up required beyond acknowledgment
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip `trap '' 36` on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not re-query session_message for same session_id without new intent
