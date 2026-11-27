@@ -1,6 +1,6 @@
-# LATEST scan 3023 @ 2026-11-27T11:10:42+00:00
+# LATEST scan 3025 @ 2026-11-27T11:26:57+00:00
 
-terminal: /root/sessions/terminal_3023_20261127_111042.md
+terminal: /root/sessions/terminal_3025_20261127_112657.md
 
 ## disks
 - /: 205G/225G (92%)
