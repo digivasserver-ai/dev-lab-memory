@@ -1,9 +1,9 @@
-# LATEST scan 3046 @ 2026-11-27T14:48:39+00:00
+# LATEST scan 3048 @ 2026-11-27T15:03:30+00:00
 
-terminal: /root/sessions/terminal_3046_20261127_144839.md
+terminal: /root/sessions/terminal_3048_20261127_150330.md
 
 ## disks
-- /: 206G/225G (92%)
+- /: 205G/225G (92%)
 - /dev: 2.5M/2.7G (1%)
 - /linkerconfig/ld.config.txt: 1.4M/3.4G (1%)
 - /vendor: 1.3G/1.3G (100%)
@@ -11,7 +11,7 @@ terminal: /root/sessions/terminal_3046_20261127_144839.md
 - /product: 1.6G/1.6G (100%)
 - /odm: 676K/676K (100%)
 - /apex: 32K/3.4G (1%)
-- /sdcard: 206G/225G (92%)
+- /sdcard: 205G/225G (92%)
 
 ## .deb
 - opera-stable_140.0.6074.36_amd64.deb (150054032)
