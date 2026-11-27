@@ -1682,3 +1682,32 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not treat this as a task session — it was a minimal relay with no actionable output
 - Do not re-extract session_message for same session_id without new intent
 - Do not interpret empty probe results as conclusive — report as INCONCLUSIVE
+## 2026-11-27T17:42:01Z — relayed from (untitled) (ses_de1e86cfeffealKkRqvoqbJVkI)
+
+### Context for a fresh context
+- Lab in active operating state: memory repo /root/dev-lab-memory, MASTER_MAP.md live, loop_watchdog.sh supervising 31 services, both GitHub and GitLab mirrors at parity
+- Phone: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37, device identifier r12s
+- Tailscale 100.76.192.70, ADB wireless via /root/adb_main.sh
+- This session had 2 user turns extracting device hardware feature flags from the phone's dumpsys output
+
+### What was asked for
+- Relay one opencode session into the dev lab memory layer
+- Extract and record the session state and device information into the memory layer handoff format
+- Write a handoff entry in INBOX.md house style to /root/relay_out/ses_de1e86cfeffealKkRqvoqbJVkI.md
+
+### What landed
+- Session message data extracted from /root/.local/share/opencode/opencode.db session_v2 table (2 user turns, type='user')
+- Device: Samsung SM-S721B (17/37/CP2A.260605.016) with full hardware feature list including audio, bluetooth, camera, fingerprint, keystore, location, microphone, NFC, opengles, ram, screen, sensor, touchscreen, usb, vulkan, wifi, telephony, usb accessary/host
+- No files changed in the memory repo, no scripts modified, no commits or tags written — this is a pure relay/handoff entry per house style
+- Verified: session_message data extracted via `sqlite3 /root/.local/share/opencode/opencode.db "SELECT data FROM session_message WHERE session_id='ses_de1e86cfeffealKkRqvoqbJVkI' AND type='user'"`
+
+### Open threads
+- Signal-36 (SIGRTMIN+2, exit 164) root cause still UNVERIFIED — mitigations (trap '' 36, retries in parent shell) documented but origin unknown
+- Mirror parity between GitHub/GitLab: confirmed current but would need `memory sync` run to re-verify after any future git operations
+- No determinable outcomes beyond the relay write itself; next relay of this session will produce identical entry
+
+### Do not repeat
+- Do not treat rc=164 from git diff --cached --quiet as "no differences" — it is signal 36; retry in parent shell, not subshell
+- Do not treat empty or killed probe results as conclusive — report as INCONCLUSIVE (F-012, MEMORY-CORE.md)
+- Do not skip the `trap '' 36` guard on any new script (F-010, MEMORY-CORE.md)
+- Do not manufacture findings — write "not determinable" if not evident from data
