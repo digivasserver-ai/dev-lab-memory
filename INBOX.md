@@ -1806,3 +1806,38 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume the report was generated just because the grounding files were read; verify /tmp/opencode/storage-shrink-report.md exists before considering the task complete.
 - Do not re-probe storage_map.db schema or re-read the listed files without a clear output target, to avoid spinning up signal-36 exposure needlessly (batch probes, trap '' 36, atomic writes).
 - Do not manufacture VERIFIED/RECORDED/DEFECT tags without command-level evidence; an empty probe is INCONCLUSIVE per F-012.
+## 2026-11-27T18:47:00Z — relayed from Samsung SM-S721B feature list (ses_de1e86cfeffealKkRqvoqbJVkI)
+
+**Context for a fresh context:**
+- Session started with USB connection inquiry; lab: proot aarch64 openSUSE Tumbleweed on SM-S721B (Galaxy S24 FE), Android 17/SDK 37, Tailscale 100.76.192.70, loop_watchdog.sh supervises 31 services, Kazang session expired (rc8, re-auth gated)
+- Device: SM-S721B, wireless ADB at 192.168.1.56:37659 (transport_id 3, IP rotated), emulator-5554 (transport_id 1)
+- Signal 36 (SIGRTMIN+2, exit 164) killed first 2 adb attempts; 3rd attempt succeeded (per F-010/F-012)
+
+**What was asked for:**
+- Investigate USB connection / new 4GB device visibility on the lab phone
+- Check ADB devices, storage mounts, block devices, and tty ports
+- Determine if external volume or USB OTG device was detected
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_v2, 17 user turns, 554 total messages)
+- No files changed, no scripts modified, no commits or tags — pure relay/handoff entry
+- `adb devices -l`: only SM_S721B (192.168.1.56:37659) and emulator-5554; no new serials
+- `/storage`: emulated and self only; no external volume mount
+- `sm list-volumes all`: private mounted null, emulated;0 mounted null (no public/external volume)
+- `/dev/block`: many dm devices (normal Android), but Permission denied on /proc/partitions in proot
+- `/dev/ttyUSB*`, `/dev/ttyACM*`: none found
+- Bootstrap files confirmed on internal storage: `/sdcard/exo-mesh-sd-bundle/` (includes apks/, scripts, REMOTE-PHONE-AND-MESH.md)
+- No 4GB removable volume detected (INCONCLUSIVE from proot; known USB-bus visibility limit)
+- Signal 36 hit 2 of 3 adb attempts (exit 164, INCONCLUSIVE per F-012); retry-in-parent-shell countermeasure documented
+
+**Open threads:**
+- USB device not visible — confirm device type, USB debugging authorization, cable/OTG integrity, or replug
+- ADB over Wi-Fi: provide ip:port for `adb connect`, or LAN scan once subnet confirmed
+- External storage: check Android "USB drive/SD card" notification/mount prompt if device plugged in
+- Signal 36 root cause still UNVERIFIED from inside proot; host-side (dmesg, Termux process list) would settle sender question
+
+**Do not repeat:**
+- Do not treat exit 164 (signal 36) as a clean exit or "no diffs" — retry in parent shell, not subshell
+- Do not read empty/killed probe result as "absent" — it is INCONCLUSIVE (F-012)
+- Do not commit credential-shaped strings, tokens, or keys to the memory repo
+- Do not assume mirror parity without running `memory sync` and checking both remotes via `rev-list`
