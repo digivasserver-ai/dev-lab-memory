@@ -1551,3 +1551,33 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not treat rc=164 from git as "no diffs" — it is signal 36; retry in parent shell, not subshell
 - Do not clear stale index.lock without checking `ps -eo pid,comm` for live git process
+## 2026-11-27T07:30:12Z — relayed from (untitled) (ses_de41aba40ffe1jC04cZUJnVnj9)
+
+**Context for a fresh context:**
+- Session opened with two user turns: first requesting GitHub page updates for current work and community project additions, then a greeting "hi"
+- No assistant response landed — free usage limit (429) terminated the assistant mid-reasoning
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37, Tailscale 100.76.192.70
+- Loop watchdog supervises 31 services; memory repo at /root/dev-lab-memory; GitHub+GitLab mirrors in active state
+- Signal-36 (SIGRTMIN+2, exit 164) background killer present at ~15% on short-lived processes; trap '' 36 in effect
+
+**What was asked for:**
+- User intended to update a GitHub page to display current work and community project additions, then upload them
+- Follow-up "hi" was a simple greeting with no further actionable intent
+- No assistant output was produced due to the usage limit hit
+
+**What landed:**
+- Relay handoff entry written to /root/relay_out/ses_de41aba40ffe1jC04cZUJnVnj9.md per house style (INBOX.md)
+- Session message data extracted via python3 sqlite3 from /root/.local/share/opencode/opencode.db session_message table (2 user turns)
+- No scripts changed, no commits, no tags, no files written to the memory repo
+- Verified: empty/inconclusive probe outcome recorded per F-012 (empty result ≠ "zero"/"absent")
+
+**Open threads:**
+- Assistant free usage limit prevents completion — owner may need to connect a provider or subscribe to OpenCode Go
+- GitHub page update task not completed; no catalog or project artifacts were produced
+- Deeper exploration of community project additions not possible within this session
+
+**Do not repeat:**
+- Do not treat an empty or killed probe result as "zero" or "absent" — it is INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful; write "not determinable" if not evident from data
+- Do not skip the `trap '' 36` guard on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
