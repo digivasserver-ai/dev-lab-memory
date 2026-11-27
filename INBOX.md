@@ -1581,3 +1581,42 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not manufacture findings to seem useful; write "not determinable" if not evident from data
 - Do not skip the `trap '' 36` guard on any new script (F-010)
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-11-27T07:45:14Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Session in build mode orienting Kazang app endpoints and product catalog
+- Extensive in-house relay between build, sales-rep, ops, admin channels via /root/inhouse-send
+- Lab: 30 supervised services under loop_watchdog.sh, Kazang expired (response_code 8), Tailscale 100.76.192.70
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed, Android 17/SDK 37
+- Signal-36 (exit 164) present at ~15% on short-lived processes
+
+**What was asked for:**
+- Relay build session into dev lab memory layer
+- Map Kazang MCP endpoints and product catalog
+- Document payment flows and denominations
+- Set up digishell for cd/export/alias persistence
+- Verify SSH/Tailscale and lab health state
+
+**What landed:**
+- Session transcript extracted from opencode.db (369 user turns, 666 total messages)
+- No files changed, no scripts modified, no commits — pure relay/handoff
+- Kazang endpoint mapping: operator functions (auth, productMenu, executeProduct, Ozow 20066, getBalance, MultiStore, bus ticketing, lotto)
+- Product catalog: 19 top-level categories, 107 sub-categories, 1119 products with method schemas
+- Payment flows documented (both directions with fee structure)
+- Digishell implemented: --digishell lifts cd/export/alias changes back at next prompt
+- SSH over Tailscale verified: tailscaled running, node 100.68.120.2, direct bind 100.76.192.70
+- Signal-36 trap '' 36 convention in place across scripts
+
+**Open threads:**
+- Kazang session expired (response_code 8) — re-auth via /root/kazang_reauth.sh needed before live vend
+- Signal-36 root cause UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place
+- Mirror parity between GitHub/GitLab not checked in this session
+- Sales forward flow pending completion
+
+**Do not repeat:**
+- Do not treat rc=164 as "no differences" — retry in parent shell, not subshell
+- Do not skip trap '' 36 on any new script (F-010, exposure = process count, not length)
+- Do not assume mirror parity without running memory sync and checking both remotes
+- Do not treat empty/killed probes as "absent" — report as INCONCLUSIVE (F-012)
+- Do not vend on R0.00 balance or attempt kazang buy/loadfunds without explicit owner go (Rule 11)
+- Do not re-attribute salesbot wording leaks without verifying bridge sender
