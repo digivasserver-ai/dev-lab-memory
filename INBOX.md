@@ -1841,3 +1841,32 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not read empty/killed probe result as "absent" — it is INCONCLUSIVE (F-012)
 - Do not commit credential-shaped strings, tokens, or keys to the memory repo
 - Do not assume mirror parity without running `memory sync` and checking both remotes via `rev-list`
+## 2026-11-27T19:57:11Z — relayed from Samsung SM-S721B feature list (ses_de1e86cfeffealKkRqvoqbJVkI)
+
+**Context for a fresh context:**
+- Lab proot on Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed, Android 17/SDK 37, Tailscale 100.76.192.70, loop_watchdog.sh supervising 31 services.
+- Session started with device-exploration queries; user had 5 old devices and an SD card to link to EXO build.
+- Signal-36 (SIGRTMIN+2, exit 164) background killer present at ~15% rate on short-lived processes (F-010, F-012).
+
+**What was asked for:**
+- Explore lab setup and storage implementation on shrinking data.
+- Link 5 old devices to EXO build via SD card; establish shell/remote phone connection stored on SD card.
+- Understand ADB wifi setup, device restarts, and GitHub project "parslemouth".
+- Python shell bridge to storage; examine if file on 4GB storage.
+
+**What landed:**
+- Relay handoff entry written to /root/relay_out/ses_de1e86cfeffealKkRqvoqbJVkI.md per INBOX.md house style.
+- No scripts changed, no commits to memory repo, no files modified in /root/dev-lab-memory.
+- Session messages extracted via `sqlite3 /root/.local/share/opencode/opencode.db "SELECT data FROM session_message WHERE session_id='ses_de1e86cfeffealKkRqvoqbJVkI' AND type='user'"`.
+- 43 user turns recorded; session ran from 2026-11-27T17:39:53Z to 2026-11-27T19:57:11Z UTC.
+
+**Open threads:**
+- SD card to EXO build shell link not established; remote phone version on SD card unverified.
+- Device restart root cause undetermined; GitHub "parslemouth" project exploration incomplete.
+- ADB wifi configuration not confirmed end-to-end.
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012).
+- Do not assume mirror parity without running `memory sync` and checking both remotes.
+- Do not manufacture findings to seem useful; write "not determinable" if not evident from data.
+- Trap '' 36 first line of every new script (F-010); exposure = process count, not length; retry in parent shell.
