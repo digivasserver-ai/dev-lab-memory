@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-27T01:31:16+00:00 | scan_id=2954
+Updated: 2026-11-27T02:04:38+00:00 | scan_id=2956
 
 ## Disks
 
@@ -16,16 +16,16 @@ Updated: 2026-11-27T01:31:16+00:00 | scan_id=2954
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 203G | 22G | 91% | /sdcard |
 
-## /sdcard/Download (38 entries)
+## /sdcard/Download (39 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 38 files, 3935453919 bytes
+- total: 39 files, 3972951331 bytes
 - `.gz`: 8 file(s), 1736855040 bytes
 - `.tgz`: 1 file(s), 1242978419 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
+- `.deb`: 1 file(s), 150054032 bytes
 - `.appimage`: 1 file(s), 137144108 bytes
-- `.deb`: 1 file(s), 112557032 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
 - `.apk`: 1 file(s), 564672 bytes
 - `.ko`: 2 file(s), 351744 bytes
@@ -35,6 +35,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.zip`: 1 file(s), 6957 bytes
 - `.other`: 1 file(s), 3452 bytes
 - `.jsonl`: 1 file(s), 1057 bytes
+- `.json`: 1 file(s), 412 bytes
 - size rank 1: 1242978419 bytes (modified 2026-11-26T15:34:14+00:00)
 - size rank 2: 702650848 bytes (modified 2026-11-26T11:19:47+00:00)
 - size rank 3: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
@@ -43,11 +44,11 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## .deb highlight
 
-- /sdcard/Download/.pending-1796347819-opera-stable_140.0.6074.36_amd64.deb (112557032 bytes, 2026-11-27T01:31:16+00:00)
+- /sdcard/Download/opera-stable_140.0.6074.36_amd64.deb (150054032 bytes, 2026-11-27T01:35:16+00:00)
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2954_20261127_013116.md
+- latest terminal_md: /root/sessions/terminal_2956_20261127_020438.md
 - subfolder: /root/sessions/
 
 ## Notes
