@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-27T06:13:25+00:00 | scan_id=2984
+Updated: 2026-11-27T06:24:55+00:00 | scan_id=2985
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 204G | 22G | 91% | / |
+| /dev/block/dm-72 | 225G | 204G | 21G | 91% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,20 +14,20 @@ Updated: 2026-11-27T06:13:25+00:00 | scan_id=2984
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 204G | 22G | 91% | /sdcard |
+| /storage/emulated/0 | 225G | 204G | 21G | 91% | /sdcard |
 
-## /sdcard/Download (39 entries)
+## /sdcard/Download (40 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 39 files, 3972951331 bytes
+- total: 40 files, 3972956926 bytes
 - `.gz`: 8 file(s), 1736855040 bytes
 - `.tgz`: 1 file(s), 1242978419 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
 - `.deb`: 1 file(s), 150054032 bytes
 - `.appimage`: 1 file(s), 137144108 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
-- `.apk`: 1 file(s), 564672 bytes
+- `.apk`: 2 file(s), 570267 bytes
 - `.ko`: 2 file(s), 351744 bytes
 - `.log`: 1 file(s), 133824 bytes
 - `.txt`: 8 file(s), 77224 bytes
@@ -48,7 +48,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_2984_20261127_061325.md
+- latest terminal_md: /root/sessions/terminal_2985_20261127_062455.md
 - subfolder: /root/sessions/
 
 ## Notes
