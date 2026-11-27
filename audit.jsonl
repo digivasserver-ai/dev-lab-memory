@@ -4119,3 +4119,8 @@
 {"ts": "2026-11-27T18:41:07Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "auto-commit", "result": "ok"}
 {"ts": "2026-11-27T18:41:34Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh: push-only: origin at 180f496 (parity OK)", "result": "ok"}
 {"ts": "2026-11-27T18:41:58Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh: push-only: gitlab at 180f496 (parity OK)", "result": "ok"}
+{"ts": "2026-11-27T18:47:06Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 91% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-11-27T18:47:07Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-27T18:47:07Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-11-27T18:47:07Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-27T18:47:07Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
