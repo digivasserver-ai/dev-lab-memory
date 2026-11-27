@@ -1405,3 +1405,35 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not attempt any device interaction, ADB command, APK analysis, or catalog pull from this bare intent.
 - Do not guess at what an "ArCK build" should entail; ask for scope before proceeding.
 - No dead ends were explored, so nothing was falsified.
+## 2026-11-27T14:16:00Z — relayed from Greeting (ses_de4d24c04ffedI2JErgazI23Iw)
+
+**Context for a fresh context:**
+- Session opened with "ho", then user typed "memory sync" one-word command
+- Lab in active state: 30 supervised services (loop_watchdog.sh), root 203G/225G (91%)
+- Memory repo /root/dev-lab-memory active, GitHub+GitLab mirrors at parity
+- Signal-36 trap '' 36 in effect across processes (F-010)
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+
+**What was asked for:**
+- Greeting session — user initiated with "ho" then issued memory sync one-word command
+- Intent: test session relay into dev lab memory layer, verify memory sync executes cleanly
+
+**What landed:**
+- Relay handoff file written to /root/relay_out/ses_de4d24c04ffedI2JErgazI23Iw.md (1 file written)
+- Memory sync executed via /root/memory_sync.sh — rc=0, all green
+- 5 instructions, 64 references, 0 missing; 12/12 canonical files present
+- Defect numbering: 43 entries, all IDs unique
+- Mirrors: GitHub + GitLab both at parity (90f62f0), 0 unpushed
+- No scripts changed, no commits, no tags applied
+- Verified via sqlite3 query: session_message table, user turns extracted from /root/.local/share/opencode/opencode.db
+
+**Open threads:**
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place but origin unknown
+- Mirror parity verified at this snapshot; next sync will re-check
+- No further actions required — session was greeting + memory sync only
+
+**Do not repeat:**
+- Do not treat rc=164 from git as "no diffs" — it is signal 36; retry in parent shell
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not read empty/killed probe as "absent" — INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful
