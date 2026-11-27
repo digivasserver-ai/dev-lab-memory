@@ -12,7 +12,7 @@ Consolidated durable facts from this session. NOT posted publicly. No secrets.
 ## Battery / charging (no-root truth)
 - **X-Charge-Mode** `ImSpiDy/X-Charge-Mode` X1 `X-Charge-Mode-X1.zip` **Magisk module**, 3 modes Slow 1000mA/42C · Balance 2400mA/46C · Fast 3000mA/46C, `su -c "setprop xcharge Slow/Med/Fast"`, FKM `XC_Switch`. **CANNOT install — no root.** `setprop xcharge` blocked, no consumer.
 - **ACC / AccA** `VR-25/acc` GPL-3.0 shell + **`MatteCarra/AccA`** GPL-3.0 Kotlin (`VR-25/AccA` 404), `VR-25/acc-plugins`. **Magisk + root.** reads `/sys/class/power_supply/battery/*`, controls modes. `VR-25/acc-plugins`.
-- **Reading WITHOUT root: `cmd battery get -f current_now|current_average|ac|usb|status|level|temp|counter`** (µA / m°C). `dumpsys battery` `Max charging current=0` NOT actual. `/sys/class/power_supply/battery/*` Permission denied. **`cmd battery set …` FAKES/freezes; `unplug`; `reset`. NOT hardware.** `settings put global super_fast_charging`, `system adaptive_fast_charging`, `global low_power`, `adaptive_power_saving_setting`. Samsung `adaptive_fast_charging=1`, `super_fast_charging`. `ro...` 
+- **Reading WITHOUT root: `cmd battery get -f current_now|current_average|ac|usb|status|level|temp|counter`** (µA / m°C). `dumpsys battery` `Max charging current=0` NOT actual. `/sys/class/power_supply/battery/*` Permission denied. **`cmd battery set …` FAKES/freezes; `unplug`; `reset`. NOT hardware.** `settings put global super_fast_charging`, `system adaptive_fast_charging`, `global low_power`, `adaptive_power_saving_setting`. Samsung `adaptive_fast_charging=1`, `super_fast_charging`.
 - **"increse battery charging"/fast-charge: NOT achievable on this non-rooted Samsung; cannot VERIFY current increase even reading it.** `super_fast_charging=1 adaptive=1 low_power=0`, `super_fast_charging` needs compatible charger. **Only root (Magisk+su) can write `current_max`.** Current ~1.4–1.58A. `temp` ~40–42.5C.
 - **Shizuku ≠ root** (shell 2000, DO). NOT a charging fix. verified `wiki/DEVICE-OWNER-AND-NEW-APPS.md` "DO adds nothing directly; no delta". 
 
@@ -30,5 +30,5 @@ Consolidated durable facts from this session. NOT posted publicly. No secrets.
 - **`mem sync` / `memory sync` = `/root/memory_sync.sh`, rc=0 parity.** 
 - **GitHub posting BLOCKED on token** (fine-grained `pull`-only; `addComment` fail; SSH `id_ed25519_labsh` unauthorized; browser not signed in). **3 upstream drafts** `wiki/PENDING-CONTRIBUTIONS-QUEUE.md`. `taprec`, `gh_contribute`, `pybridge`. 
 - **`taprec`** `/root/bin/taprec`, `wiki/TAPREC.md`, MIT. getevent evdev read; `input tap/swipe`,`-d`; `uiautomator dump` 7.8s; `sec_touchscreen` 1079x2339; `mCurrentFocus` bug; **overlay/TYPE_APPLICATION_OVERLAY clickjacking** + `FLAG_SECURE` + `SYSTEM_ALERT_WINDOW` + `mCanStealTopFocus`; `mDisableSecureWindows=false`. 
-- **`adb push`/`pop` FTP:2121**; `adb sideload` needs sideload+root... 
-- **`mem sync`** run.
+- **`adb push`/`adb pull`**; FTP `.49:2121`; `adb sideload` needs sideload+root... 
+- 
