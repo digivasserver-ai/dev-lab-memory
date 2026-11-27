@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-27T19:18:36+00:00 | scan_id=3077
+Updated: 2026-11-27T19:32:08+00:00 | scan_id=3078
 
 ## Disks
 
@@ -16,11 +16,11 @@ Updated: 2026-11-27T19:18:36+00:00 | scan_id=3077
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 204G | 21G | 91% | /sdcard |
 
-## /sdcard/Download (41 entries)
+## /sdcard/Download (44 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 41 files, 2732077558 bytes
+- total: 44 files, 2732199009 bytes
 - `.gz`: 10 file(s), 1738956234 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
 - `.deb`: 1 file(s), 150054032 bytes
@@ -29,9 +29,9 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.apk`: 1 file(s), 564672 bytes
 - `.ko`: 2 file(s), 351744 bytes
 - `.log`: 1 file(s), 133824 bytes
+- `.zip`: 3 file(s), 124956 bytes
 - `.txt`: 8 file(s), 77224 bytes
-- `(no extension)`: 9 file(s), 31068 bytes
-- `.zip`: 1 file(s), 6957 bytes
+- `(no extension)`: 10 file(s), 34520 bytes
 - `.other`: 1 file(s), 3452 bytes
 - `.jsonl`: 1 file(s), 1057 bytes
 - `.json`: 1 file(s), 412 bytes
@@ -47,7 +47,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_3077_20261127_191836.md
+- latest terminal_md: /root/sessions/terminal_3078_20261127_193208.md
 - subfolder: /root/sessions/
 
 ## Notes
