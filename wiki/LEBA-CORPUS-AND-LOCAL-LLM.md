@@ -150,6 +150,45 @@ remote model; local (`--backend ollama`) answers never leave the phone.
 `pkill -f <scriptname>` self-matches in this shell — never combine the pkill and
 the plain script path in one command (it killed its own launcher twice).
 
+## 6. The offline/online relay (2026-11-27)
+
+Owner asked for "a binary or a unix relay that is both offline and on".
+`/root/leba-corpus/leba_relay.py` + `/root/bin/leba-relay` is it: a unix-socket
+daemon on `/root/leba-corpus/leba.sock`, one JSON line per request, choosing the
+brain per request rather than per process.
+
+| situation | brain used | measured |
+|---|---|---|
+| net up, `backend: auto` | remote, cited | ~5-20 s |
+| net down, `auto` | local `qwen25-coder-3b` | **~72 s real generation, verified** |
+| `backend: ollama` | local always, no network | same |
+| `backend: nvidia` | remote; PII gate still applies | — |
+| `touch /tmp/leba_relay_offline` | forces the local half | — |
+
+Routing unit test (backends faked, decision under test): **4/4 PASS** —
+`offline+auto→ollama`, `online+auto→nvidia`, explicit backend always wins, and
+the PII gate refused `['gmail']` while `allow_remote_pii` answered.
+
+**Defect found and fixed while building it:** the reachability probe hung in DNS
+(`do_sys_poll`) because urllib's timeout covers connect, not name resolution —
+i.e. the "is the network up?" half of the requirement was the part that failed.
+Fixed by bounding the probe with `SIGALRM` (5 s) and caching the verdict 10 s:
+**0.54 s uncached / 0.0002 s cached**.
+
+Other notes: supervised as SVC_TABLE service 34 ("leba relay", pattern
+`leba_relay.py --serve`); the socket file must be removed before a manual start
+or bind fails; it dies with the environment churn (the watchdog daemon restarted
+424 times in that window), so it is a *supervised* endpoint, not a stable one.
+
+**A trap worth recording:** a `#` comment inside `SVC_TABLE` containing double
+quotes becomes a phantom service in the generated MASTER_MAP, because
+`master_map.sh` extracts every quoted line from that array
+(`SVC_NAMES=$(sed -n '/^SVC_TABLE=(/,/^)/p' | grep '"' | cut -d'|' -f1 …)`).
+This produced "covers 35 services (…, # Owner asked for "a relay that is both
+offline and on" 2026-11-27 01:0x., leba relay)" in the live map. Fixed by keeping
+the comment quote-free **and** hardening the parser to
+`grep -c '^[[:space:]]*"'` (backup `master_map.sh.bak-20261127-svcquote`).
+
 `build_corpus.py` writes `leba.db.tmp` then `os.replace` (atomic, signal-36
 safe). `ocr_run.sh` sets `trap '' 36` and retries; `ocr_batch.py` skips
 already-written images, so a kill costs one screenshot.
