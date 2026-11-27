@@ -1655,3 +1655,30 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-11-22T00:09:51Z — relayed from Tag 2026.11.15-r1+apt:android-7 overhaul (ses_de367762fffeFHoi1aTxzzL74R)
+
+**Context for a fresh context:**
+- Session opened with a GitHub Termux bootstrap release URL, followed by "hi", then a duplicate URL
+- Lab was in normal operating state; memory sync and master map active; loop_watchdog supervising 31 services
+- Root partition 188G/225G (84%), /dev 2.5M/2.7G (1%); signal-36 background killer at ~15% on short-lived processes (known, mitigations in place)
+- No active defects requiring immediate attention from this session
+
+**What was asked for:**
+- Relay one opencode session into the dev lab memory layer
+- Record session activity, findings, and any files changed or scripts edited
+- Write a handoff entry in INBOX.md house style to /root/relay_out/ses_de367762fffeFHoi1aTxzzL74R.md
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (3 user turns)
+- Verified INBOX.md house style by reading /root/dev-lab-memory/INBOX.md
+- No scripts changed, no commits, no tags written
+- User turn text captured: bootstrap release URL, "hi", duplicate URL
+
+**Open threads:**
+- Session completed as a pure relay handoff with no determinable outcomes beyond the relay write itself
+- No further actions, scripts, or facts verified beyond the handoff entry
+
+**Do not repeat:**
+- Do not treat this as a task session — it was a minimal relay with no actionable output
+- Do not re-extract session_message for same session_id without new intent
+- Do not interpret empty probe results as conclusive — report as INCONCLUSIVE
