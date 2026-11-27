@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-27T15:03:30+00:00 | scan_id=3048
+Updated: 2026-11-27T15:16:24+00:00 | scan_id=3049
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 205G | 20G | 92% | / |
+| /dev/block/dm-72 | 225G | 204G | 21G | 91% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,20 +14,19 @@ Updated: 2026-11-27T15:03:30+00:00 | scan_id=3048
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 205G | 20G | 92% | /sdcard |
+| /storage/emulated/0 | 225G | 204G | 21G | 91% | /sdcard |
 
-## /sdcard/Download (42 entries)
+## /sdcard/Download (40 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 42 files, 3975057530 bytes
+- total: 40 files, 2732073516 bytes
 - `.gz`: 9 file(s), 1738952192 bytes
-- `.tgz`: 1 file(s), 1242978419 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
 - `.deb`: 1 file(s), 150054032 bytes
 - `.appimage`: 1 file(s), 137144108 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
-- `.apk`: 2 file(s), 570267 bytes
+- `.apk`: 1 file(s), 564672 bytes
 - `.ko`: 2 file(s), 351744 bytes
 - `.log`: 1 file(s), 133824 bytes
 - `.txt`: 8 file(s), 77224 bytes
@@ -36,11 +35,11 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.other`: 1 file(s), 3452 bytes
 - `.jsonl`: 1 file(s), 1057 bytes
 - `.json`: 1 file(s), 412 bytes
-- size rank 1: 1242978419 bytes (modified 2026-11-26T15:34:14+00:00)
-- size rank 2: 702650848 bytes (modified 2026-11-26T11:19:47+00:00)
-- size rank 3: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
-- size rank 4: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
-- size rank 5: 287300586 bytes (modified 2026-11-20T17:10:41+00:00)
+- size rank 1: 702650848 bytes (modified 2026-11-26T11:19:47+00:00)
+- size rank 2: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
+- size rank 3: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
+- size rank 4: 287300586 bytes (modified 2026-11-20T17:10:41+00:00)
+- size rank 5: 241871974 bytes (modified 2026-11-19T17:51:40+00:00)
 
 ## .deb highlight
 
@@ -48,7 +47,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_3048_20261127_150330.md
+- latest terminal_md: /root/sessions/terminal_3049_20261127_151624.md
 - subfolder: /root/sessions/
 
 ## Notes
