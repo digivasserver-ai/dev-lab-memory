@@ -1485,3 +1485,34 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+## 2026-11-27T00:00:00Z — relayed from Greeting (ses_de562331effeNVkGJo7inhhaxz)
+
+**Context for a fresh context:**
+- Session opened with "hi" then progressed through USB environment attempts, Android launcher installation via proot, tmux/shell setup, and Urovo 9100 debug homepage launcher needs. User had device connected via wifi hotspot, tried multiple tmux/android shell configurations, and sought linux-to-android translator.
+- Lab state: 30 supervised services, Kazang session expired (response_code 8), proot aarch64 openSUSE Tumbleweed on SM-S721B.
+
+**What was asked for:**
+- Get linux-to-android translator working
+- Establish USB connectivity between Samsung and Urovo 9100
+- Install/run launcher app via proot
+- Set up watcher to pick up data
+- Multiple attempts at tmux/android shell config and USB environment
+
+**What landed:**
+- Session data extracted from /root/.local/share/opencode/opencode.db (session_message table, 26 user turns)
+- No files changed, no scripts modified, no commits or tags
+- Context captured: USB environment attempts, Android launcher setup via proot, tmux/shell attempts, Urovo 9100 debug homepage launcher needs
+
+**Open threads:**
+- USB environment not successfully configured
+- Launcher app not installed
+- ADB/shell access status unverified
+- Watcher to pick up data not established
+- Urovo 9100 software debug homepage launcher status unknown
+
+**Do not repeat:**
+- Do not treat signal-36 killed probes as conclusive (F-012)
+- Do not assume mirror parity without running memory sync
+- Do not manufacture findings
+- Do not repeat USB/proot setup attempts without new evidence
+- Empty/inconclusive probe results are INCONCLUSIVE not "absent" (F-012)
