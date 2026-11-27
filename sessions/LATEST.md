@@ -1,6 +1,6 @@
-# LATEST scan 3090 @ 2026-11-27T21:29:29+00:00
+# LATEST scan 3091 @ 2026-11-27T21:42:11+00:00
 
-terminal: /root/sessions/terminal_3090_20261127_212929.md
+terminal: /root/sessions/terminal_3091_20261127_214211.md
 
 ## disks
 - /: 204G/225G (91%)
