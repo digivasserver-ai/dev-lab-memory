@@ -5327,3 +5327,8 @@
 {"ts": "2026-11-28T18:30:59Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-11-28T18:30:59Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts": "2026-11-28T18:30:59Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-11-28T18:36:02Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 14 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-28T18:36:02Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-28T18:36:02Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-28T18:36:02Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.94", "result": "ok"}
+{"ts": "2026-11-28T18:36:02Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Self-monitoring active: 2810 cycles completed, 14675 observations accumulated", "result": "ok"}
