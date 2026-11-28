@@ -1,6 +1,6 @@
 # AI Memory V3 — supervised revisit scheduler
 
-**Date** 2026-11-28 · **Evidence** VERIFIED (build, tests, supervision) / RECORDED (decisions) / OPEN (G4, G5)
+**Date** 2026-11-28 · **Evidence** VERIFIED (build, tests, supervision, six fresh-eyes integrity fixes) / RECORDED (decisions) / OPEN (G4, G5, T-10 heartbeat)
 **Code** `/root/ai_memory_v3/` · **Plan** `/root/.opencode/plan/V3-BLUEPRINT.md` (v0.4) · **OpenCode wrapper** `/root/.config/opencode/commands/v3.md`
 
 V3 answers one question: *when was this memory record last considered?* It is a
@@ -116,5 +116,25 @@ through the wrapper. Config changes reload automatically — no OpenCode restart
   Sentinel T-10 (heartbeat chain + gap detector) exists.
 - No cloud inference, no spend, no PII. Only a Merkle root and timestamp would
   ever leave the hub (POPIA/trust argument). Rule 13: generic names to customers.
+
+---
+
+## 7. Fresh-eyes integrity fixes (2026-11-28, VERIFIED)
+
+A separate study found six defects that the original five-defect log and both
+suites had missed: non-atomic `rev` commit unanchoring early cycles (HIGH),
+stale lane results accepted, T3 trusting editable `touchlog`, empty DB failing
+verify, lexicographic "latest root", and an inert `commit --strategy`. All six
+are fixed in `/root/ai_memory_v3/memory_v3.py`: one `BEGIN IMMEDIATE` spans
+cycle + touchlog + rev + digest, T4 checks that digest windows tile `0..n-1`,
+T3 reads hashed `cycle.buckets`, and commit validates cycle/lane/strategy and
+monotonicity. `test_v3.py` §7 adds 10 tamper/rejection cases and all `step`
+calls retry under signal 36. Both suites pass; live `VERIFY OK` reports every
+cycle anchored with only a short trailing window unanchored. Full evidence,
+reproductions and the refuted controls: `wiki/V3-BUG-STUDY.md`.
+
+This strengthens the *record* claim, not the *liveness* claim: T4 proves each
+recorded cycle is in a digest, but nothing yet proves the sweep fired between
+anchors. That remains T-10, and G4/G5 stay OPEN.
 
 **Reproduce:** `cd /root/ai_memory_v3 && V3_DIR=/root/ai_memory_v3 /root/bin/python3 test_v3.py && V3_DIR=/root/ai_memory_v3 /root/bin/python3 memory_v3.py verify`.

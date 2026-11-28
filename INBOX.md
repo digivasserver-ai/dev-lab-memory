@@ -2049,3 +2049,42 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 **Open threads:** IP camera wireless/wps configuration uncompleted; Android second-screen/display approach unproven; GitHub project browsing not saved; battery charging methods not tested; Shizuku automation possibilities unexplored.
 
 **Do not repeat:** GitHub stared-project browsing without save; IP camera WPS/lan config without router access; battery charging increase methods unverified; Android tap-stream approaches without disturbance model; urovo 9100 snapdragon EXO python bridge attempts; fast charge mode experiments; android/github browsing for automation ideas without documentation.
+## 2026-11-28T15:37:32Z — relayed from Samsung SM-S721B feature list (fork #1) (ses_ddd3baf09ffe84oJfvoTeHYMvL)
+
+**Context for a fresh context:**
+- Lab state: proot aarch64 openSUSE Tumbleweed on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Device: SM-S721B, Tailscale 100.76.192.70, loop_watchdog.sh supervising 30+ services
+- Session started with device identification, then moved to Android termux/custom ROM building, SD card/USB file transfer, and V3 memory implementation discussion
+- 106 user turns spanning: tmux sessions, SD card linking, remote phone concepts, battery charging tests, GitHub operations, LoRa AI memory surveillance ideas, old device repurposing, termux/shizuku configurations, and V3 blueprint work
+
+**What was asked for:**
+- User exploring Android device management and custom software deployment across old/ damaged phones
+- Wanted shell link between devices via SD card for file transfer
+- Investigating termux/shizuku for custom Android setups (calendars, alarms, shell script launchers)
+- Discussing V3 memory/implementation architecture (blueprint adjustments, bug studies, quality of design/function)
+- Looking at pipeline approaches for AI memory service latency devices for trail cams/hunters
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, 106 user turns, 426 assistant messages)
+- No files changed, no scripts modified, no commits/tags made — pure relay/handoff entry
+- Verified: assistant made zero tool calls across entire session (all toolcalls INCONCLUSIVE per F-012)
+- Confirmed lab environment: signal-36 protections (trap '' 36) in place, 654 apps (175 3p, 29 disabled), mirror parity unverified
+
+**Open threads:**
+- V3 blueprint/implentation work not completed — user was oriented on architecture but deeper study pending
+- Signal-36 (SIGRTMIN+2, exit 164) root cause still UNVERIFIED — countermeasures (trap '' 36, retries in parent shell) documented but origin unclear
+- Mirror parity (GitHub vs GitLab) not verified in this session; would need `memory sync` run
+- SD card/USB file-link between devices not realized — conceptual only
+
+**Do not repeat:**
+- Do not treat rc=164 from git as "no diffs" — it is signal 36; retry in parent shell, not subshell
+- Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-11-28T15:45:00Z — relayed from Greeting (ses_ddd38ab54ffewb76B3npGSwh74)
+
+- **Context for a fresh context**: Lab was running on aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17 / SDK 37. F-001 host identity confirmed. Memory repo at /root/dev-lab-memory with 9242 commits. Session initiated from opencode session.
+- **What was asked for**: User greeted and requested "devlab init and memsync" — initialize the lab environment and sync the memory layer.
+- **What landed**: No files written, scripts changed, commits, or tags recorded in this session. The user's intent was to trigger initialization and memory sync; no explicit script execution or output is captured in the session log.
+- **Open threads**: Whether to run /root/devlab_init.sh and /root/memory_sync.sh was not confirmed or executed in this session. No artifacts produced.
+- **Do not repeat**: This was a greeting-only session with no substantive lab actions; next session should specify which init/memsync steps to run if needed.
