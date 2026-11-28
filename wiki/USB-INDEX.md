@@ -68,6 +68,7 @@ curl -sS -m 5 localhost:8399/register/device
 ## 6. Open (USB-only)
 
 - Second phone: needs its wireless debugging `IP:port` (or pairing `IP:port` + 6-digit code) before any device implementation can proceed.
+- **Hard blocker (RECORDED 2026-11-28, owner-confirmed):** the second phone has **no working display**, so the ADB-authorisation / pairing-code taps cannot be performed at all. No remote path exists — MTP cannot execute code, the proot cannot open `/dev/bus/usb`, and UI automation only works on devices already ADB-reachable. Remaining options are one-time setup from a PC already trusted by that device, display repair/replacement, or an external display path (DP Alt Mode / SmartView) if the model supports it — all UNVERIFIED. Do not repeat UI instructions for this device, and do not use unlock/fastboot/flash paths to work around it (destructive, out of scope). A clean official Termux arm64 APK is staged at `/root/artifacts/termux/` with provenance, ready for any device that does become reachable.
 - HDMI: working DP-Alt-Mode adapter / known-SuperSpeed cable still to be tested; no live screen mirroring coverage (F-060).
 - Second SSD: size and format remain UNVERIFIED; usable only after off-device repartition/format.
 - Per-uid network logging for Kazang traffic: `force-network-logs` / `force-security-logs` return `logging is not available` (see `DEVICE-OWNER-AND-NEW-APPS.md`).

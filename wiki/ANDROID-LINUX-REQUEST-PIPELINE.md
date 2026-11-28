@@ -1,6 +1,6 @@
 # Android-Linux Request Pipeline — design doc (DRAFT 2026-11-28)
 
-**Status: DESIGN ONLY — nothing built, no device action taken.**
+**Status (updated 2026-11-28): Scope A PROJECT STARTED — A0/A2/A4 implemented & selftested 14/14; A5 supervision NOT done. Scope B remains design only. No device action taken, no watchdog edit, no DB edit.** Project: `/root/request-router/` (README.md, router.py, selftest.py).
 Owner idea (2026-11-28): "This is proot in Linux on Android but has good shell; no one knows the language — maybe we can build our own version of Android Linux where we map the relay or pipeline function to the request."
 
 ## 1. What is already VERIFIED (do not re-derive)
