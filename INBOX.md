@@ -2266,3 +2266,36 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not assume mirror parity without running rev-list checks (F-016b)
 - Do not manufacture findings — write "not determinable" if not evident from data (F-012)
 - Do not include credential-shaped strings, tokens, or keys in handoff files (F-015)
+## 2026-11-28T19:24:50Z — relayed from Connect to 2.4GHz WiFi (ses_ddd18684cffebAIxpXMhRBvII7)
+
+**Context for a fresh context:**
+- Lab phone (SM-S721B, r12s) ADB wireless transport down; phone action needed to restore
+- OpenSUSE Tumbleweed aarch64 proot, 30 watchdog services supervised by loop_watchdog.sh
+- Kazang session re-auth 2026-11-22, balance R0.00; no spend until owner go
+- No system python; scripts use /root/bin/python3 (uv 3.10.21 shim)
+
+**What was asked for:**
+- Connect to 2.4GHz WiFi and configure D-Link DCS-930L camera to link to the lab
+- Set up camera with static IP/DNS; explore WPS/router methods for lab testing
+
+**What landed:**
+- zypper search/install mpc consumed lab time; not WiFi-relevant
+- Multiple shell attempts: apt-get, zypper commands for package management
+- Checked eth0, IP 10.190.71.179 port 80/443 for camera access
+- DNS leak test ran: VPN active, leak detected to 192.168.1.254 vs expected 8.8.8.8
+- Tailscale considered for same WiFi dlink connection
+- Camera LED noted: green=connected, red=not connected
+- User tried WPS, router config, Ethernet, USB approaches
+- Camera connected to router that was offline but emitting WiFi
+- Various IP/configuration probes attempted across termux and proot
+
+**Open threads:**
+- Camera not yet successfully linked to lab WiFi
+- ADB wireless transport still down — phone action needed (toggle Wireless Debugging)
+- Whether termux approach would work for camera config
+- Final camera IP/static DNS assignment unverified
+
+**Do not repeat:**
+- Do not re-try apt/zypper installs unless needed
+- Do not re-run DNS leak test unless VPN state changes
+- Do not re-attempt camera config without first restoring ADB transport
