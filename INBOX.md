@@ -2088,3 +2088,36 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - **What landed**: No files written, scripts changed, commits, or tags recorded in this session. The user's intent was to trigger initialization and memory sync; no explicit script execution or output is captured in the session log.
 - **Open threads**: Whether to run /root/devlab_init.sh and /root/memory_sync.sh was not confirmed or executed in this session. No artifacts produced.
 - **Do not repeat**: This was a greeting-only session with no substantive lab actions; next session should specify which init/memsync steps to run if needed.
+## 2026-11-28T15:47:12Z — relayed from David becham halfway goal (ses_ddd297d8dffe8rVaTQkosUlDwn)
+
+**Context for a fresh context:**
+- Session opened with user asking to "open the youtube video of david becham halfway gola" (typo in original)
+- Lab was in active state: memory sync had just completed (scan 3172, 2026-11-28T15:47:12+00:00), both GitHub and GitLab mirrors at parity
+- loop_watchdog.sh supervising 30 services (SVC_TABLE live count); last map_storage_loop scan at 2026-11-28T15:38:31+00:00
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Key state: 654 apps total (175 third-party, 29 disabled), Tailscale 100.76.192.70, signal-36 trap '' 36 in effect
+
+**What was asked for:**
+- User intent: open a YouTube video of David Beckham scoring a halfway goal
+- Session also included "mem sync" command and "adb launch" actions mixed in
+- No explicit build, product, or catalog work requested; primarily a relay/handoff session
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, 33 messages total, 6 user turns, ~27 assistant turns)
+- No files changed, no scripts modified, no commits or tags made — this is a pure relay/handoff entry per house style
+- User turns captured: "open the youtube video of david becham halfway gola", "mem sync", "open the youtube video of david becham halfway goals", "adb launch" (x2), "the link youtube"
+- Final assistant activity: memory_sync command executed, map updated (2026-11-28T15:47:12+00:00), rc=0
+
+**Open threads:**
+- YouTube video not actually played or verified — session was relay-only, no scrcpy/ playback actions recorded
+- "mem sync" command context: standard memory layer sync; no specific scope or defect targeted
+- "adb launch" actions: not individually verified; could not determine which apps or intents were launched
+- Signal-36 exposure remains (trap '' 36 in effect; ~15% kill rate on short-lived processes inside proot)
+- Mirror parity confirmed at scan 3172 (GitHub === GitLab === local HEAD)
+
+**Do not repeat:**
+- Do not treat an empty or killed probe as a match — INCONCLUSIVE per F-012 (MEMORY-CORE.md)
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking `git rev-list --count` on both remotes
+- Do not manufacture findings — write "not determinable" if not evident from data (F-012, F-015)
+- Do not include credential-shaped strings, tokens, or keys in handoff output
