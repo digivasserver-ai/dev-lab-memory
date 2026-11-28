@@ -1,0 +1,73 @@
+# USB index — one map of every USB fact and tool in the lab
+
+**Built 2026-11-28** as a consolidation, not a new investigation. Every row carries its own
+evidence tag and points to the owner doc where the command output lives. Do not hand-edit generated
+maps (`MASTER_MAP.md`, `STORAGE_MAP.md`); this page is a durable reading-order entry.
+
+## 1. The two USB roles — never conflate
+
+| role | what it means here | what the proot can do |
+|---|---|---|
+| **phone as USB device** (to a host PC) | ADB-over-USB appears as `emulator-5554` in `adb devices -l`; the phone may expose MTP, ADB, RNDIS — `sys.usb.config` showed `mtp,adb` (2026-11-23) and later `rndis,adb` (2026-11-28) | can run `adb -s emulator-5554 shell ...` — the functionfs link works; **cannot** open `/dev/bus/usb` even as uid 0 (Permission denied) |
+| **phone as USB host** (external disks, docks, another phone) | Android's `dumpsys usb` host manager lists attached devices; `/dev/bus/usb/001/...` exists on the Android side | **cannot** reach the host bus: proot has no `/dev/bus/usb`; sysfs descriptors are Permission denied for uid 2000 even over adb (`lsusb` prints nothing = INCONCLUSIVE, not "no devices") |
+
+Rule: `authorisation identity = ro.product.device` (e.g. `r12s`), **never** the transport name
+(MEMORY-CORE F-003). The wireless ADB port rotates on every debugging restart; the USB transport is
+always named `emulator-*`. A script that picks "the first device" can silently switch transports.
+
+## 2. Known USB devices and outcomes
+
+| device / situation | verdict | tag | owner doc |
+|---|---|---|---|
+| **Seagate ST380215**, 80 GB spinning disk, `ntfs3` mounted `ro` then unmounted | not a metadata tier: read-only mount, `/mnt/media_rw/*` denied for uid 2000, invisible in proot, and spinning rust behind a USB bridge | VERIFIED 2026-10-09 | `USB-DRIVE.md` |
+| **second SSD** (`disk:8,96`, vold `size=-1`, `volumeCount=0`, `sgdisk failed to scan`) | never mounted; size and filesystem **UNVERIFIED** because uid 2000 cannot read sector 0. Repair needs a PC, not this lab | VERIFIED diagnosis / UNVERIFIED size+format | `USB-DRIVE.md` |
+| **USB-C hub/dock** (RTL8153B NIC, GL3510 hub, CS5366 DP→HDMI) + Acer monitor | dock enumerated and USB power/ NIC worked, but `port0.0` never appeared, `card1-DP-1` stayed `unknown/disabled/Off`, `mHdmiPlugged=false` across three hotplug events. Addendum: board *is* DP-Alt-Mode capable, so a USB-2.0-only cable is back in scope | VERIFIED observation / RECORDED capability | `USB-C-HDMI-NO-VIDEO.md` |
+| **second phone attached in MTP mode** to the lab handset (2026-11-28) | lab phone's USB **host** manager saw a Samsung Android device exposing **MTP + CDC ACM** at `/dev/bus/usb/...`; that is file transfer, **not ADB**, and the proot cannot reach the host bus. Wireless ADB pairing is the only viable path for a second phone | VERIFIED 2026-11-28 | `OPXFLASHER-ASSESSMENT.md` (device-test section) |
+| **lab phone USB ADB** | Android side already configured (`adb_enabled=1`, `adbd running`, `sys.usb.config=mtp,adb`); `emulator-5554` is a working ADB transport; no root (`uid=2000(shell)`) | VERIFIED 2026-11-23 | `USB-ADB-AND-WORK-PROFILE.md` |
+
+## 3. Tools (read-first list)
+
+| path | purpose |
+|---|---|
+| `/root/adb_main.sh` | resolves the lab phone by `product:r12s`; bounded (8 s), never hardcodes the rotating wireless port |
+| `/root/adb_tv.sh` | the secondary lab TV (`DVB99OB`) — different ADB target, do not mix |
+| `/root/usb_adb.py` | USB-transport-only helper (`shell`, `devices`, `push`, `pull`, `info`), single signal-36-protected process, refuses to guess between transports |
+| `/root/hdmi_probe.sh`, `hdmi_probe3.sh`, `hdmi_probe4.sh`, `hdmi_watch.sh`, `hdmi_sniff.sh` | USB-C/DP hotplug diagnosis; every one starts with `trap '' 36`. Re-run: `bash /root/hdmi_probe3.sh && bash /root/hdmi_sniff.sh 120` |
+| `/root/devspace/scripts/android_device_intake_v2.py` | read-only device characterization for the OPxFlasher test; V2 guardrails, fingerprint-only identifiers, no device writes |
+| `/root/endpoint_sync.py` + `:8399` | endpoint receiver for wireless ADB auto-reconnect; `curl -s localhost:8399/register/device` |
+| `/root/loop_watchdog.sh --status/--health` | supervision + heartbeat check for the ADB autoconnect chain (derive service count live — F-036) |
+
+Related runbooks: `ADB-LINK-VIA-SHELL.md` (mDNS/pairing/endpoint recovery),
+`METADATA-TIER.md` (why local reads beat every USB path), `OPXFLASHER-ASSESSMENT.md` (device-test
+gate), `DEVICE-OWNER-AND-NEW-APPS.md` (per-uid network logging unavailable).
+
+## 4. Decision rules and traps
+
+1. **MTP is not ADB.** A device in media-transfer mode cannot be reached as a debug device; pairing over wireless ADB is required.
+2. **USB-only second phone is unavailable from this proot** — no `/dev/bus/usb`, and `termux-usb` fails from inside the proot (`app_process: Operation not permitted`). Run it only from real Termux, and remember it enumerates *host* devices, a different role from ADB-over-USB.
+3. **Empty `lsusb` output is INCONCLUSIVE** (F-012), not "no USB devices". Infer host state from `dumpsys usb` and directory presence (`port0.0` = DP alt mode negotiated), never from a blank probe.
+4. **No root on device:** `setprop sys.usb.config` fails `Must be root`; raw block reads and repartition/format are out of reach and destructive if attempted elsewhere.
+5. **Permission denied ≠ absent.** `/sys/class/typec/**` and `/dev/block/sd*` are SELinux/uid-2000 barriers from both sides; do not re-derive facts already parsed in the owner docs (F-070).
+6. **Signal 36:** every shell script begins `trap '' 36`; batch probes — exposure is spawn **count**, not process length (F-010).
+7. **Hard boundary:** no `flash`, `unlock`, `root`, debloat, repartition, format, or restore command while testing. Read-only enumeration and dry-run only.
+
+## 5. Reproduce (bounded, read-only)
+
+```sh
+trap '' 36
+adb devices -l
+adb mdns services | head -20
+/root/adb_main.sh shell getprop sys.usb.config
+/root/adb_main.sh shell dumpsys usb 2>/dev/null | grep -E 'current_functions=|IsHostConnected|IsDeviceConnected|kernel_state='
+/root/adb_main.sh shell 'dumpsys mount | grep -E "ST38|fsType=ntfs"'
+ls -ld /dev/bus/usb 2>&1                    # proot: Permission denied
+python3 /root/usb_adb.py info
+curl -sS -m 5 localhost:8399/register/device
+```
+
+## 6. Open (USB-only)
+
+- Second phone: needs its wireless debugging `IP:port` (or pairing `IP:port` + 6-digit code) before any device implementation can proceed.
+- HDMI: working DP-Alt-Mode adapter / known-SuperSpeed cable still to be tested; no live screen mirroring coverage (F-060).
+- Second SSD: size and format remain UNVERIFIED; usable only after off-device repartition/format.
+- Per-uid network logging for Kazang traffic: `force-network-logs` / `force-security-logs` return `logging is not available` (see `DEVICE-OWNER-AND-NEW-APPS.md`).
