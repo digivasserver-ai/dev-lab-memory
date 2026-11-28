@@ -38,6 +38,23 @@ commit date 2026-11-28, message "Flash: stop when the PC's fastboot asks for fet
 
 **Reference-only.** Do not run `flash`, `unlock`, `root`, `apps debloat`, or `restore-rom` against the lab phone: it is an unsupported device and those actions are destructive. No code was borrowed (GPL-3.0-or-later obligations would attach). No contribution was made. This is a *RECORDED* assessment of upstream claims plus *VERIFIED* local CLI/profile facts; upstream flash-safety behaviour was not exercised.
 
+## Read-only device intake (for the planned device test)
+
+Tool: `/root/bin/python3 /root/devspace/scripts/android_device_intake.py` — resolves any online
+`device` adb transport generically, batches getprops into **one** `adb shell` call (F-010), writes
+an atomic JSON to `/root/artifacts/device-intake/intake-<UTC>.json`, and prints an implementation
+verdict. It never writes to the phone and never uses flash/unlock/debloat commands.
+
+Baseline **VERIFIED** 2026-11-28T21:40Z with the lab phone already connected: transport
+`emulator-5554` (the rotating wireless endpoint was `offline`), device `samsung SM-S721B / r12s /
+Android 17 SDK 37`, shell identity `uid=2000(shell)` — no adb root — verdict **NON-OPlus: needs a
+new backend, not just a JSON profile**. Artifact:
+`/root/artifacts/device-intake/intake-20261128T214019Z.json`.
+
+When a new device is connected, rerun the tool first. If the verdict is OPlus-family, the next step
+is a JSON profile validated by `opx profile check` before any flash path; if it is NON-OPlus, stop
+and scope the backend work — do not improvise a profile against an inheritance that assumes OPlus.
+
 ## Reproduce
 
 ```sh
