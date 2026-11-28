@@ -138,3 +138,30 @@ recorded cycle is in a digest, but nothing yet proves the sweep fired between
 anchors. That remains T-10, and G4/G5 stay OPEN.
 
 **Reproduce:** `cd /root/ai_memory_v3 && V3_DIR=/root/ai_memory_v3 /root/bin/python3 test_v3.py && V3_DIR=/root/ai_memory_v3 /root/bin/python3 memory_v3.py verify`.
+
+---
+
+## 8. T-10 closes the liveness gap (2026-11-28, VERIFIED)
+
+The limit stated at the end of §7 is now addressed by **Sentinel T-10** at
+`/root/sentinel_t10/heartbeat.py` (full contract and limits in
+`/root/sentinel_t10/README.md`; source snapshot in
+`tools/sentinel-t10/`). It is a separate chain, not a change to V3: a node
+beat reads V3's latest cycle **read-only** and stores its `n`/hash/time in the
+preimage; a hub beat witnesses the node. Every beat carries `kind`, `site`,
+`node`, `seq`, `boot`, `mono` and `prev` in a canonical-JSON preimage, with
+wall-clock `t` beside the hash as §C1 of the Sentinel spec requires. A missed
+beat produces an enumerable, hash-bracketed interval, signed as a `gap` event
+in the hub chain.
+
+VERIFIED: 10/10 conformance tests (canonical form, links, mutual witness, gap
+signing, reboot gap, tamper rejection, deleted row, watermark states, sweep
+stall, CLI) all in a temp `T10_DIR`; a live-data smoke witnessed V3 cycle 269;
+the supervised emitter is in `loop_watchdog.sh` SVC_TABLE (`sentinel t10
+emitter`) and `--status` reported 36/36 up with one emitter. Note the watchdog
+daemon must be restarted after an SVC_TABLE edit (F-036) — it was, and
+`--health` returned rc=0 with the writer pid alive.
+
+This proves liveness **between** V3 anchors; it does not make the chain durable
+(T-11, daily `h_root` → git → dual mirror → OTS, is still OPEN) or field-proven
+(T-20 still BLOCKED). G4 real data and G5 field proof remain OPEN for V3 too.
