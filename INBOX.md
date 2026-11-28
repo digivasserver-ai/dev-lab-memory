@@ -2346,3 +2346,31 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not assume mirror parity without running `memory sync` and checking both git remotes (F-016b)
 - Do not manufacture findings — write "not determinable" if not evident from data (F-012)
 - Do not re-probe the "reorganising focus on usb" intent without fresh session data; prior concepts remain conceptual only
+## 2026-11-28T22:15:00Z — relayed from Empty message (ses_ddbd2759bffeZnsJhNII5Keqi4)
+
+**Context for a fresh context:**
+- Session opened with three user turns, all empty/whitespace messages (".").
+- No prior lab state changes were indicated; this was a minimal inbound relay.
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37, Tailscale 100.76.192.70, loop_watchdog.sh supervising 31 services, Kazang session expired (response_code 8).
+
+**What was asked for:**
+- Relay one opencode session into the dev lab memory layer.
+- Capture session state and any determinable outcomes into a handoff entry.
+- No specific task or product request was embedded in the session.
+
+**What landed:**
+- Session message data extracted from /root/.local/share/opencode/opencode.db session_v2 table (3 user turns).
+- Verified: assistant ran default V3 wrapper operations (`status` then `verify`) on `/root/ai_memory_v3`; v2 state left untouched.
+- No files changed, no scripts modified, no commits or tags written.
+- Relay handoff file created per house style (INBOX.md) at `/root/relay_out/ses_ddbd2759bffeZnsJhNII5Keqi4.md`.
+
+**Open threads:**
+- Signal-36 background killer still UNVERIFIED root cause; mitigations (trap '' 36, retries in parent shell) documented but origin unknown.
+- No determinable outcomes beyond the relay write itself — session had no pending work, no requested actions, and no scripts to run.
+- Mirror parity between GitHub/GitLab not checked in this session.
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in the parent shell.
+- Do not ignore the `trap '' 36` requirement on every new script (F-010).
+- Do not read an empty or killed probe result as "absent" — it is INCONCLUSIVE (F-012).
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data.
