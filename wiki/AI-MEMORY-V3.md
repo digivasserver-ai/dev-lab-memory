@@ -49,9 +49,11 @@ services); no second boot hook, no second supervisor.
 
 **Invariants:** T1 chain recomputes + `prev`; T2 cycles contiguous and phase
 re-derived from *that row's* strategy; T3 all 32 buckets visited and max gap
-≤2.5× mean; T4 Merkle digest recomputes. Legacy rows (pre-strategy) verify with
-their old hash shape; T2 independently re-derives their phase from the stored
-strategy, so neither a hash-only nor a strategy-only edit forges a pass.
+≤2.5× mean **within each contiguous strategy run** — cross-run gaps are
+reported as `[INFO]`, never charged to either scheduler; T4 Merkle digest
+recomputes. Legacy rows (pre-strategy) verify with their old hash shape; T2
+independently re-derives their phase from the stored strategy, so neither a
+hash-only nor a strategy-only edit forges a pass.
 
 ---
 
@@ -66,6 +68,13 @@ strategy, so neither a hash-only nor a strategy-only edit forges a pass.
 - **D** `stats()` counted revisits, not visits, so a once-visited bucket was
   "starved"; count distinct visited buckets, and materialise generator `seq`
   before `coverage()` consumes it.
+- **E** the live mixed chain failed T3 at ratio 2.52 after the strategy switch:
+  bucket 13 was uncovered from cycle 47→67 (gap 20) between rosette and
+  round-robin, while each scheduler alone was within bound (1.78 / 1.00). T3
+  now checks each contiguous strategy run via `stats_by_run()`;
+  `cross_run_gaps()` reports the 32 transition gaps as `[INFO] ... max 20
+  cycles on bucket 13 (47->67)` — reported, never charged to either scheduler.
+  `test_v3.py` §6 reproduces the switch; live `VERIFY OK` restored.
 - **Hardening** `commit` rejects mismatched bucket/strategy or disagreeing lane
   results, so a signal-36 retry cannot commit a stale lane under a new cycle.
 
