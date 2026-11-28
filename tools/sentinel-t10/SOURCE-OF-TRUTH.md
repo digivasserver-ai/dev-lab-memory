@@ -8,7 +8,7 @@ to the live source, refresh this snapshot and update the hashes below.
 |---|---|
 | heartbeat.py | `b4fad8423e189dcd3889375368fe669fe6abdf9b9a135c3b17be8a57b7f0acca` |
 | test_t10.py | `1ce7f94a0587ba8bb21a38b84f62cc3f5b39c38cc57f41af8d83df5a7d02e71d` |
-| README.md | `0ea8d816ff4eaed94e0dc2302f88e19902a5ae0798b65abc94114934effd1a7e` |
+| README.md | `4ac3e44c02ccd4064b8347a3f0ea1e3056a967d156bc3d58063a6e7741c9419f` |
 
 **Drift check:**
 `sha256sum /root/sentinel_t10/{heartbeat.py,test_t10.py,README.md}`

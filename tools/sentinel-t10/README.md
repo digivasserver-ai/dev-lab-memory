@@ -95,3 +95,8 @@ restarted or it keeps its old in-memory table (F-036).
   is tamper-evident locally but not yet durable beyond this host.
 - Gap detection is post-hoc from the hash chain. It cannot prove what happened
   during the gap — only that the interval is unaccounted for.
+- `status.gaps` counts **signed** node gaps (rows in `gapmark`), the intervals
+  anchored by a `gap` event in the hub chain. `gaps --domain all` also lists
+  hub gaps, which are detectable from the hub's own beats but **not signed** —
+  there is no tier above the hub in this lab until T-11 adds the daily digest.
+  The two counts are therefore expected to differ; they are not a drift bug.
