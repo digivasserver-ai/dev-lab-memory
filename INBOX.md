@@ -2121,3 +2121,14 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume mirror parity without running `memory sync` and checking `git rev-list --count` on both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data (F-012, F-015)
 - Do not include credential-shaped strings, tokens, or keys in handoff output
+## 2026-11-28T16:34:25Z — relayed from Connect to 2.4GHz WiFi (ses_ddd18684cffebAIxpXMhRBvII7)
+
+- Context: Lab in default dev-unlimited mode, memory layer active (MEMORY-CORE.md loaded), 30 watchdog services running (loop_watchdog.sh --status), phone SM-S721B aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37. Storage: 162G/225G used on / and /sdcard.
+
+- What was asked: User wanted to connect a WiFi camera to the lab for testing. Session involved checking eth0, attempting WPS, configuring hotspot, and exploring USB/127.0.0.27 options for linking the camera to the lab environment.
+
+- What landed: No files written, no scripts changed, no commits or tags. Session was a user-driven troubleshooting effort with no agent tool invocations that produced tangible outputs. The final user message contained MAC ID: BOC55402F8F0 and mydlink No.: 2624036, suggesting camera pairing was attempted.
+
+- Open threads: Camera connectivity status unverified — no dumpsys/wireshark capture was taken, no ADB network-log confirmed link, and the proot cannot open /dev/bus/usb (permission denied). WPS/hotspot configuration outcome not recorded. Whether the camera actually connected to the lab network remains unknown.
+
+- Do not repeat: This session did not involve any credential exposure, APK analysis, dumpsys extraction, or keystore reads. Avoid re-attempting camera linking without ADB capture capability; the proot's USB bus is inaccessible from inside, and wireless ADB transport requires revoked-auth recovery (wiki/ADB-LINK-VIA-SHELL.md). Next session should use scrcpi/wireshark on the host if live capture is needed.
