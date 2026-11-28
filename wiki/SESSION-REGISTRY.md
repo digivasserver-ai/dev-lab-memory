@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-11-28T19:01:51Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-11-28T19:11:52Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -31,6 +31,7 @@
 | `ses_e0c74053affembtDhw1z6P3Ty8` | admin | Admin relay session (current, owner-designated 2026-11-19) | admin tasks, research, doc generation, socials, brand awareness, orchestration, in-house relay | 2026-11-19T11:26:18Z |
 | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build | Main Build (build-mode tab) | builds, APK triage, product mapping, catalog, prescriptions | 2026-11-18T13:56:20Z |
 | `ses_e11abce9bffeO8XtmyMpINEG2F` | build | Build (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
+| `ses_de1e86cfeffealKkRqvoqbJVkI` | build | Continuity Build (V3 + Sentinel T-10) | V3 integrity fixes A-G, Sentinel T-10 heartbeat chain + refinement, continuity docs | 2026-11-28T19:11:51Z |
 | `ses_e14599f49ffeBjpTdeFcPP0ppr` | legacy | STALE nested rep desk |  | 2026-11-18T13:56:27Z |
 | `ses_e11e0f579ffeKjJlX7xuydJyEY` | ops | Field Manager (relay/flow supervision) | relay routing, healthchecks, flow endpoints, ops answers, docs | 2026-11-18T13:56:13Z |
 | `ses_e157920e5ffez18XptiQmXZE6Q` | owner | Owner TUI (final authority) | spend approval, policy, credentials | 2026-11-18T13:59:17Z |
