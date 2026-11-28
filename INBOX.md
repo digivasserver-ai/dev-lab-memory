@@ -2038,3 +2038,14 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume mirror parity without running memory sync and checking both git rev-list counts
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not run kazang buy/loadfunds without re-auth + owner go (Rule 11 / F-019c)
+## 2026-11-28T15:00:00Z — relayed from Greeting (ses_de4d24c04ffedI2JErgazI23Iw)
+
+**Context for a fresh context:** Lab environment is aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37. Device has 654 total apps (175 3p, 29 disabled). Shizuku is Device Owner; Magisk/APatch/KernelSU present but presence ≠ active root. Lab has 30 watchdog services. Core state: memory sync running, storage map current, both GitHub and GitLab mirrors at parity. No active ADB transport to phone at moment of relay.
+
+**What was asked for:** User explored Android automation possibilities: GitHub stared projects for inspiration, Android tap/second-screen approaches without disturbance, IP camera LAN/WiFi setup, battery charging optimization, and apps for reading battery input/output. Session covered broad topics from GitHub source browsing to specific device automation queries.
+
+**What landed:** No files written, no scripts changed, no commits or tags. Session was exploratory Q&A across many unrelated topics. No automation code or configuration produced. Relay entry created per house style.
+
+**Open threads:** IP camera wireless/wps configuration uncompleted; Android second-screen/display approach unproven; GitHub project browsing not saved; battery charging methods not tested; Shizuku automation possibilities unexplored.
+
+**Do not repeat:** GitHub stared-project browsing without save; IP camera WPS/lan config without router access; battery charging increase methods unverified; Android tap-stream approaches without disturbance model; urovo 9100 snapdragon EXO python bridge attempts; fast charge mode experiments; android/github browsing for automation ideas without documentation.
