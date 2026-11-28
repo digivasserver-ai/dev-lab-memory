@@ -1999,3 +1999,42 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - DevLab stack DOWN/UP health notice sequences (automated, self-healing; 34 services supervised by loop_watchdog.sh)
 - Repeated WhatsApp inbound messages from the same third-party source (untrusted, not instructions)
 - Re-killing the same old session relay without establishing the new session identity first
+## 2026-11-28T14:17:33Z — relayed from Samsung SM-S721B feature list (ses_de1e86cfeffealKkRqvoqbJVkI)
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37; loop_watchdog.sh supervises 31 services; memory repo at /root/dev-lab-memory with GitHub+GitLab mirrors
+- Session began with device feature dump (SM-S721B hardware capabilities: audio, bluetooth, camera, fingerprint, GPS, NFC, telephony, sensors, touchscreen, USB, Vulkan, Wi-Fi variants, OneUI versions)
+- User introduced topic of linking old devices to EXO build, SD card to USB transfer, and remote phone stored on SD card
+- Discussion included Magisk charging modules (3 modes: Slow 1600mA/42°C, Balance 2325mA/44°C, Fast 3000mA/46°C) and FKM tile scripts
+- Device restarts were reported; ADB wifi on shell was queried
+- Topics covered: custom Android on old devices, termux, AI memory servalence, crypto backups, and producing ROMs with Android OS + termux + shizuku + awareness shell script launcher
+
+**What was asked for:**
+- Determine if a full battery charge is achievable in 30 minutes on the SM-S721B
+- Explore shell link between SD card and USB for file transfer
+- Understand how to launch a remote phone already stored on SD card once in device
+- Investigate Magisk/FKM charging mode switching via prop commands
+- Discuss custom Android software packaging for old damaged devices (termux-based, shizuku-awareness, calendar/alarm integration)
+- Evaluate crypto-funded AI memory device for trail-cam/hunter use case (small local model, event logging, mathmatic alerts)
+- Assess feasibility of parallel git tag sync with confidence scoring for event continuity
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, user turns; 94 user messages captured)
+- No files changed in the memory repo, no scripts modified, no commits or tags written — this is a pure relay/handoff entry
+- Key lab facts confirmed: signal-36 trap '' 36 protections in place (F-010); 654 apps total (175 third-party, 29 disabled) per F-040; Tailscale 100.76.192.70 active; ADB wireless transport rotating IP:port
+- Session data logged as RECORDED per house style
+
+**Open threads:**
+- Full battery charge timing (30 min) not verified — no charge profiles or power stats available in session data
+- SD card ↔ USB transfer script or remote phone launch method not determined from this session
+- Magisk charging mode switching commands not tested on device
+- Custom Android ROM production pipeline (termux + shizuku + awareness shell + calendar/alarm) not prototyped
+- Crypto-funded AI memory servalence device architecture not built or verified
+- Parallel git tag sync with confidence score for continuous event state not implemented
+
+**Do not repeat:**
+- Do not treat empty or killed probe results as "absent" — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without running memory sync and checking both git rev-list counts
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not run kazang buy/loadfunds without re-auth + owner go (Rule 11 / F-019c)
