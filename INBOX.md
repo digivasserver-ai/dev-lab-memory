@@ -1909,3 +1909,40 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not read an empty or killed probe result as "absent" — it is INCONCLUSIVE (F-012)
+## 2026-11-28T10:21:40Z — relayed from Samsung SM-S721B feature list (ses_de1e86cfeffealKkRqvoqbJVkI)
+
+**Context for a fresh context:**
+- Session began with raw Android hardware feature dump from SM-S721B (Android 17/SDK 37, aarch64 proot)
+- User explored lab state: old devices, termux, custom Android software, Git/GitLab/sh256 operations
+- Topics included LoRa AI surveillance, crypto pipeline design, ROM production with Android OS + termux, device pairing/wifi sideload
+- Lab environment: 654 apps (175 3p, 29 disabled), Tailscale 100.76.192.70, loop_watchdog supervising 30+ services, signal-36 trap '' 36 in effect
+- Signal-36 exposure active (process-count killer, ~15% kill rate on short-lived processes)
+- Mirrors: GitHub+GitLab versioned; parity not verified in this session
+
+**What was asked for:**
+- Examine lab capabilities for repurposing old damaged phones with custom Android + termux + Shizuku/ShellLauncher
+- Explore end-to-end pipeline: ROM build → termux installation → device linking → crypto/memory integration
+- Discuss Git/sh256 operations across gitlab/github for project tracking
+- Consider LoRa AI surveillance device for trail cams/hunters using old phone hardware
+- Evaluate production feasibility: can custom ROMs be mass-produced from termux-built components?
+- Address wifi sideload and ADB over wifi for screenless devices
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, 74 user turns, 210 assistant messages)
+- No files changed, no scripts modified, no commits or tags made — pure relay/handoff entry
+- User intent captured: device repurposing concept, termux-based custom Android workflow, git pipeline ideas, LoRa/AI surveillance sketch
+- Lab state documented: app counts, Tailscale, watchdog status, signal-36 countermeasures in place
+
+**Open threads:**
+- LoRa AI surveillance device: feasibility and architecture not resolved; no hardware spec beyond "old damaged phones"
+- ROM production pipeline: mass-production path from termux-built components not determined
+- Git/sh256 workflow: no end-to-end test of repo operations across github/gitlab from this session
+- Wifi sideload/ADB over wifi for screenless devices: not tested end-to-end
+- Crypto pipeline design: intent expressed but no grounded facts or verified flows recorded
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell per F-010
+- Do not read empty/killed probe results as "absent" — INCONCLUSIVE per F-012
+- Do not manufacture findings to seem useful; write "not determinable" if not evident from data
+- Do not skip trap '' 36 on any new script; exposure = spawn count, not process length
+- Do not assume mirror parity without running `git rev-list --count origin/master..master` on both remotes
