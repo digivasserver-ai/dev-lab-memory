@@ -32,7 +32,7 @@ always named `emulator-*`. A script that picks "the first device" can silently s
 | `/root/adb_main.sh` | resolves the lab phone by `product:r12s`; bounded (8 s), never hardcodes the rotating wireless port |
 | `/root/adb_tv.sh` | the secondary lab TV (`DVB99OB`) — different ADB target, do not mix |
 | `/root/usb_adb.py` | USB-transport-only helper (`shell`, `devices`, `push`, `pull`, `info`), single signal-36-protected process, refuses to guess between transports |
-| `/root/hdmi_probe.sh`, `hdmi_probe3.sh`, `hdmi_probe4.sh`, `hdmi_watch.sh`, `hdmi_sniff.sh` | USB-C/DP hotplug diagnosis; every one starts with `trap '' 36`. Re-run: `bash /root/hdmi_probe3.sh && bash /root/hdmi_sniff.sh 120` |
+| `/root/hdmi_probe.sh`, `hdmi_probe3.sh`, `hdmi_probe4.sh`, `hdmi_watch.sh`, `hdmi_sniff.sh` | USB-C/DP hotplug diagnosis; every one starts with `trap '' 36`. Re-run: `bash /root/hdmi_probe3.sh overview && bash /root/hdmi_sniff.sh` (`probe3` takes a label; `sniff` takes no duration argument) |
 | `/root/devspace/scripts/android_device_intake_v2.py` | read-only device characterization for the OPxFlasher test; V2 guardrails, fingerprint-only identifiers, no device writes |
 | `/root/endpoint_sync.py` + `:8399` | endpoint receiver for wireless ADB auto-reconnect; `curl -s localhost:8399/register/device` |
 | `/root/loop_watchdog.sh --status/--health` | supervision + heartbeat check for the ADB autoconnect chain (derive service count live — F-036) |
