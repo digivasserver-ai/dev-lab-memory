@@ -38,22 +38,38 @@ commit date 2026-11-28, message "Flash: stop when the PC's fastboot asks for fet
 
 **Reference-only.** Do not run `flash`, `unlock`, `root`, `apps debloat`, or `restore-rom` against the lab phone: it is an unsupported device and those actions are destructive. No code was borrowed (GPL-3.0-or-later obligations would attach). No contribution was made. This is a *RECORDED* assessment of upstream claims plus *VERIFIED* local CLI/profile facts; upstream flash-safety behaviour was not exercised.
 
-## Read-only device intake (for the planned device test)
+## Read-only device intake — V2 guardrails (for the planned device test)
 
-Tool: `/root/bin/python3 /root/devspace/scripts/android_device_intake.py` — resolves any online
-`device` adb transport generically, batches getprops into **one** `adb shell` call (F-010), writes
-an atomic JSON to `/root/artifacts/device-intake/intake-<UTC>.json`, and prints an implementation
-verdict. It never writes to the phone and never uses flash/unlock/debloat commands.
+Tool: `/root/bin/python3 /root/devspace/scripts/android_device_intake_v2.py` (`--selftest` = 16/16,
+no device access, no writes). The old path `android_device_intake.py` is now a redirect shim so it
+cannot write raw identifiers again. The tool resolves any online `device` adb transport generically,
+batches getprops into **one** `adb shell` call (F-010), and prints an implementation verdict. It
+never writes to the phone and never uses flash/unlock/debloat commands.
 
-Baseline **VERIFIED** 2026-11-28T21:40Z with the lab phone already connected: transport
-`emulator-5554` (the rotating wireless endpoint was `offline`), device `samsung SM-S721B / r12s /
-Android 17 SDK 37`, shell identity `uid=2000(shell)` — no adb root — verdict **NON-OPlus: needs a
-new backend, not just a JSON profile**. Artifact:
-`/root/artifacts/device-intake/intake-20261128T214019Z.json`.
+**V2 guardrails** (mirrored from `ai_memory_layer_v2.py`, agent `device-intake-v2`): fixed write
+scope `/root/artifacts/device-intake`, field whitelist, v2 decency/PII/shape checks, direct device
+identifiers (serial, IP transports) reduced to 12-hex sha1 **fingerprints only**, fingerprint-only
+audit at `audit.jsonl`, kill switch `/tmp/device_intake_pause`, atomic writes (mkstemp + chmod 0644
++ os.replace). VERIFIED: raw serial absent from V2 artifacts; a refused value produced
+`decency_block` with reason + fingerprint and no raw text; kill switch rc=2 with zero new artifacts.
+The two earlier V1 artifacts were remediated in place (raw serial → fingerprint, audit entry); the
+lab serial remains a documented constant elsewhere in the repo — that is out of scope here.
 
-When a new device is connected, rerun the tool first. If the verdict is OPlus-family, the next step
-is a JSON profile validated by `opx profile check` before any flash path; if it is NON-OPlus, stop
-and scope the backend work — do not improvise a profile against an inheritance that assumes OPlus.
+Baseline **VERIFIED** 2026-11-28T21:50Z with the lab phone already connected: transport
+`emulator-5554`, device `samsung SM-S721B / r12s / Android 17 SDK 37`, shell identity
+`uid=2000(shell)` — no adb root — verdict **NON-OPlus: needs a new backend, not just a JSON
+profile**. Artifact: `/root/artifacts/device-intake/intake-v2-20261128T215011Z.json`.
+
+**Why the second phone stayed invisible (VERIFIED read-only 2026-11-28):** ADB/mDNS showed only the
+lab phone, but `dumpsys usb` on the lab phone showed its **host** manager holding a Samsung Android
+USB device in **MTP + CDC ACM** mode with a device address under `/dev/bus/usb`. That is a
+file-transfer device, not an ADB transport, and this proot cannot open `/dev/bus/usb` — so a phone
+connected in MTP mode to the lab handset cannot be reached from here. Pairing over wireless ADB is
+still the only viable path for a second phone.
+
+When a new device is connected, rerun the V2 tool first. If the verdict is OPlus-family, the next
+step is a JSON profile validated by `opx profile check` before any flash path; if it is NON-OPlus,
+stop and scope the backend work — do not improvise a profile against an inheritance that assumes OPlus.
 
 ## Reproduce
 
@@ -64,4 +80,7 @@ PYTHONPATH=src /root/bin/python3 -m opx about
 PYTHONPATH=src /root/bin/python3 -m opx profile list
 PYTHONPATH=src /root/bin/python3 -m opx --help
 git -C /root/OPxFlasher log -1 --format='%H %ad %s' --date=short
+
+/root/bin/python3 /root/devspace/scripts/android_device_intake_v2.py --selftest
+/root/bin/python3 /root/devspace/scripts/android_device_intake_v2.py
 ```
