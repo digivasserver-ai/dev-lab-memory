@@ -122,4 +122,8 @@ it stands.
 
 **Commands / results:** `py_compile` OK · `test_v3.py` ALL CHECKS PASSED (7 sections) · `test_rosette.py` ALL CHECKS PASSED · all three repro scripts produce corrected output · live `memory_v3.py verify` → `VERIFY OK`, `15 digest(s) recompute`, `digest ranges tile every cycle with no gaps  anchored 0..119, 3 unanchored trailing cycle(s)` · `loop_watchdog.sh --health` → `OK - loop advanced ... writer pid alive` · supervised `sweep.sh` pid 9606 alive and cycles advancing (117 → 126 during this work).
 
+The patched source is snapshotted (with SHA-256 hashes and a drift/restore
+recipe) in `tools/ai-memory-v3/` — `/root/ai_memory_v3/` remains the live
+source of truth.
+
 **What this does NOT close:** the digest tiling check proves the *record* is entirely anchored; it cannot prove the sweep actually fired between anchors. That is Sentinel **T-10** (heartbeat chain + gap detector). G4 real data and G5 field proof remain OPEN. Do not call `max_gap` a customer contract until T-10 exists.
