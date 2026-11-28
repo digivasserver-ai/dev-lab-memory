@@ -2132,3 +2132,27 @@ User sent three messages in sequence: (1) `/data/local/tmp/su` — likely inquir
 - Open threads: Camera connectivity status unverified — no dumpsys/wireshark capture was taken, no ADB network-log confirmed link, and the proot cannot open /dev/bus/usb (permission denied). WPS/hotspot configuration outcome not recorded. Whether the camera actually connected to the lab network remains unknown.
 
 - Do not repeat: This session did not involve any credential exposure, APK analysis, dumpsys extraction, or keystore reads. Avoid re-attempting camera linking without ADB capture capability; the proot's USB bus is inaccessible from inside, and wireless ADB transport requires revoked-auth recovery (wiki/ADB-LINK-VIA-SHELL.md). Next session should use scrcpi/wireshark on the host if live capture is needed.
+## 2026-11-28T17:02:13Z — relayed from Connect to 2.4GHz WiFi (ses_ddd18684cffebAIxpXMhRBvII7)
+
+**Context for a fresh context:**  
+Lab phone on Openserve-DDD9 (2.4 GHz); camera D-Link DCS-930L (MAC B0:C5:54:02:F8:F0, mydlink 2624036) in pairing mode. Phone hotspot (swlan0 @ 10.45.185.211) activated then disappeared. Camera eventually connected via Ethernet USB → `eth0` @ `10.190.71.12/24`, camera IP `10.190.71.179`, green LED, ping OK, HTTP port 80 open.
+
+**What was asked for:**  
+Connect the WiFi camera to the lab network for testing. User iteratively requested login, WiFi config, Openserve-DDD9 join, and "connect to opencode". Final ask: "set up camera to connect to opencode and connection to this lab."
+
+**What landed:**  
+- Verified camera login: `admin` / **(empty password)** → HTTP 200 OK, web UI pages `/top.htm`/`/wizard.htm`/`/wireless.htm`/`/network.htm` all 200 authenticated  
+- Camera reachable at `10.190.71.179` via `eth0`, green LED, ping confirmed  
+- D-Link camera web UI accessible with working auth  
+- Session transcript saved (user messages extracted via sqlite3 on `/root/.local/share/opencode/opencode.db`)
+
+**Open threads:**  
+- Camera still on Ethernet USB, not yet on WiFi → Openserve-DDD9; needs WiFi password to complete wireless config  
+- Exact intent of "connect to opencode" remains ambiguous (camera streaming vs. AI infrastructure)  
+- Tailscale, hotspot, and various credential attempts all left inconclusive / unused
+
+**Do not repeat:**  
+- No more raw HTTP cred-brute forcing beyond verified `admin:` (empty pw) — already confirmed working  
+- No re-attempting tailscale from inside proot (permission-denied dead end per F-055)  
+- No re-probing camera `/dev/bus/usb` (uid 2000 cannot read; per F-075 metadata-tier rules)  
+- No resurrecting dead hotspot `swlan0`; session already moved to USB-ethernet path
