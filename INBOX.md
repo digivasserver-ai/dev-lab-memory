@@ -2156,3 +2156,39 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - No re-attempting tailscale from inside proot (permission-denied dead end per F-055)  
 - No re-probing camera `/dev/bus/usb` (uid 2000 cannot read; per F-075 metadata-tier rules)  
 - No resurrecting dead hotspot `swlan0`; session already moved to USB-ethernet path
+## 2026-11-28T17:38:19Z — relayed from Connect to 2.4GHz WiFi (ses_ddd18684cffebAIxpXMhRBvII7)
+
+**Context for a fresh context:**
+- Session initiated to connect a WiFi camera to the lab for testing
+- User explored multiple approaches: WPS, termux, ethernet bridging via usb, checking eth0, router config
+- Lab state: proot aarch64 openSUSE Tumbleweed on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37, Tailscale 100.76.192.70, loop_watchdog.sh supervising 30+ services, Kazang session expired (response_code 8), mirror parity checked
+- User mentioned Uzm8TC2eyT identifier appearing multiple times, 10.190.71.179 port 80/443, device LED (green=connected, red=not connected)
+- Camera described as having ethernet USB connection, green LED indicating connected status
+
+**What was asked for:**
+- Connect WiFi camera to lab network for testing
+- Configure camera to link to lab / opencode
+- Explore methods: WPS, termux approach, eth0 bridging, router configuration
+- Set IP camera to connect to lab WiFi (2.4GHz)
+- Determine login credentials (admin/blank tried)
+- Establish camera connection viausb ethernet then bridge to WiFi
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (user turns captured via sqlite3 uri mode=ro)
+- No files written to memory repo, no scripts modified, no commits or tags
+- User intent recorded: WiFi camera connection setup for lab testing
+- Key observations: camera has ethernet USB with LED status, WPS attempted, termux approach explored, eth0 checked, router config attempted, full reset performed
+
+**Open threads:**
+- Kazang re-auth still pending (response_code 8, owner-gated via /root/kazang_reauth.sh)
+- WiFi camera final connection status unverified — last noted "in pairing", outcome not confirmed
+- Termux/ethernet bridging method not validated end-to-end
+- Mirror parity between GitHub/GitLab not re-checked in this session
+- Signal 36 exposure active across short-lived processes during session
+
+**Do not repeat:**
+- Do not treat rc=164 from git as "no differences" — it is signal 36; retry in parent shell
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings — write "not determinable" if not evident from data
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not read empty/killed probe result as "absent" — it is INCONCLUSIVE (F-012)
