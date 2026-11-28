@@ -2299,3 +2299,14 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not re-try apt/zypper installs unless needed
 - Do not re-run DNS leak test unless VPN state changes
 - Do not re-attempt camera config without first restoring ADB transport
+## 2026-11-28T20:50:08Z — relayed from Greeting (ses_ddc13ddb6ffeR7gldBJrg2N9D7)
+
+**Context for a fresh context:** Session opened with "hi"; single user turn; lab active with 31 watchdog services, root 188G/225G (84%), signal-36 exposure present.
+
+**What was asked for:** User initiated greeting; no specific task, product request, or action beyond acknowledgment.
+
+**What landed:** Relay handoff entry written per INBOX.md house style; session message extracted from /root/.local/share/opencode/opencode.db session_v2 table; no files changed, no scripts modified, no commits or tags.
+
+**Open threads:** None — session had no pending work, no requested actions, and no unfinished business.
+
+**Do not repeat:** This was a pure greeting with no task content; next greeting session should not expect any deliverables beyond acknowledgment.
