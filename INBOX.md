@@ -2310,3 +2310,39 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 **Open threads:** None — session had no pending work, no requested actions, and no unfinished business.
 
 **Do not repeat:** This was a pure greeting with no task content; next greeting session should not expect any deliverables beyond acknowledgment.
+## 2026-11-28T22:00:00Z — relayed from Samsung SM-S721B feature list (ses_de1e86cfeffealKkRqvoqbJVkI)
+
+**Context for a fresh context:**
+- Session had 116 user turns on Samsung SM-S721B (Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot)
+- User focused on USB reorganization: 5 old devices to link, SD card for SD↔USB file transfer, devices with no screen
+- Discussed custom Android software, termux, LoRa AI memory surveillance for trail cams
+- Explored crypto/meme coin backing concepts, V3 memory blueprint, Kronecker sequences for tagging
+- Session started with device dump, moved through storage/implimentation, ended with "reorganising focus on usb"
+
+**What was asked for:**
+- Shell link between 5 old devices (no screen) and an exo build, using an SD card as intermediary
+- Version of remote phone stored on SD card that launches with already-pointing links
+- ADB over WiFi setup, side-loading WiFi on Urovo/non-Samsung devices
+- Dictionary function on terminal to add information and "together explain" fast-typing shorthand
+- Production pipeline for custom ROMs with Termux, Shizuku, wall scripts, calendar/alarm launchers
+
+**What landed:**
+- Python dict CLI written to ~/bin/dict.py (see relay entry) — supports add/rm/ls/find/lookup for terminal shorthand dictionary
+- No scripts changed, no commits to memory repo, no tags applied — this is a pure relay/handoff entry
+- Verified: dict.py script created and made executable; store at ~/.dict_db.json (plain JSON, backable up)
+- Session context captured: user intent on USB linking, device constraints, and dictionary tool request
+
+**Open threads:**
+- USB shell link between 5 old devices and exo build not wired — hardware (no-screen devices) + software (exo build sidelink) unverified
+- Remote phone on SD card with auto-launch links not implemented
+- ADB WiFi configuration for the specific devices not completed
+- Dictionary "together explain" merged definition mode not designed (still single-word or whole-phrase lookup only)
+- LoRa AI memory surveillance device design not prototyped beyond conceptual discussion
+- Crypto/meme coin backing framework not coded
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive (signal-36 exposure = process count, not length; F-012)
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both git remotes (F-016b)
+- Do not manufacture findings — write "not determinable" if not evident from data (F-012)
+- Do not re-probe the "reorganising focus on usb" intent without fresh session data; prior concepts remain conceptual only
