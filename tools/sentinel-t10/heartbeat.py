@@ -54,6 +54,12 @@ INTERVAL = float(os.environ.get("T10_INTERVAL", "10"))
 HUB_EVERY = int(os.environ.get("T10_HUB_EVERY", "6"))
 V3_INTERVAL = float(os.environ.get("V3_INTERVAL", "60"))
 
+
+def interval_for(domain):
+    """Per-chain cadence. The hub beats once per HUB_EVERY node beats."""
+    return INTERVAL * HUB_EVERY if domain == "hub" else INTERVAL
+
+
 TAG_HB = "hb"
 TAG_GAP = "gap"
 GENESIS = None
@@ -133,7 +139,9 @@ def boot_epoch():
         bid = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     except OSError:
         bid = "nobootid"
-    return f"{bid}:{int(time.time())}"
+    # pid + ns stamp make every process lifetime a distinct epoch even if two
+    # emitters restart inside the same second (mono resets with the process).
+    return f"{bid}:{os.getpid()}:{time.time_ns()}"
 
 
 def db(ro=False):
@@ -263,9 +271,10 @@ def detect_gaps(c, domain="node", tolerance=None):
     wall-clock (the epoch boundary is a re-boot / re-start marker). A sequence
     jump is reported too, so deleted rows cannot masquerade as a quiet night.
     """
-    # A spacing above 1.5x the interval means at least one expected beat is
-    # missing. PINNED/ROLLING/STALLED in status() still use the C2 thresholds.
-    tolerance = INTERVAL * 1.5 if tolerance is None else float(tolerance)
+    # A spacing above 1.5x THIS chain's interval means an expected beat is
+    # missing. The hub runs at HUB_EVERY x the node cadence, so using the node
+    # interval here would fabricate hub gaps every minute.
+    tolerance = interval_for(domain) * 1.5 if tolerance is None else float(tolerance)
     rows = c.execute(
         "SELECT seq, boot, mono, t_epoch, hash FROM hb WHERE domain=? AND kind='hb' "
         "ORDER BY seq", (domain,)).fetchall()
@@ -373,12 +382,25 @@ def verify():
 
 # --- status / gap query -----------------------------------------------------
 
+def _state(lag, interval):
+    """C2 thresholds, applied against the interval of the chain in question."""
+    if lag is None:
+        return "STALLED"
+    if lag <= 2 * interval:
+        return "PINNED"
+    if lag <= 10 * interval:
+        return "ROLLING"
+    return "STALLED"
+
+
 def status(now=None, tolerance=None):
     now = time.time() if now is None else float(now)
-    tolerance = INTERVAL * 2 if tolerance is None else float(tolerance)
     c = db(ro=True)
-    out = {"now": iso(now), "interval_s": INTERVAL, "domains": {},
-           "gaps": 0, "state": "UNKNOWN"}
+    out = {
+        "now": iso(now), "interval_s": INTERVAL,
+        "domain_intervals_s": {d: interval_for(d) for d in DOMAINS},
+        "domains": {}, "gaps": 0, "state": "UNKNOWN",
+    }
     if c is None:
         return out
     try:
@@ -386,48 +408,65 @@ def status(now=None, tolerance=None):
             row = c.execute(
                 "SELECT seq,hash,t_epoch FROM hb WHERE domain=? AND kind='hb' "
                 "ORDER BY seq DESC LIMIT 1", (domain,)).fetchone()
-            out["domains"][domain] = ({
+            if not row:
+                out["domains"][domain] = None
+                continue
+            iv = interval_for(domain)
+            lag = now - row[2]
+            out["domains"][domain] = {
                 "seq": row[0], "hash": row[1], "t": iso(row[2]),
-                "age_s": round(now - row[2], 2),
-            } if row else None)
+                "age_s": round(lag, 2), "interval_s": iv,
+                "lag_s": round(lag, 2), "state": _state(lag, iv),
+                "SILENT": lag > 3 * iv,
+            }
         out["gaps"] = c.execute("SELECT COUNT(*) FROM gapmark").fetchone()[0]
         w = v3_witness()
         out["v3_witness"] = w
-        if w:
-            try:
-                age = now - epoch_of(w["t"])
-            except ValueError:
-                age = None
-            out["v3_witness_age_s"] = None if age is None else round(age, 2)
-            out["sweep_stalled"] = (
-                age is not None and age > 10 * V3_INTERVAL)
-        else:
-            out["v3_witness_age_s"] = None
-            out["sweep_stalled"] = None
     finally:
         c.close()
 
-    times = []
-    for domain in DOMAINS:
-        info = out["domains"][domain]
-        if info:
-            times.append(epoch_of(info["t"]))
-        else:
-            times.append(None)
-    if any(t is None for t in times):
-        watermark, lag = None, None
-        state = "STALLED"  # a domain with no event yet proves nothing
-    else:
-        watermark = min(times)
-        lag = now - watermark
-        state = ("PINNED" if lag <= 2 * INTERVAL else
-                 "ROLLING" if lag <= 10 * INTERVAL else "STALLED")
+    times = [epoch_of(info["t"]) if info else None
+             for info in (out["domains"][d] for d in DOMAINS)]
+    watermark = min(times) if all(t is not None for t in times) else None
+    lag = None if watermark is None else now - watermark
+    # Overall state is the WORST per-chain state, each judged against its own
+    # cadence. A 30 s-old hub beat at 60 s cadence is PINNED; the same 30 s on
+    # the 10 s node chain is ROLLING. Taking min(time) alone would hide that.
+    states = [out["domains"][d]["state"] if out["domains"][d] else "STALLED"
+              for d in DOMAINS]
+    state = ("STALLED" if "STALLED" in states else
+             "ROLLING" if "ROLLING" in states else "PINNED" if states else
+             "UNKNOWN")
+
     node = out["domains"]["node"]
+    silent = node is None or node["SILENT"]
     out["watermark"] = iso(watermark) if watermark is not None else None
     out["lag_s"] = None if lag is None else round(lag, 2)
     out["state"] = state
-    out["SILENT"] = (node is None or (now - epoch_of(node["t"])) > 3 * INTERVAL)
-    out["gap_tolerance_s"] = tolerance
+    out["SILENT"] = silent
+
+    # A stale V3 witness seen by a SILENT emitter cannot distinguish a stopped
+    # sweep from dead emitter: report INCONCLUSIVE instead of a false alarm.
+    if w:
+        try:
+            age = now - epoch_of(w["t"])
+        except ValueError:
+            age = None
+        out["v3_witness_age_s"] = None if age is None else round(age, 2)
+        if silent:
+            out["sweep_stalled"] = None
+            out["sweep_stalled_note"] = (
+                "INCONCLUSIVE: node SILENT, witness age cannot separate sweep "
+                "stall from emitter death")
+        else:
+            out["sweep_stalled"] = age is not None and age > 10 * V3_INTERVAL
+    else:
+        out["v3_witness_age_s"] = None
+        out["sweep_stalled"] = None
+    out["gap_tolerance_s"] = {
+        d: (tolerance if tolerance is not None else interval_for(d) * 1.5)
+        for d in DOMAINS
+    }
     return out
 
 
@@ -466,6 +505,8 @@ def main():
     p_run.add_argument("--hub-every", type=int, default=None)
     sub.add_parser("verify")
     p_gap = sub.add_parser("gaps")
+    p_gap.add_argument("--domain", choices=DOMAINS + ("all",), default="node",
+                       help="chain to inspect; default node (all = both)")
     p_gap.add_argument("--json", action="store_true")
     p_st = sub.add_parser("status")
     p_st.add_argument("--json", action="store_true")
@@ -481,9 +522,10 @@ def main():
     elif a.cmd == "verify":
         ok, failures = verify()
         if ok:
-            n = sum(db(ro=True).execute(
-                "SELECT COUNT(*) FROM hb WHERE domain=?", (d,)).fetchone()[0]
-                for d in DOMAINS)
+            c = db(ro=True)
+            n = sum(c.execute("SELECT COUNT(*) FROM hb WHERE domain=?",
+                              (d,)).fetchone()[0] for d in DOMAINS)
+            c.close()
             print(f"VERIFY OK ({n} heartbeat/gap event(s), prev links and "
                   f"hashes recomputed, wall clock outside preimage)")
         else:
@@ -491,7 +533,8 @@ def main():
             sys.exit(1)
     elif a.cmd == "gaps":
         c = db(ro=True)
-        gaps = [] if c is None else detect_gaps(c)
+        domains = DOMAINS if a.domain == "all" else (a.domain,)
+        gaps = [] if c is None else [g for d in domains for g in detect_gaps(c, d)]
         if c:
             c.close()
         if a.json:

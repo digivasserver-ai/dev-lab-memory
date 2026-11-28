@@ -16,8 +16,17 @@ sweep fired **between** anchors, and enumerates the intervals where it did not.
 | `prev` link + tamper detection | per-domain chain; `verify` recomputes every hash, prev link, seq, and row/preimage agreement |
 | silence must be signed | a `gap` event in the hub chain signs each newly detected node gap (bracketing seq + hashes + interval) |
 | mutual witness (§B4) | node beat reads V3's latest cycle **read-only**; hub beat records the last node beat's seq/hash/time |
-| time watermark (§C2) | `status` reports `lag`, PINNED/ROLLING/STALLED, `SILENT`, and `sweep_stalled` |
+| time watermark (§C2) | `status` reports `lag`, PINNED/ROLLING/STALLED, `SILENT`, and `sweep_stalled`, each chain judged against **its own** cadence (node 10 s, hub 60 s) |
+
 | two tiers (§C3) | raw chain stays in local SQLite (not mirrored); T-11 will mirror only the daily digest |
+
+Refinement 2026-11-28: a single 10 s threshold mislabelled the normal 60 s hub
+beat as ROLLING. Each domain now carries `interval_s`; the overall state is the
+**worst per-chain state**, not the raw watermark lag. Gap tolerance is likewise
+per-chain (1.5× its interval). A stale V3 witness seen by a SILENT emitter is
+reported as INCONCLUSIVE, not `sweep_stalled`, because emitter death and a dead
+sweep are indistinguishable from that vantage point. `boot` includes pid + ns
+stamp so two emitter lifetimes in the same second cannot share an epoch.
 
 **Lab-honest note:** this proot has no reliable kernel boot monotonic, so `boot`
 is an epoch id (`boot_id:process-start`) and `mono` is ms since that epoch. A
@@ -28,7 +37,7 @@ counter it cannot read.
 ## Files
 
 - `/root/sentinel_t10/heartbeat.py` — chain, emitter, verifier, gap query, status
-- `/root/sentinel_t10/test_t10.py` — 10 conformance tests (temp DB only)
+- `/root/sentinel_t10/test_t10.py` — 12 conformance tests (temp DB only)
 - `/root/sentinel_t10/hb.db` — live raw chain (SQLite WAL, `synchronous=FULL`)
 
 ## Commands
@@ -38,7 +47,7 @@ counter it cannot read.
 /root/bin/python3 /root/sentinel_t10/heartbeat.py beat --domain node
 /root/bin/python3 /root/sentinel_t10/heartbeat.py run             # supervised emitter
 /root/bin/python3 /root/sentinel_t10/heartbeat.py verify
-/root/bin/python3 /root/sentinel_t10/heartbeat.py gaps            # add --json
+/root/bin/python3 /root/sentinel_t10/heartbeat.py gaps            # --domain all|node|hub, --json
 /root/bin/python3 /root/sentinel_t10/heartbeat.py status          # add --json
 /root/bin/python3 /root/sentinel_t10/heartbeat.py test
 ```
@@ -62,10 +71,11 @@ restarted or it keeps its old in-memory table (F-036).
 
 ## Evidence (VERIFIED 2026-11-28)
 
-- `heartbeat.py test` → **Ran 10 tests ... OK**: canonical form, chain links,
+- `heartbeat.py test` → **Ran 12 tests ... OK**: canonical form, chain links,
   mutual witness, gap detection + signing, reboot gap via wall clock, tamper
   rejection, deleted-row detection, PINNED/ROLLING/STALLED + SILENT, sweep
-  stall, CLI smoke.
+  stall (and its INCONCLUSIVE case), CLI smoke, per-domain gap cadence,
+  per-domain status + worst-chain watermark.
 - Live-data smoke (temp T-10 DB, real V3 DB): node witnessed V3 cycle **269**;
   hub witnessed node seq 1; `VERIFY OK (2 heartbeat/gap event(s))`;
   `state=PINNED lag=0.87s SILENT=False gaps=0 sweep_stalled=False`.

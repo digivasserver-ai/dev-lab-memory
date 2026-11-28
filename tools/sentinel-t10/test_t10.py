@@ -159,12 +159,12 @@ class T10Tests(unittest.TestCase):
         pinned = hb.status(now=110)
         self.assertEqual(pinned["state"], "PINNED")
         self.assertFalse(pinned["SILENT"])
-        rolling = hb.status(now=160)
-        self.assertEqual(rolling["state"], "ROLLING")
-        silent = hb.status(now=260)
+        rolling = hb.status(now=150)
+        self.assertEqual(rolling["state"], "ROLLING")  # worst chain: node at 10 s
+        silent = hb.status(now=800)
         self.assertEqual(silent["state"], "STALLED")
         self.assertTrue(silent["SILENT"])
-        self.assertEqual(silent["lag_s"], 150.0)
+        self.assertEqual(silent["lag_s"], 690.0)
 
     def test_09_sweep_stall_from_v3_witness(self):
         c = sqlite3.connect(hb.V3_DB)
@@ -176,6 +176,34 @@ class T10Tests(unittest.TestCase):
         st = hb.status(now=700)
         self.assertTrue(st["sweep_stalled"])
         self.assertEqual(st["v3_witness"]["cycle"], 7)
+        # Same stale witness, but the node is SILENT: inconclusive, not a claim.
+        hb.beat("node", t_epoch=100, mono=0, epoch="ep-B")
+        dead = hb.status(now=700)
+        self.assertTrue(dead["SILENT"])
+        self.assertIsNone(dead["sweep_stalled"])
+        self.assertIn("INCONCLUSIVE", dead["sweep_stalled_note"])
+
+    def test_11_hub_gap_uses_hub_cadence(self):
+        for t, mono in ((100, 0), (160, 60000), (280, 180000)):
+            hb.beat("hub", t_epoch=t, mono=mono, epoch="ep-A")
+        c = hb.db(ro=True)
+        hub_gaps = hb.detect_gaps(c, "hub")
+        c.close()
+        self.assertEqual(len(hub_gaps), 1)  # 60 s spacing is normal at 60 s cadence
+        self.assertEqual(hub_gaps[0]["duration_ms"], 120000)
+        self.assertEqual(hb.interval_for("hub") * 1.5, 90.0)
+
+    def test_12_per_domain_status_and_watermark(self):
+        hb.beat("node", t_epoch=100, mono=0, epoch="ep-A")
+        hb.beat("hub", t_epoch=160, mono=0, epoch="ep-A")
+        st = hb.status(now=190)
+        self.assertEqual(st["domains"]["node"]["state"], "ROLLING")
+        self.assertEqual(st["domains"]["hub"]["state"], "PINNED")
+        # Hub is PINNED at 30 s of a 60 s cadence; node's 90 s makes the
+        # overall state ROLLING (worst-chain rule).
+        self.assertEqual(st["state"], "ROLLING")
+        self.assertEqual(st["lag_s"], 90.0)
+        self.assertEqual(st["domain_intervals_s"], {"node": 10.0, "hub": 60.0})
 
     def test_10_cli_smoke(self):
         env = dict(os.environ)

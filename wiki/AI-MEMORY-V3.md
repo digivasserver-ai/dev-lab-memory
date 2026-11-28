@@ -154,9 +154,9 @@ wall-clock `t` beside the hash as §C1 of the Sentinel spec requires. A missed
 beat produces an enumerable, hash-bracketed interval, signed as a `gap` event
 in the hub chain.
 
-VERIFIED: 10/10 conformance tests (canonical form, links, mutual witness, gap
+VERIFIED: 12/12 conformance tests (canonical form, links, mutual witness, gap
 signing, reboot gap, tamper rejection, deleted row, watermark states, sweep
-stall, CLI) all in a temp `T10_DIR`; a live-data smoke witnessed V3 cycle 269;
+stall and its INCONCLUSIVE case, CLI, per-domain cadence) all in a temp `T10_DIR`; a live-data smoke witnessed V3 cycle 269;
 the supervised emitter is in `loop_watchdog.sh` SVC_TABLE (`sentinel t10
 emitter`) and `--status` reported 36/36 up with one emitter. Note the watchdog
 daemon must be restarted after an SVC_TABLE edit (F-036) — it was, and
