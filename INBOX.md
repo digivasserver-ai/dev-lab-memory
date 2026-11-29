@@ -2649,3 +2649,10 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not use a narrow logcat buffer (8000 lines) to refute a claim without first checking `logcat -b all -d`; the buffer may have rotated and the evidence was present but outside the window
 - Do not accept "no `en_US`" as refutation without reading the full resource dump under both `(en)` and default `()` tags
 - Do not conflate the `en_US` resource-order refutation (counterexample 7-8-13-10) with the broader claim that the strings are a functions list; the two are separate — strings are UI titles, not functions
+## 2026-11-29T15:45:00Z — relayed from (untitled) (ses_dd8339546ffeoHdBjReWicoeiE)
+
+- Context for a fresh context: Lab memory layer active; MEMORY-CORE.md, MASTER_MAP.md, and wiki references loaded. Device: SM-S721B aarch64 proot, Android 17/SDK 37. 682 apps (488 system/194 3p/10 disabled). Kazang session authenticated (R0.00 balance). No active spend.
+- What was asked for: Single user message `.why dont you carry on you stop to soon` — user appeared to want continuation of prior work, but session contains only this one turn with no prior context established.
+- What landed: Relay handoff file written to `/root/relay_out/ses_dd8339546ffeoHdBjReWicoeiE.md` per house style. No scripts changed, no commits, no verified facts from this session.
+- Open threads: Intent unclear — user may have been resuming a prior conversation. No prior session data available in this relay. Deterministic follow-up not possible from single-turn input.
+- Do not repeat: This relay contains only one user turn; next relay should verify full session history before writing. No credentials or tokens present.
