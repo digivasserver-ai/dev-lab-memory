@@ -2757,3 +2757,14 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not assume mirror parity without running `memory sync` and checking both remotes.
 - Do not manufacture findings — write "not determinable" if not evident from data.
 - Do not read an empty or killed probe as a match — it is INCONCLUSIVE (F-012).
+## 2026-11-29T21:58:35Z — relayed from Continue previous response (ses_dd8339546ffeoHdBjReWicoeiE)
+
+- Context: Lab running on aarch64 openSUSE Tumbleweed proot (SM-S721B, r12s, Android 17/SDK 37) via Termux. 30 watchdog services supervised, memory layer v2 active, git mirrors (GitHub/GitLab) in sync. Kazang session re-authenticated 2026-11-22 (balance R0.00, catalog 251 products/19 categories). ADB wireless port rotates on restart.
+
+- What was asked: User wanted to continue a previous response. Session contained 22 turns: initial "why dont you carry on you stop to soon", then request to search web for "red hat automation attacks and security issues", interest in CVE-2026-98432 Red Hat bulletin, and fragmented mentions of "my android proot and memory plus prototype on 256sh git relay token key acsess", plus "this session mb read it", "can we continue", "fix the connection to web.. dont i have a npc".
+
+- What landed: Extracted session data from /root/.local/share/opencode/opencode.db (session_v2 table). Retrieved full CVE-2026-98432 Red Hat bulletin text (use-after-free in Linux kernel IPv4, affects RHEL 8/9/10, mitigation via nftables ip hdrlength >5 drop). Also captured user's android/proot/memory/relay token key fragments from session messages, but no deep analysis or device commands were executed.
+
+- Open threads: User's android proot/memory/relay token key requests remain unverified — no ADB/device commands run, no memory layer entries written, no token key validated. Red Hat CVE mitigation (nftables) not applied to this proot. Session data retrieval confirmed working; future sessions can reuse the sqlite3 query pattern.
+
+- Do not repeat: Red Hat CVE-2026-98432 bulletin re-fetch unless kernel update context arises. Android proot probing without explicit command. Re-running sqlite3 session dump for same session ID.
