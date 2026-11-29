@@ -210,6 +210,7 @@ Detail doc: `wiki/USB-ADB-AND-WORK-PROFILE.md`.
 | Shizuku 13.6.0 installed | `moe.shizuku.privileged.api` | VERIFIED 2026-10-03 |
 | shizuku_up.sh — start + hold over wireless adb | `/root/shizuku_up.sh` | VERIFIED 2026-10-03 |
 | rish installed (dex + script) | `/sdcard/sui/rish` + `rish_shizuku.dex` | VERIFIED 2026-10-03 |
+| **rish path CORRECTED 2026-11-29** — the live files are at **`/data/local/tmp/rish`** and **`/data/local/tmp/rish_shizuku.dex`**; `/sdcard/sui/rish` no longer exists (a probe using the old path failed before finding them). Verified `rish -c id` → `uid=2000(shell) … context=u:r:shell:s0`, i.e. **no privilege gain over plain `adb shell`**, and each new `rish` call requires an interactive "Waiting for Shizuku authorization" tap | `/root/adb_main.sh shell 'ls -l /data/local/tmp/rish*'` and `… shell '/data/local/tmp/rish -c id'` | VERIFIED 2026-11-29 |
 | Root cause of "server dies instantly" found | adbd reaps process group; fix = hold connection open | VERIFIED 2026-10-03 |
 
 ### Infrastructure (2026-10-03)

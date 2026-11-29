@@ -2374,3 +2374,38 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not ignore the `trap '' 36` requirement on every new script (F-010).
 - Do not read an empty or killed probe result as "absent" — it is INCONCLUSIVE (F-012).
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data.
+## 2026-11-29T06:23:29Z — relayed from Samsung SM-S721B feature list (ses_de1e86cfeffealKkRqvoqbJVkI)
+
+**Context for a fresh context:**
+- Session ran on Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- User initiated long-form technical discussion: device capabilities, custom Android software, LoRa AI surveillance, crypto integration, terminal dictionary
+- Lab state: 654 apps (175 third-party, 29 disabled), Tailscale 100.76.192.70, loop_watchdog supervising 30+ services, Kazang session expired (response_code 8)
+- Signal-36 protections (trap '' 36) in place across proot processes
+
+**What was asked for:**
+- "Take a look at the lab" — explore device storage, ADB over wifi, sd card transfer between usb and sd
+- Build custom Android software for old/damaged devices: termux-based AI memory surveillance for trail cams
+- Create terminal dictionary for fast-typing shorthand (dict add/lookup pattern)
+- Discuss LoRa AI memory surveillance integration for hunter/retail camera networks
+- Explore crypto currency backing concepts and replication pipelines
+- Investigate V3 memory layer implementations and blueprint adjustments
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, 135 user turns)
+- No files written to memory repo, no scripts modified, no commits or tags — pure relay/handoff entry
+- Technical themes catalogued: LoRa AI trailcam, terminal dict, custom Android on old devices, crypto backing concepts
+- Lab environment confirmed: proot, ADB wireless, Tailscale, signal-36 trap compliance
+
+**Open threads:**
+- LoRa AI memory surveillance device prototype for trail cams — no radio hardware in lab, design path only (SENTINEL-COVERAGE-AND-CONTINUITY.md claim 3)
+- Terminal dictionary implementation (dict.py pattern discussed, not persisted)
+- Custom Android software build for old/damaged devices — scope undefined
+- Crypto currency backing pipeline — conceptual only, no entitlement
+- V3 memory layer blueprint adjustments — blueprint exists but not applied
+
+**Do not repeat:**
+- Do not treat empty/killed probe results as conclusive (signal 36 exposure = process count, not length; F-012)
+- Do not attempt kazang buy/loadfunds without re-auth + owner go (response_code 8 blocker, Rule 11)
+- Do not manufacture findings — write "not determinable" if not evident from data (F-015)
+- Do not conflate the three maps: MASTER_MAP.md vs STORAGE_MAP.md vs memory repo (F-017)
+- Do not restart salesbot flow per message — treat as one ongoing conversation per owner directive 2026-11-17
