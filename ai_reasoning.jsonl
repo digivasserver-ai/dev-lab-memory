@@ -15543,3 +15543,8 @@
 {"ts": "2026-11-29T22:55:08Z", "type": "trend", "from": "External network unreachable", "to": "External network unreachable", "connection": "Repeated network observation", "confidence": 0.95}
 {"ts": "2026-11-29T22:55:08Z", "type": "trend", "from": "Observation confidence stable: 0.95", "to": "Self-monitoring active: 3074 cycles completed, 16005 observations accumulated", "connection": "Repeated meta observation", "confidence": 0.9}
 {"ts": "2026-11-29T22:55:08Z", "type": "trend", "from": "Observation confidence stable: 0.95", "to": "Observation confidence stable: 0.95", "connection": "Repeated meta observation", "confidence": 0.9}
+{"ts": "2026-11-29T23:00:11Z", "type": "trend", "from": "Watchdog running \u2014 36 supervised services monitored", "to": "Watchdog running \u2014 36 supervised services monitored", "connection": "Repeated service observation", "confidence": 0.99}
+{"ts": "2026-11-29T23:00:11Z", "type": "trend", "from": "MCP servers detected: 1 processes", "to": "MCP servers detected: 1 processes", "connection": "Repeated mcp observation", "confidence": 0.9}
+{"ts": "2026-11-29T23:00:11Z", "type": "trend", "from": "External network unreachable", "to": "External network unreachable", "connection": "Repeated network observation", "confidence": 0.95}
+{"ts": "2026-11-29T23:00:11Z", "type": "trend", "from": "Observation confidence stable: 0.95", "to": "Self-monitoring active: 3075 cycles completed, 16010 observations accumulated", "connection": "Repeated meta observation", "confidence": 0.9}
+{"ts": "2026-11-29T23:00:11Z", "type": "trend", "from": "Observation confidence stable: 0.95", "to": "Observation confidence stable: 0.95", "connection": "Repeated meta observation", "confidence": 0.9}
