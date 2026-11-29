@@ -72,3 +72,4 @@ curl -sS -m 5 localhost:8399/register/device
 - HDMI: working DP-Alt-Mode adapter / known-SuperSpeed cable still to be tested; no live screen mirroring coverage (F-060).
 - Second SSD: size and format remain UNVERIFIED; usable only after off-device repartition/format.
 - Per-uid network logging for Kazang traffic: `force-network-logs` / `force-security-logs` return `logging is not available` (see `DEVICE-OWNER-AND-NEW-APPS.md`).
+- **Flasher route CLOSED (2026-11-29):** two third-party tools were assessed and both proved unable to serve the SM-S721B — `OPXFLASHER-ASSESSMENT.md` (OnePlus/OPPO only) and `UNIVERSAL-FLASHER-ASSESSMENT.md` (5 Nothing/CMF Qualcomm boards, zero Samsung; Exynos `s5e9945` fails the tool's fail-closed board gate; `colorama` missing so it cannot even start here). Both are reference-only, no destructive command was run. Do not clone a third flasher for this phone — the blocker above is display/ADB, not flashing capability.
