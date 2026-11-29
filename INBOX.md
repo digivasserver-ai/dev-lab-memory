@@ -2520,3 +2520,33 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - What landed: No files modified, no scripts changed, no commits or tags. Session recorded as user turn only.
 - Open threads: None — this was a greeting-only turn with no actionable work items.
 - Do not repeat: This was a greeting with no substantive request; next session should not treat it as a task probe.
+
+## 2026-11-29T11:32:26Z — relayed from Greeting (ses_dd8e7dd9fffekA7OVnseVJ2pyp)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 654 total apps (175 third-party, 29 disabled), Tailscale 100.76.192.70, signal-36 protections in place
+- Session opened with placeholder "." then greeting messages, shifted to model training questions
+
+**What was asked for:**
+- Whether models can be trained in this lab for offline use (model appears stuck)
+- GPU/PCU availability for model training workloads
+- A design to sustain building a home model in this lab environment
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (6 user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: model training feasibility, GPU/PCU considerations, home model building design
+
+**Open threads:**
+- Model training feasibility in this specific lab environment not verified
+- GPU/PCU details and capabilities not determinable from session data
+- Home model building design needs further work and verification
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
