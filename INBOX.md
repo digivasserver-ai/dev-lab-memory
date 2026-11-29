@@ -2706,3 +2706,21 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not treat empty or killed probe results as "absent" — they are INCONCLUSIVE (F-012).
 - Do not skip the `trap '' 36` guard on any new script (F-010).
 - Do not manufacture findings — write "not determinable" if not evident from data.
+## 2026-11-29T17:10:23Z — relayed from Greeting (ses_dd7bd5a05ffeQBmuB0dGSgwqyV)
+
+### Context for a fresh context
+- Lab state at session start: aarch64 openSUSE Tumbleweed proot on SM-S721B (r12s), Android 17 / SDK 37. The storage mapper was mid-cycle; last local scan 3308 @ 2026-11-29T17:01:41Z recorded root 166G/225G (75%). 36 watchdog services live per SVC_TABLE. Kazang session re-authenticated 2026-11-22 (balance R0.00, durable creds in /root/.secrets/kazang_creds.env). No device actions were taken during this session.
+- The always-on instruction layer was loaded: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST.
+
+### What was asked for
+- Seven user turns: three "hi" greetings, two "BUILD NOTES - SAVE POINT" entries (referencing UBX i9100 / MSM8909 device), and two more "hi" messages. Intent: a greeting check-in with a build-note tag, not a directed lab task.
+
+### What landed
+- No tool calls, no file writes, no script changes, no commits or tags. Confirmed by opencode.db session_message table: this session holds only user text rows, zero assistant-generated artifacts. The "BUILD NOTES - SAVE POINT" content was preserved as user-initiated text only.
+- Reproduce with: `python3 sqlite3` in uri mode=ro against `/root/.local/share/opencode/opencode.db`, `select data from session_message where session_id='ses_dd7bd5a05ffeQBmuB0dGSgwqyV' and type='user'`.
+
+### Open threads
+- None from this session; it opened no work and closed none. The build-note reference to UBX i9100 (MSM8909) is a legacy device state, not an actionable item.
+
+### Do not repeat
+- Do not mine this session for device findings — the only content is three "hi" greetings and two build-note tags (no lab state changes). The 7 user turns are session-harmless greetings, not evidence of any probe or command.
