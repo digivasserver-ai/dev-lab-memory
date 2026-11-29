@@ -47,16 +47,50 @@ proc mount carries `hidepid=invisible`.
   the article cannot be reproduced here — it fails at open, not at a policy
   delay. This is an absence with an explanation: `/proc/kcore` is a kernel
   config/`CONFIG_PROC_KCORE` + SELinux/LSM property; on production Samsung
-  builds it is typically not present. (The kernel-config cause itself is
-  **INCONCLUSIVE** here — no `/proc/config.gz` probe was run; would settle with
-  `adb shell 'ls -l /proc/config.gz; zcat /proc/config.gz 2>/dev/null | grep KCORE'`
-  if that file is exposed.)
+  builds it is typically not present. **The kernel-config cause is now VERIFIED
+  2026-11-29**: `/proc/config.gz` exists (61 327 bytes), and
+  `zcat /proc/config.gz | grep KCORE` prints `# CONFIG_PROC_KCORE is not set`.
+  So the file is compiled out of this kernel — the absence is by build config,
+  not an SELinux denial at access time. Related: `# CONFIG_STRICT_DEVMEM is not
+  set` also printed; `/dev/mem` and `/dev/kmem` are absent at the filesystem
+  level, and `/proc/kmsg` is `Permission denied` for shell. Boot state
+  `verifiedbootstate=green`, `flash.locked=1`, `veritymode=enforcing`,
+  `getenforce=Enforcing` (`/sys/fs/selinux/enforce` = 1).
 - **Does NOT validate the article's fix.** A 400 ms delay is unnecessary for a
   file that is not present. The general claim (that such a delay blocks memory
   snooping on other OSes) is **INCONCLUSIVE** — no veto-during-window test was
   run, and a delay alone is not a security boundary.
 - **Never upgrade "not now" into "not relevant":** "this path does not exist on
   this device" is different from "the class of attack is irrelevant."
+
+## The genuine solve (2026-11-29, VERIFIED for this device)
+The proot/Android layer **does** offer a genuine solve — but it is *prevention by
+build config*, not the article's 400 ms delay:
+
+1. **No kcore to snoop** — `CONFIG_PROC_KCORE is not set` compiles the interface
+   out of the kernel. No open, no timing window, nothing to detect. This is the
+   strongest possible mitigation and it is already in place on `r12s`.
+2. **No raw-memory device nodes** — `/dev/mem`, `/dev/kmem` absent;
+   `/proc/kmsg` denied to shell. The attack surface the article demonstrates is
+   not reachable from either the proot (`u:r:untrusted_app_27`) or adb shell
+   (`u:r:shell:s0`).
+3. **Defence in depth, not the fix** — `hidepid=invisible` on proc, SELinux
+   Enforcing, verified boot green / verity enforcing / bootloader locked. These
+   make *privilege escalation to the point where kcore could be read* hard, but
+   the primary solve is (1) and (2).
+
+**What this does NOT solve:** the article's general OS-design claim for systems
+that *do* build kcore (e.g. the `root@rl5` host in the pasted snippet). A 400 ms
+delay is still an UNVERIFIED opinion there — a delay without a veto authority is
+not a security boundary. On this device it is moot. This is "not reachable
+here", **not** "the class of attack is irrelevant".
+
+New probe (batched, `trap '' 36`, no state change):
+```
+/root/adb_main.sh shell 'ls -l /proc/config.gz; zcat /proc/config.gz | grep -E "CONFIG_PROC_KCORE|CONFIG_STRICT_DEVMEM"'
+/root/adb_main.sh shell 'ls -l /dev/mem /dev/kmem /proc/kcore /proc/kmsg /proc/meminfo'
+/root/adb_main.sh shell 'getenforce; getprop ro.boot.verifiedbootstate; getprop ro.boot.flash.locked; getprop ro.boot.veritymode'
+```
 
 ## Skimatic (design only, UNVERIFIED)
 ```
