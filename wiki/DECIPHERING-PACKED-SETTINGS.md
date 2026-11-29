@@ -375,3 +375,19 @@ probed live (`settings get secure` vs `settings get global`), every Rampart key 
 Practical consequence for anyone re-running §3: reading only `Settings.Secure` can miss a
 feature that was never mirrored there (its `f1709f` is null) — and the packed blob is
 invisible to `settings get` entirely, which is why `ABSENT` is not the same as "off".
+
+### 4.9 "the en_US strings are a functions list and it follows binary" — REFUTED 2026-11-29
+
+Tested on Rampart's own resources rather than argued. `aapt2 dump resources` on
+`/root/artifacts/rampart-re/rampart.apk` (37 103 lines, rc=0):
+
+1. **There is no `en-US` locale in this APK.** `grep -c 'en-US'` → 0. English strings sit
+   under `(en)` (142 entries) and the default `()` tag — the same trap as §4.2, hit again.
+2. **The 244 string resources are UI preference titles, not a key list.** The feature
+   vocabulary (`pref_key_*`, `rampart_*`) lives only in the dex (`c5.c`), never in `string/`.
+3. **They do not follow binary/enum order.** Declaration order of the feature titles is
+   `block_auto_download_attachments` (107), `block_hyperlink_and_preview` (108),
+   `block_shared_album` (109), `block_device_admin_apps` (110) — i.e. enum ordinals
+   **7, 8, 13, 10**. If the claim held it would read 7, 8, 10, 13. The titles are grouped
+   by settings UI category (messages / gallery / mte / networks / usb headers at 111–117),
+   which is *itself* useful: it is the screen layout, not the schema.
