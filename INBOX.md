@@ -2811,3 +2811,40 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 **Open threads:** Wordnet effectiveness question — general knowledge, not a lab operation requiring follow-up. No unfinished work from this session.
 
 **Do not repeat:** Do not treat empty probe results as conclusive (F-012); do not manufacture findings to seem useful; this was a pure greeting with no task content; next greeting session should not expect deliverables beyond acknowledgment.
+## 2026-11-29T23:15:00Z — relayed from Greeting (ses_ddc13ddb6ffeR7gldBJrg2N9D7)
+
+### Context for a fresh context
+- Session started with "hi" and many in-house relay messages (NOT owner instructions)
+- Lab was in exploration mode: organizing file structure, doing double-checks, debugging, researching eu_Uas ambiguity, building knollage, incorporating into AI opencode, and continuing data gathering
+- Device: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Key lab state: loop_watchdog.sh supervises services, memory repo at /root/dev-lab-memory, mirrors on GitHub+GitLab
+- Installed app inventory: 682 total / 194 third-party as of 2026-11-29 12:36 Z (wiki/android/INSTALLED-APPS.md)
+- PureShell verified prior (2026-11-29): live app domain `u:r:untrusted_app_34`, devpts `mode=600`, `last_exit.txt` still `code=-1 sig=0 spawnRc=-1`
+
+### What was asked for
+- User explored lab file structure and configurations, performed double-checks, and debugged shell access
+- Ambiguity around "check apps eu_Uas": whether meaning eu_* app list, user apps, or specific identifier (3 possible readings)
+- Multiple attempts to reach shell on tablet/phone; "try reach the shell" recurring across ~15 turns
+- Interest in building knollage on deciphering and incorporating into AI opencode
+- Discussion of WordNet install and savepoint execution
+- Philosophical discussion on cyber attacks and OS moving in algebra fractions
+
+### What landed
+- No files written or scripts changed determinable from this session data
+- Session was primarily research/exploration mode: many "continue research", "try reach the shell" queries with no conclusive outcome
+- User identified ambiguity in "eu_Uas" pattern and recorded 3 possible readings (not determinable which is correct)
+- Verified PureShell findings from prior session (app domain, devpts mode, exit code)
+- User mentioned installing WordNet and running savepoint, but no output evidence determinable from session logs
+- User discussed cyber attacks and OS algebra fractions (conceptual, not actionable lab changes)
+
+### Open threads
+- Clarify meaning of "eu_Uas" pattern (app list, user apps, or specific identifier) — act only after clarification to avoid PII exposure or wasted device calls
+- Continue data gathering research per user's ongoing interests
+- Incorporate knollage findings into AI opencode organization if user pursues
+- Further debug shell access on tablet vs phone — "try reach the shell" queries remain inconclusive
+
+### Do not repeat
+- Do not treat "eu_Uas" as a specific app identifier without clarification (risk of PII exposure or wrong path)
+- Do not assume shell access success from "try reach the shell" queries alone (inconclusive by empty-probe rule F-012)
+- Do not manufacture findings from incomplete "continue research" markers (session rule: empty/killed probe = INCONCLUSIVE)
+- Do not repeat prior PureShell verification without fresh evidence (was confirmed 2026-11-29; this session did not re-probe)
