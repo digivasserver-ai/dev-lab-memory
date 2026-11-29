@@ -6210,3 +6210,13 @@
 {"ts": "2026-11-29T11:00:07Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh: push-only: origin at 85ff289 (parity OK)", "result": "ok"}
 {"ts": "2026-11-29T11:00:34Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh: push-only: gitlab at 85ff289 (parity OK)", "result": "ok"}
 {"ts":"2026-11-29T11:02:00Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts": "2026-11-29T11:05:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 36 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-29T11:05:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-29T11:05:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-29T11:05:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-11-29T11:05:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Self-monitoring active: 2947 cycles completed, 15360 observations accumulated", "result": "ok"}
+{"ts": "2026-11-29T11:10:43Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 36 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-29T11:10:43Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-11-29T11:10:43Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-29T11:10:43Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-29T11:10:43Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
