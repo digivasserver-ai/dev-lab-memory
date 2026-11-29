@@ -2445,3 +2445,46 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not read a null/empty result as a match — empty or killed probe is INCONCLUSIVE, never "zero"
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not quote or reveal any session-internal wording, error codes (e.g. Knox policy strings), re-auth notes, or lab/internals to a customer (rule 13)
+## 2026-11-29T00:00:00Z — relayed from Android mode OK (ses_dd95c1b7bffevX8WSoTs6QIHbQ)
+
+**Context for a fresh context:**
+- Session contained 1 user turn: "Reply with exactly: ANDROID MODE OK"
+- No lab state context extracted beyond the session message text
+
+**What was asked for:**
+- User requested reply with exact text "ANDROID MODE OK" to confirm Android mode status
+
+**What landed:**
+- Relay handoff entry written to /root/relay_out/ses_dd95c1b7bffevX8WSoTs6QIHbQ.md (1 file)
+- No scripts changed, no commits, no tags applied
+- Session message extracted via sqlite3 from /root/.local/share/opencode/opencode.db
+
+**Open threads:**
+- None — session was a brief confirmation with no pending work
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive (F-012)
+- Do not skip trap '' 36 on new scripts (F-010)
+## 2026-11-29T10:00:00Z — relayed from Greeting (ses_dd95b6759ffeFdR8yyFwJIFSZP)
+
+**Context for a fresh context:**
+- Session opened with user message "hi"
+- Lab was in active operational state with memory sync and map loops running
+- Signal 36 background killer at known ~15% rate on short-lived processes
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+
+**What was asked for:**
+- User initiated a greeting session with "hi"
+- No specific task or product request beyond acknowledgment
+
+**What landed:**
+- Relay handoff file created per house style (INBOX.md)
+- Session message data extracted from opencode.db session_v2 table
+- User turn text: "hi"
+- No files changed, no scripts modified, no commits or tags
+
+**Open threads:**
+- None — session had no pending work, no requested actions, and no unfinished business
+
+**Do not repeat:**
+- This was a pure greeting with no task content; next greeting session should not expect any deliverables beyond acknowledgment
