@@ -11,8 +11,11 @@ shelf-organised library with a SHA-256 manifest and catalog. VERIFIED build, not
   moves or deletes a source; re-running it regenerates the library and a new timestamp
   tarball. (Note: `/tmp/opencode` is a scratch path — if this becomes a repeat tool, move
   the builder into `/root/artifacts/library/` per F-018.)
-- Sources: all 73 registered `instructions` paths from `opencode.jsonc` resolved to real
-  files; every `.md/.txt/.json/.jsonl/.csv` under the memory repo; docs + config of 11
+- Sources: the 5 always-on `instructions` docs from `opencode.jsonc`, plus a **full walk**
+  of the memory repo — that walk, not the config's reference list, is what actually carries
+  all 73 on-demand `references` (corrected 2026-11-29: the first version of this doc
+  claimed the gather read the 73 `instructions` paths, which was wrong — `instructions` is
+  5 entries and `references` is a dict of 73); docs + config of 11
   reference repos (android RE list, cloudstream, streamit, digivas-connect, termux-ai,
   termux-browser-pilot, OPxFlasher, universal-flasher, ai_memory_v3, sentinel_t10,
   request-router).
