@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-29T15:39:26+00:00 | scan_id=3300
+Updated: 2026-11-29T15:54:14+00:00 | scan_id=3301
 
 ## Disks
 
@@ -16,15 +16,15 @@ Updated: 2026-11-29T15:39:26+00:00 | scan_id=3300
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 164G | 61G | 74% | /sdcard |
 
-## /sdcard/Download (58 entries)
+## /sdcard/Download (57 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 58 files, 3961360052 bytes
+- total: 57 files, 2911514427 bytes
 - `.gz`: 11 file(s), 1841411953 bytes
-- `.appimage`: 2 file(s), 1186989733 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
 - `.deb`: 1 file(s), 150054032 bytes
+- `.appimage`: 1 file(s), 137144108 bytes
 - `.apk`: 7 file(s), 76069163 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
 - `.zip`: 4 file(s), 1316708 bytes
@@ -38,11 +38,11 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.jsonl`: 1 file(s), 1208 bytes
 - `.json`: 1 file(s), 412 bytes
 - `.ahc`: 1 file(s), 0 bytes
-- size rank 1: 1049845625 bytes (modified 2026-11-29T15:39:26+00:00)
-- size rank 2: 702650848 bytes (modified 2026-11-26T11:19:47+00:00)
-- size rank 3: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
-- size rank 4: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
-- size rank 5: 287300586 bytes (modified 2026-11-20T17:10:41+00:00)
+- size rank 1: 702650848 bytes (modified 2026-11-26T11:19:47+00:00)
+- size rank 2: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
+- size rank 3: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
+- size rank 4: 287300586 bytes (modified 2026-11-20T17:10:41+00:00)
+- size rank 5: 241871974 bytes (modified 2026-11-19T17:51:40+00:00)
 
 ## .deb highlight
 
@@ -50,7 +50,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_3300_20261129_153926.md
+- latest terminal_md: /root/sessions/terminal_3301_20261129_155414.md
 - subfolder: /root/sessions/
 
 ## Notes
