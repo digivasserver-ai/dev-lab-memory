@@ -109,6 +109,28 @@ read proceeds only if allowed
 Hard part: who evaluates during the window and what authority lets them veto.
 Not implemented, not tested, not a claim about this device.
 
+### Local sandbox PoC of the skimatic (BUILT + 9/9 TESTS PASS 2026-11-29)
+Owner asked to "set it up in a sandbox"; scope chosen = skimatic PoC, isolated
+local dir, no network, no device changes. Built at `/root/skimatic_sandbox/`:
+`README.md`, `skimatic.py` (stdlib-only simulator: fake MemoryObject, AuditLog
+with SHA-256-chained events, `Skimatic.open_and_read` = open → audit → hold →
+policy → read/deny, injected sleeper so tests do not really wait),
+`test_skimatic.py`, `run.sh` (`trap '' 36` wrapper). Run:
+`/root/skimatic_sandbox/run.sh` → **PASS 9/9, rc=0**.
+
+What the tests PROVE (VERIFIED, simulation only):
+1. A 400 ms hold with **no** policy still returns the "kernel memory" bytes —
+   a delay alone does **not** block an unauthorized read.
+2. The same hold **with** a veto policy denies an untrusted uid (uid 10490) with
+   `PermissionError` and records `decision=denied` in the chained audit log.
+3. A trusted uid (2000) is allowed under the same policy; allow-all never blocks.
+4. The hold is actually consulted (sleeper sees `0.4` s; zero delay ⇒ no hold).
+
+What it does NOT prove: any real kernel/LSM hook, parallel-open resistance, or
+capability on this device. It is a userspace simulation. On `r12s` the genuine
+solve remains "kcore is compiled out" — this sandbox exists to make the
+article's proposed mechanism testable, not to claim it is deployed.
+
 ## Reproduction commands (bounded, read-only)
 ```
 trap '' 36
