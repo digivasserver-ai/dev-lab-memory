@@ -95,3 +95,44 @@ as `ANDROID_SERIAL` so a long-lived session's stale env cannot beat it.
 - autoconnect log 12:41Z: reconnected + `shizuku up`.
 - F-039b / DEFECT-47: `proot-distro login --kill-on-exit` was the reviver-killer;
   fixed with `--no-kill-on-exit` + detached login in the keepalive.
+
+## Live state 2026-11-29 10:0xZ — the LEGACY 5555 path is what is up, not Wireless debugging
+
+VERIFIED in one batched probe (`/tmp/adb_probe.sh`, `/tmp/adb_probe2.sh`):
+
+| fact | value | how |
+|---|---|---|
+| identity over the live transport | `serial=R5CY63RDARF`, `device=r12s`, `model=SM-S721B` | `adb -s emulator-5554 shell getprop` |
+| the `emulator-5554` transport | is the **USB** one — `sys.usb.state=rndis,adb` | `getprop sys.usb.state` |
+| legacy TCP ADB | **listening**: `service.adb.tcp.port=5555`, `persist.adb.tcp.port=` empty | `getprop` |
+| modern Wireless debugging | **OFF**: `settings get global adb_wifi_enabled` → `0` (`adb_enabled` → `1`) | `settings get` |
+| phone wlan0 | `192.168.1.60/24` | `ip -4 addr show wlan0` |
+| mDNS | `adb-R5CY63RDARF-AZMGra _adb._tcp 192.168.1.60:5555` (legacy name; no `_adb-tls-*`) | `adb mdns services` |
+| wireless connect test | `adb connect 192.168.1.60:5555` → `connected`, `adb shell id` → `uid=2000(shell)` | run, then `adb disconnect` to restore state |
+| endpoint receiver | `{"ok":true,"endpoint":null,"state":"none"}`; `endpoint_sync.py` alive (pid 21324, port 8399) | `curl :8399/register/device` |
+| KeepADB | installed: `de.hohnepeople.keepadb` | `pm list packages` |
+| watchdog | `--health` rc=0, advanced 21 s ago, writer pid alive | `loop_watchdog.sh --health` |
+
+Interpretation, split by confidence:
+- VERIFIED: a wireless ADB shell is reachable **now** on `192.168.1.60:5555` with the
+  already-authorised proot key — no pairing code needed, because this is the legacy
+  `adb tcpip 5555` mode, not Android 11+ Wireless debugging.
+- VERIFIED: `adb_wifi_enabled=0`, so the modern path (random port, `_adb-tls-pairing`,
+  6-digit code) is **not** the one carrying traffic; its mDNS services are absent.
+- INFERENCE, not proven: the endpoint receiver is empty because it tracks the modern
+  Wireless-debugging endpoint (which does not exist while `adb_wifi_enabled=0`), and
+  KeepADB has nothing new to POST. KeepADB's exact reporting rule was not decompiled.
+- OPEN: `persist.adb.tcp.port` is empty, so the 5555 listener is runtime state
+  (`service.adb.tcp.port`); it is **not** proven to survive a reboot. KeepADB is the
+  likely re-armer, not verified.
+
+Operational traps this exposed:
+- With **both** transports up (USB `emulator-5554` + wireless `192.168.1.60:5555`), a bare
+  `adb` command fails with "more than one device/emulator". Use `/root/adb_main.sh` or `-s`;
+  `adb_main.sh` picks the first matching `product:r12s` line, and both are the same phone.
+- Port 5555 is reachable from the whole LAN. It is still RSA-key authenticated (the test
+  only worked because this proot's key is already authorised), but it is an exposure
+  surface worth knowing about — `settings` cannot turn it off; `adb usb`/`adb tcpip` are
+  state-changing and go through `devscope`.
+- `adb connect` itself is a client-side transport action; it was disconnected after the
+  test so the device state is exactly as found.
