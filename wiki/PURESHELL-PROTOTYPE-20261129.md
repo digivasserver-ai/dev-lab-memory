@@ -58,6 +58,21 @@ The app writes `last_exit.txt` on `onExit`: **`code=-1 sig=0 spawnRc=-1`**. In
 re-litigate: the "no proot, no ptrace, forkpty in an own-uid app" design cannot
 produce a PTY on this handset.
 
+## Wall re-verification (owner asked "re-verify first", 2026-11-29)
+- Live app process context is `u:r:untrusted_app_34:s0:c194,c257,c512,c768`
+  (NOT `runas_app` — the earlier `run-as` evidence was from a different domain;
+  the conclusion is unchanged because the live domain fails identically).
+- `last_exit.txt` under the live domain: `code=-1 sig=0 spawnRc=-1`.
+- **Control probe that kills the Shizuku/rish idea:** `adb shell` (uid 2000,
+  `u:r:shell:s0`) ALSO gets `Permission denied` on `/dev/pts/0`. So a shell-uid
+  helper (Shizuku server, rish, Dhizuku) cannot allocate a pts slave either —
+  this is a **device-wide devpts restriction** (`mode=600, ptmxmode=000`), not an
+  app-domain policy. Shizuku server was also not running / no binder service at
+  probe time, but even starting it would not change the devpts wall.
+- Conclusion: no in-phone privilege tier available here can create a PTY via
+  `/dev/ptmx`+`/dev/pts`; a genuine interactive terminal needs either a kernel
+  change (root/boot) or a backend that does not use Linux PTYs at all.
+
 ## Termux-backend pivot: REFUTED (VERIFIED 2026-11-29, read source)
 Read `/root/termux-ai/terminal-emulator/src/main/jni/termux.c` lines 36-81:
 Termux's `create_subprocess()` does the **same** thing as PureShell —
