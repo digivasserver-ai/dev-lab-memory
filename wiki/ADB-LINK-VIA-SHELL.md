@@ -103,7 +103,8 @@ VERIFIED in one batched probe (`/tmp/adb_probe.sh`, `/tmp/adb_probe2.sh`):
 | fact | value | how |
 |---|---|---|
 | identity over the live transport | `serial=R5CY63RDARF`, `device=r12s`, `model=SM-S721B` | `adb -s emulator-5554 shell getprop` |
-| the `emulator-5554` transport | is the **USB** one — `sys.usb.state=rndis,adb` | `getprop sys.usb.state` |
+| the `emulator-5554` transport | **NOT USB** — it is adbd on this phone's own `:5555`, discovered by adb's emulator-port scan. Proof: `get-devpath` → `unknown` (a USB transport returns `usb:1-1`), `emu avd name` → `could not connect to TCP port 5554`, `ro.kernel.qemu=0`, `ro.hardware=s5e9945`, and the adb server (pid 20757, uid 10386) holds **no** `/dev/bus/usb` fd | `get-devpath`; `emu avd name`; `getprop`; `/proc/<pid>/fd` |
+| physical USB gadget (separate fact) | `sys.usb.state=rndis,adb` — the phone's own device-role configuration, unrelated to the transport name | `getprop sys.usb.state` |
 | legacy TCP ADB | **listening**: `service.adb.tcp.port=5555`, `persist.adb.tcp.port=` empty | `getprop` |
 | modern Wireless debugging | **OFF**: `settings get global adb_wifi_enabled` → `0` (`adb_enabled` → `1`) | `settings get` |
 | phone wlan0 | `192.168.1.60/24` | `ip -4 addr show wlan0` |
@@ -127,9 +128,14 @@ Interpretation, split by confidence:
   likely re-armer, not verified.
 
 Operational traps this exposed:
-- With **both** transports up (USB `emulator-5554` + wireless `192.168.1.60:5555`), a bare
+- With **both** transports up (self-loop `emulator-5554` + wireless `192.168.1.60:5555`), a bare
   `adb` command fails with "more than one device/emulator". Use `/root/adb_main.sh` or `-s`;
   `adb_main.sh` picks the first matching `product:r12s` line, and both are the same phone.
+- **Correction to older docs**: `emulator-5554` is not a USB transport. The name is adb's
+  emulator-port convention applied to `adbd` listening on `*:5555` (`service.adb.tcp.port=5555`).
+  The same error was already corrected in `wiki/SESSION-FINDINGS-2026-11-27.md:7`; the stale
+  label survives in `USB-ADB-AND-WORK-PROFILE.md`, `USB-INDEX.md` and `PLAYBOOK.md` (now
+  annotated). A real USB transport would show a `usb:` field and a real serial.
 - Port 5555 is reachable from the whole LAN. It is still RSA-key authenticated (the test
   only worked because this proot's key is already authorised), but it is an exposure
   surface worth knowing about — `settings` cannot turn it off; `adb usb`/`adb tcpip` are

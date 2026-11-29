@@ -2488,3 +2488,35 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 
 **Do not repeat:**
 - This was a pure greeting with no task content; next greeting session should not expect any deliverables beyond acknowledgment
+## 2026-11-29T11:45:00Z — relayed from Greeting (ses_dd8eb8344ffeQjahdsNpwsT4rB)
+
+**Context for a fresh context:**
+- Session opened with user message "hi" only
+- Lab was in normal operational state: 30 supervised services live (loop_watchdog.sh --status), root 162G/225G (72%), memory repo active
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- No inbound WhatsApp messages or other data in this session
+
+**What was asked for:**
+- Brief greeting, no specific task or product request
+- User initiated with "hi" only
+
+**What landed:**
+- Session messages captured from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn)
+- User turn text: "hi"
+- Relay handoff file written to /root/relay_out/ses_dd8eb8344ffeQjahdsNpwsT4rB.md per house style of INBOX.md
+- No scripts changed, no commits, no tags, no file modifications in the memory repo
+
+**Open threads:**
+- None — session had only one user turn ("hi"), no follow-up actions, no scripts to run, no facts to verify beyond the relay write itself
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not skip the `trap '' 36` guard on any new script (F-010)
+## 2026-11-29T11:00:00Z — relayed from Greeting (ses_dd8ec31c9ffeL4SkYnghw800L0)
+
+- Context for a fresh context: Lab environment active on Sun Nov 29 2026; Samsung SM-S721B aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37; 30 watchdog services supervised; memory repo at /root/dev-lab-memory with 9639 commits; Kazang session re-authenticated 2026-11-22 (balance R0.00, catalog 251 products/19 categories).
+- What was asked for: User greeting "hi" — intent is a simple hello/entry point with no specific task.
+- What landed: No files modified, no scripts changed, no commits or tags. Session recorded as user turn only.
+- Open threads: None — this was a greeting-only turn with no actionable work items.
+- Do not repeat: This was a greeting with no substantive request; next session should not treat it as a task probe.
