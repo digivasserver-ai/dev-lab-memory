@@ -6053,3 +6053,8 @@
 {"ts": "2026-11-29T08:51:16Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
 {"ts":"2026-11-29T08:53:16Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
 {"ts":"2026-11-29T08:53:29Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts": "2026-11-29T08:56:19Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 36 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-29T08:56:19Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-29T08:56:19Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-29T08:56:19Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-11-29T08:56:19Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Self-monitoring active: 2922 cycles completed, 15235 observations accumulated", "result": "ok"}
