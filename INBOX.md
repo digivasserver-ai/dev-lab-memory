@@ -2614,3 +2614,38 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes.
 - Do not assume mirror parity without running `memory sync` and checking both remotes.
 - Do not manufacture findings — write "not determinable" if not evident from data.
+## 2026-11-29T14:50:00Z — relayed from Android mode OK (ses_dd95c1b7bffevX8WSoTs6QIHbQ)
+
+**Context for a fresh context:**
+- Session started with "ANDROID MODE OK"; user was in android-mode orientation exploring claims about APK resource strings and Android logs
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37; loop_watchdog.sh supervises 36 services; memory repo at /root/dev-lab-memory; mirrors on GitHub+GitLab at 52718fc
+- Phone defaults: HOME com.sec.android.app.launcher, IME com.samsung.android.honeyboard, browser com.microsoft.emmx, dialer Samsung
+- Kazang session re-authenticated 2026-11-22 (response_code 0, balance R0.00)
+
+**What was asked for:**
+- User tested the claim that `en_US` appears as a functions list in APK resources, following binary ordering
+- Also explored whether Android logcat contains Rampart (Samsung Auto Blocker) records
+- Searched for `en_US`/`en-US` in resource dumps and full-buffer logcat
+
+**What landed:**
+- **VERIFIED**: The `en_US` functions-list claim is **REFUTED** — `grep -c 'en-US'` on full resource dump → 0; English strings live under `(en)` (142 entries) with default `()` tag; the 244 `string/` resources are UI preference *titles* (e.g. "Auto Blocker", "Maximum restrictions"), not a functions list; declaration order 7-8-13-10 contradicts binary ordering (would be 7-8-10-13); order follows UI screen layout (app_security→messages→mte→networks→usb)
+- **VERIFIED**: Rampart **ran today at 14:34–14:35** (uid 10213, ~42s), started as its content provider `RampartSettingSearchProvider`, then died; `ps -A | grep rampart` → none now; `dumpsys package com.samsung.android.rampart` → versionCode 140100000, first/last install 2026-09-15; full-buffer `logcat -b all -d` → 14 Rampart lines (my earlier 8000-line window missed them entirely)
+- **RECORDED**: AndroidManifest.xml provider table (via `aapt2 dump xmltree`):
+  | provider | authorities | gate | exported |
+  |---|---|---|---|
+  | `RampartSettingSearchProvider` | `…RampartSettingSearchProvider` | `READ_SEARCH_INDEXABLES` (+ grantUriPermissions=true) | **true** |
+  | `RampartEpisodeProvider` | `com.samsung.android.rampart.episode` | `ACCESS_EPISODE` | true |
+  | `BlockedAppInstallationProvider` | `com.samsung.android.rampart.blocked_app_installation` | `READ_BLOCKED_APP_INSTALLATION_HISTORY` (readPermission) | true |
+  | `androidx.startup.InitializationProvider` | `…androidx-startup` | — | false |
+- **CORRECTED**: Earlier refutation of "there is one in the logs" was due to narrow buffer (8000 lines), not absent evidence; full buffer (all-buffer) contains the records
+- **Mirror parity**: Both GitHub and GitLab at `52718fc`, 0 divergence; HEAD is 1 commit ahead of both (normal)
+
+**Open threads:**
+- `READ_BLOCKED_APP_INSTALLATION_HISTORY` protection level for `BlockedAppInstallationProvider` — not yet checked whether it is `signature`-level or normal (decides whether any third party could read blocked-install history)
+- `RampartEpisodeProvider`'s data shape — `unsupported_solution = SCloud` is a Samsung-internal marker of unclear meaning
+- Whether the 14:34 logcat start was a user action or the indexer schedule (no intent extras captured)
+
+**Do not repeat:**
+- Do not use a narrow logcat buffer (8000 lines) to refute a claim without first checking `logcat -b all -d`; the buffer may have rotated and the evidence was present but outside the window
+- Do not accept "no `en_US`" as refutation without reading the full resource dump under both `(en)` and default `()` tags
+- Do not conflate the `en_US` resource-order refutation (counterexample 7-8-13-10) with the broader claim that the strings are a functions list; the two are separate — strings are UI titles, not functions
