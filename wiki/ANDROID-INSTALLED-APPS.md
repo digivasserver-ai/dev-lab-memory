@@ -1,16 +1,53 @@
-# Android installed apps — live inventory (revision 2)
+# Android installed apps — live inventory (revision 3, 2026-11-29)
 
-**Status: VERIFIED 2026-10-09 14:16Z** — reproduced live; counts below are from this
-refresh (`/root/list_apps.sh`). This is **revision 2b**: original capture was 13:09Z the
-same day, and revision 2b exists because **10 packages were uninstalled** in between (see
-below). Counts drift by the hour here, so always re-run the command rather than trusting a
-number in any doc.
+**Latest status: VERIFIED 2026-11-29 12:36Z** — see "Revision 3" below for today's counts
+and the stale-defaults finding. Revision 2 was VERIFIED 2026-10-09 14:16Z; its history is
+kept below because the 2026-10-09 removal round is still referenced by
+`wiki/android/APP-REGISTRY.md`. Counts drift by the day here, so always re-run the command
+rather than trusting a number in any doc.
 
-This is **revision 2** of the app inventory. Revision 1 is `../PACKAGE-INVENTORY.md`: it
+This is **revision 3** of the app inventory. Revision 1 is `../PACKAGE-INVENTORY.md`: it
 was rebuilt from a 415 KB `dumpsys package` the user pasted on 2026-10-03, and it
 **overcounts**, because `dumpsys` keeps stanzas for apps that were uninstalled but still
-hold data. This revision comes from `pm list packages`, i.e. the PackageManager itself,
-which is the authoritative answer to "what is installed".
+hold data. Every revision since 2 comes from `pm list packages`, i.e. the PackageManager
+itself, which is the authoritative answer to "what is installed".
+
+## Revision 3 — VERIFIED 2026-11-29 12:36Z
+
+Re-ran `/root/list_apps.sh` (rc=0, one `adb shell` session, read-only). Counts and the
+full package diff are in `wiki/android/INSTALLED-APPS-20261129/`
+(`diff-20261009.md` = `comm` against the revision-2 snapshot).
+
+| | count (2026-11-29) | revision 2 (2026-10-09) | delta |
+|---|---|---|---|
+| total, user 0 | **682** | 654 | **+28** |
+| system | 488 | 479 | +9 |
+| third-party (`-3`) | **194** | 175 | **+19** |
+| disabled (`-d`) | 10 | 29 | **−19** |
+
+The diff is large (≈ +50 new / ≈ −50 gone) and mostly explains itself: system-side One UI
+carries new `com.android.*` / overlay packages, and third-party gained games, wallets,
+Facebook bundles and lab-side builds (`com.digivas.connect.debug`, `com.digivas.deepsync`,
+`com.apkvision.apps`, `ai.openclaw.app`) while the 2026-10-09 removal round plus later
+cleanup (Greenify, IceBox, a code editor, two shell apps, YouTube Music, KernelSU-Next)
+took the disabled column from 29 down to 10.
+
+### The stale-default finding (this is why the refresh mattered)
+
+Revision 2 recorded the device defaults as HOME `app.murinelauncher` / IME
+`com.google.android.inputmethod.latin` / browser `com.microsoft.emmx`. Re-probed live
+(`cmd package resolve-activity` + `settings get secure default_input_method`):
+
+- **HOME is now `com.sec.android.app.launcher`** (Samsung One UI Home) — `app.murinelauncher`
+  is gone from the package list (0 matches on `pm list packages | grep murinelauncher`).
+- **IME is now `com.samsung.android.honeyboard/.service.HoneyBoardService`** (Samsung
+  Keyboard), not Gboard.
+- **Browser is still `com.microsoft.emmx`** (Edge) — the one default that held.
+
+So MEMORY-CORE **F-041 is stale on two of three lines**; the correction is recorded there.
+Also: three root managers are still *installed* (Magisk, APatch, `me.weishu.kernelsu`)
+but the identity changed — **KernelSU-Next (`com.rifsxd.ksunext`) is gone, replaced by plain
+KernelSU**. Installed ≠ active root (F-044) is unchanged; only the roster moved.
 
 ## The numbers
 
@@ -31,9 +68,11 @@ third-party/system split are all in the committed snapshot.
 
 ## Where the data is
 
-- Refreshable snapshot (committed): `wiki/android/INSTALLED-APPS-20261009/` —
+- Refreshable snapshot (committed): `wiki/android/INSTALLED-APPS-20261129/` (latest) and
+  `wiki/android/INSTALLED-APPS-20261009/` (revision 2) — each holds
   `installed_apps_all.txt`, `installed_apps_3p.txt` (with versionCode),
-  `installed_apps_system.txt`, `installed_apps_disabled.txt`, `installed_apps_summary.txt`
+  `installed_apps_system.txt`, `installed_apps_disabled.txt`, `installed_apps_summary.txt`;
+  the 2026-11-29 folder also carries `diff-20261009.md` (the `comm` diff).
 - Live copies (regenerated, gitignored): `/root/devspace/tmp/installed_apps_*.txt`
 - Generator: `/root/list_apps.sh [--snapshot DIR]` — `trap '' 36` first, all three
   `pm` queries in **one** `adb shell` session (fewer forks = fewer signal-36 targets),

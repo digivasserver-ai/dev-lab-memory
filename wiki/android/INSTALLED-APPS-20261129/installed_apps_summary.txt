@@ -1,0 +1,7 @@
+date       : 2026-11-29T12:36:03+0000
+device     : r12s (SM-S721B) via /root/adb_main.sh
+source     : pm list packages (PackageManager, not dumpsys)
+total      : 682
+system     : 488
+third_party: 194
+disabled   : 10

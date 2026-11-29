@@ -47,11 +47,11 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-038 [V] **2026-11-10: `dev-unlimited` is the default agent, devscope is WIDE OPEN** (owner-requested "no limitations"): `opencode.jsonc` holds `default_agent: dev-unlimited` + all-allow `permissions` + a no-questions system prompt — `relay_watch.sh:289` passes no `--agent`, so the WhatsApp relay inherits it. `devscope.py` accepts a `- *` bullet (Out of scope still wins, no `--force`), `devices.md` has `*` in In scope + Authorised destructive. VERIFIED 2026-11-10: bare `opencode run` → dev-unlimited rc=0; `zzz-unknown-phone --class destructive` rc=0 (was rc=1); 24/24 gate tests. **Re-tighten: delete the two `*` bullets / the agents block.** Backups `.bak-20261110-nolimits` + `.bak-20261110-widen`
 
 ## Device state (re-verify before use)
-- F-040 [V] apps: 654 total / 175 third-party / 29 disabled @2026-10-09 14:16Z — `/root/list_apps.sh`
-- F-041 [V] defaults: HOME `app.murinelauncher` · IME `com.google.android.inputmethod.latin` · browser `com.microsoft.emmx` · dialer Samsung
+- F-040 [V] apps — **REFRESHED 2026-11-29 12:36Z**: 682 total / 488 system / 194 third-party / 10 disabled (was 654/479/175/29 @2026-10-09) — `/root/list_apps.sh`; snapshot + diff `wiki/android/INSTALLED-APPS-20261129/`
+- F-041 [V] defaults — **CORRECTED 2026-11-29** (re-probed: `pm resolve-activity` HOME + `settings get secure default_input_method`): HOME `com.sec.android.app.launcher` (One UI Home; `app.murinelauncher` GONE) · IME `com.samsung.android.honeyboard` · browser `com.microsoft.emmx` (unchanged) · dialer Samsung. The 2026-10-09 values in this line were stale on HOME+IME
 - F-042 [V] registry `wiki/android/APP-REGISTRY.md` (LAB-A01..A33); audit data `wiki/android/app_audit_20261009.json`
-- F-043 [V] accessibility services ON: `app.murinelauncher`, `com.asdoi.quicktiles`, `com.symeonchen.wakeupscreen`
-- F-044 [V] three root managers installed (Magisk, APatch, KernelSU-Next) — **presence ≠ active root**
+- F-043 [V] accessibility services ON — **REFRESHED 2026-11-29** (`settings get secure enabled_accessibility_services`): TalkBack `com.google.android.marvin.talkback/...SelectToSpeakService` + `moe.shizuku.privileged.api/...automation.AICorePlusService`. The 2026-10-09 list (murinelauncher / quicktiles / wakeupscreen) is stale — none of those three is still enabled, and only `com.asdoi.quicktiles` survives as a package
+- F-044 [V] three root managers installed — **presence ≠ active root**; roster moved 2026-11-29 (KernelSU-Next `com.rifsxd.ksunext` GONE, plain KernelSU `me.weishu.kernelsu` now in, alongside Magisk + APatch)
 - F-045 [V] Termux storage granted (`MANAGE_EXTERNAL_STORAGE: allow`); `alsultan.shell` also granted then uninstalled
 
 ## Dead ends — do not retry

@@ -1,0 +1,10 @@
+com.facebook.appmanager
+com.facebook.services
+com.facebook.system
+com.google.android.glasses.core
+com.google.android.gms.supervision
+com.mygalaxy.service
+com.samsung.android.app.omcagent
+com.samsung.android.bixby.agent
+com.samsung.android.bixby.wakeup
+com.samsung.android.stickercenter
