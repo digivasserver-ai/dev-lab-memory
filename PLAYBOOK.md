@@ -1988,3 +1988,22 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
   *selected*, never the instantaneous rate. Sample during a scroll or drop the claim.
 - Rule: before quoting any value as evidence, ask whether it is a **setting** or a **telemetry
   reading**. Telemetry needs a sampling window, and the doc must say so.
+
+### DEFECT-57 — ai-memory-layer-v2 wrote a stale "14 supervised services" at confidence 0.99 every 5 minutes while the watchdog supervised 36 (found & fixed 2026-11-29)
+- Symptom: `audit.jsonl` / `observations.jsonl` carried `Watchdog running — 14 supervised services monitored`
+  at conf 0.99 on every cycle. Live `loop_watchdog.sh --status` showed **36/36 up** (all services up,
+  no supervision gap). The memory layer was persistently recording a FALSE high-confidence fact.
+- Cause: `ai_memory_layer_v2.py:522` hardcoded the string "14". Same defect class as MEMORY-CORE F-036
+  (master_map.sh once said 10 while SVC_TABLE held 14): services get added without updating prose.
+  A high confidence number made the wrong value look authoritative in the derived memory.
+- Fix (2026-11-29): added `supervised_service_count()` to read `SVC_TABLE` from `loop_watchdog.sh`
+  live (same derivation as `master_map.sh:193`), stored as `state["supervised_services"]`, and the
+  observation now formats that value. When the table is unreadable/empty it emits "count
+  INCONCLUSIVE" at conf 0.7 instead of inventing a number (F-012). No subprocess spawn — local read.
+- Verification: `py_compile` OK; function returns `36`; `derive_observations()` produces
+  "Watchdog running — 36 supervised services monitored" (conf 0.99) and the INCONCLUSIVE fallback.
+  Killed the supervised daemon (pid 9122); watchdog restarted it (pid 22844, ~20 s, still 36/36).
+  First post-restart cycle (00:08:23Z) wrote the corrected count to `observations.jsonl` + `audit.jsonl`.
+- Rule: **any number in a derived fact must be read from its source at derivation time** — never
+  copied into the string. Confidence describes evidence, so a hardcoded count with conf 0.99 is a
+  defect, not an observation.
