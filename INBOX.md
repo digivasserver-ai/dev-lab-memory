@@ -2800,3 +2800,14 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not assume mirror parity without running `memory sync` and checking both remotes.
 - Do not manufacture findings — write "not determinable" if not evident from data.
 - Do not re-attribute the "boolean kotin java jadex rumpart" thread or "continue map out" path as completed work; these were open research threads left unverified.
+## 2026-11-29T22:22:00Z — relayed from Greeting (ses_dd69923e2ffeA3Ms9Ozx5g2w2U)
+
+**Context for a fresh context:** Session opened with "hi" then "i installed wordnet is it efdectuve" — a brief user-initiated greeting and general knowledge question. No lab commands or operations were requested. Lab state at session time: 31 supervised services per watchdog, Kazang session expired (response_code 8), root 188G/225G (84%), Tailscale 100.76.192.70.
+
+**What was asked for:** User greeting and Wordnet effectiveness check ("is it efdectuve" = "is it effective"). General knowledge question outside lab operational scope.
+
+**What landed:** Relay handoff entry written to `/root/relay_out/ses_dd69923e2ffeA3Ms9Ozx5g2w2U.md` per INBOX.md house style. Session messages extracted from `/root/.local/share/opencode/opencode.db` session_v2 table (2 user turns). No scripts changed, no commits, no tags, no files modified in the memory repo.
+
+**Open threads:** Wordnet effectiveness question — general knowledge, not a lab operation requiring follow-up. No unfinished work from this session.
+
+**Do not repeat:** Do not treat empty probe results as conclusive (F-012); do not manufacture findings to seem useful; this was a pure greeting with no task content; next greeting session should not expect deliverables beyond acknowledgment.
