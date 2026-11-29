@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-29T15:00:12+00:00 | scan_id=3295
+Updated: 2026-11-29T15:13:09+00:00 | scan_id=3296
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 162G | 63G | 73% | / |
+| /dev/block/dm-72 | 225G | 163G | 62G | 73% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,7 +14,7 @@ Updated: 2026-11-29T15:00:12+00:00 | scan_id=3295
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 162G | 63G | 73% | /sdcard |
+| /storage/emulated/0 | 225G | 163G | 62G | 73% | /sdcard |
 
 ## /sdcard/Download (57 entries)
 
@@ -50,7 +50,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_3295_20261129_150012.md
+- latest terminal_md: /root/sessions/terminal_3296_20261129_151309.md
 - subfolder: /root/sessions/
 
 ## Notes
