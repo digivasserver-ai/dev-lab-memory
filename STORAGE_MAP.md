@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-11-28T23:42:14+00:00 | scan_id=3223
+Updated: 2026-11-28T23:56:01+00:00 | scan_id=3224
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 162G | 63G | 72% | / |
+| /dev/block/dm-72 | 225G | 161G | 64G | 72% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,27 +14,29 @@ Updated: 2026-11-28T23:42:14+00:00 | scan_id=3223
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 162G | 63G | 72% | /sdcard |
+| /storage/emulated/0 | 225G | 161G | 64G | 72% | /sdcard |
 
-## /sdcard/Download (51 entries)
+## /sdcard/Download (54 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 51 files, 2796866149 bytes
+- total: 54 files, 2809050602 bytes
 - `.gz`: 10 file(s), 1738956234 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
 - `.deb`: 1 file(s), 150054032 bytes
 - `.appimage`: 1 file(s), 137144108 bytes
-- `.apk`: 7 file(s), 65079914 bytes
+- `.apk`: 7 file(s), 76069163 bytes
 - `.pdf`: 3 file(s), 2101926 bytes
+- `.zip`: 4 file(s), 1316708 bytes
 - `.ko`: 2 file(s), 351744 bytes
 - `.log`: 2 file(s), 285722 bytes
-- `.zip`: 3 file(s), 124956 bytes
 - `.txt`: 8 file(s), 77224 bytes
 - `(no extension)`: 10 file(s), 34520 bytes
 - `.other`: 1 file(s), 3452 bytes
+- `.4`: 1 file(s), 3452 bytes
 - `.jsonl`: 1 file(s), 1057 bytes
 - `.json`: 1 file(s), 412 bytes
+- `.ahc`: 1 file(s), 0 bytes
 - size rank 1: 702650848 bytes (modified 2026-11-26T11:19:47+00:00)
 - size rank 2: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
 - size rank 3: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
@@ -47,7 +49,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_3223_20261128_234214.md
+- latest terminal_md: /root/sessions/terminal_3224_20261128_235601.md
 - subfolder: /root/sessions/
 
 ## Notes
