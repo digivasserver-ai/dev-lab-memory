@@ -131,6 +131,18 @@ capability on this device. It is a userspace simulation. On `r12s` the genuine
 solve remains "kcore is compiled out" — this sandbox exists to make the
 article's proposed mechanism testable, not to claim it is deployed.
 
+Go-to-market / adoption cost (RECORDED external advice, 2026-11-29): owner
+supplied a cost table (downstream patch 2–3 mo / $40k–$70k; upstream LSM rewrite
+9–18 mo / $150k–$300k; distro feature 1.5–3 y / $300k–$600k+; commercial product
+2–3 y / $1M+), positioning advice ("defence-in-depth speed bump, not a fix";
+buyer = CISOs/distros; need benchmarks + EDR integration + bypass story), and a
+bypass checklist (`io_uring`, `openat2`, `splice`, `process_vm_readv`, `/dev/mem`,
+`kexec`) plus a proposed LSM `security_file_open` / eBPF-fanotify rewrite.
+Archived verbatim-as-advice at `/root/skimatic_sandbox/GTM-AND-ADOPTION-COST.md`
+(local private git, commit `2537901`). **Not verified, no spend, no upstream
+posting.** On `r12s` the object does not exist, so the bypass list is not
+testable here — INCONCLUSIVE, not zero.
+
 Event-stream driver (added on owner request "run simulated events"):
 `/root/skimatic_sandbox/simulate_events.py` prints a readable 5-event stream
 (trusted uid 2000 vs untrusted uid 10490, fake `/proc/kcore` and `/dev/mem`
