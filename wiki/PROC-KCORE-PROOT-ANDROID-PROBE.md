@@ -131,6 +131,15 @@ capability on this device. It is a userspace simulation. On `r12s` the genuine
 solve remains "kcore is compiled out" — this sandbox exists to make the
 article's proposed mechanism testable, not to claim it is deployed.
 
+Event-stream driver (added on owner request "run simulated events"):
+`/root/skimatic_sandbox/simulate_events.py` prints a readable 5-event stream
+(trusted uid 2000 vs untrusted uid 10490, fake `/proc/kcore` and `/dev/mem`
+labels) with per-event hold, decision, and SHA-256 audit digest. Run:
+`/root/bin/python3 /root/skimatic_sandbox/simulate_events.py` → **VERIFIED
+2026-11-29 rc=0**: 5 events, 2 ALLOWED / 3 DENIED by `deny_untrusted`,
+`audit chain intact: True`. No real sleep (injected no-op sleeper), no device
+access, no network, no PII.
+
 ## Reproduction commands (bounded, read-only)
 ```
 trap '' 36
