@@ -328,6 +328,44 @@ done
 - ShizuWall verdict (same session): per-app firewall only, no DNS/hosts import —
   RethinkDNS is the correct housing for the 3551-host blocklist.
 
+## termuxrunner's local HTTP trigger API (VERIFIED 2026-11-29)
+
+The long-standing note "termuxrunner exposes no *run this* intent — only widget/QS/event"
+(MEMORY-CORE F-052) is **true about intents and incomplete about transports**. The app
+also runs a **NanoHTTPD server on `127.0.0.1:8322`** with a bearer-token trigger API.
+
+| fact | evidence |
+|---|---|
+| listener `[::]:8322`, uid **10490** | device-side `/proc/net/tcp6` line `...:2082 ... 10490 ... 2208246` (proot cannot read `/proc/net/tcp` — Permission denied) |
+| uid 10490 = `io.github.swiftstagrime.termuxrunner` | `pm list packages -U` → `package:io.github.swiftstagrime.termuxrunner uid:10490` |
+| version | v1.8.2, versionCode **182**, minSdk 24 / targetSdk 37 |
+| server engine | `NanoHTTPD`, `Not found`, `Content-Length` strings in `classes2.dex` |
+| observed response | `HTTP/1.1 404 Not Found`, `Content-Type: application/json`, `Connection: close`, `Content-Length: 22`, body `{"error": "Not found"}` — no `Server` header |
+| routes | `/trigger/script/{code}` and `/trigger/automation/{code}` |
+| auth | `Authorization: Bearer <token>` |
+
+The app **shows the exact curl command, token included, in its own UI**
+(`defpackage/ld4.java` builds the strings):
+
+```
+curl -H "Authorization: Bearer <token>" http://127.0.0.1:8322/trigger/script/{code}
+curl -H "Authorization: Bearer <token>" http://127.0.0.1:8322/trigger/automation/{code}
+```
+
+**Not an escalation path, and worth saying plainly.** The bearer token lives in
+app-private prefs (uid 10490, unreadable from shell); it is obtainable only by a human
+reading the app's screen. And it grants *less* than what the lab already has — the proot
+drives `adb shell` (uid 2000) directly, which strictly dominates "run a registered
+script". So the correct conclusion is documentary: the "device script execution blocked"
+story from 2026-10 (`INBOX-2026-10.md:5629`) should read **"no intent, but an
+authenticated local HTTP trigger exists"**, not "dead end".
+
+Distinct from `:8323`, which is `com.termux` (uid **10386**) serving
+`DevLabWebhookRunner/1.0 Python/3.10.21`. Two adjacent ports, two different owners —
+attributing them by uid is the only reliable method here.
+
+Artifacts: `/root/artifacts/termuxrunner-re/termuxrunner.apk` + `x/` (dex) + `out2/` (jadx).
+
 ## Rules
 
 1. **Shell first, screen second** — prefer `am start`, `pm`, `settings` over taps
