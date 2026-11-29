@@ -340,3 +340,38 @@ It reads only the blob you pass and a local `.java` file. It never touches the d
 - Related: `wiki/USB-INDEX.md` §2 (the tablet/USB thread this came out of),
   `wiki/AUTOMATION-PLAYBOOK.md` (the `:8322` attribution, same method, step 4.4),
   `wiki/ONE-UI-CONTAINERS-AND-USER-LIMITS.md`, `wiki/DEVICE-OWNER-AND-NEW-APPS.md`
+
+---
+
+## 5. The Rampart boolean writer chain (VERIFIED 2026-11-29, static RE)
+
+Follow-up to §3: every Rampart boolean feature has **three** write sinks, not one, and
+which sink fires depends on the field the enum row carries. Traced from
+`/root/artifacts/rampart-re/out/sources/` (jadx output of `com.samsung.android.rampart`
+v1.4.01.0), so no new pull was needed.
+
+The feature-key enum is **`c5.c`** (18 rows, ordinal 0–17): each row is
+`(KEY_NAME, ordinal, pref_key_string, c5.b misc_key, settings_secure_key, c5.f episode_field)`.
+Examples: ordinal 12 `BLOCK_USB_DATA_TRANSFER` →
+`pref_key_blocked_usb_data_transfer` / misc `b.f1685w` /
+`rampart_blocked_usb_data_transfer`. The persisted-blob enum is **`c5.b`** (23 rows), which
+carries only a **String default** and no bits — the "bit" column in the §3 table is a
+position in the writer's packed form, not a field on either enum.
+
+The writer is **`k5.k.h(kVar, c5.c cVar, t tVar, boolean persist)`** (`k5/k.java:10`):
+
+| condition | sink | effect |
+|---|---|---|
+| `persist && value instanceof Boolean` | `y5.c.g0(c5.b, boolean)` | packed misc blob |
+| `persist && value instanceof Enum` | `y5.c.f0(c5.b, String.valueOf(ordinal))` | packed misc blob |
+| `cVar.f1710g != null && value instanceof Boolean` | `l9.d.r(z ? 1 : 0)` | Episode scene result |
+| `cVar.f1709f != null && value instanceof Boolean` | `m5.a.d(1/0, key)` | **`Settings.Secure.putInt`** |
+
+`m5/a.java` also exposes `b(int,String)` and `c(String,boolean)` → `Settings.Global.putInt`,
+i.e. a Global sink exists in the same class but is **not** the path these features take:
+probed live (`settings get secure` vs `settings get global`), every Rampart key is in
+**secure**, `global` reads `null` for all of them.
+
+Practical consequence for anyone re-running §3: reading only `Settings.Secure` can miss a
+feature that was never mirrored there (its `f1709f` is null) — and the packed blob is
+invisible to `settings get` entirely, which is why `ABSENT` is not the same as "off".
