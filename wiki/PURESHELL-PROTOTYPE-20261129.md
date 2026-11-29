@@ -45,18 +45,41 @@ is NOT working yet** — no interactive prompt has been verified. Do not claim s
   uptime ~15 h. The "restarting" observed by the owner was the app process
   crash-loop, **not** a device reboot.
 
+## ROOT CAUSE OF `spawnRc=-1` — HARD SELinux WALL (VERIFIED 2026-11-29)
+The app writes `last_exit.txt` on `onExit`: **`code=-1 sig=0 spawnRc=-1`**. In
+`ptyjni.c` `-1` is the `forkpty()` failure path. Device-side proof:
+- `run-as dev.lab.pureshell sh -c 'exec 9<>/dev/ptmx'` → `open_rc=0` (ptmx opens),
+  but `ls /dev/pts/0` → **`Permission denied`**.
+- `cat /proc/mounts | grep devpts` → `devpts /dev/pts devpts rw,seclabel,relatime,mode=600,ptmxmode=000`.
+- App context = `u:r:untrusted_app:s0:c194,...`; bionic `forkpty()` must
+  `grantpt`/`unlockpt` a `/dev/pts/N` node, which this domain cannot access.
+`forkpty()` therefore always fails. This is **not** a fixable code bug: no root
+(known wall), no devscope action changes a kernel mount mode or sepolicy. Do not
+re-litigate: the "no proot, no ptrace, forkpty in an own-uid app" design cannot
+produce a PTY on this handset.
+
+## Termux-backend pivot: REFUTED (VERIFIED 2026-11-29, read source)
+Read `/root/termux-ai/terminal-emulator/src/main/jni/termux.c` lines 36-81:
+Termux's `create_subprocess()` does the **same** thing as PureShell —
+`open("/dev/ptmx")`, `grantpt()`, `unlockpt()`, `ptsname_r()`, then
+`open(devname, O_RDWR)` in the forked child. It does NOT use a socketpair PTY
+proxy. Since `/dev/pts/N` is `Permission denied` for `u:r:untrusted_app` here
+(devpts `mode=600`), the Termux backend would fail identically. **Vendoring the
+Termux terminal-emulator module cannot give this app a shell on this device.**
+The renderer is still reusable, but the backend wall stands.
+
 ## Remaining work (next session)
-1. Build with `EXIT code=$code sig=$sig spawnRc=$rc` status (source already edited,
-   verify the APK timestamp is newer than MainActivity.kt before relying on it).
-2. Launch once, then read the status via `uiautomator dump` (one call, ~8 s) or a
-   marker file the app writes on `onExit`, to get the exact exit code/signal and
-   spawn return without focus races.
-3. If `spawnRc <= 0`: fix the native spawn return (forkpty failure vs stale state).
-   If child exits with signal 36: the unblock fix did not take — inspect the
-   inherited mask in the real child. If exit 127: loader/library resolution
-   (`libbusybox.so.1.38.0`, `libandroid-selinux.so`, `libm.so` from `LD_LIBRARY_PATH`).
-4. Only after a live prompt is verified should the Termux terminal-emulator module
-   (`/root/termux-ai/terminal-emulator`) be vendored in as the "mirrored base point".
+1. PureShell on this handset = **terminal UI only** unless a backend avoids
+   devpts entirely. A `pipe()`-based shell has no job control / no TTY and is
+   not a real terminal; record as limited, not as a fix.
+2. A genuine shell needs either (a) Termux's own app domain (privileged app
+   sepolicy that permits devpts) or (b) an own-UID helper with an appropriate
+   domain / AccessibilityService — both are **new design, owner gate**, not a
+   patch to this app.
+3. Do not repeat screenshots/marker tests without a viable backend first.
+4. Debug instrumentation added during the hunt (`last_exit.txt` write in
+   MainActivity, `spawnRc`, status rc=, signal unblock) is diagnostic only;
+   keep or remove deliberately, but do not call it a working shell.
 
 ## Files touched
 - `/root/pureshell/app/src/main/c/ptyjni.c` (backups `.bak-*`)
