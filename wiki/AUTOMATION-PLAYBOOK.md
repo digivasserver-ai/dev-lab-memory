@@ -48,7 +48,7 @@ reference map: step → package → function → transport (ADB shell, intent, o
 |---|---|---|
 | `com.termux` | shell, proot (everything in `/root`) | proot direct |
 | `com.termux.api` / `com.termux.tasker` | event-driven commands, Tasker bridge | intent / API |
-| `io.github.swiftstagrime.termuxrunner` | widget/QS/event-triggered Termux runs | widget / QS tile / receiver |
+| `io.github.swiftstagrime.termuxrunner` | widget/QS/event-triggered Termux runs **+ local HTTP trigger API** (see below) | widget / QS tile / receiver / **HTTP 127.0.0.1:8322** |
 | `com.defang.launcher` | UI control (accessibility + notification listener) | accessibility service |
 | `com.katoaapps.openminilaunch` | default HOME, app launching | HOME intent |
 | `com.autopi` | image jobs (`convert-to-webp` profile verified in pastes) | AutoPie profile |
