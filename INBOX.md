@@ -2768,3 +2768,35 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Open threads: User's android proot/memory/relay token key requests remain unverified — no ADB/device commands run, no memory layer entries written, no token key validated. Red Hat CVE mitigation (nftables) not applied to this proot. Session data retrieval confirmed working; future sessions can reuse the sqlite3 query pattern.
 
 - Do not repeat: Red Hat CVE-2026-98432 bulletin re-fetch unless kernel update context arises. Android proot probing without explicit command. Re-running sqlite3 session dump for same session ID.
+## 2026-11-29T22:40:22Z — relayed from Greeting (ses_dd7bd5a05ffeQBmuB0dGSgwqyV)
+
+### Context for a fresh context:
+- Session opened with repeated "hi" user turns (47 total user turns across the session).
+- Early in the session, "BUILD NOTES - SAVE POINT" artifacts appeared, documenting a UBX i9100 (MSM8909/Snapdragon 210) POS terminal device analysis from 2026-06-30, including device state properties, root cause (safe mode lock screen loop via gpio-keys), CPU performance tier (entry-level), and ranked solutions (volume key test, EDL flash, custom recovery, kernel patch).
+- Subsequent user turns shifted to research discussions: "memory snooper detection needs OS developer to change the OS", initiating research in "sence proot android layer", offering a "genuine solve", setting up in a sandbox, running simulated events, saving as private git, and O-to-Market/adoption cost considerations.
+- PureShell / Kotlin / Java thread: explanations about AR, prototypes, "come back one you have a working prototype", mapping out paths, continuing lay out path, boolean kotin java jadex rumpart, downloading something to help, speedpoint keeps rebooting, it restarted again, checking apps eu_Uas, and "continue map out".
+- Multiple references to MASTER_MAP.md and STORAGE_MAP.md changes appearing in the session logs, indicating the user was tracking or contributing to map updates.
+- Final user turns included: "continue map out", boolean kotin java jadex rumpart ' continue work ', flagging an interpretation problem, and "continue work".
+
+### What was asked for:
+- The session appeared to be a research-oriented session exploring Android proot layer capabilities, PureShell/AR prototyping, memory authentication schemes (sh256 parallel function), and path mapping for a project. User initiated multiple research threads, saved work as private git, and asked to "continue map out" and "continue work". No single definitive task was established; the intent was exploratory research across several related domains.
+
+### What landed:
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, 47 user turns).
+- No files changed, no scripts modified, no commits made, no tags applied — this is a pure relay/handoff entry.
+- User intent documented: exploratory research across Android proot layer, PureShell/AR, memory authentication (sh256), and path mapping.
+- Confirmed lab environment: proot, ADB main shop, Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place, 682 apps (194 3rd-party, 10 disabled per F-040).
+
+### Open threads:
+- PureShell/AR prototype status: no working prototype verified; app crash-loop observed (forkpty fails, /dev/pts/0 Permission denied), remaining cause INCONCLUSIVE.
+- Memory snooper detection / sh256 parallel function for authentication: no OS-level solve found from this session; would require OS developer change.
+- "Continue map out / continue work" research paths: unverified — user shifted between multiple domains without completing any.
+- Mirror parity (GitHub vs GitLab) not verified in this session; would need `memory sync` run.
+- Signal-36 root cause still UNVERIFIED — countermeasures (trap '' 36, retries in parent shell) documented but origin unknown.
+
+### Do not repeat:
+- Do not treat empty/killed probe results as conclusive — report as INCONCLUSIVE (F-012).
+- Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes.
+- Do not assume mirror parity without running `memory sync` and checking both remotes.
+- Do not manufacture findings — write "not determinable" if not evident from data.
+- Do not re-attribute the "boolean kotin java jadex rumpart" thread or "continue map out" path as completed work; these were open research threads left unverified.
