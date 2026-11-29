@@ -6649,3 +6649,8 @@
 {"ts": "2026-11-29T17:32:45Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh: push-only: origin at 3207279 (parity OK)", "result": "ok"}
 {"ts": "2026-11-29T17:33:04Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh: push-only: gitlab at f0992f8 (parity OK)", "result": "ok"}
 {"ts":"2026-11-29T17:33:18Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts": "2026-11-29T17:38:05Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 36 supervised services monitored", "result": "ok"}
+{"ts": "2026-11-29T17:38:05Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-11-29T17:38:05Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-11-29T17:38:05Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-11-29T17:38:05Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Self-monitoring active: 3017 cycles completed, 15720 observations accumulated", "result": "ok"}
