@@ -2550,3 +2550,36 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume model training capabilities without lab-specific verification
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
+## 2026-11-21T02:15:30Z — relayed from Empty message (ses_ddbd2759bffeZnsJhNII5Keqi4)
+
+**Context for a fresh context:**
+- Session had 18 user turns in opencode, starting with placeholder "." messages
+- User was exploring terminal dictionary functionality and Android Linux relay/pipeline mapping
+- Session involved AI Memory V3 wrapper operations and debugging ALSA audio issues in proot
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010
+
+**What was asked for:**
+- Create a terminal dictionary function for fast-typing shorthand/abbreviations
+- Build own version of Android Linux mapping relay/pipeline functions to requests
+- Test and tune dictionary/relay functionality
+- Debug data in memory and on storage
+- Understand ALSA audio configuration in proot environment
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db (session_message table, 18 user turns)
+- No files changed, no scripts modified, no commits made — this is a pure relay/handoff entry
+- User intent: terminal dictionary for fast typing, Android Linux relay/pipeline mapping, V3 wrapper operations
+- ALSA configuration debugging notes captured (card '0' not found, multiple dmix/PCM errors)
+
+**Open threads:**
+- Terminal dictionary implementation not completed — user asked for clarification on "together explain" behavior
+- Android Linux relay/pipeline function mapping not completed
+- ALSA audio configuration in proot not resolved (card '0' absent)
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
+- Do not treat empty/killed probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings — write "not determinable" if not evident from data
