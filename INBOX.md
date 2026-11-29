@@ -2679,3 +2679,30 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (F-012).
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data.
 - Do not assume mirror parity without running `memory sync` and checking both remotes.
+## 2026-11-29T16:48:14Z — relayed from (untitled) (ses_dd7ced464ffe1i1PazzWY2dB32)
+
+**Context for a fresh context:**
+- Session opened with a single "hi" message; no further user turns in this session.
+- Lab environment: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37.
+- loop_watchdog.sh supervises 30+ services; memory repo at /root/dev-lab-memory with GitHub+GitLab mirrors.
+- ADB main shop accessible; Tailscale 100.76.192.70 up; 682 apps installed (488 system, 194 third-party, 10 disabled).
+
+**What was asked for:**
+- Relay one opencode session into the dev lab memory layer.
+- Minimal session: user turn "hi" only; intent was session onboarding/orientation.
+
+**What landed:**
+- Relay handoff file created at `/root/relay_out/ses_dd7ced464ffe1i1PazzWY2dB32.md` per house style (INBOX.md).
+- Session message data extracted via `sqlite3 /root/.local/share/opencode/opencode.db "SELECT data FROM session_message WHERE session_id='ses_dd7ced464ffe1i1PazzWY2dB32' AND type='user'"`.
+- No files changed, no scripts modified, no commits or tags — this is a pure relay/handoff entry with only a greeting.
+
+**Open threads:**
+- No unfinished work; session concluded after the initial "hi".
+- Signal-36 (SIGRTMIN+2, exit 164) background killer present at ~15% rate on short-lived processes (F-010/F-012); countermeasures documented but root cause UNVERIFIED.
+- Mirror parity between GitHub/GitLab not verified in this session; would need `memory sync` run.
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in the parent shell.
+- Do not treat empty or killed probe results as "absent" — they are INCONCLUSIVE (F-012).
+- Do not skip the `trap '' 36` guard on any new script (F-010).
+- Do not manufacture findings — write "not determinable" if not evident from data.
