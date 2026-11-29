@@ -2656,3 +2656,26 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - What landed: Relay handoff file written to `/root/relay_out/ses_dd8339546ffeoHdBjReWicoeiE.md` per house style. No scripts changed, no commits, no verified facts from this session.
 - Open threads: Intent unclear — user may have been resuming a prior conversation. No prior session data available in this relay. Deterministic follow-up not possible from single-turn input.
 - Do not repeat: This relay contains only one user turn; next relay should verify full session history before writing. No credentials or tokens present.
+
+## 2026-11-29T16:08:27.527Z — relayed from (untitled) (ses_dd7ef6aaaffeJ1bc9h4hhYyvAo)
+
+**Context for a fresh context:**
+- Session opened with a single user message "hi"; no additional lab state is determinable from the data.
+- This is a minimal inbound relay with one user turn only.
+
+**What was asked for:**
+- Relay one opencode session into the dev lab memory layer.
+- Session intent: greeting/onboarding with no specific task or product request.
+
+**What landed:**
+- Handoff entry written to `/root/relay_out/ses_dd7ef6aaaffeJ1bc9h4hhYyvAo.md` per house style (INBOX.md).
+- No scripts changed, no commits, no tags, no files modified in the memory repo.
+- Session message data extracted via `sqlite3 /root/.local/share/opencode/opencode.db "SELECT data FROM session_message WHERE session_id='ses_dd7ef6aaaffeJ1bc9h4hhYyvAo' AND type='user'"`.
+
+**Open threads:**
+- None — session had only one user turn ("hi"), no follow-up actions, no scripts to run, no facts to verify beyond the relay write itself.
+
+**Do not repeat:**
+- Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (F-012).
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data.
+- Do not assume mirror parity without running `memory sync` and checking both remotes.
