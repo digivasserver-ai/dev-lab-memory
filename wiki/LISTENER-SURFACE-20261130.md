@@ -79,9 +79,15 @@ So the loopback-only discipline holds for every lab service **except** 8322 and
 
 ## 4. Open items / honest gaps
 
-- **61148** reads `0.0.0.0` + uid 10386 in `/proc/net/tcp` but refused a connect
-  moments later. Not explained: another netns, a transient listener, or a
-  socket that was closing. Tagged **INCONCLUSIVE**, not "safe" and not "exposed".
+- **61148** reads `0.0.0.0` + uid 10386 in `/proc/net/tcp`, and is **reachable on
+  127.0.0.1 but refused on 192.168.1.61** — confirmed on **two** samples
+  (08:06Z and 09:25Z), so it is not a transient socket. That combination is a
+  counterexample to reading exposure off the bind address: a `0.0.0.0` bind does
+  **not** imply LAN-reachable. Mechanism UNVERIFIED — candidates are a
+  `SO_BINDTODEVICE` restriction, a per-app netId/fwmark policy, or an iptables
+  rule; settling it needs pid-level attribution and `iptables -L`, both of which
+  uid 2000 is denied. Tagged **INCONCLUSIVE**: not proven safe, not proven exposed.
+  **Practical rule: the connect test decides, the bind address only nominates.**
 - **4870** is a Termux-uid loopback listener with no doc row anywhere. Low risk
   (loopback), unexplained.
 - **8791-8793** — only 8790 is documented as the device-control MCP. The triple
@@ -143,3 +149,20 @@ Polled the same snapshot window as the 06:42Z baseline:
 against the snapshot format (`name versionCode:N`). That normalisation is
 mandatory: comparing the two raw forms produces a fake 240/240 delta.
 Device `r12s`, Android 17 / SDK 37, uptime 6083 s.
+
+## 7b. Second poll 09:25Z — the surface is stable
+
+Re-ran the full method 79 minutes later:
+
+| measure | 08:06Z | 09:25Z | delta |
+|---|---|---|---|
+| listeners | 23 | 23 | **none new, none gone** |
+| third-party packages | 240 | 240 | identical (240-row diff clean) |
+| counts | 728/488/240/10 | 728/488/240/10 | identical |
+| uptime | 6083 s | 10 941 s | monotonic → **no reboot** |
+
+Two samples of the same set is worth more than one exhaustive pass: it
+distinguishes a stable surface from a snapshot artefact. The only behavioural
+surprise was 61148 (§4), and it repeated exactly — which is why it is now recorded
+as a counterexample rather than a curiosity.
+
