@@ -158,3 +158,24 @@ nothing) — read them from `installed_apps_3p.txt`.
   entries); counts here are `pm`-derived on purpose.
 - **Not a security assessment.** No signature, permission, or component data is in this
   revision; that is what `/root/re_apk.sh` and `wiki/ANDROID-RE-REFERENCES.md` are for.
+
+## 2026-11-30 — internet-frugal operating rule (owner directive "adapt to internet a")
+
+Two measured probes set the budget: `github.com/robots.txt` = **741 ms**,
+`gitlab.com/robots.txt` = **1 240 ms** round trip. Both hosts reachable (HTTP 200),
+so the link is *slow and costly*, not down. Rules adopted for network-dependent work
+in this lab from now on:
+
+1. **Read locally first.** A local file read costs ~0.37 ms vs ~0.4–1.2 s for a single
+   network round trip (F-070). Anything already parsed, downloaded or vendored is read
+   from disk, never re-fetched.
+2. **No duplicate downloads.** The 46 MB `nltk.download('wordnet')` staging dir was
+   deleted after being copied to its durable home (`/root/nltk_data`, 35 MB, 18 files);
+   the venv was shown not to reference it (`grep -rl wn_dl` → 0 hits) and WordNet was
+   re-verified working offline afterwards: 147,306 noun lemmas, `wnq happy` returns
+   `happy.a.01` with antonyms.
+3. **Mirror pushes stay as they are.** Both remotes answered a live `ls-remote` fine;
+   push cost is the same either way. Nothing needs changing there.
+4. **Consequence:** any future "fetch X and retry online" instinct should be gated on
+   "is it already on disk somewhere" — see F-018 (`/tmp` is not storage) and the
+   DEFECT-58/59 lesson of checking which file you actually read.
