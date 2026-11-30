@@ -159,3 +159,42 @@ the exit code before believing a `0`.
 * `/root/map_storage_loop.sh`, `/root/savepoint.sh` — reconcile calls
 * `/root/ai_memory_layer_v2.py` — `_push_mirrors()` after the hourly commit
 * Backups: `*.bak-20261117-mirrorparity` beside each script
+
+## 2026-11-30 — the case push-only CANNOT fix: true non-fast-forward divergence (DEFECT-58)
+
+**Symptom:** `memory_sync.sh` → rc=1, "gl: PARITY NOT REACHED (attempt 1..3/3)".
+GitHub pushed fine; every GitLab push was `! [rejected] master -> master
+(non-fast-forward)`.
+
+**Cause (VERIFIED, not inferred):** the two mirrors did not merely drift on
+*content*, they held **different commits**. `git ls-remote gitlab refs/heads/master`
+→ `0fc131fb sync 20261129_233322`, which was **not an ancestor of local master**
+(merge-base `6e0769ee`; gitlab +1, local +10). A second writer had pushed an
+auto-sync commit straight to GitLab — the exact failure the F-016b rule warns about,
+one level worse: `--push-only` cannot reconcile *divergent histories*, only unpushed
+ones, so the reconcile phase retried a push that could never fast-forward.
+
+**Why the fix is a merge, not a force:** `--force` would have destroyed GitLab's
+commit and re-created the asymmetry the moment the next writer ran.
+
+**Fix actually used (VERIFIED, both mirrors now identical at `a236d849`, 0/0/0/0):**
+1. `git fetch` both remotes — **the tracking refs were stale**; the authoritative
+   read is `ls-remote`/fetch, not `rev-list master..gitlab/master`.
+2. Commit the mapper's dirty generated files first (`git merge` refuses otherwise).
+3. `git -c merge.autostash=false merge --no-edit gitlab/master`, resolving
+   `STORAGE_MAP.md` + `sessions/LATEST.md` with **ours** (the newer local scan; both
+   are generated, and the next scan rewrites them anyway).
+4. Push both; `git branch -r --contains 0fc131fb` → both mirrors now carry it.
+
+**New trap recorded — signal 36 kills `git merge`'s autostash child.** With the tree
+dirty, `git merge` runs `git stash create` (GIT_TRACE showed
+`run_command: git stash create`), and that short-lived child is a prime signal-36
+target: three runs died with `fatal: stash failed`, while five *manual* `git stash
+create` runs in a row all succeeded (rc=0). A `fatal: stash failed` here means
+"retry or use `-c merge.autostash=false`", **not** "the merge is broken". Combined
+with the MERGE note above: the mapper loop can also commit *your* resolved merge
+mid-flight (that is how the merge commit got named `sync 20261130_002459`), so check
+`test -f .git/MERGE_HEAD` before assuming a merge is unfinished.
+
+**Durable rule added:** a parity check that reports 0/0 from *stale tracking refs* has
+proved nothing. Fetch (or `ls-remote`) both, then compare SHAs.

@@ -2010,3 +2010,10 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 - Rule: **any number in a derived fact must be read from its source at derivation time** — never
   copied into the string. Confidence describes evidence, so a hardcoded count with conf 0.99 is a
   defect, not an observation.
+
+### DEFECT-58 — the two memory mirrors held DIFFERENT commits (true non-fast-forward divergence), so every mirror "reconcile" failed and reported drift (found & fixed 2026-11-30)
+- **Repro:** `memory_sync.sh` → rc=1, `gl: PARITY NOT REACHED (attempt 1..3/3)`; raw push → `! [rejected] master -> master (non-fast-forward)`.
+- **Cause (VERIFIED):** `ls-remote gitlab refs/heads/master` = `0fc131fb sync 20261129_233322`, **not an ancestor of local master** (merge-base `6e0769ee`; gitlab +1 / local +10). A second writer pushed an auto-sync commit straight to GitLab. `--push-only` reconciles *unpushed* commits, never *divergent* histories.
+- **Fix (VERIFIED):** committed the dirty generated files → `git -c merge.autostash=false merge --no-edit gitlab/master`, conflict on `STORAGE_MAP.md`/`sessions/LATEST.md` resolved **ours** (newer local scan, both generated) → pushed both. Result: local/origin/gitlab all at `a236d849`, `rev-list` 0/0/0/0, `git branch -r --contains 0fc131fb` shows both mirrors.
+- **Two traps found on the way:** (a) a parity read from **stale remote-tracking refs** reported "nothing to push" while the live push failed — fetch or `ls-remote` first; (b) `git merge` runs `git stash create` on a dirty tree and that child is a signal-36 target: 3× `fatal: stash failed`, then 5/5 manual successes. Retry or disable autostash, do not conclude "merge broken".
+- **Lesson:** mirror equality is not only "0 unpushed each way", it is "the two refs are the same SHA after a live read". Detail + commands: `wiki/MIRROR-PARITY.md` (2026-11-30 section).
