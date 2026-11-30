@@ -57,3 +57,37 @@ instead of the 52 new ones, which produced a plausible-looking "20 new apps
 battery-unrestricted" that included Termux, Shizuku and Samsung Notes. Recomputed against
 `new_true.txt`, the true answer is **1**. Same family as DEFECT-58/59 and the `list_apps.sh`
 stale-copy: an intersection is only as good as the set you actually joined.
+
+## 2026-11-30 (later) — provenance: the 52 apps came from a folder of MOD/PRO APKs
+
+Owner ask: locate the "VM app that downloads a version of Android". Found:
+`/sdcard/Download/APKVISION/VPhoneGaGa-v3-8-5-Mod-apkvision.apk` — **983,209,538
+bytes**, package `com.vphonegaga.titan`, label `VPhoneGaGa`, v3.8.5 / vc 4130,
+targetSdk 31, **NOT installed** (`pm list packages -3` has no vphone/vmos entry). It is a
+virtual-Android engine: it bundles its own Android system to run inside the host, i.e.
+Android inside Android — the owner's "virtualisation from here, off here", one layer down.
+Declared: INTERNET, READ/WRITE_EXTERNAL_STORAGE, READ_PHONE_STATE,
+READ_PRIVILEGED_PHONE_STATE, QUERY_ALL_PACKAGES.
+
+**The finding that matters more than the VM:** the same folder,
+`/sdcard/Download/APKVISION/` (~1.58 GB), is a set of **modded / pro / premium builds**,
+and its filenames map directly onto the "new" packages:
+
+| on the card | installed package |
+|---|---|
+| `accubattery-2.1.8-pro-apkvision.apk` | `com.digibites.accubattery` |
+| `DamonSX2-Premium-v114-full-apkvision.apk` | `com.damonsx2.playstation2` |
+| `http-custom-v5-11-29-rc90-mod-apkvision.apk` | `xyz.easypro.httpcustom` |
+| `share-v1-5-8-mod-apkvision.apk` | `com.cutestudio.fileshare` |
+| `conota-v1-2-38-mod-apkvision.apk` | (present in the folder) |
+
+**Consequence for the audit above:** the capability table earlier in this doc measured the
+*declared* surface, which came back clean. That clean result is now worth less, not more —
+a modded APK's declared permissions are the mod's declaration, and its behaviour is
+unverifiable from the outside without deeper RE. So the honest status of the 52 apps is:
+*no privileged automation surface declared (VERIFIED)* and *code provenance unverifiable
+(DEFECT, and a materially higher-risk reason to treat them as untrusted data)*. This does
+not change any verdict; it changes the confidence in "clean" from "verified clean" to
+"verified clean on the declared surface".
+
+Nothing was installed or uninstalled; the VPhoneGaGa APK is on the card only.
