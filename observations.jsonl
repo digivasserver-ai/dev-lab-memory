@@ -17123,3 +17123,18 @@
 {"ts": "2026-11-30T21:50:31Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
 {"ts": "2026-11-30T21:50:31Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
 {"ts": "2026-11-30T21:50:31Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-30T21:55:32Z", "category": "resource", "content": "Disk usage at 81% \u2014 approaching capacity", "confidence": 0.9, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-30T21:55:32Z", "category": "service", "content": "Watchdog running \u2014 36 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-11-30T21:55:32Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-30T21:55:32Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-30T21:55:32Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-30T22:00:36Z", "category": "resource", "content": "Disk usage at 81% \u2014 approaching capacity", "confidence": 0.9, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-30T22:00:37Z", "category": "service", "content": "Watchdog running \u2014 36 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-11-30T22:00:37Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
+{"ts": "2026-11-30T22:00:37Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-30T22:00:37Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-30T22:05:43Z", "category": "resource", "content": "Disk usage at 81% \u2014 approaching capacity", "confidence": 0.9, "type": "warning", "version": "2.0"}
+{"ts": "2026-11-30T22:05:43Z", "category": "service", "content": "Watchdog running \u2014 36 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-11-30T22:05:43Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
+{"ts": "2026-11-30T22:05:43Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-11-30T22:05:43Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
