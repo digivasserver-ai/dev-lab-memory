@@ -53,3 +53,26 @@ Watch at `http://127.0.0.1:8090/stream` from a phone browser (works because of t
 shared loopback), or on the LAN with the token. A live instance was left running on
 loopback; **the LAN form was tested and then stopped** — it is not left running, because
 widening a phone screen to the LAN is the owner's call, not the tool's.
+
+## The owner's framing, recorded as stated (2026-11-30)
+
+"that state of android in http is vurtulisation from here off here" — i.e. **the Android
+state exposed over HTTP is a virtualisation of this phone: it runs *from here*, off
+*here*.** That is an accurate description of what now exists, and it is worth writing down
+because it reframes the exposure list:
+
+- the phone is no longer reachable only as a handset. Its screen, its file tree and its
+  shell are all reachable as network objects (`/stream`, AnExplorer's web servers, SSH
+  2222), so the device has an off-device *virtual* presence while the physical device
+  never moves;
+- that presence is **not symmetric in safety**: the lab's own services are loopback, the
+  screen share is token-gated and measured 403 without the token, but three wildcard
+  listeners (8080, 8770, 2222) are reachable from the LAN with no token at all. The
+  virtualisation exists; the *gate* on it does not, for those three;
+- practical consequence: the phone's effective attack surface is now the LAN's, not the
+  desk's. Anyone on 192.168.1.x can enumerate the three open ports without any
+  credential from the owner.
+
+This framing was written to the shared card at `/sdcard/DevLab-State/ANDROID-STATE-20261130.md`
+(48 lines, VERIFIED, deliberately containing no token value — that stays in the proot at
+`/root/screenshare/token.txt`, mode 600, never in shared storage).
