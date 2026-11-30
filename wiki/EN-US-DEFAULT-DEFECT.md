@@ -89,6 +89,32 @@ able to produce confident, well-formed output for a referent it never read. The
 antidote is structural, not stylistic: match on absence explicitly, and tag the
 claim.
 
+## 5b. The default is authority, not a license
+
+Worth sharpening the word, because it decides who can act. The unmarked default
+behaves like a **grant**: it authorises a reader to assume date order, decimal
+separator, collation order, plural rules and first-day-of-week without ever
+asking. In `en-ZA`/`en-GB` several of those assumptions are simply wrong.
+
+But a *license* has a granter, a text, and a revocation path. The `en_US` default
+has none of the three — which makes it worse than a licence, not better. The
+accurate words are **custom** (an unwritten rule that binds by being unexamined)
+or **easement** (a right of way nobody remembers granting and nobody can revoke).
+
+And it is not even a stable authority — it is **per-process policy**:
+
+```
+$ adb shell cmd locale
+  set-app-locales <PACKAGE_NAME> [--user] [--locales <LOCALE_INFO>] [--delegate <FROM_DELEGATE>]
+```
+(VERIFIED 2026-11-30: the per-app locale command exists on this device, i.e.
+Android 13+ per-app languages.)
+
+So any component may repoint the meaning of "the default" for its own process.
+One unqualified string therefore carries N simultaneous meanings on one phone.
+The default is not neutrality — it is **whoever last set it**, and that is exactly
+why a reader must resolve it explicitly rather than inherit it.
+
 ## 6. Reproduce
 
 ```bash
