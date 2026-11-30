@@ -34,12 +34,31 @@ search of likely locations returned:
 - `wiki/BOOLEAN-JADEX-KOTIN-RAMPART-MAP.md`
 - **NO decompiled `c5/b.java` / `c5/c.java` retained.**
 
-Consequence: `settings_decipher` cannot be re-run against today's blob without
-re-decompiling `classes.dex` to recover the 23-row enum in declaration order.
-The prior session's verified result (23/23 rows, ANCHOR idx 15, rc 0) stands as
-RECORDED from `wiki/DECIPHERING-PACKED-SETTINGS.md` §5, but today's bit-to-feature
-join is therefore **INCONCLUSIVE** — I will not reconstruct an enum from memory and
-claim verification.
+**CORRECTION (same session, after the background `find` completed):** the bounded
+search was too shallow (`-maxdepth 4`). The `find` revealed
+`/root/artifacts/rampart-re/out/sources/com/samsung/android/rampart/...` — and the
+needed enums are at `/root/artifacts/rampart-re/out/sources/c5/{b,c}.java`.
+Re-ran the real decode:
+```
+/root/bin/settings_decipher ',1,0,0,1,1,1,1,1,1,1,0,0,1,0,140100000,1,1,1,0,0,1,0' \
+  /root/artifacts/rampart-re/out/sources/c5/b.java --anchor 140100000
+→ 23 fields / 23 enum consts, ANCHOR 140100000 at idx 15, rc 0 — VERIFIED
+```
+Decoded table (idx → feature): 1 MAIN_SWITCH_PREVIOUS_UI_STATE=1, 2 MESSAGE_GUARD=0,
+3 BLOCK_DOWNLOAD_MODE=0, 4 BLOCK_AUTO_DOWNLOAD_ATTACHMENTS=1, 5 BLOCK_HYPERLINK_AND_PREVIEW=1,
+6 BLOCK_MESSAGE_EXCLUDE_LOCATION=1, 7 BLOCK_SHARED_ALBUM_GALLERY=1,
+8 EXCLUDE_LOCATION_DATA_WHILE_SHARING=1, 9 DEVICE_ADMIN=1, 10 DEVICE_SECURITY=1,
+11 BLOCK_APP_FROM_UNAUTHORIZED_SOURCE=0, 12 BLOCK_COMMANDS_BY_USB_CABLE=0,
+13 SECURITY_LEVEL=1, 14 SECURITY_LEVEL_APPLIED_STATE=0, 15 VERSION_CODE=140100000 (anchor),
+16 BLOCK_USB_DATA_TRANSFER=1, 17 BLOCK_2G_NETWORK=1, 18 BLOCK_UNSECURE_WIFI_AUTOJOIN=1,
+19-20 NETWORK_ROAMING states=0, 21 AUTO_ENABLED=1, 22 MTE=0.
+Important: these are **PREVIOUS_UI_STATE values in the packed blob**, not the live
+enforcement keys. The live `rampart_*` switches (§1) are all 0/absent. Per the
+derived rule (live key exists==1 ⇒ enforced; ABSENT/0 ⇒ configured-but-not-enforced),
+Auto Blocker is **configured but not enforced** today. The `--live` join produced no
+matches because live key names differ from enum labels (`rampart_blocked_unknown_apps`
+vs `BLOCK_APP_FROM_UNAUTHORIZED_SOURCE_PREVIOUS_UI_STATE`) — that is a naming gap,
+not a decode failure.
 
 ## 3. What is actually established
 - Auto Blocker's named switches are OFF today (direct live read).
