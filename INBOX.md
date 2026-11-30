@@ -3142,3 +3142,77 @@ User said "i install a whole lot of app with auto functions" — intent was to u
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not treat rc=164 from git as "no diffs" — it is signal 36; retry in parent shell, not subshell
+## 2026-11-30T16:38:38Z — relayed from Build (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Session ses_e11f60ab2ffeLSE9bTWVAtWW8b was a "Build" role session with 385 user turns
+- Lab was in build mode orientation, working on Termux boot system and service supervisor setup
+- loop_watchdog.sh supervising services, memory repo at /root/dev-lab-memory, both GitHub+GitLab mirrors tracked
+- Signal-36 protections (trap '' 36) in effect across processes
+- Phone: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+
+**What was asked for:**
+- Build a Termux boot system to hold process/task state across reboots
+- Set up service monitoring TUI with 4 tabs (launch, build, plan, sales)
+- Sync session state to git mirrors
+- Verify lab stack health and mirror parity
+
+**What landed:**
+- Termux boot scripts installed (7 files: boot-00-wakelock through boot-10-devlab) in ~/.termux/boot/
+- Supervisor/daemon setup with SVC_TABLE verified: 22/22 services up, loop advanced, writer alive
+- TUI built for service monitoring (textual 8.2.8 in /root/venvs/devlab-tui)
+- Both git mirrors at parity (HEAD same on origin/master and gitlab/master)
+- Watchdog health check confirmed OK (loop_watchdog.sh --health → RC=0, writer pid alive)
+- Session state synced: audit.jsonl committed, storage map captured
+
+**Open threads:**
+- Signal-36 root cause UNVERIFIED (background killer at ~15% on short-lived processes; retry-in-parent countermeasure in place)
+- Full TUI spec not completed — design documented but implementation incomplete
+- Sales-rep relay not yet integrated from this session's build work
+- Some boot script configurations may need owner review
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit — retry in parent shell, not subshell
+- Do not skip `trap '' 36` first line on any new script (F-010, exposure = process count, not length)
+- Do not assume mirror parity without running `memory sync` and checking `git rev-list` counts on both remotes
+- Do not treat empty/probe results as conclusive — INCONCLUSIVE, never "zero" or "absent" (F-012)
+- Do not commit credential-shaped strings or tokens to the memory repo
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
+## 2026-11-30T16:38:38Z — relayed from Build (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Session ses_e11f60ab2ffeLSE9bTWVAtWW8b was a "Build" role session with 385 user turns
+- Lab was in build mode orientation, focusing on MPC API endpoint mapping for Flash/Kazang/Solflare
+- loop_watchdog.sh supervising services, memory repo at /root/dev-lab-memory, mirrors tracked
+- Signal-36 protections (trap '' 36) in effect across processes
+- Phone: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- DevLab stack had multiple health notices (up/down cycles) during the session
+
+**What was asked for:**
+- Map API and functions for CLI use via MPC, specifically for Flash app
+- Encode mapping into sales rep tab with message flow
+- Document work to GitHub private repo
+- Map airtime endpoints and live state reads within MTN offers
+- Open kazang app and map its functions/endpoints
+- Set up SSH access and tmux in lab for automation
+- Build something new for the user to launch
+
+**What landed:**
+- Not determinable from available session data — no script files, commits, or tool outputs traced to this relay entry
+- Session involved user-driven app exploration and endpoint mapping requests
+- Multiple health notices consumed but no structural changes recorded in this relay
+
+**Open threads:**
+- MPC API endpoint mapping for Flash/Kazang/Solflare not fully documented
+- Sales rep tab message flow encoding incomplete
+- SSH/tmux setup for lab automation pending
+- Kazang app endpoint mapping未完成
+- User-built launchable project scope unclear
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit — retry in parent shell, not subshell
+- Do not skip `trap '' 36` first line on any new script (F-010, exposure = process count, not length)
+- Do not assume mirror parity without running `memory sync` and checking `git rev-list` counts on both remotes
+- Do not treat empty/probe results as conclusive — INCONCLUSIVE, never "zero" or "absent" (F-012)
+- Do not commit credential-shaped strings or tokens to the memory repo
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
