@@ -15,7 +15,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"d
 → isError:false, 2 chunks from wiki/SM-S721B-TUNING.md, source:"mcp"
 # tap without act-enabled → isError:true, "POLICY_DENIED: act mode off"
 ```
-Selftest 25/25 PASS (A0 ×7 incl. data/word/explain, A2 ×2, A4 ×10, A3 ×3, stdio ×3). Two verbs were added after the original 22/22 record: `word` (offline WordNet `wn -synsn`; note `wn` exits with the SENSE COUNT, not 0) and `explain` (personal shorthand dict + WordNet; allows digit-bearing keys like `v2`/`rule13`). A defect from the `word` edit — accidental replacement of `h_ping` — was found by the live test and fixed; regression tests added.
+Selftest 28/28 PASS (A0 ×7 incl. data/word/explain, A2 ×2, A4 ×10, A3 ×3, stdio ×3, relay-bridge ×3 — no-replay seeding, prefix gating, pause gate). Two verbs were added after the original 22/22 record: `word` (offline WordNet `wn -synsn`; note `wn` exits with the SENSE COUNT, not 0) and `explain` (personal shorthand dict + WordNet; allows digit-bearing keys like `v2`/`rule13`). A defect from the `word` edit — accidental replacement of `h_ping` — was found by the live test and fixed; regression tests added.
 
 ## 2. The OpenCode MCP registration pattern (VERIFIED, read from config)
 Existing local servers in `/root/.config/opencode/opencode.jsonc` use:
@@ -76,7 +76,7 @@ Config changes reload automatically (per `wiki/AI-MEMORY-V3.md` §5: no OpenCode
 ## 7. Repro
 ```
 /root/bin/python3 /root/request-router/router.py --stdio   # paste JSON-RPC lines
-/root/bin/python3 /root/request-router/selftest.py         # 25/25 PASS
+/root/bin/python3 /root/request-router/selftest.py         # 28/28 PASS
 grep -n -A10 '"device-control"' /root/.config/opencode/opencode.jsonc
 ```
 
