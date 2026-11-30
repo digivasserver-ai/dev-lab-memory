@@ -62,7 +62,18 @@ Config changes reload automatically (per `wiki/AI-MEMORY-V3.md` §5: no OpenCode
 - Do not register as a supervised watchdog service (A5) merely because it is an MCP server —
   stdio servers are invoked by the client, not daemonised (see `wiki/ANDROID-MODE-ORIENTATION.md` §NOT supervised).
 
-## 6. Repro
+## 6. Pre-application checks (VERIFIED 2026-11-30, still config untouched)
+- `grep '"request-router"' opencode.jsonc` → no collision (name is free).
+- Ran the router under the **exact** OpenCode command shape — fixed PATH
+  `/usr/local/bin:/root/bin:/usr/bin:/bin:/usr/sbin:/sbin`, `HOME=/root`,
+  `python3 /root/request-router/router.py --stdio` — initialize + tools/list both
+  answered correctly; stderr only "[request-router] stdio mode ready".
+- Reproduced `memory_sync.sh`'s own JSONC transform (lines 55-59: strip `//` line
+  comments, trailing commas, control chars) and parsed the config with the proposed
+  block merged in: baseline 14 MCP servers → 15, parse OK, router path exists.
+  So the block is known-safe to apply — it was NOT applied (needs explicit go).
+
+## 7. Repro
 ```
 /root/bin/python3 /root/request-router/router.py --stdio   # paste JSON-RPC lines
 /root/bin/python3 /root/request-router/selftest.py         # 22/22 PASS
