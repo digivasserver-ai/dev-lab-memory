@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-11-30T07:25:37+0000 | host=aarch64 openSUSE Tumbleweed | root=170G/224G (76%)
+Updated: 2026-11-30T07:27:11+0000 | host=aarch64 openSUSE Tumbleweed | root=170G/224G (76%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -22,7 +22,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 | component | path | state |
 |---|---|---|
-| map_storage.sh | `/root/map_storage.sh` | 2026-11-22 22:41:58 |
+| map_storage.sh | `/root/map_storage.sh` | 2026-11-30 07:26:22 |
 | map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-11-17 15:38:31 |
 | map_mega.py | `/root/map_mega.py` | 2026-10-10 23:32:37 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 28018 |
+| files | 28020 |
 | sessions | 48 |
 | mega_files | 15292 |
 
-- last local scan: 3380 @ 2026-11-30T07:21:04+00:00
-- last mega scan: 3379 @ 2026-11-30T07:13:36+00:00
+- last local scan: 3381 @ 2026-11-30T07:26:31+00:00
+- last mega scan: 3380 @ 2026-11-30T07:25:51+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -71,8 +71,8 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 ## 6. Memory repo (git)
 
 - path: /root/dev-lab-memory
-- branch: master -> origin/master
-- commits: 10107, pending: 0 uncommitted file(s), 0 unpushed commit(s) vs origin/master
+- branch: master -> gitlab/master
+- commits: 10112, pending: 0 uncommitted file(s), 0 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261123_173627 savepoint-20261129_142458 snap-20260930_203248-clean
 
