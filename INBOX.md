@@ -2848,3 +2848,39 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not assume shell access success from "try reach the shell" queries alone (inconclusive by empty-probe rule F-012)
 - Do not manufacture findings from incomplete "continue research" markers (session rule: empty/killed probe = INCONCLUSIVE)
 - Do not repeat prior PureShell verification without fresh evidence (was confirmed 2026-11-29; this session did not re-probe)
+## 2026-11-30T00:45:10Z — relayed from Greeting (ses_dd7bd5a05ffeQBmuB0dGSgwqyV)
+
+**Context for a fresh context:**
+- Session opened with multiple "hi" turns, then shifted to proot/android research
+- User sought to upgrade PureShell into a fully functional Termux-style shell
+- Discussion of boolean-jadex-kotin-rampart concepts and binary 1/0 switch for storage memory write
+- "check apps eu_Uas" ambiguity identified — ambiguous app list request
+- User wanted to map out a path and not stop until told to stop
+- Session included payment system/crypto talk and shell/reboot concerns
+
+**What was asked for:**
+- Upgrade PureShell to fully functional shell incorporating permission-granting apps
+- Research proot/android layer for genuine solution
+- Map path forward on shell/terminal work
+- Resolve "check apps eu_Uas" ambiguity
+- Address binary-1-0 switch and storage memory write concepts
+
+**What landed:**
+- Session relayed into memory layer with handoff entry written
+- Context captured: PureShell upgrade intent, boolean-jadex-kotin-rampart concepts
+- "check apps eu_Uas" ambiguity flagged as inconclusive without clarification
+- binary-1-0 switch/storage memory write concepts noted but not verified
+- No scripts changed, no commits, no tags — pure handoff record
+
+**Open threads:**
+- "check apps eu_Uas" — needs clarification: user apps, eu_-prefixed packages, or specific identifier
+- PureShell upgrade path — working prototype not yet achieved
+- boolean-jadex-kotin-rampart Java user-write 1-⁰ interpretation unverified
+- binary-1-0 switch and storage memory write — origin and intent not determinable
+- Path-mapping work: user said "continue map out and dont stop till i say stop" but no stopping point recorded
+
+**Do not repeat:**
+- Do not treat "check apps eu_Uas" as specific app list without clarification
+- Do not manufacture findings on boolean-jadex-kotin-rampart intent
+- Do not assume binary-1-0 switch has functional meaning without evidence
+- Do not read empty/killed probes as conclusive (signal-36 exposure = process count)
