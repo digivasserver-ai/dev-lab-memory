@@ -3050,3 +3050,32 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 **Do not repeat:**
 - Do not treat empty/killed probes as matches (INCONCLUSIVE rule).
 - Do not manufacture findings to seem useful; this session produced no determinable technical outputs.
+## 2026-11-30T13:25:10Z — relayed from Greeting (ses_dd4845ab3ffeKisdsjARCnirQk)
+
+**Context for a fresh context:**
+- Session opened with "hi" and ran 58 user turns covering diverse topics (SDHCI, boot devices, ssh keys, storage partitioning, Android bootdevice property, etc.)
+- Lab was in normal operating state: 31 supervised services via loop_watchdog.sh, root 173G/225G (77%), Kazang session expired (response_code 8)
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70 active; memory repo at /root/dev-lab-memory with GitHub+GitLab mirrors
+
+**What was asked for:**
+- Greeting/informational exchange; user explored multiple unrelated topics (storage tech, boot properties, ssh, Android partitioning)
+- No specific task or product request was issued
+- Session served as a keepalive/orientation exchange with no determinable outcome
+
+**What landed:**
+- Relay handoff file created at `/root/relay_out/ses_dd4845ab3ffeKisdsjARCnirQk.md` (this file, 1 file written)
+- No scripts changed, no commits, no tags — pure handoff record per house style (INBOX.md)
+- Session message data extracted via sqlite3 from /root/.local/share/opencode/opencode.db session_v2 table (58 user turns)
+- No credentials, tokens, or keys written to the handoff file
+
+**Open threads:**
+- None — session had no pending work, no requested actions, and no unfinished business
+- Next greeting session should not expect any deliverables beyond acknowledgment
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings — write "not determinable" if not evident from data
+- Do not skip the `trap '' 36` guard on any new script (F-010)
+- This was a pure greeting with no task content; next session should not expect actionable output
