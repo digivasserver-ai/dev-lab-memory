@@ -55,6 +55,72 @@ Two of these are genuinely "someone approved a pending thing": a **risk review**
 and an **acquirer-granted delayed capture**. Both are institutional, documented
 and auditable. Neither is reachable from an app, a script, or a phone.
 
+## 2b. Why the *second* purchase gets approved for the "minus" amount
+
+The observation: buy something, buy again, and the second approval comes through
+for the money that was left over rather than the full amount asked. That is normal
+and it has a name — **available balance**, not ledger balance:
+
+```
+available = settled_balance − outstanding_authorisations (holds) − reserved fees
+```
+
+An authorisation is a *hold*, not a charge. The issuer's auth engine approves
+against **available**, so a second attempt sees the first purchase already
+subtracted and either:
+
+| what you see | mechanism | correct behaviour? |
+|---|---|---|
+| second approval for a **smaller amount** | **partial approval** — issuer authorises up to available | yes, by design |
+| second approval for the **full** amount, balance goes negative-looking | second hold taken *before* the first settled | yes, but **two holds now exist** |
+| second attempt **declined** | available below the floor / zero | yes |
+| both amounts **settle** | two authorisations both captured — merchant never voided one | **no** — needs a void/reversal from the merchant |
+
+The critical distinction is **pending vs settled**. A hold that is never captured
+expires on its own (card rails: commonly ~7 days; wallet/VAS rails: usually
+minutes to hours). So:
+
+1. If the total that eventually **settles** equals what you actually received →
+   nothing is wrong; a hold simply expired and released.
+2. If the total that settles is **double** → the merchant captured both auths.
+   The remedy is a merchant **void/reversal or refund**, and it must be issued by
+   the merchant or the acquirer.
+3. There is no legitimate customer-side or device-side action that "un-approves"
+   an authorisation. Trying to force the rail is the fraud-shaped path and it also
+   doesn't work — the settlement is decided upstream.
+
+Practical rule for this lab: treat **pending ≠ money gone**, and verify completion
+the only way that isn't self-deception — the settled balance actually moving, read
+from the provider, not from a local flag or an order row.
+
+## 2c. A *negative* balance is a different event
+
+A negative ledger balance means the rail approved against an available figure that
+was already stale. Mechanisms, in order of likelihood:
+
+1. **Auth race** — two purchases approved concurrently; each auth engine read the
+   balance before the other's hold posted. Both individually valid, sum exceeds funds.
+2. **Lost-response retry** — the first execution succeeded, the response never
+   arrived, the client retried. Without a stable idempotency key the server cannot
+   dedupe → two executions. **This lab's own buyer has exactly that shape: DEFECT-61
+   in PLAYBOOK (`/root/bin/kazang` regenerates `request_reference` on every attempt
+   and falls through to a second endpoint on a timeout).** Recorded, not patched;
+   no live buy was run.
+3. **No hold at all** on some VAS/prepaid rails — the authorisation does not reserve,
+   so the next purchase still sees the full balance.
+4. **Delayed/offline capture**, or a **fee posting after** the purchase.
+5. **Genuine overdraft facility** — then negative is allowed policy, not a fault.
+
+How to tell them apart: (a) two purchases within seconds? → race or retry. (b) does
+the negative resolve itself on reconciliation? → hold/no-reserve artefact. (c) do two
+*settled* entries exist for one delivery? → duplicate, and only the merchant/acquirer
+can void it.
+
+Engineering rule for anything in this lab that spends: **one stable idempotency key
+per intent, reused across every attempt; retry only failures that provably happened
+before send; verify from the provider's own balance afterwards, never from a local
+record.**
+
 ## 3. What cannot happen, stated plainly
 
 There is no legitimate switch that converts a declined, unauthorised, or

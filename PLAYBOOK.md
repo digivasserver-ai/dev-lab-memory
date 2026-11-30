@@ -2019,7 +2019,26 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 - **Lesson:** mirror equality is not only "0 unpushed each way", it is "the two refs are the same SHA after a live read". Detail + commands: `wiki/MIRROR-PARITY.md` (2026-11-30 section).
 
 ### DEFECT-59 — `list_apps.sh --snapshot` puts the snapshot somewhere the reader does not look, twice over (found 2026-11-30, script NOT yet fixed)
+
+
 - **Repro A:** `list_apps.sh --snapshot wiki/android/INSTALLED-APPS-20261130` (relative) → `mkdir -p "$SNAP"` resolves against the **cwd**, so the files landed in `/root/wiki/android/...`, a stray tree outside the memory repo. Moved by hand; `/root/wiki` removed.
 - **Repro B:** passing the **absolute** path still does not flatten it — the script appends its own `INSTALLED-APPS-<date>/` subdir, so the real files sit at `.../INSTALLED-APPS-20261130/INSTALLED-APPS-20261130/`, while any set placed by hand stays at the top level. Reading the top level after a fresh run reads the OLD files and reports a stale count (observed: run printed 728/240, top-level files still said 726/238).
 - **Verified correction, and the trap it set:** the divergence looked exactly like "the copy took stale `/root/devspace/tmp` files" (a signal-36 `mv` failure — the obvious suspect given the sync bugs of the same night). It was **not**. `stat` showed the nested set at mtime 06:42:31 with 240 rows = the fresh data, and the top-level 238 set from 00:10. Lesson in the same family as DEFECT-58: check which file you actually read before believing the number. Fresh data was `wc -l`ed and diffed, then flattened into place by hand.
 - **FIXED 2026-11-30 (VERIFIED, script patched):** (1) a relative `--snapshot` path is now **refused with rc=2** and the message `--snapshot must be an ABSOLUTE path`; (2) the dated-subdir copy is **verified by row count** against the freshly published files, and exits 5 with a `STALE` message on mismatch (signal-36 guard), printing `read HERE, not $SNAP's top level`; (3) the repo snapshot was consolidated to a single canonical location `wiki/android/INSTALLED-APPS-20261130/INSTALLED-APPS-20261130/` (the superseded flat set, which was the stale-read trap, was removed after the dated dir was confirmed newer and verified). Verified: relative path rc=2 (measured without a pipeline), absolute run → 240 third-party rows in the dated dir, `wc -l` matched, no stray `/root/wiki`.
+
+### DEFECT-61 — `kazang buy` re-sends a purchase on a non-200 with a **new** `request_reference`, so a timeout after a successful execution can double-purchase (found 2026-11-30, static read, **script NOT patched**)
+- **Where:** `/root/bin/kazang`, `cmd_buy` (lines ~297-320) + `base_request` (line ~125).
+- **The retry:** the call loops over **two endpoints for one logical operation** — `POST /{method}` first, then `POST /executeProduct`:
+  ```python
+  for endpoint, use_path in ((method, True), ("executeProduct", False)):
+      payload = base_request(s, extra)      # ← called INSIDE the loop
+      ...
+      except Exception as e: code = 999     # timeout lands here
+      if code == 200: return
+  ```
+  Any transport exception becomes `code = 999`, which **falls through** to the second endpoint.
+- **Why it cannot dedupe:** `base_request()` regenerates `request_reference = str(int(time.time()*1000))` on **every** iteration. So attempt 2 carries a *different* reference to a *different* endpoint for the same purchase. `request_reference` is a millisecond timestamp, i.e. a nonce, **not an idempotency key** — `import uuid` exists at line 22 and is never used for it.
+- **The dangerous case is precisely the one the loop handles:** a 30 s `urlopen` timeout is the one failure where the server may already have executed. Retrying there is how a wallet rail is debited twice, and on a prepaid/VAS wallet the second execution drives the balance to a **negative** ledger state.
+- **Second, separate weakness:** the branch tests the **HTTP status**, never the API's `response_code` in the body. A `200` carrying `response_code 8` (session expired) prints and returns as if fine; a `500` from the gateway after a *successful* execution triggers the retry.
+- **Status:** RECORDED from code reading only — **no live buy was run**, so the double-execution is a path, not an observed event. Do not claim it as the cause of any specific observed negative balance; a different rail was involved.
+- **Fix direction (NOT applied):** generate one `uuid4` reference *before* the loop and reuse it on every attempt; retry only on failures that provably occurred before send (DNS/connection refused), never on timeout or 5xx; treat the body's `response_code` as the terminal-state authority. Needs a selftest that asserts the reference is stable — and a spend-free dry-run — before it goes near a real purchase.
