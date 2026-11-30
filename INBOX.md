@@ -3326,3 +3326,37 @@ Open threads:
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not read empty/killed probe as "absent" — INCONCLUSIVE (F-012)
 - Do not vend on Kazang balance R0.00 without explicit owner go (Rule 11)
+## 2026-11-30T23:26:12Z — relayed from Invalid Claw customProviders baseUrl (ses_dd1d2fa8cffe5qbsk15sJ7IZnn)
+
+### Context for a fresh context
+- Lab was running on aarch64 openSUSE Tumbleweed proot (SM-S721B, Android 17/SDK 37, uid 2000 shell not root).
+- Storage mapper cycle active; MASTER_MAP.md present with live system map.
+- Session started with an invalid Claw customProviders baseUrl error: `spec.customProviders[0].baseUrl` must match `^https?://`, received `digivasserver-ai`.
+- User intent appears to involve archiving screen data, running devlab init, and memory sync.
+
+### What was asked for
+- User raised an invalid Claw customProviders baseUrl error: `box.redhat.com "claw" is is invalid: spec.customProviders[0].baseUrl: Invalid value: "digivasserver-ai"` (msg_22e2d058200166sybfvjoWGrG4).
+- User requested archiving data from images and recording on screen twice: "there is data in images and recording on screen that i want you to archive" (msg_22e2dd151001SfHW5M7Ix5QsH8, msg_22e318c61001uwBxx9NpXm2tpH).
+- User commanded `devlab init and memory sync` (msg_22e2e9d080011HXDUFiPJis6tX).
+- User mentioned "boolean jadex koten aarch64 proot storage ext" (msg_22e2f9c62001MVu9quccihCbxo).
+- User requested savepoint (msg_22e46d767001IacLgL0BvRIlg7).
+- User indicated "all data" (msg_22e32ecf70012VJRd5jRA22Ivj).
+- User said "sorry i dropped the ball" (msg_22e44e9d2001B8LUzriUljjwJ0).
+- User said "i get fixed up on these things like langusges" (msg_22e453a83001tmDwfGOrp8MvD4).
+- User created a polished GitHub profile README with animated banner, typing effect, badges, project highlights, live stats/activity cards (msg_22ec4dd090014e4bTZRxiagXaB).
+
+### What landed
+- No script files, tool calls, or git commits were executed in this relay entry — the handoff is a hand-edited markdown record.
+- Session message corpus captured: 52 rows in `session_message` for this session_id, with user messages covering the Claw baseUrl validation error, data archiving requests, devlab init/sync, savepoint, and GitHub README creation.
+- The GitHub profile README was created in a separate session (msg_22ec4dd090014e4bTZRxiagXaB), not in this one; no file writes occurred within ses_dd1d2fa8cffe5qbsk15sJ7IZnn itself.
+
+### Open threads
+- The invalid Claw customProviders baseUrl (`digivasserver-ai` does not match `^https?://`) was noted but not remediated within this session — no `baseUrl` fix was applied.
+- Data archiving from screen images/recording was requested but no archive files were produced or paths committed.
+- The "boolean jadex koten aarch64 proot storage ext" note remains unverified; no storage or proot config changes were recorded.
+- Savepoint was requested but no `savepoint.sh` run outcome is recorded in this session's message log.
+
+### Do not repeat
+- Do not re-handle the `spec.customProviders[0].baseUrl` validation error without a `https?://` prefixed URL — the schema requires `http://` or `https://` scheme.
+- Do not treat an empty or killed probe as a match; this session contained multiple empty assistant rows (INCONCLUSIVE per F-012).
+- Do not archive screen data without a verified write path; this session's archival requests lack destination evidence.
