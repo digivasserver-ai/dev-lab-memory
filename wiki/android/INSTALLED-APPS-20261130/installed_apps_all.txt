@@ -111,6 +111,7 @@ com.appliedballisticsllc.appliedballistics
 com.appmind.radios.za
 com.arslan.shizuwall
 com.asdoi.quicktiles
+com.aspiro.tidal
 com.atharok.btremote
 com.azure.authenticator
 com.bachhalapps.diamondbackup
@@ -118,6 +119,7 @@ com.betsoftware.hwpremiumwrapped
 com.binance.dev
 com.bloomberg.android.plus
 com.cell411.ier
+com.CenturionSystems.MyCentsysPro
 com.centurionsystems.mycentsysremote
 com.cleanbar.hider
 com.clickworker.clickworkerapp

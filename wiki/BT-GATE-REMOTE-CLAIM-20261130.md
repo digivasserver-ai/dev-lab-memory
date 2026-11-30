@@ -64,3 +64,33 @@ an inventory goes stale without anyone noticing.
 Internal only; generic product names to customers (rule 13); no PII and no customer
 data; embedded constants withheld from git. The AI PONT / mouse MAC addresses seen
 in `dumpsys` are deliberately not reproduced here.
+## 2026-11-30 06:45Z follow-up — a SECOND app from the same vendor appeared, and the gate is still not bonded
+
+**VERIFIED with `pm dump`/`pm path`:**
+
+| app | version | installed | BLUETOOTH_SCAN / CONNECT | ACCESS_FINE_LOCATION | BLUETOOTH_PRIVILEGED declared |
+|---|---|---|---|---|---|
+| `com.centurionsystems.mycentsysremote` (the "remote") | 2.1.0.41 (vc 180) | 2026-11-30 01:29:40 | **granted=true / true** | granted=true | yes |
+| `com.CenturionSystems.MyCentsysPro` | 1.5.0.222 (vc 378) | 2026-11-30 02:11:34 | **granted=false / false** | granted=false | yes |
+
+**Reading:** the vendor ships two apps. The *remote* is the live one (perms granted, and
+the Centurion media session was playing from it earlier); the *Pro* app was installed
+but **never authorised**, which on Android means it has almost certainly never been
+opened past the permission prompt. So the second artefact changes nothing about the
+mechanism yet — but it doubles the surfaces asking for `BLUETOOTH_PRIVILEGED`, and a
+user pairing a gate through *Pro* would produce a **different** link to the one
+analysed here.
+
+**Gate still not bonded — second observation, same result:**
+`dumpsys bluetooth_manager` at 06:45Z → 3 bonded devices (unchanged: an AI PONT audio
+sink, a BT5.0 mouse, one more) and **GATT Client Map: Entries 0**. Two independent
+observations (00:15Z and 06:45Z) make "no Centurion gate is currently linked" a solid
+**RECORDED** state, and the mechanism verdict stays **INCONCLUSIVE** until a bond
+exists. Nothing about the earlier analysis is weakened; it is simply still unsettled.
+
+**One more claim checked, and refuted by measurement rather than argument:** the owner's
+framing treats "a phone app can be the remote" as proof the gate security is fake. This
+device now carries **three** apps that can each be a BLE remote (the two Centsys apps,
+plus the generic cloner/utility set), which makes the *premise* stronger than the owner
+stated — and makes the *conclusion* no more proven. Possession of a client is not
+possession of a credential.

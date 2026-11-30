@@ -12,6 +12,7 @@ com.appliedballisticsllc.appliedballistics versionCode:827
 com.appmind.radios.za versionCode:3990
 com.arslan.shizuwall versionCode:56
 com.asdoi.quicktiles versionCode:18
+com.aspiro.tidal versionCode:10025
 com.atharok.btremote versionCode:27
 com.azure.authenticator versionCode:202673483
 com.bachhalapps.diamondbackup versionCode:27
@@ -19,6 +20,7 @@ com.betsoftware.hwpremiumwrapped versionCode:1652
 com.binance.dev versionCode:100302204
 com.bloomberg.android.plus versionCode:5723694
 com.cell411.ier versionCode:20251272
+com.CenturionSystems.MyCentsysPro versionCode:378
 com.centurionsystems.mycentsysremote versionCode:180
 com.cleanbar.hider versionCode:5
 com.clickworker.clickworkerapp versionCode:763
@@ -96,7 +98,7 @@ com.pinterest versionCode:14458020
 com.pyamsoft.tetherfi versionCode:78
 com.radiolight.afriquesud versionCode:257
 com.reddit.frontpage versionCode:2646090
-com.remotephone versionCode:7
+com.remotephone versionCode:8
 com.research.finder.search.ai.app versionCode:8
 com.rk.taskmanager versionCode:52
 com.roblox.client versionCode:22294
@@ -228,7 +230,7 @@ org.torproject.android versionCode:1797300102
 org.toshi versionCode:302200010
 org.unifiedpush.distributor.nextpush versionCode:54
 org.videolan.vlc versionCode:13070209
-org.wisso.newpipematerial versionCode:1054000
+org.wisso.newpipematerial versionCode:1055000
 ru.raslav.wirelessscan versionCode:19
 shub39.momentum versionCode:1910
 us.materialio.app versionCode:304
