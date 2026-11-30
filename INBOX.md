@@ -2982,3 +2982,31 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not act on the `eu_Uas` token without clarification from the user — acting on the wrong reading could expose PII or waste a device call (pm list packages is ~219 ms per call, and local inventory is the required first step per F-070).
 - Do not treat this session's research paths (WordNet, FICA tools, kazang flaw) as verified findings; they were exploratory queries only.
 - Do not assume any account or payment capability from the kazang discussion; the lab's kazang balance is R0.00 (verified 2026-11-22), and no spend or loadfunds action was taken.
+## 2026-11-30T08:00:00Z — relayed from Greeting (ses_dd4845ab3ffeKisdsjARCnirQk)
+
+**Context for a fresh context:**
+- Session with 3 user turns: "hi", "auto message generator", "poll "
+- Simple greeting/orientation session, no lab operations or script changes
+- Lab state at start: proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37, loop_watchdog.sh supervising services, memory repo active at /root/dev-lab-memory
+
+**What was asked for:**
+- 3-message greeting session
+- Intent: test auto message generation and polling functionality
+- No specific actions or operations requested
+
+**What landed:**
+- 3 user turns extracted from /root/.local/share/opencode/opencode.db session_message table (timestamps: 1796025853524, 1796025882478, 1796025882482)
+- Relay handoff entry written per INBOX.md house style
+- No files changed, no scripts modified, no commits or tags — pure relay record
+- Verified turns: "hi", "auto message generator", "poll "
+
+**Open threads:**
+- Meaning/intent behind "auto message generator" and "poll " not determined from this data
+- Whether session was a functional test or simple orientation greeting
+- No follow-up actions taken; intent indeterminate from 3-turn exchange
+
+**Do not repeat:**
+- Do not treat empty/killed probe results as conclusive (F-012, MEMORY-CORE.md)
+- Do not manufacture findings — write "not determinable" if not evident (F-012)
+- Always use `trap '' 36` as first line of new scripts (F-010)
+- Verify mirror parity via `memory sync` before assuming GitHub/GitLab parity

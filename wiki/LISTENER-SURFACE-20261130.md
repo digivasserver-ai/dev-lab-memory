@@ -6,9 +6,11 @@
 
 Why this page exists: the lab recorded *some* loopback ports by hand (8390 relay,
 8787 bridge, 8790 device MCP, 18789 OpenClaw, 8399 endpoint_sync, 8322
-termuxrunner, 4713 PulseAudio, 2222 SSH) but never attributed them from the
-device side. Two of those recorded rows are **wrong or incomplete**, and two
-ports had no documentation at all. This is the method that settles it in one pass.
+termuxrunner, 8323 webhook runner, 4713 PulseAudio, 2222 SSH) but never attributed
+them from the device side. One of those recorded rows is **wrong** (8322's bind
+address), one port had no row anywhere (4870), and 8323 was documented yet its
+all-interfaces bind had never been noticed. This is the method that settles it in
+one pass.
 
 ## 1. The method (reusable)
 
@@ -46,7 +48,7 @@ Field notes that matter:
 | 5037 | 127.0.0.1 | 10386 | Termux | adb server |
 | 5555 | :: | 2000 | com.android.shell | wireless adbd |
 | 8322 | **:: (all)** | 10490 | io.github.swiftstagrime.termuxrunner | **DEFECT-60 below** |
-| 8323 | **0.0.0.0 (all)** | 10386 | Termux → `DevLabWebhookRunner/1.0` | **undocumented, LAN-exposed** |
+| 8323 | **0.0.0.0 (all)** | 10386 | Termux → `DevLabWebhookRunner/1.0` | lab webhook runner, moved off 8322 on 2026-11-22; documented in AUTOMATION-PLAYBOOK |
 | 8390 | 127.0.0.1 | 10386 | Termux | in-house relay |
 | 8399 | 127.0.0.1 | 10386 | Termux | endpoint_sync |
 | 8787 | 127.0.0.1 | 10386 | Termux | WhatsApp bridge |
@@ -89,11 +91,14 @@ So the loopback-only discipline holds for every lab service **except** 8322 and
   EXECUTE a script. Hitting one to prove the 401 would be a state-changing probe.
   `/` was queried instead and returns `404 {"error": "Not found"}` with no auth,
   which is consistent with a route-level token gate but does not prove it.
-- 8323's `/` returns `404 {"error": "not found"}`; it self-identifies as
-  `DevLabWebhookRunner/1.0 Python/3.10.21`, i.e. the lab's own webhook runner,
-  which `loop_watchdog.sh` also supervises. Binding it to all interfaces looks
-  unintentional (every sibling service is loopback) but that is a reading, not a
-  verified intent.
+- 8323 is **not** an unexplained listener: it is the lab's own webhook runner
+  (`/root/webhook-runner/server.py`, supervised by `loop_watchdog.sh` as
+  "webhook runner"), moved off 8322 on 2026-11-22 and already documented in
+  AUTOMATION-PLAYBOOK. The all-interfaces bind is **deliberate code, not drift**:
+  `HOST = os.environ.get("WEBHOOK_HOST", "0.0.0.0")` — `0.0.0.0` is the default
+  literal. Whether that default is wise on a shared Wi-Fi is a policy question,
+  not a mystery. (Its own docstring still says "Listens on 0.0.0.0:8322" — stale
+  comment left over from the port move.)
 
 ## 5. DEFECT-60 — recorded bind address is wrong
 
@@ -103,6 +108,20 @@ HTTP trigger as `127.0.0.1:8322`. **VERIFIED 2026-11-30: it is bound to `::`
 stands between it and any host on the LAN, not the bind address. Correct the
 claim, not the risk assessment: the app is still not an escalation path (adb
 shell already dominates it), but "loopback-only" must stop being repeated.
+
+## 5b. Self-defect — "undocumented" was my error, not the lab's
+
+The first revision of this page called 8323 "undocumented" and its bind
+"unintentional". Both were wrong, and the memory repo said so the whole time:
+AUTOMATION-PLAYBOOK already had the row (`:8323` = `com.termux` uid 10386 serving
+`DevLabWebhookRunner/1.0`), and the binder is `/root/webhook-runner/server.py`,
+whose `start.sh` records the 2026-11-22 move off 8322.
+
+The failure was method, not evidence: I probed first and grepped second, then
+wrote the "no documentation exists" sentence from the *probe*. Absence is a claim
+about the corpus and can only be made after reading the corpus. Cost: one wrong
+line pushed to both mirrors before the correction. Fixed here; the count in §1
+now matches what the repo actually holds.
 
 ## 6. Reproduce
 
