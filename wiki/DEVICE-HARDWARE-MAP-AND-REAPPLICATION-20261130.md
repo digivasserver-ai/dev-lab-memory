@@ -11,10 +11,13 @@ device state was changed.
 | device / product | `r12s` / `r12sxxx` | `getprop ro.product.device` |
 | board / SoC platform | `erd9945` (Exynos 2400, `s5e9945`) | `getprop ro.board.platform`; SM-S721B-TUNING.md |
 | ABI | arm64-v8a | `/root/device_profile.md` |
-| Android / SDK | **17 / 37** (local profile from 2026-10-05 said 16/36 — stale) | `getprop ro.build.version.release/sdk` |
+| Android / SDK | **17 / 37** (re-VERIFIED 2026-11-30; local profile from 2026-10-05 said 16/36 — stale) | `getprop ro.build.version.release/sdk` |
+| build / fingerprint | `CP2A.260605.016.S721BXXUFEZJ6` / `samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXUFEZJ6:user/release-keys` | `getprop ro.build.display.id/fingerprint` (2026-11-30) |
+| security patch | 2026-10-05 | `getprop ro.build.version.security_patch` (2026-11-30) |
 | kernel | 6.1.157-android14-11 aarch64 | `/root/device_profile.md` |
-| bootloader / verity | locked, green | MEMORY-CORE F-001 area |
-| SELinux | Enforcing | `/root/device_profile.md` |
+| boot storage | `17100000.ufs` (UFS, not SDHCI/MMC) | `getprop ro.boot.boot_devices` (2026-11-30) |
+| verified boot / lock | green, `flash.locked=1`, `vbmeta.device_state=locked`, `warranty_bit=0` | `getprop ro.boot.verifiedbootstate/flash.locked/vbmeta.device_state/warranty_bit` (2026-11-30) |
+| SELinux / adb | Enforcing; adb uid 2000(shell) not root, `service.adb.root` empty | `/root/device_profile.md`; `id` (2026-11-30) |
 
 ## 2. CPU (VERIFIED — SM-S721B-TUNING.md §3)
 10 cores, all clusters capped to **1440000 kHz (1.44 GHz)** — 46% of hardware max:
