@@ -84,6 +84,22 @@ was attempted beyond the safe dry-run.
 /root/adb_main.sh shell 'su -c id'
 ```
 
-## 8. Honest status
+## 8. Phone half (VERIFIED 2026-11-30 07:1xZ)
+Owner: "well use the phone half then". Phone-side (adb shell uid 2000) probe:
+| knob | result |
+|---|---|
+| `/proc/sys/vm/swappiness`, `page-cluster`, `watermark_scale_factor`, `zram0/mem_limit` | Permission denied — **not usable from phone side either** |
+| `zram0/disksize` | 6442450944 (6 GiB) — readable, KEEP (measurement-backed) |
+| `zram0/comp_algorithm` | `lzo [lzo-rle] lz4 zstd` — readable; switching needs swap drained (stall), opt-in only |
+| `/root/android_settings_sync.sh` (one cycle) | all 5 keys ok: phantom monitor `false`, screen timeout max, stay-awake `3`, hidden_api_policy `null` (recorded), adb_wifi_enabled `1` (`fixed 0→1`) |
+
+Conclusion: the **phone half that actually exists** = the supervised settings sync
+(`wiki/ANDROID-SETTINGS-SYNC` via `/root/android_settings_sync.sh`), already running
+and healthy. It was re-run once this session (no new change needed). The kernel/zram
+tuning knobs remain unavailable from BOTH proot and adb shell — no root path exists.
+No new setting was invented or added to KEYS (that requires devscope `Authorised destructive`).
+
+## 9. Honest status
 Map = VERIFIED. Re-application = NOT APPLIED (root wall); no device config, no sysctl,
-no zram change. Do not re-litigate the root knobs without genuine root.
+no zram change. Phone-side settings sync re-run clean. Do not re-litigate the root
+knobs without genuine root.
