@@ -40,8 +40,12 @@ name the process that invokes it, or it is a wish.
 | nothing was written to the memory repo | the log lives outside `/root/dev-lab-memory`, so rotation has no git surface |
 | the writers keep appending | second window after the cycle: log grew again (2,399 bytes at 07:29, then 3,569) with all three fds still valid |
 
-**Still unproven (honest gap):** the wired path has been exercised *below* the threshold
-(no-op) and the rotation itself was executed manually. The one combination not yet
-observed is **a full mapper cycle firing `logrotate` by itself when the log actually
-exceeds 32M** — that needs the log to grow past the limit, which will happen on its own.
-Until then this is wired and dry-run-proven, not end-to-end-proven.
+**End-to-end status at 2026-11-30 09:45Z: STILL NOT OBSERVED, and now with a measured rate.**
+After ~2 h of live mapper cycles the log reached only **113,526 bytes** (opencode.log
+113 KB, `.1` still the 44.8 MB from the manual first run), i.e. the wired path has never
+been exercised above the threshold. Measured growth is ~**16 bytes/second**, so 32M is
+about **2.4 days** away, not "will happen on its own" soon. Two consequences, both
+recorded rather than guessed: (a) the `size 32M` threshold is effectively inert at this
+write rate — a smaller threshold (say 8M) would prove the mechanism within days; (b) the
+claim stays at *wired, dry-run-proven and no-op-verified below threshold*, explicitly
+NOT end-to-end-proven. Nothing here is dead; it is unobserved, with a number attached.
