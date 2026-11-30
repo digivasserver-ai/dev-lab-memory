@@ -3010,3 +3010,14 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not manufacture findings — write "not determinable" if not evident (F-012)
 - Always use `trap '' 36` as first line of new scripts (F-010)
 - Verify mirror parity via `memory sync` before assuming GitHub/GitLab parity
+## 2026-11-30T14:22:00Z — relayed from Greeting (ses_dd4845ab3ffeKisdsjARCnirQk)
+
+- **Context for a fresh context**: Lab operating on aarch64 openSUSE Tumbleweed proot (Samsung SM-S721B, r12s), Android 17/SDK 37. Memory repo /root/dev-lab-memory mirrors GitHub+GitLab. 36 watchdog services supervised. Kazang session re-authenticated 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…). No root in proot; uid 2000 restrictions apply.
+
+- **What was asked for**: User explored device addressing (0.0.0.0:2222/SSH), SSH key company-specific computing properties, language model identity (en_US as licence/currency), FITA payment rails pending batch approval, and proot write access to disk partitions (SDHCI/eMMC). Multiple technical topics across device auth, payment systems, and storage formatting.
+
+- **What landed**: Relay handoff file written to /root/relay_out/ses_dd4845ab3ffeKisdsjARCnirQk.md (this file). No scripts changed, no commits, no evidence artifacts. Session recorded for future reference.
+
+- **Open threads**: User's questions about FITA payment rails pending batch approval, proot write access to partition formatting (4GB SD card → main storage + Android), and the company-specific SSH key computing property twist. SDHCI framework clarification provided but payment/partition goals unconfirmed.
+
+- **Do not repeat**: SDHCI Linux MMCsdhci driver explanation, en_US locale as "licence/currency" hypothesis, repeated poll prompts. Next session should avoid re-explaining SDHCI basics and focus on the unconfirmed payment/partition objectives.
