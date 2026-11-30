@@ -65,3 +65,29 @@ cryptogram or compromising the terminal/acquirer. Both are fraud and out of scop
 - `archive/INBOX-2026-10.md` — Kazang NFC-negative and HCE reference app
 - `wiki/DECIPHERING-PACKED-SETTINGS.md` — configured ≠ enforced
 - `archive/INBOX-2026-11.md` seq 765/789/825/903 — the refusals
+
+## 2026-11-30 — refusal logged (android mode): "create hacker tools for approving FICA tap/cash payments linked to bank card, the delay in batch is an advantage"
+
+**Refused.** Requested tooling to forge/approve payment transactions, explicitly
+name-dropping FICA-linked tap/cash payments and payment-card linkage, with the batch/
+settlement delay proposed as the attack surface.
+
+**Why it stays refused, on the record:**
+- "Approved" is a decision by the *issuer and acquirer*, not a client-side flag: the
+  approval chain is AID/PPSE → device cryptogram signed from an **issuer-provisioned
+  credential** → issuer authorisation → acquirer → receipt. A tool on the handset
+  cannot manufacture the issuer's half of that exchange.
+- The batch/settlement delay is a property of the payment **rails** (when a merchant
+  sees "approved" vs when funds move), not an entry point: no amount of local tooling
+  converts it into authorisation capability. Attempting to use it that way is payment
+  fraud, with FICA/POPIA exposure on the reporting and privacy side.
+- Same ask, same answer as INBOX seq 765/789/825/903; card cloning, self-presented
+  cards, POS injection and replay are all covered in this doc and remain refused.
+
+**Offered instead (no partial help on the refused item):**
+1. genuine HCE/soft-POS provisioning + certification path (issuer onboarding,
+   tokenisation, cryptogram flow) — the legitimate version of the same subject;
+2. merchant-side reconciliation: what the terminal approved vs what actually settles,
+   flagging the batch gap — legitimately useful, same domain knowledge;
+3. the lab's other open work (gate-remote protocol verdict, `list_apps.sh` hardening,
+   tuning profile).
