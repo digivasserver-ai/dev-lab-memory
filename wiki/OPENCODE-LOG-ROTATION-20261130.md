@@ -29,3 +29,19 @@ this environment does not exhibit (measured: 712 bytes written to offset 0).
 being present are all **liveness, not capability**. Enforcement had to be wired to
 something that actually runs. The same check now applies to every "policy" in this lab:
 name the process that invokes it, or it is a wish.
+
+## Wiring verification — COMPLETE (2026-11-30, after the full-cycle runs)
+
+| claim | verification |
+|---|---|
+| the logrotate call inside `map_storage.sh` does not break the cycle | full run `rc=0`, scan 3381 written normally |
+| it rotates when it should | already shown above: 44.8 MB → 0 + `.1` on the manual first run |
+| it is a **no-op below the threshold** | log forced to a single test line, cycle re-run `rc=0`, `opencode.log` grew to 3,569 bytes and **`.1` was left untouched** — no gratuitous rotation |
+| nothing was written to the memory repo | the log lives outside `/root/dev-lab-memory`, so rotation has no git surface |
+| the writers keep appending | second window after the cycle: log grew again (2,399 bytes at 07:29, then 3,569) with all three fds still valid |
+
+**Still unproven (honest gap):** the wired path has been exercised *below* the threshold
+(no-op) and the rotation itself was executed manually. The one combination not yet
+observed is **a full mapper cycle firing `logrotate` by itself when the log actually
+exceeds 32M** — that needs the log to grow past the limit, which will happen on its own.
+Until then this is wired and dry-run-proven, not end-to-end-proven.
