@@ -3216,3 +3216,17 @@ User said "i install a whole lot of app with auto functions" — intent was to u
 - Do not treat empty/probe results as conclusive — INCONCLUSIVE, never "zero" or "absent" (F-012)
 - Do not commit credential-shaped strings or tokens to the memory repo
 - Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
+## 2026-11-30T19:37:38Z — relayed from opencode session relay (ses_ddbd2759bffeZnsJhNII5Keqi4)
+
+- Context: Lab after ~2hr session; NFC off, 449 DCIM screenshots pending OCR, request-router unregistered
+- NFC: `cmd nfc enable-nfc` through devscope gate (F-013); live state transition verified on
+- Screens→data: 8/8 LEBA OCR; 6 new .txt files, 2 inconclusive (empty thumbnail, corrupt/timed out)
+- Request-router: MCP server, 9 tools live (word/explain/data/dict); stdio integration 25/25 pass
+- Relay bridge: `/root/request-router/relay_bridge.py`; polls in-house relay, `v3op:` prefix gates, cursor advances, no replay
+- Auto Blocker: 23/23 VERIFIED; anchor 140100000 idx 15 rc 0; all live keys 0 → configured-but-not-enforced
+- Hardware: SM-S721B/r12s, Android 17/SDK 37, Exynos 2400; 10 cores @ 1.44 GHz; 7.06 GiB RAM + 6 GiB zram; /data 225G 76% full; root re-apply impossible (no root, `su` unavailable, proot uid 0)
+- Git mirrors: GitHub 0 (after fetch); GitLab 1 behind (stale tracking ref, INCONCLUSIVE per F-016b)
+- V3 verify: VERIFY OK, all T1–T4 pass at 1847 cycles
+
+- Open: GitLab needs ls-remote confirmation; 449 screenshots un-OCR'd; continuous relay bridge unverified at scale
+- Do not repeat: unbounded find scans; polling running jobs w/o timeout; INCONCLUSIVE ≠ absent; bypassing devscope gate
