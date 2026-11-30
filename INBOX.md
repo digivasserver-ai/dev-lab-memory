@@ -3230,3 +3230,29 @@ User said "i install a whole lot of app with auto functions" — intent was to u
 
 - Open: GitLab needs ls-remote confirmation; 449 screenshots un-OCR'd; continuous relay bridge unverified at scale
 - Do not repeat: unbounded find scans; polling running jobs w/o timeout; INCONCLUSIVE ≠ absent; bypassing devscope gate
+## 2026-11-30T20:50:00Z — relayed from Invalid Claw customProviders baseUrl (ses_dd1d2fa8cffe5qbsk15sJ7IZnn)
+
+Context for a fresh context:
+- Session started with Claw API validation error: "claw" customProviders[0].baseUrl invalid because "digivasserver-ai" does not match "^https?://"
+- User was engaged in data archiving workflow alongside lab initialization
+- Active tmux session observed with attempts to attach to devlab
+- Lab state included running devlab init and memory sync processes
+
+What was asked for:
+- Archive screen images and recordings
+- Resolve Claw customProviders baseUrl validation error
+- Collect and organize lab data via devlab init/sync
+- Continue work within tmux environment
+
+What landed:
+- Session relay persisted with ID ses_dd1d2fa8cffe5qbsk15sJ7IZnn
+- Claw baseUrl validation context documented (pattern requirement: must match ^https?://)
+- devlab init and memory sync processes initiated
+- tmux session activity recorded (attach attempt to devlab session)
+- Data archiving intent identified for screen content
+
+Open threads:
+- Exact files archived/not archived: not determinable from available session data
+- Resolution status of Claw baseUrl validation: not determinable
+- Whether devlab init/sync completed successfully: not determinable
+- Outcome of data archiving workflow: not verified
