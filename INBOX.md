@@ -3079,3 +3079,33 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not skip the `trap '' 36` guard on any new script (F-010)
 - This was a pure greeting with no task content; next session should not expect actionable output
+## 2026-11-30T13:41:04Z — relayed from Greeting (ses_dd69923e2ffeA3Ms9Ozx5g2w2U)
+
+**Context for a fresh context:**
+Lab phone (SM-S721B / r12s, Android 17/SDK 37) running in aarch64 openSUSE Tumbleweed proot. Session started with greeting and quickly moved to "install a whole lot of app with auto functions" — user reported installing many apps with automation capabilities. This session audited the newly-installed apps' privilege surface, discovered a LAN-exposed file server, and updated always-on facts.
+
+**What was asked for:**
+User said "i install a whole lot of app with auto functions" — intent was to understand what automation/privileged capabilities the newly installed apps (52 new third-party packages since 2026-11-29) actually possess: accessibility services, notification listeners, device admin, overlay, autostart/battery-exempt, and any exposed services (e.g. web servers). Also included a USB auto-popup inquiry.
+
+**What landed:**
+- **AUTO-FUNCTION-APP-AUDIT-20261130.md** written at `/root/dev-lab-memory/wiki/AUTO-FUNCTION-APP-AUDIT-20261130.md` — comprehensive audit of the 52 newly installed apps' automation surface. Key findings:
+  - 3rd-party: 194→246 (52 new, 0 removed); totals 734 / 488 system / 246 3rd-party / 10 disabled
+  - Accessibility ON: unchanged (TalkBack SelectToSpeak + Shizuku AICorePlusService) — none of the 52 new apps added accessibility
+  - Notification listeners ON: 7 total; 4 are pre-existing (termux.api, edgepro.controlcenter, ai.openclaw.app DeviceNotificationListenerService, dev.digivas.unihub HubListener, com.sysreadout.app NotifListener, launcher, smartmirroring) — NONE of the 52 new apps are notification listeners
+  - Battery-unrestricted (autostart) whitelist: 109 entries; **only 1 of the 52 new apps** is battery-unrestricted: `com.digibites.accubattery`
+  - One severe security finding: `dev.dworks.apps.anexplorer` (uid 10456, "Documents" / AnExplorer file manager, one of the 44 newly installed apps) is bound to `[::]:8080` wildcard — reachable from the LAN (192.168.1.62:8080 accepted). Also confirmed that `127.0.0.1` is NOT private in this lab: proot loopback socket on 127.0.0.1:18099 was reached from the Android side, sharing one loopback with the phone.
+  - USB auto-popup: No `settings put` key exists controlling a USB auto-popup notification/privilege; the prompt is Samsung SystemUI/USB-state-machine driven, not a settings value. Absence needs explanation: not hidden, not blocked, simply doesn't exist as a `settings put` target.
+- **MEMORY-CORE.md** F-040 refreshed: 734 total / 488 system / **246** third-party / 10 disabled (was 240; +52 new since 2026-11-29, 0 removed)
+- **MEMORY-CORE.md** F-043 refreshed: accessibility ON unchanged; 7 notification listeners ON (all pre-existing; none of the 52 new apps hold any automation surface)
+- **audit.jsonl** entry recorded
+- **memory_sync.sh** ran: both GitHub and GitLab mirrors reconciled at parity (f518ea3 / f518ea3)
+
+**Open threads:**
+- The LAN-exposed file server on `[::]:8080` owned by `dev.dworks.apps.anexplorer` — owner decision needed: stop the web server, uninstall the app, or document-and-accept. This is a devscope-gated device action.
+- Whether any of the 52 new apps should be audited further for overlay/boot receivers/VPN — currently only `com.digibites.accubattery` has battery-unrestricted autostart; none have accessibility/listener/device-admin surface.
+- The USB auto-popup privilege: no settings key; investigation continues via notification channels or per-app channel commands if owner identifies the triggering app/channel.
+
+**Do not repeat:**
+- Do not re-intersect the battery-whitelist against the full 246 third-party list instead of the 52 new subset — that nearly shipped DEFECT-58/59 style false positive (wrongly included Termux/Shizuku/Notes). Always join against the correct diff set.
+- Do not assume `127.0.0.1` is private on this lab phone — the proot and phone share one loopback; verified by direct test.
+- Do not launch a second `loop_watchdog.sh --daemon` — the duplicate guard is bypassed by manual launch.
