@@ -198,3 +198,26 @@ mid-flight (that is how the merge commit got named `sync 20261130_002459`), so c
 
 **Durable rule added:** a parity check that reports 0/0 from *stale tracking refs* has
 proved nothing. Fetch (or `ls-remote`) both, then compare SHAs.
+
+## 2026-11-30 (later) — a THIRD way parity lies: two "parity OK" lines with different SHAs
+
+Observed in a clean `memory_sync.sh` (rc=0):
+```
+gh: push-only: origin at 9820809 (parity OK)
+gl: push-only: gitlab at 5a8f013 (parity OK)
+```
+Two green lines, two different commits. Live `ls-remote` afterwards: both mirrors
+**and** local HEAD at `5a8f013`, 0/0/0/0 — so nothing was wrong.
+
+**Mechanism (from `git log`):** the mapper commits every 30 min. At 07:06:31 it made
+`fa8961c2`; GitHub's push-only ran and pushed then-HEAD (`98208098`); at 07:08:00 a
+scan commit `5a8f013` landed; GitLab's push-only ran *after* that and pushed the newer
+HEAD. The last writer wins on each remote, so between the two phases the mirrors are
+unequal by design, and the next cycle folds it together.
+
+**Rule (the third variant):** each `parity OK` proves only
+*"this remote equals local HEAD at this instant"* — it is **not** a cross-mirror
+comparison. Two green lines can carry two different SHAs. The only check that settles
+it is the DEFECT-58 one: `git ls-remote <remote> refs/heads/master` for **both** remotes
+plus `git rev-parse HEAD`, compared as SHAs. Do not read "rc=0" or "parity OK" as
+"the mirrors are identical" without those three numbers.
