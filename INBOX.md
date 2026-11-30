@@ -3021,3 +3021,32 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - **Open threads**: User's questions about FITA payment rails pending batch approval, proot write access to partition formatting (4GB SD card → main storage + Android), and the company-specific SSH key computing property twist. SDHCI framework clarification provided but payment/partition goals unconfirmed.
 
 - **Do not repeat**: SDHCI Linux MMCsdhci driver explanation, en_US locale as "licence/currency" hypothesis, repeated poll prompts. Next session should avoid re-explaining SDHCI basics and focus on the unconfirmed payment/partition objectives.
+## 2026-11-30T10:34:18Z — relayed from Greeting (ses_dd4845ab3ffeKisdsjARCnirQk)
+
+**Context for a fresh context:**
+- Session started with "hi" and many in-house relay messages (NOT owner instructions).
+- Lab was in initial onboarding; user was exploring device addressing, storage concepts, and Android boot mechanisms.
+- Device: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37.
+- Key lab state: loop_watchdog.sh supervises 36 services; memory repo at /root/dev-lab-memory; mirrors on GitHub+GitLab.
+
+**What was asked for:**
+- User inquiry about device address 0.0.0.0:2222 and whether proot can grant write access to disks.
+- Discussion of numerical representation of addresses and software for dirent coding systems.
+- Questions about SDHCI Linux MMCsdhci framework, eMMC/SD driver details.
+- Query about ro.boot.bootdevice/bootale value 7824900.sdhci and its meaning.
+- Request to locate/partition a 4GB SD card and load it with Android.
+- Conversation about language as currency, FITA payment rails, and batch approval behavior.
+
+**What landed:**
+- No files written, scripts changed, commits, or tags produced in this session.
+- No verified facts or evidence-tagged outcomes recorded.
+- Session was purely conversational/Q&A about hardware/software concepts.
+
+**Open threads:**
+- SDHCI framework nuances (SD vs eMMC, host controller drivers) left at conceptual level.
+- SD card partitioning for Android not attempted or verified.
+- IP address/write-access question left unresolved.
+
+**Do not repeat:**
+- Do not treat empty/killed probes as matches (INCONCLUSIVE rule).
+- Do not manufacture findings to seem useful; this session produced no determinable technical outputs.
