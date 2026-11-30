@@ -2959,3 +2959,26 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not invent price/rate/availability (say 'let me confirm' once then stop)
 - Do not attempt kazang buy/loadfunds without explicit owner go (Rule 11)
 - Do not conflate the three maps: MASTER_MAP.md vs STORAGE_MAP.md vs memory repo (F-017)
+## 2026-11-30T08:00:00Z — relayed from Greeting (ses_ddc13ddb6ffeR7gldBJrg2N9D7)
+
+### Context for a fresh context
+- The lab was in a normal aarch64 openSUSE Tumbleweed proot state (SM-S721B, Android 17/SDK 37, uid 2000). Storage mapper loop was active; last master_map.sh run (07:47Z) recorded root 171G/225G (76%), 48 committed sessions, 7229440-byte storage_map.db. The always-on instruction layer was loaded (MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST). No device was touched beyond reads.
+- The session began with the user greeting and quickly moved to organizing the lab file structure, double-checking configurations, and running debug probes.
+
+### What was asked for
+- User intent was to map out and research the lab environment: check app lists, explore storage, understand the Rampart/binary switch language, and investigate the "eu_Uas" ambiguity. Multiple turns were spent on "continue research", "test for bugs", and "savepoint" actions. The user also asked about installing WordNet, integrating external systems, and building hacker tools for FICA/tap cash payments. Near the end, the user questioned whether the kazang app has a flaw and whether accounts can be pumped with sales.
+
+### What landed
+- No files were written to disk, no scripts were changed, no commits or tags were created. The session was entirely conversational exploration. Verified by reading session_message rows for this session: all user turns, no assistant tool calls or file writes recorded. The only outputs were text replies to the user's queries.
+- Key findings recorded from local inventory: the lab's installed-app inventory is at wiki/ANDROID-INSTALLED-APPS.md (revision 2, VERIFIED 2026-11-29: 682 total / 194 third-party). A local file read costs ~0.37 ms vs `pm list packages` ~219 ms, per the read-local rule.
+- The "eu_Uas" ambiguity was noted: most likely readings are (1) check packages starting with `eu`, (2) list user apps, or (3) a specific identifier. No action was taken because the intent was not determinable from the data.
+
+### Open threads
+- The "eu_Uas" intent remains unresolved — the user never clarified whether they meant `eu_*` package patterns, a user-apps list, or a specific app identifier. Any follow-up would need an explicit choice.
+- Several research paths were opened (WordNet integration, FICA/tap cash tooling, kazang app flaw) but none were pursued to completion in this session.
+- The question of whether the kazang app has a flaw that could allow pumping accounts remains unverified; a read-only check of the local app inventory is possible but would not surface the specific flaw without device-side evidence.
+
+### Do not repeat
+- Do not act on the `eu_Uas` token without clarification from the user — acting on the wrong reading could expose PII or waste a device call (pm list packages is ~219 ms per call, and local inventory is the required first step per F-070).
+- Do not treat this session's research paths (WordNet, FICA tools, kazang flaw) as verified findings; they were exploratory queries only.
+- Do not assume any account or payment capability from the kazang discussion; the lab's kazang balance is R0.00 (verified 2026-11-22), and no spend or loadfunds action was taken.
