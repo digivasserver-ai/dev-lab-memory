@@ -1,20 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-<<<<<<< HEAD
-Updated: 2026-11-30T00:20:57+00:00 | scan_id=3353
-=======
-Updated: 2026-11-29T23:28:28+00:00 | scan_id=3347
->>>>>>> gitlab/master
+Updated: 2026-11-30T00:30:24+00:00 | scan_id=3354
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-<<<<<<< HEAD
 | /dev/block/dm-72 | 225G | 171G | 54G | 77% | / |
-=======
-| /dev/block/dm-72 | 225G | 168G | 57G | 75% | / |
->>>>>>> gitlab/master
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -22,11 +14,7 @@ Updated: 2026-11-29T23:28:28+00:00 | scan_id=3347
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-<<<<<<< HEAD
 | /storage/emulated/0 | 225G | 171G | 54G | 77% | /sdcard |
-=======
-| /storage/emulated/0 | 225G | 168G | 57G | 75% | /sdcard |
->>>>>>> gitlab/master
 
 ## /sdcard/Download (59 entries)
 
@@ -62,11 +50,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-<<<<<<< HEAD
-- latest terminal_md: /root/sessions/terminal_3353_20261130_002057.md
-=======
-- latest terminal_md: /root/sessions/terminal_3347_20261129_232828.md
->>>>>>> gitlab/master
+- latest terminal_md: /root/sessions/terminal_3354_20261130_003024.md
 - subfolder: /root/sessions/
 
 ## Notes
