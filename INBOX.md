@@ -2920,3 +2920,42 @@ Connect the WiFi camera to the lab network for testing. User iteratively request
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not treat empty/killed probes as matches; they are INCONCLUSIVE per F-012
+## 2026-11-30T07:45:00Z — relayed from Empty message (ses_ddbd2759bffeZnsJhNII5Keqi4)
+
+**Context for a fresh context:**
+- Session started with repeated "." user turns, then shifted to terminal dictionary creation discussion
+- User wanted a CLI tool that stores definitions and looks up words/phrases together
+- Lab was in normal operating state: 31 watchdog services up, root 188G/225G (84%), memory sync active
+- Phone: SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal 36 (SIGRTMIN+2, exit 164) background killer known at ~15% on short-lived processes; trap '' 36 in effect
+- Kazang session expired (response_code 8), re-auth gated via /root/kazang_reauth.sh
+
+**What was asked for:**
+- Create a terminal dictionary function for fast-typing shorthand that stores explanations and looks up words/phrases together
+- Discussed relay/pipeline function mapping to requests
+- Tested various concepts: NFC on device, zram swap cache, screenshot-to-data conversion
+- Explored language/scripts for launching functions
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (80 user turns)
+- No files written to the memory repo, no scripts changed, no commits or tags
+- Discussed and prototyped a Python-based dict.py CLI (not saved to repo, prototype only)
+- Concepts noted: dict add/rm/ls/find/lookup commands, JSON store at ~/.dict_db.json
+- NFC: device has 57 HCE services, Spot default payment, Google Pay preferred (per wiki/NFC-DEVICE-CAPABILITY-20261129.md)
+- Zram: phone has 6 GiB RAM + 6 GiB zram lzo-rle, mem_limit unreadable/unlimited; 3.34-3.69x swap ratio cost ~1.8 GiB RAM (per wiki/SM-S721B-TUNING.md)
+- Screenshot-to-data: noted as a research gap, no end-to-end verification found in lab
+
+**Open threads:**
+- Terminal dictionary: full implementation not completed; Python prototype discussed but not saved
+- Relay/pipeline function mapping: no single normalized request language across pipes established
+- NFC fake approval: INCONCLUSIVE — device has HCE but no Kazang-provisioned credential; cloning/self-presented-card refused at INBOX seq 765/789/825/903
+- Zram swap: mem_limit unreadable from proot; no root apply possible (apply_root_s721b.sh --dry-run refuses)
+- Screenshot-to-data pipeline: no verified end-to-end path in lab
+
+**Do not repeat:**
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell, not subshell
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not invent price/rate/availability (say 'let me confirm' once then stop)
+- Do not attempt kazang buy/loadfunds without explicit owner go (Rule 11)
+- Do not conflate the three maps: MASTER_MAP.md vs STORAGE_MAP.md vs memory repo (F-017)
