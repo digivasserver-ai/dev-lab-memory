@@ -1,6 +1,6 @@
 # Request-router as an OpenCode MCP server — integration research (2026-11-30)
 
-Status: RESEARCH / READ-ONLY — `opencode.jsonc` NOT edited, router NOT registered.
+**Status: APPLIED + VERIFIED LIVE 2026-11-30 (owner go: "continue linux intergration").** The block below was inserted after `device-control` in `opencode.jsonc`; OpenCode picked it up with no restart and the tool catalog now carries the router's 9 tools.
 
 ## 1. What was built (VERIFIED 2026-11-30)
 `/root/request-router/router.py` gained a `--stdio` JSON-RPC 2.0 mode:
@@ -79,3 +79,32 @@ Config changes reload automatically (per `wiki/AI-MEMORY-V3.md` §5: no OpenCode
 /root/bin/python3 /root/request-router/selftest.py         # 22/22 PASS
 grep -n -A10 '"device-control"' /root/.config/opencode/opencode.jsonc
 ```
+
+
+## 8. APPLIED — what was done and what proves it (2026-11-30, VERIFIED)
+
+1. **Pre-checks, all green:** `state/act-enabled` absent (act gate OFF) · `router.py` +
+   `selftest.py` present, selftest `ALL CHECKS PASSED` · name free in config · config
+   backed up to `opencode.jsonc.bak-20261130-routerint`.
+2. **Edit:** the §3 block inserted after `device-control`, PATH written exactly as the
+   doc's recipe (`/usr/local/bin:/root/bin:/usr/bin:/bin:/usr/sbin:/sbin`; a first pass
+   duplicated `/usr/bin` and was corrected before verification).
+3. **Config integrity:** re-parsed with `memory_sync.sh`'s own JSONC transform
+   (strip `//`, trailing commas, control chars) → **parse OK, 15 MCP servers**,
+   `request-router` present, every `type:local` command path exists.
+4. **Live verification through OpenCode (no stdio shell needed):**
+   `ping` → `{ok:true, pong:true, source:"mcp"}` · `status` → `device-control MCP
+   reachable` · `word "dog"` → `primary:"dog, domestic dog, Canis familiaris",
+   7 senses` (**rc 7 is `wn -synsn`'s exit status = the sense count**, per the router's
+   own comment — not an error) · `data "zram tuning"` → 1 chunk from
+   `wiki/SM-S721B-TUNING.md`, offline.
+5. **Safety invariant re-proved live:** `tap` → `{"error":"POLICY_DENIED: act mode
+   off","ok":false}`. ACT verbs exist as tools and are refused by policy, so the new
+   surface adds observation, not action — which is exactly the condition the §4 note
+   required before registering.
+6. **Not supervised:** no `loop_watchdog.sh` SVC_TABLE entry, by design — stdio servers
+   are client-invoked (§5).
+
+**Correction to §3's note:** the doc said "config changes reload automatically (per
+AI-MEMORY-V3 §5: no OpenCode restart)" — that is now **VERIFIED**, not assumed: the
+tool catalog changed in-session after the edit, with no restart.
