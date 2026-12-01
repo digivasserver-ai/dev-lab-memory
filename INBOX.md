@@ -957,3 +957,40 @@ Open threads:
 - **Open threads**: User may need guidance on which AI model to use (model catalogue vs entitlement), how to register the request-router MCP stdio integration, or how to configure GitHub/GitLab remotes with proper parity checks. No action taken yet.
 
 - **Do not repeat**: This was purely a query session — no credentials were involved, no scripts spawned, no devices accessed. Next session should not re-attempt setup without explicit owner direction; recall that GitLab parity was last broken (DEFECT-58) and requires a real merge, not `--push-only`.
+## 2026-12-01T19:15:00Z — relayed from Python /proc process scanner (ses_dcd042bfbffeKUCVNKKzU3XMoa)
+
+**Context for a fresh context:**
+- Lab was in active state with Python /proc scanner session exploring proot /proc visibility vs actual device /proc
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37 (F-001)
+- Signal-36 protections (trap '' 36) in place per F-010; batch probes, atomic writes per F-011
+- Session 2 user turns focused on making proot show the same as the phone's /proc
+
+**What was asked for:**
+- Whether proot can display the same /proc information as the actual Android phone
+- Specifically: Android OS version, uptime, load average, process list visibility from inside proot
+- If real device /proc can be accessed without ADB transport
+
+**What landed:**
+- Diagnosed /proc freeze mechanism: proot-distro bind-mounts static snapshot files from sysdata/ over /proc/{uptime,loadavg,stat,vmstat,version} at container install time (verified via /proc/self/mountinfo)
+- Confirmed /proc/meminfo is live (not shadowed) — consistent with MEMORY-CORE F-074 (RAM read costs 0.37 ms locally)
+- Real values recovered via syscalls not subject to bind mounts:
+  - `time.clock_gettime(time.CLOCK_BOOTTIME)` → real uptime 22147.67 s (=6.15 h), vs fake /proc/uptime 124.08 s
+  - `os.getloadavg()` → real loadavg 20.14 / 20.33 / 20.43, vs fake /proc/loadavg 0.12 / 0.07 / 0.02
+  - Real RAM 7.06 GiB (10 cores), cpu_count 10 matching Exynos 2400
+- Android version: `/system/build.prop` readable; `getprop` fails with Operation not permitted as shell uid 0
+- Process list visibility structurally limited: hidepid=invisible + gid=3009 (Termux apps group) — only sees uid u0_a386 (Termux), zero from uid 0/1000/2000/9999 per PROCESS-VISIBILITY-IN-PROOT.md §4
+- Edited `/root/bin/proc_report` to fix proot root detection: changed from `ppid<=2` filter to ancestry-walk algorithm that identifies proot processes by cmdline containing 'proot' and `--kill-on-exit` absent, then walks ppid chains to find top-level roots
+- Extracted session messages from `/root/.local/share/opencode/opencode.db` session_v2 table (6 user turns, 33 assistant turns)
+
+**Open threads:**
+- Real /proc/version string not determinable without root/ADB (proot fakes it as "6.17.0-PRoot-Distro")
+- Whether /system/build.prop values can be read from proot without root (currently blocked: Operation not permitted)
+- Full device-wide process list from inside proot (structurally impossible: hidepid=invisible)
+- Whether syscall-based uptime/loadavg can be committed as new device state facts
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE per F-012 (F-012 rule)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume real device /proc is reachable from proot via bind mounts; use syscalls instead
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
+- Do not read a null/empty result as a match — empty probe is INCONCLUSIVE, never "zero"
