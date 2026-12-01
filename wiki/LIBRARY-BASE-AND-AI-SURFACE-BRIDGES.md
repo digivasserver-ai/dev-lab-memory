@@ -133,6 +133,48 @@ overlay is another app's window, and `screencap` is periodic frames — not a co
   known URL instead, or the base's `/api/search` for local material.
 - `tbp` (Termux Browser Pilot, real Firefox/Chromium on Xvfb) is installed — `wiki/TERMUX-BROWSER-PILOT.md`.
 
+## 4b. The MCP face — added after the owner said "maybe mcp"
+
+The owner's instinct was right, and it is the difference between a page a human browses and a library an
+agent can cite. The lab already speaks MCP in four places (`device-control`, `kazang`, `social`,
+`meta-business`), so the library was given the same face.
+
+**`/root/library-base/library_mcp.py`** — newline-delimited JSON-RPC 2.0 on stdio,
+`protocolVersion 2024-11-05`, framing copied exactly from `device_control_mcp.py` (a *nearly*
+compatible server is worse than none).
+
+| tool | what it does |
+|---|---|
+| `lib_search` {query, limit} | bm25 over the 84 080 chunks → path + title + highlighted snippet |
+| `lib_read` {path, max_bytes} | read one allow-listed text file (default cap 400 000 B) |
+| `lib_shelves` {} | the 16 shelves with file counts |
+
+**Deliberately no write tool** — same rule as the HTTP face. All three route through
+`server.safe_path()`, so the MCP surface inherits the same allow-list as the browser.
+
+Registered in `opencode.jsonc` as `library` (copy of the `device-control` block shape):
+
+```jsonc
+"library": {
+  "type": "local",
+  "command": ["/root/bin/python3", "/root/library-base/library_mcp.py"],
+  "enabled": true,
+  "environment": { "PATH": "...", "HOME": "/root" }
+}
+```
+
+Verified three ways:
+1. **raw stdio** — `initialize` → `2024-11-05` / `library-base 1.0.0`; `tools/list` → the 3 names;
+   `lib_search "mirror parity"` → 2 real hits; `lib_read /etc/passwd` → `REFUSED: path outside allow-list`.
+2. **JSONC parses** after the edit (comments stripped, 16 MCP servers, `library` present and enabled).
+   A timestamped backup was taken first — a broken `opencode.jsonc` would brick the running session.
+3. **through this session's own tool path** (hot-loaded, no restart needed): `lib_shelves` returned
+   *4078 files across 16 shelves* and `lib_search "github gitlab token expiry"` returned real bm25 hits
+   citing `/root/leba-corpus/sessions/…` and `wiki/MIRROR-PARITY.md`.
+
+That is the "easy to refer back to this session" half solved properly: I can now ground a claim in a
+document by **searching it**, instead of asserting a path exists and hoping.
+
 ## 5. Recommended next step
 Restore the ADB link (one tap), then the base becomes two-way: browse in Chrome *and* have me read the
 same screen. Until then the base works fine standalone — it needs no device at all, which is why it
