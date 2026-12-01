@@ -1012,3 +1012,31 @@ Open threads:
 **Open threads:** Web clip watcher not yet persistent across restarts; `termux-clipboard-get` works in Termux but dies at `exec /system/bin/app_process` from proot (F-084); Google Workspace OAuth still requires human password step (F-032); `--no-send` mode tested but full send path requires owner go.
 
 **Do not repeat:** Free-usage provider limit errors (rc=402); re-investigating already-verified mirror parity; DDG/Mojeek/Ecosia/Brave web search (all blocked per F-084); assuming `ABSENT` = `0` in settings decipher (F-011 atomic write rule); conflating `pm list packages` counts with dumpsys overcount.
+## 2026-12-01T20:36:05Z — relayed from Google Android data transfer (ses_dccb0c0b7ffe1W2v9zi0oHAyl2)
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37, F-010 signal-36 trap in place
+- 246 third-party packages installed (F-040), Tailscale 100.76.192.70, loop_watchdog.sh supervising 36 services
+- Session opened with 2 user turns exploring Java data transfer effects on Android OS
+
+**What was asked for:**
+- User queried whether transferring data is the main Linux language or "odan of computer code," asking about binary relations, machinery boolean, and pixel output between Java/Python/Kotlin
+- Concern about data transfer making Android OS act "funny"
+- Technical question about data transfer mechanics in Android Java machinery
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (2 user turns, session_id ses_dccb0c0b7ffe1W2v9zi0oHAyl2)
+- Relay handoff entry written to /root/relay_out/ses_dccb0c0b7ffe1W2v9zi0oHAyl2.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: data transfer mechanics in Android/Java, Android OS stability concerns
+
+**Open threads:**
+- Whether data transfer mechanisms fundamentally make Android OS act "funny" — not determinable from session text alone
+- Exact technical relationship between Java data transfer and Android Linux machinery — not determinable
+- Pixel output / boolean relations in Java/Android context — not determinable from this session
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
+- Do not assume Android OS behavior from vague data transfer questions without device-specific evidence
