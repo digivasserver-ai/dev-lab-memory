@@ -201,6 +201,40 @@ it was never force-stopped; it exited by its own idle timeout.
 
 ---
 
+## OWNER THEORY CHECK — 2026-12-01 (re-measured, window model confirmed again)
+
+**The owner's stated theory:** *"if google running processes pick up a mix of code running apps and
+processes like proot with link it kills shell."*
+
+**Verdict: the mechanism is right, the actor is wrong, and the "mix" intuition is exactly why it looks
+selective.** Three corrections, one of which is a real insight the earlier work did not state this way.
+
+| claim | verdict |
+|---|---|
+| "kills the shell" | **CONFIRMED** — `128 + 36 = 164`, bash renders it "Real-time signal 2" |
+| "a mix of apps and proot processes" is what makes it selective | **CONFIRMED, and this is the sharpest part of the theory.** bionic-based Android processes *have a handler* for 36 (it is `BIONIC_SIGNAL_PROFILER`, a signal their runtime understands). proot processes are **glibc**, which reserves only 32/33 and has no notion of 36 — and the default disposition for a real-time signal is **terminate**. So one `sigqueue()` broadcast is a no-op for Android processes and fatal for glibc ones. The selectivity is handler coverage, not a "mix of code" |
+| "google running processes pick up" | **REFUTED as stated.** Nothing reads or absorbs our code. The sender is `traced_perf`, an **AOSP platform profiler** running as uid `9999 (nobody)`, and it is **not always on** — it exists only while a Perfetto trace requesting `linux.perf` + `callstack_sampling` is open |
+
+**Re-measured today, explicitly resetting the disposition** (a child inherits an ignored signal, so
+`trap '' 36` in a parent would have silently invalidated the control arm):
+
+```
+children 36=SIG_DFL : 0/40 killed by signal 36
+children 36=SIG_IGN : 0/40 killed by signal 36
+VERDICT: window CLOSED right now
+```
+
+That is the model behaving as predicted, not a contradiction: **idle → zero kills**, which is why the
+same command measures 17 % in one batch and 0 % in another. Inside a trace window the same file records
+**10 of 15** children dying.
+
+The practical rule is unchanged and is why it is the first line of every script: `trap '' 36` makes the
+process tree immune for *any* window, whoever opens it. The `traced_perf` daemon is not visible from the
+proot (`/proc/<pid>/comm` denied for a `nobody`-owned process), so a proot-side scan finding nothing is
+**INCONCLUSIVE, not evidence it is stopped**.
+
+---
+
 # Below: original characterisation (measurements still valid, cause now known)
 
 Created 2026-10-06 from a live investigation. Companion to the SIGNAL 36 entry in
