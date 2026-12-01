@@ -212,8 +212,8 @@ selective.** Three corrections, one of which is a real insight the earlier work 
 | claim | verdict |
 |---|---|
 | "kills the shell" | **CONFIRMED** — `128 + 36 = 164`, bash renders it "Real-time signal 2" |
-| "a mix of apps and proot processes" is what makes it selective | **CONFIRMED, and this is the sharpest part of the theory.** bionic-based Android processes *have a handler* for 36 (it is `BIONIC_SIGNAL_PROFILER`, a signal their runtime understands). proot processes are **glibc**, which reserves only 32/33 and has no notion of 36 — and the default disposition for a real-time signal is **terminate**. So one `sigqueue()` broadcast is a no-op for Android processes and fatal for glibc ones. The selectivity is handler coverage, not a "mix of code" |
-| "google running processes pick up" | **REFUTED as stated.** Nothing reads or absorbs our code. The sender is `traced_perf`, an **AOSP platform profiler** running as uid `9999 (nobody)`, and it is **not always on** — it exists only while a Perfetto trace requesting `linux.perf` + `callstack_sampling` is open |
+| "it looks selective — some processes die, others don't" | **CONFIRMED, but not for the reason I first wrote.** What selects a victim is **being alive while a profiling window is open** (row 3 of the table above: 10/15 during a window, 0/100 idle). The *apparent* per-process selectivity is a second effect: a process that already ignores or blocks 36 survives, and one that does not dies, because the default disposition of a real-time signal is terminate. **Handler coverage across Android-vs-glibc is INFERENCE, NOT TESTED** (see the correction note below) |
+| "google running processes pick up" | **REFUTED as stated, with one honest concession.** Nothing reads, parses or absorbs our code — the sender is `traced_perf`, an **AOSP platform profiler** as uid `9999 (nobody)`. But the *correlation the owner noticed is real*: the thing that starts `traced_perf` is a **Perfetto trace with `linux.perf` + `callstack_sampling`**, and those get opened by system diagnostic flows — the built-in bugreport, the Developer options "System Tracing" app, vendor support tooling. So "when the Google side does something heavy, my shell dies" is a correct observation with the wrong assumed actor |
 
 **Re-measured today, explicitly resetting the disposition** (a child inherits an ignored signal, so
 `trap '' 36` in a parent would have silently invalidated the control arm):
@@ -227,6 +227,30 @@ VERDICT: window CLOSED right now
 That is the model behaving as predicted, not a contradiction: **idle → zero kills**, which is why the
 same command measures 17 % in one batch and 0 % in another. Inside a trace window the same file records
 **10 of 15** children dying.
+
+### Correction: what is tested vs what was inferred
+
+Writing the table above, I first asserted that "bionic Android processes have a handler for 36, glibc
+processes do not, so one `sigqueue()` is a no-op for Android and fatal for us." **That specific mechanism
+was not tested and must not be quoted as fact.** It is plausible — bionic reserves `__SIGRTMIN+4` for
+platform profilers and glibc reserves only 32/33 — but "reserved" is a *numbering* claim, not a claim
+about installed handlers, and the two do not follow from each other.
+
+| claim | status |
+|---|---|
+| sender is `traced_perf`, uid 9999, via `sigqueue` (`si_code = SI_QUEUE`) | **VERIFIED** — live capture, 2026-11-19 |
+| kills occur only inside a trace window | **VERIFIED** — 0/100 idle vs 10/15 in-window; re-confirmed today 0/40 |
+| `trap '' 36` removes the kills | **VERIFIED** — 0/300 inline |
+| Android processes survive because their runtime installs a handler | **INFERENCE — untested** |
+| one `sigqueue()` is a broadcast that spares Android and kills glibc | **INFERENCE — untested** |
+
+What would settle it: inside an open trace window, spawn one bionic-linked binary (e.g. `/system/bin/sh`
+via an Android-side route) and one glibc binary with identical dispositions, and compare death rates. On
+this device that test needs a transport (ADB down at probe time), so it stays open rather than being
+quietly upgraded.
+
+The practical rule is unaffected: whatever the selection mechanism, `trap '' 36` makes the process tree
+immune for *any* window, and the guard belongs at the top of every script.
 
 The practical rule is unchanged and is why it is the first line of every script: `trap '' 36` makes the
 process tree immune for *any* window, whoever opens it. The `traced_perf` daemon is not visible from the
