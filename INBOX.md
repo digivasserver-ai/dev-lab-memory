@@ -1040,3 +1040,10 @@ Open threads:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
 - Do not assume Android OS behavior from vague data transfer questions without device-specific evidence
+## forkcheck relay (automated) — decision request (2026-12-01)
+
+- **from:** `unknown` (role `android`)
+- **why:** the 10-minute self-check asked "did you fork from the main request?" 3 times and got no answer.
+- **decision needed:** is the library-base build considered complete as recorded, or is a named piece still missing?
+- **what was done:** library base (8794) + `mcp.library` + `lib_clip`/`lib_search` + AI Select clipboard chain; structured into opencode core (`MEMORY-CORE.md` F-080..F-085, `wiki/LIBRARY-BASE-CORE.md`).
+- **loop behaviour now:** asking stops; the topic moves to reading device data. Machine copy: `/root/forkcheck/inbox.jsonl`.
