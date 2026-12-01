@@ -17523,3 +17523,18 @@
 {"ts": "2026-12-01T12:21:01Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
 {"ts": "2026-12-01T12:21:01Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
 {"ts": "2026-12-01T12:21:01Z", "category": "meta", "content": "Self-monitoring active: 3378 cycles completed, 17520 observations accumulated", "confidence": 1.0, "type": "milestone", "version": "2.0"}
+{"ts": "2026-12-01T12:26:03Z", "category": "service", "content": "Watchdog running \u2014 36 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:26:03Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:26:03Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-01T12:26:03Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:26:04Z", "category": "meta", "content": "Self-monitoring active: 3379 cycles completed, 17525 observations accumulated", "confidence": 1.0, "type": "milestone", "version": "2.0"}
+{"ts": "2026-12-01T12:31:05Z", "category": "service", "content": "Watchdog running \u2014 36 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:31:05Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
+{"ts": "2026-12-01T12:31:05Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:31:05Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-01T12:31:05Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:36:12Z", "category": "service", "content": "Watchdog running \u2014 36 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:36:12Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
+{"ts": "2026-12-01T12:36:12Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-01T12:36:12Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-01T12:36:12Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
