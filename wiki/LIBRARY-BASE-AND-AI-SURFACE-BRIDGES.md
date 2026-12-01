@@ -224,6 +224,62 @@ not manufacture a match. Path escapes `/etc/passwd` and `/root/.profile` still r
 `INSERT INTO fts(fts) VALUES('rebuild')`) but was **not run** — 84 080 chunks is a long job and it would
 race the running server. Until someone runs it, the recency section is the mitigation, not a cure.
 
+## 4d. The ADB-free bridge: web pages and AI Select into the base
+
+Two more pieces were needed before this actually answered the ask, because **the proot cannot read the
+clipboard or the screen** and ADB was down the whole time.
+
+### `clip.py` — browse the web, keep what is on the page
+`/root/bin/clip-web <url>` or the **web** tab at `http://127.0.0.1:8794`.
+
+Fetches a public page, reduces it to text, writes
+`/root/artifacts/library/web/<utc>__<host>__<title>.md` with `url` / `final_url` / `fetched_at` /
+`sha256` front-matter, and indexes it in `web.db` (FTS5). `lib_search` **prepends** saved clips, so a
+page you read five minutes ago out-ranks an old session using the same words.
+
+**SSRF guard — the part that is not optional.** This server sits on the phone's loopback next to four
+MCP servers (`device-control` 8790, `kazang` 8791, `social` 8792, `meta-business` 8793). "Fetch this
+URL" must never become "reach 127.0.0.1:8790". Verified refusals:
+
+| target | verdict |
+|---|---|
+| `http://127.0.0.1:8790/` | REFUSED — non-public |
+| `http://localhost:8791/` | REFUSED — resolves `::1` |
+| `http://[::1]/` | REFUSED |
+| `http://169.254.169.254/latest/meta-data/` | REFUSED — link-local (cloud metadata) |
+| `http://10.0.0.1/`, `http://192.168.1.1/` | REFUSED — private |
+| `file://`, `gopher://`, `ftp://` | REFUSED — scheme |
+| `https://example.com/` | **ALLOWED → saved** 156 B, sha `0a080719…` |
+
+Through the real HTTP route, a hostile URL returns **403** with the reason, and the clip becomes
+searchable immediately (`web_clips: 1`).
+
+### `clipboard_ingest.py` + `termux_data_collect.sh` — Samsung AI Select, without ADB
+The reader `/root/device_data.sh` existed; **the collector did not**. That gap is what made the
+"AI Select" bridge impossible. The chain, now complete:
+
+```
+AI Select (or any copy)  →  clipboard
+  → ~/termux_data_collect.sh --watch     Termux side; termux-clipboard-get works there, not in proot
+  → $HOME/.devlab_device_data.json       atomic (tmp + mv), clipboard newlines as '|'
+  → /root/library-base/clipboard_ingest.py   proot side; dedupes by sha256
+  → /root/artifacts/library/web/clipboard__*.md  → lib_search / web tab
+```
+
+**Why this works when ADB does not:** the proot cannot call `termux-api` (app-private IPC) and cannot
+read `/data/media/0` (denied), but it *can* read the shared Termux home. So the capture happens in the
+one place that has permission and is handed over as a file.
+
+Verified: no snapshot → exits 1 with the exact command to run; a synthetic AI Select capture ingested
+(238 chars); **re-run deduped** ("clipboard unchanged"). `rish` was tested as an alternative route and
+**refutes it** — the wrapper goes through `adb`, so it inherits the same dead transport.
+
+### Still true, and not fixable from here
+- **Live screen**, screen-freeze and "live screen sharing" need `screencap`/`MediaProjection`. Neither
+  is reachable without a transport or an app holding the projection grant. The freezeframe is a window
+  inside Google's app (Velvet/`FloatyActivity`) — not an API.
+- The clipboard bridge is **pull**, not push: it sees what you copied, not what is rendered.
+
 ## 5. Recommended next step
 Restore the ADB link (one tap), then the base becomes two-way: browse in Chrome *and* have me read the
 same screen. Until then the base works fine standalone — it needs no device at all, which is why it
