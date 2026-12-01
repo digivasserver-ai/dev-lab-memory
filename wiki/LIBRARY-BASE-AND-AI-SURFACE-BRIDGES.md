@@ -270,6 +270,18 @@ AI Select (or any copy)  →  clipboard
 read `/data/media/0` (denied), but it *can* read the shared Termux home. So the capture happens in the
 one place that has permission and is handed over as a file.
 
+**That "cannot call termux-api" line was tested, not assumed.** `termux-clipboard-get` *is* visible
+from the proot at `/data/data/com.termux/files/usr/bin/termux-clipboard-get` (478-byte `sh` script), and
+the proot can even start it — but it dies immediately:
+
+```
+/data/data/com.termux/files/usr/bin/am: 30: exec: /system/bin/app_process: Operation not permitted
+```
+
+Same for `termux-battery-status`. So the binary being reachable proves nothing: the App Process bridge
+is denied to an app uid, and the collector genuinely must live in Termux. (`/system/bin/sh` and
+`/apex/com.android.runtime/bin/linker64` both exist — the denial is the exec gate, not a missing file.)
+
 Verified: no snapshot → exits 1 with the exact command to run; a synthetic AI Select capture ingested
 (238 chars); **re-run deduped** ("clipboard unchanged"). `rish` was tested as an alternative route and
 **refutes it** — the wrapper goes through `adb`, so it inherits the same dead transport.
