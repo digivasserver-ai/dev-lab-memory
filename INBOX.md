@@ -907,3 +907,11 @@ Open threads:
 - Do not re-handle the `spec.customProviders[0].baseUrl` validation error without a `https?://` prefixed URL — the schema requires `http://` or `https://` scheme.
 - Do not treat an empty or killed probe as a match; this session contained multiple empty assistant rows (INCONCLUSIVE per F-012).
 - Do not archive screen data without a verified write path; this session's archival requests lack destination evidence.
+
+## 2026-12-01T15:38:09Z — relayed from Greeting (ses_dcdbe69a8ffe8aDCs8QHMPAwyY)
+
+- **Context for a fresh context**: Lab was in normal operational state; no specific device or catalog state change active when session started.
+- **What was asked for**: User sent a single greeting "hi" — intent was just acknowledgment/connection check.
+- **What landed**: Relay handoff file created at /root/relay_out/ses_dcdbe69a8ffe8aDCs8QHMPAwyY.md; no scripts changed, no commits, no verified facts beyond session recording.
+- **Open threads**: None — session ended after the greeting; no pending work or unverified items.
+- **Do not repeat**: This was a pure greeting with no actionable request; next session should not expect any operation beyond what is explicitly asked.
