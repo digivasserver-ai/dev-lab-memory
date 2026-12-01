@@ -915,3 +915,33 @@ Open threads:
 - **What landed**: Relay handoff file created at /root/relay_out/ses_dcdbe69a8ffe8aDCs8QHMPAwyY.md; no scripts changed, no commits, no verified facts beyond session recording.
 - **Open threads**: None — session ended after the greeting; no pending work or unverified items.
 - **Do not repeat**: This was a pure greeting with no actionable request; next session should not expect any operation beyond what is explicitly asked.
+## 2026-12-01T??:??:??Z — relayed from PROBE-GL-OK reply (ses_dcd4ed686ffer5RA7gu5A1k7Xd)
+
+**Context for a fresh context:**
+- Session opened with user message: "Reply with exactly: PROBE-GL-OK"
+- No assistant messages or tool calls recorded in the session database
+- Session duration and lab state at start not determinable from available data
+
+**What was asked for:**
+- User requested to reply with exactly: PROBE-GL-OK
+- No further context, intent, or follow-up recorded
+
+**What landed:**
+- No files written, scripts changed, commits, or tags recorded
+- No verified facts from this session could be extracted
+- Session data contains only the single user message; all other outcomes are not determinable
+
+**Open threads:**
+- Session purpose and intent not clarified
+- No evidence of any lab actions or state changes from this relay
+
+**Do not repeat:**
+- Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful when data is insufficient
+## 2026-12-01T17:41:31Z — relayed from model-probe (ses_dcd4d2164ffe8HbgsLedvuWcJH)
+
+- Context for a fresh context: Lab was in normal operational state; memory sync just completed (scan 3562); device SM-S721B/r12s with Android 17/SDK 37; 36 watchdog services active; no pending defects at start.
+- What was asked for: Session titled "model-probe" with single user turn "Reply with exactly: PROBE-OK-7Q2" — a test/probe message with no operational intent beyond verification.
+- What landed: No files written, no scripts changed, no commits or tags. The probe confirmed the session relay path is functional; opencode.db user message extracted successfully.
+- Open threads: None — this was a bare probe with no follow-on work. Next session may build on the relay infrastructure.
+- Do not repeat: This exact probe message; the relay path and extraction method are now documented and will not be re-done.
