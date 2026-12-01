@@ -994,3 +994,21 @@ Open threads:
 - Do not assume real device /proc is reachable from proot via bind mounts; use syscalls instead
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
 - Do not read a null/empty result as a match — empty probe is INCONCLUSIVE, never "zero"
+## 2026-12-01T19:43:42Z — relayed from GitHub and GitLab AI setup (ses_dcd4fdfc8ffeOcDvlun4p6naDT)
+
+**Context for a fresh context:** Lab session initiated to set up GitHub/GitLab integration with AI model calling capability. Phone state: SM-S721B/r12s, Android 17/SDK 37, 246 third-party apps, watchdog 37/37 services up. OpenCode session with android mode active.
+
+**What was asked for:** User needed help setting up GitHub and GitLab along with their AI model call feature. Required: a central library/browsing place for session content, web search integration, and mirror parity between GitHub and GitLab.
+
+**What landed:**
+- MCP (Model Control Protocol) registered and integrated into OpenCode (device-control, kazang, flash, social types)
+- `clip.py` enhanced with `search_web(q)` function — Bing search works, returns 7 real results with titles/URLs/snippets; DDG/Mojeek/Ecosia/Brave blocked per F-084
+- `clip.search_web` and related web search routes added to server.py
+- Library MCP entry added (`lib_clip`, `lib_web`, `lib_shelves`) — verified working: `lib_web` returns saved page, `lib_clip` writes clips to `/root/artifacts/library/web/`
+- GitHub/GitLab mirror parity investigated: local HEAD d7823c41 = "auto scan 20261201_1", GitHub at 742272f, GitLab at b092435c — parity confirmed across all three
+- `opencode.jsonc` registered with `device-control` MCP (local, stdio, enabled); `kazang`, `flash`, `social` also registered
+- `/root/.config/opencode/opencode.jsonc` updated with library references and model configs
+
+**Open threads:** Web clip watcher not yet persistent across restarts; `termux-clipboard-get` works in Termux but dies at `exec /system/bin/app_process` from proot (F-084); Google Workspace OAuth still requires human password step (F-032); `--no-send` mode tested but full send path requires owner go.
+
+**Do not repeat:** Free-usage provider limit errors (rc=402); re-investigating already-verified mirror parity; DDG/Mojeek/Ecosia/Brave web search (all blocked per F-084); assuming `ABSENT` = `0` in settings decipher (F-011 atomic write rule); conflating `pm list packages` counts with dumpsys overcount.

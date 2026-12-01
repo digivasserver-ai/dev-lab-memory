@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-12-01T19:17:22Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-12-01T19:47:22Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -29,6 +29,7 @@
 |---|---|---|---|---|
 | `ses_e11dd62a2ffe9Bsag46RBPQc2g` | admin | Admin tab (previous relay emitter) | admin tasks, research, doc generation, socials, orchestration | 2026-11-19T11:26:18Z |
 | `ses_e0c74053affembtDhw1z6P3Ty8` | admin | Admin relay session (current, owner-designated 2026-11-19) | admin tasks, research, doc generation, socials, brand awareness, orchestration, in-house relay | 2026-11-19T11:26:18Z |
+| `ses_dcd4fdfc8ffeOcDvlun4p6naDT` | android | Android device/RE tab | device probes, APK triage, packed settings decode, library base | 2026-12-01T19:28:18Z |
 | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build | Main Build (build-mode tab) | builds, APK triage, product mapping, catalog, prescriptions | 2026-11-18T13:56:20Z |
 | `ses_e11abce9bffeO8XtmyMpINEG2F` | build | Build (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_de1e86cfeffealKkRqvoqbJVkI` | build | Continuity Build (V3 + Sentinel T-10) | V3 integrity fixes A-G, Sentinel T-10 heartbeat chain + refinement, continuity docs | 2026-11-28T19:11:51Z |
