@@ -52,6 +52,24 @@ reports a blocked engine *as blocked*, never as an empty result set. Bing **pads
 "related" hits and its empty-state marker is unreliable across A/B pages — therefore a result count is
 never evidence that something exists.
 
+**(d) `nohup` is not enough to keep a server up here — DEFECT, found and fixed 2026-12-01.**
+The first two launches used `nohup python3 server.py &`. Both died **silently** — no traceback, no
+shutdown line, log ending mid-life at `clipboard ingested -> …`. Cause is not signal 36 (`trap '' 36` is
+inherited across `fork`+`exec`, so the interpreter was already immune): it is that a **shell tool call
+kills its whole process group on exit**, and `nohup` only guards `SIGHUP`.
+
+Fix, verified: launch under **`setsid`** and let the server write its own pidfile.
+
+```
+server pgrp=14894 session=14894   PPid=1
+this shell pgrp=14856 session=29943
+```
+
+A different session means no ancestor's group-kill can reach it. The pidfile moved from `echo $!`
+in the wrapper (which records `setsid`/`nohup`, not necessarily the interpreter) to
+`os.getpid()` written by `server.py` itself. **A stale pidfile is the same failure class as a stale
+index: it makes `status` lie.**
+
 ## 4. The single write route
 
 `POST /api/clip {"url": …}` → `clip.clip()` → `/root/artifacts/library/web/<utc>__<host>__<title>.md`
