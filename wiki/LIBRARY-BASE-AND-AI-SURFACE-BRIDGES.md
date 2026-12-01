@@ -175,6 +175,55 @@ Verified three ways:
 That is the "easy to refer back to this session" half solved properly: I can now ground a claim in a
 document by **searching it**, instead of asserting a path exists and hoping.
 
+## 4c. DEFECT found by testing my own build: the index was 2 days stale
+
+The MCP face worked immediately, which is exactly when a defect hides. Testing *whether it could find
+the doc I had written an hour earlier* exposed a real one.
+
+**Measured:**
+
+| fact | value |
+|---|---|
+| `leba.db` mtime | **2026-11-29 22:57:50Z** — 1.8 days before this session |
+| `max(id)` / count in `chunks` | 84080 / 84080 |
+| chunks for `OPENCLAW-WORKS-BUT-SLOW-20261201.md` | **0** |
+| chunks for `LIBRARY-BASE-AND-AI-SURFACE-BRIDGES.md` | **0** |
+| newest path actually indexed | `/root/dev-lab-memory/archive/INBOX-2026-11.md` |
+| lab-wiki paths indexed vs `.md` files on disk | 214 vs 197 (overlapping sets — archive too) |
+
+**Why this is worse than "missing data":** a stale index answering *no hits* reads as **"this work does
+not exist."** That is the failure mode the ABSENT≠0 rule exists to prevent, and I had just built a tool
+that commits it.
+
+**First fix attempt — REFUTED by test.** I made the fallback fire only when bm25 returned zero hits.
+Searching `stopReason gateway prep stages` returned 4 hits — all from an **old session** that used the
+same words — so the fallback never ran and today's doc stayed invisible. *"Falls back when empty" is the
+wrong trigger; old text matching the same words is not emptiness.*
+
+**Fix that holds:** when the index is stale, **always** append hits from authored docs modified after the
+index was built, labelled `kind=recent-unindexed`. Scope is deliberately narrow — `/root/dev-lab-memory/wiki/*.md`
+and `/root/dev-lab-memory/*.md` — so it never walks the thousands of generated session dumps and needs no
+subprocess (signal-36 exposure is spawn *count*).
+
+**Verified after the fix** (`openclaw slow gateway prep stages`, **358 ms**):
+
+```
+index: 2026-11-29T22:57Z | stale: true | recent appended: 6
+  opencode-session  SysReadout-Launcher…            (bm25, old)
+  recent-unindexed  MASTER_MAP.md
+  recent-unindexed  LIBRARY-BASE-AND-AI-SURFACE-BRIDGES.md
+  recent-unindexed  OPENCLAW-WORKS-BUT-SLOW-20261201.md
+  recent-unindexed  INBOX.md · DEV-PAPERS.md · AUTO-FUNCTION-APP-AUDIT-20261130.md
+```
+
+Negative control still honest: a nonsense query returns **0 hits and no recent section** — the tool does
+not manufacture a match. Path escapes `/etc/passwd` and `/root/.profile` still return
+`403 path outside allow-list` after the change.
+
+**Latent, not fixed:** a full refresh is available (`build_corpus.py` ends with
+`INSERT INTO fts(fts) VALUES('rebuild')`) but was **not run** — 84 080 chunks is a long job and it would
+race the running server. Until someone runs it, the recency section is the mitigation, not a cure.
+
 ## 5. Recommended next step
 Restore the ADB link (one tap), then the base becomes two-way: browse in Chrome *and* have me read the
 same screen. Until then the base works fine standalone — it needs no device at all, which is why it
