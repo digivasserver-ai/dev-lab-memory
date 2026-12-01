@@ -51,6 +51,53 @@ And `/proc/uptime` is not merely stale, it is **impossible**: our own process re
 This matches the standing note that proot's `/proc/vmstat` is fake and that `/proc/uptime` must be read
 over adb — now confirmed for `loadavg` and `/proc/stat` too.
 
+## 2a. WHY they are frozen, and how to get the real values anyway (VERIFIED 2026-12-01)
+
+The mechanism was never "proot fakes /proc". `/proc` is a genuine procfs mount
+(`0:21`, `master:2`, `rw,gid=3009,hidepid=invisible`). proot-distro **bind-mounts static
+snapshot files from the container's own `sysdata/` directory over individual entries**:
+
+```
+/proc/uptime  -> .../proot-distro/containers/tumbleweed/sysdata/uptime
+/proc/loadavg -> .../sysdata/loadavg
+/proc/stat    -> .../sysdata/stat
+/proc/vmstat  -> .../sysdata/vmstat
+/proc/version -> .../sysdata/version
+(+ /proc/sys/kernel/{overflowgid,overflowuid,cap_last_cap}, /proc/sys/fs/inotify/max_user_watches)
+```
+
+Read the list yourself — it is authoritative, not inferred:
+
+```
+grep ' - bind ' /proc/self/mountinfo | grep '/proc/'
+```
+
+Those snapshots were written at **container install** time, which is why `/proc/uptime` says `124.08`
+and `/proc/version` says `Linux version 6.17.0-PRoot-Distro`. `/proc/meminfo` is **not** shadowed and
+stays live.
+
+**A bind mount can shadow a file, but it cannot shadow a syscall.** So the real values are one call
+away, with no adb and no privilege:
+
+| reading | shadowed file (ignore) | real value |
+|---|---|---|
+| uptime | `124.08` | `time.clock_gettime(CLOCK_BOOTTIME)` → **22 231 s (6.18 h)** |
+| loadavg | `0.12 0.07 0.02` | `os.getloadavg()` (sysinfo(2)) → **19.53 20.08 20.33** |
+| cores | — | `os.cpu_count()` → **10** |
+| RAM | — | `sysconf(SC_PHYS_PAGES)`×`SC_PAGE_SIZE` → **7.06 GiB** |
+
+Note the size of the lie: the shadowed loadavg says the phone is **idle**, while the real device is at
+**load ≈ 20 on 10 cores (ratio 1.95 = saturated)**. Any load/health claim taken from `/proc/loadavg`
+here is not merely stale, it is inverted.
+
+Tool: **`/root/bin/proc_report [--adb] [--json] [--top N] [--gap SEC]`** — one process, one listdir +
+one `status` + one `cmdline` read per pid (no spawn-per-pid, per F-010), prints the shadow map, the real
+syscall truth, the visible process table, and proot roots with `TracerPid`.
+
+What this does **not** recover (stated, never faked): the device-wide process list (`hidepid=invisible`)
+and the Android build props (`getprop` EPERM, `/system/build.prop` mode `0600 root`,
+`/dev/__properties__` denied). Those need uid 2000 (adb shell / Shizuku `rish`) or root.
+
 ## 3. Application processes (what we *can* see)
 
 The whole lab in 115 processes / 425 threads / 694 MB:
