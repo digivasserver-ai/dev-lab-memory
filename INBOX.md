@@ -1047,3 +1047,36 @@ Open threads:
 - **decision needed:** is the library-base build considered complete as recorded, or is a named piece still missing?
 - **what was done:** library base (8794) + `mcp.library` + `lib_clip`/`lib_search` + AI Select clipboard chain; structured into opencode core (`MEMORY-CORE.md` F-080..F-085, `wiki/LIBRARY-BASE-CORE.md`).
 - **loop behaviour now:** asking stops; the topic moves to reading device data. Machine copy: `/root/forkcheck/inbox.jsonl`.
+
+## 2026-12-01T21:39:57Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+The lab was in a partially-repaired state after a prior session. Both GitHub and GitLab mirrors were 1 commit behind the local master (F-016b silent divergence). The watchdog was healthy (22/22 services up). A prior auto-scan had committed, but the memory sync had pushed audit lines without committing the runtime files, leaving the tree dirty. Termux:Boot was installed (enabled=0 = default-on, not disabled) and the boot directory was writable from proot, but no boot scripts had been installed yet. The AI memory layer v2 was running as watchdog service 15.
+
+**What was asked for:**
+The user opened with "hi" and requested a quick lab state pull. Then said "fix" — intent to get the repo back to a committed, mirrored state. Later said "add to termux boot" — add boot scripts into ~/.termux/boot/. Then said "add termux boot to github private repo". Finally pasted a truncated build document describing a 4-tab TUI supervisor (Launch, Build, Plan, Sales) with 22 watchdog services mapped across those tabs.
+
+**What landed:**
+- Ran memory sync (F-020): verified and repaired mirror parity; both mirrors returned to 0/0 at commit 8666fc0
+- Installed 6 Termux boot scripts into ~/.termux/boot/ (boot-00-wakelock, boot-10-keeper, boot-20-devlab-ensure, plus three .sh scripts), verified byte-identical to live Termux copies
+- Committed the boot set to the private GitHub mirror (7 files total)
+- Commited the boot set to GitLab mirror
+- Identified 7 defects in the pasted build document (5 non-destructive, 2 destructive: missing sqlite3 CLI, pip blocked by uv PEP 668)
+- Built a 4-tab TUI supervisor (Launch/Build/Plan/Sales) mapping all 22 watchdog services onto those tabs by tag, with the watchdog's rows marked read-only
+- Created a guard that normalises service names and catches duplicates — caught 6 of the document's 11 seed names as duplicates of already-running services (including the WhatsApp bridge)
+- Pushed both mirrors to parity 0/0 at commit 8b47718
+- wiki/DEVLAB-TUI.md updated and mirrored
+- tools/devlab-supervisor/ scripts updated and mirrored
+- Final verified state: HEAD 8b47718 · origin 0/0 · gitlab 0/0 · watchdog 22/22 up · repo clean · both mirrors at same commit
+
+**Open threads:**
+- The pasted build document was truncated mid-SQL; the full 788-line spec was extracted but not committed (ends at `event_type TEXT NOT NULL,`).
+- The supervisor daemon described in the spec was not built as a long-running process — only the 4-tab TUI observer was implemented as a read-only tool.
+- Two destructive blockers from the original doc (missing sqlite3 CLI, pip/uv conflict) were noted but not resolved in this session; they require environment changes outside proot.
+
+**Do not repeat:**
+- Do not trust the memory sync's own claim of parity without independent verification (F-016b: mirrors can silently diverge on audit-line commits).
+- Do not attempt `pip install` in a uv-managed Python environment — use isolated venv instead (as already done for textual 8.2.8 at /root/venvs/devlab-tui).
+- Do not run the keeper guard from proot without first ensuring the pidfile and log infrastructure is in place; the guard branch was never staged in this session.
+- Do not assume the auto-scan commit includes all dirty runtime files; the map's "pending" count can be a mid-flight snapshot, not a real backlog.
+- Do not work from a truncated paste — always verify the full document content before acting on it.
