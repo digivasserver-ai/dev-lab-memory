@@ -945,3 +945,15 @@ Open threads:
 - What landed: No files written, no scripts changed, no commits or tags. The probe confirmed the session relay path is functional; opencode.db user message extracted successfully.
 - Open threads: None — this was a bare probe with no follow-on work. Next session may build on the relay infrastructure.
 - Do not repeat: This exact probe message; the relay path and extraction method are now documented and will not be re-done.
+
+## 2026-12-01T17:52:13Z — relayed from GitHub and GitLab AI setup (ses_dcd4fdfc8ffeOcDvlun4p6naDT)
+
+- **Context for a fresh context**: Lab was in normal dev-unlimited mode, memory repo at revision 10707 with 4 uncommitted files, watchdog 36 services running. Phone state: SM-S721B/r12s, Android 17/SDK 37, /data 78% full. No prior GitHub/GitLab setup work for this session.
+
+- **What was asked for**: User requested help setting up GitHub and GitLab along with their AI model call feature (referred to as "feturea"). Single user turn: "hi help me set up github and gitlab along with there ai model call feturea".
+
+- **What landed**: No files written, no scripts changed, no commits or tags. The session was a knowledge-request-only interaction — the user wanted to understand how to integrate GitHub/GitLab with AI model calls in the lab environment. No automation, no credential handling, no repo modifications occurred.
+
+- **Open threads**: User may need guidance on which AI model to use (model catalogue vs entitlement), how to register the request-router MCP stdio integration, or how to configure GitHub/GitLab remotes with proper parity checks. No action taken yet.
+
+- **Do not repeat**: This was purely a query session — no credentials were involved, no scripts spawned, no devices accessed. Next session should not re-attempt setup without explicit owner direction; recall that GitLab parity was last broken (DEFECT-58) and requires a real merge, not `--push-only`.
