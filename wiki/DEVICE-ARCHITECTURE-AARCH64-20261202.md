@@ -62,6 +62,8 @@ A latency number is weaker evidence than the Main ID Register, which is exactly 
 "prefer the independent anchor" rule from `DECIPHERING-PACKED-SETTINGS.md` applied to
 silicon instead of to a settings blob.
 
+EXTERNALLY VERIFIED 2026-12-02 from the kernel's own table (`arch/arm64/include/asm/cputype.h`, fetched from the raw mirror — see section 6): `ARM_CPU_PART_CORTEX_A520 0xD80`, `ARM_CPU_PART_CORTEX_A720 0xD81`, `ARM_CPU_PART_CORTEX_X4 0xD82`, and `ARM_CPU_PART_CORTEX_X3 0xD4E`. So the three MIDR parts on this device are A520 (x4), A720 (x5) and X4 (x1), and the doc's X3 claim is refuted by two independent authorities: the register on the device and the kernel's part table.
+
 **Correction recorded rather than silently fixed:** the doc's cluster table should read
 Cortex-X4 / A720 / A520, and its §4 "Cortex-X3's multiply latency" sentence should cite
 X4.
@@ -156,3 +158,27 @@ The vendor core **names** are NOT readable: on every CPU node, `name`, `compatib
 in the node directory, so this is a read-permission limit on their values, not a missing
 property). So the A520 / A720 / X4 names remain **INFERRED** from ARM part numbers plus
 the ARMv9.2 feature set, and the doc says so rather than asserting them.
+
+
+## 6. How the part numbers were verified externally (the web route, measured)
+
+The claim in section 2 was originally marked INFERRED. To close it, the ARM part table was
+fetched from outside the device. Which routes work, measured today:
+
+| route | result |
+|---|---|
+| `webfetch` on `git.kernel.org` | **BLOCKED** — behind Anubis proof-of-work ("Making sure you're not a bot") |
+| `curl` on `raw.githubusercontent.com/torvalds/linux/master/arch/arm64/include/asm/cputype.h` | **WORKED** — 17,349 bytes, the authoritative table |
+| library base `/api/find?q=arm64 cputype.h MIDR 0xd82 Cortex-X4` (Bing) | returned but **useless** — three Hitman: Blood Money results. This is the documented Bing padding behaviour in F-083: it pads nonsense queries with related hits, so a result count is never evidence that something exists |
+| `webfetch` on other hosts | not exercised |
+
+So the working rule for this lab is: **raw.githubusercontent for source-of-truth files,
+`gh api` / `glab api` for repository facts, and never a search-engine result count as
+evidence.** The Bing derail is not a failed search engine — it is F-083 behaving exactly as
+recorded, and treating its 3 results as "the information does not exist" would have been
+the error.
+
+Values fetched and used: `ARM_CPU_PART_CORTEX_A520 0xD80`,
+`ARM_CPU_PART_CORTEX_A720 0xD81`, `ARM_CPU_PART_CORTEX_X4 0xD82`,
+`ARM_CPU_PART_CORTEX_X3 0xD4E`, `ARM_CPU_PART_CORTEX_A715 0xD4D`,
+`ARM_CPU_PART_CORTEX_A510 0xD46`. Saved to `/tmp/opencode/cputype.h`.
