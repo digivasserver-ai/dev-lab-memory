@@ -1638,3 +1638,34 @@ Do not repeat:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume model training capabilities without lab-specific verification
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
+## 2026-12-02T18:25:10Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Session started with "add termux boot to github private repo"; involved backups of Termux boot directory
+- Lab: aarch64 openSUSE Tumbleweed proot on SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervises 36 services; memory repo at /root/dev-lab-memory; Kazang session expired (R0.00)
+- Always-on layer: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST
+
+**What was asked for:**
+- Back up the Termux boot directory (~/.termux/boot/) into the private GitHub mirror of the memory repo
+- Include all boot scripts for rebuildability after wipe
+
+**What landed:**
+- 6 files copied to /root/dev-lab-memory/tools/devlab-process-hold/: boot-00-wakelock, boot-10-devlab, boot-20-devlab-ensure, keepalive.sh, keeper_guard.sh, apply_hardening.sh (all verified byte-identical via `cmp`)
+- README.md updated with install table mapping each repo file to its live Termux path
+- memory_sync.sh ran: committed + pushed both GitHub and GitLab mirrors (rc=0)
+- True parity verified: both remotes at 870ac33, 0/0 ahead-behind (checked with `git rev-list --left-right --count origin/master..master` and same for gitlab)
+- One trailing audit commit closed via `github_sync.sh --push-only` + `gitlab_sync.sh --push-only` (documented primitive, pushes without new audit line)
+- Stale git index.lock self-healed on retry during sync
+- GitHub repo confirmed private via `gh api repos/digivasserver-ai/dev-lab-memory` → `"private": true`
+- All 7 files (including README) present in both origin/master and gitlab/master
+
+**Open threads:**
+- Hardening itself is backed up but not yet applied — live keeper still pre-patch (pidfile 07:03:38, patch 09:02); reboot or `sh ~/devlab_apply_hardening.sh` in Termux applies it
+- `20-devlab-ensure` entry means a reboot now auto-applies the patched keeper + guard
+
+**Do not repeat:**
+- Do not treat empty/killed probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes with `rev-list`
+- Do not manufacture findings — write "not determinable" if not evident from data
