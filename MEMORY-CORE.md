@@ -35,7 +35,7 @@ version, a state that drifts; re-verify with the command on the line before rely
 - F-021 [S] "leak scan" → `/root/leak_scan.sh` · "suse check" → `/root/suse_mcp_check.sh`
 
 ## Toolchain
-- F-030 [V] **2026-10-24: a system python now exists** — `/usr/bin/python3` = 3.13.16, installed with the opencode 2.0.32/nodejs24 upgrade. `PATH` still resolves `python3` → `/root/bin/python3` (uv 3.10.21 shim), which is what every script uses; the old "no system python" rule is stale. java 17 present
+- F-030 [V] **2026-10-24: a system python now exists** — `/usr/bin/python3` = 3.13.16, installed with the opencode 2.0.32/nodejs24 upgrade. `PATH` still resolves `python3` → `/root/bin/python3` (uv 3.10.21 shim), which is what every script uses; the old "no system python" rule is stale. java 17 present. **RE-VERIFIED 2026-12-02 (drift fixed): the installed versions have moved past this line's upgrade story — node now `v26.13.1`, opencode now `v2.3.2` (`java -version` 17.0.21.1, `python3 --version` 3.10.21 via the uv shim). Treat the version numbers as volatile [V] and re-read them live; do not quote this line's original 2.0.32/24 pair as current. Evidence in `wiki/LINUX-SIDE-VERIFY-20261202.md` §1 and today's lab-build probe.**
 - F-031 [S] the only ARM native gap was `aapt2`, solved via `android.aapt2FromMavenOverride` → Termux aarch64 aapt2
 - F-032 [S] jadx 1.5.6 + apktool 3.0.3 in `/root/tools` (JVM jars — that is why they run on aarch64); `/root/re_apk.sh` is end-to-end. Verify: `/root/fetch_re_tools.sh --verify`
 - F-033 [V] still absent: ghidra, frida
