@@ -42,8 +42,9 @@ the supervised one at `/root`). Nothing was deleted, moved, or altered.
 ## The 19 kernel modules — all real, none loadable here
 
 A content sweep (ELF magic behind a non-binary extension) across `/sdcard/Download`,
-`/data/local/tmp`, `/tmp/opencode`, `/root/bin` and the deeper `.ko` sweep found **19
-loadable kernel objects — **19 file entries / 17 unique modules across THREE families** (the count was wrong on its first pass, which said "two projects, 2 + 8" and missed a whole family):
+`/data/local/tmp`, `/tmp/opencode`, `/root/bin` and the deeper `.ko` sweep found **19 file entries / 17 unique modules across THREE
+families** (the count was wrong on its first pass, which said "two projects, 2 + 8"
+and missed a whole family):
 
 - **2 × `kernelpatch-lkm`** in 4 file entries (`android12-5.10_kernelpatch.ko` 172,448 B,
   `android17-6.18_kernelpatch.ko` 179,296 B; both mtime 2026-11-22 22:36) — strings
