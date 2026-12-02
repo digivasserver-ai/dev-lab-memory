@@ -189,3 +189,64 @@ This is the same rule the lab applies elsewhere: `heartbeat.py` keeps wall clock
 the hash preimage so the artifact does not depend on the emitter, and the 2026-12-02
 recreation test refused the sandbox's own self-check because it shared state with the
 thing it checked. Vendor-code RE is the third instance of it.
+
+
+## 5c. The full vendor vocabulary joined against live state (2026-12-02)
+
+The pristine-artifact check had a second payoff nobody planned. Extracting every settings
+key the app persists, straight from the smali
+(`grep -rhoE 'const-string v[0-9]+, "rampart_[a-z_]+"'` over
+`/root/artifacts/rampart-re/smali/`), gives **45 distinct keys** — against the 12-13 the
+lab has ever enumerated. `DECIPHERING-PACKED-SETTINGS.md` step 7 ("join bits against live
+state") had never been run across the whole vocabulary, only across the named switches.
+
+Read live on `r12s` across all three namespaces:
+
+- **16 keys PRESENT** — 12 in `secure` (all reading **`0`**), the blob
+  `rampart_misc_settings` in `secure`, 2 in `global`
+  (`rampart_boot_complete_count=10`, `rampart_is_tips_noti_notified=1`), and 1 in `system`
+  (`rampart_suw_main_on=1`).
+- **29 keys ABSENT** in every namespace.
+
+The derived rule from `DECIPHERING-PACKED-SETTINGS.md` holds across all 45, not just the
+sample: **a key that exists and reads 0 is not-enforced; a key that is ABSENT is
+configured-but-not-enforced.** So Auto Blocker is off — now established across the entire
+vendor vocabulary rather than across the 12 switches the November poll happened to list.
+
+### What the 29 absent keys are, and why it matters
+
+The absent set is not noise — it is the whole guard surface this device has never had
+written to:
+
+```
+rampart_blocked_usb_data_transfer          rampart_blocked_device_admin_apps
+rampart_blocked_auto_download_messages     rampart_blocked_link_preview_messages
+rampart_blocked_location_messages          rampart_blocked_location_gallery
+rampart_blocked_shared_album_gallery       rampart_blocked_unsecure_wifi_autojoin
+rampart_enabled_device_protection          rampart_enabled_mte_state
+rampart_mte_enable                        rampart_managed_by_knox
+rampart_notification / _channel           rampart_is_maintenance_mode_turn_off_rampart
+rampart_auto_enabled_deadline_elapsed     + the 13-key rampart_snapshot_* family
+```
+
+The `snapshot_*` family alone is 13 keys — `snapshot_device_security_enabled`,
+`snapshot_adb_enabled`, `snapshot_block_usb_lock`, `snapshot_mms_auto_retrieval`,
+`snapshot_rcs_ft_auto_accept`, `snapshot_web_preview` and so on — all absent. These are
+almost certainly *pre-change state* Rampart keeps so it can restore settings it alters.
+None exists here, consistent with Auto Blocker never having been switched on.
+
+`rampart_managed_by_knox` being absent is the quiet one: nothing indicates Rampart is
+under Knox management on this device.
+
+### And two schema-bearing classes are jadx-failed
+
+Of the classes holding these keys, **`c5.c` (16 keys) and `c5.o` (13 keys) both carry
+`Failed to restore enum class`** — the same defect proven to have made jadx invent
+constants in `c5/b`. So ~29 of the 45 keys are reached through classes whose jadx output
+is instrument-contaminated. Whether jadx invented anything *in those specific classes* is
+UNVERIFIED and is the natural next pristine check; the entropy of the corruption is
+established (2 fake constants in `c5/b`), but not its spread.
+
+Correction to my own reporting: I first stated "49 distinct keys" from a hand-count of
+the printed list. The measured value is **45**; the table above has 45 rows. Wrong number,
+right direction.
