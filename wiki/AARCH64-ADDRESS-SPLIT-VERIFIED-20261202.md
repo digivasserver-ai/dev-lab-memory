@@ -58,6 +58,48 @@ A hardened GKI kernel with 39-bit VA, 3-level tables, PAN on, and SELinux enforc
 "AArch64 boundary state disclosure" this session was named for is exactly this, and it is
 much tighter than the generic documentation suggests.
 
+## The "512 GiB ceiling breaks software" theory — tested, and it does not hold here
+
+The follow-up claim was that 39-bit VA breaks memory allocators and runtimes: ASan, Go,
+LuaJIT and V8 "expect 48-bit address spaces to map high-memory shadow regions or tag
+pointers", and large reservations "hit the 512 GB ceiling and fail with mmap errors even
+if physical RAM is free."
+
+**No such failure exists on this device, and the mechanism is visible in the numbers.**
+
+Largest virtual sizes on the device right now (`ps -A -o VSZ,RSS`):
+
+| process | VSZ | RSS |
+|---|---|---|
+| `webview:sandboxed_process…SandboxedProcessService` ×2 | **330,210,352 KB ≈ 315 GB** each | 187 MB / 60 MB |
+| `googlequicksearchbox:googleapp` | 45.7 GB | 291 MB |
+| `com.google.android.gms` | 45.4 GB | 154 MB |
+| `smartcapture` | 37.3 GB | 98 MB |
+
+So **Chromium/V8 does reserve ~315 GB of virtual address space — about 60 % of the 512 GiB
+userspace — and runs normally.** The theory's mechanism is real; its conclusion is not,
+because *each process gets its own* 512 GiB TTBR0 space, so a 315 GB reservation and a
+second concurrent one never contend for the same table.
+
+The other named runtimes:
+
+| tool | state on this device |
+|---|---|
+| **Go** | no `go` in the proot, but the lab's own `gh 2.102.0` and `glab 1.120.0` are official Go binaries and both work all day on this kernel |
+| **V8 / node** | `node v26.13.1` — running; opencode itself (484 messages, 2.78 M tokens this session) runs on it |
+| **ASan** | not used anywhere in the lab record |
+| **LuaJIT** | absent |
+| **Java 17** | `openjdk 17.0.21.1` — running (jadx and apktool are JVM) |
+| **Python 3.10.21** | running (every probe this session) |
+
+So: **no crash, no mmap ENOMEM, no startup failure attributable to the 39-bit VA width**
+— on a device where the largest reservation is 60 % of the ceiling and the heaviest
+workloads are V8, a JVM and a Python interpreter.
+
+The one thing this does *not* rule out is a specific binary built with an assumption the
+device never exercises. If a concrete crash appears, the log line is what settles it; the
+theory as stated is refuted for this device, not in general.
+
 ## Evidence tags
 
 - **VERIFIED** (2026-12-02, live `/proc/config.gz` on `r12s`): every config line quoted
