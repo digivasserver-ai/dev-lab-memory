@@ -44,12 +44,28 @@ mm_stat          4640608256 1176095024 1242984448 0 1775759360 65572 2479028 260
 **DEFECT (doc drift):** F-054 and `SM-S721B-TUNING` both record a 6 GiB zram. Live is
 12 GiB with 1.16 GiB in use. Re-read before quoting.
 
-## Ledger 3 — VRAM (device memory, outside both spaces)
+## Ledger 3 — GPU memory, and the ledger I had wrong
 
-`dumpsys gpu`: **Global total 232,742,912 B = 222 MiB** (it read 249,585,664 B earlier
-today — it moves), `driverPackageName=system`, both Game Drivers unsupported. This is the
-GPU's own device memory; it consumes neither TTBR0 nor zram, and its size is set by the
-driver, not by `VA_BITS`.
+**CORRECTED the same day: there is no separate VRAM ledger here.** My earlier entry said
+`dumpsys gpu` *"Global total = 222 MiB"* was "the GPU's own device memory". It is not a
+capacity and there is no dedicated VRAM to quote. Three proofs, in the doc above:
+
+- the per-process totals in that same dump include `magisk`, `shizuku` and
+  `permissioncontroller`, all of whose lines read `createdGlesContext=0, gl1InUse=0`;
+- the figure moves across reads (237,072,384 → 240,222,208), so it is an allocation, not a
+  capacity;
+- the authoritative number is **`dumpsys SurfaceFlinger`: "Total imported by gralloc:
+  146211.00 KiB" = 143 MiB**, and its `GraphicBufferAllocator` estimate reads `0.00 KB`.
+
+So the GPU draws its graphics buffers from **system RAM** via gralloc/dma_heap — the same
+7.06 GiB ledger as everything else, not a separate device. `dumpsys gpu`'s "Global total"
+(~225-240 MB) is driver-internal accounting that counts apps doing no GPU work.
+
+**What replaced it:** `/dev/dri/card0`, `card1`, `renderD128`, `renderD129` exist (major
+226, `system:graphics`) — the DRM driver is present; `vulkanVersion = 4206592` = Vulkan
+1.3, `vkLoadingCount=44`, no failures; and `/sys/class/devfreq/` carries Samsung's
+`devfreq_mif` / `devfreq_int` / `devfreq_intcam` / `devfreq_disp`. The GPU's make and
+model remain UNVERIFIED — no readable interface exposes a vendor string.
 
 ## Ledger 4 — physical RAM (the one that actually constrains)
 
