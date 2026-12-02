@@ -270,9 +270,16 @@ mechanism is confirmed on the device side: `traced_perf.rc` carries
   `/data/misc/perfetto-traces/sig36_poc` and `sig36_poc2`, plus the config at
   `/data/misc/perfetto-configs/sig36.pbtxt`.
 
-**Cleanup owed:** those device-side traces and the config are state this probe created. The
-2026-11-19 record deleted its traces afterwards; these two have not been. Offer, not done
-unasked.
+**Cleanup: DONE 2026-12-02.** The two traces (`sig36_poc` 11,194,657 B, `sig36_poc2`
+11,679,589 B), the config at `/data/misc/perfetto-configs/sig36.pbtxt` and the staging dir
+`/data/local/tmp/sig36poc` were all removed after the evidence was pulled. Verified
+afterwards: `/data/misc/perfetto-traces/` holds only the pre-existing `bugreport` and
+`profiling` subdirectories (neither touched), the configs dir is empty, and
+`init.svc.traced_perf` is back to `stopped` with `traced_probes` (1529) and `traced` (1532)
+still running as before. Full evidence set, eight files, is at
+`/root/artifacts/sig36-poc/`: `out-run1.txt`, `out-run2-resolution.txt`, `poc-run1.mp4`,
+`ps-sweep-run2.txt` (940,264 B - carries the decisive `24242 nobody traced_perf` line),
+`config-as-run.pbtxt`, `victim.c`, `victim_static`, `sig36.pbtxt`.
 
 ### What this adds beyond 2026-11-19
 
