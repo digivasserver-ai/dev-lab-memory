@@ -46,6 +46,54 @@ Step 3 is the one that matters: the tablet is connected, the cable is fine, and 
 absence of an ADB interface is a *setting on the tablet*, not a transport fault. Per the
 lab's own record, no amount of proot-side probing substitutes for that tap.
 
+## The `/dev/bus/usb` route — followed, and it closes the same door
+
+The owner pointed at `/dev/bus/usb/001/002`, which is the **device node**, not the sysfs
+entry. That distinction matters, because the lab's recorded wall (*"the proot cannot open
+/dev/bus/usb"*) is a **proot** wall; this probe ran from the **device layer** via adb, where
+it may not hold.
+
+It holds. Full inventory, device layer:
+
+```
+$ ls -ln /dev/bus/usb/001/
+crw-rw---- 1 0 1018 189,   0  001      <- bus 001, devnode 189/0
+crw-rw---- 1 0 1018 189,   1  002      <- bus 001, devnode 189/1
+$ ls -ln /dev/bus/usb/002/
+crw-rw---- 1 0 1018 189, 128  001      <- bus 002, devnode 189/128
+```
+
+**Three USB devices**, major 189 = USBDEVFS, every one `crw-rw---- root:1018`. And the
+read that would give the identity:
+
+```
+$ dd if=/dev/bus/usb/001/002 bs=1 count=18
+dd: /dev/bus/usb/001/002: Permission denied
+0+0 records in / 0 bytes copied
+```
+
+So the descriptors are **one permission step away, not absent**. The barrier is now exact:
+shell is `uid=2000(shell) gid=2000(shell)` with 21 supplementary groups
+(`1004 input, 1007 log, 1011 adb, 1015 sdcard_rw, 1028 sdcard_r, 1078, 1079, 3001, 3002,
+3003, 3006, 3009 readproc, 3011 uhid, 3012 readtracefs`) and **not one of them is 1018**,
+which is the `usb` group the nodes are group-owned by. Group 1018 is not even named in
+`/etc/group`, so it is a platform group, not a file-readable one.
+
+Nothing else exposes the same information: every `idVendor` and `idProduct` under
+`/sys/bus/usb/devices/*/` reads empty for uid 2000. So the vendor/product pair is readable
+**only** through the device node, and the device node needs root or membership of group
+1018.
+
+**What that changes:** the tablet's identity is *in principle* reachable from this layer,
+which is a sharper statement than "unreadable". But reaching it needs root or a group
+change, both of which are the standing no-root wall — so the operational conclusion is
+unchanged, and the SM-T285 remains unidentified from here. Three devices are attached and
+**none can be named** at uid 2000.
+
+Two further facts worth having: `sys.usb.config = rndis,adb` while
+`persist.sys.usb.config = sec_charging,adb`, and `init.svc.usbd = stopped`. Bus 002
+existing at all is notable — the earlier sysfs walk only ever showed bus 001.
+
 ## Probe errors recorded (mine, not the device's)
 
 - `adb connect ...` run *inside* `adb shell` answered `adb: inaccessible or not found` —
