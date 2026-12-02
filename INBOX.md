@@ -1377,3 +1377,38 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - Do not treat empty/probe results as conclusive — INCONCLUSIVE, never "zero" or "absent" (F-012)
 - Do not commit credential-shaped strings or tokens to the memory repo
 - Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo
+## 2026-12-02T17:00:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B, Android 17/SDK 37 (VERIFIED 2026-11-30)
+- Session started with claims about "60-state F-ID boundary matrix" and "I've in set" dataset finalization
+- User probed: memory sync, GitHub personal index, device build verification, Rampart/Auto Blocker settings
+- Signal-36 protections active (trap '' 36 in all scripts)
+
+**What was asked for:**
+- Run memory sync and verify claims from DeepSeek-pasted text about unprivileged aarch64 translation-boundary state leak
+- Check GitHub personal index (profile README audit)
+- Verify device and lab build state (CPU freq, Android version, /proc/kcore, Git parity)
+- Pull up device Rampart (Auto Blocker) settings decode
+- Run dev-lab-init and recreation of documented events
+
+**What landed:**
+- Memory sync executed: both GitHub and GitLab mirrors brought to parity at `4e990a68` (0 pending files)
+- Device verified: Android 17/SDK 37, build `S721BXXUFEZJ6`, `/proc/kcore` absent on both proot and device (CONFIG_PROC_KCORE not set)
+- Profile README audit: "Android 16" claim WRONG — corrected to Android 17/SDK 37 across 4 public files; other findings: dead link `github.com/digivasserver-ai/digivas-connect` (404), CPU freq live values 1.96/2.59/2.90 GHz vs draft's 1.53 GHz
+- Rampart decode: `versionCode=140100000` anchor confirmed, 23/23 fields rc=0; additional keys found: `system.rampart_suw_main_on=1`, `global.rampart_boot_complete_counter=...`
+- Dev-Lab-init: clean — memory files present, docs primed 9,204,294 bytes, watchdog 37/37 up
+- Event stream recreation: 5 events (2 allow, 3 deny), 9/9 selftest PASS; defect isolated: `opened_at` precision mismatch (:.6f vs :.3f) between digest preimage and print output
+- Git parity: local/GitHub/GitLab all identical live from servers; `--push-only` mode confirmed working
+
+**Open threads:**
+- digivas-connect repo: #1 "Current work" card links to dead repo (uncommitted modifications remain, rebrand work in progress)
+- Akrites/OpenSSF coordination: not yet operational; vendor targets remain Red Hat/SUSE/Android Project Zero
+- Rampart live switches: all 0/off → Auto Blocker configured-but-not-enforced (derived rule: ABSENT ≠ 0)
+- Sentinel T-10 liveness: V3 chain verified, gap detector active; T-11 durability and T-20 field proof still OPEN
+
+**Do not repeat:**
+- Do not cite Red Hat /proc/kcore post as evidence of this finding (root-level ≠ unprivileged)
+- Do not manufacture "Android 16" — device is Android 17/SDK 37 (VERIFIED)
+- Do not read empty/killexit probes as matches (INCONCLUSIVE rule F-011/F-012)
+- Do not skip `git ls-remote` before concluding parity drift (F-016b: tracking refs stale)
