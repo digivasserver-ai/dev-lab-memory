@@ -37,6 +37,21 @@ jadx then flattened it to `public final class b {` with **synthesised fake const
 **Scope:** 87 files in the tree carry `Failed to restore enum class` and 31 carry the
 full visitor error. `b.java` is one of them.
 
+**PRISTINE-ARTIFACT CHECK (2026-12-02, added):** the smali decode of the vendor's own
+`classes.dex` settles what jadx got wrong. `/root/artifacts/rampart-re/x/classes.dex`
+(3,911,892 B, sha256 `53160d09411cbf7e...`) is the un-decoded dex; apktool decoding
+the APK to smali (`-r`, sources only) gives `smali/smali/c5/b.smali`, 780 lines, and
+its static initialiser constructs **exactly 23 constants in exactly the order the
+decoder assumed** — DEFAULT(0) through MTE(22), with `RAMPART_CURRENT_VERSION_CODE`
+at ordinal 15, the anchor position. So the wire format is confirmed by a
+near-pristine artifact, not only by jadx's reconstruction.
+
+**The decisive detail: the smali contains NO `EF1` and NO `EF15`.** Those two
+constants were **invented by jadx** to paper over its own failed enum-restoration
+pass; Samsung wrote neither. So the jadx output is proven instrument-contaminated,
+and any schema read from it alone would have carried two phantom fields. The smali
+order is the authority; jadx's is derived.
+
 **This did NOT corrupt the feature table.** `settings_decipher --anchor 140100000`
 still returns 23/23 with rc 0, because the *constant name/order* survived even though
 the `enum` supertype did not. But any doc that quotes `c5/b.java` as clean source is
@@ -141,3 +156,36 @@ be useful and the current ordering is already anchor-verified.
 - **INCONCLUSIVE:** where the pasted `AArch64 boundary sta` text originally came from. It
   is not in this APK; candidates are an unrelated disassembly/IDA view, or an editor that
   merged two windows. The native lib's `__stack_chk_fail` is the only in-APK anchor.
+
+## 5b. Why the pristine artifact beat the instrument (2026-12-02)
+
+The owner's principle: *untouched code is the strongest evidence, because it cannot have
+been contaminated by the investigator's own edits.* Applied here it produced a real
+correction rather than just confirmation.
+
+Three artifacts of the same class were compared:
+
+| artifact | distance from the vendor's compiler | contamination |
+|---|---|---|
+| `x/classes.dex` | none — the bytes Samsung shipped | none, but not directly readable |
+| smali (`apktool -r`) | one assembler-level transcription | none found |
+| jadx `out/sources/c5/b.java` | two passes (dex → java, plus jadx's enum-restoration repair) | **proven: two invented constants** |
+
+jadx's failure is now characterised precisely. It could not remove an SSA variable that
+was still in use, so it abandoned the `enum` supertype and fell back to a plain class —
+and then **synthesised `EF1("DEFAULT", "")` and `EF15("SECURITY_LEVEL_APPLIED_STATE",
+"0")`**, marking them `/* JADX INFO: Fake field, exist only in values array */`. Those
+markers are the tell: jadx knew it was inventing them and told anyone who read the
+output.
+
+**The transferable rule:** when a decompiler, disassembler, pretty-printer or ORM stands
+between you and vendor code, it is an *author* in the chain, and its bugs land in your
+evidence. The `--single-class … --single-class-output fallback` route does not help here
+— it reproduces the identical failure text, because the fault is in the repair pass, not
+the emitter. The fix is to descend to the least-transformed readable artifact (smali, raw
+dex bytes, a register) and re-derive from there.
+
+This is the same rule the lab applies elsewhere: `heartbeat.py` keeps wall clock out of
+the hash preimage so the artifact does not depend on the emitter, and the 2026-12-02
+recreation test refused the sandbox's own self-check because it shared state with the
+thing it checked. Vendor-code RE is the third instance of it.
