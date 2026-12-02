@@ -1337,3 +1337,43 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - Do not treat the "400ms delay after /proc/kcore" mitigation as applicable to this device — /proc/kcore is compiled out, CONFIG_PROC_KCORE not set (VERIFIED)
 - Do not skip `trap '' 36` first line on any new script (F-010)
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-02T11:23:40Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- ses_e11f60ab2ffeLSE9bTWVAtWW8b: "Build" role, 430 user turns, 2026-11-28 to 2026-12-02
+- Lab active: loop_watchdog.sh supervising, memory repo /root/dev-lab-memory, GitHub+GitLab mirrors tracked
+- Signal-36 (trap '' 36) in effect; phone: SM-S721B, Android 17/SDK 37, aarch64 openSUSE
+- Health notices consumed (watchdog DOWN/UP cycles); in-house relays observed (sales-rep OTT orders, forkcheck device-data queries)
+
+**What was asked for:**
+- Lab state pull + mirror parity check; add Termux boot scripts to ~/.termux/boot/; push to GitHub private repo
+- Build 4-tab TUI supervisor (Launch/Build/Plan/Sales) mapping watchdog services
+- Document stack health; forkcheck device-data queries (installed apps, storage, device profiles)
+
+**What landed:**
+- memory sync (F-020): mirrors repaired, both at 0/0 at commit 8b47718
+- 6 Termux boot scripts installed into ~/.termux/boot/ (verified byte-identical to live copies)
+- Boot set committed to GitHub (7 files) and GitLab mirrors
+- 7 defects identified in pasted build doc (5 non-destructive, 2 destructive: missing sqlite3 CLI, pip/uv conflict)
+- 4-tab TUI supervisor built mapping all 22 watchdog services by tag (rows read-only)
+- Service-name guard created: caught 6 of 11 seed names as duplicates (incl. WhatsApp bridge)
+- wiki/DEVLAB-TUI.md and tools/devlab-supervisor/ updated and mirrored
+
+**Open threads:**
+- Build doc truncated mid-SQL; full 788-line spec not committed
+- Supervisor daemon not built as long-running process — only 4-tab TUI observer implemented
+- Two destructive blockers (missing sqlite3 CLI, pip/uv conflict) require environment changes outside proot
+- Signal-36 root cause UNVERIFIED; full TUI spec not completed
+
+**Do not repeat:**
+- Do not trust memory sync's parity claim without independent verification (F-016b)
+- Do not `pip install` in uv-managed Python — use isolated venv
+- Do not run keeper guard from proot without pidfile/log infrastructure staged
+- Do not assume auto-scan commit includes all dirty runtime files
+- Do not work from a truncated paste — verify full doc content first
+- Do not treat exit status 164 (signal 36) as clean exit — retry in parent shell
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not assume mirror parity without `memory sync` + `git rev-list` counts on both remotes
+- Do not treat empty/probe results as conclusive — INCONCLUSIVE, never "zero" or "absent" (F-012)
+- Do not commit credential-shaped strings or tokens to the memory repo
+- Do not overwrite INBOX.md, MEMORY.md, MASTER_MAP.md, PLAYBOOK.md, or any git repo

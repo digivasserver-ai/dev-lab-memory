@@ -221,3 +221,39 @@ comparison. Two green lines can carry two different SHAs. The only check that se
 it is the DEFECT-58 one: `git ls-remote <remote> refs/heads/master` for **both** remotes
 plus `git rev-parse HEAD`, compared as SHAs. Do not read "rc=0" or "parity OK" as
 "the mirrors are identical" without those three numbers.
+
+---
+
+## A bare `git fetch` cannot verify GitLab — it fails and leaves a stale ref (2026-12-02)
+
+Found while checking parity after writing a new wiki doc. The DEFECT-58 rule says
+"fetch first, never trust tracking refs". That is necessary but **not sufficient**,
+because from a plain interactive shell the GitLab fetch does not work at all:
+
+```
+$ git fetch gitlab
+fatal: could not read Username for 'https://gitlab.com': No such device or address
+```
+
+Credentials are supplied by `GIT_ASKPASS` **inside** `github_sync.sh` /
+`gitlab_sync.sh`, not by the shell environment. So a bare fetch fails, prints a
+one-line error, and **leaves `gitlab/master` exactly as stale as it was** — while
+the next command, `git rev-list --count HEAD..gitlab/master`, happily prints `0`
+and looks like perfect parity.
+
+Observed that day: `gitlab/master` read `behind=0` against a HEAD the server had
+never seen. The same run's `ls-remote gitlab` also failed (`fatal:`), so the
+number that looked like proof was proof of nothing.
+
+**Rule (the fourth variant):** to read GitLab's real HEAD, go through a path that
+carries the credential —
+- `glab api projects/digivas.server%2Fdev-lab-memory/repository/branches/master`, or
+- `gitlab_sync.sh --push-only` and read its own reported SHA.
+
+A `git rev-list` against `gitlab/master` is only meaningful if the fetch that
+preceded it **succeeded** — check the fetch's exit status, not just the ref.
+An empty or failed fetch is INCONCLUSIVE, never `0 behind`.
+
+**Verified end state that day** (all three live, not tracking refs):
+local HEAD `a21283d5`, GitHub `a21283d5` (via `gh api`), GitLab `a21283d5`
+(via `glab api`), 0 ahead / 0 behind on both.
