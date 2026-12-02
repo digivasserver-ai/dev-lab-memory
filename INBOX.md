@@ -1504,3 +1504,35 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - **What landed**: No files written, no scripts changed, no commits or tags. The session was purely inquiry-based, routing through stored wiki sections (DECIPHERING-PACKED-SETTINGS, AI-MEMORY-V3, V3-BUG-STUDY, DEVICE-STATE-VERIFY-20261130, BINARY-SWITCH-ACCESS-DENIED-MAP). Verified facts noted: auto blocker 0/off, LEBA corpus SHA-256 chunk dedupe count, knollage as liveness probe only. "not determinable" for any actionable outcome beyond probe intent.
 - **Open threads**: Whether the relay can surface concrete binary-root-privilege findings from inside the proot (F-055: three proot roots, none fully privileged). Status of Auto Blocker re-enablement. Full LEBA corpus re-index verification. Knollage vs actual device capability gap.
 - **Do not repeat**: This session re-probed auto blocker state (already verified 0/off on 2026-11-30), re-explored LEBA corpus structure (already indexed 2026-11-26), re-queried knollage as liveness probe (already confirmed). Next probe should avoid re-asking these unless new evidence arises.
+
+## 2026-12-02T00:00:00Z — relayed from Termux performance tuning (ses_dc8d2a0cbffec0gnQA1CVy3wTh)
+
+**Context for a fresh context:**
+- Session opened with user greeting "hi" and request to focus on performance and system level in Termux
+- User mentioned "serializing x86-64 state onto aarch64" — intent to migrate/translate x86-64 workloads to the aarch64 proot lab environment
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Tailscale 100.76.192.70 up, signal-36 protections (trap '' 36) in place per F-010
+- Memory layer active: MEMORY-CORE.md, MASTER_MAP.md, DEV-PAPERS.md, STORAGE_MAP.md, LATEST.md loaded
+- No prior device actions taken in this session; user was oriented but no commands executed yet
+
+**What was asked for:**
+- Focus all performance and system level work into Termux
+- Run memory sync for serializing x86-64 state onto aarch64
+- Explore lab state and capabilities for x86-64 to aarch64 migration
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (3 user turns)
+- Relay handoff entry written to /root/relay_out/ses_dc8d2a0cbffec0gnQA1CVy3wTh.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: Termux performance focus, x86-64→aarch64 state serialization
+
+**Open threads:**
+- x86-64 to aarch64 state serialization not verified — no scripts or commands executed
+- Termux performance tuning opportunities not explored from this session data
+- Memory sync execution and results not determinable from session content
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume x86-64→aarch64 migration capabilities without lab-specific verification
+- Do not skip trap '' 36 first line on any new script (F-010)
