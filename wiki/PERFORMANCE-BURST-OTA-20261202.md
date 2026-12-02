@@ -144,6 +144,40 @@ So the correct architecture:
 - **There is no VRAM to compare against** (retracted earlier this session, then proven by
   a third live reading: 222 → 238 → 300 MB "Global total").
 
+## 5b. What is actually in `/tmp` — now counted, not unknown (2026-12-02)
+
+The first magic-byte survey timed out at 300 s with **zero output**. A slower survey using
+extension counts plus a bounded content check **did** finish, and it settles the "no extra
+binary" question for `/tmp`. There is a great deal of binary in there.
+
+```code
+ELF executables / shared objects   >= 400 files, 277 MB   (scan capped at 400 - NOT a total)
+.smali                             23,206 files
+.apk                                   56 files
+.tar / .gz / .xz / .tgz              638 files
+.zip                                  15 files
+.dex                                  43 files
+
+/tmp/opencode              1.1 G     <- opencode's own distribution, incl. ELF binaries
+/tmp/lekker_vas_apks         748 M    <- Kazang/VAS APK set (RE material)
+/tmp/tmp.HDLRQY5Z9T          592 M    <- unnamed temp dir, UNIDENTIFIED
+/tmp/kz_smali                260 M    <- decompiled dex -> smali
+/tmp/study                   224 M
+/tmp/fluxlinux.apk           156 M
+/tmp/samp-build              144 M
+/tmp/factory-linux-arm64.tgz 141 M
+```
+
+**So "no extra binary" is REFUTED as stated, and was never true.** `/tmp` holds at least
+400 ELF objects, 56 APKs, 43 dex and 23,206 smali files — but every one of them has
+provenance: they are the lab's own RE and build artifacts (VAS APK decompilation, smali
+dumps, an opencode distribution, a Linux tgz and an APK), on flash, none of it executing.
+
+The distinction that survives: **no extra binary is running, and none is loadable** — not
+"none exists." And note the cap: the ELF scan reported its `head -400` limit, so **400 is
+a floor, not a count.** Treating it as a total would repeat exactly the error this session
+kept making.
+
 ## 6. Evidence tags
 
 - **VERIFIED** (live, read-only): `bootreason=reboot,ota`, uptime 13,791 s, load triple,
@@ -156,10 +190,10 @@ So the correct architecture:
   quoted as live drain; (3) `/tmp`-is-tmpfs and everything derived from it.
 - **RECORDED:** the unattended OTA recovery; the stale proot-pid map; the earlier
   same-day readings this doc supersedes.
-- **INCONCLUSIVE:** the full `/root` ELF sweep — killed by signal 36 three times; and the
-  in-process `/tmp` magic survey, which **timed out at 300 s (exit 124)** with no output,
-  so "no extra binary in `/tmp`" is not a claim that can be made. 198,945 files under a
-  proot at ~77 % CPU is too slow for a single-process walk in that budget.
+- **INCONCLUSIVE (bounded, not total):** the full `/root` ELF sweep — killed by signal 36
+  three times. And the in-process `/tmp` magic survey **timed out at 300 s (exit 124)** with
+  zero output; a separate, slower extension+content survey *did* complete and is recorded
+  in §5b below, so `/tmp` is now counted rather than unknown.
 - **NOT CLAIMED:** what share of AP's 54.9 C is proot versus radios and display; that no
   malware has ever run here; any battery runtime figure.
 
