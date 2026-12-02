@@ -1842,3 +1842,36 @@ name first. A closed case's identity is worth more than a fresh wall.
 - Do not rely on /proc/uptime from proot as live — it is a frozen static file (verified per SM-S721B-TUNING.md, LINUX-SIDE-VERIFY-20261202.md)
 - Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (F-012, MEMORY-CORE.md)
 - Do not conflate the three maps: MASTER_MAP.md (system), storage/scan state (STORAGE_MAP.md/LATEST.md), memory repo (wiki/git)
+## 2026-12-02T21:26:07Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab: aarch64 openSUSE Tumbleweed proot on SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervises 36 services; memory repo at /root/dev-lab-memory, mirrors on GitHub+GitLab
+- Signal-36 trap '' 36 active per F-010; Kazang session expired (response_code 8)
+- Session started with AArch64 boundary state research; 71 user turns extracted from opencode.db session_message table
+
+**What was asked for:**
+- Disclose AArch64 boundary state between userspace and kernel on this proot device
+- Research virtual address space split, kernel map accessibility, Rampart binary-switch language
+- Probe device-layer capabilities: GPU, CPU caps, memory zones, USB device exposure
+- Investigate Rampart writer location and jadx decompile defects
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db session_message table (71 user turns, 615 total messages)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: AArch64 boundary disclosure, kernel map research, Rampart analysis, device capability probing
+- Verified lab environment: proot with fake /proc entries, uid 2000 shell, 36 watchdog services up
+
+**Open threads:**
+- AArch64 VA/kernel boundary: proot lies about kernel (uname reports 6.17.0-PRoot-Distro, device has 6.1.162-android14-11) — determinability limited from proot
+- Rampart writer location: `y5/c.java:595` found but jadx INVENTED EF1/EF15 fake constants — defect confirmed, smali does not fabricate
+- GPU: dumpsys shows UNNAMED GPU (238 MB global, SurfaceFlinger draws 143 MiB from system RAM) — make/model UNVERIFIED
+- CPU caps: measured at 1.44 GHz cap but moved to 1.632/1.728 GHz within hours — any recorded cap is timestamped sample, not fact
+- USB tablet SM-T285: connected via USB but no ADB interface; wall re-verified holds (no SM-T285 transport)
+
+**Do not repeat:**
+- Do not treat proot /proc reads as device truth — /proc/uptime/loadavg/stat/version frozen static; cpuinfo also frozen
+- Do not accept jadx-invented constants as decompile evidence — verify against smali
+- Do not treat empty/killed probe as conclusive — report INCONCLUSIVE per F-012
+- Do not assume CPU cap is stable — it moves; any sample is timestamped, not constant
+- Do not conflate proot-faked /proc with device-reality; use adb for live device queries when needed
