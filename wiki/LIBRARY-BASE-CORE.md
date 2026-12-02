@@ -178,7 +178,32 @@ Two facts worth keeping:
 Closed with `forkcheck.py resolve "<evidence>"` (the designed path, not a hand-edit of
 `inbox.jsonl`); state returned to `topic=fork-check, passes=0, escalated=False`.
 
-## 9. Related
+## 9. Index freshness — measured 2026-12-02 (the real limit)
+
+The base has **two** indexes, and only one of them is refreshed by anything:
+
+| index | file | size | rows | last written |
+|---|---|---|---|---|
+| corpus (FTS5) | `/root/leba-corpus/leba.db` | 196 177 920 B | **84 080 chunks** in `fts` | **2026-11-29T22:57Z** |
+| saved web clips | `/root/library-base/web.db` | 241 664 B | 2 pages | 2026-12-01T19:24Z |
+
+`lib_shelves` walks the filesystem live (always current: 4 078 files / 16 shelves).
+`lib_search` queries `leba.db`, so **anything written after 2026-11-29T22:57Z is not in the
+index**. At the time of measuring, **18 files under `wiki/` were newer than the index**,
+including both documents written that morning.
+
+`lib_search` does say so — every result opens with
+`NOTE: index built 2026-11-29T22:57Z (2.6 days old) — files written since then are readable but
+NOT in the index; recent-file fallback is active` — and a recent-file fallback exists. But the
+fallback is not indexing: a query for `6.1.162-android14-11 kernel` returned a **session
+transcript** that happened to contain the string, and did **not** return the wiki page written
+that same morning whose title is that string.
+
+**Practical rule:** for anything from the last few days, `lib_search` alone is not sufficient —
+also `rg` the wiki directly. Nothing rebuilds the corpus index on a schedule; the only builder is
+`/root/leba-corpus/build_corpus.py`, run by hand. A scheduled re-index is the named missing piece.
+
+## 10. Related
 - `wiki/LIBRARY-BASE-AND-AI-SURFACE-BRIDGES.md` — the build log, §4b MCP face, §4c stale-index DEFECT
 - `wiki/DIGIVAS-TEXT-LIBRARY.md` — how the 4 078-file library was gathered and hashed
 - `wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` — why the Gemini/Samsung AI surfaces are not integrable

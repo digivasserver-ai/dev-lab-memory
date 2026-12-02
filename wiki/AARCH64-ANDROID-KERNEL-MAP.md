@@ -3,9 +3,16 @@
 Built **2026-12-02** from the owner token *"the mapout aarch 64 android kurnal check"*.
 Read-only throughout. No setting, sysctl, module or device state was changed.
 
-> **Headline correction:** the kernel version reported **inside the proot is fabricated**.
-> The lab runs **6.1.162-android14-11**, not the `6.17.0-PRoot-Distro` that `uname` prints.
-> Every kernel fact in this document was taken from the device side (adb, uid 2000).
+> **Headline fact — and a provenance warning.** The kernel version reported **inside the proot
+> is fabricated**: the lab runs **6.1.162-android14-11**, not the `6.17.0-PRoot-Distro` that
+> `uname` prints. Every kernel fact below was taken from the device side (adb, uid 2000).
+>
+> **This was already recorded earlier the same day** in `wiki/LINUX-SIDE-VERIFY-20261202.md` §2
+> ("The kernel is FAKE — two independent surfaces lie"). This document **re-derived** it before
+> checking, which is exactly the "read locally before re-deriving" rule being broken. Treat
+> LINUX-SIDE-VERIFY-20261202.md as the primary record; what is genuinely new here is the
+> `st_size` discriminator (§2), the ENOENT-vs-EACCES table (§3), the kernel-config hardening
+> table (§4), the CPU topology and the contested 1.44 GHz cap (§5).
 
 ## 1. Two layers, two privilege domains
 
