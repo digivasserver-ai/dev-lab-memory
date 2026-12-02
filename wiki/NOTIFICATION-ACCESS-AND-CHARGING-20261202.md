@@ -159,3 +159,101 @@ namespace must be named.
 - **INCONCLUSIVE:** what the owner meant precisely by either token. "a system
   notification user acsess" is read as the notification-access/consent surface; if a
   specific app or a specific notification was meant, name it and I'll probe that.
+
+---
+
+## 6. Reading 2 — "a system notification [about] user ACCESS" (2026-12-02, second pass)
+
+The token was probed a second time under the reading the words actually fit: not
+*who holds notification access*, but **the system notification that fires when
+something accesses your data**. The two readings are different features and both
+were tested; this section records the second.
+
+### The clipboard-access notification is OFF
+
+`settings get secure clipboard_show_access_notifications` = **`0`**. On Android 13+
+this is the control behind the warning shown when an app reads your clipboard. Samsung
+ships a companion app for exactly this:
+
+```
+/system/priv-app/PrivacyDashboard/PrivacyDashboard.apk
+  com.samsung.android.privacydashboard   versionName 18.0.00.13
+/system/app/ClipboardEdge/ClipboardEdge.apk
+  com.samsung.android.app.clipboardedge
+```
+
+The dashboard's own component is named
+`com.samsung.android.privacydashboard/.provider.PermissionAccessInformationContentProvider`
+— the store that records who accessed what. So: the access-notification switch reads
+**0**, while the machinery that would fire it is **installed and active**.
+
+### The access-history store is NOT readable — and now we know why
+
+Naive `content query` at two guessed authorities failed with
+`IllegalStateException: Could not find provider`. That is **not** the real answer; those
+URIs were wrong. The authority is in the provider table:
+
+```
+dumpsys package providers | grep -i privacydashboard
+  [com.samsung.android.privacydashboard.provider]:
+```
+
+Querying the correct URI returns a **`SecurityException` naming the reason directly**:
+
+```
+Error while accessing provider:com.samsung.android.privacydashboard.provider
+java.lang.SecurityException: Permission Denial: opening provider
+  com.samsung.android.privacydashboard.provider.PermissionAccessInformationContentProvider
+  from (null) (pid=8865, uid=2000) that is not exported from UID 10114
+    at ...ContentProviderHelper.checkAssociationAndPermissionLocked(...)
+    at ...ActivityManagerService.getContentProviderExternal(...)
+```
+
+`uid=2000` (adb shell) refused, `not exported from UID 10114` (PrivacyDashboard's uid).
+The store exists and almost certainly holds records — it is simply **not exported**, so
+no shell can read it. Absence with an explanation, which is the standard this doc has
+been applying to vendor claims all session; it applies to our own probes too.
+
+Scale of the table, for context: `dumpsys package providers` counts **6835** providers
+on this device, one of which refuses us for this reason.
+
+### Nothing is currently firing
+
+Structural only (no content read):
+
+```
+StatusBarNotification(pkg=android            id=62         tag=null
+StatusBarNotification(pkg=com.android.systemui id=2114586869 tag=charging_state
+```
+
+Two notifications live, neither privacy-related. `notification_history_enabled` is
+`null`. No `secure`/`global` settings key exists for camera/mic privacy indicators on
+this build, and `settings get secure mic_privacy_indicator` → `null`.
+
+`dumpsys clipboard` returns **0 bytes** — an empty read, which per the empty-probe
+rule is INCONCLUSIVE: it may mean no active clip, or that shell is denied, and this
+probe cannot distinguish them.
+
+### Two probe errors in this section, both caught before they reached a claim
+
+1. **`pm dump ... | grep enabled=` returns `0`, and `0` means DEFAULT, not DISABLED.**
+   `PackageUserState` codes are 0=DEFAULT, 1=DISABLED, 2=DISABLED_USER. Both
+   PrivacyDashboard and PermissionController print `enabled=0`; both are absent from
+   `pm list packages -d`. Reporting either as "switched off" would have been a
+   misread constant, and it would have been exactly the kind of claim the rest of this
+   audit penalises.
+2. **`dumpsys notification | grep -c` returning 58 was a line count, not 58
+   notifications** — re-checked structurally and the true live total is 2.
+
+Carry-forward: for "is this provider reachable?", read the authority from
+`dumpsys package providers` first and treat any client-side refusal as a wrong URI or a
+permission denial — the exception class tells you which.
+
+### Verdict on the token
+
+Two readings, both now tested:
+
+| reading | what the device says |
+|---|---|
+| apps that can **read** your notifications | 5 listeners, down from 7; work profile gone |
+| notification shown when your **data is accessed** | clipboard-access notification **off**; dashboard installed + active; access store **not exported** to shell |
