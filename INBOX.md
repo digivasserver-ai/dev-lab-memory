@@ -1814,3 +1814,31 @@ side and is a *different configuration*, not a new wall.
 
 **Rule to carry forward:** before probing a device surface, grep the wiki for the surface
 name first. A closed case's identity is worth more than a fresh wall.
+
+## 2026-12-02T20:43:23Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab state checked at ~09:38Z on 2026-11-18 (session start), proot on Samsung SM-S721B (r12s), Android 17/SDK 37
+- Loop watchdog supervising services, mirror parity tracked between GitHub and GitLab
+- Memory layer runtime state tracked across ai_reasoning.jsonl, ai_state_v2.json, audit.jsonl, observations.jsonl
+
+**What was asked for:**
+- Session opened with user saying "hi"; assistant pulled live lab state to orient without relying on cached memory
+- Goal was to give a concise, up-to-date status of the dev lab environment
+
+**What landed:**
+- Verified: watchdog 22/22 services up, health OK, heartbeat 28s old, writer pid alive (loop_watchdog.sh --health rc=0)
+- Verified: mirror parity both 0 (origin/master..master and gitlab/master..master both print 0) — F-016b holding, GitHub and GitLab at same commit
+- Verified: disk / 183G/225G (82%), 42G free
+- Noted: one minor flap — in-house feed went DOWN at 09:10:57 and self-healed/restarted OK at 09:11:00 (pid 29913)
+- Noted: 4 files in memory repo dirty with uncommitted changes (ai_reasoning.jsonl, ai_state_v2.json, audit.jsonl, observations.jsonl) — expected mid-cycle runtime state from service 15's 5-min cycle, will be committed through next memory sync/secret+evidence gate
+
+**Open threads:**
+- AI memory layer code release HOLD remains active (corrections.jsonl still empty, no real entries)
+- Next memory sync / savepoint will commit the 4 dirty runtime files through the automated gate
+- No further action required at relay hand-off point
+
+**Do not repeat:**
+- Do not rely on /proc/uptime from proot as live — it is a frozen static file (verified per SM-S721B-TUNING.md, LINUX-SIDE-VERIFY-20261202.md)
+- Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (F-012, MEMORY-CORE.md)
+- Do not conflate the three maps: MASTER_MAP.md (system), storage/scan state (STORAGE_MAP.md/LATEST.md), memory repo (wiki/git)
