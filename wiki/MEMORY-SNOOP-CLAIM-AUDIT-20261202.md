@@ -198,3 +198,52 @@ about a dataset is settled by `ls`, not by inference from tone.
 - Claim 20 (Akrites): Linux Foundation press-release index, or `openssf.org`
   search. One negative on the blog front page is not dispositive.
 - Claim 10 (post author): the Red Hat discussion thread itself.
+
+---
+
+## ADDENDUM 2026-12-02 15:4xZ — the same claim re-audited through opencode's own stores
+
+Owner asked to *"verify if we have this state of information using opencode temp
+files for sessions"*. Sweep run read-only over `/tmp/opencode`,
+`/root/.local/share/opencode/**` and `opencode.db` (918 929 408 bytes, 106 317
+`session_message` rows) — `sqlite3` is not installed, so Python's `sqlite3` module
+read it `mode=ro`.
+
+**The claim's vocabulary exists — as conversation, and only as conversation:**
+
+| pattern | `session_message` hits | `message` (distilled layer) hits |
+|---|---|---|
+| `jadex` | 172 | 0 |
+| `40-state` | 4 | 0 |
+| `trap 36` | 54 | 0 |
+| `F-0xx` (the "60 F-IDs") | 2 697 | 0 |
+
+- 66 distinct sessions contain a hit, this one (`ses_dc8d2a0c…`) among them. So
+  the topic recurs in chat; it is **not** recorded by any tool.
+- The distilled `message` layer — what survives summarisation into current
+  context — has **zero** hits for every pattern. Nothing about a "40-state
+  matrix" is durable enough to survive a compaction.
+- The only non-chat matches are `/root/.local/share/opencode/shell/*.out`, and
+  those are **this session's own tool output** (my audit-doc write quoting the
+  claim). A quote of a claim is not evidence for it.
+- `/tmp/opencode` outside `shell/`: **no matches**.
+
+**Conclusion (correcting the earlier wording "16 hits, all binary false
+positives"):** the artefacts are not false positives *in text* — they are real
+text, but they are **pasted conversation and my own echo of it**. There is still
+no device capture, no kernel log, no ELF/dex hit, no reproducible read path.
+
+And the "60 distinct F-IDs in MEMORY-CORE.md" is exactly what it looks like in
+the source file: **the lab's own documentation identifiers** — F-001 identity,
+F-010 hard rules, F-016b mirror parity, F-030 toolchain, F-040 device state,
+F-050 dead ends, F-060 open items, F-070 data economics, F-080 library. They are
+prose tags for facts, not hardware registers; the functional "decades" the pasted
+narrative mapped onto them (traps / storage writes / reads / translation /
+boundary escape) are an interpretation imposed afterwards, and the device-side
+evidence gathered today contradicts the premise it rests on: `/proc/kcore` is
+compiled out, there is no root, and no read path for those 40 states was ever
+produced when asked for.
+
+**Rule added:** before treating any recurring claim as a finding, run this exact
+sweep — chat stores, distilled layer, temp files, shell outputs — and require a
+hit that did not come from a conversation or from a tool echoing one.
