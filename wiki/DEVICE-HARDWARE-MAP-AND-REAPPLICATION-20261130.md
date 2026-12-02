@@ -48,7 +48,12 @@ Device Care UI can change it. Verified 2026-11-11.
 - Display 1080x2340, density 450; measured panel 1080x2340 = 71x154 mm, 386 ppi
 - GPU: **NOT characterized** — `dumpsys SurfaceFlinger` only yielded frame counters;
   no accessible GPU compute path in this proot (`/dev/dri` absent, KVM SELinux-denied).
-  Marked INCONCLUSIVE, not zero.
+  Marked INCONCLUSIVE, not zero. **UPDATED 2026-12-02:** now UNNAMED (not
+  uncharacterized) — `dumpsys gpu` yields driver posture but no make/model. There is
+  **NO dedicated VRAM**: graphics memory is gralloc allocations out of system RAM
+  (~143 MiB), and `dumpsys gpu`'s "Global total" is driver accounting that moves across
+  reads, never a capacity. See `wiki/CPU-STORAGE-GPU-DUMPSYS-20261202.md` CORRECTION
+  and `wiki/MEMORY-LEDGERS-ZRAM-VRAM-39BIT-20261202.md`.
 
 ## 5. NFC (VERIFIED 2026-11-29/30)
 Adapter ON (`cmd nfc enable-nfc`); features nfc/.any/.ese/.hce/.hcef/.uicc; 57 HCE

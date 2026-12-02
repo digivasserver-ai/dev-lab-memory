@@ -105,7 +105,9 @@ glLoadingFailureCount = 0
 ```
 
 What is now known:
-- the device exposes **GPU 0** with ~238 MB of global GPU memory;
+- the device exposes **GPU 0**, and `dumpsys gpu` reports a **~238 MB "Global total"**
+  that is **driver-internal accounting, NOT a VRAM capacity** — see the CORRECTION
+  below; quoting it as VRAM was a mistake this doc made first;
 - the GL/Vulkan driver is the **system driver** (`driverPackageName = system`), version
   name empty, code 0;
 - **neither a Stable nor a Pre-release Game Driver is supported** — there is no updatable
@@ -117,8 +119,8 @@ What is **still** unknown, and it is the part the lab wanted: **the GPU's identi
 Nothing here names the make or model — no `Xclipse`, no vendor string. Reading the
 part number would need the device tree's GPU node or the kernel's DRM driver name, both
 of which need root or a sysfs path that uid 2000 cannot read. So the finding is:
-*characterized (memory, driver posture, no game driver) but UNNAMED.* The honest verdict
-moves from `UNCHARACTERIZED` to `UNNAMED`.
+*characterized (driver posture, no game driver) but UNNAMED and with NO SEPARATE VRAM
+LEDGER.* The honest verdict moves from `UNCHARACTERIZED` to `UNNAMED`.
 
 Note the launcher (`com.sec.android.app.launcher`) is the single largest GPU memory
 consumer at 55.6 MB — more than surfaceflinger. That is worth remembering before any
@@ -147,3 +149,31 @@ consumer at 55.6 MB — more than surfaceflinger. That is worth remembering befo
   by any evidence** — those are separate owner tokens with no confirmed lineage, and I
   asserted a narrative without probing for it. Removed. The tokens are treated as
   independent requests, which is all that can be established.
+## CORRECTION (2026-12-02, later the same day) — "~238 MB of global GPU memory" is RETRACTED
+
+The original §3 above read the `dumpsys gpu` "Global total: 249585664 (~238 MB)" as the
+GPU's memory and called the GPU "partially characterized" on the strength of it. **That
+reading is wrong and this section corrects itself.**
+
+`wiki/MEMORY-LEDGERS-ZRAM-VRAM-39BIT-20261202.md` (same day, measured live) establishes:
+
+1. **The number moves across reads.** It was 249,585,664 B on one reading and ~222 MB on
+   another a few minutes later. A capacity does not move.
+2. **Its per-process list is not a memory map.** It counts `magisk`, `shizuku` and
+   `permissioncontroller` — processes with `createdGlesContext=0`, i.e. no GL context at
+   all. It is driver bookkeeping, not allocation.
+3. **There is no dedicated VRAM on this device.** The authoritative figure is
+   SurfaceFlinger's **"Total imported by gralloc: 146211.00 KiB" = 143 MiB**, drawn from
+   **system RAM**. The GPU has no separate memory ledger; `dumpsys gpu`'s total is not one.
+
+So the correct statement is: **the GPU is UNNAMED (no make/model exposed at uid 2000) and
+has NO dedicated VRAM — its graphics memory is gralloc allocations out of system RAM.**
+The ~238 MB figure is retained here only as evidence of what the driver reports, never as
+a capacity.
+
+Confirmed the same day: `/dev/dri/card0`, `card1`, `renderD128`, `renderD129` exist
+(major 226); Vulkan 1.3 with 44 clean loads; both Game Drivers unsupported; devfreq nodes
+`mif`, `int`, `intcam`, `disp`.
+
+**NOT CLAIMED:** the GPU's make or model. Still UNVERIFIED — no readable interface
+exposes a vendor string, and it is not guessed.
