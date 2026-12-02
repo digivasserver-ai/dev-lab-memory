@@ -130,3 +130,127 @@ tcp listeners: INCONCLUSIVE (Permission denied in proot)
    the fix is always the same shape — an independent pattern-based watcher with a
    heartbeat, never a pidfile.
 4. Keep `~/devlab_orient.log` append-only and bounded; it is the boot narrative.
+---
+
+## 7. DEFECT-62 — I broke the live opencode config twice (fixed, VERIFIED)
+
+Owner symptom: *"my opencode build and plan mode dont have additions."* Cause was mine.
+
+While registering the new doc in `/root/.config/opencode/opencode.jsonc` I inserted
+text into the config **twice without parsing it first**, producing an invalid
+JSONC (a `},,` double comma, then a missing trailing comma). An invalid config
+means **every newly started session** — which is what the build/plan tabs are —
+starts with **no `instructions` and no `references` at all**, while an
+already-running session keeps the context it loaded. That asymmetry is exactly
+what the owner saw.
+
+Root causes, both mine:
+1. I assumed the shape of the config three times and was wrong each time
+   (`instructions` is a **list of 5 always-on doc paths**; `references` is a
+   **separate top-level map**; the map is not in the order the display shows).
+2. I wrote the live file **before** validating it. The rule the lab already has
+   (F-011: write atomically) was not enough — the missing rule is
+   **validate-then-write**, and for a config that means parse before `os.replace`.
+
+Fix, and the verification that closes it:
+- restored from a known-good backup, then inserted into the top-level
+  `references` map by brace-matching its closing brace, **and only wrote after
+  `json.loads` succeeded**;
+- VERIFIED now: config parses, `references` = 76 with `termux-layer-focus-20261202`
+  present, and `MASTER_MAP.md` §6b lists 76 on-demand references including it.
+
+**Carry-forward: never write a live config (or any machine-read file) before
+proving it parses. Parse, then `os.replace`, then re-parse the file on disk.**
+
+## 8. Owner tokens 2026-12-02: "emulator and 2 translators" · "binary kernal shell"
+
+Answered with live probes (all read-only), because these tokens deserve evidence
+rather than interpretation.
+
+**"emulator"** — `adb devices -l` returns TWO entries, and **both are the same
+physical phone**:
+```
+192.168.1.68:44831   device product:r12sxxx device:r12s transport_id:2   (wireless, rotating)
+emulator-5554        device product:r12sxxx device:r12s transport_id:1   (USB)
+```
+`emulator-5554` is adb's **legacy default name for a transport that has no serial**
+— it is not a virtual machine and no emulator is running here. The identity rule
+(F-003) holds: `ro.product.device` = `r12s` on both, so authorisation follows the
+device, never the transport name.
+
+**"2 translators"** — the honest answer is that the device has **one bridge
+library and zero active ones**:
+- `/system/lib64/libnativebridge_lazy.so` exists (a lazy/no-op native bridge);
+- `ro.dalvik.vm.native.bridge` = `0` (empty) → no ARM↔foreign-ABI translation is
+  configured or active;
+- `/proc/sys/fs/binfmt_misc` is not mounted → no registered foreign-binary
+  interpreter.
+So there is **no qemu-user, no Houdini, no ndk_translation** on this phone, and the
+"2 translators" as a device-side count is **UNVERIFIED** — the owner's referent is
+needed. The two layers that genuinely *translate* in this lab are (a) **proot**,
+which translates a Linux syscall surface and fabricates a kernel/fake `/proc`, and
+(b) **the adb shell**, which translates every request into uid 2000
+`u:r:shell:s0`.
+
+**"binary kernal shell"** — three stacked facts, two of them fabricated:
+- kernel: the proot sees `6.17.0-PRoot-Distro` (fabricated — see
+  `wiki/LINUX-SIDE-VERIFY-20261202.md`); the device sees `6.1.162-android14-11`
+  (real). One phone, two "kernels".
+- shell: inside the proot `id` reports **uid 0 (root)** with groups 0/1077/1079/
+  3003/9997/20386/50386, while the same work on the device reports
+  `uid=2000(shell) ... context=u:r:shell:s0` with `1004(input), 1011(adb),
+  3003(inet), 3009(readproc)`. The proot's `root` is a translation, not a
+  privilege — the proot really runs as Termux's uid.
+- binary: the 1/0 packed `*_PREVIOUS_UI_STATE` bits live in `/data`, writable by
+  shell, and are configured-but-not-enforced — see
+  `wiki/BINARY-LAYER-IN-SILICON-MAP-20261202.md`.
+
+---
+
+## 9. "github parslemouth" thread — closed with evidence (2026-12-02)
+
+The archived INBOX entry (`archive/INBOX-2026-11.md:8440-8460`) left *"GitHub
+'parslemouth' project exploration incomplete"*. Closed:
+
+- **The artifact exists:** `/root/parselmouth.py` — 184 lines, 7 091 bytes, mode
+  755, dated Oct 3. Docstring: *"Parselmouth: speak plain tool-calls, get a
+  playbook. The mouth that speaks Parseltongue."* It compiles one-line orders
+  (`open pkg; wait 2000; shot; tap x y; text …`) into `/root/playbooks/*.yaml`
+  and optionally runs them, with `--list-verbs` and verbs for open/url/tap/hold/
+  swipe/text/key/wait/waitfor/shot/burst/record/bufstart/bufstop/notif/grant/
+  revoke/get/put/home/back/shade/qs.
+- **GitHub: no such repo.** `gh api search/repositories?q=parslemouth` →
+  `total_count: 0`, and no repo on `digivasserver-ai` matches `parse*|mouth*`.
+  So nothing was ever pushed — the thread was never a sync problem, it was a
+  **publish problem**, and it is still unpublished.
+- **It is an orphan:** not referenced by any `.sh`/`.md`/`.py` under `/root`
+  (excluding the memory repo) and **never git-tracked**
+  (`git log --all -- '*parselmouth*'` empty). Real work with no home — exactly
+  what F-018's data-location rule exists to prevent.
+- Recommendation, not action: give it a named home (`/root/parselmouth/`) and
+  commit it, if the owner wants the "GitHub project" to exist. Nothing was
+  changed here.
+
+## 10. "the processor is picking up traces of speed" — three samples disagree
+
+Honest answer, because the owner's phrase is closer to the truth than any of the
+lab's docs:
+
+| read | source | value |
+|---|---|---|
+| 1 728 000 (cpu0), 2 208 000 (cpu4/cpu7) | **adb shell** sysfs, this session | VERIFIED |
+| 1 536 000 (cpu0/2/4/6/7), min=cpu9 1 056 000 cur 1 344 000 | **proot** sysfs, this session | VERIFIED |
+| 1 440 000 on all three clusters | MEMORY-CORE / `wiki/SM-S721B-TUNING.md` / `wiki/GITHUB-PROFILE-AUDIT-20261202.md` | RECORDED (stale) |
+
+Three samples, three numbers, one device. The proot binds the **real** Android
+`/sys`, so the difference is not a proot fabrication — it is either a Samsung
+performance policy that moves (thermal/SODA/Interactive governor), or a read
+through different cpufreq paths. **A single "the CPU is capped at X" claim is
+therefore INCONCLUSIVE until N samples agree**; the honest statement is "the cap
+moves, in a 1.344–2.208 GHz band, and the advertised maxima 1.96/2.59/2.90 GHz
+are never reached".
+
+Related, measured in the same pass: the OpenCode link chain —
+`/usr/bin/opencode` → node **v26.13.1**, pty daemon pid 3115
+(`utime 0.1 s / stime 0.8 s`, sleeping) — so the harness itself is idle while the
+device does the work.
