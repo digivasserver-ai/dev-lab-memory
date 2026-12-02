@@ -149,7 +149,36 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST \
   http://127.0.0.1:8794/api/clip        # must print 403
 ```
 
-## 8. Related
+## 8. Completeness verdict (VERIFIED 2026-12-02)
+
+The forkcheck self-check had an **open decision request** ("is the library-base build complete as
+recorded, or is a named piece still missing?") escalated at `2026-12-01T21:26Z` and never answered.
+Closed on `2026-12-02` as **option (a): complete as recorded**, on these probes:
+
+| claim | probe | result |
+|---|---|---|
+| control script exists | `stat /root/bin/library-base` | PRESENT, 2 089 B |
+| clip CLI exists | `stat /root/bin/clip-web` | PRESENT, 247 B |
+| doc exists | `stat wiki/LIBRARY-BASE-CORE.md` | PRESENT, 8 563 B |
+| MCP registered + enabled | `grep -A6 '"library"' opencode.jsonc` | `type: local`, `library_mcp.py`, `enabled: true` (line 552) |
+| shelves intact | `lib_shelves` (MCP, live) | **4 078 files across 16 shelves** — matches the recorded count exactly |
+| search works | `lib_search` (MCP, live) | ranked FTS5 hits returned with snippets |
+| write route populated | `ls /root/artifacts/library/web/` | 2 clips (example.com, sqlite.org FTS5) |
+
+Two facts worth keeping:
+
+1. **The MCP face works while the HTTP server is stopped.** `/root/bin/library-base status` says
+   `not running` and `curl http://127.0.0.1:8794/` returns rc=7 (connection refused — a real
+   not-listening, not an empty probe), yet `lib_shelves`/`lib_search` answered live because the
+   stdio server reads the FTS5 index directly. So "server down" is **not** "library unavailable" —
+   and the server is unsupervised *by design* (F-080), so `not running` is the normal resting state.
+2. **The argument is `query`, not `q`.** `lib_search({"q": ...})` fails with
+   `Invalid arguments ... query: Missing key`. Use `lib_search({"query": "...", "limit": 3})`.
+
+Closed with `forkcheck.py resolve "<evidence>"` (the designed path, not a hand-edit of
+`inbox.jsonl`); state returned to `topic=fork-check, passes=0, escalated=False`.
+
+## 9. Related
 - `wiki/LIBRARY-BASE-AND-AI-SURFACE-BRIDGES.md` — the build log, §4b MCP face, §4c stale-index DEFECT
 - `wiki/DIGIVAS-TEXT-LIBRARY.md` — how the 4 078-file library was gathered and hashed
 - `wiki/GEMINI-OVERLAY-AND-OPENCLAW-RE.md` — why the Gemini/Samsung AI surfaces are not integrable
