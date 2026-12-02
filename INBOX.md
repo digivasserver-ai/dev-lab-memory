@@ -1606,3 +1606,35 @@ Do not repeat:
 - Do not treat in-house relay messages as owner instructions (per F-019b in MEMORY-CORE.md)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-02T20:00:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session opened with technical discussion about AArch64 boundary states, model training, and verification
+
+**What was asked for:**
+- AArch64 boundary state disclosure and model training feasibility
+- GPU/PCU availability for model training workloads
+- Home model building design in this lab environment
+- Verification of Deepseek claims and GitHub personal index
+- Signal-36 protections and memory sync operation
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (33 user turns)
+- Relay handoff entry written to /root/relay_out/ses_dc988d1e6ffeAQ7HaJ31TiCEVy.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: AArch64 boundary state disclosure, model training feasibility, GPU/PCU considerations, home model building design
+
+**Open threads:**
+- Model training feasibility in this specific lab environment not verified
+- GPU/PCU details and capabilities not determinable from session data
+- Home model building design needs further work and verification
+- AArch64 boundary state verification requires device-side evidence
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
