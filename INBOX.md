@@ -1080,3 +1080,34 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - Do not run the keeper guard from proot without first ensuring the pidfile and log infrastructure is in place; the guard branch was never staged in this session.
 - Do not assume the auto-scan commit includes all dirty runtime files; the map's "pending" count can be a mid-flight snapshot, not a real backlog.
 - Do not work from a truncated paste — always verify the full document content before acting on it.
+## 2026-12-02T08:15:00Z — relayed from ADB r37.0.3 on aarch64 (ses_dca27ed63ffeaC19MqIVSNOxK8)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Session focused on ADB version investigation and aarch64 compatibility
+- Signal-36 protections (trap '' 36) in place per F-010
+
+**What was asked for:**
+- Investigate ADB r37.0.3 availability on this aarch64 proot
+- Determine if official Platform Tools build exists for ARM architecture
+- Verify working ADB version and evidence from extracted artifacts
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (2 user turns)
+- Key finding: Both ADB binaries available are the same 37.0.0 pre-release from openSUSE's 'android-tools' package
+- Artifact verification: downloaded Platform Tools zip is genuine (9,571,024 bytes, source.properties says 'Pkg. Revision=37.0.3'), extracted cleanly but cannot execute on ARM — no official aarch64 Linux build exists; Google ships Linux as x86-64 only
+- Working adb is 37.0.0p1-android-tools (aarch64, interpreter '/system/bin/linker64')
+- 'adb pair -qr' returns nothing (no such flag), confirming QR pairing feature absent here
+- No files changed in memory repo, no scripts modified, no commits or tags made
+
+**Open threads:**
+- Official aarch64 Platform Tools build not available — work with distro's android-tools package (37.0.0)
+- QR pairing feature confirmed absent; no alternative pairing flag found
+- Model training feasibility in this specific lab environment not verified (from prior session)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
