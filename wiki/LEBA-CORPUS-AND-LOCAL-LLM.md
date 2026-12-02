@@ -202,3 +202,45 @@ already-written images, so a kill costs one screenshot.
    the way `device-control` exposes UI actions.
 4. Optional: embed with a small ONNX model for semantic recall; BM25 misses
    paraphrase today.
+
+## 7. Live process check — "is a local GGUF model running?" (2026-12-02 ~10:0xZ)
+
+**Answer: the server is up, no model is resident.** One batched probe (signal-36
+exposure = spawn count), all read-only.
+
+- **VERIFIED** `ollama serve` running — pid 19382, ppid 16714 = `/bin/bash
+  /root/loop_watchdog.sh --daemon`, state `Ssl`, RSS ~11 MB. So it is the
+  supervised service, not a hand-started process.
+- **VERIFIED** the HTTP API answers: `GET /api/ps` → `{"models":[]}` and
+  `ps --ppid 19382` → **no child**, i.e. **no GGUF is loaded into RAM** (ollama
+  runs a loaded model as a child runner process; there is none).
+- **VERIFIED** `GET /api/tags` + `ollama list` → 3 registered models:
+  `granite4.2:3b` 2.2 GB (11 h old), `qwen25-coder-3b:latest` 2.1 GB,
+  `qwen3:0.6b` 522 MB. `ollama version 0.40.19`; `/root/.ollama/models` = 4.6 GB.
+- **VERIFIED** the loose GGUF on disk is byte-identical to a registered blob:
+  `/root/models/qwen2.5-coder-3b-instruct-q4_k_m.gguf` sha256
+  `724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7` =
+  blade `sha256-724fb256…`, 2 104 932 800 bytes. Confirms §5 line 102: the gguf
+  was imported, not merely downloaded.
+- **VERIFIED** no llama.cpp toolchain: no `llama-cli` / `llama-server` /
+  `llamafile` on PATH, nothing matching in `/root/tools`. Ollama is the only
+  GGUF runtime here.
+
+**Restart churn — characterised, cause INCONCLUSIVE.** `ollama local llm DOWN`
+appears **50 times** in `/tmp/loop_watchdog.log` (log spans 2026-11-06 →
+now, 6 630 total DOWN events across all 37 services), 16 of them since
+2026-11-30. Every single one coincides with a **fleet-wide wave** — the same
+minute carries 2–13 other services going DOWN and being restarted (e.g.
+2026-12-02T09:54:20: ollama + marketing loop + device-control/kazang/social/
+meta-business MCPs + social listening + leba relay + fork-check relay +
+whatsapp bridge). So this is **not an ollama/model fault**; it is the known
+whole-fleet restart pattern (signal 36 / keepalive re-entry territory — see
+`wiki/SIGNAL-36.md`, MEMORY-CORE F-039b). Reading an ollama restart in isolation
+as "the local model crashed" is the wrong attribution.
+
+Repro (read-only, one spawn):
+
+    trap '' 36; ps -o pid,etime,rss,stat -p $(pgrep -f 'ollama serve' | head -1)
+    curl -sS --max-time 3 http://127.0.0.1:11434/api/ps      # {"models":[]} = nothing resident
+    curl -sS --max-time 3 http://127.0.0.1:11434/api/tags    # registered models
+    grep -E 'ollama local llm (DOWN|restarted)' /tmp/loop_watchdog.log | tail

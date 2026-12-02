@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-12-02T09:08:32Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-12-02T09:59:23Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -33,10 +33,10 @@
 | `ses_e11f60ab2ffeLSE9bTWVAtWW8b` | build | Main Build (build-mode tab) | builds, APK triage, product mapping, catalog, prescriptions | 2026-11-18T13:56:20Z |
 | `ses_e11abce9bffeO8XtmyMpINEG2F` | build | Build (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_de1e86cfeffealKkRqvoqbJVkI` | build | Continuity Build (V3 + Sentinel T-10) | V3 integrity fixes A-G, Sentinel T-10 heartbeat chain + refinement, continuity docs | 2026-11-28T19:11:51Z |
-| `ses_e14599f49ffeBjpTdeFcPP0ppr` | legacy | STALE nested rep desk |  | 2026-11-18T13:56:27Z |
 | `ses_e11e0f579ffeKjJlX7xuydJyEY` | ops | Field Manager (relay/flow supervision) | relay routing, healthchecks, flow endpoints, ops answers, docs | 2026-11-18T13:56:13Z |
 | `ses_e157920e5ffez18XptiQmXZE6Q` | owner | Owner TUI (final authority) | spend approval, policy, credentials | 2026-11-18T13:59:17Z |
 | `ses_e11e06607ffeUkwIvLAobawTSZ` | sales | sales-rep-active | whatsapp relay replies, order intake, customer conversation | 2026-11-21T05:29:59Z |
+| `ses_e14599f49ffeBjpTdeFcPP0ppr` | sales | Nested sales desk (post 2026-12-02 restart) -- ACTIVE sender | whatsapp relay replies, order intake | 2026-12-02T09:59:22Z |
 | `ses_e11f43bbfffeX4m1Vq6aJg6leu` | sales | Sales (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_e05a4e30affe5izYMQVi1CgY1G` | sales | Sales Rep (customer-facing) — ACTIVE | whatsapp relay replies, order intake, customer conversation | 2026-11-20T19:15:54Z |
 
