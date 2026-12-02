@@ -51,7 +51,7 @@ capability is a *policy* cap, not a thermal one.
   High/Maximum), not a settings write.
 
 **Consequence for every number below:** 476 Mops/s at 1.44 GHz is ≈3.0 cycles per
-dependent multiply-add, which is exactly the Cortex-X3's multiply latency. The silicon is
+dependent multiply-add, which I then attributed to the Cortex-X3's multiply latency. **REFUTED 2026-12-02:** the MIDR on this device reads `0x410fd821` for cpu9 = part `0xd82`, and the kernel's own table (`arch/arm64/include/asm/cputype.h`) gives `ARM_CPU_PART_CORTEX_X3 0xD4E` and `ARM_CPU_PART_CORTEX_X4 0xD82`. So the prime core is a **Cortex-X4** (ARMv9.2 — the Features line carries `sve2 svei8mm svebf16 bf16 i8mm dgh wfxt`, which X3/A715 do not have). A latency measurement was weaker evidence than the register. The silicon is
 fine; the clock is restricted. Roughly **2.2x of single-core throughput is sitting
 unused** — but raising it means more heat and battery drain on a phone that is already
 being force-stopped and rebooted, so it is documented, not enabled.
@@ -61,13 +61,13 @@ being force-stopped and rebooted, so it is documented, not enabled.
 | property | value |
 |---|---|
 | SoC | `s5e9945` Exynos 2400, 10 cores |
-| cluster 0 | 4x Cortex-A520, hw max 1.959 GHz, capped 1.44 GHz |
-| cluster 1 | 3x Cortex-A720, hw max 2.592 GHz, capped 1.44 GHz |
-| cluster 2 | 2x Cortex-A720, hw max 2.900 GHz, capped 1.44 GHz |
-| cluster 3 | 1x Cortex-X3, hw max 3.110 GHz, capped 1.44 GHz |
+| cluster 0 | 4x Cortex-A520 (0xd80), hw max 1.959 GHz, cap = **timestamped, see note** |
+| cluster 1 | 3x Cortex-A720 (0xd81), hw max 2.592 GHz, cap = **timestamped, see note** |
+| cluster 2 | 2x Cortex-A720 (0xd81), hw max 2.900 GHz, cap = **timestamped, see note** |
+| cluster 3 | 1x **Cortex-X4** (part 0xd82), hw max 3.110 GHz, cap = **timestamped, see note** |
 | governor | `energy_aware` (all clusters) |
 | MemTotal | 7 397 720 kB (7.06 GiB usable) |
-| zram | 6.00 GiB, `lzo-rle` active, backing `/dev/block/loop57` |
+| zram | **12.00 GiB** `disksize` (was recorded as 6 GiB — stale), `lzo [lzo-rle] lz4 zstd`, 4.32 GiB orig -> 1.09 GiB compressed (4.27x), 1.16 GiB resident; 4.44 GiB currently swapped |
 | build reports | Android **17** (MEMORY-CORE says 16 — live `ro.build.version.release` wins) |
 
 ## 4. CPU throughput (VERIFIED)
