@@ -1419,3 +1419,11 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - **decision needed:** is the library-base build considered complete as recorded, or is a named piece still missing?
 - **what was done:** library base (8794) + `mcp.library` + `lib_clip`/`lib_search` + AI Select clipboard chain; structured into opencode core (`MEMORY-CORE.md` F-080..F-085, `wiki/LIBRARY-BASE-CORE.md`).
 - **loop behaviour now:** asking stops; the topic moves to reading device data. Machine copy: `/root/forkcheck/inbox.jsonl`.
+
+## 2026-12-02T12:45:00Z — relayed from Portfolio from screen recording (ses_dc9446bf1ffent9EYm7G9WQPRN)
+
+- Context: Lab in normal state — aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37, memory layer active, MASTER_MAP.md supervised by loop_watchdog.sh with 36 services (F-036), Signal-36 trap '' 36 in place (F-010)
+- What was asked: Session opened with request to extract data from screen recording and build a portfolio; quickly pivoted to creating/updating `AGENTS.md` for a repository, providing compact-agent-ramp guidance (7 user turns, turns 2-6)
+- What landed: Session messages extracted from `/root/.local/share/opencode/opencode.db` session_message table (7 user turns); house-style relay handoff entry written to this file; not determinable whether any AGENTS.md file was actually written to disk — session ended with "continue" (turn 7)
+- Open threads: AGENTS.md creation/update status unresolved; screen-recording-to-portfolio pipeline not built in this session; "continue" indicates unfinished work
+- Do not repeat: This exact screen-recording-extract-to-AGENTS.md guidance flow; avoid re-polling the same 7-turn AGENTS.md template; next session should clarify whether the goal is discussion or actual file creation
