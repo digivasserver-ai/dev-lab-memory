@@ -43,9 +43,9 @@ the supervised one at `/root`). Nothing was deleted, moved, or altered.
 
 A content sweep (ELF magic behind a non-binary extension) across `/sdcard/Download`,
 `/data/local/tmp`, `/tmp/opencode`, `/root/bin` and the deeper `.ko` sweep found **19
-loadable kernel objects**, from two known open-source projects:
+loadable kernel objects — **19 file entries / 17 unique modules across THREE families** (the count was wrong on its first pass, which said "two projects, 2 + 8" and missed a whole family):
 
-- **2 × `kernelpatch-lkm`** (`android12-5.10_kernelpatch.ko` 172,448 B,
+- **2 × `kernelpatch-lkm`** in 4 file entries (`android12-5.10_kernelpatch.ko` 172,448 B,
   `android17-6.18_kernelpatch.ko` 179,296 B; both mtime 2026-11-22 22:36) — strings
   `vermagic=5.10.252-dirty` / `6.18.32-4k-…` and **"kernelpatch-lkm: patch
   sys_call_table[%d] failed: %d"**. The sys-call-table-patching module is the canonical
@@ -111,3 +111,13 @@ it is RE target material it is legitimate and worth a note in the record; if it 
 - **UNVERIFIED:** whether `/root/evil-opencode` poses any operational risk — it is source
   and not running, but its git history has not been read.
 - **NOT CHECKED, on purpose:** no file was deleted, moved, scanned further, or executed.
+## CORRECTION to the module count (2026-12-02, final grouping pass)
+
+The first pass reported "2 × kernelpatch + 8 × nuke from two projects". The completed
+grouping shows **19 file entries / 17 unique modules across three families**: 2 unique
+`kernelpatch-lkm` duplicated into 4 files (Download + WhatsApp media), 8 `nuke-*`, and
+7 `hybridmount-*` — the last family was missed entirely on the first pass.
+
+**ANOMALY, INCONCLUSIVE:** two `find` walks inside the same script returned 19 file
+entries but 20 unique basenames — impossible for a static set, so the file set moved
+between the two walks. Not chased. Re-take the count before quoting it as a fact.
