@@ -1669,3 +1669,42 @@ Do not repeat:
 - Do not skip `trap '' 36` first line on any new script (F-010)
 - Do not assume mirror parity without running `memory sync` and checking both remotes with `rev-list`
 - Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-12-02T19:42:35Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010; watchdog running 39/39 services
+- Session started with model/dataset questions, shifted to AArch64 boundary state and rampart feature decoding
+- 51 user turns covering: signal 36 mapping (bionic vs glibc), dataset "in-set" verification, jadx deobf defects, library surface state, device hardware map, memory sync status
+
+**What was asked for:**
+- Verify claims from DeepSeek-pasted text about architectural boundary states
+- Run memory sync and check GitHub personal index
+- Check device and lab build state (rampart, jadx, cpu/storage/gpu dumpsys)
+- Create a document to paste into AI for theory verification
+- Explore boolean logic, code knowledge limits, and AArch64 boundary state disclosure
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (51 user turns)
+- Relay handoff entry written per house style (INBOX.md)
+- Memory sync probe initiated (memory sync command dispatched)
+- Device build verified: SM-S721B/r12s, Android 17/SDK 37, build S721BXXUFEZJ6
+- Signal 36 mapping researched: bionic SIGRTMIN=35 → signal 36 = BIONIC_SIGNAL_PROFILER; glibc SIGRTMIN=34 → signal 36 = SIGRTMIN+2
+- Rampart feature table decoded via settings_decipher --anchor 140100000: 23/23 rows, ANCHOR idx 15, rc 0
+- Library surface checked: /root/artifacts/library intact (4,084 files); LEBA corpus db 196MB, 84,080 chunks
+- jadx deobf defect confirmed: 87 classes with "Failed to restore enum class", 31 full visitor errors; writer y5/c.java:595 found
+- CPU/storage/gPU dumpsys captured: load ~22 on 10 cores, opencode serve 533MB RSS, data free 14%, GPU 238MB
+
+**Open threads:**
+- Model training feasibility in this specific lab environment not verified
+- GPU/PCU details and capabilities not determinable from session data
+- Home model building design needs further work and verification
+- Signal-36 trap '' 36 compliance on new scripts (F-010)
+- Whether "in-set" dataset is finalized/locked or model running in-set changes next step
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
+- Do not read a null/empty result as a match (F-012)
