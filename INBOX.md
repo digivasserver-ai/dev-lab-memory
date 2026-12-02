@@ -1303,3 +1303,37 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume model training capabilities without lab-specific verification
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
+## 2026-12-02T11:18:42Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37, Tailscale 100.76.192.70
+- loop_watchdog.sh supervises 36 services; memory repo at /root/dev-lab-memory with GitHub+GitLab mirrors
+- Kazang session expired (response_code 8, re-auth gated via /root/kazang_reauth.sh), balance R0.00
+- Signal-36 trap '' 36 active per F-010
+
+**What was asked for:**
+- Investigate a claimed "60-state F-ID boundary matrix" / AArch64 translation-layer state leak on the S24 FE
+- Determine whether an unprivileged, non-rooted read of architectural boundary state is possible
+- The session opened with conversation about dataset finalization, vendor pitches, and memory-snooping mitigations
+
+**What landed:**
+- Verified /proc/kcore does not exist on either layer (device adb shell uid 2000: "No such file or directory"; proot: same). CONFIG_PROC_KCORE is not set — VERIFIED wiki/PROC-KCORE-PROOT-ANDROID-PROBE.md
+- Verified /dev/mem and /dev/kmem absent on both layers
+- Searched /root for "F-ID", "60-state", "boundary matrix", "translation boundary" across wiki, artifacts, skimatic_sandbox — no such dataset exists anywhere
+- Confirmed skimatic_sandbox is a local delay-veto PoC (9/9 tests passed, stdlib-only simulation), not a device capability; does not touch /proc/kcore or the phone
+- Probed /proc/self/auxv: AT_HWCAP = 0xefffffff (standard aarch64 HWCAP, documented ABI, not a leak)
+- Confirmed even uid 2000 (adb shell) gets DENIED for /proc/kcore, /proc/kallsyms, /proc/kmsg; hidepid=invisible on /proc
+- The "60-state F-ID boundary matrix" claim has no artifact: never created, never present on disk
+- Derived rule: absence of /proc/kcore (compiled out) + denied unprivileged reads = the entire "400ms delay after opening /proc/kcore" discussion from the prior AI is moot on this device
+
+**Open threads:**
+- No unprivileged kcore read PoC exists; the claim is refuted on this hardware
+- Whether any other architectural state is readable at the translation boundary (beyond documented /proc/self/auxv / /proc/cpuinfo) — not determinable from current data, would require new device-side probe
+- Mirror parity between GitHub/GitLab not verified in this session; would need `memory sync` run
+
+**Do not repeat:**
+- Do not treat empty/killed probe results as conclusive — report as INCONCLUSIVE (F-012, MEMORY-CORE.md)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data (F-012)
+- Do not treat the "400ms delay after /proc/kcore" mitigation as applicable to this device — /proc/kcore is compiled out, CONFIG_PROC_KCORE not set (VERIFIED)
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
