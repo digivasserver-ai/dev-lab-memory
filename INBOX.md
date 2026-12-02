@@ -1708,3 +1708,81 @@ Do not repeat:
 - Do not assume model training capabilities without lab-specific verification
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
 - Do not read a null/empty result as a match (F-012)
+---
+
+## 2026-12-02T20:12:00Z — session calm-comet, "AArch64 boundary state disclosure" (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Session:** 2026-12-02 11:15:10 UTC → 20:08:57 UTC (~8h54m), 484 messages, 50 owner turns,
+tokens in 2,780,730 / out 174,834 / reasoning 140,021. Full record with BOTH sides
+(owner turns verbatim + my replies) is in `wiki/SESSION-CALM-COMET-20261202.md`.
+
+**Why this entry exists.** The owner asked to *"re-create notes with own replys add to
+memory"* after finding that the lab's relay summaries recorded the request and omitted the
+finding — a real defect in the memory layer. This is the first session record written with
+both sides.
+
+**What was asked for (50 turns, condensed):** signal-36 identity · verify the pasted
+"unprivileged AArch64 translation-boundary state leak" claims · GitHub profile + site audit
+· Dev-Lab init · recreation of documented events · Rampart · "binary layer in the silicon"
+· notification access (×2) · battery charging notification · jadx/Rampart · the AArch64
+boundary fragment · "ord"/"wordlibray" · device architecture + specs · "how to connect you
+to the web, a model said you're hallucinating your own state" · a paste-able verification
+packet · pristine-code evidence · CPU/storage/GPU dumpsys · PureShell · monkey · process
+census · the last screen recording · pkg/zypper updates · proot-distro login · v3 ·
+KNOLLAGE/mem-sync/docs-inbox · the SM-T285 tablet · the pybridge/port-watchdog system ·
+"read your own output" (×2).
+
+**What landed (the replies, each documented in its own wiki entry):**
+- **Signal 36:** sender is `traced_perf` (uid 9999, SI_QUEUE, `BIONIC_SIGNAL_PROFILER`);
+  glibc `rtmin=34` confirmed by compiling and printing it, so 36 is SIGRTMIN+2 *on the
+  victim side* and unused — which is why it terminates. Kills only inside a profiling
+  window. Owner's numbering analysis was correct and is now measured.
+- **Rampart:** 45 persisted keys extracted from pristine smali (lab had 12–13), 16 live
+  and 0, 29 absent; **the writer found** — `arrayListZ.set(bVar.d, str)` at `y5/c.java:595`
+  where `bVar.d` is the enum ordinal; **jadx invented 2 constants** (EF1/EF15) to cover its
+  own failed enum pass, and the smali contains neither.
+- **Architecture:** MIDR `0xd80`/`0xd81`/`0xd82` = A520/A720/X4, corroborated by the device
+  tree's 4/3/2/1 cpu-map and externally by kernel `cputype.h`. **`SM-S721B-TUNING.md` is
+  wrong on the big core** (says X3 from a latency measurement; X3 is 0xD4E, the device
+  reads 0xD82). **The CPU cap moved three times in one day.**
+- **The proot lies twice:** `uname` and `/proc/version` both fake the kernel; 6 `/proc`
+  files frozen, 2 live, 3 denied; the frozen value is identical *across the OTA reboot*,
+  so the snapshots are written once, not per boot.
+- **CPU/storage/GPU:** load ~22 on 10 cores with **proot at 81% (59 points kernel)**;
+  app data 125.8 GB = 2.6× the apps; GPU moved UNCHARACTERIZED → **UNNAMED** (~238 MB,
+  system driver, no updatable game driver).
+- **Process census:** 976 device-layer processes vs the proot's 115; `opencode serve
+  --service` at ~521 MB is the device's largest process.
+- **Notification access:** 5 listeners not 7 (two revoked, not uninstalled); **the work
+  profile is gone** (`pm list users` → user 0 only); clipboard-access notification off
+  while PrivacyDashboard is installed and unreadable to shell.
+- **Library:** LEBA DB is 196 MB / 84,080 chunks (wiki stale ~15×); the library base was
+  **down**, taking all five `mcp.library` tools with it — started and verified serving.
+- **PureShell:** the prototype doc's forkpty root cause is **contradicted** (child holds
+  `tty_nr=34821`, a real pty) but it is still not a working shell.
+- **Lab health:** 39/39 services up, parity clean, four post-reboot recoveries in ~9 s.
+- **Updates:** 1 pending zypper update; **proot itself upgraded to 5.1.107.104 today**,
+  which scopes every earlier layer-dependent finding to the old version.
+
+**Twelve errors I made and corrected — the reusable part:** `enabled=0` read as disabled
+(it is DEFAULT) · `58` read as a notification count (a grep line-count) · `ord` misread ·
+"the index IS the LEBA DB" asserted before the source check · A520/A720/X4 written as fact
+while labelled inferred · two jadx files reported MISSING from my own wrong path · "the
+watchdog recursively spawns itself" (bash subshells) · "DEFECT-A has recurred" (T4's
+predicate is `trailing < REVS_PER_DIGEST`, the anchor is at a window boundary) · an
+invented token lineage · the devscope breach over-stated (monkey is the prescribed
+launcher and the gate would have authorised) · a nested-shell quoting fault read as an
+empty result · and searching only user messages, which is why yesterday's findings stayed
+hidden until the assistant-text schema was inspected.
+
+**Open threads:** the four GitHub profile edits (owner-side) · `SM-S721B-TUNING.md` core
+names + cap · the doc drifts (LEBA figures, F-030, server.py's docstring) · the signal-36
+profiling-window experiment (devscope + owner go) · the SM-T285 tablet (needs a tap on the
+tablet) · the GPU's make/model · the standing `/proc`+`/sys` read-surface sweep.
+
+**Do not repeat:**
+- Never read a label instead of the predicate behind it.
+- Never search only user messages for a past finding; assistant text is in `content[]`.
+- Never quote a number as a fact without its layer and its timestamp.
+- Never let an instrument between you and the source stand in for the source.
+- Never upgrade "not now" into "not relevant", and never file a defect the code would refuse.

@@ -1,4 +1,4 @@
-ked# Session record — calm-comet, "AArch64 boundary state disclosure" (2026-12-02)
+# Session record — calm-comet, "AArch64 boundary state disclosure" (2026-12-02)
 
 **Session:** `ses_dc988d1e6ffeAQ7HaJ31TiCEVy` · slug `calm-comet` · title *AArch64
 boundary state disclosure* · agent `build` · model `stepfun-ai/step-5-preview`
