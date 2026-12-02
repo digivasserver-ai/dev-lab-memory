@@ -1875,3 +1875,19 @@ name first. A closed case's identity is worth more than a fresh wall.
 - Do not treat empty/killed probe as conclusive — report INCONCLUSIVE per F-012
 - Do not assume CPU cap is stable — it moves; any sample is timestamped, not constant
 - Do not conflate proot-faked /proc with device-reality; use adb for live device queries when needed
+## 2026-12-02T22:55:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab active: memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36 services; Samsung SM-S721B, aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37; signal-36 trap '' 36 in place per F-010
+
+**What was asked for:**
+- User explored AArch64 boundary state disclosure, Rampart binary layer, signal 36 mapping (proot vs Android); secret binary hunting; GPU/ZRAM memory configs; AArch64 virtual address space
+
+**What landed:**
+- Session transcript extracted from /root/.local/share/opencode/opencode.db session_v2 table (89 user turns); no files changed in memory repo, no scripts modified, no commits or tags made; user intent documented: AArch64 boundary exploration, Rampart analysis, signal 36 mapping, GPU/ZRAM configs
+
+**Open threads:**
+- AArch64 boundary state verification from inside proot — host-side evidence needed; Rampart writer location and binary-layer intent not resolved; GPU/ZRAM mem_limit unreadable from proot; secret binary hunting no definitive findings; signal-36 root cause UNVERIFIED
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012); do not skip `trap '' 36` on any new script; do not manufacture findings — write "not determinable" if not evident from data; do not assume mirror parity without `memory sync`
