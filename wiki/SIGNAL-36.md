@@ -201,6 +201,86 @@ it was never force-stopped; it exited by its own idle timeout.
 
 ---
 
+## LIVE SENDER CAPTURE — 2026-12-02 (RECORDED, pid-resolved, with a screen recording)
+
+This closes the 2026-11-19 capture with something it lacked: the sender resolved **by pid
+correlation against a simultaneous `ps` sweep**, not inferred. Owner asked to *"strengthen
+the PoC on these with recordings"*; gate passed (`devscope r12s --class state` ->
+`authorised`), perfetto is runnable as shell.
+
+### The victim
+
+A static aarch64 binary (glibc-static — a glibc-*dynamic* binary fails with ENOENT on
+bionic, which cost one run) installing `SA_SIGINFO` on 36 and forking 30-40 children that
+report `si_pid`/`si_code`/`si_uid`. Source, the binary and the perfetto config are kept at
+`/root/artifacts/sig36-poc/`.
+
+### The window trigger
+
+`linux.perf` + `callstack_sampling` via perfetto. The config **must live in
+`/data/misc/perfetto-configs/`** — perfetto refuses a config under `/data/local/tmp` with
+`errno 13 Permission denied` and names that directory itself. Also: `callstack_sampling`
+has **no `scoped_memory` field**; including it makes perfetto bail with
+`No field named "scoped_memory" in proto CallstackSampling`.
+
+### The capture
+
+Two runs, two different sender pids (consistent with `traced_perf` being started per
+window and exiting on idle timeout):
+
+```
+run 1: CHILD pid=17977  SIG36  si_pid=17597  si_code=-1  si_uid=9999   (hits=1 of 30)
+run 2: CHILD pid=24667  SIG36  si_pid=24242  si_code=-1  si_uid=9999
+       CHILD pid=24682  SIG36  si_pid=24242  si_code=-1  si_uid=9999
+       CHILD pid=24695  SIG36  si_pid=24242  si_code=-1  si_uid=9999
+       CHILD pid=24689  SIG36  si_pid=24242  si_code=-1  si_uid=9999
+```
+
+And the `ps` sweep running **at the same moment** as run 2:
+
+```
+$ sort -u ps.txt | grep nobody
+ 1424 nobody       android.hardware.memtrack-service.exynos
+ 1529 nobody       traced_probes
+ 1532 nobody       traced
+24242 nobody       traced_perf          <- the si_pid, named during the window
+```
+
+**Therefore the sender is `traced_perf`, uid 9999 (nobody), pid 24242 — observed, not
+inferred.** `si_code = -1` is **SI_QUEUE**, i.e. `sigqueue()`, not `kill()`. And the
+mechanism is confirmed on the device side: `traced_perf.rc` carries
+`capabilities KILL DAC_READ_SEARCH` with `user nobody`, and `init.svc.traced_perf` flipped
+`stopped -> running -> stopped` around the trace.
+
+### The model, now demonstrated in both directions
+
+| window | result |
+|---|---|
+| closed (`init.svc.traced_perf=stopped`) | **0/20** deaths, `hits=0` |
+| open (perfetto `linux.perf` + `callstack_sampling`) | children signalled, sender captured |
+
+### Recordings and traces (all preserved)
+
+- `/root/artifacts/sig36-poc/out-run1.txt` (2,731 B) and `out-run2-resolution.txt`
+  (3,613 B) — the capture logs;
+- `/root/artifacts/sig36-poc/poc-run1.mp4` (1,916,251 B) — a **screen recording of the PoC
+  running** with the window open, exactly what the owner asked for;
+- `sig36.pbtxt`, `victim.c`, `victim_static` — the reproducible artefacts;
+- on the device: two perfetto traces (~11 MB each) at
+  `/data/misc/perfetto-traces/sig36_poc` and `sig36_poc2`, plus the config at
+  `/data/misc/perfetto-configs/sig36.pbtxt`.
+
+**Cleanup owed:** those device-side traces and the config are state this probe created. The
+2026-11-19 record deleted its traces afterwards; these two have not been. Offer, not done
+unasked.
+
+### What this adds beyond 2026-11-19
+
+The earlier capture had `si_uid=9999` and a pid resolved after the fact. This one has the
+pid resolved **during** the window by a concurrent sweep, a second independent pid for
+reproducibility, a screen recording, and the two probe traps documented (config directory,
+and the `scoped_memory` field) so nobody repeats them.
+
 ## OWNER THEORY CHECK — 2026-12-01 (re-measured, window model confirmed again)
 
 **The owner's stated theory:** *"if google running processes pick up a mix of code running apps and
