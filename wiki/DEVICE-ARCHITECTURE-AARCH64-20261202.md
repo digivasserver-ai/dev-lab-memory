@@ -132,7 +132,8 @@ question conclusively:
 - **DEFECT (doc drift):** `SM-S721B-TUNING.md` §3/§4 core names; also its 1.44 GHz cap,
   valid only as a timestamped sample.
 - **INFERRED, not probed:** little-endianness (`getconf BYTE_ORDER` unsupported by
-  toybox); the A520/A720/X4 name mapping from ARM part numbers.
+  toybox). The A520/A720/X4 name mapping is **now VERIFIED externally** via section 6
+  (kernel `cputype.h`: A520=0xD80, A720=0xD81, X4=0xD82), no longer inference.
 - **INCONCLUSIVE:** GPU capability; whether the cap's drift is load- or policy-driven
   (no second reading yet to correlate).
 - **NOT CHECKED:** L1/L2/L3 cache sizes and `cpuid`-style cache geometry (the
@@ -156,8 +157,9 @@ topology: the device tree, the MIDR part numbers, and the per-cluster hardware m
 The vendor core **names** are NOT readable: on every CPU node, `name`, `compatible` and
 `capacity-dmips-mhz` all return empty for uid 2000 (the properties are listed as present
 in the node directory, so this is a read-permission limit on their values, not a missing
-property). So the A520 / A720 / X4 names remain **INFERRED** from ARM part numbers plus
-the ARMv9.2 feature set, and the doc says so rather than asserting them.
+property). So the A520 / A720 / X4 names were **inferred** from ARM part numbers plus
+the ARMv9.2 feature set when first written — and that inference was then CONFIRMED
+externally in section 6, so the names now stand on evidence rather than on reasoning.
 
 
 ## 6. How the part numbers were verified externally (the web route, measured)
