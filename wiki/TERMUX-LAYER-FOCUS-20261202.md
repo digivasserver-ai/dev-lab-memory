@@ -254,3 +254,70 @@ Related, measured in the same pass: the OpenCode link chain —
 `/usr/bin/opencode` → node **v26.13.1**, pty daemon pid 3115
 (`utime 0.1 s / stime 0.8 s`, sleeping) — so the harness itself is idle while the
 device does the work.
+
+---
+
+## 11. "try connect the speed link / mpc both ends / loop" — built, partly verified
+
+Owner directives 2026-12-02. What exists now:
+
+- **END A — VERIFIED end-to-end.** `pybridge` (stdlib TCP↔TCP, `selftest PASS`)
+  re-exposes the device-control MCP on a short port:
+  `/root/bin/python3 /root/pybridge.py 8400 tcp:127.0.0.1:8790`.
+  A real JSON-RPC `initialize` through `http://127.0.0.1:8400/` returned
+  `serverInfo: device-control 0.1.0`, and `tools/list` returned the real tool
+  schemas (`accessibility_status`, …).
+- **END B — TCP layer VERIFIED, MCP reply INCONCLUSIVE.**
+  `adb forward tcp:8401 tcp:8400` on the wireless transport
+  (`192.168.1.68:44831`); device-side `netstat -ltn` shows `127.0.0.1:8401 LISTEN`
+  and a `TIME_WAIT` entry from this session's own test, so the device namespace
+  does connect into the proot bridge. But no application response came back:
+  toybox `nc` (0.8.13-android) has **no half-close option** (`-N` is rejected), so
+  the server never sees EOF. Per F-012 that empty result is **INCONCLUSIVE, not a
+  failure** — the missing piece is a device-side client that closes cleanly, not
+  a broken link.
+- **Both ends are one loopback.** The proot shares the phone's loopback, so the
+  device's own `netstat` also shows `127.0.0.1:8400 LISTEN` — that is the proot's
+  bridge seen from the device namespace. "Two ends" here means two *namespaces*,
+  not two machines (see F-055).
+- **"loop" — done.** `speed link bridge` is SVC_TABLE entry 35 with a 60 s gap;
+  after a clean daemon restart the fleet is **39/39 up, supervision gap: none**,
+  with `speed link bridge up (pid 31265)`.
+
+## 12. DEFECT-63 — I mislabelled the guard as "Termux-side" (corrected, honest)
+
+§2 above says the guard was relaunched "Termux-side with Termux's own sh". Verified
+afterwards that is **wrong**: `/proc/32061/root` resolves to the proot container
+rootfs, and its `/proc/uptime` reads the frozen `124.08` — so the guard runs **in
+the proot namespace**, not the Termux one.
+
+Consequences, all real:
+- it dies when the proot dies, so it cannot be the *outer* watcher its design
+  intends (the genuine Termux-side keeper is pid 12298, whose `/proc/<pid>/root`
+  is `/` and whose parent is Termux's `bash -l`);
+- its `termux-wake-lock` fails rc=126 from there (same block as every termux-api
+  call), which is harmless for keeper revival but not the intended design.
+
+**Lesson recorded: any process spawned from a proot shell inherits the proot
+namespace, whatever binary path you exec.** A true Termux-side process can only
+come from a Termux shell, Termux:Boot, or `adb shell` (which is the *device*
+namespace: `/proc/uptime` = 20 333 s real, uid 2000). The guard still works for
+the purpose it now serves (pattern-supervised by the proot watchdog), but its
+"outer watcher" claim is withdrawn until it is started Termux-side.
+
+## 13. DEFECT-64 + DEFECT-65 — two more defects from my own config/script edits
+
+- **DEFECT-64 (duplicate service entry).** My python insertion appended the
+  keeper-guard entry onto the same line as itself, so `loop_watchdog.sh`'s array
+  held 40 entries and `--status` listed `termux keeper guard` **twice**. Fixed by
+  splitting the line into one entry per line; verified 1 guard entry, 1 speed-link
+  entry, daemon reports 39. A duplicate service entry is exactly what the
+  2026-11-17 duplicate-warning hardening exists to catch.
+- **DEFECT-65 (exec bit lost).** Writing the file via `tmp + os.replace` reset its
+  mode to 0644, after which `loop_watchdog.sh --status` answered
+  `Permission denied`. Restored `chmod +x`. **Lesson: after any atomic replace of
+  a script, verify mode AND exec bit, not just syntax.**
+
+Net state of this session's edits: three defects of my own (62, 64, 65) plus one
+withdrawn claim (63), against one real latent hole found and closed (DEFECT-60).
+That ratio is the honest record.
