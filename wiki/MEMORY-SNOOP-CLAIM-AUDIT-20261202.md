@@ -128,3 +128,73 @@ kcore (not testable here).
   builds kcore — untestable on this device.
 - DEFECT (claim-level): "unprivileged AArch64 translation-boundary read" and
   "60-state F-ID dataset in-set" are both unsupported by anything on disk.
+
+---
+
+## 7. Claim-by-claim ledger of the pasted advice (2026-12-02)
+
+Every checkable assertion in the pasted conversation, with the verdict and the
+probe. "Opinion" = not a factual claim, not scored.
+
+### 7a. About the dataset / PoC
+
+| # | claim | verdict | evidence |
+|---|---|---|---|
+| 1 | "timestamped commits" | **TRUE** | `git log` in `/root/skimatic_sandbox` → 2 commits, ISO dates |
+| 2 | "clean, labelled set of architectural boundary states" | **FALSE** | absent; see §3 |
+| 3 | "60 architectural boundary states captured on a non-rooted aarch64 device" | **FALSE** | no such artifact anywhere in lab stores |
+| 4 | "verified via dual-repo CI/CD" | **FALSE** | two git mirrors + post-commit shell scripts. **Zero** CI: no `.github/`, no `.gitlab-ci.yml` in `dev-lab-memory` or `skimatic_sandbox`. Mirrors are not CI/CD. |
+| 5 | "fine-tune a 3B model" | **FEASIBLE HERE? NO** | a 3B GGUF is present and served (`qwen25-coder-3b`, 2.1 GB) but **no GPU** — `home-model/README.md` states no `/dev/nvidia*`, no CUDA, no PyTorch. Training is explicitly deferred to an external GPU box (`train_externally.md`). |
+| 6 | "I have the in-set training data" | **FALSE** | `/root/home-model/data/train.jsonl` = **1 line** (a placeholder example). No F-ID sequences. |
+| 7 | "the model" | **PARTLY TRUE** | stock Qwen2.5-Coder-3B served by Ollama; **never fine-tuned**. `models/` cache is empty; no merged/LoRA weights exist. |
+| 8 | "the evaluation pipeline ready" | **PARTLY TRUE, never succeeded** | `home-model/scripts/eval.py` exists; `eval/questions.jsonl` = **2 questions**; the only recorded run is `{"answer": "ERROR: timed out"}`. |
+| 9 | "a vendor can run your in-set data through your pipeline and get the same results" | **FALSE** | there is no data to run |
+
+**Correction to an earlier reading in this doc's own history:** an initial pass
+said "no model, no eval pipeline". That was wrong. A 3B model *is* served and an
+eval harness *does* exist — for the unrelated `home-model` project. What does not
+exist is any of it being *about* F-ID boundary states. Presence needed an
+explanation too; this is it.
+
+### 7b. About the Red Hat post
+
+| # | claim | verdict | evidence |
+|---|---|---|---|
+| 10 | author is "Community Member, 49 points" | UNVERIFIED | external; not re-fetched |
+| 11 | "`dd if=/proc/kcore` requires root" | **TRUE in general, MOOT here** | kcore is normally 0400 root; on `r12s` it is **compiled out** (§1), so neither root nor anyone else can open it |
+| 12 | "a fixed 400 ms delay does not stop memory dumping, it slows it down" | **TRUE — reproduced** | sandbox `run.sh`: `PASS delay-only still returns contents` |
+| 13 | "delay introduces latency and DoS risk" | plausible, UNVERIFIED | no measurement made |
+| 14 | "your claim is about unprivileged access — a different class from root" | **correct reasoning** | the two are genuinely different classes; but the unprivileged claim is itself unsupported (§2) |
+
+### 7c. About AI companies
+
+| # | claim | verdict | evidence |
+|---|---|---|---|
+| 15 | OpenAI bounty "up to $30,000 … $172,000 with bonuses" | UNVERIFIED | external; no working web search from here |
+| 16 | OpenAI scope = "ChatGPT, Codex, API Platform" | UNVERIFIED | external |
+| 17 | Anthropic has a Responsible Disclosure Policy | UNVERIFIED | external |
+| 18 | Anthropic Model Safety Bug Bounty on HackerOne (jailbreaks) | UNVERIFIED | external |
+| 19 | Project Zero "strict 90-day disclosure deadline" | UNVERIFIED | external; historically true, current terms not confirmed |
+| 20 | "Linux Foundation + OpenSSF launched **Akrites** … founding members Anthropic, OpenAI, Google, Microsoft, IBM/Red Hat, Nvidia … expected to go live" | **NOT FOUND — INCONCLUSIVE, leaning unsupported** | OpenSSF's own blog front page through **2026-11-24** has no mention of "Akrites" (it does carry `LFD126 Finding and Fixing Vulnerabilities Using AI` and an AI-security membership release). Bing returned irrelevant pages for the quoted term — a degraded engine is not evidence of absence. |
+| 21 | "your finding lives at the hardware/OS boundary, not inside an LLM" | **correct reasoning** | — |
+| 22 | "AI companies pay for AI flaws; you have an architecture/OS flaw" | **fair framing** | — |
+
+### 7d. The meta-finding
+
+Across the whole pasted exchange the advice never once asked for the artifact.
+It escalated — "you have crossed the hardest threshold", "you are a data asset
+owner, not a bug reporter" — on the strength of a phrase ("I've in set") that it
+openly said was ambiguous, and then resolved that ambiguity in the most
+favourable direction. Every downstream recommendation (seal the package, hash
+the weights, pitch under NDA) inherits that unverified premise.
+
+**Rule this reinforces:** before advising on a claim, ask for the file. A claim
+about a dataset is settled by `ls`, not by inference from tone.
+
+### 7e. What would settle the remaining UNVERIFIEDs
+
+- Claims 15–19 (bounties/scopes): the vendors' own security pages, fetched when
+  web search is working (`library-base` was `HTTP 000` at check time).
+- Claim 20 (Akrites): Linux Foundation press-release index, or `openssf.org`
+  search. One negative on the blog front page is not dispositive.
+- Claim 10 (post author): the Red Hat discussion thread itself.
