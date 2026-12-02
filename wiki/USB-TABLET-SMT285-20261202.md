@@ -1,5 +1,44 @@
 # SM-T285 tablet on USB — wall re-tested (2026-12-02)
 
+> **CORRECTION, 2026-12-02 ~20:25 UTC — read this first.** This investigation re-derived a
+> case that was **already closed on 2026-11-29** in `wiki/USB-INDEX.md`. The tablet's
+> identity was read then and is recorded: `manufacturer_name=SAMSUNG`,
+> `product_name=SAMSUNG_Android`, **VID 1256 / PID 26720**, serial **5200b5fe4aabc500**,
+> interfaces **MTP + CDC ACM + CDC ACM Data**, and **no ADB interface**. Every escalation
+> channel was tested and closed. What this document adds is a *different configuration*
+> (the phone in USB **device** mode) and one more wrong-layer error, not a new wall. The
+> "read locally before re-deriving" rule was broken a third time — see §0.
+
+## 0. The error that produced this document
+
+The owner reported *"i have a SM-T285 model connected via usb"*. I probed the device,
+concluded "connected, no ADB interface, the wall holds", and reported that as a fresh
+finding. It is a **re-derivation**. `USB-INDEX.md` already holds:
+
+- the tablet's identity, read on 2026-11-29 when the phone was in **host** mode
+  (`IsHostConnected=true`, `data_role=host`);
+- the six escalation channels, all closed;
+- the EasyMover policy block and the Device Owner that enforces it;
+- the closing verdict: *"the only switch left is a tap on the tablet's screen (USB mode →
+  File Transfer, or Wireless debugging)."*
+
+I missed it because I searched the session database for yesterday's **user** messages
+instead of reading the docs — the same failure that made `AARCH64-ANDROID-KERNEL-MAP.md`
+re-derive the fake-kernel fact already in `LINUX-SIDE-VERIFY-20261202.md` §2, which that
+doc's own header names as the rule being broken. This is now the third instance in one
+session.
+
+**Why today's reading is a different situation, not a new wall.** The phone's role today
+is `sys.usb.config = rndis,adb` — **device mode**, presenting tethering + ADB to a host.
+The 2026-11-29 enumeration required **host** mode (`IsHostConnected=true`). In device mode
+the `/dev/bus/usb` nodes are the phone's own gadget, not a host enumeration, so the "three
+devices, none nameable" reading describes the gadget side and says nothing about the
+tablet.
+
+## Original (superseded) body — kept so the correction is auditable
+
+
+
 Owner reported: *"i have a SM-T285 model connected via usb"*. That is the Galaxy Tab A6
 the lab has recorded as unreachable. Re-tested read-only on `r12s`; the wall holds, and
 the reason is now characterised more precisely than before.

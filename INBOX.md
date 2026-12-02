@@ -1786,3 +1786,31 @@ tablet) · the GPU's make/model · the standing `/proc`+`/sys` read-surface swee
 - Never quote a number as a fact without its layer and its timestamp.
 - Never let an instrument between you and the source stand in for the source.
 - Never upgrade "not now" into "not relevant", and never file a defect the code would refuse.
+
+## 2026-12-02T20:28:00Z — CORRECTION: the SM-T285 investigation re-derived a closed case
+
+Reading my own output across all sessions (owner asked twice: "on all these session md
+please read your own output") surfaced the error. `wiki/USB-INDEX.md` **already closed the
+Samsung-tablet case on 2026-11-29**, with the identity read and every escalation channel
+tested: `manufacturer_name=SAMSUNG`, `product_name=SAMSUNG_Android`, **VID 1256 / PID
+26720**, serial **5200b5fe4aabc500**, interfaces **MTP + CDC ACM + CDC ACM Data**, **no ADB
+interface**. Channels closed: ADB (no interface), `/dev/ttyACM0` (exists, `crw-------
+root root`), `/dev/bus/usb/001/002` (`crw-rw---- root usb`, group-gated), MTP (no mount,
+volume `920C-18F2` destroyed), wireless (no wireless-ADB host), EasyMover (blocked by the
+Device Owner's "Security policy restricts use of Smart Switch" modal). Verdict of record:
+**the only switch left is a tap on the tablet's screen.**
+
+Today's investigation re-derived (b), (c) and part of the verdict as if new. The reason it
+took so many probes to land: I searched the session DB for yesterday's *user* messages
+instead of reading the local docs. That is the third instance this session of breaking the
+"read locally before re-deriving" rule — the first two being my own AARCH64 kernel-map
+re-derivation of the fake-kernel fact, and the `enabled=0`/58/ps-label confusions.
+
+**The genuinely new fact:** the phone's USB role is `sys.usb.config=rndis,adb` today —
+**device mode**, not the host mode the 2026-11-29 enumeration needed
+(`IsHostConnected=true, data_role=host`). In device mode the `/dev/bus/usb` nodes are the
+phone's own gadget, so today's "three devices, none nameable" reading describes the gadget
+side and is a *different configuration*, not a new wall.
+
+**Rule to carry forward:** before probing a device surface, grep the wiki for the surface
+name first. A closed case's identity is worth more than a fresh wall.
