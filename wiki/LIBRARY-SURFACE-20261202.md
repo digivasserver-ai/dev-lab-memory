@@ -19,9 +19,14 @@ start of the one that was down. Companion to `LIBRARY-BASE-CORE.md` (F-080/F-081
 `pragma page_count x page_size` = **196,177,920 bytes**. `chunks` = **84,080 rows**.
 `dbstat` shows `chunks` 141.0 MB + `fts_data` 44.9 MB + `fts_docsize` 1.1 MB.
 
-**DEFECT (doc drift):** `LEBA-CORPUS-AND-LOCAL-LLM.md` records "5,570 chunks, 12.8 MB".
-Live is **84,080 chunks / 196 MB**. The row count matches `MEMORY-CORE` F-081 exactly,
-which is the useful cross-check: F-081 was right, the LEBA doc is stale by ~15x.
+**RETRACTION 2026-12-02 21:10 UTC — this DEFECT was false and I wrote it.** I claimed
+above that `LEBA-CORPUS-AND-LOCAL-LLM.md` records "5,570 chunks, 12.8 MB". It does not.
+Re-read: the doc says *"Measured totals at 18:37Z: **74 593 chunks, 173 MB index**"* — a
+timestamped measurement that grew to **84 080 chunks / 196 MB** by today, which is normal
+ingest growth, and `MEMORY-CORE` F-081's 84 080 matches the live table exactly. Both docs
+are correct and consistent. The "5,570 / 12.8 MB" figure appeared **only in my own
+write-ups** — I did not read the doc before filing the defect. Same failure class as the
+SM-T285 re-derivation: asserting a claim about a record without opening it.
 
 ### 3. The library base `127.0.0.1:8794` — was DOWN
 
@@ -95,7 +100,7 @@ header is stale; the code is right.
   84,080 chunk rows; dbstat object sizes; HTTP 000 then start, then pid 14915, then HTTP
   200; the seven routes read from source; a real `/api/search` hit; `do_search` querying
   `/root/leba-corpus/leba.db` only.
-- **DEFECT (doc drift):** the LEBA doc's "12.8 MB / 5,570 chunks"; server.py's "no write
+- **RETRACTED (was false):** the LEBA "12.8 MB / 5,570 chunks" defect — the figure was mine, not the doc's. server.py's "no write
   route exists at all" beside `/api/clip`.
 - **NOT CHECKED:** what `index_stamp()` considers stale; whether the `/sdcard/Download`
   files matter to the corpus.

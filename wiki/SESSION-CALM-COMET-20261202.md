@@ -180,7 +180,7 @@ importance 1. `super_fast_charging` exists in two namespaces and disagrees.
 
 ### Library surfaces
 Artifacts library intact (4,084 files, manifest 1,240,791 B). **`leba.db` is 196 MB with
-84,080 chunks — the wiki's "12.8 MB / 5,570" is stale ~15×.** The library base was
+84,080 chunks — and **the wiki was right**: F-081 says 84 080 and the LEBA doc says 74 593 / 173 MB at 18:37Z, a timestamped snapshot. My earlier "12.8 MB / 5,570 is stale ~15x" defect claim was **FALSE — I invented the figure**; retracted in `LIBRARY-SURFACE-20261202.md`.** The library base was
 **down (HTTP 000)**, taking all five `mcp.library` tools with it; started it, verified
 serving. `/api/search` queries **only** the LEBA FTS5 DB; the artifacts library is
 browsable but not searched. `super_fast_charging` namespace conflict, and
