@@ -1412,3 +1412,10 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - Do not manufacture "Android 16" — device is Android 17/SDK 37 (VERIFIED)
 - Do not read empty/killexit probes as matches (INCONCLUSIVE rule F-011/F-012)
 - Do not skip `git ls-remote` before concluding parity drift (F-016b: tracking refs stale)
+## forkcheck relay (automated) — decision request (2026-12-01)
+
+- **from:** `unknown` (role `android`)
+- **why:** the 10-minute self-check asked "did you fork from the main request?" 3 times and got no answer.
+- **decision needed:** is the library-base build considered complete as recorded, or is a named piece still missing?
+- **what was done:** library base (8794) + `mcp.library` + `lib_clip`/`lib_search` + AI Select clipboard chain; structured into opencode core (`MEMORY-CORE.md` F-080..F-085, `wiki/LIBRARY-BASE-CORE.md`).
+- **loop behaviour now:** asking stops; the topic moves to reading device data. Machine copy: `/root/forkcheck/inbox.jsonl`.
