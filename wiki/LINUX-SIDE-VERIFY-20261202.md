@@ -73,6 +73,27 @@ uptime/loadavg/stat as frozen; the freezing is now known to extend to `vmstat`,
 "all of /proc is fake" — it is **specific files are bind-mounted static
 snapshots**, and you cannot tell which without the two-read test.
 
+### RE-TESTED AFTER AN OTA REBOOT (2026-12-02 ~21:30 SAST / 19:30 UTC)
+
+The device rebooted during this session: `ro.boot.bootreason = reboot,ota`, device-layer
+`/proc/uptime` = 1866 s (~31 min). Two consequences, one of which refines this doc:
+
+- **The frozen set is still frozen.** `/proc/uptime` read twice 2 s apart on the proot
+  side returned `124.08` both times — `identical=YES-FROZEN`. So the finding survives a
+  reboot and is not an artefact of one boot.
+- **The value is UNCHANGED ACROSS THE REBOOT, and that is the stronger result.** This doc
+  recorded `124.08` at ~17:00 UTC, before the reboot, and the same `124.08` reads now,
+  after it. A proot-local file that does not change when the kernel restarts is not
+  "frozen at proot start" — **it is a static snapshot written once**, at image creation
+  or install, and never refreshed. The earlier wording ("bind-mounted static snapshots")
+  was directionally right and too weak: the snapshots are permanent, so every uptime,
+  load, CPU-frequency and CPU-time figure read from inside this proot is not merely
+  stale, it is a fixed constant that will never agree with any device-side reading.
+
+NB: an attempted device-layer re-test inside the same probe returned empty values — a
+quoting fault in the nested shell (the `$( )` references did not survive), not an empty
+result. The device-layer `uptime` (1866 s) was read separately and is a real reading.
+
 Practical rules that follow:
 
 - **Never** derive uptime, load, CPU frequency or CPU time from this proot.
