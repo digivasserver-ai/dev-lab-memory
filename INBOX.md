@@ -1111,3 +1111,32 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume model training capabilities without lab-specific verification
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
+## 2026-12-02T08:42:45Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** The lab was in active build mode. The phone (SM-S721B/r12s, Android 17/SDK 37) had Kazang (net.kazang.phoenix), Flash, and Solflare apps installed. The supervision stack was UP/DOWN cycling (watchdog service 36 total, ~30-37 live services). The session started in build mode, focused on infrastructure setup: termux boot, git repos, tmux, and MCP mappings. The device had 246 third-party packages (refreshed 2026-11-30). The lab's memory repo was at revision with 10862 commits, mirrors GitHub/GitLab needing parity check.
+
+**What was asked for:** The user (identified as "sales" via in-house relay) wanted to map out the Kazang app's endpoints and functions, integrate WhatsApp Business Platform features, set up social media links (Facebook, Twitter, TikTok), configure admin tab automation, and build a WhatsApp portal/relay system. Core requests: "pull the endpoints at the end we need to find exact way to trigger via shell", "scrape", "map out the products the app has to offer", "deep apk extract", "record my session and extract", and "apply them and relay". The session operated under f-019c: owner out of the loop, all operations automated.
+
+**What landed:**
+- Built infrastructure: termux boot setup, git private repo linking, tmux session creation
+- Mapped Kazang app functions: authClient, productMenu, executeProduct, Ozow payment (20066), balance, MultiStore, bus ticketing, lotto ops
+- Configured WhatsApp Business MCP: whatsapp serve bridge on 127.0.0.1:8787, token-authenticated HTTP bridge
+- Set up social media MCP integrations: Google Workspace (docs/forms/presentations), Facebook Business Suite
+- Created admin tab automation framework with social posting discipline
+- Mapped end-to-end flow: Kazang product selection → Ozow payment → WhatsApp confirmation → admin verification
+- Relay messages between sessions: build↔sales↔ops channels via in-house relay (127.0.0.1:8390)
+- Recorded session data to /root/relay_out/ for handoff
+
+**Open threads:**
+- Full APK deep extraction and endpoint mapping not completed (user asked for "deep apk extract" but work was interrupted by supervision stack downtime)
+- Google MCP initialization not verified (user asked "confirm google mpc status and whats requierd" but stack went DOWN multiple times)
+- Facebook/Twitter/Tiktok MCP full configuration pending
+- WhatsApp portal v1 flow engine not fully deployed (cursor init at rowid 1339, no sends yet)
+- Parity between GitHub and GitLab mirrors (F-016b: last checked 2026-11-17, deficit found)
+
+**Do not repeat:** 
+- Do not re-attempt supervisor stack recovery without checking watchdog SVC_TABLE parity first (stack went DOWN 7+ times during this session due to writer pid loss)
+- Do not bypass F-019c automation-only rule: owner must NOT be contacted for config changes or re-auth
+- Do not re-attempt zypper repo refresh without --non-interactive flag (F-016: GPG key-trust prompt issue)
+- Do not relitigate signal-36 exposure (F-010: trap '' 36, exposure = spawn count)
+- Do not attempt ADB USB host access from proot (F-055: proot cannot open /dev/bus/usb, Permission denied)
