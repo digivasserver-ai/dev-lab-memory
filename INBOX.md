@@ -1273,3 +1273,33 @@ The user opened with "hi" and requested a quick lab state pull. Then said "fix" 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not conflate ollama serve with a dedicated GGUF binary; they are distinct runtime contexts
+## 2026-12-02T14:30:00Z — relayed from Greeting (ses_dc9ca7951ffeahvBMPYqCsFvNY)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 734 total apps / 488 system / 246 third-party / 10 disabled (F-040 VERIFIED 2026-11-30)
+- Tailscale 100.76.192.70 up, signal-36 protections (trap '' 36) in place per F-010
+- Kazang session re-authenticated 2026-11-22 (response_code 0, balance R0.00, durable creds in /root/.secrets/kazang_creds.env)
+- Always-on instruction layer loaded: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST
+
+**What was asked for:**
+- Greeting session with no specific task or product request
+- User intent: session onboarding/orientation, session relay into memory layer
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: greeting/onboarding with session relay
+
+**Open threads:**
+- Model training feasibility in this specific lab environment not verified (beyond session scope)
+- GPU/PCU details and capabilities not determinable from session data
+- Home model building design needs further work and verification
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
