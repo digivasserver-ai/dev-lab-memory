@@ -2056,3 +2056,18 @@ Admin's hourly work-check flagged four Google OAuth `client_secret_*.json` files
 - **Still not established:** whether the backend dedupes at all. The fix removes the *need* for dedupe rather than relying on it.
 
 - **Fix direction (superseded by the FIXED entry above):** the plan was always *one stable reference per intent, retry only provably-pre-send failures, trust the body's `response_code`* — which is what was implemented and what v2 asserts.
+
+### DEFECT-62 — the health alerter was the load that killed the watchdog it reports on (found & **FIXED** 2026-12-02)
+- **Where:** `/root/inhouse_alert.py` — `broadcast()` fan-out to the 12 sessions in `/root/inhouse/sessions.json`, one `opencode api post` per target.
+- **The loop:** a DOWN notice fans out ~12 full `opencode` CLI starts sequentially with a **90 s per-session cap**. Measured 2026-12-02: a broadcast ran **199 s** (09:53:01 → 09:56:20) and **108 s** (09:37:36 → 09:39:24). The watchdog died **inside** every one of those windows (new daemons at 09:39:16, 09:40:59, 09:53:16), which produced the next DOWN notice, which started the next broadcast.
+- **Evidence it was a resource kill, not a crash:** the alerter's own child came back `rc=-9` (SIGKILL, 3 occurrences in `/tmp/inhouse_alert.log`) — the kernel/Android killed an `opencode` start for memory. Nothing in `/tmp/loop_watchdog.log` shows an exception; the daemon simply stops mid-cascade (last line `conn health DOWN - restarting`, its `restarted OK` never written).
+- **Not the keeper and not `ensure_stack`:** `grep -c devlab_ensure_stack /tmp/loop_watchdog.log` = **0**, and `~/devlab_keepalive.sh` only acts when `pgrep -f "loop_watchdog.sh --daemon"` finds nothing. The restart churn (17 daemon starts on 2026-12-02) is the kill→alert→broadcast→kill loop, not a duplicate supervisor.
+- **FIXED 2026-12-02 (patch live, VERIFIED by its own start line):** four bounds in `/root/inhouse_alert.py`, none of which changes what a notice says:
+  1. `SEND_TIMEOUT = 25` (was a hardcoded 90) — caps one target, not twelve.
+  2. `BROADCAST_BUDGET = 120` — hard wall-clock cap on a whole broadcast; remaining sessions are logged as `held`.
+  3. `MIN_GAP = 300` — the UP notice is now rate-limited like the DOWN one, so a flap cannot chain two multi-minute broadcasts back to back (previously `0 if kind == "up"`, i.e. an UP was always sent immediately).
+  4. `SKIP_FILE = /tmp/inhouse_alert.skip` + `SKIP_TTL = 1800` — a session whose child was killed (`rc=-9`) or timed out is **not re-hit for 30 min**, so the cheapest-to-kill target is not retried every broadcast.
+- **Verified live:** `alert watcher starting, 12 session(s), max_age=120s rate_limit=600s send_timeout=25s budget=120s min_gap=300s` (10:04:18Z, pid 30427); `--selftest` rc 0; `--broadcast … --dry-run` → `12 notified, 0 failed, 0 held`; `py_compile` clean; stack `37/37 up`, `--health` rc 0.
+- **Restart discipline:** the alerter is watchdog service "in-house alert". Killing it is picked up on the **next** pass, which can be up to ~40 s later — an immediate `pgrep` reads "not running" and is **INCONCLUSIVE**, not a failure. Check again after a second pass.
+- **Unchanged and deliberate:** notices still go to all 12 registered sessions, still say "not an owner instruction", and still carry the recovery command. `loop_watchdog.sh` mode is 755 (the 2026-11-20 exec-bit loss is what made that command exit 126).
+- **Open:** whether the phone kills `opencode` starts on memory pressure or on CPU is **UNVERIFIED** (`rc=-9` alone does not say which). The bound makes the question non-urgent; if broadcasts still coincide with daemon deaths, the next lever is broadcasting DOWN only and dropping the UP notice entirely.
