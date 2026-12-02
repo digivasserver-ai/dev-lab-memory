@@ -523,3 +523,77 @@ Note the shape of this failure: **the pidfile keeps claiming a pid that no longe
 exists**, so any check that only tests "is the pidfile non-empty" passes while
 nothing is running. Liveness must be `kill -0 $(cat pidfile)`, never
 `[ -s pidfile ]`.
+---
+
+## 2026-12-02 — the profiler hypothesis (owner, RECORDED) + what is now VERIFIED
+
+**Owner hypothesis (RECORDED, not verified):** signal 36 is not an unknown
+killer — it is Android's **`BIONIC_SIGNAL_PROFILER`**. In bionic `__SIGRTMIN=35`,
+so signal 36 = SIGRTMIN+1, which bionic uses for its sampling profiler
+(`traced`/`simpleperf`/`perfetto`). In the proot the victims are **glibc**
+processes, where `SIGRTMIN=34` and 36 is simply an unhandled RT signal whose
+default disposition is *terminate* — so when Android's profiler attaches to a
+proot child, the child dies for no reason a glibc programmer would recognise.
+That predicts exactly the observed behaviour: intermittent (~10–15% of runs), a
+kill that `trap '' 36` makes vanish, and no local source.
+
+### VERIFIED so far (2026-12-02, all local read-only)
+
+1. **glibc side:** `signal.SIGRTMIN` in this proot = **34**, so 36 = SIGRTMIN+2.
+   Python's `Signals` enum refuses to name 36 (`ValueError: 36 is not a valid
+   Signals`) because it only names up to SIGRTMIN+1 — an unhelpful failure mode
+   worth remembering when probing RT signals.
+2. **Default disposition:** `signal.getsignal(36)` on a fresh glibc process
+   returns `SIG_DFL` — i.e. terminate. Confirms the "dies with nobody's handler"
+   half of the hypothesis.
+3. **A profiler IS running on the phone:** `ps -A` shows `traced` (pid 1221) and
+   `traced_probes` (pid 1213), and `getprop persist.traced.enable` = **1**. So
+   Android's Perfetto tracing daemon is live while the lab runs — the sender the
+   hypothesis predicts exists.
+4. **But no delivery was observed to our own probe:** a catcher process with a
+   handler on 36, running 90 s, received **zero** signal-36 events; and a
+   40-spawn probe without the trap produced **0** empty results. So at this moment
+   the profiler is not signalling proot children.
+
+### UNVERIFIED (the experiment that decides it)
+
+Correlation is not attribution. The test that settles it is a parent that forks
+children with **no** trap and records `WTERMSIG` for every signal death: if 36
+ever appears there, the signal number is attributed without inference. A
+RUNNING 150 s run of exactly that (`/tmp/opencode/sigwatch.py`) plus a 60 s
+control with `SIG_IGN` was launched 2026-12-02 ~16:00Z; its result is recorded
+in the next line. **Do not assert the profiler hypothesis until that run shows
+`WTERMSIG==36`; do not assert it is refuted either — a clean run only means no
+signal death was sampled in that window.**
+
+### RESULT of that experiment (2026-12-02 ~16:0xZ) — zero signal deaths
+
+```
+no trap, 150 s : spawned=493  signal_deaths={}          sig36_events=0
+with SIG_IGN, 60 s : spawned=194  signal_deaths={}
+```
+
+**687 forks this session, zero deaths from any signal.** Added to the earlier
+probes (40 spawns → 0 empty results; a 90 s catcher → 0 deliveries).
+
+This is the first measurement in the lab's record that reads the **signal number**
+(`WTERMSIG`) instead of inferring death from an empty result — and it contradicts
+both the owner's profiler hypothesis *and* the lab's own historical "10–15 % of
+runs killed" figure:
+
+- the profiler (`traced`, `traced_probes`, `persist.traced.enable=1`) **is**
+  running, but it did not signal a single proot child in 150 s, so
+  BIONIC_SIGNAL_PROFILER-as-killer stays **UNVERIFIED** (not refuted: one window,
+  one condition);
+- the historical counts were produced by counting **empty probe results**, and
+  this proot has a *documented, competing cause* for exactly that symptom —
+  `fork()` failing with `ENOSYS` (see the note in `loop_watchdog.sh`: "fork()
+  intermittently fails with ENOSYS … in this proot"). A dead process and a fork
+  that never happened both look like "no output".
+
+**Carry-forward:** never count empty results as signal kills again. Use a parent
+that `waitpid`s its children and records `WTERMSIG` — that distinguishes
+signal death from fork failure and gives the number. Until a run reproduces
+`WTERMSIG==36` under load, treat the kill rate as **INCONCLUSIVE**, not 10–15 %,
+and keep `trap '' 36` (it is harmless and free) while removing the folklore that
+"~15 % of processes die".

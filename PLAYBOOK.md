@@ -1,3 +1,21 @@
+## DEFECT (2026-12-02) — signal-36 kill rate was measured by the wrong method
+
+`wiki/SIGNAL-36.md` records "~10-15 % of processes living >20 ms are killed by
+signal 36, plateauing past 200 ms" — reproduced now by the only method that
+reads the signal number: a parent forks children and records `WTERMSIG`.
+150 s without the trap: **493 spawns, 0 signal deaths**; 60 s with `SIG_IGN`:
+194 spawns, 0 deaths. 687 forks, zero signals.
+
+The old method counted **empty probe results**, which this proot produces for a
+second, documented reason: `fork()` intermittently fails with `ENOSYS`. A killed
+process and a fork that never ran are indistinguishable from the outside.
+Status: the 10-15 % figure is **INCONCLUSIVE / likely a measurement artifact**,
+not VERIFIED. The profiler hypothesis (signal 36 = bionic
+`BIONIC_SIGNAL_PROFILER`) is RECORDED-UNVERIFIED: `traced`/`traced_probes` run
+and `persist.traced.enable=1`, but no delivery was observed to our children.
+Reproduce with: `/root/bin/python3 /tmp/opencode/sigwatch.py` (parent records
+WTERMSIG; see the script's log line). Keep `trap '' 36`; drop the folklore.
+
 # PLAYBOOK — saved outcomes: implementations, limitations, opportunities
 
 Additive record. It does **not** replace any doc; it answers three questions about the work the other docs describe:
