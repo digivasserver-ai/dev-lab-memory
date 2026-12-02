@@ -597,3 +597,99 @@ signal death from fork failure and gives the number. Until a run reproduces
 `WTERMSIG==36` under load, treat the kill rate as **INCONCLUSIVE**, not 10–15 %,
 and keep `trap '' 36` (it is harmless and free) while removing the folklore that
 "~15 % of processes die".
+
+
+---
+
+## LIVE RE-VERIFICATION — 2026-12-02 (window CLOSED; numbering confirmed)
+
+A fresh instrument, not a re-read of the old capture. `/root/artifacts/sig36-probe/sig36.c`
+(glibc, `SA_SIGINFO` on 36, reports `si_pid`/`si_code`/`si_uid` and the sender's
+`/proc/<pid>/cmdline`).
+
+### The numbering question, settled on the glibc side
+
+```
+pid=12314 uid=0 tracer=25653 rtmin_header=34 rtmin_current=34  34..38 all unnamed
+```
+
+`rtmin_header=34` **and** `rtmin_current=34` under glibc 2.44. So on the victim side
+signal 36 is genuinely `SIGRTMIN+2` — the label in `MEMORY-CORE.md` is correct *for
+glibc*. The 2026-11-19 capture resolved the same number from the **bionic** side
+(`__SIGRTMIN`=32 internally, so kernel 36 = `__SIGRTMIN+4` = `BIONIC_SIGNAL_PROFILER`).
+Both bases are real; they describe different libcs sharing one kernel number. **This is
+the whole reason the kill works:** the sender names 36 as a reserved profiler signal with
+a defined meaning; a glibc guest with no handler sees an unnamed RT signal whose default
+disposition is terminate. Handler coverage across libcs is still INFERENCE, not tested —
+no window was open to test it in.
+
+### Is the sender still alive on this build? Yes, mechanism unchanged
+
+```
+/system/etc/init/traced_perf.rc   2137 B, carries:
+    user nobody
+    group nobody readproc readtracefs
+    capabilities KILL DAC_READ_SEARCH
+```
+
+The `.rc` still carries `KILL` — the capability that exists *only* so this daemon can
+send `BIONIC_SIGNAL_PROFILER`. Mechanism live; not superseded.
+
+### But traced_perf is NOT running, and three more profilers are
+
+```
+$ ps -A -o PID,USER,NAME | grep -iE "traced|perfetto|heapprofd"
+1213 nobody  traced_probes
+1221 nobody  traced
+```
+
+`traced_perf` is **stopped**, consistent with `init.svc.traced_perf = stopped`. The
+trigger surface is wider than the 2026-11-19 record:
+
+| daemon | pid | uid | note |
+|---|---|---|---|
+| `traced` | 1221 | nobody | perfetto's main daemon, running |
+| `traced_probes` | 1213 | nobody | the probes side, running |
+| `perfsdkserver` | 3464 | system | **Samsung** perf SDK server |
+| `perfmond` | 1119 | system | Samsung perf monitor |
+| `gperf` | 1321 | system | Samsung |
+
+Also new, and it explains the doc's row-1 ("targets by uid/readproc, not ptrace"): the
+adb **shell** uid here holds supplementary group `3009(readproc)`:
+
+```
+groups=2000(shell),...,3009(readproc),3012(readtracefs),3009 readproc
+```
+
+That is the group that makes `/proc/<pid>` enumeration possible. The profiler does not
+need ptrace to find us; it can walk `/proc` and target by uid.
+
+### The window model, re-confirmed (not new evidence — a control)
+
+| probe | result |
+|---|---|
+| `init.svc.traced_perf` | **stopped** |
+| 20 children, default disposition | **0/20 killed** |
+| 30 children, handler on 36, 90 s each (2700 process-seconds) | **30/30 survived, 0 hits, 0 non-zero exits** |
+
+0 deaths across 50 children and 2,700 instrumented process-seconds while the service is
+stopped. Per the 2026-11-19 model this is the expected idle result, so it **confirms**
+rather than discovers. It also means the kill-rate number is not reproducible right
+now, and any single batch must not be read as "the problem is gone".
+
+### What is still open, and why it was not closed today
+
+The doc asks *what opens the windows*. Closing it requires **starting a Perfetto session
+with `linux.perf` + `callstack_sampling`** — `/system/bin/perfetto` is present
+(680,808 B, `-rwxr-xr-x`, runnable as shell uid 2000), so it is *possible* from here.
+
+It was **not** done, and must not be done casually: starting a trace session starts a
+system service, writes to `/data/misc/perfetto-traces/`, and (per 2026-11-19) causes
+real process kills in the ~30 s window. That is a **state-changing device action** and
+belongs behind `devscope.py` plus explicit owner go — not in a verification pass. The
+2026-11-19 run did exactly this and cleaned up afterwards; that is the precedent and
+the runbook.
+
+So the honest state is: sender identified with live metadata (2026-11-19), mechanism
+re-confirmed (this pass), trigger surface widened (this pass), window currently closed,
+and the remaining question gated on your word.
