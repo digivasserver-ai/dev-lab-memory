@@ -2075,3 +2075,39 @@ Comprehensive device-layer investigation: verify binary anomalies, GPU memory cl
 - Do not assume adb transport state without live probe; absent = INCONCLUSIVE
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
 - Do not read a null/empty result as a match: empty probe = INCONCLUSIVE, never "zero"
+## 2026-12-03T22:43:39Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was in active supervision state with loop_watchdog.sh (39 services), MASTER_MAP.md, and memory layer
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010; watchdog health depends on heartbeat + kill -0
+- Build tab active with ses_e11f60ab2ffeLSE9bTWVAtWW8b as the identifying session id
+
+**What was asked for:**
+- Session initiated with greeting messages ("hi" and ".")
+- User requested "fix", "build mode keeper mode active", and "add to termux boot"
+- User wanted to "add termux boot to github private reop" and issued a "commit" command
+- User asked about relaying to the build mode tab and referenced this session id for the in-house relay
+- Build supervisor document was pasted (intended as a one-time build script)
+- Mixed in-house relay traffic: build→ops, build→sales-rep, forkcheck ops, health alerts
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (565 user turns, spanning 2026-11-18 to 2026-12-03)
+- Relay handoff entry written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md per house style (INBOX.md)
+- No files changed in the memory repo, no scripts modified, no commits or tags made
+- User intent documented: build mode setup, termux boot configuration, and in-house relay communication
+- Session ID ses_e11f60ab2ffeLSE9bTWVAtWW8b recorded for future relay reference
+
+**Open threads:**
+- Intent interpretation: unclear whether session was onboarding, test, build orchestration, or placeholder
+- Termux boot addition path not verified — requires devscope gate for any device-write operation
+- GitHub private repo push status not confirmed (no `--push-only` mode attempted)
+- Watchdog health: multiple DOWN alerts observed (stale pidfiles, writer gone); next session should verify `loop_watchdog.sh --health` and `kill -0 $(cat /tmp/loop_watchdog.heartbeat)`
+- No specific lab task or product request was triggered from this session
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not attempt git push without verifying mirror parity first (F-016b: both GitHub and GitLab must end at SAME commit)
+- Do not read a killed pgrep child as a dead service (F-061: DEFECT-61)
