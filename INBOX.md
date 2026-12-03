@@ -2007,3 +2007,37 @@ Comprehensive device-layer investigation: verify binary anomalies, GPU memory cl
 - CPU cap moved three times in one day — any recorded value is timestamped, not constant
 - "work profile user 10" was GONE before this session started — do not re-probe as if it exists
 - "enabled=0 = disabled" — it is DEFAULT; same class of error as 58=count, ord misread
+## 2026-12-03T14:42:22Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab in active state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervising services (writer stale, services up/down cycling); 36 services tracked
+- Tailscale 100.76.192.70 up; signal-36 trap '' 36 in place per F-010
+- Memory layer, MASTER_MAP.md, STORAGE_MAP.md current at scan 3730
+- 246 third-party apps installed (refreshed 2026-11-30); Shizuku Device Owner, Dhizuku delegate
+
+**What was asked for:**
+- Map API and functions for CLI use via MPC (kazang, flash, solflare)
+- Encode findings into sales-rep tab with message flow
+- Record session work and extract endpoint-to-function mappings
+- Automate app access on dex without closing other apps
+- Set up device control and automation back-end
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 (535 user turns)
+- Relay handoff entry written per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags
+- User intent documented: MPC CLI mapping, endpoint-function association, sales-rep encoding
+- DevLab supervision stack state recorded (up/down cycles, writer freshness)
+
+**Open threads:**
+- Full endpoint-to-function mapping not completed in this session
+- Sales-rep tab encoding left incomplete — requires later tab continuation
+- Complete CLI automations for kazang/flash/solflare not verified end-to-end
+- Dex multi-app coexistence automation not tested
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
+- Do not assume model training capabilities without lab-specific verification
