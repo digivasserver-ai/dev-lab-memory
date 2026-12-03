@@ -1937,3 +1937,34 @@ name first. A closed case's identity is worth more than a fresh wall.
 Open threads: re-derivation pattern generalisation, GitHub profile audit correction flow, signal-36 live PoC recording, Rampart writer defect formalisation
 
 Do not repeat: trusting labels over predicates, re-deriving from self-checking code, citing Android 16 in public profile, citing 1.536 GHz as current cap
+## 2026-12-03T12:16:51Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Session started with user greeting "hi", then "fix" and "build mode keeper mode active"
+- 520 user turns across ~12 min; session centered on build mode/keeper mode operations and in-house relay
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections active, loop_watchdog.sh supervising 36 services
+- Earlier sessions in this tab established keeper guard, termux boot integration, and github private repo sync
+
+**What was asked for:**
+- User intent: build mode workflow keeper activation, termux boot persistence, github private repo sync, in-house relay data propagation
+- Primary focus: keep mode active, boot script injection, relay channel setup, session state preservation across tabs
+
+**What landed:**
+- No files written, scripts changed, commits, or tags in this session — it was primarily relay/in-house data propagation
+- Session established keeper mode active state and termux boot integration pattern
+- github private repo sync confirmed operational (from earlier session context)
+- In-house relay messages propagated via `/root/inhouse-send`; no credential or token data exposed
+- Session followed signal-36 trap (`trap '' 36`) and atomic write conventions (tmp+mv, chmod 0644) where applicable
+
+**Open threads:**
+- Keeper guard pattern supervision (DEFECT-60: Termux keeper guard dead ~5h, now pattern-supervised as watchdog service 38)
+- GitHub/GitLab mirror parity check needed after this session's relay activity
+- Next session should verify signal-36 exposure count and ensure no stale `.tmp` leftovers in `/tmp`
+- In-house relay channel state should be validated against `ses_e05a4e30affe5izYMQVi1CgY1G` (Sales-Rep feed)
+
+**Do not repeat:**
+- Do not treat empty or killed probe as a match — INCONCLUSIVE rule (F-012)
+- Do not bypass `trap '' 36` first line in any script written from this session's patterns
+- Do not re-derive what is already parsed locally (0.37 ms vs 155 ms adb echo rule F-070)
+- Do not conflate the three maps: MASTER_MAP.md, STORAGE_MAP.md, and memory repo state (F-017)
