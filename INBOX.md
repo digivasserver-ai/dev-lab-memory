@@ -1968,3 +1968,42 @@ Do not repeat: trusting labels over predicates, re-deriving from self-checking c
 - Do not bypass `trap '' 36` first line in any script written from this session's patterns
 - Do not re-derive what is already parsed locally (0.37 ms vs 155 ms adb echo rule F-070)
 - Do not conflate the three maps: MASTER_MAP.md, STORAGE_MAP.md, and memory repo state (F-017)
+## 2026-12-03T14:24:52Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+Lab was in a deep device investigation session — AArch64 boundary state, binary anomaly sweeps, GPU/zram analysis, signal-36 probing, and memory layer verification. The proot was running with multiple background shells (GPU sweeps, corpus checks, parity syncs). Session built on prior work: F-030/F-032 toolchain, F-039 watchdog rules, F-016b mirror parity, F-055 three proot roots, F-070/local-read rule. Device: SM-S721B/r12s, Android 17/SDK 37, Exynos 2400 (erd9945). Three proot roots present (9957/11096/23055). Mirror parity verified across local/GitHub/GitLab.
+
+**What was asked for:**
+Comprehensive device-layer investigation: verify binary anomalies, GPU memory claims, zram/vram ledgers, signal-36 sender metadata, notification/privilege surfaces, `/sdcard` traversal correctness, PureShell build feasibility, AArch64 address-split validity, Rampart writer decompilation, and LEBA PDF reconstruction. Multiple owner corrections were requested ("record everything", "fuck this is why you must recall everything", "we found it you found it").
+
+**What landed:**
+- `/root/relay_out/ses_dc988d1e6ffeAQ7HaJ31TiCEVy.md` handoff entry written
+- Parity confirmed at `a5692ec0` (local), `857cc673` (GitHub), `857cc673` (GitLab) — all three mirrors identical
+- Binary anomaly sweep: 19 `.ko` kernel modules found in user-writable storage; mechanism: `os.path.getsize()` follows symlinks producing 125 symlink aliases + 33 real mislabelled files; 2 genuine `.ko` modules (nuke-android14-6.1.ko style) unloadable due to vermagic mismatch; no running suspicious processes
+- GPU reading retracted: "UNNAMED" not "UNCHARACTERIZED"; 238 MB global total; launcher (pid 9990) largest at 55.6 MB; both Game Drivers unsupported; no VRAM ledger — SurfaceFlinger draws 143 MiB from system RAM
+- zram/vram ledgers: `disksize` 12 GiB, `mem_limit`=0, compressed 1.16 GiB resident, 1.65 GiB peak; `SwapTotal` 12.58 GiB, `SwapFree` 8.05 GiB (4.44 GiB swapped out); stale 6 GiB figure corrected
+- Signal 36: glibc reserves SIGRTMIN for NPTL (32,33); proot uses bionic; live sender capture with `traced_perf` confirmed `si_code=-1` (SI_QUEUE), sender pids 17597/24242, uid 9999 — observed not inferred
+- `/sdcard` is a symlink -> `/storage/self/primary`; `find /sdcard -type f` walks nothing (0); correct traversal: `find -L /sdcard` or `find /storage/emulated/0/` — 14,310 files total; **no recycle bin** exists; true count with `-perm /111` predicate is 1,759 (not 1,656); content: jpg 1,170 / png 155 / json 116 / pdf 43 / mp4 35 / apk 30
+- LEBA PDF reconstruction: sidecars exist in `/root/leba-corpus/raw/`, not beside PDFs on `/sdcard`; 52 files / 1,426 pages / 2.07 M chars (89.7% two copies of *The Linux Command Line*); `fontTools` warnings are noise
+- AArch64 address-split: `CONFIG_ARM64_VA_BITS=39` (not 48); 39-bit VA = 512 GiB userspace + 512 GiB kernel; no 64 KB path; confirmed by `/proc/self/maps` top mapping 0x7fe2dec000
+- Rampart writer: `y5/c.java:595` `arrayListZ.set(bVar.d, str)` — writer moves values by ordinal; `--single-class` jadx bug invents EF1/EF15 fake constants; smali contains no fake fields; c5/c and c5/o fabricated zero fake fields
+- PureShell: `forkpty()` fails at spawnRc=-1; after launch child (pid 21025) is session leader with real tty_nr — pts allocation succeeded app-side; `devpts mode=600,ptmxmode=000` blocks uid 2000 from seeing it; not a working shell
+- Notification access: `enabled_notification_listeners` shrunk to 5 (from 7); `ai.openclaw.app` and `dev.digivas.unihub` revoked, still installed disabled; work profile user 10 GONE (confirmed `pm list users`/`cmd user list` return only UserInfo{0}); `POST_NOTIFICATIONS` opquery fails with "Unknown operation string"; 377 dumpsys declarations+grants
+- Battery charging: live 17% on AC, health good, 43.1°C, 3763 mV, +1067187 μA; charging sound/vibration OFF (`secure charging_sounds_enabled=0`, `charging_vibration_enabled=0`); `super_fast_charging` disagrees system=0 vs global=1; `protect_battery=0` beside `prev_protect_battery=1` = configured-but-not-enforced
+- Owner corrections recorded: "enabled=0 read as disabled (it is DEFAULT)"; "58 read as a count (grep line-count)"; "ord misread"; "index IS the LEBA DB" asserted before source check; A520/A720/X4 fact vs INFERRED inconsistency; two jadx files reported MISSING from wrong path; "watchdog recursively spawns itself" = bash subshells; invented token lineage
+
+**Open threads:**
+- PureShell: child has controlling pty but uid 2000 cannot see it — investigation needed on whether `setprop shell.pts.grant` or similar fix exists within proot constraints
+- GPU VRAM: no separate VRAM ledger; confirmed SurfaceFlinger draws from system RAM — could be documented as design decision
+- Signal 36: live sender captured but window closed state (0/20 deaths with hits=0) — could record PoC video if owner wants
+- `/sdcard` symlink traversal: the correct `-L` / `find /storage/emulated/0/` method verified but not yet scripted as a reusable probe
+- Rampart writer jadx bug: the `--single-class` deobfuscation defect — could file a jadx issue or document workaround
+
+**Do not repeat:**
+- "5,570 chunks" stale LEBA figure — actual is 84,080 (F-081); always verify against storage_map.db
+- "1,656 /sdcard executables" — correct traversal gives 1,759; never assume `-type f` on symlink without `-L`
+- "no extra binary" was correct but sweep roots were incomplete (/tmp/opencode and /root/bin never scanned)
+- GPU "UNCHARACTERIZED" → "UNNAMED" correction
+- CPU cap moved three times in one day — any recorded value is timestamped, not constant
+- "work profile user 10" was GONE before this session started — do not re-probe as if it exists
+- "enabled=0 = disabled" — it is DEFAULT; same class of error as 58=count, ord misread
