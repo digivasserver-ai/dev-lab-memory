@@ -1923,3 +1923,17 @@ name first. A closed case's identity is worth more than a fresh wall.
 - Do not treat empty or killed probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-12-03T00:00:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+- Session covered AArch64 translation boundary state disclosure on SM-S721B/r12s (Android 17/SDK 37), signal 36 (BIONIC_SIGNAL_PROFILER on bionic vs glibc SIGRTMIN+2), and Rampart vendor settings blob analysis
+- Key finding: 45 persisted `rampart_*` keys enumerated vs only 12 previously documented; decompiler invented 2 fake constants (EF1/EF15) to cover class restoration failure — caught by re-deriving from smali
+- Signal 36 mapping: bionic defines SIGRTMIN=35, BIONIC_SIGNAL_PROFILER=36; glibc defines SIGRTMIN=34, signal 36=SIGRTMIN+2 with default terminate action
+- 22+ corrections identified across the session, recurring pattern: "I trusted a label instead of the predicate behind it" (e.g., `enabled=0` read as disabled, `58` read as a count, ps labels, T4's "tile every cycle", watchdog self-recursion)
+- Session notes recorded the request AND the finding: `wiki/SESSION-CALM-COMET-20261202.md` is the first session md written with both sides
+- Re-derivation rule needs a step, not a sentence — broken three times today including SM-T285 re-derivation of USB-INDEX.md case that was already closed 2026-11-29
+- Four GitHub profile edits: Android 16 wrong in 4 places (profile README, index.html, arm64.html, signal-36.html); digivas-connect 404 from uncommitted rebrand; compileSdk 36 vs 37 mismatch; "1.536 GHz" stale at 1.440 GHz
+- No credential strings, tokens, or raw dumps included; all findings tagged to source files/commands
+
+Open threads: re-derivation pattern generalisation, GitHub profile audit correction flow, signal-36 live PoC recording, Rampart writer defect formalisation
+
+Do not repeat: trusting labels over predicates, re-deriving from self-checking code, citing Android 16 in public profile, citing 1.536 GHz as current cap
