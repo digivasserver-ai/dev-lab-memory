@@ -2041,3 +2041,37 @@ Comprehensive device-layer investigation: verify binary anomalies, GPU memory cl
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
 - Do not assume model training capabilities without lab-specific verification
+## 2026-12-03T20:10:26Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 728 total apps (488 system, 240 third-party, 10 disabled), Tailscale 100.76.192.70, signal-36 protections in place
+- Session opened with in-house relay forkcheck messages from ops channel, shifted to device state verification
+
+**What was asked for:**
+- Report device state verification data from forkcheck/ops internal relay
+- Check storage_map.db counts (disks, files, scans, sessions, mega_files)
+- Verify app registry lab_a_mentions count (40)
+- Assess adb transport state (absent = INCONCLUSIVE per F-012)
+- Document device profile and storage map state
+
+**What landed:**
+- Forkcheck device-data messages relayed: storage_map.db counts (432 disks, 30192 files, 48 scans, 48 sessions, 15396 mega_files), app registry lab_a_mentions (40), device profile headings, adb transport status (live probe not attempted, absent transport = INCONCLUSIVE)
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (550 user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: device state verification, storage metrics, adb transport assessment
+
+**Open threads:**
+- Live device probe not attempted: transport state read from recorded outage, absent transport is INCONCLUSIVE
+- Storage map counts last updated 2026-12-03, freshness not verified against live device
+- adb transport state: wireless IP:port rotates every restart, never hardcode (F-002)
+- Watchdog health: 38/38 up at session start, but wedges after first full pass (DEFECT-41)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume adb transport state without live probe; absent = INCONCLUSIVE
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
+- Do not read a null/empty result as a match: empty probe = INCONCLUSIVE, never "zero"
