@@ -2149,3 +2149,35 @@ Comprehensive device-layer investigation: verify binary anomalies, GPU memory cl
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
 - Do not assume binary-1-0 switch has functional meaning without evidence
+## 2026-12-04T21:00:00Z — relayed from Python /proc process scanner (ses_dcd042bfbffeKUCVNKKzU3XMoa)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010
+- 664 total apps (246 third-party, 10 disabled) per F-040
+
+**What was asked for:**
+- Session opened with user discussing Python /proc process scanner script design for efficient /proc reading (one process, no spawn-per-pid)
+- Topics included: classifying processes by uid (0/1000/system/uO_aNNN), checking adb transport status, comparing proot vs phone /proc view, reading /proc/loadavg and /proc/stat process counts
+- User also asked to project android screen via adb, set up onion tunnel to restore network to lab, and check Android OS version alignment
+- Multiple check-in messages ("save point", ".", "test", "thanks take a brake", "keep yourself busy", "what you planing on dooing")
+- Obfs4/webtunnel proxy lines shared, trajectory change request, and "keep yourself busy till i get back" repeated
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (17 user turns, read via python3 sqlite3)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: exploratory session on /proc process scanning, Android projection, and network tunnel setup — no directed lab task completed
+
+**Open threads:**
+- Intent interpretation: unclear whether session was onboarding, test, or placeholder with no specific deliverable
+- Screen projection via adb not attempted beyond the request; onion tunnel path not resolved beyond sharing proxy lines
+- /proc process scanner script not written (request was discussed but no code produced)
+- Android OS version alignment check not performed
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume adb transport is back online without verification (session included "Let me also get /proc/loadavg and /proc/stat process counts" but no adb check concluded)
