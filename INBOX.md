@@ -2406,3 +2406,38 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 **Open threads:** Model training feasibility unverified; GPU/PCU details indeterminate; home model building needs work; secret binary in /root/bin and /tmp/opencode >=400 ELF/277 MB never fully scanned INCONCLUSIVE; RedHat/proot hard wall (no /proc/self/uid_map, podman rc=125); PDF reconstructed: 52 files/1,426 pages/2.07 M chars (89.7% two copies Linux Command Line); performance burst: OTA reboot, load ~22 plateau persistent, proot 81% CPU; float app: forkpty fails, devpts mode=600 blocks uid 2000; GitHub profile: 4 audit defects unfixed (Android 16→17, compileSdk 36→37, 404 link, "prepared for release" claim).
 
 **Do not repeat:** Treat empty probes INCONCLUSIVE (F-012); never manufacture findings; no model training claims without verification; always trap '' 36 F-010; never read empty result as zero; don't conflate proot/device process counts; CPU caps are timestamped samples not facts; /tmp is f2fs not tmpfs; ABSENT means configured-but-not-enforced never 0; stale pidfile ≠ liveness use kill -0; known walls: no root, proot cannot open /dev/bus/usb, rish=uid 2000.
+## 2026-12-04T20:55:12Z — relayed from Greeting (ses_dbe3f91d1ffe69dWhJ6UEmG9xC)
+
+**Context for a fresh context:**
+- Lab state: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37, Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Session opened with placeholder "." then greeting messages, shifted to model training and community work questions
+- 654 total apps (175 third-party, 29 disabled) per last inventory; loop_watchdog.sh supervising services
+
+**What was asked for:**
+- Orientation docs and lab state overview
+- Credentials/setup discussion (password zip file offer)
+- GitHub README improvements with animated SVGs/moving pictures
+- Termux community contribution path (first PR, contribution rules, engagement etiquette)
+- Digivas Connect rebranding project (CloudStream fork, Dracula palette, performance profiling)
+- Performance side of dev project (compute relays, hardware utilization)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (23 user turns, spanning from simple greetings to GitHub contribution brief, Termux PR guidance, Digivas Connect rebranding details, and performance project discussion)
+- Relay handoff entry written to this file per house style (INBOX.md) — ses_dbe3f91d1ffe69dWhJ6UEmG9xC verified in filename
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: model training feasibility, GPU/PCU considerations, home model building design, GitHub community work rules, Digivas Connect rebranding, performance profiling goals
+
+**Open threads:**
+- Model training feasibility in this specific lab environment not verified
+- GPU/PCU details and capabilities not determinable from session data
+- Home model building design needs further work and verification
+- Termux first PR contribution path — issue #5471 session intent, no APK build evidence yet
+- Digivas Connect rebranding — Gradle/Kotlin setup documented but not built/ tested on device
+- Performance project compute relay measurements — no hardware data collected
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
+- Do not read a null/empty result as a match (F-012)
