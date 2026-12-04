@@ -102,3 +102,50 @@ the rotating endpoint, which is why that resolver exists.
 - **GitHub write authorisation** (§A) — a credential problem, not a device problem.
 - **Kazang wallet R0.00 / no completed sale** — money and a real customer, not triggers.
 - **Root** — `su` is absent, `ro.boot.verifiedbootstate=green`; no macro grants root.
+
+---
+
+# SCOPE (owner directive 2026-12-04) — upstream contribution is standing work
+
+**Owner ask:** *"add as a scope to help community open saurce by adding our patches to the
+main build if the help the overall project and if they dont have it."*
+
+Recorded as F-086 in MEMORY-CORE. The scope, stated so it can be applied without asking:
+
+**Send our patches to the upstream main build, when BOTH gates hold:**
+
+1. **The patch helps the overall project** — not merely this lab. If the fix only makes our
+   own workflow work, it does not qualify. If it removes a real defect for every user of
+   that project, it does.
+2. **Upstream does not already have it** — checked, not assumed. Before drafting, search the
+   issue tracker, the open/merged PR list, and the current source. A duplicate patch wastes
+   a maintainer's time and costs us credibility; an already-fixed defect is worse, because
+   it means we didn't check.
+
+**Standing constraints, unchanged:** evidence-backed drafts only (each carries its own
+reproduction and measured result, tagged VERIFIED) · Rule 13 — no PII, no customer data,
+generic product names to anything customer-facing · no spend · the repo's own secret and
+evidence scanners gate the commit.
+
+## Current state, re-verified 2026-12-04 (this is not the 2026-11-27 state)
+
+| item | state |
+|---|---|
+| drafts on disk | **3 present** — `drafts/gateway-52.md` (3,366 B), `drafts/proot-distro-567.md` (2,493 B), `drafts/termux-adb-43.md` (1,838 B), all mtime 2026-11-27 04:40 |
+| candidate records | **4 present** — `termux__proot-distro`, `nohajc__termux-adb`, `jackpal__gateway`, **`termux__termux-tasker`** (a 4th that the 11-27 note did not list) |
+| `gh` auth | **working** — `digivasserver-ai` via `GITHUB_TOKEN`, `gh auth status` reports Logged in |
+| read access | **working** — `gh api repos/termux/proot-distro` returns the repo; `pulls?state=all` returns 30 |
+| **write access** | **BLOCKED** — token permissions on that repo: `{"admin":false,"maintain":false,"pull":true,"push":false,"triage":false}` |
+
+So the 2026-11-27 blocker still holds **exactly as recorded**, and the token now demonstrably
+reads while not writing — which is the same fact from both sides, not a change.
+
+**The unblock is an owner/token action, not code:** add `contents: write` and
+`pull-requests: write` to the fine-grained PAT for the target repos, or authorise an SSH key
+and use it. Until then the scope is *recorded and live*, and the queue is *blocked*.
+
+**Two honest notes:**
+- I could not verify the drafts' *content* is still accurate — they are 7 days old and this
+  session changed several facts they rest on (the `/tmp`-is-f2fs correction, the proot-fakes
+  finding). **Re-verify each draft against the current docs before posting.**
+- The 4th candidate (`termux__termux-tasker`) has no corresponding draft file yet.
