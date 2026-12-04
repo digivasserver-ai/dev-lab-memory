@@ -2589,3 +2589,32 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data (F-012)
 - Do not skip `trap '' 36` as the first line of any new script (F-010)
 - Do not assume mirror parity without running `memory sync` and checking both GitHub and GitLab remotes
+## 2026-12-04T23:31:18Z — relayed from Greeting (ses_dbce63dceffeH23FUkclWv6a4i)
+
+- **Context**: Lab running on aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37. Device Owner = Shizuku, delegate = Dhizuku. 39 watchdog services supervised. Proot uid 10386, no root, `/dev/bus/usb` inaccessible from proot. `/proc/uptime|loadavg|stat|version` frozen static files. USB devices: Seagate ST380215 (NTFS, mounted) + 4GiB vfat stick (mounted) + 120GB SATA SSD (`-1` size, `volumeCount=0`, not mountable). Library base `http://127.0.0.1:8794` was down; restarted and verified serving.
+
+- **What was asked for**: Probe the end points of Android comms and ports to the Linux Tumbleweed proot. Map connected devices, understand SSD access (`size=-1, volumeCount=0`), explore turning the proot into a full PC (external display, storage, input). Specific asks: make a 4GB device usable as Android primary file path, install ScriptRunner_for_Termux, recover storage from unmountable SSD, set up external display/desktop (XFCE runs on proot).
+
+- **What landed**:
+  - Restarted library base service (`/root/bin/library-base start`), verified HTTP 200 serving at 127.0.0.1:8794
+  - Documented SSD diagnostic: `-1` size + `volumeCount=0` = bridge enumerates drive but never returns valid READ CAPACITY; problem isolated to SSD or its bridge
+  - Provided ranked causes: enclosure/bridge firmware/power (most likely), SSD failed state, cable/contact, genuinely dead drive
+  - Advised physical test steps: direct-into-phone (no hub), another cable/enclosure, test on PC with `dmesg|tail`, `lsblk`, `smartctl -a`, `hdparm -I`
+  - Documented XFCE desktop runs on proot (verified via test X display, chromium alive after 15s)
+  - Noted `lsblk` fails in proot on `/sys/dev/block` (expected: proot doesn't virtualize sysfs)
+  - ScriptRunner_for_Termux reference noted (GitHub link present in session)
+  - 4GB device/partition discussion: Android primary file path requires FAT32/exFAT via USB OTG; SAF or third-party file managers (MixPlorer/Total Commander with USB Stick Plugin) as workarounds without root
+
+- **Open threads**: 
+  - SSD definitively diagnosed (needs PC test with `smartctl` to distinguish bridge vs drive failure)
+  - External display + physical keyboard/mouse setup (hardware wall, only rdp available)
+  - Whether 4GB partition can be made Android-primary (depends on filesystem + Android SAF)
+  - ScriptRunner_for_Termux installation (not attempted in this session)
+  - Full PC transformation (desktop noted running but missing hardware inputs)
+
+- **Do not repeat**: 
+  - Do not re-probe `lsblk` in proot expecting real block-device output (sysfs not virtualized)
+  - Do not assume `-1` size SSD is dead; it may be bridge firmware (highest-probability cause)
+  - Do not attempt root-level mount of external SSD (no su, no kernel CAP_SYS_ADMIN from proot)
+  - Do not report XFCE as "fully functional" — it runs but lacks display/ input hardware
+  - Do not skip the PC-test step for SSD diagnosis (the decisive test to distinguish bridge vs drive)
