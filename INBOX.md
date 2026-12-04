@@ -2253,3 +2253,30 @@ Comprehensive device-layer investigation: verify binary anomalies, GPU memory cl
 - Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-12-04T14:33:23Z — relayed from Create a /v route (ses_dbe7b7878ffeOYm35G76yzasrx)
+
+**Context for a fresh context:**
+- Lab in active state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervising services, memory repo at /root/dev-lab-memory, both GitHub+GitLab mirrors active
+- Kazang session re-authenticated 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…)
+- Signal-36 trap '' 36 protections in place per F-010
+
+**What was asked for:**
+- User message "can you create a /v\" — a truncated/odd request, possibly about creating a /v route or path
+- Session contained only this one user turn; no assistant tool calls or file writes recorded
+
+**What landed:**
+- Relay handoff entry written to /root/relay_out/ses_dbe7b7878ffeOYm35G76yzasrx.md per INBOX.md house style
+- Session message data extracted via sqlite3 from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: brief inquiry about /v route creation
+
+**Open threads:**
+- Intent of /v route request not determinable from single truncated turn
+- No follow-up actions or device commands executed
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data (F-012)
+- Do not skip the `trap '' 36` guard on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
