@@ -5,10 +5,11 @@
 *"there is a script launcher"* → *"install macrodroid, termux widget and any or all termux extras"* →
 *"is this termux reading as google installed checksum"* → *"i need to avoid playstore. recommended github"*.
 
-Status: **autostart hook INSTALLED + guard-tested 5/5**, **Termux:Widget INSTALLED**, **Obtainium
-INSTALLED and hash-matched end-to-end**, **macrion UNBLOCKED and verified bound**. One **DEFECT**
-found in the lab's own shell plumbing and **FIXED** (`.bashrc` now sourced, keepalive re-arm live).
-One owner tap remains and it is optional (§8).
+Status: **autostart hook INSTALLED + guard-tested 5/5 + PROVEN END-TO-END (§10)**, **Termux:Widget
+INSTALLED**, **Termux:Float INSTALLED (F-Droid build — the GitHub build is refused by the OS)**,
+**Obtainium INSTALLED and hash-matched end-to-end**, **macrion UNBLOCKED and verified bound**. One
+**DEFECT** found in the lab's own shell plumbing and **FIXED** (`.bashrc` now sourced, keepalive
+re-arm live). No owner tap is required for the stated goal — the widget is now optional (§8).
 
 ---
 
@@ -113,8 +114,10 @@ Guard unit-tested through a **real pty** (`script -qec`) with the launcher stubb
 So scripts and `~/.termux/boot/*` entries (which run `sh`, and `sh` does not read this file) are
 unaffected. Escape hatch: any new shell with `DEVLAB_NO_AUTOSTART=1`.
 
-**INCONCLUSIVE:** the hook has never been exercised by a real Termux session in this build — that
-requires the owner opening Termux. Everything up to the launch is verified.
+**RESOLVED 2026-12-04 — VERIFIED end-to-end.** The hook was exercised by a real terminal session and
+the process tree proves it: `com.termux.window 32310 → bash 32339 → proot 32378 → opencode 32392`.
+See §10d. What remains unverified is only the *widget* path (which needs a home-screen placement),
+and the widget is now redundant.
 
 ---
 
@@ -130,7 +133,7 @@ requires the owner opening Termux. Everything up to the launch is verified.
 | `com.termux.tasker` | 1002 | installed, **inert** (no Tasker host) |
 | `com.termux.x11` | 15 | installed |
 | `com.termux.widget` | **0.15.0 (vc 1001)** | **INSTALLED 2026-12-04** — F-Droid repo, key-matched |
-| `com.termux.float` | 0.17.0 on GitHub only | **NOT installed, deliberately** — `NOT_FOUND` on F-Droid; GitHub build is signed with a different key family |
+| `com.termux.window` | **0.17.0 (vc 1001)** | **INSTALLED 2026-12-04** — Termux:Float, **F-Droid build**, key-identical to Termux. See §10: the GitHub build is *refused by the OS*, and this row was `com.termux.float` before — a label-guessed id, wrong. |
 
 `~/.shortcuts/` did not exist and was created; `~/.shortcuts/01-opencode.sh` (mode 0700) runs the
 same login line as the hook.
@@ -225,7 +228,8 @@ subscribing to an event stream. Prior list saved to `/tmp/opencode/a11y_before.t
 | candidate | probe | verdict |
 |---|---|---|
 | **MacroDroid** | `macrodroid.com` — the only install link on the page is `play.google.com/store/apps/details?id=com.arlosoft.macrodroid` | Play-only; no official APK. Third-party mirrors can't be anchored to a Google-published signer. |
-| **Termux:Float** | F-Droid API `com.termux.float` → `{"error":"NOT_FOUND"}` | only the GitHub build exists, different key family from F-Droid Termux |
+| **Termux:Float (GitHub build)** | installed attempt → `INSTALL_FAILED_SHARED_USER_INCOMPATIBLE: Package com.termux.window has no signatures that match those in shared user com.termux` | **refused by the OS** — the correct build is the F-Droid one, which works (§10) |
+| **Termux:Float ("not on F-Droid")** | **my earlier claim — WRONG.** I queried `com.termux.float`; the package is `com.termux.window`, and F-Droid API returns vc 1001 / 0.17.0 | installed successfully |
 | **Easer** | `gh release view chaosbastler/easer` → `release not found` | dead |
 | **AutoX.js** | `gh release view kkevsekk1/AutoX` → `release not found` | no installable GitHub release |
 | **Automate (LlamaLab)** | not on GitHub, not FOSS | Play or `llamalab.com` only |
@@ -233,6 +237,36 @@ subscribing to an event stream. Prior list saved to `/tmp/opencode/a11y_before.t
 **No good FOSS MacroDroid clone exists on GitHub.** The honest recommendation is not to chase one:
 the lab already *is* a trigger engine (proot cron, `Termux:Boot`, `termuxrunner` HTTP on `:8322`,
 `com.termux.api` for battery/notification/sensor state), and macrion covers the screen.
+
+### 7a. I missed the trigger engine that was already installed
+
+Earlier in this session I said a GUI trigger app "would add phone-state triggers and lose everything
+the lab already supervises" — implying there wasn't one. There is, and it is first-party:
+
+| field | value |
+|---|---|
+| package | `com.samsung.android.app.routines` |
+| version | **5.1.02.9** |
+| location | **`/system/priv-app/Routines/Routines.apk`** — a *privileged* system app, not a user install |
+| companions | `com.sec.automation`, `com.valhalla.thor.ext.automation` |
+
+Samsung **Modes and Routines** is the trigger layer on this device: time, location, Wi-Fi/Bluetooth,
+app-opened, battery, charging, and screen state as conditions; open-app / settings / display as
+actions. Being a priv-app is why it can touch those states at all — no sideloaded app gets that.
+
+So the automation stack on this phone is complete with **zero further installs**:
+
+| layer | what fills it | state |
+|---|---|---|
+| triggers | Samsung Routines (priv-app) + proot cron + `Termux:Boot` | installed |
+| script execution | Termux 0.118.3 + `.bashrc_digivas` hook | installed, **proven** |
+| screen actions | macrion (`io.github.vibhor1102.macrion`) | installed, **bound** |
+| app distribution | Obtainium (GitHub) + Neo Store / F-Droid (repos) | installed |
+| remote triggers | `termuxrunner` HTTP `127.0.0.1:8322` (bearer-token) | installed, port OPEN |
+
+**RECORDED, not exercised:** I read Routines' identity, version and privileged path; I did not open
+its UI or create a routine, so "it can do X trigger" is its documented vocabulary, not a test result.
+
 
 ---
 
@@ -279,3 +313,105 @@ sha256sum /tmp/opencode/apks/obtainium.apk   # expect dd80da62...
 
 Backups taken before any edit: `.bashrc.bak-20261204-preautostart`,
 `.bashrc_digivas.bak-20261204-preautostart`.
+
+---
+
+## 10. Termux:Float — the GitHub build is refused by the OS, the F-Droid build works
+
+Owner ask: *"install the necessary"*, which closes the earlier *"any or all termux extras"* request —
+Float was the only extra still missing. It took three probes, and the first two errors were mine.
+
+### 10a. The package is `com.termux.window`, not `com.termux.float`
+
+I had recorded "Termux:Float → `NOT_FOUND` on F-Droid". That was the **label-guessed-id** error
+again (`com.termux.float` was a name I derived from the app's title). The real id is
+`com.termux.window`, and F-Droid carries it:
+
+```
+GET https://f-droid.org/api/v1/packages/com.termux.window
+{"packageName":"com.termux.window","suggestedVersionCode":1001,
+ "packages":[{"versionName":"0.17.0","versionCode":1001}, ...]}
+```
+
+This is the **third** occurrence of the same error class in one session (macrion, `com.termux.float`,
+and the `.bashrc` placement). The lesson is stable: **query the id, never the label.**
+
+### 10b. Why the GitHub build cannot install
+
+Evidence, in the order it was obtained:
+
+| probe | result |
+|---|---|
+| published `checksums-sha256.txt` vs local | `e0eaacfd91288fcc50b7226a8256d57dc85f955649653ffc686d28e2c0c85d13` — **match** |
+| `apksigner --print-certs` (GitHub build) | `CN=APK Signer, OU=Earth, O=Earth` / `b6da0148…` |
+| `apksigner --print-certs` (installed Termux) | `CN=FDroid` / `228fb2cf…` |
+| `aapt2 dump xmltree` AndroidManifest | **`android:sharedUserId="com.termux"`** |
+| `dumpsys package com.termux` | `sharedUser=SharedUserSetting{… com.termux/10386}` |
+| `adb install` the GitHub build | **`INSTALL_FAILED_SHARED_USER_INCOMPATIBLE: Package com.termux.window has no signatures that match those in shared user com.termux; ignoring!`** |
+
+The chain of reasoning, which the manifest's *absence* forced:
+
+1. The dex executes `/data/data/com.termux/files/usr/bin/bash` — Termux's **private prefix**.
+2. `ls -ld` as uid 2000 → `Permission denied`, so no ordinary app can reach it.
+3. The manifest declares **no** `com.termux.permission.RUN_COMMAND`, so it is not asking Termux to
+   run the command on its behalf.
+4. Therefore it must run **inside Termux's own uid** — which is exactly what `sharedUserId` does, and
+   Android only grants that to packages carrying the **same certificate**.
+
+So the "different key family" worry I raised earlier was right, but for a sharper reason than I gave:
+not a permission mismatch, a **shared-uid reconciliation** the installer refuses outright. Note the
+install was attempted *after* a `devscope` `authorised` verdict and changed nothing — the OS
+rejected it.
+
+### 10c. The F-Droid build, installed and verified
+
+```
+apksigner --print-certs com.termux.window_1001.apk
+  DN       CN=FDroid, OU=FDroid, O=fdroid.org, ...
+  SHA-256  228fb2cfe90831c1499ec3ccaf61e96e8e1ce70766b9474672ce427334d41c42   <- identical to com.termux
+adb install -r  -> Success
+```
+
+The successful install is itself cryptographic evidence: **the OS verified the certificate match**
+before admitting the package to `shared user com.termux`. That is a stronger anchor than a checksum,
+because the verifier is the platform, not me.
+
+| check | result |
+|---|---|
+| `pm list packages -U com.termux.window` | `uid:10386` — **same uid as Termux** |
+| `pm list packages` version | 0.17.0 (vc 1001) |
+| `appops set … SYSTEM_ALERT_WINDOW allow` | `allow; time=+12s (running)` — the one runtime permission it needs |
+| `dumpsys window windows` | `Window #20 Window{dbf1374 u0 com.termux.window}` — on screen |
+| process | `u0_a386 32310 … com.termux.window` |
+| child | `32339 32310 bash` — **a real session off the shared prefix** |
+| crash in logcat | none |
+
+### 10d. It proved the autostart hook end-to-end
+
+§3 carried an INCONCLUSIVE: *"the hook has never been exercised by a real Termux session."*
+Launching the float terminal exercised it, and the process tree is the proof:
+
+```
+com.termux.window  32310
+  └── bash         32339     (the session float opened)
+        └── proot  32378     (proot-distro login tumbleweed --no-kill-on-exit)
+              └── opencode  32392      ← 23 s old at sample time
+```
+
+`ps -A -o PID,PPID,ETIME,ARGS` showed `32378 32339 23` — the login was 23 seconds old, matching the
+launch. So the hook fires on a real terminal session, logs into tumbleweed with
+`--no-kill-on-exit`, and lands in opencode. **"Open Termux → you're in opencode" is now VERIFIED, not
+proposed**, and it needs no widget and no owner tap.
+
+### 10e. The tradeoff that comes with it
+
+The hook now fires on **every** interactive Termux shell, including Float's — so you can no longer
+get a bare Termux prompt by simply opening Termux. To reach one:
+
+- `exit` out of opencode, then `exit` the proot shell — you land back in Termux.
+- `DEVLAB_NO_AUTOSTART=1` suppresses it, but only for a shell you start *after* setting it — it
+  cannot help the first one, which is a chicken-and-egg the guard cannot solve.
+
+If that becomes annoying, the clean fix is to invert the trigger: fire only when
+`DEVLAB_AUTOSTART=1` is set by the widget/shortcut, and leave plain shells plain. Not applied —
+it would trade your stated goal (open Termux, land in opencode) for a tidier shell.
