@@ -2497,3 +2497,33 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
+## 2026-12-04T22:07:03Z — relayed from Greeting (ses_dbd00ffceffemyJaqxBRKufgNL)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Session focused on Hisense U967 device access investigation (model HLTE113E, IMEIs 865508070302191/865508070302209)
+- User turns involved USB device descriptors, IMEI numbers, and attempts to gain access as a full node for exo build
+
+**What was asked for:**
+- Whether the Hisense U967 could be accessed/getting working as a full node for exo build
+- Investigating USB device descriptors and interface information (Hisense Vendor ID 109b, Samsung SAMSUNG_Android)
+- Setting up system listeners to monitor device connectivity and 3-second reconnection gaps
+- Understanding battery removal/re-insertion behavior and USB port detection
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: Hisense U967 access investigation, USB device analysis, system listener setup
+
+**Open threads:**
+- Whether the Hisense device can actually be used as a full node for exo build not verified
+- USB device communication protocol and full access method not determinable from session data
+- System listener setup and 3-second gap monitoring not completed
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume device access capabilities without lab-specific verification
+- Do not skip trap '' 36 first line on any new script (F-010)
