@@ -44,6 +44,44 @@ Generalised: **trust the mechanism, never the label.** Today's session produced 
 separate errors of this class and treated each as a fresh mistake. They were one mistake
 repeated — reading a value out of a layer whose entire function is to return false values.
 
+## The st_size discriminator vs the two-read test — they answer DIFFERENT questions (2026-12-04)
+
+This table used to call `/proc/cpuinfo` a "frozen snapshot" alongside uptime/loadavg/stat,
+implying it was synthesised the same way. **It is not**, and the distinction matters because
+it corrects the reason for a rule that is still correct in effect.
+
+There are two independent tests, and conflating them was my error:
+
+| test | question it answers | method |
+|---|---|---|
+| **`st_size`** | is this a *synthesised* regular file, or genuine procfs? | a real procfs file reports **size 0**; a proot-synthesised one is a real file with bytes |
+| **two-read** | does the value *change* between reads? | `md5sum` (or cat) twice with a gap |
+
+A file can be **genuine procfs and still static** — because its content is static by nature,
+not because proot faked it. Measured live 2026-12-04:
+
+| file | `st_size` | two-read | verdict |
+|---|---|---|---|
+| `/proc/uptime` | 15 | frozen | **synthesised** (faked) |
+| `/proc/loadavg` | 25 | frozen | **synthesised** (faked) |
+| `/proc/stat` | 1352 | frozen | **synthesised** (faked) |
+| `/proc/version` | 151 | frozen | **synthesised** (faked) |
+| `/proc/vmstat` | 3557 | frozen | **synthesised** (faked) |
+| `/proc/cpuinfo` | **0** | frozen | **genuine procfs** — static because CPU info is static (10 real Exynos cores, real `Features` line) |
+| `/proc/meminfo` | **0** | live | genuine procfs, live |
+| `/proc/self/stat` | **0** | live | genuine procfs, live |
+| `/proc/swaps`, `/proc/diskstats`, `/proc/net/dev` | EACCES/ENOENT | — | denied, not present to this uid |
+
+**The correction:** `cpuinfo` is *real*, not faked. So the old rule — "never derive CPU
+frequency from `cpuinfo` here" — is still right, but for the correct reason: not "proot
+faked the file" but "CPU info is inherently static and does not carry a live frequency on
+this kernel". `vmstat` **is** synthesised (size 3557), which is why its `pswpin 0` is a
+constant. The rule of thumb that survives: **`st_size != 0` on a `/proc` path is the
+positive proof of a synthesised file; a frozen reading alone is not.**
+
+`/root/devspace/scripts/knollage.sh` now encodes **both** tests in its "Layer truth" section
+on every run, so this cannot silently rot back into a single ambiguous "frozen" label.
+
 ## Two doc details confirmed against the lab
 
 - **`unset LD_PRELOAD`** — the documented Termux-exec conflict. Here `LD_PRELOAD` is
