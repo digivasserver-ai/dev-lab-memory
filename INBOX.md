@@ -2502,7 +2502,7 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 **Context for a fresh context:**
 - Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
 - Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
-- Session focused on Hisense U967 device access investigation (model HLTE113E, IMEIs 865508070302191/865508070302209)
+- Session focused on Hisense U967 device access investigation (model HLTE113E, IMEIs [redacted])
 - User turns involved USB device descriptors, IMEI numbers, and attempts to gain access as a full node for exo build
 
 **What was asked for:**
