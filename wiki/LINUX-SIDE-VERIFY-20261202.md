@@ -73,6 +73,13 @@ uptime/loadavg/stat as frozen; the freezing is now known to extend to `vmstat`,
 "all of /proc is fake" — it is **specific files are bind-mounted static
 snapshots**, and you cannot tell which without the two-read test.
 
+> **CORRECTION 2026-12-04 (see `PROOT-FAKES-EVERYTHING-20261204.md` §st_size):** "frozen"
+> does not mean "faked". The `st_size` discriminator shows uptime/loadavg/stat/version/vmstat
+> are **synthesised** (non-zero size = real files with bytes), but `cpuinfo` is **genuine
+> procfs** (size 0) whose content is static *by nature* — CPU info never changes. So the
+> rule "do not derive CPU frequency from `cpuinfo` here" still holds, but the reason is
+> "static by nature", not "proot faked it".
+
 ### RE-TESTED AFTER AN OTA REBOOT (2026-12-02 ~21:30 SAST / 19:30 UTC)
 
 The device rebooted during this session: `ro.boot.bootreason = reboot,ota`, device-layer

@@ -30,8 +30,8 @@ Termux's uid; the `0` is manufactured so Linux package managers and install scri
 | kernel release | `uname -r` = `6.17.0-PRoot-Distro` | `6.1.162-android14-11` | `adb shell uname -r` |
 | `/tmp` filesystem | `findmnt` = **tmpfs** | **f2fs on dm-72** | fill test: 512 MB in `/tmp` drained `/` by 525,240 KB |
 | `/proc/mounts` | reports **Android's namespace** | the proot's own view differs | the `/tmp` finding above |
-| `/proc/uptime`, `loadavg`, `stat` | frozen; static **across an OTA reboot** | live | two reads 45 s apart over adb |
-| `/proc/cpuinfo` | frozen snapshot | live | double-read with a gap |
+| `/proc/uptime`, `loadavg`, `stat`, `vmstat` | frozen; static **across an OTA reboot** | live | two reads 45 s apart over adb |
+| `/proc/cpuinfo` | *(not faked — see §st_size)* genuine procfs, **static by nature** | n/a | `st_size`=0 + identical two reads |
 | root privilege | appears present | absent — no `su`, no `insmod` | six device paths |
 
 ## The rule that falls out of it
