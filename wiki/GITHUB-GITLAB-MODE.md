@@ -144,3 +144,46 @@ grep -n '"github-gitlab-mode"' /root/.config/opencode/opencode.jsonc # reference
 Related: `wiki/GITHUB-PROFILE-REPOSITION-20261204.md`,
 `wiki/PENDING-CONTRIBUTIONS-QUEUE.md`, `wiki/DRAFT-REFUTED-BEFORE-POSTING-20261204.md`,
 `wiki/MIRROR-PARITY-FALSE-ALARM-20261204.md`, `GITHUB.md`, `GITLAB.md`, `MEMORY-CORE.md` F-086.
+
+## DEFECT-63 ADDENDUM (2026-12-04) — the live token is on disk in TWO session logs
+
+Recorded because DEFECT-63 already existed ("token in two git remotes, stripped, rotation
+owed") and the scope was **larger than recorded**.
+
+Found during the profile work, by a content-based sweep of `/tmp/opencode` rather than by
+extension:
+
+```code
+live token    93 chars   sha256[:16] 7c4142dfe8621d08
+  /tmp/opencode/users.txt            <- LIVE TOKEN (identical sha256)
+  /tmp/opencode/users_e53e.txt       <- LIVE TOKEN (identical sha256)
+2nd token     40 chars   sha256[:16] b08b501f117b3b19   (ghp_ classic, different value)
+  /tmp/opencode/ses_asst.txt
+```
+
+**Scope is bounded, and that is the one good fact:**
+
+- `git log --all -S<sha>` on `dev-lab-memory` → **0**. The value never entered the repo.
+- The three files are **not tracked** by any repo.
+- No token-in-URL remote remains in any `.git/config` on `/root`.
+- My own instance created today — the `gh-compare` clone pushed with a token-in-URL, which
+  wrote the value into `.git/config` — was scrubbed with `git remote set-url` and the clone
+  deleted.
+
+**So: not published, not in git history, not in a mirror. Two plaintext copies in session-log
+artifacts under `/tmp/opencode/`, plus the two git-remote instances DEFECT-63 already
+recorded.**
+
+**ROTATION IS OWED AND IS AN OWNER ACTION.** The token is live and its value is on disk; a
+hash comparison proved the identity, not a prefix guess. Nobody can revoke it from inside the
+lab — the fix is `github.com/settings/tokens` → revoke the 93-char fine-grained PAT →
+re-issue → update `GITHUB_TOKEN` in `/root/.profile` and `opencode.jsonc`. Until that is done
+the token must be treated as compromised.
+
+A first substring check reported "SAME? YES" for the wrong reason — `github_` is a prefix of
+`github_pat_…`, so the comparison matched itself. Re-run as a **SHA-256 comparison of whole
+values** before believing any "same token" verdict. Recorded because the near-miss is the
+same class as everything else this session: a check that cannot fail isn't a check.
+
+Local cleanup (redacting the two files) was **not** performed — they are session logs owned
+by the running service, and destroying them needs an explicit go. The offer stands.
