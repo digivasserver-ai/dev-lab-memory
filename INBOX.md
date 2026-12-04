@@ -2393,3 +2393,16 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not commit `audit.jsonl.tmp` — the signal-36 tmp-leftover defect the check_evidence.sh gate exists for; the map_storage.sh fix (removed the tmp from the tracked awk output) is the correct pattern
 - Do not reference `OPENCODE_SESSION` as an env var — it does not exist; the correct var is `OPENCODE_SESSION_ID`
 - Do not skip the evidence gate when `audit.jsonl.tmp` is present; the gate will block the commit (as observed in this session at 1795006754)
+## 2026-12-04T19:57:03Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context:** Lab: aarch64 openSUSE Tumbleweed proot on SM-S721B, Android 17/SDK 37, Tailscale 100.76.192.70, loop_watchdog.sh 39 services. Signal-36 trap in place.
+
+**Ask:** Model training feasibility, AArch64 VA boundary disclosure, signal-36 PoC, secret binary scan, RedHat/proot compatibility, PDF reconstruction, performance burst analysis, float app concept, GitHub profile customization.
+
+**Landed:** 134 user turns extracted from opencode.db session_v2; relay handoff written per INBOX.md; no repo edits, no script changes, no commits.
+
+**Verified facts:** Device r12s/SM-S721B F-040; three proot roots F-035 (9957/75 proc, 11096/10, 23055/opencode+shell); CPU caps moved 1.44→1.536→1.632/1.728→fully uncapped F-086; /tmp is f2fs not tmpfs F-040i; 23/23 Rampart features 0/off—configured-but-not-enforced F-037v1; GPU UNNAMED 238 MB total F-040; 976 device processes vs ~115 proot-visible F-040; notification listeners 5 not 7 (2 disabled) F-046; work profile user 10 GONE F-046; LEBA DB 196 MB/84,080 chunks wiki stale ~15x F-039x; library base was down, was started F-039x; PureShell forkpty contradicted F-039l; signal-36 traced_perf sender observed F-040; Rampart writer y5/c.java:595 ordinal-based mapping F-039g.
+
+**Open threads:** Model training feasibility unverified; GPU/PCU details indeterminate; home model building needs work; secret binary in /root/bin and /tmp/opencode >=400 ELF/277 MB never fully scanned INCONCLUSIVE; RedHat/proot hard wall (no /proc/self/uid_map, podman rc=125); PDF reconstructed: 52 files/1,426 pages/2.07 M chars (89.7% two copies Linux Command Line); performance burst: OTA reboot, load ~22 plateau persistent, proot 81% CPU; float app: forkpty fails, devpts mode=600 blocks uid 2000; GitHub profile: 4 audit defects unfixed (Android 16→17, compileSdk 36→37, 404 link, "prepared for release" claim).
+
+**Do not repeat:** Treat empty probes INCONCLUSIVE (F-012); never manufacture findings; no model training claims without verification; always trap '' 36 F-010; never read empty result as zero; don't conflate proot/device process counts; CPU caps are timestamped samples not facts; /tmp is f2fs not tmpfs; ABSENT means configured-but-not-enforced never 0; stale pidfile ≠ liveness use kill -0; known walls: no root, proot cannot open /dev/bus/usb, rish=uid 2000.
