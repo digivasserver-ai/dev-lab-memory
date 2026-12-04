@@ -116,3 +116,51 @@ distinct repo state — keep the tarball, but the tag is honest about what it ma
 - **INCONCLUSIVE:** whether `savepoint.sh` itself is at fault or its `--tag` helper is. The
   symptom is certain; the line to patch was not located before the tags were backfilled by
   hand. **The next save point will reproduce this until that line is fixed.**
+
+## A SECOND defect, found by the first successful save point (2026-12-04, later)
+
+The patched `savepoint.sh` ran and **created and pushed the tag correctly** —
+`gh: * [new tag] savepoint-20261204_210424`, `gl: * [new tag]` — and *still* printed
+`tag failed at /root/dev-lab-memory` on both mirrors.
+
+Cause, at `github_sync.sh:330` (and the same line in `gitlab_sync.sh:333`):
+
+```sh
+$GIT_AUTHOR tag -f "$TAG" >/dev/null 2>&1 || { echo "tag failed at $REPO_DIR"; exit 1; }
+```
+
+**No `-m`.** With `tag.gpgsign=true` that forces an annotated tag, so git opens `$EDITOR`,
+Vim fails non-interactively, exit 1, and the `--tag-only` mode aborts — *after* the tag has
+already been pushed correctly by the earlier `--tag` call. Proven by hand: the same command
+exits 1 with `Vim: Warning: Output is not to a terminal`; adding `-m` exits 0.
+
+So the tag was right and the error was spurious. Fixed in **both** scripts with the message
+inline and the target explicit as `HEAD` (which is what `--tag-only` exists to do).
+
+## Verified by running, not by `bash -n`
+
+```
+github_sync.sh --tag-only  → rc=0, no "tag failed", tag -> e03d2272
+gitlab_sync.sh --tag-only  → rc=0, no "tag failed", tag -> e03d2272
+local tag marks d30f5be0   == HEAD
+github reads d30f5be0
+```
+
+`bash -n` passing was **not** sufficient — see the bug I introduced below.
+
+## Three of my own errors in this fix, recorded
+
+1. **I stripped the execute bit.** Patching with python's `open(p,"w")` + `os.replace`
+   writes a new file at the default mode, so `savepoint.sh` went from 755 to 644 and the
+   next save point died with `Permission denied` before doing anything. `bash -n` passed
+   throughout, because syntax is not executability. Fixed with `chmod 755` and, on the next
+   patch, by reading and restoring `stat.S_IMODE` around every write.
+2. **I introduced `$REV`, which does not exist.** The script runs `set -u`, so the patched
+   line aborted with `REV: unbound variable` — a hard failure I created while fixing a soft
+   one. Correct target is `HEAD`. Caught by *running the path*, which is the only reason it
+   was caught at all.
+3. **My comment block lost its indentation** on the first patch (cosmetic, fixed in the
+   same re-patch).
+
+**The rule that came out of it, which is the whole session in one line: verify a change by
+executing it, not by parsing it.** `bash -n` validated two broken versions of this script.
