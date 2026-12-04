@@ -27,5 +27,19 @@ that wall is verified and does not move without new hardware evidence.
   127.0.0.1:3389 (loopback shared). More robust, slightly laggier, survives app restarts.
 - C. Minimal WM (openbox + tint2 + xterm): smallest install if only a terminal desktop is wanted.
 
+## Built so far (2026-12-04, VERIFIED)
+- Installed: xfce pattern (XFCE 4.20), xorg-x11-server, xterm, xrdp + xorgxrdp, chromium,
+  thunar. `/usr/share/xsessions/xfce.desktop` is the default session.
+- XFCE verified to start: under a throwaway Xvnc display, `xfce4-session` and `xfwm4` ran;
+  display torn down afterwards.
+- xrdp: `/etc/xrdp/startwm.sh` execs `xfce4-session`; sesman + xrdp are running and
+  127.0.0.1:3389 LISTENS. A local root password was set for the RDP login (proot only).
+- Termux:X11's X server cannot be started from inside the proot (it is a Termux-side
+  binary), and the proot `/tmp` is NOT shared with Termux's tmp - so route B (xrdp) is the
+  self-contained one; route A needs the user to start `termux-x11 :99` in Termux first.
+- `lsblk` shim at /root/bin/lsblk (device-backed over adb) because the proot denies
+  /sys/dev/block - see DEVICE-COMMS-AND-USB-MAP-20261204.md.
+- Still absent: physical keyboard/mouse over OTG (none attached), external display (wall).
+
 ## What this does NOT change
 No root, no HDMI out, no /dev/input in the proot, USB disks stay read-only.
