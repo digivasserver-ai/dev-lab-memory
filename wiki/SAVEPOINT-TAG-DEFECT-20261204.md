@@ -4,7 +4,19 @@ Owner ask: *"save point"*, then *"debug"*. The save point's tarball and commits 
 **`tag push failed` on both mirrors** and the local tag did not exist. This is the root cause,
 the fix, and the scale — which was larger than first reported.
 
-## Root cause: `tag.gpgsign true` with no inline message
+## Root cause: a missing `git tag` line — CORRECTED, and the first answer was wrong
+
+**First answer (wrong, recorded and now corrected):** `tag.gpgsign true` forces an annotated
+tag, and a tag without an inline `-m` opens `$EDITOR`, which hangs a non-interactive shell.
+
+**Actual root cause:** `savepoint.sh` line 78 says *"Tag now, on the final commit, then push
+branch + tag to both mirrors"* — **and there is no `git tag` command anywhere in the file.**
+`grep -c "git tag" /root/savepoint.sh` returns **0**. The sync scripts only *push* tags:
+`github_sync.sh`'s handler is `--tag) MODE="push"; TAG="$1"`, which assumes the tag exists.
+
+So the script's own comment describes an action it never performs, and every save point asked
+both mirrors to push a ref that did not exist. `tag.gpgsign` is real but **secondary**: it
+explains the editor that hung *my* manual backfill tag, not the save point's failure.
 
 ```code
 git config:  gpg.format = ssh
@@ -17,10 +29,12 @@ message. A tag command that does not supply `-m` therefore opens `$EDITOR` — a
 non-interactive shell that hangs, producing the observed symptom chain:
 
 ```code
-git tag <name>            → editor opens (no message supplied)
-non-interactive shell    → hangs, or dies when the editor fails
-result                    → "no local tag savepoint-<ts>"
-savepoint.sh              → "ERROR: tag push failed"  ×2 (github, gitlab)
+savepoint.sh              → asks github_sync.sh --tag "savepoint-$TS"
+github_sync.sh            → MODE="push"; TAG="$1"        (pushes a tag, never creates one)
+git ls-remote             → tag absent remotely
+local tag                 → ABSENT (nothing ever created it)
+result                    → "no local tag savepoint-<ts>"  ×2 (github, gitlab)
+                            "ERROR: tag push failed"
                             "tag state NOT as requested - reporting failure"
 ```
 
@@ -29,6 +43,26 @@ So the tarballs were being written correctly and the tags were **never created a
 
 **Fix:** always supply an inline message on this repo:
 `git tag -a <name> -m "<msg>" <commit>` (and `GIT_EDITOR=true` as a belt-and-braces guard).
+
+## The fix, applied
+
+`/root/savepoint.sh` patched (backup: `savepoint.sh.bak-20261204-tagdefect`), inserting the
+missing tag creation immediately after line 78 and *before* the two `--tag` push calls:
+
+```sh
+GIT_EDITOR=true git -C /root/dev-lab-memory tag -a "savepoint-$TS" -m "savepoint $TS" HEAD 2>/dev/null \
+  || GIT_EDITOR=true git -C /root/dev-lab-memory tag -f -a "savepoint-$TS" -m "savepoint $TS" HEAD 2>/dev/null \
+  || echo "  TAG CREATE FAILED for savepoint-$TS" >&2
+```
+
+Three deliberate choices: `-m` **inline** so `tag.gpgsign=true` never opens `$EDITOR` in a
+non-interactive shell · a `-f` fallback so a stale local tag cannot abort the run · a loud
+`>&2` failure instead of the silent one that hid this for four days.
+
+Verified: `bash -n /root/savepoint.sh` passes, the two create lines are present, and the
+insertion sits before the push calls it feeds. **A first patch attempt failed on a
+whitespace anchor and left the file untouched — confirmed by `bash -n` still describing the
+original before re-patching line-based.**
 
 ## Scale — larger than reported
 
