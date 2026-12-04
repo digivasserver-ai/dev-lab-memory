@@ -2441,3 +2441,26 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not assume model training capabilities without lab-specific verification
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
 - Do not read a null/empty result as a match (F-012)
+## 2026-12-04T20:59:49Z — relayed from Greeting (ses_dbd28507effebsIMrD7PIiQPi4)
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37; loop_watchdog.sh supervising services; Tailscale 100.76.192.70; signal-36 trap '' 36 in place per F-010
+- Session opened with greeting messages
+
+**What was asked for:**
+- Simple greeting exchange; user sent two "hi" messages; model training and GPU/PCU questions were noted in related sessions but not in this one
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (6 user+assistant turns total, 2 user messages in this session)
+- Relay handoff entry written to /root/relay_out/ses_dbd28507effebsIMrD7PIiQPi4.md per house style
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: greeting exchange only
+
+**Open threads:**
+- None — this was a greeting-only session with no substantive requests
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
