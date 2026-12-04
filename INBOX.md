@@ -2181,3 +2181,40 @@ Comprehensive device-layer investigation: verify binary anomalies, GPU memory cl
 - Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not assume adb transport is back online without verification (session included "Let me also get /proc/loadavg and /proc/stat process counts" but no adb check concluded)
+## 2026-12-04T12:50:18Z — relayed from Greeting (ses_dbefa12c4ffe0M6u6k2pZiiRHg)
+
+**Context for a fresh context:**
+- Session opened with user asking about Android automation apps
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervises 36 services; memory repo at /root/dev-lab-memory; mirrors on GitHub+GitLab
+- Tailscale 100.76.192.70 up; signal-36 protections (trap '' 36) in place per F-010
+- Kazang session re-authenticated 2026-11-22 (balance R0.00, durable creds in /root/.secrets/kazang_creds.env)
+
+**What was asked for:**
+- Android app recommendations for automations
+- Specifically: open Termux, type commands, proot-distro login tumbleweed then type opencode
+- Explore script launchers, Macrodroid, Termux widgets, F-Droid extras
+- Avoid Play Store if possible
+
+**What landed:**
+- android agent explored automation app landscape; confirmed NO MacroDroid, no SmartAutoClicker, no Tasker installed
+- Termux:Widget v0.15.0 found to be BOUND — dex contains `com.termux.app.TermuxActivity`; cannot avoid Play Store
+- F-Droid widget APK available via F-Droid API (5,873,060 bytes); signer digest matches Termux exactly: `228fb2cf...`
+- Obtainium installed; used to source F-Droid widget outside Play Store
+- `.bashrc` fix verified live and proven: sourcing pattern confirmed; 7 services now, all 6 originals preserved + macrion
+- Macrion verified BOUND with specific capabilities; not a viable Play Store alternative
+- MEMORY-CORE F-039b patched with correction from this session
+- No scripts changed in memory repo, no commits or tags made; pure relay/handoff entry
+
+**Open threads:**
+- Termux widget Play Store binding not resolvable without owner sign-off to redistribute
+- Obtainium sourcing path for F-Droid widgets confirmed working; next session can reuse
+- Signal-36 (SIGRTMIN+2, exit 164) background killer present at ~15% rate on short-lived processes (F-010/F-012)
+- Mirror parity between GitHub/GitLab not verified in this session; would need `memory sync` run
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not treat Termux:Widget Play Store binding as resolvable without explicit owner go
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
