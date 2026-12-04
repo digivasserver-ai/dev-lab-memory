@@ -273,7 +273,9 @@ its UI or create a routine, so "it can do X trigger" is its documented vocabular
 ## 8. Owner taps still outstanding (not scriptable)
 
 1. **Add the Termux:Widget to the home screen** — launcher-side grant, same class as an RSA prompt.
-   Strictly optional: the `.bashrc_digivas` hook already delivers the goal without it.
+   Strictly optional: the `.bashrc_digivas` hook already delivers the goal without it. Everything the
+   widget needs is now pre-staged (§11): `tasks/`, `icons/`, the icon PNG, a dynamic-shortcut script,
+   and `cmd shortcut` has no `set` verb, so the tap cannot be scripted.
 2. ~~**macrion: App info → ⋮ → Allow restricted settings → enable its accessibility service.**~~
    **DONE 2026-12-04 — scriptable after all** (`appops set` + `settings put`), see §6.
 3. **IzzyOnDroid repo in Neo Store** — Neo Store exposes no CLI. Convenience only: installing
@@ -415,3 +417,84 @@ get a bare Termux prompt by simply opening Termux. To reach one:
 If that becomes annoying, the clean fix is to invert the trigger: fire only when
 `DEVLAB_AUTOSTART=1` is set by the widget/shortcut, and leave plain shells plain. Not applied —
 it would trade your stated goal (open Termux, land in opencode) for a tidier shell.
+
+---
+
+## 11. Termux:Widget — checked line by line against upstream's own setup doc
+
+Owner supplied the upstream README. This is my install measured against every mandatory item in it.
+Two gaps were real (missing `tasks/` and `icons/`, wrong dir mode); everything else already held.
+
+| upstream requirement | state here | verdict |
+|---|---|---|
+| Termux installed **and started once** (bootstrap present) | `com.termux` 0.118.3 running, prefix populated | ✅ |
+| prefix `…/usr/` and home `0700` rwx | `usr` 700, `home` 700 (`/data/data/com.termux` itself is 755 — Android's own app-data layout, not the doc's requirement; left alone) | ✅ |
+| `~/.shortcuts/` exists, 0700 | created; **was 755, corrected to 700** | ✅ fixed |
+| `~/.shortcuts/tasks/` exists, 0700 | **did not exist — created** | ✅ fixed |
+| `~/.shortcuts/icons/` exists, `a-x,u=rwX,go-rwx` | **did not exist — created** | ✅ fixed |
+| scripts are regular files, not hidden, canonical path under `~/.shortcuts` or `~/.termux` | both verified `regular=yes` | ✅ |
+| **full Termux shebang** (`LD_PRELOAD` is not set for plugin commands) | `01-opencode.sh` and `90-revive-lab.sh` both `#!/data/data/com.termux/files/usr/bin/sh`; `proot-distro` itself `#!/data/data/com.termux/files/usr/bin/python3.14` | ✅ — this is the doc's "bad interpreter" trap, and neither script hits it |
+| **Draw Over Apps on Termux** (android≥10; otherwise a plugin command stalls until the user taps the notification) | `appops get com.termux SYSTEM_ALERT_WINDOW` → **`allow; time=+1h12m52s ago`** — already granted, before I looked | ✅ |
+| widget refresh verb | `am broadcast -n com.termux.widget/.TermuxWidgetProvider -a com.termux.widget.ACTION_REFRESH_WIDGET --ei appWidgetId 0` → `Broadcast completed: result=0` | ✅ |
+| `max_shortcuts` | `maxShortcutsPerActivity: 15` (Android 11+ default) | ✅ |
+| version parity with the doc ("latest v0.15.0") | installed vc **1001 = 0.15.0** | ✅ |
+
+### 11a. `cmd shortcut` cannot publish a dynamic shortcut — proven absence, not a guess
+
+The whole verb list, read from the device:
+
+```
+reset-throttling · reset-all-throttling · override-config · reset-config
+unload-user · clear-shortcuts · get-shortcuts · has-shortcut-access
+```
+
+There is **no `set`**. So the README's dynamic-shortcut route (`~/.termux/widget/dynamic_shortcuts`
++ the CREATE SHORTCUTS button) is genuinely the only publishing path, and its last step is a tap.
+I staged `~/.termux/widget/dynamic_shortcuts/opencode` (the same script, 0700) so that tap is the
+*only* work left.
+
+### 11b. No double-launch — tested, with a control pair
+
+A widget script and the `.bashrc_digivas` hook both target opencode, so a plugin launch could in
+principle start **two**. It does not, and the reason is mechanical:
+
+| path (identical env — `HOME` set, `TERMUX_VERSION` set, guard var unset, **real pty**) | `DEVLAB_AUTOSTART_DONE` |
+|---|---|
+| shebang exec — how the plugin runs a script | **`unset`** → the hook never fires |
+| login shell — how opening Termux runs | **`1`** → the hook fires |
+
+The plugin executes the script **by its shebang**, so the kernel starts a non-interactive, non-login
+`sh`; `.bash_profile`/`.bashrc_digivas` are never read. This is consistent with the README's own
+"bad interpreter: No such file or directory" warning, which only makes sense if execution goes
+through the shebang. Confirmed live: the float session's shell is `bash -l`
+(`ps` → `32339 … /data/data/com.termux/files/usr/bin/bash -l`) — that `-l` is exactly why the hook
+fires when a terminal is opened, and the absence of it is why the plugin path is safe.
+
+**Two self-corrections while establishing this**, recorded because the method matters:
+- my first control used `env -i`, which cleared `HOME`, so the login shell had nothing to source and
+  proved nothing;
+- my first pty-less pair was inconclusive because the hook requires `[ -t 0 ]`, so a non-tty run can
+  never fire regardless of which path it took.
+
+Also: the positive-control run used the **real** `proot-distro` rather than a stub, so it attempted a
+nested proot inside the proot. Checked afterwards — no stray process survived (`ps` showed no
+proot-distro/opencode younger than the test, and the proot count stayed at the recorded 4). The
+earlier session stubbed the launcher for exactly this reason; I should have again.
+
+### 11c. What I added beyond conformance
+
+- **`~/.shortcuts/tasks/90-revive-lab.sh`** (0700, `sh -n` rc=0) — a background recovery button that
+  runs the keeper's own `devlab_keepalive.sh` and logs to `~/.revive.log`. Background, so it shows
+  as a running task rather than taking the terminal. **Untested end-to-end** — that needs a tap.
+- **`~/.shortcuts/icons/01-opencode.sh.png`** — 96×96 PNG, 2 644 B, mode 600, Dracula palette
+  (`#1E1E2E` ground, `#FF79C6` chevron, `#BD93F9` cursor), drawn with `magick` primitives so it needs
+  no font. Named `<script_name>.png` as the doc requires.
+
+### 11d. The one tap that remains, and it is optional
+
+Either:
+1. long-press the home screen → Widgets → Termux:Widget → drop it (then it lists `01-opencode`);
+2. or open Termux:Widget → **CREATE SHORTCUTS** → long-press the Termux:Widget icon → `opencode`.
+
+Neither is reachable from here: `cmd shortcut` has no `set`, and no adb verb adds a launcher widget.
+**And it is redundant** — §10d proved that simply opening Termux already lands you in opencode.
