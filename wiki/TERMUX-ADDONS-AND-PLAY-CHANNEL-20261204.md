@@ -6,8 +6,9 @@
 *"is this termux reading as google installed checksum"* → *"i need to avoid playstore. recommended github"*.
 
 Status: **autostart hook INSTALLED + guard-tested 5/5**, **Termux:Widget INSTALLED**, **Obtainium
-INSTALLED and hash-matched end-to-end**. One **DEFECT** found in the lab's own shell plumbing.
-Three owner taps remain (they are not scriptable — see §9).
+INSTALLED and hash-matched end-to-end**, **macrion UNBLOCKED and verified bound**. One **DEFECT**
+found in the lab's own shell plumbing and **FIXED** (`.bashrc` now sourced, keepalive re-arm live).
+One owner tap remains and it is optional (§8).
 
 ---
 
@@ -68,13 +69,16 @@ Consequence: the `devlab_keepalive.sh` re-arm block at the bottom of `~/.bashrc`
 from a Termux session**. After a Termux app restart with no reboot, nothing restarts the outer
 watcher until a device boot — which matches the recorded 24 h 53 min outage class (F-039b).
 
-**Fix is one line, deliberately left COMMENTED** in `.bashrc_digivas` so it is not applied silently:
+**Fix is one line — APPLIED 2026-12-04 on owner go** (was left commented until then) in `.bashrc_digivas`:
 
 ```sh
 [ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
 ```
 
-Revert point: `.bashrc_digivas.bak-20261204-preautostart`.
+**Verified by consequence, not by reading the file:** sourcing `.bash_profile` in a clean
+environment now yields `PROOT_NO_SECCOMP=1`, and `.bashrc` is the only file that sets it — so the
+chain genuinely reaches `.bashrc` and the keepalive re-arm will now fire on every new Termux
+session. Revert point: `.bashrc_digivas.bak-20261204-preautostart`.
 
 ---
 
@@ -182,9 +186,37 @@ appops get io.github.vibhor1102.macrion ACCESS_RESTRICTED_SETTINGS
   -> ACCESS_RESTRICTED_SETTINGS: default; rejectTime=+2d16h52m43s811ms ago
 ```
 
-That is the **Android 13+ sideload wall**, and it has already rejected an attempt ~2 d 17 h ago.
-Until "Allow restricted settings" is granted in App info, the accessibility service cannot be
-enabled. Not scriptable from here — the thing that would script it needs the permission it blocks.
+That is the **Android 13+ sideload wall**, and it had already rejected an attempt ~2 d 17 h ago.
+
+**CORRECTION (same day, on owner go): I first wrote that this "is not scriptable — the thing that
+would script it needs the permission it blocks". That was wrong, and it was wrong for the usual
+reason: I treated a *settings UI* as the only route. `ACCESS_RESTRICTED_SETTINGS` is an **appop**,
+and appops are settable from shell.** The wall is scriptable:
+
+```sh
+adb shell appops set io.github.vibhor1102.macrion ACCESS_RESTRICTED_SETTINGS allow
+# then APPEND (never replace) to the colon-separated list — this key also holds
+# TalkBack, Shizuku, ToDesk, RemotePhone, Termux:X11 and SysReadout:
+adb shell "settings put secure enabled_accessibility_services '<current>:io.github.vibhor1102.macrion/.SmartAutoClickerService'"
+```
+
+Service component, read from the resolver table rather than guessed:
+`io.github.vibhor1102.macrion/.SmartAutoClickerService` (permission
+`android.permission.BIND_ACCESSIBILITY_SERVICE`).
+
+Result VERIFIED — and verified as **capability, not configuration**, because a settings key alone
+proves nothing:
+
+| check | result |
+|---|---|
+| `appops get … ACCESS_RESTRICTED_SETTINGS` | `allow` (was `default`) |
+| `settings get secure enabled_accessibility_services` | **7** entries — all 6 originals preserved + macrion |
+| `dumpsys accessibility` → **Bound services** | `Service[label=Macrion, … id=io.github.vibhor1102.macrion/.SmartAutoClickerService, capabilities=41]` |
+| `dumpsys accessibility` → Enabled services | present |
+| `ps -A` | `u0_a610 5077 … S io.github.vibhor1102.macrion` — process alive |
+
+`eventTypes` is empty, which is correct for this app: it performs gestures on demand rather than
+subscribing to an event stream. Prior list saved to `/tmp/opencode/a11y_before.txt` for revert.
 
 ---
 
@@ -207,9 +239,23 @@ the lab already *is* a trigger engine (proot cron, `Termux:Boot`, `termuxrunner`
 ## 8. Owner taps still outstanding (not scriptable)
 
 1. **Add the Termux:Widget to the home screen** — launcher-side grant, same class as an RSA prompt.
-2. **macrion: App info → ⋮ → Allow restricted settings → enable its accessibility service.**
-3. **IzzyOnDroid repo in Neo Store** — Neo Store exposes no CLI; that's where most GitHub-only apps
-   land with signature pinning.
+   Strictly optional: the `.bashrc_digivas` hook already delivers the goal without it.
+2. ~~**macrion: App info → ⋮ → Allow restricted settings → enable its accessibility service.**~~
+   **DONE 2026-12-04 — scriptable after all** (`appops set` + `settings put`), see §6.
+3. **IzzyOnDroid repo in Neo Store** — Neo Store exposes no CLI. Convenience only: installing
+   straight from a repo URL with `curl` + `adb install` is the capability, and Obtainium covers
+   the GitHub half.
+
+### Corrections made in this session (kept deliberately)
+
+- "Smart AutoClicker is not installed" → **wrong**; it is `io.github.vibhor1102.macrion` v0.7.5. I
+  grepped a name guessed from the label instead of the id the doc had given me in parentheses.
+- "The macrion wall is not scriptable" → **wrong**; `ACCESS_RESTRICTED_SETTINGS` is an appop.
+- "Put the hook in `~/.bashrc`" → **wrong**; that file is never sourced by a Termux session.
+- `pm grant com.termux.permission.RUN_COMMAND com.termux.widget` → **wrong twice**: wrong argument
+  order, and the widget does not request that permission at all.
+
+The pattern across all four: I trusted a name, a UI, or a memory instead of the predicate.
 
 ---
 
