@@ -2527,3 +2527,31 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume device access capabilities without lab-specific verification
 - Do not skip trap '' 36 first line on any new script (F-010)
+## 2026-12-04T15:00:00Z — relayed from Greeting (ses_dbce63dceffeH23FUkclWv6a4i)
+
+**Context for a fresh context:**
+- Session opened with "hi" messages, then shifted to "devlab init and memory sync v2 and v3 knollage docs papers wiki"
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70 up; signal-36 trap '' 36 protections in place per F-010
+
+**What was asked for:**
+- Greeting/onboarding session with no specific task or product request
+- User turned to lab initialization, memory sync v2/v3, and knollage docs papers wiki topics
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (5 user turns)
+- Relay handoff entry written to /root/relay_out/ses_dbce63dceffeH23FUkclWv6a4i.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: lab initialization, memory sync v2/v3, knollage docs papers wiki
+
+**Open threads:**
+- Model training feasibility in this specific lab environment not verified
+- GPU/PCU details and capabilities not determinable from session data
+- Home model building design needs further work and verification
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume model training capabilities without lab-specific verification
+- Do not skip trap '' 36 first line on any new script (F-010)
