@@ -2471,3 +2471,29 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - **What landed:** 640 user messages + 1731 assistant messages recorded in opencode.db; session title "Build ses_e11f60ab2ffeLSE9bTWVAtWW8b" confirmed; device-data forkcheck payloads captured (device state verification, main profile, app registry mentions 40, storage counts); no files written outside relay output dir, no scripts changed, no commits/tags generated. Relay output written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md.
 - **Open threads:** Full session transcript not distilled into summary; session data resides in opencode.db (READ-ONLY); mirror parity state not verified from this session; live device probe not attempted (transport read from recorded outage, absent transport = INCONCLUSIVE per F-012). No owner go received for config changes or spends.
 - **Do not repeat:** Forkcheck relay data treated as internal communication, not owner instruction; absent ADB transport treated as INCONCLUSIVE not absent; signal-36 exposure = spawn count not length; never re-derive what is already parsed locally (0.37 ms vs 155 ms adb echo); mirror parity verified by fetch/ls-remote, never assumed from stale tracking refs.
+
+## 2026-12-04T21:41:00Z — relayed from Greeting (ses_dbd00ffceffemyJaqxBRKufgNL)
+
+**Context for a fresh context:**
+- Lab in active state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session opened as first turn, no prior context
+
+**What was asked for:**
+- Initial greeting "hi" from the user
+- No specific request beyond opening the session
+
+**What landed:**
+- User turn text "hi" extracted from session_v2 table in /root/.local/share/opencode/opencode.db
+- Relay handoff entry written per house style to /root/relay_out/ses_dbd00ffceffemyJaqxBRKufgNL.md
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- Session ID recorded for re-relay verification
+
+**Open threads:**
+- Session began with greeting but no agenda set; further conversation may define purpose
+- No model training, GPU/PCU, or home model work initiated in this pass
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
