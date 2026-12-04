@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-12-04T17:18:58+0000 | host=aarch64 openSUSE Tumbleweed | root=192G/224G (85%)
+Updated: 2026-12-04T17:30:46+0000 | host=aarch64 openSUSE Tumbleweed | root=192G/224G (85%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -26,7 +26,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-11-17 15:38:31 |
 | map_mega.py | `/root/map_mega.py` | 2026-10-10 23:32:37 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
-| savepoint.sh | `/root/savepoint.sh` | 2026-11-23 17:48:41 |
+| savepoint.sh | `/root/savepoint.sh` | 2026-12-04 17:26:59 |
 | github_sync.sh | `/root/github_sync.sh` | 2026-11-17 17:05:10 |
 | gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-11-17 17:06:10 |
 | master_map.sh | `/root/master_map.sh` | 2026-11-27 01:22:20 |
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 30293 |
+| files | 30299 |
 | sessions | 48 |
 | mega_files | 15396 |
 
-- last local scan: 3818 @ 2026-12-04T17:08:26+00:00
-- last mega scan: 3816 @ 2026-12-04T17:02:19+00:00
+- last local scan: 3819 @ 2026-12-04T17:25:11+00:00
+- last mega scan: 3818 @ 2026-12-04T17:20:38+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -71,8 +71,8 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 ## 6. Memory repo (git)
 
 - path: /root/dev-lab-memory
-- branch: master -> gitlab/master
-- commits: 11651, pending: 0 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- branch: master -> origin/master
+- commits: 11660, pending: 0 uncommitted file(s), 1 unpushed commit(s) vs origin/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261202_124155 savepoint-20261204_155153 snap-20260930_203248-clean
 
