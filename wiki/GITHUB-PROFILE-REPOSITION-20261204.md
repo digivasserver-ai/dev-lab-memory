@@ -84,3 +84,18 @@ and `git fetch` both proved the write; the API was simply behind.
   which are now fixed.
 - **NOT CLAIMED:** that the profile *page* has re-rendered. The commit and blob are live; the
   rendered page follows GitHub's cache and I did not force it.
+
+## CORRECTION (2026-12-04, later the same day) — the commit was live, the profile was not
+
+`5e3f7b0` was pushed to branch **`master`**, but this repo's **default branch is `main`**, which
+was still at `971b513`. So the reposition existed as a ref and was invisible to anyone visiting
+the profile. Found by `/root/bin/gitprofile_check --net` (which compares a clone against the
+default branch, not against "does some ref exist").
+
+Fixed by fast-forward, not force: `971b513` is an ancestor of `5e3f7b0`, so
+`git push origin HEAD:main` moved main `971b513..5e3f7b0`. **VERIFIED**
+`git fetch && git show origin/main:README.md` → the new headline.
+
+**Rule: a commit is not published until it is on the DEFAULT branch.** "Pushed" and "visible"
+are different claims, and the difference here was the entire deliverable.
+See `wiki/GITHUB-GITLAB-MODE.md` (DEFECT-64).
