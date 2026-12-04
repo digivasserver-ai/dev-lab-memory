@@ -149,3 +149,27 @@ and use it. Until then the scope is *recorded and live*, and the queue is *block
   session changed several facts they rest on (the `/tmp`-is-f2fs correction, the proot-fakes
   finding). **Re-verify each draft against the current docs before posting.**
 - The 4th candidate (`termux__termux-tasker`) has no corresponding draft file yet.
+
+## Delivery flow: VERIFIED END-TO-END 2026-12-04 (owner ask: "test flow")
+
+Proved against our own `digivasserver-ai/3rdparty-sales` so no external project was touched,
+then cleaned back to its pre-test state.
+
+| step | result |
+|---|---|
+| 1. `git clone --depth 1` (token in URL) | OK — `abca737` |
+| 2. branch + commit | OK |
+| 3. `git push origin <branch>` | OK — remote created the ref and offered the PR URL |
+| 4. `gh pr create --head <branch> --base master` | OK — `pull/1` |
+| 5. PR visible via `gh api .../pulls` | OK — `PR #1 flowtest-branch -> master state=open` |
+| 6. `gh pr close --delete-branch` + remove local clone | OK — repo restored: 0 open PRs, only `master`, 16 commits (unchanged) |
+
+**Conclusion: the delivery path is mechanically proven.** The token writes fine to repos we
+own; the only permission it lacks is write on *upstream*, which the fork route does not need.
+This is why F-086's earlier "delivery is BLOCKED" was wrong — the gate was real for direct
+pushes and irrelevant to the route a contribution actually uses.
+
+**What is still NOT proven, and is the real remaining risk:** the *content*. The flow works;
+the draft it would carry was refuted. A working pipeline does not make a stale claim true.
+The order is: re-measure → rewrite → verify the draft against the current docs → then the
+proven five commands above.
