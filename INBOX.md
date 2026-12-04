@@ -2555,3 +2555,37 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume model training capabilities without lab-specific verification
 - Do not skip trap '' 36 first line on any new script (F-010)
+## 2026-12-04T22:56:18Z — relayed from Greeting (ses_dbce63dceffeH23FUkclWv6a4i)
+
+**Context for a fresh context:**
+- Session opened with multiple "hi" greetings, then shifted to probing Android comms/ports to Linux Tumbleweed proot
+- User attached a bunch of connected devices and requested a map-out of their endpoints
+- User mentioned USB, Ethernet, and a 120 GB SATA SSD; wanted to recover storage and turn the proot into a full PC
+- Device: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- loop_watchdog.sh supervises 36 services; memory repo at /root/dev-lab-memory; Kazang session expired (response_code 8)
+- Signal-36 trap '' 36 in effect per F-010
+
+**What was asked for:**
+- Probe the end points of Android comms and ports to the Linux Tumbleweed proot
+- Map out connected devices (USB, Ethernet, SSD) and their accessibility
+- Recover storage and determine what the proot needs to function as a full PC
+- Investigate 4 GB device sizing and appropriate file types for Android primary paths
+- Run lsblk and debug storage visibility from the proot layer
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (26 user turns)
+- User intent documented: device mapping, storage recovery, proot-as-PC transformation
+- No files changed in the memory repo, no scripts modified, no commits or tags made
+- Confirmed lab environment: proot, ADB main shop, Tailscale 100.76.192.70, signal-36 protections in place
+
+**Open threads:**
+- Device endpoint mapping not fully completed — proot cannot open /dev/bus/usb (Permission denied) USB host assessment incomplete
+- SSD (120 GB SATA) accessibility from proot not verified — vold cannot read it; size/format unverified
+- Proot-to-full-PC transformation not attempted; no root, no readable /proc/caps, CPU clusters capped at 1.44 GHz
+- USB/Ethernet endpoint probing from proot layer inconclusive without host-side access
+
+**Do not repeat:**
+- Do not treat empty or killed probe results as conclusive — report as INCONCLUSIVE (F-012, MEMORY-CORE.md)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data (F-012)
+- Do not skip `trap '' 36` as the first line of any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both GitHub and GitLab remotes
