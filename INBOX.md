@@ -3183,3 +3183,14 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume build/configure capabilities without lab-specific verification
 - Do not skip trap '' 36 on any new script (F-010, MEMORY-CORE); exposure = spawn count, not length
+## 2026-12-05T03:39:27Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab was in a high-volume in-house relay state (forkcheck channel, ops). The DevLab supervision stack had just reported DOWN - writer pid 19238 gone (stamp 31s old). Device state verification data was being pumped from multiple android sessions (ses_dbc12fa7fffeJWon0l5gUhD7zZ) via forkcheck, capturing main device profile, disk/file/mega counts, and app registry mentions. The lab's watchdog was already degraded, and the session was actively relaying device-data snapshots every ~10s.
+
+- **What was asked for**: This was an in-house relay session (NOT an owner instruction) operating in the forkcheck ops channel. The intent was to capture and forward real-time device-state verification payloads (main profile, disk/layout counts, app registry mentions) from the lab's Samsung SM-S721B (r12s, Android 17/SDK 37) across multiple forkcheck sources. No specific user question was driving the session — it was a continuous data-feed relay.
+
+- **What landed**: 4687 user-message entries extracted from the session_v2 table in /root/.local/share/opencode/opencode.db, covering forkcheck device-data probes (main profile, disk stats, app registry, live device probe status). A DevLab alert was captured: "DOWN - writer pid 19238 gone (stamp 31s old)" at 2026-12-05T07:15:21Z. The relay produced no git commits, no tag changes, and no script edits — purely an in-house data-forwarding operation.
+
+- **Open threads**: The watchdog stack was DOWN at session start; recovery requires `setsids setsid nohup /root/loop_watchdog.sh` per the alert. The forkcheck ops relay continues across sessions — each android session (ses_dbc12fa7fffeJWon0l5gUhD7zZ) pushes its own device-data snapshot. No new RE findings or script modifications were produced by this session.
+
+- **Do not repeat**: Do not re-extract forkcheck device-data as if it were user-requested work — it is in-house relay traffic. Do not treat the "DOWN - writer pid" alert as a service-outage claim without checking `--status` first (the alert does not mean all services are dead). Do not manufacture RE findings from relay payloads; the session's value is the data capture itself, not interpretation.
