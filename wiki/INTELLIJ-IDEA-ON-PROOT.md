@@ -135,6 +135,36 @@ the OSS repo (`zypper install java-21-openjdk`, installed 2026-12-05).
 Evidence files (screenshots) stay in `/root/artifacts/` and are **not** committed —
 `check_evidence.sh` would block them anyway.
 
+## Published as a GitHub project (2026-12-05)
+
+- **https://github.com/digivasserver-ai/intellij-on-proot** — PUBLIC, MIT, default branch `main`.
+- Commit `e642f8f`, tree `0919f9c6`, 8 files, the three scripts keep mode `100755`.
+- Contents: `README.md` (verdict, the ruled-out table, verbatim measured output),
+  `bin/idea`, `scripts/install.sh` (SHA-256-pinned download), `scripts/gtk-laf-check/`
+  (Swing reproducer + multi-JVM runner), `docs/gtk-laf-failure.md`.
+- Verified after push by reading the remote ref, not the contents API:
+  `git rev-parse HEAD^{tree}` == `origin/main^{tree}` = `0919f9c6`, every file readable
+  from `origin/main`, `raw.githubusercontent.com/.../README.md` → HTTP 200,
+  repo page → HTTP 200.
+- No binaries, screenshots, credentials, IPs or lab-internal paths are published.
+
+**Two defects the published scripts had, caught by running them before the push**
+(recorded because "verify by executing, never by parsing" is the reusable part):
+
+1. `scripts/install.sh` **aborted silently right after the SHA check** — `set -o pipefail`
+   plus `tar -tzf "$TARBALL" | head -1` makes `head` close the pipe, tar dies of SIGPIPE
+   (141), and `set -e` kills the script. It had already printed `… OK`, so it looked like
+   a success while nothing was extracted. Fixed by scoping `set +o pipefail` around that
+   one probe. Re-tested: full run `rc=0`, 4.1 GB extracted.
+2. `scripts/gtk-laf-check/run.sh` compiled with JBR's `javac` 21 (class file 65) and then
+   **failed on JDK 17** (`UnsupportedClassVersionError`, max 61). Fixed with
+   `--release 17` and a plain-compile fallback. Re-tested: JBR → `GTK_LAF_FAIL`,
+   OpenJDK 21 → `GTK_LAF_OK`, OpenJDK 17 → `GTK_LAF_OK`.
+
+Also learned: openSUSE's `java-21-openjdk` is **JRE-only** (no `javac`); the devel package
+is `java-21-openjdk-devel`. The runner therefore compiles once with any `javac` it finds
+and only *runs* the probe on each JVM.
+
 ## Verify it still works
 
 ```bash
