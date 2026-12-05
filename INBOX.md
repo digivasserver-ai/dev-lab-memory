@@ -3104,3 +3104,37 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume ad removal is possible without proper device privileges
 - Do not skip signal-36 trap '' 36 on any new script (F-010)
+## 2026-12-05T15:17:21Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services (F-036)
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37 (F-001)
+- Signal-36 protections (trap '' 36) in place per F-010; all scripts use atomic writes (F-011)
+- Device identity grounded in ro.product_device=r12s, never the ADB transport (F-003, F-005)
+- CPU caps oscillate minute-to-minute (F-041g); build strings are timestamped samples, not facts (F-040)
+
+**What was asked for:**
+- Session opened with user greetings ("hi" and ".") — no specific lab task or product request identified from the 745 user turns
+- Session purpose was in-house relay (forkcheck/ops): verifying device-data sources and session integrity
+- Build mode was active; keeper guard pattern observed (DEFECT-60, F-039)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (745 user turns, 4045 total messages)
+- 22 forkcheck device-data records verified across sources: adb transport (`cbf216470812909a`), app registry (`027a28631f2a672c`), storage_map.db (`5d7ee33b16d90776`)
+- Relay handoff entry written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: greeting check-in with relay/forkcheck operations as the underlying purpose
+- Session index updated: SESSION_INDEX.md entry recorded for ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Open threads:**
+- Intent interpretation: whether session was onboarding, test, or placeholder — unclear from user turns alone
+- No follow-up actions or device commands were triggered; relay operations completed without device write
+- CPU cap state at session end: oscillating (verified via dumpsys cpuinfo during session window)
+- Build string drift observed during session (F-040: timestamped sample, not persistent fact)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not quote verified facts without a file path or command reference (F-012, F-014)
+- Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
