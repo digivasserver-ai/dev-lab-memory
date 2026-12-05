@@ -3065,3 +3065,14 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not assume 715 user turns implies completed work; this session contains only commands and relay data
 - Do not interpret "build mode keeper mode active" as confirmed success without verifying the keeper state and boot script persistence
 - Do not use an empty or killed probe as a match — empty session data is INCONCLUSIVE, not "zero"
+## 2026-12-05T12:47:54Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+- **Context for a fresh context**: Lab in active build mode; storage map shows sdcard 199G→205G usage growth; 39/39 watchdog services up; MASTER_MAP.md, STORAGE_MAP.md, DEV-PAPERS.md loaded; opencode session tracking sdcard/Download growth across ~50 terminal sessions.
+
+- **What was asked for**: Build/build mode session to generate DevLab Supervisor + TUI Build Document, add termux boot entries, commit to Git, and relay identity to in-house relay so receiver knows sender session. User wanted a clean build report with guard protections against WhatsApp StreamReplaced and watchdog restart-loop wars.
+
+- **What landed**: `/root/build_supervisor.sh` script generated (chmod +x + run); termux boot entries added to DB; Git commit performed; in-house relay identity test message sent from build ses_e11f60ab2ffeLSE9bTWVAtWW8b; multiple storage map snapshots captured (sdcard 199G→205G, 225G total); MASTER_MAP.md instructions updated 27x during session; 39/39 services confirmed up via `--status`; watchdog health verified fresh.
+
+- **Open threads**: Tag push failed initially (gpgsign forces editor hang); resolved with `-m` flag; sdcard symlink traversal issue noted (-type f walks 0, need -L or trailing slash); build supervisor needs owner go for production deployment; Layer A canonical truth in training dataset still has 126 turns saying "Android 16" (refuted: Android 17/SDK 37 live); ollama service flapping (HTTP 000/200 cycles) blocking baseline eval.
+
+- **Do not repeat**: Do not trust pgrep -f as liveness (matches ptrace-stopped tracees); do not read empty probe as zero (INCONCLUSIVE); do not quote stale build strings as facts (they are timestamped samples); do not attempt tag push without `-m` message; do not assume /tmp is tmpfs (it is f2fs on dm-72); do not conflate proot uid 0 with device root (adb uid 2000, `/proc/self/status` shows u0_a10386).
