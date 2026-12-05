@@ -12,7 +12,7 @@ device state was changed.
 | board / SoC platform | `erd9945` (Exynos 2400, `s5e9945`) | `getprop ro.board.platform`; SM-S721B-TUNING.md |
 | ABI | arm64-v8a | `/root/device_profile.md` |
 | Android / SDK | **17 / 37** (re-VERIFIED 2026-11-30; local profile from 2026-10-05 said 16/36 — stale) | `getprop ro.build.version.release/sdk` |
-| build / fingerprint | `CP2A.260605.016.S721BXXUFEZJ6` / `samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXUFEZJ6:user/release-keys` | `getprop ro.build.display.id/fingerprint` (2026-11-30) |
+| build / fingerprint | `CP2A.260605.016.S721BXXSGEZK1` / `samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXSGEZK1:user/release-keys` | `getprop ro.build.display.id/fingerprint` (2026-11-30) |
 | security patch | 2026-10-05 | `getprop ro.build.version.security_patch` (2026-11-30) |
 | kernel | 6.1.157-android14-11 aarch64 | `/root/device_profile.md` |
 | boot storage | `17100000.ufs` (UFS, not SDHCI/MMC) | `getprop ro.boot.boot_devices` (2026-11-30) |

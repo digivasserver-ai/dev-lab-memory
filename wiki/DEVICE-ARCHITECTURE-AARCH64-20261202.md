@@ -19,7 +19,7 @@ ro.board.platform   = erd9945
 ro.hardware         = s5e9945
 ro.soc.model        = s5e9945     ro.soc.manufacturer = Samsung
 kernel              = 6.1.162-android14-11
-build fingerprint   = samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXUFEZJ6:user/release-keys
+build fingerprint   = samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXSGEZK1:user/release-keys
 security patch      = 2026-10-05
 ```
 SoC: Samsung Exynos 2400 series, Exynos 2400e in this market.

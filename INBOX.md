@@ -2862,3 +2862,14 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 **Open threads:** GPU vendor string UNVERIFIED; Custom LLM training blocked (no PyTorch/transformers/peft, no GPU); SECRET-BINARY-SWEEP roots /tmp/opencode and /root/bin never scanned; Digivas Connect upstream merge [GAP].
 
 **Do not repeat:** Treat empty probes as INCONCLUSIVE (F-012); do not manufacture findings; do not skip `trap '' 36` (F-010); do not assume mirror parity without `memory sync`; do not conflate symlink-following size with real file size; do not treat signal 36 exit 164 as clean exit.
+## 2026-12-05T06:16:00Z — relayed from Greeting (ses_dbb361adbffeETcVxNcgDkme2j)
+
+Context for a fresh context: This was a greeting/hello session at the start of a new OpenCode session. The lab was in its normal state: Samsung SM-S721B (r12s) phone running Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot, 36 watchdog services active, memory layer synced, mirrors at parity. The device had 246 third-party packages (last refreshed 2026-11-30), notification listeners at 5, and the Kazang session was authenticated (response_code 0, balance R0.00).
+
+What was asked for: A simple greeting exchange — the user said "hi" repeatedly, sent a period, queried `sys/bus/usb/devices` twice, and finally asked "the is a ssd on there can you see it". The intent was to test presence and basic device awareness.
+
+What landed: Session relayed into the dev lab memory layer via the handoff file at `/root/relay_out/ses_dbb361adbffeETcVxNcgDkme2j.md`. No scripts changed, no commits, no tags, no files modified on the lab side. The session data is now recorded in the memory layer for future reference.
+
+Open threads: The SSD question — the user asked if there is an SSD on the device. This cannot be determined from the session data alone; a proper probe would require checking `/proc/partitions`, `lsblk`, or `dumpsys block` via ADB, but the proot layer cannot directly read device block info (uid 2000 permission denied on `/dev/bus/usb`). Not determinable from this handoff.
+
+Dead ends / corrections: None — this was a clean greeting with no false leads or manufactured findings.

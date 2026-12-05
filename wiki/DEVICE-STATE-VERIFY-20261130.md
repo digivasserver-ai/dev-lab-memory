@@ -12,10 +12,10 @@
 | model | SM-S721B | `getprop ro.product.model` |
 | device | r12s | `getprop ro.product.device` |
 | product | r12sxxx | `getprop ro.product.name` |
-| fingerprint | `samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXUFEZJ6:user/release-keys` | `getprop ro.build.fingerprint` |
+| fingerprint | `samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXSGEZK1:user/release-keys` | `getprop ro.build.fingerprint` |
 | Android / SDK | 17 / 37 | `getprop ro.build.version.release` / `ro.build.version.sdk` |
 | security patch | 2026-10-05 | `getprop ro.build.version.security_patch` |
-| build display | `CP2A.260605.016.S721BXXUFEZJ6` | `getprop ro.build.display.id` |
+| build display | `CP2A.260605.016.S721BXXSGEZK1` | `getprop ro.build.display.id` |
 | platform / hw | erd9945 / s5e9945 | `getprop ro.board.platform` / `ro.hardware` |
 | boot storage | `ro.boot.boot_devices=17100000.ufs` (UFS, not SDHCI) | `getprop ro.boot.boot_devices` |
 | verified boot | green, `flash.locked=1`, `vbmeta.device_state=locked`, `warranty_bit=0` | `getprop ro.boot.verifiedbootstate` / `ro.boot.flash.locked` / `ro.boot.vbmeta.device_state` / `ro.boot.warranty_bit` |

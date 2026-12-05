@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05  
 **Device:** Samsung SM-S721B / `r12s` / Galaxy S24 FE  
-**Status:** **RESEARCH BASELINE ONLY — NO SUBMISSION CANDIDATE, NO WORKING PoC, NO SECRET DATA EXFILTRATED.**  
+**Status:** **BASELINE SUPERSEDED IN PART by `SAMSUNG-PNW-POWER-SAVE-POC-20261205.md`: a zero-permission SystemUI power-saving PoC now works. There is still no SE-data-exfiltration PoC and nothing has been submitted.**  
 **Method:** existing memory-repo evidence plus bounded read-only live ADB probes and a local decompile of the current SecureElement system APK. No APDU was sent, no secure-element channel was opened, no credential was accessed, and no device setting was changed.
 
 ## 1. Program shift — VERIFIED against Samsung's official pages
@@ -50,7 +50,7 @@ The official template is saved as `/root/artifacts/secure-element-research/submi
 
 Samsung's bulletin currently displays **SMR-NOV-2026**, updated through 2026-12-04, which matches the device's patch month. This is strong evidence of a current SMR but **does not independently prove the latest PDA for XFA**. Samsung's FOTA URL for `XFA/SM-S721B` returned HTTP 403, so the exact “latest available firmware” comparison remains **INCONCLUSIVE**. Do not claim the firmware gate is closed until an authoritative model/CSC version check succeeds.
 
-Older memory documents naming build `S721BXXUFEZJ6` and patch 2026-10-05 are stale snapshots, not the current build.
+Older memory documents naming build `S721BXXSGEZK1` and patch 2026-10-05 are stale snapshots, not the current build.
 
 ## 3. SE attack surface and defences — current live evidence
 
@@ -126,7 +126,7 @@ Therefore an RF-reachable registration surface can exist without Android-level u
 
 | remembered lead | what the memory repo actually contains | verdict now |
 |---|---|---|
-| **Battery charging notification had user privileges** | `NOTIFICATION-ACCESS-AND-CHARGING-20261202.md`: SystemUI `charging_state` on channel `CHR`, importance 1, silent, ongoing, `mBlockableSystem=false`, `mImportanceLockedDefaultApp=true`, visibility PUBLIC. Bixby and Link-to-Windows have build-pregranted POST_NOTIFICATIONS, explicitly recorded as design facts, not defects. | **No privilege-escalation evidence.** The charging notification's PendingIntent/action surface was not audited, so this remains an unproven lead, not a closed bug. |
+| **Battery charging notification had user privileges** | The original `NOTIFICATION-ACCESS-AND-CHARGING-20261202.md` documented the SystemUI charging channel. Follow-up found `LowBatteryWarningInteractionRepository` exported with null permission and proved `PNW.turnOnPsm` changes `low_power` from 0 to 1 from a zero-permission app with keyguard showing. | **WORKING PoC — see `SAMSUNG-PNW-POWER-SAVE-POC-20261205.md`.** This is a SystemUI power-warning access-control issue, not root, data exfiltration, or a lockscreen bypass. |
 | **Auto Blocker / Rampart code detected** | Extensive verified RE: 23 packed previous-UI fields, 45 distinct persisted keys, writer `arrayListZ.set(bVar.d,str)`, pristine-smali checks, live key exists==1 enforcement rule. Live main switch and feature switches were 0/absent: configured but not enforced. | **Good Samsung-specific research surface, but no bypass shown.** A stored bit, writable shell setting or disabled feature is not itself a vulnerability. |
 | **“Tiling” bug that gives notification** | No notification tiling vulnerability is recorded. The only “tiling” hit is V3/Merkle digest tiling, unrelated to Android notifications. | **UNIDENTIFIED.** Need the exact tile/app/package, action and resulting access before this can be assessed. |
 | **“Tailing a certain loop” gives access** | The recorded `pybridge`/`endpoint_sync`/`autoconnect` loop restores the phone's ADB endpoint; it provides the already-authorized uid-2000 shell path. No privilege gain or lockscreen bypass was recorded. | **No security-impact evidence.** A reconnect loop is not an exploit. Exact log/loop and newly gained object/permission are required. |
@@ -170,4 +170,4 @@ Treat these as known/patched classes on the current November build, not as ready
 6. **Reproduce on the current build**, then close the exact XFA latest-firmware check before submission.
 7. **Complete the template and minimal PoC ZIP** only after the above gates pass; submit through Samsung's ticketing system and keep the candidate confidential.
 
-**Immediate research state:** SE defence mapping is useful and durable, but there is no bounty report yet. The recalled notification/loop/Python claims are leads requiring exact artifacts, not established vulnerabilities.
+**Immediate research state:** the power-warning receiver is a working PoC candidate (`SAMSUNG-PNW-POWER-SAVE-POC-20261205.md`). SE defence mapping remains useful but has no exfiltration PoC; the other recalled claims still require exact artifacts. Nothing has been submitted.

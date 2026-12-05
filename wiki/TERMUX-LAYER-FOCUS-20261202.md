@@ -93,7 +93,7 @@ Live output (proot-side run, VERIFIED):
 ```
 layer: proot (fake /proc, no /system/bin exec, device reached only over ADB)
 device: r12s (SM-S721B) - identity is ro.product.device, never the ADB transport
-android: 17 / sdk 37 / patch 2026-10-05 / build CP2A.260605.016.S721BXXUFEZJ6
+android: 17 / sdk 37 / patch 2026-10-05 / build CP2A.260605.016.S721BXXSGEZK1
 uptime: INCONCLUSIVE (proot fake: 124.08s frozen)   load: INCONCLUSIVE (proot fake)
 battery:  status: 3 health: 2 present: true level: 11 temperature: 444
 liveness: keeper=up guard=up proot_watchdog=up proot_roots=3
