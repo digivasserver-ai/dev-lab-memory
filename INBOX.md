@@ -3201,3 +3201,30 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - **What landed**: DevLab supervision stack health alert at turn 696: `"state: DOWN - writer pid 19238 gone (stamp 31s old)"` — writer process deceased, heartbeat stale; 39/39 services still up per `--status` but writer gap exists; signal-36 trap `'' 36` present in session scripts; pgrep self-match pattern observed in earlier turns
 - **Open threads**: Investigate writer pid 19238 death — stale pidfile vs dead process (F-039); restart watchdog daemon after any SVC_TABLE edit; verify heartbeat freshness with `kill -0` on recorded pid; ensure `devlab_ensure_stack.sh` pattern supervision is active
 - **Do not repeat**: Treat empty/killed probe as INCONCLUSIVE (F-012); do not read `pgrep -f` match as liveness without `kill -0` verification (F-039); do not assume supervision health from service count alone — always check heartbeat + `kill -0` (F-039); never upgrade "not now" into "not relevant" for moving values like CPU cap or build string (F-086)
+## 2026-12-05T23:45:00Z — relayed from Braintrust setup.sh onboarding command (ses_db774963bffeutjJmI1cSF7RG3)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session contained one user turn about Braintrust onboarding command
+
+**What was asked for:**
+- Run `curl -fsSL 'https://www.braintrust.dev/wizard/setup.sh' | sh -s -- --from in_app_onboarding --app-url 'https://www.braintrust.dev' --api-url 'https://api.braintrust.dev' --org-id 'd8d3b68d-8673-4100-b016-340c707ba0ba' --proj-id 'efebe53c-145e-4319-9139-70a6350a450e'`
+- Intent: onboarding Braintrust into the lab environment via its setup script
+
+**What landed:**
+- Session message extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: Braintrust onboarding command execution
+
+**Open threads:**
+- Braintrust onboarding result not verified — command was proposed but outcome not captured from session data
+- No further lab state changes from this session
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume onboarding outcomes without verification
