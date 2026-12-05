@@ -75,15 +75,23 @@ look-and-feel that fails here.
   with `-localhost -SecurityTypes VncAuth`. It generates `~/.secrets/idea-vnc.pass` on
   first run (mode 600) and prints the password once. Xvfb remains the fallback when
   tigervnc is absent. **x11vnc 0.9.17 does not work here** (see the DEFECT below).
-- **Viewing it — VERIFIED both ways**:
-  - *on the phone*: any VNC viewer app. The proot shares the phone's loopback, so
+- **Viewing it — VERIFIED three ways**:
+  - *no app at all (the one that actually removes the blocker)*: `/root/bin/idea-web`
+    starts the IDE if needed and runs websockify + noVNC on `127.0.0.1:6080`, printing
+    `http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale&password=<pw>`. Open it
+    in the **phone's own browser** — the proot shares the phone's loopback, so nothing
+    is installed and nothing is forwarded. Proof: `HTTP/1.1 101 Switching Protocols`
+    with `RFB 003.008` in the first WebSocket frame, `HTTP 200` for `vnc.html`, and
+    `HTTP/1.1 200 OK` read from the Android shell (`adb shell nc 127.0.0.1 6080`).
+    `idea-web --stop` stops only the proxy.
+  - *on the phone with a VNC viewer app*: the proot shares the phone's loopback, so
     `127.0.0.1:5900` reaches the container directly — proved from the Android shell:
     `adb shell 'nc -w 3 127.0.0.1 5900'` → `RFB 003.008`. No viewer app is installed on
-    this phone; bVNC/AVnc from F-Droid is the obvious pick.
+    this phone; bVNC/AVnc from F-Droid is the obvious pick. (No longer required.)
   - *from a computer*: `ssh -N -L 5900:127.0.0.1:5900 -p 2222 root@<phone>`, then point
-    the viewer at `localhost:5900`. sshd on 2222 answers `SSH-2.0-OpenSSH_10.6`
-    (VERIFIED). Tailscale IP re-read 2026-12-05 = `100.68.120.2` (the recorded
-    `100.76.192.70` is stale — [V] fact).
+    the viewer at `localhost:5900`; for the browser route forward 6080 instead. sshd on
+    2222 answers `SSH-2.0-OpenSSH_10.6` (VERIFIED). Tailscale IP re-read 2026-12-05 =
+    `100.68.120.2` (the recorded `100.76.192.70` is stale — [V] fact).
 - Runtime: wrapper exports `IDEA_JDK=/usr/lib64/jvm/java-21-openjdk-21` unless you set
   `IDEA_JDK` yourself. This is the line that makes it work — see the DEFECT above.
 - Heap: `-Xmx1024m -XX:ReservedCodeCacheSize=256m -XX:MaxMetaspaceSize=512m` in
@@ -153,6 +161,9 @@ the OSS repo (`zypper install java-21-openjdk`, installed 2026-12-05).
 |---|---|
 | `/root/idea/` | installation (`bin/idea.sh`, `bin/idea64.vmoptions`, `jbr/`) |
 | `/root/bin/idea` | launcher wrapper (Xvnc/Xvfb display, `IDEA_JDK` default, `--status`, `--stop`, `trap '' 36`) |
+| `/root/bin/idea-web` | browser route: IDE + websockify/noVNC on `127.0.0.1:6080`, pidfile-based `--stop` |
+| `/root/novnc/` | noVNC v1.7.0 static client (from the GitHub tag, not a guess) |
+| `/root/venvs/novnc/` | websockify venv (uv) |
 | `/root/.secrets/idea-vnc.pass` | VNC password (mode 600, generated on first run) |
 | `/root/idea/bin/idea64.vmoptions` | tuned heap; backup `.bak-20261205-intellij` |
 | `/root/artifacts/intellij/` | screenshots: `first-launch.png` (GTK error), `welcome.png` (working) |
@@ -166,8 +177,8 @@ Evidence files (screenshots) stay in `/root/artifacts/` and are **not** committe
 
 - **https://github.com/digivasserver-ai/intellij-on-proot** — PUBLIC, MIT, default branch `main`.
 - Commits `e642f8f` (initial), `99444d8` (display liveness), `c7f51c6` (VNC display +
-  `--status`/`--stop`); 8 files; the three scripts keep mode `100755`. Remote tree read
-  back equals local (`67377e5` at `c7f51c6`).
+  `--status`/`--stop`), `c63e3df` (noVNC browser route); 9 files; the four scripts keep
+  mode `100755`. Remote tree read back equals local (`8f70b68` at `c63e3df`).
 - Contents: `README.md` (verdict, the ruled-out table, verbatim measured output),
   `bin/idea`, `scripts/install.sh` (SHA-256-pinned download), `scripts/gtk-laf-check/`
   (Swing reproducer + multi-JVM runner), `docs/gtk-laf-failure.md`.
@@ -204,12 +215,23 @@ Evidence files (screenshots) stay in `/root/artifacts/` and are **not** committe
    path. Fixed by also reading `DISPLAY` from `/proc/<pid>/environ` and requiring a
    match; re-tested (the `:97` stop then left `:99` alone). Same class as the socket
    bug — a process attribute was assumed instead of read.
+5. **`idea-web --stop` killed its own caller.** The first version found the proxy with
+   `pgrep -f "websockify .*:$IDEA_WEB_PORT"`, which also matches *the shell running the
+   script* (that text is on its command line). Running `--stop` from a shell terminated
+   that shell — `Exit code: 143 (SIGTERM)`, and it printed two pids, one of them its own.
+   Fixed by writing `$!` to `/tmp/websockify-idea-<port>.pid` and verifying the pid with
+   `kill -0` **plus** a `/proc/<pid>/cmdline` check, which cannot self-match. Re-tested:
+   `--stop` printed only the real proxy pid, the caller survived (`exit=0`), and port
+   6080 closed. This is the lab's recurring `pgrep -f` self-match class; the rule is
+   **never pattern-match a process you are about to kill — read a pidfile and verify it**.
 
 **And a wrong turn worth recording:** x11vnc 0.9.17 is installed and looks like the
 obvious bridge, but it does not serve a usable connection here — it accepts TCP and then
 fails a `webSocketsHandshake` (`unknown connection error`), exits when the HTTP path is
 disabled, and one instance sat in `ptrace_stop`. TigerVNC's `Xvnc` worked on the first
-try (`RFB 003.008`, clean disconnect). Use `Xvnc`, not `x11vnc`.
+try (`RFB 003.008`, clean disconnect). Use `Xvnc`, not `x11vnc`. The browser route then
+skipped VNC-viewer apps entirely: websockify proxies the same port to a WebSocket and
+noVNC renders it in any browser.
 
 Also learned: openSUSE's `java-21-openjdk` is **JRE-only** (no `javac`); the devel package
 is `java-21-openjdk-devel`. The runner therefore compiles once with any `javac` it finds
@@ -221,8 +243,40 @@ and only *runs* the probe on each JVM.
 /root/bin/idea --status                            # display, X server, IDE + RSS, VNC
 DISPLAY=:99 import -screen -window root /tmp/i.png && tesseract /tmp/i.png - | head -5
 python3 -c 'import socket;s=socket.socket();s.settimeout(4);s.connect(("127.0.0.1",5900));print(s.recv(12))'
+/root/bin/idea-web                                 # browser route, prints the URL
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:6080/vnc.html   # 200
 ```
 
 Expected OCR: `Welcome to IntelliJ IDEA`, `Create a new project to start from scratch.`
 Expected VNC: `b'RFB 003.008\n'`. A dead display and a missing IDE are *different*
 failures — `--status` reports them separately, so never infer one from the other.
+
+The browser route's transport proof (a 200 on `vnc.html` only proves the static files
+are served, not that the display is reachable — they are different failures):
+
+```bash
+python3 - <<'PY'
+import socket, base64, os
+s = socket.socket(); s.settimeout(6); s.connect(("127.0.0.1", 6080))
+k = base64.b64encode(os.urandom(16)).decode()
+s.sendall(("GET /websockify HTTP/1.1\r\nHost: 127.0.0.1:6080\r\nUpgrade: websocket\r\n"
+           f"Connection: Upgrade\r\nSec-WebSocket-Key: {k}\r\nSec-WebSocket-Version: 13\r\n"
+           "Sec-WebSocket-Protocol: binary\r\n\r\n").encode())
+buf = b""
+while b"\r\n\r\n" not in buf: buf += s.recv(4096)
+head, rest = buf.split(b"\r\n\r\n", 1)
+print(head.splitlines()[0].decode())          # HTTP/1.1 101 Switching Protocols
+while len(rest) < 2: rest += s.recv(4096)
+ln = rest[1] & 0x7F
+while len(rest) < 2 + ln: rest += s.recv(4096)
+print(rest[2:2+ln])                            # b'RFB 003.008\n'
+PY
+```
+
+And the route that actually matters for the phone — the phone's own loopback, from the
+Android side, which is a *different namespace* from the proot's:
+
+```bash
+/root/adb_main.sh shell 'printf "GET /vnc.html HTTP/1.0\r\n\r\n" | nc -w 5 127.0.0.1 6080 | head -1'
+# HTTP/1.1 200 OK
+```
