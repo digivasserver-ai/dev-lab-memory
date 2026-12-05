@@ -2954,3 +2954,14 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not report fixed CPU cap — caps oscillate; any single reading is a timestamped sample, not a fact
 - Do not assume proot `id -u` = 0 indicates root — it simulates uid 0; real uid is in `/proc/self/status`
 - Do not treat empty probe results as matches (F-012: empty = INCONCLUSIVE, not "zero/absent")
+## 2026-12-05T07:18:40Z — relayed from GitHub and GitLab AI setup (ses_dcd4fdfc8ffeOcDvlun4p6naDT)
+
+**Context:** Lab active, Samsung SM-S721B r12s, Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot. Memory layer, MASTER_MAP.md, loop_watchdog supervising 36 services. Library base http://127.0.0.1:8794 running. OpenClaw gateway integrated (service 14). In-house relay forkcheck active (ops→build ses_e11f60ab2ffeLSE9bTWVAtWW8b). Three DOWN periods during session (09:37, 09:53, 14:44 2026-12-02). User started on GitHub/GitLab AI setup, shifted to model/base questions, then USB/ADB.
+
+**Asked:** GitHub/GitLab AI integration & model fetch; base like Notion/Jester/Grok for library/web browsing (google AI, samsung AI); OpenClaw gateway config; Python /proc scripts (one process, no spawn-per-pid); automated relay every 10 min (3-fork check); USB device connections (galaxytab A6, sm T285); zypper package management.
+
+**Landed:** Library base confirmed (ok/manifest/db/catalog true). OpenClaw gateway (service 14, opencode.jsonc). Python /proc scripts (batched, signal-36 protected, trap '' 36). Relay forkcheck exchanged. Supervision: 39/39 services up, writer alive. zypper: --non-interactive required. USB: galaxytab A6 no ADB; sm T285 MTP only.
+
+**Open threads:** 10-min relay script not complete. Model training dataset not built (PyTorch/transformers/peft absent). USB ADB routing unresolved (proot cannot open /dev/bus/usb). Google/Samsung AI bridge not configured. Watchdog duplicate-guard fix pending.
+
+**Do not repeat:** Read empty probe results as matches (signal-36=spawn count, not length; F-012). Launch second loop_watchdog --daemon (duplicate guard bypass). Use pkill -f / grep loop_watchdog (matches own cmdline, SIGTERM shells). Quote /proc values from proot as device state (frozen /proc files). Treat pgrep -f as liveness (matches ptrace-stopped; F-039). Report CPU cap as fact (timestamped sample moved 1.44→1.536→1.632/1.728→uncapped). Treat null/empty as "zero" or "absent" (INCONCLUSIVE by F-012).
