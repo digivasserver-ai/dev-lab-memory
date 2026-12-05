@@ -2873,3 +2873,84 @@ What landed: Session relayed into the dev lab memory layer via the handoff file 
 Open threads: The SSD question — the user asked if there is an SSD on the device. This cannot be determined from the session data alone; a proper probe would require checking `/proc/partitions`, `lsblk`, or `dumpsys block` via ADB, but the proot layer cannot directly read device block info (uid 2000 permission denied on `/dev/bus/usb`). Not determinable from this handoff.
 
 Dead ends / corrections: None — this was a clean greeting with no false leads or manufactured findings.
+## 2026-12-05T07:06:12Z — relayed from Android Devices VRP rules (ses_dbc0bddd5ffemuHGz1a5IgWoYR)
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervises 36 services, memory repo at /root/dev-lab-memory, GitHub+GitLab mirrors in sync
+- Tailscale 100.76.192.70, signal-36 trap '' 36 (F-010)
+- Kazang re-auth 2026-11-22 (balance R0.00, durable creds /root/.secrets/kazang_creds.env)
+- 734 total / 488 system / 246 third-party / 10 disabled (F-040 refreshed 2026-11-30)
+- Always-on layer: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST
+
+**What was asked for:**
+- Pull device/Android data per VRP scope — Secure Element Data Exfiltration
+- Assess defences strength
+- Shift to Samsung Mobile Rewards Program (USD $200–$1M for qualifying Samsung vulns)
+- Battery notification charge privileges + Auto Blocker + Rampart code
+- Tileing bug giving notifications
+- Check memory repo for existing findings
+- Continue digging Samsung bug bounty surface
+- Save PoC and record findings
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (17 user turns, type='user')
+- Relay handoff entry written per INBOX.md house style
+- No files changed in memory repo, no scripts modified, no commits or tags
+- User intent documented: Android VRP research, Secure Element Data Exfiltration, Samsung bug bounty, defences
+
+**Open threads:**
+- Secure Element Data Exfiltration defence strength not verified from inside proot
+- Samsung VRP bug bounty surface and critical severity squeeze not quantified
+- Relay authentication method for higher privilege not determined
+- Battery notification charge + Auto Blocker/Rampart interaction not resolved
+- Tileing bug not characterised
+- PoC save and findings not persisted in memory repo
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not read exit status 164 (signal 36) as a clean exit; retry in parent shell
+## 2026-12-05T07:12:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37
+- 39/39 watchdog services up, loop_watchdog running with signal-36 protections
+- Session focused on device architecture validation, CPU capping, GPU status, and memory layer corrections
+- Prior sessions established: Android 17 (not 16), f2fs on /tmp (not tmpfs), GPU present with sgpu device
+
+**What was asked for:**
+- Verify AArch64 boundary state (userspace/kernel split, TTBR0/TTBR1, PAN)
+- Confirm GPU functionality and naming on the lab device
+- Investigate CPU capping status (oscillating vs fixed clocks)
+- Explore custom LLM training feasibility with lab corpus
+- Document Rampart writer findings and jadx decompilation defects
+- Check signal 36 behavior in proot vs Android glibc
+
+**What landed:**
+- Android 17/SDK 37 confirmed (refuted Android 16 claims across 4 public places)
+- GPU verified functional: Vulkan 1.3 (vkVersion 4206592), sgpu platform device present, cur_freq 252 MHz of max 900 MHz
+- CPU caps oscillate minute-to-minute: measured 1.728→1.824→1.728 MHz on cpu0, 2.496→2.880→2.592 MHz on cpu7 — no fixed cap
+- /tmp is f2fs (not tmpfs): 525 MB drain test proved identical block counts, /tmp is f2fs rootflash
+- zram disksize 12 GiB (was stale 6 GiB); SwapTotal 12.58 GiB, SwapFree 8.05 GiB (4.44 GiB swapped out)
+- Rampart writer found at y5/c.java:595: `arrayListZ.set(bVar.d, str)` — enum ordinal mapping, no constant corruption
+- Proot fakes syscall returns: `id -u` = 0 (lie), `/proc/self/status` Uid = 10386 (truth = u0_a10386), `adb shell id -u` = 2000
+- 39/39 services up; watchdog heartbeat fresh; memory sync parity verified across GitHub/GitLab
+- Custom LLM: ollama flapping (HTTP 000/200 cycles), home-model empty; remote NVIDIA model works (nemotron-3.5-bolt-e4b)
+- Session corpus built: 15,799 files, 7,519 train pairs (Layer A canonical truth + Layer B corrective + Layer C raw, filtered)
+
+**Open threads:**
+- Ollama service stability (flapping HTTP 000/200, needs restart/120s backoff)
+- GPU vendor string unreadable — make/model remains UNVERIFIED despite capability confirmed
+- CPU cap oscillation mechanism (restricted_device_performance measured inert, low_power=0)
+- Custom LLM training: PyTorch/transformers/peft absent on this host; QLoRA blocked; GPU has no compute path
+- Signal 36 PoC: traced_perf sender observed with SI_QUEUE, but window state-dependent
+
+**Do not repeat:**
+- Do not quote Android 16 as device version — it is Android 17/SDK 37 (refuted multiple sessions)
+- Do not read /tmp as tmpfs — it is f2fs on dm-72 (525 MB drain test conclusive)
+- Do not report fixed CPU cap — caps oscillate; any single reading is a timestamped sample, not a fact
+- Do not assume proot `id -u` = 0 indicates root — it simulates uid 0; real uid is in `/proc/self/status`
+- Do not treat empty probe results as matches (F-012: empty = INCONCLUSIVE, not "zero/absent")
