@@ -3138,3 +3138,16 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not quote verified facts without a file path or command reference (F-012, F-014)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-05T15:49:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context:** Lab active, Samsung SM-S721B, aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37, signal-36 trap in place, writer pid 19238 gone (31s stale).
+
+**What was asked:** Model training feasibility, GPU/PCU availability, home model building design, device state verification.
+
+**What landed:** 186-user-turn session extracted from opencode.db session_v2; handoff entry written per house style; no repo changes, no script modifications, no commits/tags.
+
+**Verified facts:** Android 17/SDK 37 (not 16); /tmp is f2fs on dm-72 not tmpfs (525KB drain test); GPU functional Vulkan 1.3, platform device 22200000.sgpu, 252/900 MHz; no separate VRAM (gralloc from system RAM, 107.4 MiB); CPU cap oscillates 1.44→1.536→1.632/1.728→fully uncapped; CPU topology A520/A720/X4 (MIDR 0xd80/0xd81/0xd82); zram 12 GiB (not 6 GiB stale); 23 packed Rampart *PREVIOUS_UI_STATE bits; writer `arrayListZ.set(bVar.d, str)` at y5/c.java:595; signal-36: SIGRTMIN+2, SI_QUEUE sender captured via traced_perf uid 9999; proot fakes: `id -u`=0 (lie), `/proc/self/status` Uid=10386 (truth=u0_a10386); `/proc/kcore` compiled out; `/proc/kallsyms` EACCES; 976 device processes vs ~115 in proot (hidepid=invisible); 5 notification listeners (not 7); work profile user 10 GONE; LEBA: 52 PDFs/1,426 pages/2.07M chars (89.7% two copies Linux Command Line); library base 127.0.0.1:8794 was DOWN then started; OpenClaw gateway paired+approved.
+
+**Open threads:** Model training feasibility unverified (no PyTorch/transformers/peft, no GPU compute); GPU private memory path INCONCLUSIVE; home model building needs further work; Rampart writer chain verification; Samsung PoC (41c) build-string drift closed.
+
+**Do not repeat:** Treat empty probes as INCONCLUSIVE (F-012); never manufacture findings; don't assume model training without lab verification; never skip signal-36 trap '' 36 (F-010); empty ≠ absent; don't quote stale build strings as facts; don't conflate proot-simulated values with device reality.
