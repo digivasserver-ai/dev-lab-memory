@@ -185,9 +185,20 @@ QLoRA/PEFT on an external GPU machine → merge → export GGUF → import into 
 CPU inference. The external step never ran, so there are no weights. The single recorded
 eval result is `"ERROR: timed out"`, and there was nothing to evaluate.
 
-**This REFUTES `wiki/MEMORY-SNOOP-CLAIM-AUDIT-20261202.md`, which records that
+**This corrects a claim in `wiki/SESSION-CALM-COMET-20261202.md:87`, which records that
 `/root/home-model/` "genuinely has a served 3B model and an eval harness".** The harness is
 real; **the served model is not.** Nothing has ever listened on any port from that project.
+
+**CORRECTION TO MY OWN FIRST DRAFT OF THIS SECTION (same day):** the first version of this
+paragraph attributed the claim to `wiki/MEMORY-SNOOP-CLAIM-AUDIT-20261202.md` and said it was
+refuted. That attribution was **wrong**, and worse, backwards: MEMORY-SNOOP's own claim 5 row
+already reads **"FEASIBLE HERE? NO"** with "no GPU … training explicitly deferred to an
+external GPU box", and its claim 6 row already says the training data is **"FALSE"** (one
+placeholder line). MEMORY-SNOOP already agreed with today's finding; the contradicting
+sentence is in SESSION-CALM-COMET. I had grepped for the phrase, found it in the wrong file's
+neighbourhood, and published the correction without re-reading the line I was correcting —
+which is the same "trusted a label instead of the predicate" error this whole session has been
+about.
 
 ## 2. The local LLM (ollama) — DOWN, proven three ways
 
