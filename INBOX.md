@@ -3007,3 +3007,30 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - **Open threads**: Watchdog supervision stack reported DOWN (writer pid gone). Relay operations continuing via in-house channel without owner mediation per F-019b. Termux boot → github private repo linkage未完成 (pending explicit owner action). Next session should verify watchdog restart and repo sync state.
 
 - **Do not repeat**: In-house relay flood (forkcheck channel: ops) that filled 200+ message turns without producing tangible outcomes. DevLab health alerts treated as status-only, not action triggers unless watchdog `--status` shows concrete service degradation. Re-relaying relay-sourced messages as session content wastes context window.
+## 2026-12-05T09:48:45Z — relayed from (untitled) (ses_dba638698fferPpol0b1wCiCe2)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 734 total apps (488 system / 246 third-party / 10 disabled), Tailscale 100.76.192.70, signal-36 protections in place
+- Session opened with placeholder ". then greeting messages
+
+**What was asked for:**
+- Relay one opencode session into the dev lab memory layer
+- Session intent: greeting/onboarding with no specific task or product request
+- Single user message "hi" — no follow-up actions, no commands
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: session onboarding with greeting only
+
+**Open threads:**
+- None — session had only one user turn ("hi"), no follow-up actions, no scripts to run, no facts to verify beyond the relay write itself
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
