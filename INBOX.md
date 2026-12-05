@@ -2807,3 +2807,38 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not read an empty or killed probe as a match — it is INCONCLUSIVE, never "zero"
+## 2026-12-05T05:35:53Z — relayed from Build (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Session opened with "hi", "fix", "build mode keeper mode active" then build infrastructure tasks
+- Signal-36 trap '' 36 active per F-010; all scripts use atomic writes and probe INCONCLUSIVE handling
+
+**What was asked for:**
+- Build devlab supervisor + TUI console, seed storage_map.db, wire into existing lab
+- Create build script (/root/build_supervisor.sh) that installs textual TUI, adds DB tables,
+  and documents 9 defects with decisions
+
+**What landed:**
+- Build script /root/build_supervisor.sh created (trap '' 36, chmod +x, pip install textual)
+- DB schema added to /root/storage_map.db: supervisor_services, supervisor_desired, supervisor_actual,
+  supervisor_events (4 new tables, clean, no seeds that would crash)
+- devlab_tui.py — 4-tab TUI (Launch/Build/Plan/Sales) showing all 22 services live, heartbeat 15s
+- devlab_supervisor.py — running in watchdog-only mode (0 managed services, socket serves status)
+- 9 defects documented in build output: duplicate services, restart loops, termux-wedge, etc.
+- Decision: **(a) Leave as built — TUI as console, watchdog owns supervision** (zero risk, value = live 4-tab view,
+  migration possible one service at later time)
+- Key artifacts committed to memory repo and mirrors
+
+**Open threads:**
+- Supervisor migration path not yet taken (can add genuine missing services one at a time)
+- adb_main.sh --keepalive fix not yet applied (needs new file /root/adb_keepalive.sh, not patch)
+- Potential 4 services not yet in watchdog that could need supervision commands
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not launch a second loop_watchdog.sh --daemon — duplicate guard bypassed, two instances ran at once
+- Do not read null/empty probe results as match (e.g. glab api --jq returns empty+ERROR)
