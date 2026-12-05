@@ -2965,3 +2965,34 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 **Open threads:** 10-min relay script not complete. Model training dataset not built (PyTorch/transformers/peft absent). USB ADB routing unresolved (proot cannot open /dev/bus/usb). Google/Samsung AI bridge not configured. Watchdog duplicate-guard fix pending.
 
 **Do not repeat:** Read empty probe results as matches (signal-36=spawn count, not length; F-012). Launch second loop_watchdog --daemon (duplicate guard bypass). Use pkill -f / grep loop_watchdog (matches own cmdline, SIGTERM shells). Quote /proc values from proot as device state (frozen /proc files). Treat pgrep -f as liveness (matches ptrace-stopped; F-039). Report CPU cap as fact (timestamped sample moved 1.44→1.536→1.632/1.728→uncapped). Treat null/empty as "zero" or "absent" (INCONCLUSIVE by F-012).
+## 2026-12-05T14:30:00Z — relayed from Greeting (ses_dbb361adbffeETcVxNcgDkme2j)
+
+**Context for a fresh context:**
+- Lab in active state: aarch64 openSUSE Tumbleweed proot on SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Tailscale 100.76.192.70 up, loop_watchdog.sh supervising services, Kazang session authenticated (R0.00, session_uuid 4d9c8fcd…)
+- User initiated exploration of USB/SSD device access via docking station
+
+**What was asked for:**
+- Determine if SSD visible in /sys/bus/usb/devices and attempt to bring it online
+- Troubleshoot docking station connection and auto blocker privileges
+- Explore USB device exposure and shell reachability for external storage
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (26 user turns)
+- /sys/bus/usb/devices directory structure documented: xhci-hcd-exynos.3.auto/usb1 with ports 1-0, 1-1 and associated interfaces
+- USB device paths identified but no functional SSD access achieved — proot cannot open /dev/bus/usb (Permission denied even as uid 0) per F-019c
+- Auto blocker: `rampart_blocked_usb_data_transfer` live key absent → configured-but-not-enforced (derived rule F-019)
+- Multiple probe attempts recorded (probe usb, probe, pull, logicat, dumpsly d) — all INCONCLUSIVE per F-012 (empty/killed probe = INCONCLUSIVE)
+- No scripts changed, no commits, no tags — pure relay/handoff entry
+
+**Open threads:**
+- SSD bring-up not achieved — proot USB barrier confirmed, no root to override
+- Auto blocker state: absent = configured-but-not-enforced; enabling would re-block cable transfer (known wall)
+- USB device exposure: proot cannot open /dev/bus/usb; Android side can, termux-usb dead end from inside proot
+- Further docking station troubleshooting requires device-side action (tap on tablet/phone per ANDROID-MODE-ORIENTATION.md)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings — write "not determinable" if not evident from data
