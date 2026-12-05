@@ -3076,3 +3076,31 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - **Open threads**: Tag push failed initially (gpgsign forces editor hang); resolved with `-m` flag; sdcard symlink traversal issue noted (-type f walks 0, need -L or trailing slash); build supervisor needs owner go for production deployment; Layer A canonical truth in training dataset still has 126 turns saying "Android 16" (refuted: Android 17/SDK 37 live); ollama service flapping (HTTP 000/200 cycles) blocking baseline eval.
 
 - **Do not repeat**: Do not trust pgrep -f as liveness (matches ptrace-stopped tracees); do not read empty probe as zero (INCONCLUSIVE); do not quote stale build strings as facts (they are timestamped samples); do not attempt tag push without `-m` message; do not assume /tmp is tmpfs (it is f2fs on dm-72); do not conflate proot uid 0 with device root (adb uid 2000, `/proc/self/status` shows u0_a10386).
+## 2026-12-05T14:37:08Z — relayed from Greeting (ses_db962ed02ffexKi3wT1pDhTRv0)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 734 total apps (246 third-party, 10 disabled), Tailscale 100.76.192.70, signal-36 protections in place
+- Session began with greeting exchange, shifted to home launcher ad removal request
+
+**What was asked for:**
+- Remove integrated ads from the home launcher on Samsung SM-S721B
+- User sought guidance on eliminating ads embedded in the home interface
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (2 user turns: "hi" and "can you removie the ads intergrated in the home launcher")
+- Relay handoff entry written per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: ad removal from home launcher on SM-S721B
+
+**Open threads:**
+- Ad removal method for Samsung home launcher not verified from this session
+- No scripts or configurations modified to address the ad request
+- feasibility of ad removal without root or system modification not determined
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume ad removal is possible without proper device privileges
+- Do not skip signal-36 trap '' 36 on any new script (F-010)
