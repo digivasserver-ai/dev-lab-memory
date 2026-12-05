@@ -163,3 +163,81 @@ turns=172`. **VERIFIED 2026-11-13.**
 Side observation: the PONG probe became its own session and was relayed into
 `INBOX.md` as "Ping PONG test". Any verification spawn is work the relay will
 later hand off; there is no "don't relay me" flag.
+
+---
+
+# Live re-verification 2026-12-05 (owner ask: "dose the llm work" / "the home made one")
+
+Three separate claims, three separate verdicts. They are not the same thing and were being
+conflated.
+
+## 1. The home-made model — DOES NOT EXIST
+
+```code
+/root/home-model/models/        0 BYTES  (empty directory)
+ollama tags                     granite4.2:3b · qwen25-coder-3b · qwen3:0.6b
+                                none is a digivas/home/lab-tuned model
+```
+
+The **pipeline** is complete — `README.md`, `train_externally.md`, `scripts/eval.py`,
+`eval/questions.jsonl` + `results.jsonl` — and the design is explicitly a **split build**:
+QLoRA/PEFT on an external GPU machine → merge → export GGUF → import into Ollama here →
+CPU inference. The external step never ran, so there are no weights. The single recorded
+eval result is `"ERROR: timed out"`, and there was nothing to evaluate.
+
+**This REFUTES `wiki/MEMORY-SNOOP-CLAIM-AUDIT-20261202.md`, which records that
+`/root/home-model/` "genuinely has a served 3B model and an eval harness".** The harness is
+real; **the served model is not.** Nothing has ever listened on any port from that project.
+
+## 2. The local LLM (ollama) — DOWN, proven three ways
+
+```code
+port 11434            : HTTP 000 — connection refused
+ollama serve pid 583  : state S, wchan futex_wait_queue — blocked, not serving
+loop_watchdog --status: "ollama local llm    DOWN"
+```
+
+The watchdog itself is healthy (heartbeat 40 s old, writer pid 13692 alive) and its SVC_TABLE
+gives ollama a 120 s backoff — so it knows the service is down and should retry. It has not
+recovered.
+
+**The trap, third time today:** `pgrep -f "ollama serve"` matched pid 583 while the port was
+refusing connections. Reading "process RUNNING" as "the LLM works" is the F-039 failure mode
+— `pgrep -f` matches a ptrace-stopped or blocked tracee. A process matching is liveness of a
+pid, not of a service.
+
+## 3. The remote LLM — WORKS
+
+```code
+POST https://integrate.api.nvidia.com/v1/chat/completions
+  model    nvidia/nemotron-3.5-bolt-e4b
+  http     200      time 0.99 s
+  response "OK"     tokens in=14 out=2
+```
+
+Verified end to end, with a real completion.
+
+## Net capability
+
+| path | verdict |
+|---|---|
+| home-made | does not exist — `models/` empty, nothing trained or imported |
+| local ollama | DOWN — port refused, process blocked, watchdog reports DOWN |
+| remote NVIDIA | WORKS — 200, `OK`, under a second |
+
+So the lab's working LLM capability is **vendor remote only**. The local path is a supervised
+service currently down; the home-made path is a scaffold awaiting an external GPU run.
+
+## Evidence tags
+
+- **VERIFIED** (2026-12-05, live): `models/` at 0 bytes · the three pulled ollama models and
+  that none is fine-tuned · port 11434 refused while pid 583 matched `pgrep` · pid 583 state
+  S with `futex_wait_queue` · `loop_watchdog --status` → `ollama local llm DOWN` with the
+  watchdog healthy · the remote call returning HTTP 200, `OK`, 0.99 s, 14/2 tokens ·
+  `train_externally.md` and `scripts/eval.py` present.
+- **CORRECTED:** the MEMORY-SNOOP claim that a served 3B home model exists. Harness yes,
+  served model no.
+- **INCONCLUSIVE:** the two larger local models (`granite4.2:3b`, `qwen25-coder-3b`) — never
+  tested, because the service was already down when I reached them.
+- **NOT CLAIMED:** that the local LLM is broken beyond repair. It is down; the watchdog knows;
+  restarting it is the fix.
