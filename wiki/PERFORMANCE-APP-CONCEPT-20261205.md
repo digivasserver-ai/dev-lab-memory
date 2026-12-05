@@ -73,8 +73,11 @@ act-mode behind a flag — a pattern worth copying rather than reinventing.
   selection and a UI, not a new capability.
 - **The watch half is proven today** as scripts; the app adds a display and a policy.
 - **The act half is mostly advisory.** Everything interesting needs root, and root is absent.
-- **The GPU columns of the recorder are still empty** (unresolved defect, recorded in `41g`),
-  so a "GPU state" panel would be empty.
+- ~~**The GPU columns of the recorder are still empty**~~ **CORRECTED 2026-12-05 — this was
+  wrong.** They were populated for 485 rows; the *reader* was broken, not the data. See
+  `wiki/METRICS-GPU-COLUMNS-RESOLVED-20261205.md`: an 11-column header sat over 15-column
+  rows, so `csv.DictReader` put the GPU values in the `None` key. A GPU panel would have had
+  data (sgpu 0-450 MHz, gralloc 86-273 MiB).
 - **Not a claim that this improves anything measurable.** The freeze moved neither load
   average nor memory today, because the apps it froze were never running. The honest thesis
   is that it would *prevent* the next never-launched install from mattering, not that it
