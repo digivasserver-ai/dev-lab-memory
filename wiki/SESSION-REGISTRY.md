@@ -1,6 +1,6 @@
 # Session Registry — session id IS the role's identity
 
-**Generated**: 2026-12-05T03:08:34Z by `/root/session_registry.py` (do not hand-edit)
+**Generated**: 2026-12-05T03:33:13Z by `/root/session_registry.py` (do not hand-edit)
 **Owner directive 2026-11-18**: every session must know which id is which role, and where messages flow (WhatsApp -> Sales Rep).
 
 ## Flow endpoints
@@ -39,6 +39,7 @@
 | `ses_e14599f49ffeBjpTdeFcPP0ppr` | sales | Nested sales desk (post 2026-12-02 restart) -- ACTIVE sender | whatsapp relay replies, order intake | 2026-12-02T09:59:22Z |
 | `ses_e11f43bbfffeX4m1Vq6aJg6leu` | sales | Sales (Greeting tab, older) |  | 2026-11-18T13:59:18Z |
 | `ses_e05a4e30affe5izYMQVi1CgY1G` | sales | Sales Rep (customer-facing) — ACTIVE | whatsapp relay replies, order intake, customer conversation | 2026-11-20T19:15:54Z |
+| `ses_dc988d1e6ffeAQ7HaJ31TiCEVy` | security-research | Samsung security + Android bug bounties |  | 2026-12-05T03:32:54Z |
 
 ## Rules
 
