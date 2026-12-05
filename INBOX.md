@@ -2734,3 +2734,23 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (F-012)
 - Do not read null/empty results as evidence of absence (F-012)
 - Do not attempt to open /dev/bus/usb from inside the proot — Permission denied even as uid 0 (F-055)
+## 2026-12-05T02:09:55Z — relayed from Android Devices VRP rules (ses_dbc0bddd5ffemuHGz1a5IgWoYR)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections in place
+
+**What was asked for:**
+- User turned over the full Android and Google Devices Security Reward Program Rules text (1796436405307ms timestamp)
+- Session contained only this rules text, no other prompts or tool calls
+
+**What landed:**
+- No files changed, scripts modified, or commits/tags created — this was an informational handoff
+- VRP rules text recorded in relay output for future reference
+
+**Open threads:**
+- No VRP-specific actions taken (no device audit, no PoC generation, no submission filing)
+- Rules text available for future VRP assessment work if needed
+
+**Do not repeat:** No credential strings, no tokens, no keys manufactured from this session; empty/ killed probe = INCONCLUSIVE per F-012.
