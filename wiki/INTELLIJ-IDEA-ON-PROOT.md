@@ -108,6 +108,12 @@ look-and-feel that fails here.
   comes out black because every IDE window is a child window.
 - `xdotool` can click the UI (`xdotool mousemove X Y click 1`); coordinates are screen
   pixels, matching the 1280x900 screenshot 1:1.
+- **Neither the IDE nor the proxy survives an OpenCode server restart** (VERIFIED
+  2026-12-05: a restart mid-sync left `:99` not answering, the IDE gone, and both 5900
+  and 6080 `ConnectionRefusedError`). They are deliberately **unsupervised** —
+  auto-restarting an ~830 MB GUI on a phone with ~1.4 % MemFree would be worse than the
+  outage. Recovery is one idempotent command: `/root/bin/idea-web` starts whichever half
+  is missing (5.5 s to issue both starts; the IDE then needs ~30 s to paint).
 
 ## The GTK defect in detail
 
