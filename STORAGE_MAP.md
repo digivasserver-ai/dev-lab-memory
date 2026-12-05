@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-05T11:37:06+00:00 | scan_id=3938
+Updated: 2026-12-05T11:49:52+00:00 | scan_id=3939
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 197G | 28G | 88% | / |
+| /dev/block/dm-72 | 225G | 198G | 28G | 88% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,14 +14,14 @@ Updated: 2026-12-05T11:37:06+00:00 | scan_id=3938
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 197G | 28G | 88% | /sdcard |
+| /storage/emulated/0 | 225G | 198G | 28G | 88% | /sdcard |
 
 ## /sdcard/Download (95 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 95 files, 5671810690 bytes
-- `.gz`: 21 file(s), 2693268360 bytes
+- total: 95 files, 5828040350 bytes
+- `.gz`: 21 file(s), 2849498020 bytes
 - `.tgz`: 1 file(s), 1242978419 bytes
 - `.mp4`: 1 file(s), 702650848 bytes
 - `.apk`: 15 file(s), 421086251 bytes
@@ -49,9 +49,9 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.ahc`: 1 file(s), 0 bytes
 - size rank 1: 1242978419 bytes (modified 2026-11-30T19:16:51+00:00)
 - size rank 2: 702650848 bytes (modified 2026-11-26T11:19:47+00:00)
-- size rank 3: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
-- size rank 4: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
-- size rank 5: 328286264 bytes (modified 2026-12-05T11:37:06+00:00)
+- size rank 3: 484515924 bytes (modified 2026-12-05T11:42:39+00:00)
+- size rank 4: 364974032 bytes (modified 2026-11-22T19:54:14+00:00)
+- size rank 5: 360768160 bytes (modified 2026-11-22T17:52:41+00:00)
 
 ## .deb highlight
 
@@ -59,7 +59,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_3938_20261205_113706.md
+- latest terminal_md: /root/sessions/terminal_3939_20261205_114952.md
 - subfolder: /root/sessions/
 
 ## Notes
