@@ -3151,3 +3151,35 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 **Open threads:** Model training feasibility unverified (no PyTorch/transformers/peft, no GPU compute); GPU private memory path INCONCLUSIVE; home model building needs further work; Rampart writer chain verification; Samsung PoC (41c) build-string drift closed.
 
 **Do not repeat:** Treat empty probes as INCONCLUSIVE (F-012); never manufacture findings; don't assume model training without lab verification; never skip signal-36 trap '' 36 (F-010); empty ≠ absent; don't quote stale build strings as facts; don't conflate proot-simulated values with device reality.
+## 2026-12-05T17:58:15Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Build agent session (agent: build, model: iceman-free) running 2026-11-20 to 2026-12-05
+- 761 user turns, 1863 assistant turns; heavy ADB focus (184 ADB references in user messages)
+- Lab: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- Session slog through build-mode setup, termux boot config, GitHub private repo linking, Kazang catalog interactions
+- Instruction state transition at seq 20889-20895 captured internal forkcheck relay messages
+
+**What was asked for:**
+- Dev lab build/configuration workflow: build mode keeper, termux boot entries, GitHub private repo access
+- Kazang product catalog access and session management
+- ADB-backed device interactions and probe sequences
+- Model training feasibility for this lab environment (unverified)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (session id ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+- Relay handoff entry written per house style (INBOX.md) to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md
+- No repo commits, script changes, or tags from this session alone
+- User intent documented: build/configure dev lab, ADB interactions, kazang catalog, model training feasibility
+
+**Open threads:**
+- Build mode/keeper configuration status not determinable from session data alone
+- Termux boot entry integration with GitHub repo unverified
+- Kazang catalog re-auth flow and session persistence not resolved
+- Model training feasibility in this specific lab environment not verified
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012, MEMORY-CORE)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume build/configure capabilities without lab-specific verification
+- Do not skip trap '' 36 on any new script (F-010, MEMORY-CORE); exposure = spawn count, not length
