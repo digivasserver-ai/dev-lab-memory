@@ -2618,3 +2618,31 @@ Continue the build session: fix in-house relay identity (add sender_session + se
   - Do not attempt root-level mount of external SSD (no su, no kernel CAP_SYS_ADMIN from proot)
   - Do not report XFCE as "fully functional" — it runs but lacks display/ input hardware
   - Do not skip the PC-test step for SSD diagnosis (the decisive test to distinguish bridge vs drive)
+## 2026-12-05T00:11:39Z — relayed from Build (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory repo active, mirrors on GitHub+GitLab
+- Session involved in-house relay messages (forkcheck/ops) with device-data passes
+
+**What was asked for:**
+- Relay in-house forkcheck/ops messages with device-data passes
+- Check relay status and system updates
+- No specific lab commands or operations requested beyond relay processing
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (655 user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: in-house relay message processing, device-data pass reporting
+
+**Open threads:**
+- Mirror parity (GitHub vs GitLab) not verified in this session; would need `memory sync` run
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip the `trap '' 36` guard on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
