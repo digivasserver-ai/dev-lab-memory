@@ -13864,3 +13864,13 @@
 {"ts": "2026-12-05T20:17:00Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh rc=1: sweep_tmp_leftovers: removed stale ./sessions/terminal_2881_20261126_110018.md.tmp.4510\nremote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentic", "result": "error"}
 {"ts": "2026-12-05T20:17:25Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh: push-only: gitlab at 28d4de3 (parity OK)", "result": "ok"}
 {"ts":"2026-12-05T20:09:31Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261205_200931.tar.gz","result":"ok"}
+{"ts": "2026-12-05T20:22:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 86% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-12-05T20:22:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory availability low: 19.6%", "result": "ok"}
+{"ts": "2026-12-05T20:22:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 42 supervised services monitored", "result": "ok"}
+{"ts": "2026-12-05T20:22:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-12-05T20:22:28Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-12-05T20:27:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 86% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-12-05T20:27:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 42 supervised services monitored", "result": "ok"}
+{"ts": "2026-12-05T20:27:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-12-05T20:27:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-12-05T20:27:31Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
