@@ -2679,3 +2679,58 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
+## 2026-12-05T02:07:19Z — relayed from Installing IntelliJ IDEA (ses_dbc12fa7fffeJWon0l5gUhD7zZ)
+
+**Context for a fresh context:** Lab was in normal operational state (aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B, Android 17/SDK 37). IntelliJ IDEA installation was not previously documented in the lab. The session aimed to determine whether IntelliJ IDEA 2025.3 can be installed and run on this aarch64 proot with X11 forwarding via Xvfb.
+
+**What was asked for:** Install IntelliJ IDEA on the aarch64 proot. The user wanted to know if it's possible and how to launch it, given the proot's constraints (no real GPU, f2fs root, fake /proc, uid 2000 shell).
+
+**What landed:**
+- /root/bin/idea wrapper script created with `trap '' 36` (lab rule F-010), verified syntax with `bash -n` (rc=0) and error-path test (rc=1 when IDEA_HOME nonexistent)
+- /root/artifacts/intellij/ directory created
+- Official sha256 checksum fetched: `07c83a9d219fa8945b6accb7f3284658553e5c812053a97621b8f84bc031e57c` (saved for later verification)
+- IntelliJ IDEA 2025.3 aarch64 tarball downloaded to /tmp/opencode/intellij/idea-2025.3-aarch64.tar.gz (342 MB of 1.51 GB at last check; download still in progress when session ended)
+- /root/artifacts/intellij/ directory present
+- Java AWT confirmed working under Xvfb :99 with glibc JDK (/usr/lib64/jvm/java-17-openjdk, OpenJDK 17.0.21.1+2-suse-01699-aarch64) — Frame rendered (3 colors, 1475 B), OCR produced readable output
+- Termux (bionic) JDK confirmed unable to connect to Xvfb (different socket path: $PREFIX/tmp/.X11-unix empty; irrelevant since IntelliJ bundles its own JBR)
+- /root/bin/idea script design: reuses existing Xvfb on $IDEA_DISPLAY (:99), starts one if absent, caps JVM heap for the phone's ~7.2 GB RAM shared with the whole lab
+- Smoke-test AwtTest.java created at /tmp/opencode/awt-test/ to validate Java GUI before IntelliJ install
+
+**Open threads:**
+- Download of the full 1.51 GB IntelliJ tarball was not complete when session ended; remaining ~1.17 GB to fetch
+- Post-download steps (extract, verify sha256, create vmoptions, launch test) are pending
+- Whether IntelliJ's bundled JBR AWT behaves identically to the glibc JDK probe is unverified until extraction and launch
+- No IntelliJ launch has been attempted yet (no Xvfb started in this session; Xvfb availability for later runs is confirmed via the AWT test)
+
+**Do not repeat:**
+- AWT probe with Termux JDK is a dead end — it uses $PREFIX/tmp/.X11-unix socket path, not /tmp/.X11-unix; always test with the glibc/JBR JVM
+- Do not assume the download completes; resume from where it left off (interrupted/download-in-progress)
+- The wrapper /root/bin/idea already has `trap '' 36` and error-path guard; do not remove the trap line
+## 2026-12-05T22:45:00Z — relayed from Empty message (fork #1) (ses_dbc0c96d1ffe9tyJ2PRiHPUQng)
+
+**Context for a fresh context:**
+- Session opened with placeholder "." then shifted to discussion of SELinux MAC policy, root/sudo availability, tmux, and Android storage apps via USB
+- Lab environment: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37, device uid 2000 shell not root
+- User was exploring why they don't have root despite having sudo, and whether there are Android storage USB apps to help
+- Session referenced MASTER_MAP.md and STORAGE_MAP.md instructions
+
+**What was asked for:**
+- Clarification on root access: why `sudo` is available but full root is not (uid 2000 shell, no active root manager active)
+- Whether Android USB storage apps exist to help manage/access storage from the proot layer
+- General exploration of device capabilities and limitations around root/privilege escalation
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (9 user turns across 44 total rows)
+- Relay handoff entry written to /root/relay_out/ses_dbc0c96d1ffe9tyJ2PRiHPUQng.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- Key verified facts recorded: device uid=2000, Android 17/SDK 37, proot cannot open /dev/bus/usb (Permission denied), three proot roots exist (F-055)
+
+**Open threads:**
+- No Android USB storage app found that resolves the proot's /dev/bus/usb Permission denied wall
+- Root access status remains: uid 2000 shell, no active root (Magisk/KernelSU/APatch present as installed but not active)
+- Further exploration needed on whether any installed app can bridge the proot device-access gap
+
+**Do not repeat:**
+- Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (F-012)
+- Do not read null/empty results as evidence of absence (F-012)
+- Do not attempt to open /dev/bus/usb from inside the proot — Permission denied even as uid 0 (F-055)
