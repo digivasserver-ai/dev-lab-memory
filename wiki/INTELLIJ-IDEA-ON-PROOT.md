@@ -22,7 +22,13 @@ screen is reachable from a VNC viewer on the phone or through an SSH tunnel.
   and **JDK 21.0.13.1** both print `GTK3 library loaded.` / `GTK_LAF_OK` on the same
   `DISPLAY=:99`. GTK itself is healthy (`gtk_init_check() == 1` from C).
 - **VERIFIED** — IDEA 2025.3 runs on the system OpenJDK 21 via `IDEA_JDK`:
-  the Welcome screen renders, process RSS ≈ 475 MB, no fatal errors.
+  the Welcome screen renders, process RSS ≈ 475 MB at first paint (≈830 MB fully
+  loaded), no fatal errors.
+- **VERIFIED (2026-12-05, second pass) — the screen is watchable with no app at all**:
+  `bin/idea-web` serves it through websockify + noVNC on `127.0.0.1:6080`; the phone's
+  own browser opens it because the proot shares the phone's loopback. Proof is the
+  transport, not the page: `101 Switching Protocols` and `RFB 003.008` in the first
+  WebSocket frame, plus `HTTP/1.1 200 OK` from the Android shell.
 - **DEFECT (cosmetic, open)** — the IDE shows two advisory banners: "launched with a
   script launcher (`bin/idea.sh`) … consider switching to the native launcher" and
   "consider switching to the bundled Java runtime". Both are ignored deliberately:
