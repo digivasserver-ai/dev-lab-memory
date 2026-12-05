@@ -138,7 +138,8 @@ Evidence files (screenshots) stay in `/root/artifacts/` and are **not** committe
 ## Published as a GitHub project (2026-12-05)
 
 - **https://github.com/digivasserver-ai/intellij-on-proot** — PUBLIC, MIT, default branch `main`.
-- Commit `e642f8f`, tree `0919f9c6`, 8 files, the three scripts keep mode `100755`.
+- Commits `e642f8f` (initial) and `99444d8` (launcher liveness fix); 8 files; the three
+  scripts keep mode `100755`. Remote tree read back equals local (`941782f`).
 - Contents: `README.md` (verdict, the ruled-out table, verbatim measured output),
   `bin/idea`, `scripts/install.sh` (SHA-256-pinned download), `scripts/gtk-laf-check/`
   (Swing reproducer + multi-JVM runner), `docs/gtk-laf-failure.md`.
@@ -160,6 +161,15 @@ Evidence files (screenshots) stay in `/root/artifacts/` and are **not** committe
    **failed on JDK 17** (`UnsupportedClassVersionError`, max 61). Fixed with
    `--release 17` and a plain-compile fallback. Re-tested: JBR → `GTK_LAF_FAIL`,
    OpenJDK 21 → `GTK_LAF_OK`, OpenJDK 17 → `GTK_LAF_OK`.
+3. **The launcher tested the X socket's existence, not the display's liveness.** After the
+   OpenCode server restart the old `Xvfb :99` died but left `/tmp/.X11-unix/X99` behind,
+   so `bin/idea` reused a dead display and the JVM crashed with
+   `ExceptionInInitializerError` at `sun.awt.X11.XToolkit.<clinit>`. This is the lab's own
+   F-039 rule ("a stale pidfile is not a process") applied to X: **a socket file is not a
+   server**. Fixed with a real probe (`xdotool getdisplaygeometry` → `xset q` →
+   `xdpyinfo` → `python3` AF_UNIX connect), a stale-socket `rm`, and a wait loop that
+   requires an *answer*, not a file. Re-verified cold (no `DISPLAY`, no `IDEA_JDK`, no
+   Xvfb): Xvfb started, JDK 21 auto-selected, Welcome window at 39 s, RSS 166 MB.
 
 Also learned: openSUSE's `java-21-openjdk` is **JRE-only** (no `javac`); the devel package
 is `java-21-openjdk-devel`. The runner therefore compiles once with any `javac` it finds
