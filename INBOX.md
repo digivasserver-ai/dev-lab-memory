@@ -2842,3 +2842,23 @@ Continue the build session: fix in-house relay identity (add sender_session + se
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not launch a second loop_watchdog.sh --daemon — duplicate guard bypassed, two instances ran at once
 - Do not read null/empty probe results as match (e.g. glab api --jq returns empty+ERROR)
+## 2026-12-05T05:45:12Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context:** Lab active: memory layer, MASTER_MAP.md, loop_watchdog.sh 36 services. Samsung SM-S721B, aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37. Signal-36 trap in effect; Kazang expired.
+
+**What was asked for:** Signal 36 mapping, Rampart writer analysis, AArch64 TTBR0/TTBR1 boundary, GPU capability, LLM building feasibility, LEBA corpus reconstruction, SECRET-BINARY-SWEEP results, SM-T285 USB ADB wall, Digivas Connect rebrand task.
+
+**What landed:**
+- Signal 36: bionic SIGRTMIN=35 → signal 36 = BIONIC_SIGNAL_PROFILER (traced_perf captured sender pid); glibc SIGRTMIN=34 → signal 36 = SIGRTMIN+2 (victim.c runs confirmed).
+- Rampart writer: `y5/c.java:595` `arrayListZ.set(bVar.d, str)` at ordinal; 45 persisted keys, lab had 12; decompiler invented EF1/EF15 (refuted by smali).
+- AArch64: `CONFIG_ARM64_VA_BITS=39` (3 levels, 512 GiB per side); `# CONFIG_ARM64_VA_BITS_48 not set`; TTBR0 userspace 0–0x7ffffffffff; kernel 0xffffff8000000000–0xffffffffffffffff.
+- GPU: `/sys/devices/platform/22200000.sgpu` present, cur_freq 252000 of max 900000 (28%); Vulkan 1.3, 183 clean loads, 0 failures; `libnpu_compiler.so` present; no dedicated VRAM ledger (gralloc 146211.00 KiB from system RAM).
+- Custom LLM: ollama local llm DOWN (port 11434 HTTP 000); remote nvidia/nemotron-3.5-bolt-e4b works (POST 200, 0.99s); no home-model (/root/home-model/models/ 0 bytes).
+- LEBA corpus: 52 PDFs, 2,070,717 chars total, 1,857,898 (89.7%) two copies of The Linux Command Line; pypdf 7.0.0 extraction reproducible.
+- SECRET-BINARY-SWEEP: 158 "disguised ELF" = 125 symlink aliases (os.path.getsize() follows symlinks) + 33 real mislabelled files; real content = ONE 266 MB ffmpeg/glib toolchain (327 real ELF); 2 genuine .ko kernel modules in /sdcard/Download (vermagic mismatch, no root, unloadable).
+- SM-T285 wall: `adb devices -l` returns exactly two transports (both product:r12sxxx model:SM_S721B); no SM-T285, no third transport; tablet on USB bus but not ADB-accessible.
+- Digivas Connect: 8 Markdown docs produced (docs/00-README.md through docs/07-session-transcript.md).
+
+**Open threads:** GPU vendor string UNVERIFIED; Custom LLM training blocked (no PyTorch/transformers/peft, no GPU); SECRET-BINARY-SWEEP roots /tmp/opencode and /root/bin never scanned; Digivas Connect upstream merge [GAP].
+
+**Do not repeat:** Treat empty probes as INCONCLUSIVE (F-012); do not manufacture findings; do not skip `trap '' 36` (F-010); do not assume mirror parity without `memory sync`; do not conflate symlink-following size with real file size; do not treat signal 36 exit 164 as clean exit.
