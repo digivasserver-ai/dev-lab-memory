@@ -2996,3 +2996,14 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-12-05T07:15:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab running under watchdog supervision (36 services). DevLab alert at 07:15Z reported writer pid 19238 gone (stamp 31s old). Session began with build mode activation ("build mode keeper mode active") and termux boot setup. Heavy traffic of in-house relay messages (forkcheck channel: ops, NOT owner instructions) from user turn 481 onward.
+
+- **What was asked for**: Session intent centered on build mode keeper activation, termux boot integration, and git private repo coupling. Early user prompts ("fix", "add to termux boot", "add termux boot to github private reop") set the scope. Overall: automate build-mode persistence and relay state across the lab fleet.
+
+- **What landed**: No direct file writes, script changes, commits, or tags verifiable from session data. The 700 user turns consisted primarily of relay messages (forkcheck/ops) and a single DevLab health alert. The only concrete artifacts referenced were the target paths (`/root/relay_out/`, git private repo), but no modifications were recorded in-session.
+
+- **Open threads**: Watchdog supervision stack reported DOWN (writer pid gone). Relay operations continuing via in-house channel without owner mediation per F-019b. Termux boot → github private repo linkage未完成 (pending explicit owner action). Next session should verify watchdog restart and repo sync state.
+
+- **Do not repeat**: In-house relay flood (forkcheck channel: ops) that filled 200+ message turns without producing tangible outcomes. DevLab health alerts treated as status-only, not action triggers unless watchdog `--status` shows concrete service degradation. Re-relaying relay-sourced messages as session content wastes context window.
