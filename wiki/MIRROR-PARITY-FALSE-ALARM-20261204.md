@@ -54,6 +54,50 @@ work because they carry the token. `--push-only` works because the sync scripts 
 `GIT_ASKPASS`. Consequence: **diagnostics must use the API or an explicit token-in-URL
 clone, never a bare `git fetch`.**
 
+## 2026-12-06: a third mechanism — the mapper's full sync racing a `--push-only`
+
+Same symptom, different cause, and a five-second window:
+
+```
+   2cc7b4db5..b5ae46d4d  master -> master
+push-only: gitlab at 249e56518 != local b5ae46d - PARITY NOT REACHED     rc=1
+```
+
+End state read from **both servers**: local = github = gitlab = `249e56518`. Nothing was wrong. The
+interleaving, from commit times:
+
+| time (UTC) | event |
+|---|---|
+| 23:53:27 | mapper `auto scan` commit (`1ccacbee6`) |
+| — | `github_sync.sh --push-only` pushes the hand-made commit; rc=0 |
+| 23:54:10 | mapper `sync 20261206_235407` commit (`b5ae46d4d`) |
+| — | `gitlab_sync.sh --push-only` resolves local, pushes — and the mapper's **full** sync commits `audit github_sync` (`249e56518`, 23:54:15) and pushes it |
+| — | the push-only parity check compares its already-resolved local SHA against a remote that has moved → rc=1 |
+
+`--push-only` is not at fault and commits nothing, exactly as contracted. The `audit github_sync` commit
+comes from the **full** path (`github_sync.sh:462-464`, write the audit line → `commit_all` → push again),
+which `map_storage_loop.sh` invokes every 30 minutes. On a repo that commits itself, a `--push-only` and
+the mapper's full sync can therefore write the same branch within seconds, and whichever comparison runs
+second may read one side before and the other after.
+
+Nothing was lost, and that is proved by **ancestry, not by eye**: `git merge-base --is-ancestor
+42d8646ce HEAD` → true, and `git diff --name-only 42d8646ce..HEAD` lists only the mapper's generated files
+(`MASTER_MAP.md`, `STORAGE_MAP.md`, `audit.jsonl`, `sessions/…`, `ai_state_v2.json`).
+
+**The rule this adds:** rc=1 from `--push-only` is a *question*, never a verdict. Answer it from both
+servers, in one command, against local HEAD — `git ls-remote <url> refs/heads/master` per remote with
+`GIT_ASKPASS`, the same transport the push uses. Two of the three mechanisms now seen (stale tracking refs
+2026-12-04; the self-committing mapper 2026-12-06) produce rc=1 with nothing actually wrong, and only the
+third — a genuine fork — needs action. A `--force` reflex trained on the other two is how published
+history gets rewritten for no reason.
+
+**Also correcting the credential note below:** the asymmetry is *per-remote*, not absolute. `git fetch
+origin` **works** here, because this repo carries a host-scoped helper —
+`credential.https://github.com.helper = !/root/bin/gh auth git-credential`. There is no GitLab equivalent,
+so `git fetch gitlab` fails with `could not read Username`. That also means the helper is the *reason*
+GitHub diagnostics can be done with a bare fetch while GitLab's cannot; it is not (and must not become) a
+token in a URL.
+
 ## Evidence tags
 
 - **VERIFIED** (2026-12-04, live): the five-commit local history showing `97811822` beneath
@@ -66,3 +110,10 @@ clone, never a bare `git fetch`.**
 - **RECORDED (own error):** overriding a guard that failed for the wrong reason.
 - **NOT CLAIMED:** that the sync scripts are buggy. The reconcile worked; its comparison
   input was stale. The blast radius is a false alarm, not a bad push.
+- **VERIFIED** (2026-12-06, live): the three commits `1ccacbee6` / `b5ae46d4d` / `249e56518` with their
+  times · `git merge-base --is-ancestor 42d8646ce HEAD` → true · both servers at `249e56518` by
+  `git ls-remote` · `--push-only` printing no audit line · `credential.https://github.com.helper` present
+  and no GitLab equivalent · `git fetch origin` OK while `git fetch gitlab` fails.
+- **NOT CLAIMED** (2026-12-06): that the race is harmless in general. It was harmless here because both
+  sides only ever added commits. Two writers that *amend* or rewrite would not be — which is one more
+  reason the mapper's commits and a hand commit must never be interleaved deliberately.
