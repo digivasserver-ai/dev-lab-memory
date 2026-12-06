@@ -89,9 +89,28 @@ push-only blocked (secret scan of HEAD)
 A **live camera WPA passphrase** was sitting in plaintext in two tracked files:
 `wiki/CAMERA-RELAY-DIAGNOSIS-20261206.md` (2 occurrences) and `DEV-PAPERS.md` (1, in the
 always-loaded index). Introduced by local commit `fcc95229` *from the 22:59 auto-scan*, i.e.
-**after** the mirror tip `bc42a92e` — so the leak was **local only and never published**.
+**after** the mirror tip `bc42a92e`.
 
-Because it was unpublished, it could be removed rather than merely noted:
+> **CORRECTION (same day, found by widening the scan).** The paragraph above first ended
+> "so the leak was **local only and never published**". **That was wrong**, and the way it was
+> wrong is the lesson: the check covered only `bc42a92e..HEAD` — the range being rewritten — which
+> is not the question "was this ever published".
+>
+> `git log --all -S'<value>'` found an **earlier third occurrence**: commit `71baa0d62`
+> ("savepoint 20261206_151257", **15:18Z**) carried it in
+> `wiki/SESSION-CAM-AND-TRANSPORT-20261206.md:23`. That commit **is an ancestor of the mirror tip**
+> (`git merge-base --is-ancestor 71baa0d62 bc42a92e` → true) and was therefore **pushed to both
+> mirrors**. It was stripped 12 minutes later by `ea5258ebe` ("pasted credentials stripped"), which
+> cleans the *tree* but never the *history*: `git show 71baa0d62` still prints it.
+>
+> **Consequence: the value is not recoverable-from-nothing — it is recoverable from the private
+> mirror history.** Both repos are `private` (VERIFIED via API), so the audience is whoever has
+> repo access, not the public. Hard rules forbid force-pushing a shared branch or rewriting
+> published history, so the correct remediation is **rotation, not another rewrite.** That is now
+> mandatory rather than "cheap insurance".
+
+Because the *later* occurrences were genuinely unpublished, they could be removed rather than
+merely noted:
 
 1. Redacted both files atomically (`tmp` + `os.replace`, mode preserved) to
    `<REDACTED-WPA-PASSPHRASE>`.
@@ -110,9 +129,11 @@ Two mechanics that cost time:
   `tail` — the exit status was tail's. `set -o pipefail` + `${PIPESTATUS[0]}` fixed it. This
   is the same "tail swallows the exit code" class already recorded in PLAYBOOK.
 
-Note for the record: the passphrase's git exposure is now zero, but the value did reach this
-session's chat log, so rotating it remains cheap insurance — **owner action**, and the camera
-is offline, so there is no hurry.
+Note for the record: exposure in every **current tree** is now zero, but exposure in the **private
+mirror history** is not — so **rotating the passphrase is required, not optional**, and it is an
+owner action. It is also the WLAN the camera joins, so the same passphrase may cover more than the
+camera; that is the owner's call to scope. Until it is rotated, treat the value as known to anyone
+with access to either private mirror.
 
 ## Share cards: built, then deliberately NOT published
 
@@ -175,7 +196,9 @@ feed is now in the past.
 - **VERIFIED**: both pushes (API head + fetched tree), article HTTP 200 live (3rd retry),
   repo HTTP 200 unauthenticated, profile bullet in `origin/main`, homepage + topics read back,
   zero X credentials, publisher gates and queue state, XML/HTML parse, 0 broken internal links,
-  the secret absent from **every** commit in the rewritten range (grep per commit, 0 hits),
+  the secret absent from **every** commit in the rewritten range (grep per commit, 0 hits — but
+  that is the range only, **not** the repo: see the CORRECTION above, it survives in `71baa0d62` in
+  the private mirror history),
   live feed parses with 4 entries and no future dates, `robots.txt` allows crawling, and the
   gate refusing the PNGs (rc=1, 2 findings).
 - **RECORDED**: the project's measurements as the README states them — I checked the text
