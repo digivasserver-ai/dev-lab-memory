@@ -890,3 +890,37 @@ Do not repeat:
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not read an empty or killed probe as a match — it is INCONCLUSIVE, never "zero"
+## 2026-12-06T18:53:46Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Session opened with "build mode keeper mode active", "add to termux boot", "add to github private reop", "commit"
+- Build mode session testing keeper mode, termux boot integration, and GitHub mirror push
+- 895 user turns primarily around build mode setup, keeper activation, and relay operations
+- In-house relay messages (forkcheck) prominent throughout — automated self-checks
+- Last user message: supervision stack DOWN notice (writer pid 19238 gone, 31s old stamp)
+- Session appears to be a Build mode tab testing device automation and mirror parity
+
+**What was asked for:**
+- Build mode keeper activation and termux boot integration
+- GitHub private repo push from build context
+- Session continuity and relay function mapping in build mode
+- Device capability verification and mirror sync status
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (895 user messages)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: build mode keeper, termux boot, GitHub mirror, relay operations
+- 20 assistant messages referenced /root/ paths (primarily system status checks)
+
+**Open threads:**
+- Intent interpretation: whether session was onboarding, test, or deliberate build-mode test
+- Mirror parity state after supervisor stack DOWN — GitHub/GitLab sync status unverified
+- Whether keeper guard will re-arm on next Termux restart (DEFECT-60 class)
+- Supervision stack recovery path after writer pid loss
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not read a null/empty result as a match; empty probe = INCONCLUSIVE, never "zero"
