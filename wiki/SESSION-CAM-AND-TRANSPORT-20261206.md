@@ -11,7 +11,7 @@ Nothing in this file is a claim without the command that verified it.
 
 ## The owner's turns, in order
 
-1. `DIRECT-TF-TetherFi HOTSPOT PASSWORD 74ox2WZP PROXY URL/HOSTNAME 192.168.49.1 HOTSPOT PROXY PORT 8228`
+1. a Wi-Fi Direct tether config: SSID, a hotspot password, proxy host `192.168.49.1`, proxy port `8228` (all four values supplied; the password is not reproduced here)
 2. `its im my github page`
 3. `megastorage`
 4. `retry`
@@ -20,7 +20,7 @@ Nothing in this file is a claim without the command that verified it.
 7. `retry`
 8. `wait i plugged it out can you see it`
 9. `thats a old router i have but no means of relay`
-10. `Uzm8TC2eyT Openserve`
+10. a Wi-Fi passphrase for the `Openserve` SSID (supplied; not reproduced here)
 11. `create a html page with a live stream Snapshot and record options`
 12. `how to connect`
 13. `there is a ip camera Dlink older model ... i want it connected to the lab and connected to a wifi network to send stream`
