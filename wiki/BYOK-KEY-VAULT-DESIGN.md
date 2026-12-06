@@ -323,6 +323,43 @@ liveness signal: stamp `last_used_at`, and probe only a key that has been **idle
 already `due`. Keys in active use stay verified at roughly zero token cost; an unused key still gets
 checked before it matters. That is the difference between a schedule and a hope.
 
+#### Flags — stale is a computed verdict, not a column
+
+A due list behind `?due=1` is only read by someone who already remembered to ask, which is the same
+failure as the calendar reminder it replaces. So staleness is **computed on every read** and **pushed to
+the three places that act on it**:
+
+| flag | when | what it means | correct action |
+|---|---|---|---|
+| `AGE` | `now - last_rotated_at > policy` | outlived its rotation interval | rotate |
+| `EXPIRING` / `EXPIRED` | `expires_at` inside the ladder / past | provider-declared death | rotate now; `EXPIRED` fails closed |
+| `PROBE_FAILED` | last probe got 401/403 | probably revoked already | verify, then rotate |
+| `UNUSED` | no `last_used_at` for 90 d | installed, never exercised | **delete**, not rotate |
+
+Surfaced in three places, because each is read at a different moment:
+
+```
+byok status      14 keys · 3 due · 1 overdue by 6 days · 2 flagged stale · 1 unused
+GET /v1/keys     "flags": [{"code":"AGE","since":"2026-11-02","detail":"41d > 30d"}]
+proxy response   X-Vault-Key-Status: stale age=41d      ← the consumer learns without a dashboard
+```
+
+That response header is the part that makes the flag real: the agent calling the proxy sees the key is
+stale at the moment it uses it, with no dashboard, no report and no memory of a past conversation.
+
+**Flags never block a working key.** A stale key is a risk, not an outage. Failing a build because a
+rotation is overdue is the wrong trade and would teach everyone to disable the check. `EXPIRED` and
+revoked fail closed — that is I6, and it is a different thing.
+
+**Computed, never stored.** A `stale` boolean in a column goes stale itself the moment the policy or
+the clock changes — the same defect class as a cached `dumpsys` reading. Exactly one thing is stored:
+`flag_acknowledged_at`, so "I know, and I am choosing to keep it" is a recorded decision the next
+person can see, rather than a permanent nag everyone learns to ignore.
+
+**`UNUSED` is the flag I would expect to catch the real case.** A key nobody has called in 90 days is
+pure attack surface: it cannot be noticed by breaking, it never appears in a failure, and it does not
+need rotating — it needs deleting. Rotation hygiene misses it entirely.
+
 ### Why the proxy is what turns O(rotations × consumers) into O(rotations)
 
 - **Keys held by consumers:** every rotation touches every consumer. Cost scales with how many places
@@ -365,11 +402,11 @@ Loopback only. **No endpoint returns plaintext key material — this is invarian
 | method | path | behaviour |
 |---|---|---|
 | `POST` | `/v1/keys` | `{provider, key, label}` → `{key_id, fingerprint}`. Write-once; the key is accepted and never echoed. |
-| `GET` | `/v1/keys` | metadata only: `key_id, provider, label, fingerprint, created_at, last_used_at, last_rotated_at, rotated_count`. `?due=1` filters to keys past their rotation interval. |
+| `GET` | `/v1/keys` | metadata only: `key_id, provider, label, fingerprint, created_at, last_used_at, last_rotated_at, rotated_count, expires_at, flags[]`. `?due=1` filters to keys past their rotation interval. |
 | `DELETE` | `/v1/keys/{key_id}` | mark revoked, delete ciphertext and wrapped DEK |
 | `POST` | `/v1/tokens` | issue a token for a `key_id` with a policy → the token string, **shown once** |
 | `DELETE` | `/v1/tokens/{token_id}` | revoke |
-| `POST` | `/v1/proxy/{provider}/{path}` | bearer token → decrypt in-process → forward → return the provider's response |
+| `POST` | `/v1/proxy/{provider}/{path}` | bearer token → decrypt in-process → forward → return the provider's response, plus `X-Vault-Key-Status` so the caller sees a stale key at the moment of use |
 | `POST` | `/v1/keys/{key_id}/rotate` | opens a `rotation_events` row, returns `{settings_url, link_tier, next_generation}`; the new key is pasted into `PUT /v1/keys/{key_id}` and promoted only after the probe passes |
 | `GET` | `/v1/keys/{key_id}/rotations` | the ledger: every attempt with `started_at`, `finished_at`, `duration_ms`, `outcome` |
 | `GET` | `/v1/providers` | the §5b registry: `settings_url`, `link_tier`, `survives_login`, `link_verified_at`, `link_final_url` |
@@ -399,6 +436,7 @@ CREATE TABLE keys (
   last_rotated_at TEXT,
   rotated_count INTEGER NOT NULL DEFAULT 0,
   expires_at   TEXT,              -- provider-declared; NULL = unknown, never guessed
+  flag_acknowledged_at TEXT,      -- "I know it is stale, keeping it" - a recorded decision
   revoked_at   TEXT
 );
 
@@ -464,6 +502,7 @@ the schema contains no column that ever holds key material.
 | **I12** | every rotation attempt is dated | a probe-failed or abandoned rotate still leaves exactly one `rotation_events` row; `duration_ms` recomputes from `started_at`/`finished_at` rather than being trusted |
 | **I13** | a link is never promoted on a bot check alone | `PUT /v1/providers` with `link_tier=exact` and no human assertion → refused; a 200 whose `link_final_url` drops to the login page cannot leave `section` |
 | **I14** | expiry is never confused with rotation | a provider-declared `expires_at` in the past marks the key expired **without** a `rotation_events` row; an unknown expiry stays NULL and is never guessed |
+| **I15** | a flag cannot vanish without an action | age a key past policy → `AGE` appears on every read; it clears only on rotation/deletion or a recorded `flag_acknowledged_at`, and returns at the next interval if still stale |
 
 I1 and I9 are the two that a reviewer will actually try to break. If the tests do not exist, the
 security claim does not exist.
@@ -540,7 +579,7 @@ the C/EVP helper as the documented fallback if wheels ever become unavailable.
 |---|---|---|
 | **G0** | choose the primitive | done — §9, measured |
 | **G1** | `seal`/`open` + the §4.3 envelope | round-trip; I3 and I4 fail closed |
-| **G2** | the 14 invariants as tests | all 14 green, especially I1 and I9 under concurrency |
+| **G2** | the 15 invariants as tests | all 15 green, especially I1 and I9 under concurrency |
 | **G3** | proxy path against a mock provider | key never leaves the process; audit is fingerprint-only |
 | **G4** | rotation state machine + **one** real adapter | a batched verify-then-revoke so a credential can be swapped without touching a consumer, and without killing a running build |
 | **G5** | decide publication | only after G2 is green — a security repo that ships before its tests is a liability |
