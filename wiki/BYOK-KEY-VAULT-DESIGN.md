@@ -696,6 +696,12 @@ one, and the owner's deep-link correction removed it — an adapter only works f
 providers that expose a rotation API, while a verified link works for every provider that has a
 settings page. Building an adapter first would have optimised the case that was already easy.
 
+**The pet has no gate, deliberately.** §5c describes a *surface*, not a security property: delete it and
+nothing in §1–§8 changes, because the flags, the ledger and the proxy are what do the work. So it is not
+scheduled — and I16/I17 are written to hold **in its absence**: I17 is trivially true with no surface to
+disable, and I16's disk-footprint clause asserts emptiness. The moment a pet exists they stop being
+vacuous, which is why they are written before it does.
+
 Publishing is an explicit gate, not a default: the whole value of this piece is that the claims are
 tested, and a half-tested security repo costs more credibility than no repo.
 
@@ -705,21 +711,29 @@ tested, and a half-tested security repo costs more credibility than no repo.
 
 1. **Who are the users?** Just your own agents, or a small set of people? That decides whether
    `user_id` is really a tenant or just a label.
-2. **Which providers first?** The proxy shape is provider-specific, and G4 needs the one that has a
-   real rotation API.
-3. **Which of your 50 APIs actually support programmatic rotation?** §5b's capability table is only
-   honest once it is filled from evidence. A quick survey decides how much of the "4.4 work-years"
-   number is automatable and how much is reminders.
+2. **Which providers first?** The proxy shape is provider-specific, and G4 needs one whose settings page
+   you can land on and describe — the deep link is the half of the design no bot can prove, so the first
+   provider is a human decision rather than a technical one.
+3. **Which of your 50 APIs actually support programmatic rotation?** §5b is honest about the residual:
+   even at one minute per rotation, the per-API rate still costs **608 h (76 days) a year**. Programmatic
+   rotation is the only thing that removes that remainder, and it exists for a minority of providers — so
+   this survey decides whether the residual is permanent or merely what is left before the automatable
+   ones are automated. It does **not** gate G4: the deep link does, because it works for every provider
+   that has a settings page.
 4. **Which key pages land `exact`?** For each provider: does the deep link reach the key list, and does
    the login redirect carry the destination through? That is one human click per provider, once — and
    it is the difference between a one-click rotation and a one-click-plus-maze.
 5. **What is the age policy, and what lead time on an expiry warning** — how old may a key get before
-   `?due=1` lists it (30/90/365 days, or only on suspicion), and how many days before a declared
-   `expires_at` should it start nagging? The ledger can measure age from day one; it cannot invent
-   either threshold.
+   `AGE` fires (30/90/365 days, or only on suspicion), and how many days before a declared `expires_at`
+   should `EXPIRING` start? `?due=1` survives as a filter, but the flag is what gets *pushed*, so these
+   two numbers decide how often the vault speaks. The ledger can measure age from day one; it cannot
+   invent either threshold.
 6. **What is your real rotation rate** — 2/day total, or 2/day per API? It is the difference between
    ~23 days of work a year and ~4.4 full-time people.
 7. **Publish under `digivasserver-ai` when G2 is green?**
+8. **Is the pet in scope at all?** Deferring it costs adoption, not security — it is the only component
+   that adds attack surface without adding a property. If the answer is "not yet", the design is
+   complete without it and I16/I17 stay true by absence.
 
 The capability-token layer is no longer an open question: §5b makes it load-bearing, because a proxy
 is what reduces rotation from O(consumers) to O(1).
