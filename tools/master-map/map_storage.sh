@@ -4,6 +4,17 @@
 # AI dumps: /root/STORAGE_MAP.md, /root/sessions/LATEST.md
 # Sessions subfolder: /root/sessions/terminal_<scanid>.md
 set -u
+
+# 2026-11-30: rotate the opencode log here. /etc/logrotate.d/opencode exists but NOTHING
+# runs it in this proot - no crontab, and systemd is not PID 1 ("System has not been
+# booted with systemd as init system"), so logrotate.timer never fires. A policy no one
+# invokes is configured-but-not-enforced, which is precisely the trap this lab keeps
+# finding. This script is re-invoked every cycle by the supervised map_storage_loop,
+# so calling logrotate from here is enforcement with no new service. logrotate's own
+# `size 32M` guard means the call is a no-op until the log actually crosses the limit.
+if command -v logrotate >/dev/null 2>&1 && [ -f /etc/logrotate.d/opencode ]; then
+	timeout 60 logrotate /etc/logrotate.d/opencode >/dev/null 2>&1 || true
+fi
 DB="/root/storage_map.db"
 MD="/root/STORAGE_MAP.md"
 SESSDIR="/root/sessions"
@@ -131,7 +142,33 @@ buf.append("## Disks\n\n| fs | size | used | avail | use% | mount |\n|---|---|--
 for fs,size,used,avail,pct,mnt in disks:
     buf.append(f"| {fs} | {size} | {used} | {avail} | {pct} | {mnt} |\n")
 buf.append(f"\n## /sdcard/Download ({len(dl)} entries)\n\n")
-for name,sz,mt in dl: buf.append(f"- {name} ({sz} bytes, {mt})\n")
+# Names withheld on purpose. This page is committed and pushed to GitHub and
+# GitLab by map_storage/memory_sync on every scan, and /sdcard/Download holds
+# personal documents - it carried a WhatsApp chat-export filename containing a
+# contact name and a full +27 mobile number until 2026-11-22. The storage map's
+# job is where bytes go, which aggregates answer fine. Names stay in the local
+# DB (never pushed): SELECT name,size_bytes,mtime FROM files
+#                      WHERE dir='/sdcard/Download' ORDER BY size_bytes DESC;
+_dl_tot = sum(int(r[1] or 0) for r in dl)
+_cats = {}
+for _n, _s, _m in dl:
+    _ext = _n.rsplit('.', 1)[-1].lower() if '.' in _n else 'noext'
+    # Clamp to a plausible file type. A name like foo.<128-hex> would otherwise
+    # dump the whole hash into a pushed page as a fake extension bucket, and
+    # 'noext' has no dot to prefix.
+    if not (1 <= len(_ext) <= 8 and _ext.isalnum()):
+        _ext = 'other'
+    _c = _cats.setdefault(_ext, [0, 0])
+    _c[0] += 1
+    _c[1] += int(_s or 0)
+buf.append("Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.\n\n")
+buf.append(f"- total: {len(dl)} files, {_dl_tot} bytes\n")
+for _ext, (_n, _b) in sorted(_cats.items(), key=lambda kv: -kv[1][1]):
+    buf.append("- `%s`: %d file(s), %d bytes\n"
+               % ('(no extension)' if _ext == 'noext' else '.' + _ext, _n, _b))
+for _i, (_n, _s, _m) in enumerate(
+        sorted(dl, key=lambda r: -int(r[1] or 0))[:5], 1):
+    buf.append(f"- size rank {_i}: {int(_s or 0)} bytes (modified {_m})\n")
 buf.append("\n## .deb highlight\n\n")
 if debs:
     for name,sz,mt in debs: buf.append(f"- /sdcard/Download/{name} ({sz} bytes, {mt})\n")
@@ -153,11 +190,26 @@ RC=$?
 rm -f "$DF_TMP"
 
 # secret redaction: snapshots must never carry tokens/passwords into git
+#
+# PII rules added 2026-11-22. This function covers STORAGE_MAP.md AND
+# sessions/*.md, and the session snapshots embed `ps` args plus the last 30
+# bash-history lines - so a mobile number typed into a whatsapp/adb command, or
+# an email passed as an argument, was being pushed to both mirrors with only
+# token-shape filtering in front of it. Phone shapes deliberately require a +/00
+# prefix or an SA-mobile prefix bounded by non-digits: a bare 8+ digit run rule
+# would shred the byte counts this page exists to report.
 redact_secrets() {
   [ $# -gt 0 ] || return 0
   for rf in "$@"; do
     [ -f "$rf" ] || continue
-    sed -i -E 's/glpat-[A-Za-z0-9._-]{8,}/**REDACTED_GL**/g; s/ghp_[A-Za-z0-9]{20,}/**REDACTED_GH**/g; s/github_pat_[A-Za-z0-9_]{20,}/**REDACTED_GH**/g; s/(NUTSTORE_PASS|MEGA_PASSWORD|GITHUB_TOKEN|GITLAB_TOKEN|GH_TOKEN)=[^[:space:]]+/\1=**REDACTED**/g' "$rf"
+    # Pattern tested 2026-11-22 against fixtures for: +27 spaced, +27 compact,
+    # 00-prefixed, 0XX local spaced/parenthesised, email, both token shapes -
+    # plus a regression guard proving byte counts, ISO timestamps (+00:00), the
+    # disk table and terminal-backup-* names pass through untouched. The first
+    # draft had `[0-9 .()-]{8,16}` in the international rule, which bridged two
+    # space-separated numbers and shredded a 10-billion digit byte count; the
+    # country-code-anchored form below cannot.
+    sed -i -E 's/glpat-[A-Za-z0-9._-]{8,}/**REDACTED_GL**/g; s/ghp_[A-Za-z0-9]{20,}/**REDACTED_GH**/g; s/github_pat_[A-Za-z0-9_]{20,}/**REDACTED_GH**/g; s/(NUTSTORE_PASS|MEGA_PASSWORD|GITHUB_TOKEN|GITLAB_TOKEN|GH_TOKEN)=[^[:space:]]+/\1=**REDACTED**/g; s/(^|[^0-9])(\+|00)27[ .-]?[0-9]{2}[ .-]?[0-9]{3}[ .-]?[0-9]{2,4}([^0-9]|$)/\1**REDACTED_PHONE**\3/g; s/(^|[^0-9A-Za-z])(\+|00)[0-9]{9,15}([^0-9A-Za-z]|$)/\1**REDACTED_PHONE**\3/g; s/(^|[^0-9A-Za-z])0[67][0-9][ .)-]*[0-9]{3}[ .-]*[0-9]{3,4}([^0-9A-Za-z]|$)/\1**REDACTED_PHONE**\2/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/**REDACTED_EMAIL**/g' "$rf"
   done
 }
 redact_secrets "$MD" "$SESSDIR"/*.md
@@ -169,6 +221,14 @@ echo "map_storage: scan done rc=$RC"
 # sessions/terminal_138 (git object 1625 bytes, worktree 0) happened, and the next
 # `git add -A` then committed that destruction to both mirrors.
 copy_atomic() {  # copy_atomic <src> <dst>
+  # The temp name lives OUTSIDE the repo. A `.tmp.<pid>` beside a tracked file is a
+  # transient the evidence gate caught mid-write, which blocked gated pushes twice in
+  # one session (VERIFIED 2026-12-06). /tmp is the same f2fs rootfs as the repo here, so
+  # the rename stays atomic; if it is not, fall back to a same-dir temp (correct, just
+  # briefly visible to the gate again).
+  _t="${TMPDIR:-/tmp}/copy_atomic.$$.$RANDOM"
+  if cp -a "$1" "$_t" 2>/dev/null && mv -f "$_t" "$2" 2>/dev/null; then return 0; fi
+  rm -f "$_t" 2>/dev/null
   _tmp="$2.tmp.$$"
   cp -a "$1" "$_tmp" 2>/dev/null && mv -f "$_tmp" "$2" 2>/dev/null && return 0
   rm -f "$_tmp" 2>/dev/null

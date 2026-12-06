@@ -86,6 +86,30 @@ cleanup `rm -f "$_tmp"` only runs when the process **survives** to fail — a ki
 nothing to clean up. The python `atomic_write()` is safe because it unlinks in a
 `finally`.
 
+### 2026-12-06: the rule was right, the scope was wrong
+
+The gate blocked **two gated pushes in one session**, and both findings were the mapper's own
+`sessions/terminal_*.md.tmp.<pid>` caught *mid-write* — untracked files milliseconds old that were
+renamed seconds later. The rule says "temp/backup file must never be **tracked**", but the walk asked
+the filesystem, not git, so a live writer and an abandoned leftover were indistinguishable.
+
+Both sides were fixed:
+
+- **`copy_atomic()`** now writes `${TMPDIR:-/tmp}/copy_atomic.$$.$RANDOM` and renames it into the repo.
+  `/tmp` and the repo are the same f2fs rootfs here, so the rename stays atomic; a cross-device `mv`
+  failure falls back to the old same-dir temp.
+- **the gate** consults the index (`git ls-files -z`, one spawn) and separates three cases: **tracked**
+  → always a finding; **untracked and older than 300 s** → a finding; **untracked and fresh** → a live
+  writer, skipped. A file that vanishes between the walk and the `stat` is skipped, never aged: the
+  first version of this patch routed `FileNotFoundError` into a generic `except OSError` that set age =
+  301 s, which **manufactured a finding out of an empty read** — F-012, inside the gate itself.
+
+This is not a weakening, and the controls say so. `--committed` mode extracts HEAD and treats every
+path as tracked, so anything that *does* get committed is still refused before a push. Verified:
+fresh untracked passes · backdated untracked blocks · tracked blocks even when fresh · a PNG renamed
+to `.md` still caught by magic bytes · and five consecutive clean runs **through a live mapper pass**
+(scan 4151).
+
 ### What it blocks
 1. **temp/backup leftovers** — `.tmp`, `.tmp.<digits>`, `.bak-*`, `.swp`, `.orig`, `.rej`, `~`
 2. **evidence artifacts by name/extension** — screenshots, APKs, dex/jar, sqlite DBs, logs,
