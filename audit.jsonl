@@ -14757,3 +14757,4 @@
 {"ts": "2026-12-06T13:05:44Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
 {"ts": "2026-12-06T13:05:44Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-12-06T13:05:44Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts":"2026-12-06T13:01:19Z","agent":"opencode","action":"savepoint","target":"/sdcard/Download/terminal-backup-20261206_130119.tar.gz","result":"ok"}
