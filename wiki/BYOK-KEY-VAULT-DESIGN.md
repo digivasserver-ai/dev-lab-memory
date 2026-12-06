@@ -233,29 +233,95 @@ everything), it breaks on any 2FA, and it converts one leak into total account l
 removes the **navigation**, not the **authorisation**. That distinction is the whole safety argument
 of the one-click design, and it is not negotiable.
 
-#### Provider registry
+#### Provider registry — and the maze problem
+
+The value of a deep link is proportional to **how deep it goes**. "Go to your provider's settings" is
+not a link, it is a maze with a URL. Some providers land you straight on the key list; some need two
+or three navigations from a generic settings page; some drop the destination at the login redirect.
+
+So the registry records the **depth**, not just a URL:
 
 ```json
 {
   "provider": "example",
   "settings_url": "https://provider.example/settings/api-keys",
+  "link_tier": "exact",
+  "survives_login": "yes",
   "rotation": "create-new-then-delete-old",
   "probe": {"method": "GET", "path": "/v1/models"},
-  "link_verified_at": "2026-12-06"
+  "link_verified_at": "2026-12-06",
+  "link_last_check": {"http": 200, "final_url": "https://provider.example/login?next=/settings/api-keys"}
 }
 ```
 
-| provider capability | what the relay honestly does |
-|---|---|
-| rotation via API | fully automatic, no human step |
-| create-only via API | auto-create + verify; human clicks delete |
-| **dashboard only** | **one-click deep link + one paste** — the majority case |
-| no rotation at all | record it, stop pretending, flag for replacement |
+| `link_tier` | lands on | human effort |
+|---|---|---|
+| `exact` | the key list / the regenerate control | one click — the goal |
+| `section` | account settings, then 1–2 more clicks | a small maze |
+| `root` | the provider's homepage | worthless; record it as `root` and stop pretending |
+| `broken` | 404 or a login loop | **worse than no link** |
 
-**Link rot is a real maintenance cost**, and a dead deep link is worse than no link — the same rule
-the public site runs on: a 404 flagship costs more credibility than a missing card. So every
-`settings_url` carries `link_verified_at`, a periodic HEAD/GET check, and a `403`/timeout is recorded
-as **INCONCLUSIVE, not broken** (a provider that blocks bots is not a provider that moved its page).
+**`survives_login` is what decides whether `exact` is real.** Many dashboards 302 to `/login?next=…`
+and keep the destination (fine); others drop it and dump you at the root — that is the maze. A bot
+sees the login redirect and cannot tell the two apart, so `survives_login` can only be asserted by a
+**human, once per provider**, and re-asserted only when the periodic check fails.
+
+**Verification rule:** an HTTP `200` is not proof of depth. Follow redirects, keep `final_url`, and
+only call a link `exact` after a human has actually landed there. A `403`/timeout is recorded as
+**INCONCLUSIVE, not broken** — a provider blocking bots is not a provider that moved its page. Link
+rot is a real maintenance cost, and a dead deep link costs more credibility than a missing one, the
+same rule the public site runs on: a 404 flagship is worse than no card.
+
+#### Snapshot the clock — the rotation ledger
+
+A rotation you cannot date is a rotation you cannot schedule. **This is the owner's second correction
+to the first draft**, and it closes the same gap the deep link does, one level down: a link without a
+clock tells you where the button is, not when you last pressed it. Every rotation writes a row:
+
+```
+rotation_events(key_id, generation, started_at, finished_at, duration_ms, outcome, actor)
+keys.last_rotated_at, keys.rotated_count
+```
+
+Two numbers fall out, and both matter:
+
+- **Age** — `now - last_rotated_at` per key, giving a due list. At 50 keys nobody remembers; the
+  ledger *is* the memory. `byok status` should print `14 keys · 3 due · 1 overdue by 6 days`, not a
+  wall of rows.
+- **Duration** — how long a swap actually took. **Measured, not assumed.**
+
+That second number **retires the weakest claim in this document**. §5b's 15-minute figure is
+*derived* — a judgement. Once the relay timestamps every rotation, the annual cost stops being an
+estimate and becomes arithmetic on measured data. The estimate is only standing in until the ledger
+has rows.
+
+`started_at` and `finished_at` are stored separately on purpose: the gap includes the human's
+click-and-paste time, and merging it into "machine time" would hide the exact number the whole design
+exists to shrink.
+
+#### Expiry is not rotation — the clock has three hands
+
+*"Hope I'm going to get that key on time"* is not a schedule, and it names the real failure mode: the
+key is discovered dead **at the moment it is needed**. Three different things invalidate a key, they
+fail differently, and they need three fields:
+
+| what | who decides | warning | stored as |
+|---|---|---|---|
+| **age** | your own policy | as long as the interval | `last_rotated_at` |
+| **expiry** | the provider (a date on the credential) | only if the date is exposed | `expires_at` |
+| **revocation** | the provider, or you, at any moment | **none at all** | found by probe, or by a 401 |
+
+- **Age** is the only one you control, and the only one that needs a policy rather than a fact.
+- **Expiry** is a hard deadline. When the provider exposes it in the key metadata, store it and warn on
+  a ladder (14 / 7 / 2 / 0 days). When it does not, record `expires_at = unknown` and use age as the
+  only clock — **do not invent a deadline**, because a fabricated date is the same error as a
+  fabricated measurement.
+- **Revocation** arrives with no notice. The only defence is noticing it before a build does.
+
+**Probes must not be the only detector, and must not cost quota.** A successful proxy call is a free
+liveness signal: stamp `last_used_at`, and probe only a key that has been **idle** for N days or is
+already `due`. Keys in active use stay verified at roughly zero token cost; an unused key still gets
+checked before it matters. That is the difference between a schedule and a hope.
 
 ### Why the proxy is what turns O(rotations × consumers) into O(rotations)
 
@@ -265,7 +331,7 @@ as **INCONCLUSIVE, not broken** (a provider that blocks bots is not a provider t
   changes, because nothing else ever had the key.
 
 This is the same reason the capability-token layer is not optional decoration: it is what makes the
-rotation cost collapse. Storing keys without meditating the swap solves the easy half.
+rotation cost collapse. Storing keys without mediating the swap solves the easy half.
 
 ### Rotating during a live build
 
@@ -299,13 +365,14 @@ Loopback only. **No endpoint returns plaintext key material — this is invarian
 | method | path | behaviour |
 |---|---|---|
 | `POST` | `/v1/keys` | `{provider, key, label}` → `{key_id, fingerprint}`. Write-once; the key is accepted and never echoed. |
-| `GET` | `/v1/keys` | metadata only: `key_id, provider, label, fingerprint, created_at, last_used_at` |
+| `GET` | `/v1/keys` | metadata only: `key_id, provider, label, fingerprint, created_at, last_used_at, last_rotated_at, rotated_count`. `?due=1` filters to keys past their rotation interval. |
 | `DELETE` | `/v1/keys/{key_id}` | mark revoked, delete ciphertext and wrapped DEK |
 | `POST` | `/v1/tokens` | issue a token for a `key_id` with a policy → the token string, **shown once** |
 | `DELETE` | `/v1/tokens/{token_id}` | revoke |
 | `POST` | `/v1/proxy/{provider}/{path}` | bearer token → decrypt in-process → forward → return the provider's response |
-| `POST` | `/v1/keys/{key_id}/rotate` | returns `{settings_url, next_generation}`; the new key is pasted into `PUT /v1/keys/{key_id}` and promoted only after the probe passes |
-| `GET` | `/v1/providers` | the §5b registry: `settings_url`, rotation capability, `link_verified_at` |
+| `POST` | `/v1/keys/{key_id}/rotate` | opens a `rotation_events` row, returns `{settings_url, link_tier, next_generation}`; the new key is pasted into `PUT /v1/keys/{key_id}` and promoted only after the probe passes |
+| `GET` | `/v1/keys/{key_id}/rotations` | the ledger: every attempt with `started_at`, `finished_at`, `duration_ms`, `outcome` |
+| `GET` | `/v1/providers` | the §5b registry: `settings_url`, `link_tier`, `survives_login`, `link_verified_at`, `link_final_url` |
 | `GET` | `/v1/health` | process up, KEK loaded, DB reachable. Never reveals key state. |
 
 The proxy is the point: the agent talks to the vault, the vault talks to the provider, and the
@@ -329,15 +396,32 @@ CREATE TABLE keys (
   status       TEXT NOT NULL DEFAULT 'active',  -- active | next | superseded | revoked
   created_at   TEXT NOT NULL,
   last_used_at TEXT,
+  last_rotated_at TEXT,
+  rotated_count INTEGER NOT NULL DEFAULT 0,
+  expires_at   TEXT,              -- provider-declared; NULL = unknown, never guessed
   revoked_at   TEXT
 );
 
 CREATE TABLE providers (
   provider         TEXT PRIMARY KEY,
   settings_url     TEXT NOT NULL,
+  link_tier        TEXT NOT NULL,  -- exact | section | root | broken
+  survives_login   TEXT,           -- yes | no | unknown (human-asserted, not bot-guessed)
   rotation         TEXT NOT NULL,  -- api | create-only | dashboard | none
   link_verified_at TEXT,
-  link_status      TEXT            -- 200 | 403 | timeout | INCONCLUSIVE
+  link_status      TEXT,           -- 200 | 403 | timeout | INCONCLUSIVE
+  link_final_url   TEXT            -- where redirects actually landed
+);
+
+CREATE TABLE rotation_events (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  key_id       TEXT NOT NULL REFERENCES keys(key_id),
+  generation   INTEGER NOT NULL,
+  started_at   TEXT NOT NULL,      -- when the user asked to rotate
+  finished_at  TEXT,               -- when the new key was promoted (NULL = abandoned)
+  duration_ms  INTEGER,            -- includes human click+paste time, on purpose
+  outcome      TEXT NOT NULL,      -- promoted | rollback | abandoned | probe_failed
+  actor        TEXT
 );
 
 CREATE TABLE tokens (
@@ -377,6 +461,9 @@ the schema contains no column that ever holds key material.
 | **I9** | `1useKey` cannot double-spend | N concurrent requests on one single-use token → exactly 1 succeeds |
 | **I10** | a rotation never breaks an in-flight call | start a slow proxy call, rotate underneath it → the call completes on the old generation |
 | **I11** | no dashboard credential is ever stored | schema inspection: no column holds anything but `settings_url` and API-key ciphertext |
+| **I12** | every rotation attempt is dated | a probe-failed or abandoned rotate still leaves exactly one `rotation_events` row; `duration_ms` recomputes from `started_at`/`finished_at` rather than being trusted |
+| **I13** | a link is never promoted on a bot check alone | `PUT /v1/providers` with `link_tier=exact` and no human assertion → refused; a 200 whose `link_final_url` drops to the login page cannot leave `section` |
+| **I14** | expiry is never confused with rotation | a provider-declared `expires_at` in the past marks the key expired **without** a `rotation_events` row; an unknown expiry stays NULL and is never guessed |
 
 I1 and I9 are the two that a reviewer will actually try to break. If the tests do not exist, the
 security claim does not exist.
@@ -436,6 +523,12 @@ the C/EVP helper as the documented fallback if wheels ever become unavailable.
   A design claiming HSM backing on this host would be lying.
 - **`chmod` is not enforced in this proot** — see above; separation substitutes for permissions.
 - **Timing side channels are not addressed.**
+- **A `link_tier` is a human claim carrying a date, not a live fact.** A bot can only see HTTP status
+  and the final URL, so a provider redesign can demote `exact` to `section` and nothing will notice
+  until a rotation takes longer than it used to. The periodic check catches a dead link; only a human
+  notices a maze. That is why `link_verified_at` is stored rather than assumed.
+- **The ledger dates attempts, not intentions.** An abandoned rotate still needs a sweep to close its
+  row, otherwise `duration_ms` stays NULL and "3 overdue" quietly counts keys nobody tried to rotate.
 - **Scope is provider API keys.** It is not a general-purpose secrets manager and should not grow
   into one by accident.
 
@@ -447,7 +540,7 @@ the C/EVP helper as the documented fallback if wheels ever become unavailable.
 |---|---|---|
 | **G0** | choose the primitive | done — §9, measured |
 | **G1** | `seal`/`open` + the §4.3 envelope | round-trip; I3 and I4 fail closed |
-| **G2** | the 9 invariants as tests | all 9 green, especially I1 and I9 under concurrency |
+| **G2** | the 14 invariants as tests | all 14 green, especially I1 and I9 under concurrency |
 | **G3** | proxy path against a mock provider | key never leaves the process; audit is fingerprint-only |
 | **G4** | rotation state machine + **one** real adapter | a batched verify-then-revoke so a credential can be swapped without touching a consumer, and without killing a running build |
 | **G5** | decide publication | only after G2 is green — a security repo that ships before its tests is a liability |
@@ -470,9 +563,16 @@ tested, and a half-tested security repo costs more credibility than no repo.
 3. **Which of your 50 APIs actually support programmatic rotation?** §5b's capability table is only
    honest once it is filled from evidence. A quick survey decides how much of the "4.4 work-years"
    number is automatable and how much is reminders.
-4. **What is your real rotation rate** — 2/day total, or 2/day per API? It is the difference between
+4. **Which key pages land `exact`?** For each provider: does the deep link reach the key list, and does
+   the login redirect carry the destination through? That is one human click per provider, once — and
+   it is the difference between a one-click rotation and a one-click-plus-maze.
+5. **What is the age policy, and what lead time on an expiry warning** — how old may a key get before
+   `?due=1` lists it (30/90/365 days, or only on suspicion), and how many days before a declared
+   `expires_at` should it start nagging? The ledger can measure age from day one; it cannot invent
+   either threshold.
+6. **What is your real rotation rate** — 2/day total, or 2/day per API? It is the difference between
    ~23 days of work a year and ~4.4 full-time people.
-5. **Publish under `digivasserver-ai` when G2 is green?**
+7. **Publish under `digivasserver-ai` when G2 is green?**
 
 The capability-token layer is no longer an open question: §5b makes it load-bearing, because a proxy
 is what reduces rotation from O(consumers) to O(1).
