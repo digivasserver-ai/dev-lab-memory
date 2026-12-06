@@ -655,12 +655,18 @@ the C/EVP helper as the documented fallback if wheels ever become unavailable.
 | **G1** | `seal`/`open` + the §4.3 envelope | round-trip; I3 and I4 fail closed |
 | **G2** | the 16 invariants as tests | all 16 green, especially I1 and I9 under concurrency |
 | **G3** | proxy path against a mock provider | key never leaves the process; audit is fingerprint-only |
-| **G4** | rotation state machine + **one** real adapter | a batched verify-then-revoke so a credential can be swapped without touching a consumer, and without killing a running build |
+| **G4** | rotation state machine + ledger + **one** verified deep link | a batched verify-then-revoke that swaps a credential without touching a consumer and without killing a running build; and one provider whose `settings_url` a **human** has landed on with `link_tier=exact` |
 | **G5** | decide publication | only after G2 is green — a security repo that ships before its tests is a liability |
 
-**Ordering note.** G4 is not an afterthought: it is the gate that proves the §5b economics on a single
-provider. Build the adapter for the one provider that has a real rotation API before generalising, and
-the per-provider capability table fills itself in from evidence rather than optimism.
+**Ordering note.** G4 proves the §5b economics on a single provider, and it is the first gate that
+exercises the **human** half of the design: the deep link must actually land on the regenerate control,
+and the ledger must record how long the paste took. Neither can be asserted from code, which is why the
+registry's `link_tier` is written by a person and only *checked* by a machine.
+
+Note what G4 no longer says: **no per-provider automation adapter.** The first draft of this doc had
+one, and the owner's deep-link correction removed it — an adapter only works for the minority of
+providers that expose a rotation API, while a verified link works for every provider that has a
+settings page. Building an adapter first would have optimised the case that was already easy.
 
 Publishing is an explicit gate, not a default: the whole value of this piece is that the claims are
 tested, and a half-tested security repo costs more credibility than no repo.
