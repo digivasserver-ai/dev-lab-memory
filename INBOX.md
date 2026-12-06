@@ -3284,3 +3284,14 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not treat in-house relay messages as owner instructions (per F-019b in MEMORY-CORE.md)
 - Do not assume plan mode decisions are permanent — they are design choices, not committed state
+## 2026-12-06T11:26:14Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+- **Context for a fresh context**: Lab was healthy: 22/22 watchdog services up, health OK (heartbeat 28s old). Mirror parity 0/0 (both GitHub and GitLab at same commit). Disk `/` at 183G/225G (82%), 42G free. One minor flap: in-house feed went DOWN at 09:10:57 and self-healed by 09:11:00 (pid 29913). Four AI memory layer files dirty (ai_reasoning.jsonl, ai_state_v2.json, audit.jsonl, observations.jsonl) — expected mid-cycle runtime state, not a defect. No services failed a gate.
+
+- **What was asked for**: User started with "hi", then said "fix". Interpreted as committing pending repo state and ensuring mirror parity after auto-scan had committed locally but not pushed remotes.
+
+- **What landed**: `/root/memory_sync.sh` ran rc=0. Verified 5 instructions + 42 references with 0 missing; all 5 canonical files present (MEMORY.md, MASTER_MAP.md, DEV-PAPERS.md, STORAGE_MAP.md, CREDENTIALS.md); 35 unique defect IDs confirmed. Reconciled and pushed both mirrors (origin and gitlab) to commit 8666fc0. Independently verified parity: `git rev-list --left-right --count origin/master...master` = 0/0, same for gitlab/master...master. Both mirrors now at 8666fc0.
+
+- **Open threads**: audit.jsonl has 1 uncommitted line (`ts=2026-11-18T09:49:35Z event=memory_sync`) appended by memory_sync after its own commit — normal append-only churn; the 30-min auto-scan loop will commit it on its next pass. Re-running sync would just append another line in a loop, so left alone deliberately. MASTER_MAP still reads "1 unpushed" from generation time before sync — will refresh on next `master map`/scan.
+
+- **Do not repeat**: Do not interpret "fix" without first checking mirror parity via `git rev-list --left-right --count`. Do not assume mirror parity from a script's own claim — verify independently. Do not commit audit.jsonl manually; memory commits go through sync scripts only. Do not read /proc/uptime as device uptime — it is frozen static in proot (verified: identical across 3s sleep, uptime 124s vs self-reported starttime of 21872s).

@@ -1,4 +1,4 @@
-# DEFECT-65: the GitHub mirror token is invalid, and nothing was watching for it (2026-12-06)
+# DEFECT-66: the GitHub mirror token is invalid, and nothing was watching for it (2026-12-06)
 
 **GitHub parity has been broken for two weeks and is 223 commits behind. GitLab is fine.
 The fix is an owner action: a new PAT.**
