@@ -855,3 +855,38 @@ Do not repeat:
 - do not trust `bash -n` for executability; chmod preserved on every write
 - avoid pgrep -f self-match (caught 7x this session); use kill -0 on recorded pids
 - do not read empty probes as zero; empty = INCONCLUSIVE per F-012
+## 2026-12-06T17:14:22Z — relayed from Braintrust setup.sh onboarding command (ses_db774963bffeutjJmI1cSF7RG3)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Session opened with Braintrust CLI install script, shifted to account setup and bounty questions
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (17 user turns)
+
+**What was asked for:**
+- Braintrust CLI installation via setup.sh with org/project context
+- Braintrust account sign-in and setup to highlight user skills
+- Exploration of functions/gaps in Braintrust offering
+- Inquiry about making money/bounties on Braintrust platform
+- Reference to Braintrust login URL and branding (Book a Demo, G2 Awards, etc.)
+- Questions about Braintrust API/contributions (brainstack, GitHub page, mpc)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (17 user turns, type='user')
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: Braintrust onboarding, account setup, bounty/career questions
+
+**Open threads:**
+- Braintrust API/contribution pathway not explored (brainstack, mpc, GitHub integration)
+- Bounties/monetization mechanism on Braintrust not resolved from this session
+- Braintrust account setup flow completeness unverified
+- No Braintrust CLI binary confirmed installed (install.sh ran but no rc/outcome captured)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not read an empty or killed probe as a match — it is INCONCLUSIVE, never "zero"
