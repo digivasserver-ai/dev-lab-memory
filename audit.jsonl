@@ -14885,3 +14885,8 @@
 {"ts": "2026-12-06T15:08:21Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-12-06T15:08:21Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts": "2026-12-06T15:08:40Z", "event": "inbox_rotate", "days": null, "archived": 88, "sections_before": 121, "sections_after": 33, "bytes_before": 274081, "bytes_after": 69766}
+{"ts": "2026-12-06T15:13:25Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 86% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-12-06T15:13:25Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory availability low: 17.2%", "result": "ok"}
+{"ts": "2026-12-06T15:13:25Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 42 supervised services monitored", "result": "ok"}
+{"ts": "2026-12-06T15:13:25Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-12-06T15:13:25Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
