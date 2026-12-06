@@ -14813,3 +14813,6 @@
 {"ts": "2026-12-06T14:01:23Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
 {"ts": "2026-12-06T14:01:23Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-12-06T14:01:23Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-12-06T14:01:24Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "auto-commit", "result": "ok"}
+{"ts": "2026-12-06T14:01:48Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh rc=1: remote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentication failed for 'https://github.com/digivasserver-ai/dev-lab-memory.git/'\npush-only FAI", "result": "error"}
+{"ts": "2026-12-06T14:02:02Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/gitlab_sync.sh: push-only: gitlab at b50ad40 (parity OK)", "result": "ok"}
