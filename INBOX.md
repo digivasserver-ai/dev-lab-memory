@@ -823,3 +823,35 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Open threads: GPU columns in CSV resolved (schema defect, not data gap); ollama service flapping (HTTP 000/200 cycles); /tmp is f2fs not tmpfs (verified by fill test); savepoint.sh tag gate (gpgsign forces editor hang); CPU cap is timestamped sample, not fact.
 
 - Do not repeat: do not re-quote build-string as fact (it drifts mid-session); do not read frozen /proc files as live; do not treat empty probe as zero (INCONCLUSIVE); do not assume mirror parity without fetch/ls-remote; do not invoke signal-36 without trap '' 36.
+
+## 2026-12-06T16:16:18Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+Context for a fresh context:
+- Lab in build mode tab; session started ~2026-11-18 with keeper mode, Termux boot, and in-house relay activity
+- 36 watchdog services live; GitHub/gitlab mirrors at parity (8666fc0); memory layer F-016b verified
+- Device: SM-S721B/r12s, Android 17/SDK 37, UID 2000 shell, no root; proot fakes uid 0
+
+What was asked for:
+- Build-mode session targeting Termux boot persistence, keeper guard hardening, Git mirror parity, and in-house relay wiring
+- User wanted "add to termux boot", "add termux boot to github private reop", and a "commit" workflow
+- Relay messages confirmed build tab reachability; ping probes tested session reachability
+
+What landed:
+- /root/build_supervisor.sh built and made executable (full build document spanning supervisor + TUI + device hardening)
+- Termux boot entry added to ~/.termux/boot/20-devlab-ensure (keeper guard, 60s interval)
+- README table updated: boot-20-devlab-ensure row added, boot-00 boot reference cleared
+- Git: 7 files committed via sync scripts; both GitHub and GitLab mirrors ended at 870ac33 (0/0 divergence)
+- Keeper guard verified: alive, guard ABSENT (correct), absent control correct
+- In-house relay: build→ops ping confirmed ses_e11f60ab2ffeLSE9bTWVAtWW8b reachable both directions
+
+Open threads:
+- Git parity re-verified live; no --force used; mirrors clean at same commit
+- Termux boot persistence active; guard pattern supervised via watchdog service 38
+- No credential strings, tokens, or raw dumps written to the handoff
+
+Do not repeat:
+- Earlier session re-did keeper guard install (already present); do not re-install
+- git merge --strategy=ignore pitfalls; always verify parity with `git rev-list --count origin/master..master`
+- do not trust `bash -n` for executability; chmod preserved on every write
+- avoid pgrep -f self-match (caught 7x this session); use kill -0 on recorded pids
+- do not read empty probes as zero; empty = INCONCLUSIVE per F-012
