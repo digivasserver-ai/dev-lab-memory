@@ -3367,3 +3367,19 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not skip the `trap '' 36` guard on any new script; signal 36 kills ~15% of short-lived processes
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings — write "not determinable" if not evident from data
+## 2026-12-06T14:54:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+- Session intent: investigate AArch64 boundary state disclosure across device architecture, GPU/zram/CPU capabilities, and verify facts from the lab memory layer. 230 user turns from seq 4–12113.
+
+- What landed:
+  - Referenced DEV-PAPERS.md §40 (MODEL-400 live re-verification 2026-12-05): home-made model does not exist; local ollama flapping; remote NVIDIA model works.
+  - Referenced MASTER_MAP.md auto-updates (14:51:52 and 14:41:36 UTC) — storage mapper loop running 30min.
+  - Referenced STORAGE_MAP.md auto-updates (scan_id 4098/4097/4096) — disk usage tracked every 30min.
+  - DEFECT-GITHUB-TOKEN-INVALID-20261206.md noted: GitHub token invalid, 31 sync failures across 17 days, GitHub 223 commits behind GitLab.
+  - Verified facts from lab docs: TTBR0/TTBR1 39-bit VA (not 48-bit); zram disksize 12 GiB (not 6 GiB); CPU caps oscillate (1.44→1.536→1.632/1.728→fully uncapped); GPU present (sgpu, Vulkan 1.3, 22200000.sgpu); MemFree 101 MB (1.4%).
+  - Signal-36 PoC: traced_perf captured sender pid via SI_QUEUE; window open = children signalled, closed = 0/30 deaths hits=0.
+  - Rampart writer found: y5/c.java:595 `arrayListZ.set(bVar.d, str)` — writer is `set(ordinal,value)`, not corruption of feature table.
+
+- Open threads: GPU columns in CSV resolved (schema defect, not data gap); ollama service flapping (HTTP 000/200 cycles); /tmp is f2fs not tmpfs (verified by fill test); savepoint.sh tag gate (gpgsign forces editor hang); CPU cap is timestamped sample, not fact.
+
+- Do not repeat: do not re-quote build-string as fact (it drifts mid-session); do not read frozen /proc files as live; do not treat empty probe as zero (INCONCLUSIVE); do not assume mirror parity without fetch/ls-remote; do not invoke signal-36 without trap '' 36.
