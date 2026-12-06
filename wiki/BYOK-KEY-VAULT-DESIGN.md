@@ -444,6 +444,33 @@ key staleness.
    pet visibly recovers, and the flag returns at the next interval. No infinite nag — and no free
    silence either.
 
+#### Why the Office paperclip is the cautionary tale, not the mascot
+
+**RECORDED (general knowledge, not probed here):** the Office Assistant shipped with Office 97, was off
+by default by Office XP, and was gone from the product line by Office 2007. The lesson is not
+"cuteness is bad" — it is *why* a ten-year-old character got deleted:
+
+| what Clippy did | why it failed | the rule that follows |
+|---|---|---|
+| fired on keyword heuristics | it was wrong often, and every wrong firing spent trust | the pet fires only on a **computed verdict from stored timestamps** — `41d > 30d` — never on a guess about what the user is doing |
+| could not be silenced without being killed | so everyone killed it and lost the feature entirely | **surface and mechanism are separate decisions**: disabling the pet must leave `byok status`, `flags[]` and `X-Vault-Key-Status` untouched (**I17**) |
+| could not say why it had appeared | "why is this here?" had no answer | a prompt that cannot state its cause **with the numbers** must not speak |
+| spoke as an assistant | a character invites trust that a program has not earned | the pet never states a security verdict — "this key is fine" can only come from a successful probe |
+
+The fourth is the security-relevant one, and it is not an aesthetic objection: **a personality makes an
+unverified claim look verified.** That is the shape of phishing, and it is why rules 3 and 4 exist — the
+toy may create the errand, but it may never confirm the outcome. A user who trusts a smiling key because
+the smiling key said so has been trained to trust the wrong source, and that training transfers to the
+next smiling thing they meet.
+
+A fifth inheritance is worth naming: Clippy **lived inside the document**, holding state where the work
+was. That is the custody smell rule 1 exists to prevent — the pet renders from the vault's read and
+keeps no memory of its own.
+
+**The honest cost of doing this right:** a pet that only speaks when the clock says so will be silent
+for weeks at a time, and that silence is correct. Engagement is a *means* here. The day the pet is tuned
+to speak more often than the flags justify, it has become Clippy with a better face.
+
 ### Where it runs, cheapest first
 
 - **Phase 1 — `byok pet`, an ASCII/TUI in the proot.** Zero new attack surface: no app, no permission,
@@ -576,7 +603,8 @@ the schema contains no column that ever holds key material.
 | **I13** | a link is never promoted on a bot check alone | `PUT /v1/providers` with `link_tier=exact` and no human assertion → refused; a 200 whose `link_final_url` drops to the login page cannot leave `section` |
 | **I14** | expiry is never confused with rotation | a provider-declared `expires_at` in the past marks the key expired **without** a `rotation_events` row; an unknown expiry stays NULL and is never guessed |
 | **I15** | a flag cannot vanish without an action | age a key past policy → `AGE` appears on every read; it clears only on rotation/deletion or a recorded `flag_acknowledged_at`, and returns at the next interval if still stale |
-| **I16** | no surface leaks a key fragment | notification payload schema, the pet's state file, the audit table and every response body are grepped for the key and for any 4-character substring of it |
+| **I16** | no surface leaks a key fragment | notification payloads, the pet's disk footprint (**which must be empty** — the test fails if it writes a state file at all), the audit table and every response body are grepped for the key and for any 4-character substring of it |
+| **I17** | the delivery surface can be switched off without switching off the mechanism | disable the pet → `byok status`, `flags[]` and `X-Vault-Key-Status` still report every flag; re-enable it → it renders the same state, having persisted nothing |
 
 I1 and I9 are the two that a reviewer will actually try to break. If the tests do not exist, the
 security claim does not exist.
@@ -653,7 +681,7 @@ the C/EVP helper as the documented fallback if wheels ever become unavailable.
 |---|---|---|
 | **G0** | choose the primitive | done — §9, measured |
 | **G1** | `seal`/`open` + the §4.3 envelope | round-trip; I3 and I4 fail closed |
-| **G2** | the 16 invariants as tests | all 16 green, especially I1 and I9 under concurrency |
+| **G2** | the 17 invariants as tests | all 17 green, especially I1, I9 and I17 |
 | **G3** | proxy path against a mock provider | key never leaves the process; audit is fingerprint-only |
 | **G4** | rotation state machine + ledger + **one** verified deep link | a batched verify-then-revoke that swaps a credential without touching a consumer and without killing a running build; and one provider whose `settings_url` a **human** has landed on with `link_tier=exact` |
 | **G5** | decide publication | only after G2 is green — a security repo that ships before its tests is a liability |
