@@ -957,3 +957,26 @@ Do not repeat:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
+## 2026-12-06T21:42:34Z — relayed from Greeting (ses_db2b608e3ffe47EeJLvabthhoc)
+
+**Context for a fresh context:**
+- Lab was in active state: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37, 36 watchdog services active, memory layer synced, mirrors at parity. Device had 246 third-party packages (last refreshed 2026-11-30), notification listeners at 5, and the Kazang session was authenticated (response_code 0, balance R0.00).
+
+**What was asked for:**
+- Simple greeting exchange to test presence and basic device awareness
+- User discussed project thumbnail/image sizes and whether content can be arranged to be added to the proxy journal
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (2 user turns: "hi there", "Project thumbnail Recommended image size: 336 x 164 px Choose thumbnail Project images Recommended image size: 800 x 600 px can we arrange this to be added to the proxy journal")
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No scripts changed, no commits, no tags, no files modified on the lab side
+- Session data now recorded in the memory layer for future reference
+
+**Open threads:**
+- Proxy journal — whether the project thumbnail/content can be arranged to be added to the proxy journal is not determinable from this session alone; requires device-side investigation
+- SSD presence — cannot be determined from session data; proot cannot open /dev/bus/usb (Permission denied even as uid 0) per F-055, not determinable without adb device probe
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
