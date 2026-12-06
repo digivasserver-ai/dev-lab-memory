@@ -1,0 +1,500 @@
+# BYO-key vault — design (spec only, no code)
+
+**Status: DESIGN 2026-12-06. Nothing built. Owner asked for the spec first and will decide on code after reading it.**
+
+Companion to `wiki/INTELLIJ-PUBLISH-AND-ATTENTION-20261206.md` (the publishing/attention thread this
+came out of).
+
+---
+
+## 0. What was asked, and what was refused
+
+The request arrived in two halves:
+
+1. *"a automation that gets a fresh api key after free use implementing a 1useKey"*
+2. *"a gate that holds a api key and subkeys"*
+
+**Half 2 is the design below. Half 1 is refused, and not on taste — it fails on its own terms:**
+
+- Providers bind entitlements to **account identity**, not to a string. Cycling free tiers means
+  creating accounts, and signup is gated on phone/email/card verification plus device fingerprint, so
+  the automation breaks exactly where it would need to work.
+- It is **quota evasion under nearly every provider ToS**, and the account that gets burned is the one
+  holding the real keys — the throwaway is not the one at risk.
+- It **defeats the security goal**: a farm of keys is a farm of credentials to leak, which is the
+  threat a key vault exists to reduce.
+
+The honest version of the underlying need — *"I don't want to carry everyone's usage on my one key"* —
+is solved by BYO: every user's usage is their own key, on their own account, inside their own terms.
+
+**Recorded as a decision, not an omission.** No code, no doc, no repo will implement free-tier cycling.
+
+---
+
+## 1. Scope
+
+A local service that:
+
+- accepts **one provider API key per user** (BYO — bring your own),
+- **never returns that key again** after ingestion, through any endpoint,
+- stores only ciphertext plus a non-invertible fingerprint,
+- issues **capability tokens** so agents can call a provider without ever holding the provider key,
+- supports a token with `uses_remaining = 1` — the `1useKey` primitive.
+
+### Non-goals
+
+- Not a general secrets manager (not Vault, not SOPS). Scope is provider API keys, nothing else.
+- Not multi-tenant across a trust boundary. One host, one operator, several local agents.
+- Not a network service by default. Loopback only, like every other lab service.
+
+---
+
+## 2. Why BYO *and* capability tokens
+
+These are usually presented as alternatives. They are not — they answer different questions.
+
+| question | answer |
+|---|---|
+| who owns the credential and the bill? | the **user** — BYO at rest |
+| what does an agent hold in flight? | a **short-lived capability token**, never the provider key |
+
+That combination is what makes the design worth writing down: we get the security property of a key
+gate (agents never see the real key) **without** the abuse surface of a shared master key (nobody can
+farm a pool that isn't theirs).
+
+```
+agent ──token──> vault ──provider key──> provider
+                  │
+                  └── decrypts in-process, only for that user's record
+```
+
+The plaintext provider key exists in exactly two places: the user's own input at ingestion, and a
+decrypted buffer inside the vault for the duration of one upstream call.
+
+---
+
+## 3. Threat model
+
+| # | threat | in scope | mitigation |
+|---|---|---|---|
+| T1 | key committed to git / left in a repo | **yes** | the vault never writes plaintext to disk; a repo leak yields nothing decryptable |
+| T2 | database or backup stolen | **yes** | keys are AEAD ciphertext; the KEK is not in the database |
+| T3 | logs / audit trail leak | **yes** | fingerprint-only logging, enforced by a filter and tested |
+| T4 | row transplant in the DB (move Alice's blob into Bob's row) | **yes** | AAD binds ciphertext to `user‖provider‖key_id`; transplant fails authentication |
+| T5 | one agent reading another's key | **yes** | no endpoint returns plaintext; tokens are scoped to one `key_id` |
+| T6 | a leaked capability token replayed | **yes** | expiry + `uses_remaining`, consumed with an atomic conditional update |
+| T7 | process memory / core dump | **partial** | plaintext buffers zeroed; core dumps disabled; cannot defend against an attacker who can read process memory as it runs |
+| T8 | host root, or the KEK itself stolen | **no — out of scope** | stated plainly: anyone with the KEK and the DB has the keys |
+| T9 | provider-side compromise | **no** | not ours |
+| T10 | timing side channels in the decrypt path | **no** | not addressed; noted rather than pretended |
+
+T8 is the limit that must be said out loud: this protects **data at rest and accidental disclosure**,
+not a fully compromised host.
+
+---
+
+## 4. Crypto design
+
+### 4.1 Two layers, so rotation is cheap and atomic
+
+```
+passphrase ──Argon2id(salt)──> KEK (32 B)
+                                │  AES-256-GCM, AAD = v‖user‖provider‖key_id
+                                ▼
+                        wrapped DEK (32 B, per record)
+                                │  AES-256-GCM, same AAD
+                                ▼
+                       provider key (ciphertext)
+```
+
+- **KEK** — derived once at start-up from a passphrase via Argon2id, or loaded as a raw 32-byte file.
+- **DEK** — random 32 bytes **per record**.
+- The provider key is sealed under the DEK; the DEK is sealed under the KEK.
+
+**Why the extra layer:** rotating the KEK re-wraps DEKs only. No provider key is decrypted or
+re-encrypted, so rotation is small, fast and atomic — which is the difference between a rotation
+procedure that gets run and one that gets postponed forever.
+
+### 4.2 AAD is the anti-transplant mechanism
+
+```
+aad = b"v1|" + user_id + b"|" + provider + b"|" + key_id
+```
+
+Every seal and open passes this AAD. An attacker with **write** access to the database can move
+ciphertext between rows; with AAD binding, that produces an authentication failure instead of
+somebody else's key. This is the single cheapest property in the design and the one most often
+forgotten.
+
+### 4.3 Record format
+
+```json
+{
+  "v": 1,
+  "kdf": "argon2id",
+  "kdf_params": {"t": 3, "m": 65536, "p": 1, "salt": "<b64 16B>"},
+  "wrap_nonce": "<b64 12B>",
+  "wrapped_dek": "<b64 48B>",
+  "data_nonce": "<b64 12B>",
+  "ciphertext": "<b64 len(key)+16B>"
+}
+```
+
+Nonces are 12 random bytes per seal and **never reused** — with random nonces the GCM birthday bound
+is ~2³² messages per key, orders of magnitude above anything this vault will ever do.
+
+### 4.4 Fingerprint
+
+`sha256(provider_key)[:16]` in hex — shown to the user so they can tell *"which key is this?"*
+without the vault ever revealing it. Non-invertible at 16 hex chars against a 256-bit key.
+
+---
+
+## 5. Capability tokens and the `1useKey` primitive
+
+```
+token = "dg_" + key_id + "_" + base64url(32 random bytes)
+```
+
+- The vault stores **`sha256(secret)` only** — a database dump yields no usable token.
+- A token carries a policy: `uses_remaining` (nullable = unlimited), `expires_at`,
+  optional `allowed_models` and a daily token cap.
+- **`1useKey`** is simply `uses_remaining = 1`.
+
+**Consumption must be atomic**, or two concurrent requests both spend the last use:
+
+```sql
+UPDATE tokens SET uses_remaining = uses_remaining - 1
+ WHERE token_id = ?
+   AND (uses_remaining IS NULL OR uses_remaining > 0)
+   AND (expires_at IS NULL OR expires_at > ?);
+-- rowcount 0 => refuse. Decide on the rowcount, never on a prior SELECT.
+```
+
+Consumed on the **first successful upstream call**, not on attempt — so a provider outage does not
+burn a single-use token.
+
+---
+
+## 5b. Rotation — the economics that actually justify the design
+
+The owner's objection to the first version of this doc was correct: it treated rotation as an
+operational footnote. Rotation is the **main** value, and the arithmetic is what shows it.
+
+### The cost of the manual swap
+
+Swapping a key mid-build is not one edit. It is: find every consumer (repo config, CI secrets,
+`.env`, service units, a running process) → update each → restart → verify → revoke the old key at
+the provider. Realistically **10–20 minutes** when it goes well, **30+** when one consumer is missed
+and discovered by a failing build.
+
+### The arithmetic
+
+| rate | rotations / year | manual @15 min | **one-click @1 min** | reduction |
+|---|---|---|---|---|
+| 50 APIs, 2 rotations/day **total** | 730 | 182.5 h (22.8 days) | **12.2 h** | ~15× |
+| 50 APIs, 2 rotations/day **per API** | 36,500 | 9,125 h (≈4.4 work-yrs) | **608 h (76 days)** | ~15× |
+
+At 20 minutes manual the first row becomes ~30 working days. Either reading says the same thing: once
+you are past a handful of APIs, manual rotation is not a chore, it is a **job** — and at the second
+rate it is more than one full-time person, for work that produces nothing.
+
+The owner's *"minutes a year"* intuition is right about the shape, and the one-click column is how far
+it actually gets: fifteen times less human time, with the remainder being machine time that costs
+nothing.
+
+### The product: a relay with a one-click rotate
+
+The first version of this doc proposed per-provider automation adapters, and that was wrong for the
+dashboard-only majority. The better shape, and the owner's:
+
+> **a relay with a direct settings-page link, one click away from regenerating a new key**
+
+The relay does not try to drive a provider's web UI. It does the thing that is reliable and cheap:
+
+```
+byok rotate <key_id>
+   │
+   ├─ prints + opens the provider's own key page   ← one click
+   ├─ user regenerates there, pastes the new key    ← one paste
+   └─ relay owns everything after that:
+        seal → next generation → probe → promote → grace → prompt "delete the old key"
+```
+
+**Human time per rotation collapses to about a minute.** Machine time is unchanged and free. No
+consumer is touched, no build is killed, and nothing about the flow depends on a provider offering a
+rotation API.
+
+#### The hard line: no dashboard credential custody
+
+The relay stores **provider API keys**. It must never store, request or automate a provider's
+*dashboard* login — that would be custody of a far worse credential class (account recovery, billing,
+everything), it breaks on any 2FA, and it converts one leak into total account loss. A deep link
+removes the **navigation**, not the **authorisation**. That distinction is the whole safety argument
+of the one-click design, and it is not negotiable.
+
+#### Provider registry
+
+```json
+{
+  "provider": "example",
+  "settings_url": "https://provider.example/settings/api-keys",
+  "rotation": "create-new-then-delete-old",
+  "probe": {"method": "GET", "path": "/v1/models"},
+  "link_verified_at": "2026-12-06"
+}
+```
+
+| provider capability | what the relay honestly does |
+|---|---|
+| rotation via API | fully automatic, no human step |
+| create-only via API | auto-create + verify; human clicks delete |
+| **dashboard only** | **one-click deep link + one paste** — the majority case |
+| no rotation at all | record it, stop pretending, flag for replacement |
+
+**Link rot is a real maintenance cost**, and a dead deep link is worse than no link — the same rule
+the public site runs on: a 404 flagship costs more credibility than a missing card. So every
+`settings_url` carries `link_verified_at`, a periodic HEAD/GET check, and a `403`/timeout is recorded
+as **INCONCLUSIVE, not broken** (a provider that blocks bots is not a provider that moved its page).
+
+### Why the proxy is what turns O(rotations × consumers) into O(rotations)
+
+- **Keys held by consumers:** every rotation touches every consumer. Cost scales with how many places
+  forgot to be updated.
+- **Keys held by the vault, consumers holding tokens:** a rotation is a row write. Nothing else
+  changes, because nothing else ever had the key.
+
+This is the same reason the capability-token layer is not optional decoration: it is what makes the
+rotation cost collapse. Storing keys without meditating the swap solves the easy half.
+
+### Rotating during a live build
+
+A dual-validity window makes rotation invisible to work in flight:
+
+```
+ACTIVE ──issue next──> ROTATING (both valid) ──probe OK──> VERIFIED ──grace──> old REVOKED
+                            │
+                            └──probe FAILS──> ROLLBACK to ACTIVE, old key untouched
+```
+
+The new key is deployed and **verified before the old one is revoked**, so a 40-minute build keeps
+running while the vault swaps underneath it. The failure mode is "rotation did not happen", never
+"everything is down".
+
+### Two rotations, not one — do not conflate them
+
+| | **KEK rotation** (§4.1) | **credential rotation** (this section) |
+|---|---|---|
+| what changes | the master key sealing the vault | the provider API key a user supplied |
+| who triggers it | the operator, on compromise or schedule | the provider, the user, or a policy |
+| cost | re-wrap DEKs, one transaction | update one vault row + probe + grace window |
+| touches consumers? | never | never, **because of the proxy** |
+
+---
+
+## 6. API surface
+
+Loopback only. **No endpoint returns plaintext key material — this is invariant I1, tested.**
+
+| method | path | behaviour |
+|---|---|---|
+| `POST` | `/v1/keys` | `{provider, key, label}` → `{key_id, fingerprint}`. Write-once; the key is accepted and never echoed. |
+| `GET` | `/v1/keys` | metadata only: `key_id, provider, label, fingerprint, created_at, last_used_at` |
+| `DELETE` | `/v1/keys/{key_id}` | mark revoked, delete ciphertext and wrapped DEK |
+| `POST` | `/v1/tokens` | issue a token for a `key_id` with a policy → the token string, **shown once** |
+| `DELETE` | `/v1/tokens/{token_id}` | revoke |
+| `POST` | `/v1/proxy/{provider}/{path}` | bearer token → decrypt in-process → forward → return the provider's response |
+| `POST` | `/v1/keys/{key_id}/rotate` | returns `{settings_url, next_generation}`; the new key is pasted into `PUT /v1/keys/{key_id}` and promoted only after the probe passes |
+| `GET` | `/v1/providers` | the §5b registry: `settings_url`, rotation capability, `link_verified_at` |
+| `GET` | `/v1/health` | process up, KEK loaded, DB reachable. Never reveals key state. |
+
+The proxy is the point: the agent talks to the vault, the vault talks to the provider, and the
+provider key never crosses the boundary.
+
+---
+
+## 7. Storage
+
+SQLite, like the rest of the lab.
+
+```sql
+CREATE TABLE keys (
+  key_id       TEXT PRIMARY KEY,
+  user_id      TEXT NOT NULL,
+  provider     TEXT NOT NULL,
+  label        TEXT,
+  fingerprint  TEXT NOT NULL,
+  record_json  TEXT NOT NULL,   -- the §4.3 envelope; ciphertext only
+  generation   INTEGER NOT NULL DEFAULT 1,
+  status       TEXT NOT NULL DEFAULT 'active',  -- active | next | superseded | revoked
+  created_at   TEXT NOT NULL,
+  last_used_at TEXT,
+  revoked_at   TEXT
+);
+
+CREATE TABLE providers (
+  provider         TEXT PRIMARY KEY,
+  settings_url     TEXT NOT NULL,
+  rotation         TEXT NOT NULL,  -- api | create-only | dashboard | none
+  link_verified_at TEXT,
+  link_status      TEXT            -- 200 | 403 | timeout | INCONCLUSIVE
+);
+
+CREATE TABLE tokens (
+  token_id       TEXT PRIMARY KEY,
+  key_id         TEXT NOT NULL REFERENCES keys(key_id),
+  secret_hash    BLOB NOT NULL,      -- sha256(secret), never the secret
+  uses_remaining INTEGER,            -- NULL = unlimited, 1 = 1useKey
+  expires_at     TEXT,
+  allowed_models TEXT,
+  created_at     TEXT NOT NULL
+);
+
+CREATE TABLE audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts TEXT NOT NULL, user_id TEXT, key_id TEXT, token_id TEXT,
+  action TEXT NOT NULL, result TEXT NOT NULL, fingerprint TEXT
+);
+```
+
+**There is no plaintext column anywhere, by construction** — not "we remember not to". A test asserts
+the schema contains no column that ever holds key material.
+
+---
+
+## 8. Invariants worth testing (these are the product)
+
+| id | invariant | how it is tested |
+|---|---|---|
+| **I1** | no response body contains key material | ingest a random key, exercise every endpoint, assert the bytes never appear |
+| **I2** | no log/audit line contains key material | same, scanned across the audit table and stdout |
+| **I3** | a transplanted ciphertext fails to open | move row A's blob to row B → decrypt raises |
+| **I4** | the database alone is useless | open with the DB and no KEK → refuse, not a null key |
+| **I5** | fingerprint is stable and non-invertible | same key twice → same fingerprint; 16 hex chars |
+| **I6** | a revoked key cannot decrypt | revoke, then call → refused |
+| **I7** | failure is closed | missing/empty KEK → the process refuses to start |
+| **I8** | plaintext does not linger | buffer zeroed after use; core dumps disabled |
+| **I9** | `1useKey` cannot double-spend | N concurrent requests on one single-use token → exactly 1 succeeds |
+| **I10** | a rotation never breaks an in-flight call | start a slow proxy call, rotate underneath it → the call completes on the old generation |
+| **I11** | no dashboard credential is ever stored | schema inspection: no column holds anything but `settings_url` and API-key ciphertext |
+
+I1 and I9 are the two that a reviewer will actually try to break. If the tests do not exist, the
+security claim does not exist.
+
+---
+
+## 9. Crypto recipe, measured on this host (not assumed)
+
+Everything below was **exercised on this proot on 2026-12-06**, because a design that names a library
+the host cannot run is fiction.
+
+| primitive | result |
+|---|---|
+| `cryptography` (wheel) | **VERIFIED** — 51.0.1 installs from a wheel in **1.86 s**, no compilation; `AESGCM` importable |
+| `argon2-cffi` (wheel) | **VERIFIED** — 25.1.0 in **204 ms**; Argon2id (64 MiB, t=3) = **0.23 s** |
+| `hashlib.scrypt` (stdlib) | **VERIFIED with a trap** — n=2¹⁵,r=8 **fails** `memory limit exceeded`; needs `maxmem ≥ 128·n·r = 33,554,432`; then 0.11 s |
+| `hashlib.pbkdf2_hmac` (stdlib) | **VERIFIED** — 600k iterations = 0.16 s |
+| C/libcrypto fallback | **VERIFIED** — `gcc` links `-lcrypto`, AES-256-GCM encrypts; `libcrypto.so.3.5.3` + `evp.h` present |
+| CSPRNG | **VERIFIED** — `/dev/urandom`, `os.urandom(32)` |
+| `openssl enc` for AEAD | **REFUTED** — `enc: AEAD ciphers not supported`. The CLI cannot do GCM; only the EVP API can |
+
+**Recommendation:** `cryptography` 51.x in a dedicated venv (`/root/venvs/byok`) as the primary;
+the C/EVP helper as the documented fallback if wheels ever become unavailable.
+
+**Two rules that follow from the measurements:**
+
+1. **Never pass key material in argv or env.** `/proc/<pid>/cmdline` is world-readable here, so
+   `openssl`/`gpg` invocations carrying a key leak it — to the exact audience the vault is defending
+   against.
+2. **Never shell out per operation.** Signal-36 exposure is spawn *count*, and a subprocess per
+   request also puts the key through a pipe that outlives the call.
+
+---
+
+## 10. Operations
+
+- **KEK storage.** Outside the database, outside the repo. In this proot `chmod` is **not reliably
+  enforced** (recorded lab fact), so the KEK's protection has to come from *location and separation*,
+  not mode bits — a claim that holds is "the KEK is not in the DB and not in git", not "the KEK is
+  0600".
+- **Backup.** The DB backup is safe to copy anywhere; that is the point. The KEK backup must never
+  sit beside it, or the separation is theatre.
+- **Rotation — two different procedures, see §5b.** *KEK*: re-wrap DEKs in one transaction, retire
+  the old KEK at commit. *Provider credential*: issue → probe → promote → grace → revoke, with the
+  old key valid throughout so nothing breaks mid-flight.
+- **Start-up.** Missing KEK → refuse to start (I7). A vault that boots with a null key is worse than
+  a vault that is down.
+
+---
+
+## 11. Honest limits
+
+- **Host compromise wins.** The KEK is on the host. T8 is out of scope and saying so is part of the
+  design.
+- **No hardware root of trust is reachable from here.** The phone's StrongBox lives off-host on
+  `eSE1`, and the proot cannot reach Android Keystore (`/data/misc/keystore` is absent — VERIFIED).
+  A design claiming HSM backing on this host would be lying.
+- **`chmod` is not enforced in this proot** — see above; separation substitutes for permissions.
+- **Timing side channels are not addressed.**
+- **Scope is provider API keys.** It is not a general-purpose secrets manager and should not grow
+  into one by accident.
+
+---
+
+## 12. Build plan, if it is approved
+
+| gate | work | passes when |
+|---|---|---|
+| **G0** | choose the primitive | done — §9, measured |
+| **G1** | `seal`/`open` + the §4.3 envelope | round-trip; I3 and I4 fail closed |
+| **G2** | the 9 invariants as tests | all 9 green, especially I1 and I9 under concurrency |
+| **G3** | proxy path against a mock provider | key never leaves the process; audit is fingerprint-only |
+| **G4** | rotation state machine + **one** real adapter | a batched verify-then-revoke so a credential can be swapped without touching a consumer, and without killing a running build |
+| **G5** | decide publication | only after G2 is green — a security repo that ships before its tests is a liability |
+
+**Ordering note.** G4 is not an afterthought: it is the gate that proves the §5b economics on a single
+provider. Build the adapter for the one provider that has a real rotation API before generalising, and
+the per-provider capability table fills itself in from evidence rather than optimism.
+
+Publishing is an explicit gate, not a default: the whole value of this piece is that the claims are
+tested, and a half-tested security repo costs more credibility than no repo.
+
+---
+
+## 13. Open questions for the owner
+
+1. **Who are the users?** Just your own agents, or a small set of people? That decides whether
+   `user_id` is really a tenant or just a label.
+2. **Which providers first?** The proxy shape is provider-specific, and G4 needs the one that has a
+   real rotation API.
+3. **Which of your 50 APIs actually support programmatic rotation?** §5b's capability table is only
+   honest once it is filled from evidence. A quick survey decides how much of the "4.4 work-years"
+   number is automatable and how much is reminders.
+4. **What is your real rotation rate** — 2/day total, or 2/day per API? It is the difference between
+   ~23 days of work a year and ~4.4 full-time people.
+5. **Publish under `digivasserver-ai` when G2 is green?**
+
+The capability-token layer is no longer an open question: §5b makes it load-bearing, because a proxy
+is what reduces rotation from O(consumers) to O(1).
+
+---
+
+## Evidence
+
+- **VERIFIED (this host, 2026-12-06):** `cryptography` 51.0.1 wheel 1.86 s + `AESGCM`;
+  `argon2-cffi` 25.1.0 wheel 204 ms, Argon2id 64 MiB ×3 = 0.23 s; `hashlib.scrypt` n=2¹⁵ fails
+  without `maxmem` (33,554,432 B needed) and succeeds with it at 0.11 s; `pbkdf2` 600k = 0.16 s;
+  `gcc -lcrypto` builds and runs AES-256-GCM; `libcrypto.so.3.5.3` + `evp.h` present;
+  `openssl enc` refuses AEAD; `/dev/urandom`; `/data/misc/keystore` absent.
+- **VERIFIED (sweep):** no existing `1useKey` / one-time-key implementation on this storage — the only
+  hits under `/root` were two Twisted test files inside the Scrapy venv. This is a fresh design, not
+  a recovery of something already written.
+- **DERIVED, not measured:** the §5b rotation arithmetic. It rests on an assumed **10–20 minutes per
+  manual swap**, which is a judgement, not a timing I took. The *shape* (cost scales with rotations ×
+  consumers; the proxy removes the consumer factor) is structural; the absolute hours are an estimate
+  and should be re-derived once a real rate is measured.
+- **RECORDED:** `chmod` non-enforcement in this proot (from `CREDENTIALS.md`).
+- **UNVERIFIED:** how many of the owner's providers expose a rotation API (§5b's table is a shape, not
+  a survey); provider ToS wording for free-tier cycling (the refusal stands on identity-binding and
+  leak-surface grounds regardless); whether any of this composes into something the owner wants to run.
+- **NOT BUILT:** no code, no repo, no service. This file is the whole deliverable.
