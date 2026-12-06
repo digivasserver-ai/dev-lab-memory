@@ -115,3 +115,42 @@ lab. The local repo and GitLab are authoritative during the outage.
   minting a replacement.
 - **NOT DONE:** the push itself, deliberately - it needs the new token, and forcing it is
   forbidden by F-016b.
+
+
+---
+
+## CLOSED 2026-12-06 — DEFECT-66 resolved by the owner supplying a replacement token
+
+Owner: *"SHHH-JSON.txt its compressed and has a secret token to rotate git token its a fresh
+one locked key is Digi321"*. Both `/sdcard/SHHH-JSON.txt` (93 B, the plaintext) and
+`/sdcard/SHHH-JSON.zip` (283 B) were found. The new token is a 93-char `github_pat_…`, written
+into `GITHUB_TOKEN` in `/root/.profile` **only** — never into a repo, a remote URL, or a doc.
+
+Verification chain, in order:
+
+1. `gh auth status` → **"✓ Logged in to github.com account digivasserver-ai (GITHUB_TOKEN)"**
+2. `git push` → `7708b937..b45fa77e master -> master`, a **clean fast-forward** (local was
+   ahead, not diverged, so no `--force` was used or needed).
+3. Parity read **from the remotes**, not from tracking refs: local `b45fa77e` = GitHub
+   `b45fa77e` = GitLab `b45fa77e` — **all three equal**.
+4. Tags: 143 local, **143 on GitHub** (counted with `ls-remote`, which is not paginated; the
+   REST API caps at 100 per page and had been reporting `100` for both mirrors, which is a
+   pagination artefact and not a gap).
+
+### Two things worth keeping from the fix
+
+**`gh api` and `git push` used different credentials.** A fresh shell still inherited the
+*old* env token, so `gh api` kept answering `401 Bad credentials` while `github_sync.sh` -
+which sources `/root/.profile` - succeeded. Rotating the value on disk does not rotate it in
+an already-running process's environment. Any verification after a rotation must source the
+file first, or it will read as "still broken".
+
+**Tag pushes are partially destructive if you let them be.** `git push origin --tags` pushed
+the 43 missing tags, then reported `! [rejected] ... (already exists)` for four whose local
+and remote commits differ, and exited non-zero. Moving those requires a force, which F-016b
+forbids — a published tag is a published ref. The correct action was to push only the
+genuinely missing refs (43) and leave the 4 divergent ones pointing where their mirrors put
+them. `ls-remote --tags` first, then push the difference.
+
+The GitHub mirror is no longer behind. The `github_sync.sh` rc=1 failure count in
+`audit.jsonl` should now stop growing; that is the independent check.
