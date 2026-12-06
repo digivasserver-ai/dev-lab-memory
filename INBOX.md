@@ -924,3 +924,36 @@ Do not repeat:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not read a null/empty result as a match; empty probe = INCONCLUSIVE, never "zero"
+## 2026-12-06T21:26:58Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B, Android 17/SDK 37
+- 36 watchdog services supervised, Tailscale 100.76.192.70, both GitHub+GitLab mirrors in sync
+- Signal-36 protections (trap '' 36) in place per F-010, memory layer active
+- Session opened with relay/forkcheck discussion, modes cycling (absent → back up)
+
+**What was asked for:**
+- Explore terminal relay/pipeline functionality and session continuity in build mode
+- Discuss tmux and session management in proot/Termux context
+- Investigate SELinux domain transitions in proot/Termux setup
+- Forkcheck self-assessment: "did you fork from the main request?" — no answer received
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (7+ user turns)
+- Relay handoff entry written to this file per INBOX.md house style
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: terminal relay/pipeline exploration, tmux discussion, SELinux considerations
+
+**Open threads:**
+- Terminal dictionary/relay functionality not fully completed
+- SELinux domain transition capabilities in proot not verified
+- tmux session management in proot environment not resolved
+- Forkcheck: main request fork status undetermined (3× no answer)
+- Signal-36 root cause still UNVERIFIED — mitigations (trap '' 36, retries in parent) in place
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell

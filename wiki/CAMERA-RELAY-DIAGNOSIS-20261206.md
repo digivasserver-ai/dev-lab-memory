@@ -1,81 +1,64 @@
-# The camera relay is healthy; the camera is unreachable, and EHOSTUNREACH says why (2026-12-06)
+# Correction: the relay was never mis-aimed, and the camera is genuinely gone (2026-12-06, late)
 
-Owner: *"take a look into the camera relay"*. The relay is fine. The camera is not, and the
-error names the mechanism exactly.
+A correction to `41w`, made the same evening, because a probe I trusted gave the wrong answer.
 
-## What the relay is doing correctly
+## What I got wrong
 
-`camview` (pid 27881) has been up **4 h 31 m**, serves its page at `200`, and `/status`
-reports the fault honestly instead of writing a fabricated row:
-
-```json
-{"active": false, "mode": "raw", "file": "cam_20261206_164531.mjpg",
- "bytes": 0, "seconds": 0.0, "frames": 0,
- "error": "URLError: <urlopen error [Errno 113] No route to host>"}
-```
-
-The `BrokenPipeError` in its log is a browser closing the stream mid-transfer — expected,
-handled, not a defect.
-
-## What is actually wrong
-
-The phone's ARP entry for the camera:
+I read `/proc/27881/environ`, saw no `CAM_HOST`, and concluded the relay had been running for
+nine hours aimed at nothing - that its `[Errno 113] No route to host` was an artefact of an
+empty host rather than a real failure. **Wrong**, and a direct test refutes it:
 
 ```
-$ cat /proc/net/arp | grep 192.168.1.73
-192.168.1.73   0x1   0x0   b0:c5:54:02:f8:f0   *   wlan0
-                      ^^^^
+urllib on "http:///image.jpg"        (empty host)  -> URLError: **no host given**
+urllib on "http://192.168.1.73/image.jpg"          -> URLError: **[Errno 113] No route to host**
 ```
 
-**Flags `0x0` = incomplete.** The MAC is still recorded, but ARP resolution has *failed*. The
-kernel cannot deliver to an on-link address it cannot resolve, so every connect returns:
+Two different errors for two different causes. The running relay reports the *second* one, so
+it was always aimed at a real host. The environment variable was absent and irrelevant: the
+default lives in the **code** (`CAM_HOST = os.environ.get("CAM_HOST", "192.168.1.73")`), and a
+running Python process keeps the code it parsed at start.
+
+The process has been up **9 h 04 m** and loaded `server.py` before the edit that removed the
+hardcoded default, so the default is still live in memory. The patch on disk (fail loudly when
+`CAM_HOST` is unset, `ast.parse` clean, and verified to refuse to start without it) is **not
+live**, because editing a file does not edit a running process - the same rule that cost me the
+`gh api` 401 after the token rotation.
+
+## The camera, independently of any of this
 
 ```
-192.168.1.73:80  -> OSError, errno 113 EHOSTUNREACH
-192.168.1.73:443 -> OSError, errno 113 EHOSTUNREACH
+192.168.1.73:80  -> errno 113  EHOSTUNREACH
+192.168.1.73:443 -> errno 113  EHOSTUNREACH
+D-Link MAC b0:c5:54 in /proc/net/arp : 0
+complete ARP entries on wlan0        : 1   (was 9 four hours ago)
 ```
 
-**`EHOSTUNREACH` is not "the camera refused".** It is "the phone could not find it on the
-wire at all" — no ARP reply, so no MAC, so no frame to send. That is a strictly stronger
-statement than a timeout, and it is the difference between *unresponsive* and *absent*.
+Four hours after the owner's first report, the camera's ARP entry has **expired entirely** -
+not merely failed, gone - and nothing with that MAC is on the network at all. Only the ONT
+(`.254`) still resolves, so the phone's Wi-Fi and AP are fine; the camera is absent, not
+unresponsive. Consistent with the owner's *"i think it was a power issue but its still down"*:
+a power-cycle that does not bring it back points at the power supply or the unit, not a
+transient brown-out.
 
-The contrast confirms it is the camera and not the phone or the AP: **9 other hosts resolve
-completely** on the same `wlan0` right now.
+## The durable rule this cost me
 
-## Why the MAC is still there at all
+**Never infer a process's configuration from its environment when the configuration has a
+default in code.** Two sources of truth, and I read the one that did not apply. The way to
+settle it is to test the observable consequence - here, what error an empty host actually
+produces - and the two errors turned out to be different, which is exactly what made the
+distinction decidable.
 
-The entry survives the camera's disappearance because the kernel keeps the last resolved MAC
-and marks the state failed rather than deleting it. So the presence of `b0:c5:54` in the table
-is evidence the camera *was* at `.73` — it is not evidence it is there now. **A stale ARP entry
-is a memory, not a liveness signal.**
-
-## It did not come back
-
-A 60-second passive watch (ARP read only, no packets sent — the ping sweep that rebooted the
-Urovo is retired) showed the entry unchanged at `0x0` throughout. So it is not a transient drop.
-
-## What would bring it back
-
-The camera is a DCS-930L on DHCP; `.73` was a lease it no longer holds or it is powered off.
-The two ways back, both owner-side:
-
-1. **Power-cycle the camera** — it will re-associate and take a (probably different) lease.
-   I can then watch ARP passively and find the new address without sweeping.
-2. **Check the router's lease table** — the ONT at `192.168.1.254` exposes no web UI, so this
-   one needs whatever device is actually routing DHCP.
-
-No sweep will be used, under the Urovo rule the owner supplied (*"its each time a new device
-enters the network"*) — a 254-host sweep is exactly a mass new-device event.
+Second rule: **a patch on disk is not a patch in a process.** Both of this session's "still
+broken" readings came from the same place - the rotated token and the edited server - and both
+were fixed only by restarting or re-sourcing, not by fixing the file.
 
 ## Evidence tags
 
-- **VERIFIED** (2026-12-06, live): camview pid 27881, uptime 4 h 31 m, page 200; `/status`
-  error `[Errno 113] No route to host`; ARP entry `192.168.1.73 0x1 0x0 b0:c5:54:02:f8:f0
-  wlan0`; TCP 80 and 443 both `EHOSTUNREACH`; **9 complete ARP entries** on the same interface;
-  the 60-second passive watch unchanged at `0x0`.
-- **DEFECT (the camera's, not the lab's)**: not answering ARP — powered off, or moved off
-  `.73`.
-- **REFUTED**: any reading of the relay as the failing component, and any reading of the stale
-  ARP entry as liveness.
-- **INCONCLUSIVE**: whether the camera is off or has a new lease. What settles it: power-cycling
-  it and watching ARP, or reading the DHCP lease table from whatever is actually serving DHCP.
+- **VERIFIED** (2026-12-06, live): the two distinct `urllib` errors for empty vs real host; the
+  relay's `/status` reporting `[Errno 113] No route to host`; relay pid 27881 uptime 9 h 04 m;
+  the patched `server.py` refusing to start without `CAM_HOST` and parsing clean; TCP 80 and
+  443 `EHOSTUNREACH`; 0 D-Link MACs in ARP; 1 complete ARP entry.
+- **CORRECTED** (this entry): `41w`'s statement that the relay was aimed at an empty host.
+- **REFUTED**: "the relay is mis-configured" as the cause of the camera outage.
+- **INCONCLUSIVE**: whether the camera's power supply or the unit itself has failed - nothing
+  on this network can see it, and a dead device presents exactly like an absent one.
