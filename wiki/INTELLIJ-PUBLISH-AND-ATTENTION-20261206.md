@@ -76,20 +76,112 @@ either an X bearer token exists or someone logs an X session into the tbp browse
 - `gh api commits/<branch>` plus `git show origin/<branch>:<path>` are independent of the
   push's own output; the contents API is not (30 s+ stale reads).
 
+## The push that was blocked, and the defect it caught — DEFECT-67
+
+The first `--push-only` after the wiki commit **refused to push**:
+
+```
+4:HEAD:wiki/CAMERA-RELAY-DIAGNOSIS-20261206.md:3
+5:HEAD:wiki/CAMERA-RELAY-DIAGNOSIS-20261206.md:53
+push-only blocked (secret scan of HEAD)
+```
+
+A **live camera WPA passphrase** was sitting in plaintext in two tracked files:
+`wiki/CAMERA-RELAY-DIAGNOSIS-20261206.md` (2 occurrences) and `DEV-PAPERS.md` (1, in the
+always-loaded index). Introduced by local commit `fcc95229` *from the 22:59 auto-scan*, i.e.
+**after** the mirror tip `bc42a92e` — so the leak was **local only and never published**.
+
+Because it was unpublished, it could be removed rather than merely noted:
+
+1. Redacted both files atomically (`tmp` + `os.replace`, mode preserved) to
+   `<REDACTED-WPA-PASSPHRASE>`.
+2. Rewrote the 5 unpublished commits with `git filter-branch --tree-filter` over
+   `bc42a92e..HEAD`, so the value never enters a pushed object.
+3. Deleted `refs/original`, expired the reflog, `git gc --prune=now`.
+4. Proved absence, not assumed it: iterating **every commit in the range** and grepping each
+   tree returned **0** hits, and the tip tree is clean.
+
+Two mechanics that cost time:
+
+- `filter-branch` refuses a dirty tree, and this repo is *never* clean — the AI memory layer
+  appends to `ai_state_v2.json`, `audit.jsonl`, `observations.jsonl`, `ai_reasoning.jsonl`
+  continuously. They had to be committed first (which is what the loop does anyway).
+- My first wrapper printed `filter rc=0` while the filter had **failed**, because it piped to
+  `tail` — the exit status was tail's. `set -o pipefail` + `${PIPESTATUS[0]}` fixed it. This
+  is the same "tail swallows the exit code" class already recorded in PLAYBOOK.
+
+Note for the record: the passphrase's git exposure is now zero, but the value did reach this
+session's chat log, so rotating it remains cheap insurance — **owner action**, and the camera
+is offline, so there is no hurry.
+
+## Share cards: built, then deliberately NOT published
+
+The site had **`og:image` on no page at all**, which means every share of any article on X,
+WhatsApp, Slack or Discord renders an image-less link — a real cost for an "get attention"
+ask. `robots.txt` is fine (`Allow: /`, sitemap listed) and no page sets a blocking `robots`
+meta, so indexability was never the problem; the share card was.
+
+Two 1200×630 cards were rendered **deterministically** from the site's own palette with
+ImageMagick (not an image model): `#1e1e2e` background, `#ff79c6` accent bar, Noto Sans, the
+kicker / title / domain / wordmark. They were wired in, then **reverted**, because:
+
+```
+EVIDENCE GATE FAILED - not committing (2 finding(s)):
+  evidence-extension assets/og-default.png  (binary/evidence artifact)
+  evidence-extension assets/og-intellij.png (binary/evidence artifact)
+```
+
+`check_evidence.sh` blocks images **by extension** (`.png|jpe?g|gif|bmp|webp|ico|…`) and
+binaries by magic — so **no raster asset can enter a gated repo at all**, and it cannot tell a
+designed card from a screenshot. The hard rule is that this gate is never bypassed, so the
+correct action was not to route around it. A broken `og:image` (meta present, file 404) is
+worse than none, so the meta was reverted and the tree returned **byte-identical** to the
+published commit.
+
+The cards are preserved outside git with hashes, ready to upload by hand:
+
+```
+/root/artifacts/site-cards/og-intellij.png  8ebfad12adc0e97a246d591ada0cb1dc8ef0dd6a3bc3a01b35756b3c36195066  69 848 B
+/root/artifacts/site-cards/og-default.png   cc759ec95c5a7506eab248a7633e645a8c1962a30c50185bd2d7163086d471d6  76 812 B
+```
+
+**Owner decision needed**, one of three:
+1. keep share cards off the site (status quo — nothing broken, no cards);
+2. allow a narrow, explicit asset allowance for the site repo (e.g. `assets/*.png` declared
+   in the gate as designed assets, not captures);
+3. publish the cards by hand where no gate applies (X's own uploader when posting).
+
+## Also fixed: a feed date in the future
+
+The first push stamped the new entry `2026-12-06T23:30:00Z` — a time that had not happened
+(commit time `23:00:19Z`). A feed date is a claim and it should not be in the future. Corrected
+to `23:00:19Z` in `4b02d3c` and verified live: every `<published>`/`<updated>` in the served
+feed is now in the past.
+
 ## Open
 
-- The site's `index.html` still carries `article:published_time`-style dates and an X handle
-  `@DIGIvasCoNNeCt`; nothing verifies that handle is the owner's live account.
+- **Share cards** — the decision above is the blocker, not the work.
+- The site's `index.html` carries an X handle `@DIGIvasCoNNeCt`; nothing verifies that handle
+  is the owner's live account.
 - No analytics on the site, so "did it get attention" cannot be measured yet — a counter or a
   Pages request log would be the next honest step.
 - `PROXY-JOURNAL` homepage points at `github.com/digivasserver-ai/PROXY-JOURNAL` (itself)
   rather than the site; left alone deliberately, it is a different audience.
+- No JSON-LD structured data on any page (`application/ld+json` count = 0) — optional, and
+  only worth adding once the share-card question is settled.
 
 ## Tags
 
 - **VERIFIED**: both pushes (API head + fetched tree), article HTTP 200 live (3rd retry),
   repo HTTP 200 unauthenticated, profile bullet in `origin/main`, homepage + topics read back,
-  zero X credentials, publisher gates and queue state, XML/HTML parse, 0 broken internal links.
+  zero X credentials, publisher gates and queue state, XML/HTML parse, 0 broken internal links,
+  the secret absent from **every** commit in the rewritten range (grep per commit, 0 hits),
+  live feed parses with 4 entries and no future dates, `robots.txt` allows crawling, and the
+  gate refusing the PNGs (rc=1, 2 findings).
 - **RECORDED**: the project's measurements as the README states them — I checked the text
-  published, not each number re-measured today.
-- **UNVERIFIED**: whether the X handle is live; whether any attention results.
+  published, not each number re-measured today. Also recorded: the feed's old `23:30:00Z`
+  was served live for ~2 minutes after the fix was pushed (Pages rebuild), then corrected.
+- **UNVERIFIED**: whether the X handle is live; whether any attention results; whether
+  swapping the camera passphrase matters operationally (camera is offline).
+- **DELIBERATELY NOT PUBLISHED**: the two share-card PNGs (gate), and the X posts (no
+  credential and no route — evidence above).
