@@ -14174,3 +14174,4 @@
 {"ts": "2026-12-06T01:23:05Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-12-06T01:23:05Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts": "2026-12-06T01:23:06Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "auto-commit", "result": "ok"}
+{"ts": "2026-12-06T01:23:34Z", "agent": "ai-memory-layer-v2", "action": "git_push_mirror", "detail": "/root/github_sync.sh rc=1: sweep_tmp_leftovers: removed stale ./sessions/terminal_585_20261015_231059.md.tmp.13013\nremote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentic", "result": "error"}
