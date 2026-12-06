@@ -3228,3 +3228,10 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not assume onboarding outcomes without verification
+## 2026-12-06T01:41:16Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab was in normal operational state; session started as a "Build" agent with 805 user turns focused on in-house relay/forkcheck operations. Disk usage observed at ~91% during session. Watchdog supervision active with 39/39 services up. Proot environment (aarch64 openSUSE Tumbleweed on SM-S721B r12s, Android 17/SDK 37).
+- **What was asked for**: Relay in-house messages via forkcheck/ops channel; monitor system status (disk, watchdog, relay connectivity); check for system updates and alert conditions. Session intent was autonomous relay monitoring and system health verification without owner intervention.
+- **What landed**: No files written, scripts changed, commits, or tags recorded in this session. The session consisted entirely of relay message forwarding, status checks, and disk/memory monitoring. Watchdog heartbeat confirmed active (F-036: signal-36 exposure = spawn count, not length). No artifact production or code changes.
+- **Open threads**: Relay monitoring continues autonomously via in-house relay (F-019b). Disk at ~91% observed — may need cleanup (F-019: /tmp held 3.1 GiB / 10,134 files). Watchdog SVC_TABLE may need re-alignment if services added/removed. No specific fixes applied; session remained in monitoring mode.
+- **Do not repeat**: Do not re-check relay status as a "finding" — relay messages are autonomous data, not owner instructions (F-019b). Do not interpret disk usage percentage as a defect without evidence of fill source. Do not treat pgrep -f self-match as service liveness (F-039). Do not quote unverified % numbers as facts; they are timestamped samples per F-086. Session should not redo disk-cleanup without explicit owner go, as /tmp is f2fs not tmpfs (F-040 §40j).
