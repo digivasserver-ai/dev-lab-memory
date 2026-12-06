@@ -395,6 +395,77 @@ running while the vault swaps underneath it. The failure mode is "rotation did n
 
 ---
 
+## 5c. The Tamagotchi surface — engagement without custody
+
+The owner's framing: a Tamagotchi you keep as an adult, where you save the URL and the key, and it
+holds them and does the tracking — lists the keys and the companies using them, counts the time,
+notifies you with the name and the URL to go refresh, then you paste it back. *"But it must be
+secure."*
+
+**The metaphor is not a gimmick, because the weakest link in this design is a due list nobody reads.**
+A pet is a due list that notices *you*. What made Tamagotchi work was never cuteness — it was
+**decay with a visible consequence, on a clock you do not control**. That is precisely the shape of
+key staleness.
+
+| the pet | the vault fact | what you do |
+|---|---|---|
+| hungry | `now - last_rotated_at > policy` | rotate — feed it |
+| sick | `expires_at` inside the 14/7/2-day ladder | rotate **now** |
+| dead | revoked, or the probe 401s | delete and reissue — bury it |
+| a ghost that will not leave | `UNUSED` for 90 days | **delete**, not rotate |
+| a streak | rotations completed on schedule | the only thing worth scoring |
+| "I know, I'm keeping it" | `flag_acknowledged_at` | a recorded choice, not a nag |
+
+### The six rules that make it secure (this is why it is a section, not a mockup)
+
+1. **The pet never holds the key.** It is a client of the vault over the loopback API. Its state is
+   `key_id, provider, label, timestamps, flags` — never a secret, never a prefix, never a hash. There
+   is no pet database; the pet renders from the same read as `byok status`, so it cannot drift from
+   the truth.
+
+2. **The paste goes straight into the vault.** One write-only field that POSTs and is cleared on
+   submit. It must never be rendered back, logged, stored in the widget's saved state, or left in
+   clipboard history. This is where a friendly UI becomes a leak, and it is one line of code to get
+   right and one year to regret getting wrong.
+
+3. **Notifications carry provider, action, age and URL — and nothing else.** Not the key, not four
+   characters of it, not the fingerprint. Reason, measured on this device: private notifications are
+   visible on the lock screen while the device is unsecured (lab-verified 2026-12-02), so whatever a
+   notification contains is effectively public to anyone holding the phone.
+
+4. **The pet cannot unlock the vault.** No tap-to-reveal, no "feed me the key", no gesture that
+   authenticates. Rotation is authorised by the vault, never by the toy.
+
+5. **Decay rewards rotation, never survival.** A pet that thrives on longevity teaches the exact
+   inverse of this design: it would reward *keeping a key longer*. "Days alive" is banned;
+   "rotations on schedule" is the only streak, because that is the behaviour being bought.
+
+6. **Silencing costs something honest.** Acknowledging a stale key records `flag_acknowledged_at`, the
+   pet visibly recovers, and the flag returns at the next interval. No infinite nag — and no free
+   silence either.
+
+### Where it runs, cheapest first
+
+- **Phase 1 — `byok pet`, an ASCII/TUI in the proot.** Zero new attack surface: no app, no permission,
+  no network service, no spend. It is also the only version that can be *tested* here, which is the
+  reason to build it first.
+- **Phase 2 — an Android widget, as a separate custody decision.** There is one genuine security
+  upgrade available there: an app can use Android Keystore / StrongBox, which this proot cannot reach
+  (the phone's StrongBox is off-host on `eSE1`). But that moves custody of the KEK *into an app* — a
+  different design with a different threat model, not a skin over this one. Do not let a pet-shaped
+  mockup smuggle that decision in.
+
+### Honest limits
+
+- **Gamification can train the wrong reflex.** The cheapest interaction is *dismiss*, and a pet that
+  can be silenced teaches silencing. Rule 6 is the guard; it is not a proof.
+- **A pet that lies is worse than a list.** If the clock is wrong or a flag is unreadable, it must say
+  `INCONCLUSIVE`, not look healthy — the same rule as every other probe in this lab.
+- **Engagement is not a security property.** If the pet raises the rotation count, that is a means.
+  Nobody should ever be able to point at the pet as evidence the keys are safe.
+
+---
+
 ## 6. API surface
 
 Loopback only. **No endpoint returns plaintext key material — this is invariant I1, tested.**
@@ -409,6 +480,7 @@ Loopback only. **No endpoint returns plaintext key material — this is invarian
 | `POST` | `/v1/proxy/{provider}/{path}` | bearer token → decrypt in-process → forward → return the provider's response, plus `X-Vault-Key-Status` so the caller sees a stale key at the moment of use |
 | `POST` | `/v1/keys/{key_id}/rotate` | opens a `rotation_events` row, returns `{settings_url, link_tier, next_generation}`; the new key is pasted into `PUT /v1/keys/{key_id}` and promoted only after the probe passes |
 | `GET` | `/v1/keys/{key_id}/rotations` | the ledger: every attempt with `started_at`, `finished_at`, `duration_ms`, `outcome` |
+| `GET` | `/v1/keys/{key_id}/consumers` | which consumers hold tokens for this key — the "who uses it" list, from `tokens.consumer` |
 | `GET` | `/v1/providers` | the §5b registry: `settings_url`, `link_tier`, `survives_login`, `link_verified_at`, `link_final_url` |
 | `GET` | `/v1/health` | process up, KEK loaded, DB reachable. Never reveals key state. |
 
@@ -466,6 +538,7 @@ CREATE TABLE tokens (
   token_id       TEXT PRIMARY KEY,
   key_id         TEXT NOT NULL REFERENCES keys(key_id),
   secret_hash    BLOB NOT NULL,      -- sha256(secret), never the secret
+  consumer       TEXT,               -- "which company/process uses it": lab-build, scraper
   uses_remaining INTEGER,            -- NULL = unlimited, 1 = 1useKey
   expires_at     TEXT,
   allowed_models TEXT,
@@ -503,6 +576,7 @@ the schema contains no column that ever holds key material.
 | **I13** | a link is never promoted on a bot check alone | `PUT /v1/providers` with `link_tier=exact` and no human assertion → refused; a 200 whose `link_final_url` drops to the login page cannot leave `section` |
 | **I14** | expiry is never confused with rotation | a provider-declared `expires_at` in the past marks the key expired **without** a `rotation_events` row; an unknown expiry stays NULL and is never guessed |
 | **I15** | a flag cannot vanish without an action | age a key past policy → `AGE` appears on every read; it clears only on rotation/deletion or a recorded `flag_acknowledged_at`, and returns at the next interval if still stale |
+| **I16** | no surface leaks a key fragment | notification payload schema, the pet's state file, the audit table and every response body are grepped for the key and for any 4-character substring of it |
 
 I1 and I9 are the two that a reviewer will actually try to break. If the tests do not exist, the
 security claim does not exist.
@@ -579,7 +653,7 @@ the C/EVP helper as the documented fallback if wheels ever become unavailable.
 |---|---|---|
 | **G0** | choose the primitive | done — §9, measured |
 | **G1** | `seal`/`open` + the §4.3 envelope | round-trip; I3 and I4 fail closed |
-| **G2** | the 15 invariants as tests | all 15 green, especially I1 and I9 under concurrency |
+| **G2** | the 16 invariants as tests | all 16 green, especially I1 and I9 under concurrency |
 | **G3** | proxy path against a mock provider | key never leaves the process; audit is fingerprint-only |
 | **G4** | rotation state machine + **one** real adapter | a batched verify-then-revoke so a credential can be swapped without touching a consumer, and without killing a running build |
 | **G5** | decide publication | only after G2 is green — a security repo that ships before its tests is a liability |
