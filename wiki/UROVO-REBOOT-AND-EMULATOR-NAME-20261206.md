@@ -15,6 +15,26 @@ for i in $(seq 1 254); do (ping -c1 -W1 192.168.1.$i >/dev/null 2>&1 &) ; done
 rebooted**, and repeated it happens "even wireless". So on this LAN a sweep is not a read-only
 probe: it takes an industrial handheld off the network for as long as its reboot takes.
 
+**UPDATE, 2026-12-06 later the same session — the owner supplied a better mechanism, and the
+evidence backs it.** Owner: *"i know why the urovo restarts, its each time a new device
+enters the network."*
+
+That reframes the cause correctly: it is not that ICMP floods the Urovo, it is that a sweep
+**makes devices appear**. The phone's own ARP table is the evidence — before the sweep it held
+two resolved entries (`.254` the ONT, `.12` the TV); immediately after it held **eleven**
+(`.10 .12 .13 .14 .17 .19 .26 .70 .72 .73 .254`). So one command made **nine hosts appear at
+once**, which under the owner's rule is nine triggers, not one packet storm.
+
+The two explanations do not conflict - the sweep *is* a mass new-device event - but the owner's
+version predicts the general case the mine did not: the D-Link camera joining `Openserve-DDD9`
+at ~12:1x, the Realtek adapter appearing as `eth0`, and the second phone all qualify. So the
+retirement decision stands, and it now stands for the right reason.
+
+**What is NOT yet proved:** the rule itself. Nobody has watched the Urovo reboot in step with a
+controlled single-device join, and a deliberate test costs a reboot every time - it is the
+owner's call, not a probe to run. What would settle it: the reboot timestamps the owner has
+observed, correlated against device-join times on this LAN.
+
 **The method is retired.** What replaces it:
 
 - **`/proc/net/arp` is a pure read** - no packets leave the device. It only lists hosts the
