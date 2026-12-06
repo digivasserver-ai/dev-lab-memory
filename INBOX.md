@@ -3295,3 +3295,41 @@ Dead ends / corrections: None — this was a clean greeting with no false leads 
 - **Open threads**: audit.jsonl has 1 uncommitted line (`ts=2026-11-18T09:49:35Z event=memory_sync`) appended by memory_sync after its own commit — normal append-only churn; the 30-min auto-scan loop will commit it on its next pass. Re-running sync would just append another line in a loop, so left alone deliberately. MASTER_MAP still reads "1 unpushed" from generation time before sync — will refresh on next `master map`/scan.
 
 - **Do not repeat**: Do not interpret "fix" without first checking mirror parity via `git rev-list --left-right --count`. Do not assume mirror parity from a script's own claim — verify independently. Do not commit audit.jsonl manually; memory commits go through sync scripts only. Do not read /proc/uptime as device uptime — it is frozen static in proot (verified: identical across 3s sleep, uptime 124s vs self-reported starttime of 21872s).
+
+## 2026-12-06T17:00:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab on SM-S721B r12s (Galaxy S24 FE), Android 17/SDK 37, proot aarch64 openSUSE Tumbleweed
+- Session focused on AArch64 boundary state, GPU capabilities, and memory modeling corrections
+- Device: r12s, UFS storage, 7.39 GB MemTotal, 6 GiB zram lzo-rle, GPU sgpu present
+- Watchdog healthy (39/39 services up), mirrors syncing, library base running
+
+**What was asked for:**
+- Investigate AArch64 virtual address space layout (39-bit vs 48-bit claims)
+- Verify GPU functional state and vendor identification
+- Correct prior session claims about CPU caps, zRAM, and GPU memory
+- Assess training-corpus self-contradiction problem
+
+**What landed:**
+- Confirmed 39-bit VA space (CONFIG_ARM64_VA_BITS=39, not 48-bit as documented elsewhere)
+- GPU: sgpu device present, Vulkan 1.3 functional (vkVersion 4206592=1.3.0), no readable vendor string (UNNAMED not UNCHARACTERIZED)
+- CPU caps: oscillating minute-to-minute (e.g. cpu0 1728000→1824000→1728000 kHz), not fixed at any single value
+- zram: 12 GiB disksize (stale 6 GiB claim refuted), 4.27x compression, 1.16 GiB resident, SwapFree 8.05 GiB
+- Rampart writer found at y5/c.java:595 (`arrayListZ.set(bVar.d, str)`), 45 persisted keys, jadx invented 2 fake constants (EF1/EF15) not in smali
+- /tmp is f2fs not tmpfs (verified: 525,240 KB drain, stat shows identical block counts)
+- Session notes written with both user+assistant text (SESSION-CALM-COMET-20261202.md, first written with both sides)
+- GPU clock time-series: 0 kHz (286 idle), 252 kHz (166 s), 315 kHz (2 s), 400 kHz (27 s), 450 kHz (50% of 900 max)
+- GPU gralloc: 143 MiB imported from system RAM, no dedicated VRAM
+
+**Open threads:**
+- GPU private memory path unverified (buffers from system RAM only, no GPU-private pool)
+- /tmp/opencode 1.1 GB ELF scan never completed (INCONCLUSIVE, two roots never scanned)
+- Ollama service flapping (HTTP 200/000 oscillating, watchdog backoff 120s not stabilised)
+- Training corpus: 126 assistant turns still said "Android 16" (refuted: Android 17/SDK 37, 2026-12-02)
+
+**Do not repeat:**
+- Do not quote "Android 16" as device version (verified Android 17/SDK 37, adb emulator-5554 getprop)
+- Do not treat /tmp as tmpfs (f2fs on dm-72, proven by fill test: 525,240 KB drained, block counts identical)
+- Do not report CPU cap as fixed (oscillates minute-to-minute; any single read is a timestamped sample)
+- Do not claim GPU has dedicated VRAM (all from system RAM via gralloc, 143 MiB median, no VRAM ledger)
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012, MEMORY-CORE F-012)
