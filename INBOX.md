@@ -1065,3 +1065,36 @@ Do not repeat:
 **Open threads:** TUI designed as read-only observer only — no write-back to SVC_TABLE or watchdog daemon (owner directive: supervised services remain separate); guard design uses hyphenated seed names that normalise to catch duplicates; full doc-based supervisor daemon not built (pasted spec truncated mid-statement, 7 defects identified including `adb_main.sh` case-less wrapper fatal, `sqlite3` CLI missing, `textual` not installed, pip blocked by PEP 668); the 4-tab TUI could be extended with write capabilities if owner authorises.
 
 **Do not repeat:** Do not re-read a truncated spec as complete — the plan agent's 788-line source was cut at `event_type TEXT NOT NULL,`; do not trust `pgrep -f` self-matches (the guard pgrep matched its own shell session); do not assume mirror parity from script claims alone — always verify independently with `git rev-list --count origin/master..master` and the same for gitlab/master; do not skip the `sweep_tmp_leftovers` gate (transient .tmp files can stage between observations); do not write annotated git tags without `-m` flag (earlier savepoint.sh tag failures from missing -m caused editor hang and abort).
+
+## 2026-12-07T12:00:00Z — relayed from Braintrust setup.sh onboarding command (ses_db774963bffeutjJmI1cSF7RG3)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, both GitHub+GitLab mirrors checked for parity
+- Signal-36 protections (trap '' 36) in place per F-010
+
+**What was asked for:**
+- Braintrust CLI install via setup.sh with in_app_onboarding flags
+- Sign-in and first-trace waiting flow
+- Braintrust account setup to highlight skills
+- MPC creation and GitHub contributions
+- CV/PDF generation and file path management
+- Assistant usage review (Gemini/Instinct/Muse) and certifications
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (35 user turns)
+- Braintrust install.sh usage doc parsed and displayed
+- No files written to memory repo, no scripts modified, no commits or tags made
+- User intent documented: Braintrust onboarding, MPC creation, CV/PDF workflow
+
+**Open threads:**
+- Braintrust CLI installation completeness not verified (install script output not captured)
+- GitHub contributions path not actioned (token scope not checked)
+- CV/PDF file path and save location not resolved
+- Assistant usage decision (Gemini/Instinct/Muse) not recorded
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful; "not determinable" is the correct response when data is insufficient
+- Do not include credential-shaped strings, tokens, or keys in any relay entry
