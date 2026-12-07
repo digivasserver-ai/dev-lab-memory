@@ -1048,3 +1048,20 @@ Do not repeat:
 - Do not treat empty/forkcheck probe results as matches (F-012: INCONCLUSIVE, never "zero")
 - Do not quote device-state facts without command provenance (use `getprop`, `dumpsys`, or `adb shell`)
 - Do not assume mirror parity without `git rev-list --count origin/master..master` (F-016b)
+## 2026-12-07T08:26:06Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab watchdog showed 22/22 services up at session start; mirrors GitHub and GitLab were at divergent tips (GitLab one commit behind origin); Termux keeper was alive but guard was absent (the 2026-11-18 hardening not applied); 4 dirty runtime files (AI memory layer state + android_settings.tsv) pending commit; storage_map.db needed refresh; session had started with user messages "hi", "fix", "build mode keeper mode active".
+
+**What was asked for:** Build a 4-tab TUI (Launch/Build/Plan/Sales Rep) to hold process and tasks, mapping all watchdog services onto those tabs, with a guard to catch duplicate service name seeds, plus Termux boot entries for the keeper/guard pattern.
+
+**What landed:**
+- 4-tab TUI (Launch/Build/Plan/Sales) built and working, reading SVC_TABLE rows and mapping 22 watchdog services by tag; read-only observer, single /proc/*/cmdline pass per refresh (signal-36 exposure = spawn count)
+- Termux boot directory populated with 3 entries: `00-wakelock`, `10-devlab` (launches keeper + guard), `20-devlab-ensure` (guard detection logic; not spawned from proot to avoid poisoning real guard pidfile)
+- storage_map.db tables created for TUI data (4 new tables)
+- 7 runtime files committed through sync path (AI memory layer state + android_settings.tsv), final state: HEAD a99922e, origin 0/0, gitlab 0/0 — parity verified both mirrors at same commit
+- Guard implemented to catch duplicate service name seeds (caught 6 of document's 11 seeds as duplicates of already-running services, including WhatsApp bridge / StreamReplaced)
+- Auto-scan sweep_tmp_leftovers gate confirmed working (transient .tmp files staged by loop swept between observations)
+
+**Open threads:** TUI designed as read-only observer only — no write-back to SVC_TABLE or watchdog daemon (owner directive: supervised services remain separate); guard design uses hyphenated seed names that normalise to catch duplicates; full doc-based supervisor daemon not built (pasted spec truncated mid-statement, 7 defects identified including `adb_main.sh` case-less wrapper fatal, `sqlite3` CLI missing, `textual` not installed, pip blocked by PEP 668); the 4-tab TUI could be extended with write capabilities if owner authorises.
+
+**Do not repeat:** Do not re-read a truncated spec as complete — the plan agent's 788-line source was cut at `event_type TEXT NOT NULL,`; do not trust `pgrep -f` self-matches (the guard pgrep matched its own shell session); do not assume mirror parity from script claims alone — always verify independently with `git rev-list --count origin/master..master` and the same for gitlab/master; do not skip the `sweep_tmp_leftovers` gate (transient .tmp files can stage between observations); do not write annotated git tags without `-m` flag (earlier savepoint.sh tag failures from missing -m caused editor hang and abort).
