@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-12-07T01:07:12+0000 | host=aarch64 openSUSE Tumbleweed | root=191G/224G (85%)
+Updated: 2026-12-07T01:25:22+0000 | host=aarch64 openSUSE Tumbleweed | root=191G/224G (85%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -27,8 +27,8 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 | map_mega.py | `/root/map_mega.py` | 2026-10-10 23:32:37 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
 | savepoint.sh | `/root/savepoint.sh` | 2026-12-07 00:53:36 |
-| github_sync.sh | `/root/github_sync.sh` | 2026-12-04 21:19:21 |
-| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-12-04 21:19:21 |
+| github_sync.sh | `/root/github_sync.sh` | 2026-12-07 01:24:34 |
+| gitlab_sync.sh | `/root/gitlab_sync.sh` | 2026-12-07 01:24:34 |
 | master_map.sh | `/root/master_map.sh` | 2026-11-27 01:22:20 |
 | memory_sync.sh | `/root/memory_sync.sh` | 2026-11-17 17:03:33 |
 | devlab_init.sh | `/root/devlab_init.sh` | 2026-11-23 19:40:51 |
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 32113 |
+| files | 32117 |
 | sessions | 48 |
 | mega_files | 15404 |
 
-- last local scan: 4158 @ 2026-12-07T00:54:08+00:00
-- last mega scan: 4157 @ 2026-12-07T00:49:45+00:00
+- last local scan: 4160 @ 2026-12-07T01:19:47+00:00
+- last mega scan: 4158 @ 2026-12-07T01:07:24+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,7 +72,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 12655, pending: 0 uncommitted file(s), 2 unpushed commit(s) vs gitlab/master
+- commits: 12660, pending: 0 uncommitted file(s), 2 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261206_130119 savepoint-20261206_151257 snap-20260930_203248-clean
 
