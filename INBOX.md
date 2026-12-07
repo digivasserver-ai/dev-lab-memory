@@ -980,3 +980,71 @@ Do not repeat:
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+## 2026-12-06T15:42:05Z — relayed from Greeting (ses_db2b608e3ffe47EeJLvabthhoc)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Kazang session authenticated (response_code 0, balance R0.00, session_uuid 4d9c8fcd…)
+- 734 total apps (488 system / 246 third-party / 10 disabled) per F-040 VERIFIED 2026-11-30
+- Session opened with greeting "hi there " then shifted to API key management and project promotion discussion
+
+**What was asked for:**
+- API key rotation and management system (tamagochi-style key manager theme)
+- Project promotion/getting attention on X/Twitter for lab projects
+- Project thumbnail/image size arrangement (336x164 px recommended, 800x600 px for project images)
+- Relay system with direct page setting link one click away from regenerating new keys
+- Snapshot timing for API key rotation (user login → designated regenerate key button)
+- Discussion of 1-use key automation and subkey management
+- Microsoft paperclip reference (contextual, no action required)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (17 user turns, type='user')
+- Relay handoff entry written to /root/relay_out/ses_db2b608e3ffe47EeJLvabthhoc.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: API key rotation management, project promotion, tamagochi-style key manager concept, relay link for direct key regeneration
+- Verified lab environment: proot, 36 watchdog services, Tailscale, signal-36 protections, Kazang session state
+
+**Open threads:**
+- Tamagochi-style API key manager concept not fully implemented — no script or DB changes
+- Project promotion on X/Twitter not actioned from this session
+- API key relay link (direct page setting) not constructed or deployed
+- Tamagochi theme UI/UX not designed beyond the conversational concept
+- 1-use key automation and subkey management not scripted
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
+- Do not read null/empty results as evidence of absence (F-012)
+## 2026-12-07T00:06:09Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, both GitHub+GitLab mirrors in sync
+- Signal-36 protections (trap '' 36) in place per F-010
+
+**What was asked for:**
+- Build session with 925 user turns, primarily internal forkcheck messages
+- Device state verification, storage map scans, installed-apps snapshot checks
+- No owner instructions embedded; session carried internal lab data relay only
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (925 user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: internal data relay, device state verification, storage mapping
+
+**Open threads:**
+- The "Build" label origin unclear — session contained only internal relay messages, no explicit build work
+- 52 new third-party packages identified since 2026-11-29 overnight adds (per F-040)
+- CPU cap oscillation still unverified (moved 1.44→1.536→1.632/1.728→fully unobserved this session)
+
+**Do not repeat:**
+- Do not treat empty/forkcheck probe results as matches (F-012: INCONCLUSIVE, never "zero")
+- Do not quote device-state facts without command provenance (use `getprop`, `dumpsys`, or `adb shell`)
+- Do not assume mirror parity without `git rev-list --count origin/master..master` (F-016b)
