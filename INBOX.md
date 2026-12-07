@@ -1445,3 +1445,14 @@ Do not repeat:
 - Do not use `pkill -f` or plain `grep` for `loop_watchdog`/`wedgewatch` — both match own command line and SIGTERM the shell (DEFECT-13)
 - Do not read a null/empty result as a match: `glab api ... --jq` returns empty body plus `ERROR` on success-adjacent calls; pipe through `head -c` before concluding drift
 - Do not treat an empty or killed probe as a match — it is INCONCLUSIVE per F-012
+## 2026-12-05T19:30:00Z — relayed from Greeting (ses_dae316807ffeukrTrTPHthjMSO)
+
+**Context:** Lab active, Samsung SM-S721B/Android 17/SDK 37, 36 watchdog services, Tailscale 100.76.192.70, signal-36 trap in place, GitHub+GitLab mirrors in sync.
+
+**What was asked for:** User busy on another terminal, crash recovery, explore terminal relay/pipeline, build offline GGUF model, test MPC braintrust, GPU from wildfire device, new "ginnypig" phone, ELF patching, root capabilities via termux/proot, knollage doc reference.
+
+**What landed:** Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (40 user turns); relay handoff entry written per INBOX.md house style; no repo changes, no scripts modified, no commits/tags.
+
+**Open threads:** ELF patching capabilities, root access via termux/proot verification, GPU wildfire functionality, MPC braintrust test results, GGUF model building dataset/training path.
+
+**Do not repeat:** Do not manufacture findings about root/ELF capabilities without verification; do not repeat unverified community page claims; do not assume termux capabilities without lab verification; empty/killed probes are INCONCLUSIVE (F-012).
