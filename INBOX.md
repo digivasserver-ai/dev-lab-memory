@@ -1307,3 +1307,38 @@ Do not repeat:
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-05T02:10:00Z — relayed from Greeting (ses_dadf2a22fffe95qhQx3jRBdtMc)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Session opened with greeting messages, shifted to device specs and ADB discussion
+- Kazang session authenticated (response_code 0, balance R0.00, session_uuid 4d9c8fcd…)
+- 734 total apps (488 system / 246 third-party / 10 disabled) per F-040 refreshed 2026-11-30
+
+**What was asked for:**
+- Greeting/hello session to test presence and basic device awareness
+- Discussion of device specifications (HTC Wildfire E8)
+- ADB wireless connectivity setup and pairing
+- Performance optimization: freezing apps, killing tasks, CPU clock ranges
+- GPU comparison between devices
+- Termux/phone package management (installing/removing apps)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (21 user turns)
+- Relay handoff entry written per house style (INBOX.md) to /root/relay_out/ses_dadf2a22fffe95qhQx3jRBdtMc.md
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: session onboarding with device discussion, ADB, performance tuning
+
+**Open threads:**
+- Terminal dictionary/relay functionality not fully completed
+- SELinux domain transition capabilities in proot not verified
+- tmux session management in proot environment not resolved
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
