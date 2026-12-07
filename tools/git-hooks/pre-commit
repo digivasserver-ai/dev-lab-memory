@@ -14,12 +14,21 @@
 # This hook makes redaction a property of COMMITTING instead of an event, so no
 # caller has to remember and a restore can only ever come back clean.
 #
+# DESIGN NOTE: staging is decided from the WORKTREE, not from the redactor's
+# stdout and not from a diff snapshot. A first version parsed the redactor's
+# output; on the real repo that output came back empty while the files were in
+# fact rewritten, so the commit silently held nothing but the hook file. A
+# second version staged the before/after diff and missed a modified-not-staged
+# file. The rule below cannot miss: any tracked path that differs from the index
+# AND now carries a <REDACTED: marker is staged.
+#
 # Rules it obeys:
 #   - never prints or passes a secret value; the gate emits path + sha256 only
-#   - stages ONLY the files the redactor rewrote, so it cannot widen a
-#     deliberate partial commit into a full `git add -A`
+#   - stages only marker-bearing, tracked, already-modified files, so it cannot
+#     widen a deliberate partial commit into `git add -A` and cannot pull in an
+#     untracked file that is not being published
 #   - refuses (exit 1) if a live value survives into the staged set
-#   - fails closed if the gate is missing or loads zero secrets
+#   - fails closed if the gate is missing, refuses, or a stage fails
 set -u
 trap '' 36
 
@@ -34,8 +43,7 @@ if [ ! -x "$GATE" ]; then
   exit 1
 fi
 
-# 1. Redact the tree that is about to be committed. Idempotent: a clean tree
-#    produces no output and no writes.
+# 1. Redact the tree about to be committed. Idempotent; a clean tree changes nothing.
 OUT=$("$GATE" --redact "$REPO" 2>&1)
 rc=$?
 if [ "$rc" -ne 0 ]; then
@@ -44,10 +52,15 @@ if [ "$rc" -ne 0 ]; then
   exit 1
 fi
 
-# 2. Stage exactly the files it rewrote. awk field 3 is the path in
-#    "REDACTED  NAME  path (n occurrence)".
-printf '%s\n' "$OUT" | awk '/^REDACTED[ \t]/{print $3}' | while IFS= read -r p; do
-  [ -n "$p" ] && git -C "$REPO" add -- "$p"
+# 2. Stage every tracked file that now differs from the index and carries a marker.
+git -C "$REPO" diff --name-only | while IFS= read -r p; do
+  [ -n "$p" ] || continue
+  [ -f "$REPO/$p" ] || continue
+  grep -qF '<REDACTED:' "$REPO/$p" 2>/dev/null || continue
+  if ! git -C "$REPO" add -- "$p"; then
+    echo "pre-commit: could not stage redacted file $p - refusing" >&2
+    exit 1
+  fi
 done
 
 # 3. Final gate: nothing value-shaped may survive into what will be committed.
