@@ -1399,3 +1399,14 @@ Do not repeat:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
+## 2026-12-07T22:04:47Z — relayed from Greeting (ses_dae316807ffeukrTrTPHthjMSO)
+
+- Context: Lab in normal operating state; SM-S721B r12s phone, Android 17/SDK 37, proot environment. Memory layer active, mirrors syncing, watchdog supervising 36+ services. No active defects at session start.
+
+- What was asked for: User greeted and asked about picking up prior work, MPC braintrust functionality, using GPU from a new "wildfire" device after game install, and confirmed a new device in house (a phone for their son, described as a "ginnypig").
+
+- What landed: No files written, no scripts changed, no commits or tags. Session was a conversational handoff relay — intent was to continue prior work and explore MPC/gpu capabilities, but no operational output was produced.
+
+- Open threads: User wanted to continue MPC braintrust functionality, test GPU usage on the new device, and set up the new phone. These remain unverified — no actions taken from this relay.
+
+- Do not repeat: This session produced no determinable outcomes; next relay should avoid assuming prior work context without explicit evidence. No credentials, tokens, or keys were involved.
