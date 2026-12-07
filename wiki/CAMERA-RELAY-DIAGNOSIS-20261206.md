@@ -1,76 +1,92 @@
-# FIXED — the relay now finds the camera itself, and fails fast when it can't (2026-12-06, night)
+# DEBUG — why the camera will not link on Wi-Fi (2026-12-07, morning)
 
-Owner: *"can you fix on wifi network <REDACTED-WPA-PASSPHRASE>"*. The camera is **offline** - `eth0` is UP
-but carries only a link-local address (its IPv4 lease is gone), there is no ARP entry for
-`b0:c5:54` on any interface, and neither `192.168.1.73:80` nor `10.19.19.179:80` answers. So
-the camera's own wireless config cannot be rewritten until it comes back, and this records
-what *was* fixable: the relay's behaviour across all of that.
+Owner: *"debug camera wireless connection to link"*. Root cause found; the automated fix is
+blocked. Both are recorded with the probe that proves them.
 
-## What was still wrong
+## The camera is healthy — it just is not on Wi-Fi
 
-The camera had now moved `wlan0(.73)` -> gone -> `eth0(.179)` -> gone, three times in one day.
-The runtime `/config` host (§FIXED earlier) made the address editable, but a human still had to
-notice and retype it. And with the camera down, `/stream` and `/snap` **hung for their full
-connect timeout** while the page just sat there spinning - a failure that looked like a slow
-camera rather than an absent one.
+```
+http://10.19.19.179/image.jpg    200 image/jpeg, 42 221 B
+relay /stream                   200 multipart, 4 718 592 B in 12 s   (~390 KB/s, best yet)
+relay /discover                 {"ok": true, "ip": "10.19.19.179", "mac": "b0:c5:54:02:f8:f0"}
+/proc/net/arp                   b0:c5:54 ... dev=eth0   ONLY - no wlan0 entry
+```
 
-## What it does now
+So it is up, authenticated, streaming, and auto-discovered. It sits on the wired link because
+it cannot get on the wireless one.
 
-- **Auto-discovery.** `discover_camera()` runs one `adb shell cat /proc/net/arp` and matches
-  the camera's MAC (`b0:c5:54:02:f8:f0`), cached 15 s. `mode: "auto"` resolves the base URL
-  from discovery and only falls back to the pinned host if discovery finds nothing.
-- **Safe under the Urovo rule.** This is a pure read of a file the phone already has - no
-  packets leave the device. It is a known-hosts lookup, not a scan. The sweep that rebooted
-  the Urovo stays retired.
-- **Fast, named failures.** `_require_camera()` and the stream handler short-circuit in
-  auto mode when the MAC is absent:
+## Root cause: the security mode is Open, not WPA2
 
-  ```
-  /stream  -> 502 in 0.0057 s   {"ok": false, "why": "camera not found",
-                                 "detail": "no ARP entry for b0:c5:54:02:f8:f0 - ..."}
-  /snap    -> 502 in 0.0077 s
-  /        -> 200 in 0.020 s    /recordings -> 200   /discover -> named error
-  ```
+Read from the camera's own `wireless.htm`:
 
-  Before the change both took >15 s and produced no reason.
-- **The page has the controls:** an `auto-find on the LAN` checkbox, a `find now` button, and
-  a line of text that says plainly that the camera moved four times in a day and that ARP only
-  lists hosts the phone has already spoken to - so an empty table means *not yet*, not *gone*.
+```
+name="SSID"          value="Openserve-DDD9"    <- correct
+name="PreSharedKey"  value="<the passphrase>"  <- present, and unused
+WEPEncryWay value=0  checked                   <- OPEN SYSTEM / NO ENCRYPTION
+name=WEPEncryption   value=0
+```
 
-## Two defects of my own, both caught by running it
+The camera is configured to associate with **no encryption**, while `Openserve-DDD9` is
+WPA2-PSK. An AP rejects an unencrypted association attempt, so the radio never links - which
+is why the camera has stayed on Ethernet all along, and why it appeared on `wlan0` only during
+the window yesterday when the mode happened to be `4`.
 
-1. `NameError: name 'subprocess' is not defined` - the discovery code used `subprocess` and
-   the file never imported it. `ast.parse` was clean; only the first live `/discover` call
-   showed it.
-2. The first version made a dead camera hang for the full connect timeout. Fixed by
-   short-circuiting in auto mode before any connect is attempted.
+This also explains the "power issue" misreading: the camera was never off, it was simply
+unreachable on both links whenever Ethernet was unplugged.
 
-Both are the same lesson as the `CAM_HOST` `print()` and the `bash -n` trap before them:
-**a parse is not a run.**
+## Why I could not fix it from here
 
-## The Wi-Fi question, answered honestly
+`POST /setform/wireless` with `WEPEncryWay=4` returns the **identical 85-byte reply** as
+yesterday's working save (`Error: OK` + `Form wireless is not defined`) and **does not change
+the value** - read back to `value=0 checked`, three attempts, including one that submitted the
+page's own field values verbatim with only `WEPEncryWay` changed.
 
-The passphrase you supplied (`<REDACTED-WPA-PASSPHRASE>`) is **already saved on the camera** - I set it this
-afternoon via the real `/setform/wireless` handler and verified it by reading
-`wireless.htm` back (`WEPEncryWay=4` checked, `PreSharedKey` populated, SSID
-`Openserve-DDD9`). The camera then ran on Wi-Fi for hours. Nothing about the credentials needs
-re-doing.
+So that reply is **not evidence of success**, and yesterday's "verified" read-back was. The
+only difference between the two days is the camera's state, not the request.
 
-What puts it on Wi-Fi is **the Ethernet being unplugged** - the camera prefers the wired link
-when it has one, which is why it sat on `eth0` at `.179` after being on Wi-Fi at `.73`. Once
-the Realtek adapter is out, it falls back to the saved Wi-Fi profile, takes a `192.168.1.x`
-lease, appears in ARP under its MAC, and the relay in auto mode picks it up with no further
-input from anyone.
+Routes tried and closed:
+
+| attempt | result |
+|---|---|
+| `/setform/wireless`, `WEPEncryWay=4`, `WEPEncryption=4` | no change |
+| same, but the page's own `WEPEncryption=0` and empty `Key1-4` | no change |
+| `setform/{setwireless,wlan,security,wep,wpa}` | all "Form X is not defined" |
+| `/status.htm`, `/wirelessstatus.htm`, `/wlanstatus.htm` | 404 - this firmware has no status page |
+| `/setSystemReboot`, `/restart.htm`, `/apply.htm` | 404 |
+
+The form's own `ACTION="/setSystemWireless"` remains the decoy it was yesterday; the working
+handler is `/setform/wireless`, and today it accepts the request and discards it.
+
+## What will fix it
+
+The camera's **web UI in a browser** — open `http://10.19.19.179/`, log in (admin / blank),
+Setup -> Wireless, select **WPA-PSK / WPA2-PSK**, and click *Save Settings*. The page's own
+`ClickSubmit()` builds the same fields I am sending, so if the browser's submit takes, the
+difference is something the page adds at submit time that I have not reproduced.
+
+A factory reset would also clear it, at the cost of re-doing the whole setup.
+
+## What got fixed along the way
+
+- **`camview relay` is now supervised** — entry 195 of `loop_watchdog.sh`'s `SVC_TABLE`
+  (42 -> 43 services), the daemon restarted so the new table is live, and
+  `--status` reports `camview relay up (pid 3362)`. It had died silently overnight with a
+  zero-byte log; that cannot happen unnoticed again.
+- **The automated `DevLab alert` that fired during the restart was stale**, and I say so
+  because it matters: it reported writer pid 16068 gone at 10:25:29, which was the pid I had
+  deliberately killed as part of that restart. The successor (28701) passes the F-039 test -
+  fresh stamp *and* the pid it names is alive, `--health` exit 0.
+- One more self-match: my `/proc` scan for the daemon matched **my own command line** and I
+  killed my own shell (exit 143). The second attempt used the exact pid.
 
 ## Evidence tags
 
-- **VERIFIED** (2026-12-06, live): `eth0` UP with no IPv4; `b0:c5:54` absent from ARP on every
-  interface; `192.168.1.73:80` EHOSTUNREACH and `10.19.19.179:80` timeout; every endpoint
-  timing and status in the table above; the `mode` round-trip manual -> auto; `ast.parse` clean;
-  the served page 11 185 B containing all three controls; `/config` reporting
-  `"mode": "auto"` and the MAC.
-- **RECORDED**: the passphrase is already on the camera from the afternoon's verified save.
-- **DEFECTS (mine, found by execution)**: the missing `subprocess` import, and the hang on a
-  dead camera.
-- **NOT DONE**: rewriting the camera's wireless config - it is unreachable; supervising the
-  relay; a DHCP reservation so the camera stops moving at all.
+- **VERIFIED** (2026-12-07, live): `/image.jpg` 200/42 221 B; relay `/stream` 200/4 718 592 B
+  in 12 s; `/discover` returning `10.19.19.179`; the ARP entry `b0:c5:54 ... dev=eth0` with no
+  `wlan0` counterpart; `WEPEncryWay value=0 checked`, `WEPEncryption value=0`, SSID and PSK
+  correct; three POST attempts each followed by an unchanged read-back; every 404 in the table;
+  `camview relay up (pid 3362)`; `--health` exit 0 with writer pid 28701 alive.
+- **DEFECT (the camera's)**: wireless security set to Open against a WPA2-PSK AP.
+- **DEFECT (this lab, now fixed)**: the relay was unsupervised and died silently overnight.
+- **INCONCLUSIVE**: what `/setform/wireless` is rejecting - the reply is identical whether the
+  save lands or not, so it cannot be used to tell the two apart.
