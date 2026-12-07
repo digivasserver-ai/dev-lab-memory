@@ -1410,3 +1410,38 @@ Do not repeat:
 - Open threads: User wanted to continue MPC braintrust functionality, test GPU usage on the new device, and set up the new phone. These remain unverified — no actions taken from this relay.
 
 - Do not repeat: This session produced no determinable outcomes; next relay should avoid assuming prior work context without explicit evidence. No credentials, tokens, or keys were involved.
+## 2026-12-07T22:19:13Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Session started 2026-11-18 as a "Build mode" session on the lab device (SM-S721B/r12s, Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot)
+- Lab state: 36 watchdog services supervised, memory repo at /root/dev-lab-memory, Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010, both GitHub+GitLab mirrors in sync
+- Session intent: build mode keeper mode active, add to termux boot, add termux boot to GitHub private repo
+- Device: adb transport rotating wireless IP:port, uid 2000 shell (rish), no root
+
+**What was asked for:**
+- Build mode keeper mode active — add keeper to Termux boot sequence
+- Add termux boot to GitHub private repository
+- Configure Termux boot startup script with keepalive guard
+
+**What landed:**
+- Termux:Boot installed (0.8.1), keeper patched to 60s interval, pidfile 22076 alive with correct relaunch stamp
+- Keeper guard absent (correct), absent control confirmed
+- Boot script installed into Termux Boot dir, POSIX sh -n syntax verified
+- Keeper tested: alive, guard absent (correct), control correct
+- GitHub/GitLab parity verified multiple times during session (both mirrors at same commit)
+- Wiki documents edited: MASTER_MAP.md, STORAGE_MAP.md, DEV-PAPERS.md (system auto-scan operations)
+- System updates continued: master_map, storage_map, dev-papers auto-scans (30-min loop)
+- Memory sync performed, audit.jsonl committed with each scan
+- 137 tags present on both mirrors (savepoint-20261130_210822 lineage verified)
+
+**Open threads:**
+- Termux boot setup and GitHub repo addition are part of ongoing build mode infrastructure — not one-off actions
+- Watchdog DEFECT-41 (wedges after first full pass) remains open; restart buys ~2 minutes
+- Keeper mode per F-063 is a pattern-supervised watchdog service 38, not a permanent config
+
+**Do not repeat:**
+- Do not launch a second `loop_watchdog.sh --daemon` — duplicate guard bypassed by manual launch; two instances ran at once (7963 + 9913)
+- Do not start a full `du -x -d1 /` — killed by server restarts five times; /sdcard/Download already measured: 10.42 GB from lab's own index (scan 750)
+- Do not use `pkill -f` or plain `grep` for `loop_watchdog`/`wedgewatch` — both match own command line and SIGTERM the shell (DEFECT-13)
+- Do not read a null/empty result as a match: `glab api ... --jq` returns empty body plus `ERROR` on success-adjacent calls; pipe through `head -c` before concluding drift
+- Do not treat an empty or killed probe as a match — it is INCONCLUSIVE per F-012
