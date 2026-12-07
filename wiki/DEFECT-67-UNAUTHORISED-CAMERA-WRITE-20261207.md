@@ -108,3 +108,48 @@ submit time that the POSTs never reproduced.
 **The diagnosis is unaffected**: wireless security is Open while the passphrase sits unused,
 against a WPA2-PSK AP. That is a full 22 802 B read, not a sampling artefact, and it remains
 the reason the camera never associates.
+
+
+---
+
+## RESOLVED — the camera is on Wi-Fi as its main link (2026-12-07, ~17:17)
+
+Owner did the fix in the camera's own web UI after the factory reset, and it worked. Read back
+live:
+
+```
+wireless.htm
+  WirelessDisable value=0 checked   <- wireless ENABLED
+  WEPEncryWay    value=4 checked   <- WPA-PSK / WPA2-PSK
+  SSID           "Openserve-DDD9"
+
+192.168.1.73:80  -> OPEN
+```
+
+So the diagnosis held exactly: it was never power, never the radio hardware, never the relay -
+**wireless disabled** and **security Open**, which are the DCS-930L's factory defaults. Once
+both were corrected the camera associated immediately.
+
+Relay, verified against the new address:
+
+```
+/config  {"ok": true, "host": "192.168.1.73", "mode": "manual", "mac": "b0:c5:54:02:f8:f0"}
+/stream  200 multipart/x-mixed-replace, 1 835 008 B in 15 s
+/snap    200, 7 645 B, sha 7d4ac4f42b754937
+
+and back to mode:auto
+/discover {"ok": true, "ip": "192.168.1.73", "mac": "b0:c5:54:02:f8:f0", "err": ""}
+/stream  200, 1 376 256 B in 12 s
+```
+
+Two points worth keeping:
+
+- **`/discover` returned nothing until the phone had actually spoken to the camera.** ARP only
+  lists hosts already communicated with, so the camera was up before the relay could find it.
+  Pointing at the address manually once populated ARP, after which auto-discovery works. That
+  is the intended order, not a bug.
+- **The relay died once during this and the watchdog restarted it** (16:59:27Z DOWN,
+  16:59:31Z restarted OK, pid 12027) - the supervision added this morning doing its job.
+
+Nothing was written to the camera by me for this resolution. The owner used the browser route,
+which is the path the firmware itself uses.
