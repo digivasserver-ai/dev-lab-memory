@@ -174,13 +174,16 @@ four locations at once.
   `github_sync.sh:145` and has since been **removed** — both scripts parse, both hold zero live
   values, and their `secret_scan()` bodies are identical after comment-stripping
   · **three live credentials in the published TREE** (40 findings / 40 distinct files), redacted and
-  published clean at `78c146dd20be`, verified by `git show origin/master:<path>` showing
-  `<REDACTED:…>` and zero live values, and by the gate reading `--rev origin/master` = 0,
-  `--rev HEAD` = 0, `--tree .` = 0 · **both mirrors, one command, same commit**:
-  `gh api …/branches/master` = `glab api …/branches/master` = local HEAD = `78c146dd20be`
-  · the hook is proven by execution in a throwaway repo against **three live values at once**
-  (staged → redacted in the committed blob; modified-not-staged → redacted in the committed blob;
-  untracked → redacted on disk but absent from the commit).
+  published clean; verified by `git show origin/master:<path>` showing `<REDACTED:…>` and zero live
+  values, and by the gate reading `--rev origin/master` = 0, `--rev HEAD` = 0, `--tree .` = 0
+  · **both mirrors, one command, same commit**: `gh api …/branches/master` =
+  `glab api …/branches/master` = local HEAD at the time of writing. The SHA is deliberately not
+  pinned here — this repo takes a commit every 30 minutes, so a SHA in prose is a timestamped
+  sample; the durable check is the three gate reads above, which must all print 0
+  · the hook is proven by execution in a throwaway repo with three live values at once —
+  staged → redacted in the committed blob; modified-not-staged → redacted in the committed blob;
+  untracked → redacted on disk but absent from the commit; and a document that merely MENTIONS
+  a marker is **not** swept into the commit.
 - **CORRECTED**: the identification in `INTELLIJ-PUBLISH-AND-ATTENTION-20261206.md` and
   `SESSION-CAM-AND-TRANSPORT-20261206.md` — the exposed value is the **Mega account password**,
   not the WPA passphrase. The *exposure* finding in those docs was right; the *name* was wrong,
@@ -231,18 +234,33 @@ every later restore into a re-publication. Redacting once cannot hold.
 belongs to *committing* instead of *an event*, and every caller passes through it — the mapper's
 auto-scan, savepoint, the ai-memory hourly commit, a manual commit.
 
-Two staging strategies failed before the working one, both caught by **executing** the hook:
+**Three** staging strategies failed before the working one, every one caught by **executing** the
+hook rather than reading it:
 
 1. parse the redactor's stdout — on the real repo that output came back **empty** while the files
    were in fact rewritten, so the commit silently contained only the hook file;
 2. stage the before/after `git diff` delta — missed a tracked file that was modified with a value
-   but not staged.
+   but not staged;
+3. stage any modified file carrying a `<REDACTED:` marker — swept an edited doc that merely
+   *mentions* a marker into an unrelated commit, i.e. it widened a deliberate partial commit.
 
-The working rule: **any tracked path that differs from the index AND carries a `<REDACTED:` marker
-is staged.** It cannot miss a file the redactor rewrote, and it cannot pull in an untracked file
-that is not being published. Proven in a throwaway repo with three live values at once —
-staged+leaky committed redacted, modified+leaky committed redacted, untracked+leaky redacted on
-disk but absent from the commit, an unrelated change committed normally.
+The working rule: **stage exactly the tracked files the scanner reported as holding a live value**,
+taken *before* redaction. That is precisely the set that needs fixing and nothing else. Two further
+defects of the same kind surfaced while proving it:
+
+- `exit 1` inside `... | while read -r p` exits only the **subshell**. The hook printed "refusing"
+  and then returned 0, so the commit went through — a guard that cannot fail is not a guard.
+- `--tree <absolute path>` prints **absolute** paths, so `git ls-files --error-unmatch` rejected
+  every entry and the staging loop did nothing while the redaction had already happened on disk.
+  The scan now runs from the repo root and normalises both `./` and the absolute prefix.
+
+It also retries the index lock, because the 30-minute mapper holds it, and **refuses** rather than
+passing if a stage cannot be made: a silent pass here is exactly how a leak gets published.
+
+Proven in a throwaway repo, four cases at once: staged+leaky → committed redacted, live `NONE`;
+modified+leaky → committed redacted, live `NONE`; untracked+leaky → redacted on disk but **absent**
+from the commit; a document that merely mentions a marker → **not** swept in, its edit stays
+uncommitted; an unrelated clean change → committed normally.
 
 Also fixed in the same pass: `secret_scan()` printed `printf '%s\n' "$hits"`, i.e. **the matched
 line text** — so a firing gate wrote the secret it had just caught into `/tmp/map_storage.log`.
