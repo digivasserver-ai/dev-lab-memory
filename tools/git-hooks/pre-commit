@@ -14,21 +14,22 @@
 # This hook makes redaction a property of COMMITTING instead of an event, so no
 # caller has to remember and a restore can only ever come back clean.
 #
-# DESIGN NOTE: staging is decided from the WORKTREE, not from the redactor's
-# stdout and not from a diff snapshot. A first version parsed the redactor's
-# output; on the real repo that output came back empty while the files were in
-# fact rewritten, so the commit silently held nothing but the hook file. A
-# second version staged the before/after diff and missed a modified-not-staged
-# file. The rule below cannot miss: any tracked path that differs from the index
-# AND now carries a <REDACTED: marker is staged.
+# STAGING RULE (three earlier versions failed, each found by executing):
+#   1. parsing the redactor's stdout - on the real repo that output came back
+#      EMPTY while the files were rewritten, so the commit held only the hook;
+#   2. staging a before/after `git diff` delta - missed a modified-not-staged file;
+#   3. staging any file carrying a <REDACTED: marker - pulled in a doc that merely
+#      MENTIONS a marker, widening an unrelated commit.
+# The rule now: the set of files to stage is the set the SCANNER reports as
+# currently holding a live value, taken before redaction. That is exactly the set
+# that needs fixing, and nothing else.
 #
 # Rules it obeys:
 #   - never prints or passes a secret value; the gate emits path + sha256 only
-#   - stages only marker-bearing, tracked, already-modified files, so it cannot
-#     widen a deliberate partial commit into `git add -A` and cannot pull in an
-#     untracked file that is not being published
-#   - refuses (exit 1) if a live value survives into the staged set
-#   - fails closed if the gate is missing, refuses, or a stage fails
+#   - touches only tracked files that the scanner flagged
+#   - retries the index lock (the 30-minute mapper holds it) and REFUSES if it
+#     cannot stage, because a silent pass here is how a leak gets published
+#   - refuses if a live value survives into the staged set
 set -u
 trap '' 36
 
@@ -43,7 +44,22 @@ if [ ! -x "$GATE" ]; then
   exit 1
 fi
 
-# 1. Redact the tree about to be committed. Idempotent; a clean tree changes nothing.
+LIST=$(mktemp) || exit 1
+trap 'rm -f "$LIST"' EXIT
+
+# 1. Who holds a live value right now? A scan, not a mutation, and its output is
+#    reliable where --redact's was not. Run it from the repo root so every path
+#    comes back relative: --tree with an ABSOLUTE root prints absolute paths, and
+#    `git ls-files` then rejects them all - which is how a previous version
+#    silently staged nothing while the final gate refused the commit.
+cd "$REPO" || exit 1
+"$GATE" --tree . 2>/dev/null \
+  | awk '$1 == "FINDING" { print $3 }' \
+  | cut -d: -f1 \
+  | sed -e 's|^\./||' -e "s|^$REPO/||" \
+  | sort -u >"$LIST"
+
+# 2. Redact. Idempotent: a clean tree changes nothing.
 OUT=$("$GATE" --redact "$REPO" 2>&1)
 rc=$?
 if [ "$rc" -ne 0 ]; then
@@ -52,18 +68,24 @@ if [ "$rc" -ne 0 ]; then
   exit 1
 fi
 
-# 2. Stage every tracked file that now differs from the index and carries a marker.
-git -C "$REPO" diff --name-only | while IFS= read -r p; do
+# 3. Stage exactly those flagged, tracked files that now differ from the index.
+while IFS= read -r p; do
   [ -n "$p" ] || continue
   [ -f "$REPO/$p" ] || continue
-  grep -qF '<REDACTED:' "$REPO/$p" 2>/dev/null || continue
-  if ! git -C "$REPO" add -- "$p"; then
-    echo "pre-commit: could not stage redacted file $p - refusing" >&2
+  git -C "$REPO" ls-files --error-unmatch -- "$p" >/dev/null 2>&1 || continue
+  git -C "$REPO" diff --quiet -- "$p" && continue
+  staged=0
+  for _ in 1 2 3 4 5; do
+    if git -C "$REPO" add -- "$p" 2>/dev/null; then staged=1; break; fi
+    sleep 1
+  done
+  if [ "$staged" -ne 1 ]; then
+    echo "pre-commit: index stayed locked - could not stage $p; refusing to commit" >&2
     exit 1
   fi
-done
+done <"$LIST"
 
-# 3. Final gate: nothing value-shaped may survive into what will be committed.
+# 4. Final gate: nothing value-shaped may survive into what will be committed.
 STAGED=$("$GATE" --staged "$REPO" 2>&1) || {
   echo "pre-commit: live secret still in the staged set - refusing to commit" >&2
   printf '%s\n' "$STAGED" | sed 's/^/  /' >&2
