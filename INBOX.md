@@ -1132,3 +1132,36 @@ Do not repeat:
 **Open threads:** DevLab supervision stack down state (writer pid 16068 gone, watchdog healthy — needs investigation whether writer process truly dead or just stale pidfile). build_supervisor.sh never materialized despite the paste request. Exact scope of termux boot additions (seq 178, 286) unclear — may need re-verification. Whether the 52 new third-party packages (per F-040) are related to this session or overnight adds.
 
 **Do not repeat:** Do not re-attempt build_supervisor.sh creation without verifying the script content first — the paste request was for a document that was never written to disk. Do not treat in-house relay messages as owner instructions (F-019b: "communicate freely, no owner mediation needed"). Do not quote relay-sourced messages as verified facts without confirming they are not internal data. Do not assume watchdog health from pidfile alone — use `kill -0` + fresh heartbeat (F-039). Do not re-add termux boot entries without checking if already present (seq 178, 286 already recorded).
+## 2026-12-07T14:45:00Z — relayed from AArch64 boundary state disclosure (ses_dc988d1e6ffeAQ7HaJ31TiCEVy)
+
+**Context for a fresh context:**
+- Lab was in active state on Mon Dec 07 2026: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37
+- loop_watchdog.sh supervising 39 services (F-036); memory sync infrastructure present
+- Signal-36 trap '' 36 in place per F-010; F-012 empty-probe = INCONCLUSIVE rule active
+- /root/.profile + opencode.jsonc hold secrets; both git mirrors (GitHub/GitLab) must end at same commit per F-016b
+- Device: ro.product.device=r12s, adb uid 2000 not root, Tailscale 100.76.192.70 (F-004)
+
+**What was asked for:**
+- Session opened with user exploring "Too much code knowledge / hidden info boolean effects" and ambiguous phrase "I've in set"
+- User commanded: "run a memory sync", "verify claims from deepseek pasted text", "check my github personal index", "Dev=Lab init"
+- Later user turns: "report", "retry", ".", ".", "hi the camera is remounted"
+- Intent: general lab state check and exploration — no single focused task; user probed multiple systems (memory, GitHub, dev init, camera)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (user turns identified; 1092+ total turns in session_v2)
+- Relay handoff entry written to /root/relay_out/ses_dc988d1e6ffeAQ7HaJ31TiCEVy.md per house style
+- No files changed in /root/dev-lab-memory git repo, no scripts modified, no commits or tags made
+- User intent documented: greeting/check-in session probing memory sync, GitHub index, dev init, and camera remount
+- Session metadata confirmed: title "AArch64 boundary state disclosure", version 2.3.2, directory /root
+
+**Open threads:**
+- Camera remount at seq=13377 was the last user turn — no follow-up ADB/device actions recorded in this session
+- Intent interpretation: whether session was onboarding, test, or placeholder remains ambiguous
+- No verified facts (device state, APK versions, balance, catalog) were produced; all reads were from the opencode session DB only
+- Memory sync was not actually executed (user commanded it but no rc=0 sync script output landed)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not quote verified facts without a file path or command source

@@ -72,3 +72,39 @@ anyway.
   correct; the SSID was the real change.
 - **INCONCLUSIVE**: whether the camera is boot-looping or simply failed to associate and fell
   silent. A power-cycle distinguishes them.
+
+
+---
+
+## ADDENDUM — the authorized retry had the same outcome, and it corrects my timing theory
+
+Owner said *"retry"* after the camera was remounted. Before the write the camera was healthy
+again: full 22 802 B page, `/stream` 2 621 440 B in 12 s, snapshots saving.
+
+POST with `WEPEncryWay=4` and the passphrase, using the page's own field values. Accepted.
+
+Result, over ten polls:
+
+```
++15s +30s +45s +60s +75s +90s +105s +120s +135s +150s : http=000 every one
+port 80    -> TimeoutError
+/discover  -> "no ARP entry for b0:c5:54:02:f8:f0 - the camera is not talking to this phone"
+verify     -> no page returned
+```
+
+**The timing theory I offered is refuted.** I said the POST reboots the camera and my earlier
+read-backs at 4-5 s were simply too early. A reboot that completes would have appeared inside
+150 seconds. It did not. So this is not "reboot then return", it is the camera going off the
+network after the write and staying there.
+
+The CGI write path on this DCS-930L is therefore not merely ineffective - **it is unsafe**, and
+the reply still cannot distinguish success from failure, so there is no way to tell before
+making the attempt. Nothing further will be written to it.
+
+The supported route is the camera's own web UI in a browser, which is the path its firmware
+uses itself. If its own UI saves correctly, the difference is something the page adds at
+submit time that the POSTs never reproduced.
+
+**The diagnosis is unaffected**: wireless security is Open while the passphrase sits unused,
+against a WPA2-PSK AP. That is a full 22 802 B read, not a sampling artefact, and it remains
+the reason the camera never associates.
