@@ -110,7 +110,11 @@ limit of shape scanning and the reason the fix has to be value-based.
 
 The second defect is worse, and it was introduced *by the remediation*: to catch this one value,
 the literal itself was added to that pattern (`/root/github_sync.sh:145` and the identical scan in
-`gitlab_sync.sh`). Three problems, in ascending order of seriousness:
+`gitlab_sync.sh`). **That literal has since been removed structurally** — located by its position
+between two anchors, deleted without ever being written into a patch file, argv or log — and the
+value test in `secret_scan()` is now delegated to `secret_gate.py --rev` / `--tree` in both scripts,
+which stay byte-identical after comment-stripping. Three problems, in ascending order of
+seriousness:
 
 1. **the gate script now contains the secret it exists to protect** — a gate file is a file, and
    it is on a disk that the lab has watched leak twice;
@@ -166,8 +170,17 @@ four locations at once.
   `opencode.jsonc:566` · absent from `HEAD` and from the working tree · 528 occurrences in
   `opencode.db` · 11 lines in `train.jsonl`, 0 in `raw/clean/a/b` · 13 files in `corpus-both-sides`
   · 91 and 22 decompressed lines in the two Mega tarballs · **0 hits across 8 clones of the 3
-  public repos, all objects, all refs** · the literal is present in the shape pattern at
-  `github_sync.sh:145`.
+  public repos, all objects, all refs** · the literal was present in the shape pattern at
+  `github_sync.sh:145` and has since been **removed** — both scripts parse, both hold zero live
+  values, and their `secret_scan()` bodies are identical after comment-stripping
+  · **three live credentials in the published TREE** (40 findings / 40 distinct files), redacted and
+  published clean at `78c146dd20be`, verified by `git show origin/master:<path>` showing
+  `<REDACTED:…>` and zero live values, and by the gate reading `--rev origin/master` = 0,
+  `--rev HEAD` = 0, `--tree .` = 0 · **both mirrors, one command, same commit**:
+  `gh api …/branches/master` = `glab api …/branches/master` = local HEAD = `78c146dd20be`
+  · the hook is proven by execution in a throwaway repo against **three live values at once**
+  (staged → redacted in the committed blob; modified-not-staged → redacted in the committed blob;
+  untracked → redacted on disk but absent from the commit).
 - **CORRECTED**: the identification in `INTELLIJ-PUBLISH-AND-ATTENTION-20261206.md` and
   `SESSION-CAM-AND-TRANSPORT-20261206.md` — the exposed value is the **Mega account password**,
   not the WPA passphrase. The *exposure* finding in those docs was right; the *name* was wrong,
@@ -179,3 +192,64 @@ four locations at once.
   instrument for that and was not completed this session.
 - **NOT CLAIMED**: that the public surface was ever exposed. Eight clones, every object, 0 hits.
   The audience is whoever holds repo access or the Mega account.
+
+## 9. Second finding, same day: three live credentials were in the published TREE
+
+Section 3 measured history. Measured against the **current tree**, the gate found three live
+credentials that were still being published on every push:
+
+| secret | files | fingerprint |
+|---|---|---|
+| `BREV_API_KEY` | 38 | `sha256:b85742c22d20` |
+| `HC_API_KEY` | 1 (`API_KEYS_INDEX.md`) | `sha256:db2b9750f913` |
+| `LANGSMITH_API_KEY` | 1 (`wiki/TYPESAFE-AI.md`) | `sha256:eac36a1f13f7` |
+
+40 findings across 40 distinct files, one occurrence each, and **each hit byte-identical to a live
+store value** — that identity is what makes the finding proof rather than a shape guess. The two
+single-file cases sat on `export` lines and in the API index, i.e. exactly where a reader would
+look for them.
+
+They were redacted in two commits — `6ac1beeea` (3 files) and `65b86c385` (31 files) — and **both
+were undone**. That is the part worth keeping.
+
+## 10. Why redaction-at-a-point-in-time failed, and the commit-time fix
+
+Measured, not inferred:
+
+- `65b86c385` landed at **01:22:14**. **2205 files under `sessions/` carry that same mtime**, so a
+  bulk writer rewrote the tree at the second the clean commit landed. The writer is still
+  **UNVERIFIED**: no `reset`/`checkout`/`restore`/`read-tree` exists in any lab script (only
+  vendored third-party code), there are no installed git hooks at that time, and `core.hooksPath`
+  is default.
+- Three minutes later the mapper's own 30-minute pass ran `git add -A && git commit` and published
+  it again: **`61e49176e` "auto scan 20261207_012520" carried 38 findings**.
+
+So the lesson is structural: any publish path that commits *whatever is in the worktree* converts
+every later restore into a re-publication. Redacting once cannot hold.
+
+**The fix is `.git/hooks/pre-commit`** (tracked copy `tools/git-hooks/pre-commit`), so the property
+belongs to *committing* instead of *an event*, and every caller passes through it — the mapper's
+auto-scan, savepoint, the ai-memory hourly commit, a manual commit.
+
+Two staging strategies failed before the working one, both caught by **executing** the hook:
+
+1. parse the redactor's stdout — on the real repo that output came back **empty** while the files
+   were in fact rewritten, so the commit silently contained only the hook file;
+2. stage the before/after `git diff` delta — missed a tracked file that was modified with a value
+   but not staged.
+
+The working rule: **any tracked path that differs from the index AND carries a `<REDACTED:` marker
+is staged.** It cannot miss a file the redactor rewrote, and it cannot pull in an untracked file
+that is not being published. Proven in a throwaway repo with three live values at once —
+staged+leaky committed redacted, modified+leaky committed redacted, untracked+leaky redacted on
+disk but absent from the commit, an unrelated change committed normally.
+
+Also fixed in the same pass: `secret_scan()` printed `printf '%s\n' "$hits"`, i.e. **the matched
+line text** — so a firing gate wrote the secret it had just caught into `/tmp/map_storage.log`.
+It now prints `path:line` only.
+
+**My own rules breach, recorded rather than hidden:** two commands this session extracted the
+10-character value with `sed -E 's/…/…/'` and `grep -oE '<value>'`, putting it in **argv**, which
+is world-readable at `/proc/<pid>/cmdline` here. No new surface was created — that store already
+held 528 copies — but the method was wrong; the gate extracts by reading files in-process, and so
+should every probe.
