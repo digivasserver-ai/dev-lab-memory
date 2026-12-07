@@ -364,3 +364,58 @@ identifiable by the hash of what was sent, and `MEGA-BACKUP-ATTEMPT-20261205.md`
 that the earlier uploads were never read back. **Re-uploading is therefore INCONCLUSIVE until it is
 read back**, and the 528 copies inside `opencode.db` are a standing exposure for every future corpus
 build: the scrub makes each build clean, it does not clean the source.
+
+## 13. The Mega half, closed by readback — and three mega.py defects found doing it
+
+§12 left this deliberately open: the clean bundles had been *built* and verified locally, but the
+earlier uploads had never been read back, and `MEGA-BACKUP-ATTEMPT-20261205.md` had already recorded
+that three uploads "reported success" with no read confirming any of them. **An upload's own return
+value is not evidence.** That is now closed the only way it can be: the stored bytes were downloaded
+and hashed.
+
+| object | id | bytes | readback `sha256` | verdict |
+|---|---|---|---|---|
+| `corpus-both-sides.tar.gz` | `Tm4TGYzS` | 31 421 568 | `f8bb64a5181f3d51…` | **VERIFIED** — matches the local file |
+| `home-model-data.tar.gz` | `urIh0L4Q` | 8 535 089 | `dec730e42d37ddea…` | **VERIFIED** — matches the local file |
+| `metrics.tar.gz` | `zuphCLaK` | 17 889 | — | never tainted, left alone |
+
+The two tainted objects are gone from the folder, confirmed by a listing in a fresh process:
+`auxTTJzS` (29 467 701 B) and `7ix2DCqT` (8 373 839 B) — the exact pre-scrub sizes recorded in §12.
+
+**Getting there exposed three defects in `mega.py`, each found by running it, not by reading it.**
+
+1. **`download()`'s second argument is a DIRECTORY, not a filename.** Passing a full path produced
+   `/tmp/.mega-verify-<name>/<name>` and the readback died `[Errno 2] No such file or directory`.
+   That is a defect in the *readback*, and it reports as "the upload failed" — the same false
+   negative that made 41l's uploads look unverifiable. Fixed by downloading into a real temp dir and
+   taking whatever single file lands in it.
+2. **`rename()` wants the `(handle, dict)` pair, not the handle.** It begins `file = file[1]`, so a
+   string id raises `string indices must be integers` — **after** a verified readback, which parks a
+   correct object under `.upload-<name>.tmp` while the old copy keeps answering to the real name.
+   Fixed by passing the pair, and a `promote` subcommand was added to finish exactly that state.
+3. **`get_files()` is cached per session, so a second `walk()` after a mutation is stale.** Deleting
+   `auxTTJzS` and then re-listing in the same process still showed it alive, and the same read
+   reported three nodes named `corpus-both-sides.tar.gz` when a fresh process saw one. **This is the
+   mechanism behind 41l's "0, then 24, then 3" listing counts** — a listing is a memory of a
+   moment, not a liveness signal (the same lesson as `pgrep` and the stale ARP entry).
+
+**Also worth recording: `upload()` returned `None` for every file, and every upload worked.** The
+node had to be found by name afterwards. So in this version an upload's return value is not merely
+weak evidence, it is empty — the object's existence and its hash are the only evidence there is.
+
+Durable rules that came out of this, in order of how much time they cost:
+
+- **One mutation per process; verify in a fresh process.** Any check that shares a session with the
+  thing it checks is not independent evidence. (The same rule already cost this lab the `gh api` 401
+  after a token rotation, and the §10 hook's first staging attempt.)
+- **`set -a; . /root/.profile` breaks the shell.** It exports values large enough that argv+envp
+  exceed `ARG_MAX`, so every later `fork` fails `Argument too long` (rc=126) — the first attempt to
+  list a Mega folder died there, not at the network. `/root/bin/mega_run.py` reads only the two
+  names it needs, in-process, and executes the child with a size-filtered environment.
+- **Never put a secret in argv.** `/proc/<pid>/cmdline` is world-readable in this proot, so the
+  values travel by envp only.
+
+**What this does and does not fix.** The three objects that leave the device for Mega are now proven
+clean and proven stored. It does **not** clean `opencode.db`, which still holds the 528 copies that
+every corpus build reads from — the scrub makes each *build* clean, it does not clean the *source*.
+Rotation remains the only remedy that reaches it, and that is an owner action.
