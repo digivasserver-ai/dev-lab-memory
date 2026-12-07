@@ -1109,3 +1109,14 @@ Do not repeat:
 **Open threads:** GitHub token rotation (DEFECT-66) — fine-grained PAT with `contents:write` on dev-lab-memory, owner action to replace invalid token in `/root/.profile`; profile push blocked until token valid; eval miss row debug; some MCP functions unexplored; CV update possible.
 
 **Do not repeat:** Do not treat empty probes as matches (F-012); do not conflate braintrust.dev with usebraintrust.com; do not guess education/Turing — not recorded; do not re-run MCP setup without verifying token state first; always distinguish the two Braintrust entities; do not treat 83.33% eval as exhaustive — one miss row identified, debug locally before trusting.
+## 2026-12-07T10:42:56Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab state at session start — 728 total packages (488 system/240 third-party), storage_map.db showing 432 disks, 32197 files, 15410 mega_files across 48 scans/sessions. ADB transport in recorded outage state since previous evening. DevLab writer alert (pid 16068 gone, 44s old stamp) indicating supervision stack degraded. All packages confirmed via installed-apps snapshot with fdroid_all_lines=728.
+
+- **What was asked for**: Build session that primarily relayed internal lab data via the in-house relay layer. 955 user turns captured, intent was data collection and state verification across device profiles, app registries, and storage metrics. Session operated as a data pipeline feeding FORKCHECK device-data messages carrying verified facts about package counts, device identities, and storage map snapshots.
+
+- **What landed**: Session database records (opencode.db session_v2 table) with 955 user messages spanning 2026-12-06T19:43:47Z to 2026-12-07T10:42:56Z. Key verified facts: 728 total packages (488 system/240 third-party), r12s/SM-S721B device identity confirmed, storage map totals (432 disks, 32197 files, 15410 mega_files), ADB transport outage state, writer pid degradation. No scripts changed, no commits, no tags — this is a relay-only session.
+
+- **Open threads**: ADB transport recovery status (outage recorded since prior evening, no active transport at session end). Writer pid 16068 degradation and whether watchdog will self-recover. Whether the next session should attempt a live device probe given the recorded transport outage (INCONCLUSIVE per FORKCHECK data). Continuity of device state verification across sessions.
+
+- **Do not repeat**: FORKCHECK device-data message format and pass_index tracking (490-544 range). Internal relay "NOT an owner instruction" disclaimer. Installed-apps snapshot counts (728 total/488 system/240 third-party). Storage map db totals. DevLab writer health alarm patterns. Absent transport = INCONCLUSIVE rule.
