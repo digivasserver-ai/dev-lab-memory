@@ -1192,3 +1192,26 @@ Do not repeat:
 **Do not repeat:**
 - Do not treat empty or single-token user input as a complete session — F-012: empty probe = INCONCLUSIVE
 - Do not infer intent from insufficient data; always seek clarification before acting on minimal input
+## 2026-12-07T17:14:01Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context:** Lab in build mode; watchdog running 8/8 services up but wedged after first full pass (DEFECT-41). adb transport UP, Shizuku server running, uid 2000 shell. Session started with build-mode keeper active, termux boot setup, and github private repo integration intent.
+
+- **What was asked for:** Initiate build mode session for ses_e11f60ab2ffeLSE9bTWVAtWW8b: set Keeper mode active, add termux boot script, commit to github private repo, and produce a DevLab Supervisor + TUI Build Document pasted to /root/build_supervisor.sh.
+
+- **What landed:** 
+  - User commands: `hi`, `fix`, `build mode keeper mode active`, `add to termux boot`, `add termux boot to github private reop`, `commit`
+  - DevLab Supervisor + TUI Build Document content identified (paste entire document into /root/build_supervisor.sh, make executable, run to create every file, seed DB, wire into existing lab)
+  - In-house relay messages confirmed on build and ops channels
+  - DevLab alert observed: watchdown writer pid 16068 gone (stale 44s), supervision stack DOWN
+
+- **Open threads:** 
+  - Watchdog wedge (DEFECT-41): services down after first full pass; restart needed
+  - build_supervisor.sh not yet executed — document present but script not run
+  - github private repo addition status unverified (no commit hash or push confirmation in data)
+  - termux boot script content not determined from session
+
+- **Do not repeat:** 
+  - Do not launch a second `loop_watchdog.sh --daemon` (duplicate guard bypassed, two instances ran once: pids 7963 + 9913)
+  - Do not start a full `du -x -d1 /` (killed by server restarts five times)
+  - Do not use `pkill -f` or plain `grep` for `loop_watchdog`/`wedgewatch` (matches own cmdline, SIGTERMs the shell)
+  - Do not read a null/empty result as a match (e.g. `glab api ... --jq` returns empty body + ERROR adjacently)
