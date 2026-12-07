@@ -312,3 +312,55 @@ Two further facts worth keeping: the tarball is a **credential store by design**
 `~/.profile` and the config so a restore can reconnect), so its presence on Mega is not a bug to
 fix but a risk to size; and it is uploaded to the account it authenticates, which is the circularity
 that makes rotation the only real remedy.
+
+## 12. The training set and the corpus carried it too — and the source DB still does
+
+An earlier probe reported "11 hit-lines in `train.jsonl`". That was a **single-value** scan and it
+understated the problem by an order of magnitude. The gate's full value set measured:
+
+| artefact | findings | distinct secret names |
+|---|---|---|
+| `/root/home-model/data` (6 JSONL) | **64** | 18 |
+| `/root/corpus-both-sides` (15 832 files) | **201** lines / **219** occurrences | 19 |
+
+Both are derived from `opencode.db`, which is where the values actually live. A training set is a
+publication: a model trained on a working credential learns to emit one.
+
+**Scrubbed, then verified by two independent methods.** `--redact` on the corpus took 32 s and
+rewrote 48 (file, secret) pairs across 33 distinct files. A separate in-process walk then counted
+**219 `<REDACTED:` markers in 219 occurrences**, matching the redactor's own 219 — and the JSONL was
+re-parsed afterwards: **15 039 lines, 0 malformed**, so redaction did not corrupt the data.
+`--tree` on both trees now returns 0.
+
+**Then the durable half: the builders scrub themselves.** `corpus_both_sides.py` and
+`train_dataset.py` each gained a `scrub_and_verify(outdir)` that runs at the end of `main()` and
+**raises** rather than warns — an unscrubbed dataset that prints a warning still gets uploaded.
+Proven both ways: on a seeded temp directory it redacted and returned 0; with the gate pointed at a
+nonexistent path it raised `FATAL`. Modes preserved (755), both parse.
+
+**Proven end-to-end against the poisoned source, which is the only test that counts:** the real
+builder was re-run against the 949 MB `opencode.db` — the database that still holds 528 copies —
+and produced 15 839 sessions, redacting **50 file/secret pairs** in its own output; the independent
+walk then found **0** live values and 355 markers. A rebuild can no longer reintroduce them.
+
+**One dynamic worth naming.** After the rebuild the marker count rose from 219 to 355 while markers
+stayed concentrated (one session carries 124, another 67) and five of the most recent sessions carry
+4-6 each. The most consistent explanation is **self-reinforcement**: reading a poisoned session into
+a new conversation re-inserts the value into `opencode.db` under a new session id, which multiplies
+the copies in the source each time a session doc is read. **INFERRED, not proven** — what is proven
+is that the source DB is refilled from the sessions and the corpus is refilled from the source.
+
+**Bundles rebuilt.** The two tarballs already uploaded to Mega carried the same values (195 and 64
+findings). They were rebuilt from the scrubbed sources and re-verified:
+
+| bundle | tainted `sha256` | clean `sha256` | findings |
+|---|---|---|---|
+| `corpus-both-sides.tar.gz` | `cd775bf6a38e35aa…` | `f8bb64a5181f3d51…` | 195 → 0 |
+| `home-model-data.tar.gz` | `6fbfce459bf7521a…` | `dec730e42d37ddea…` | 64 → 0 |
+| `metrics.tar.gz` | `117cb896d90cf5b9…` | unchanged | 0 → 0 |
+
+The tainted hashes stay in this record on purpose: an upload that *cannot* be re-read is only
+identifiable by the hash of what was sent, and `MEGA-BACKUP-ATTEMPT-20261205.md` already recorded
+that the earlier uploads were never read back. **Re-uploading is therefore INCONCLUSIVE until it is
+read back**, and the 528 copies inside `opencode.db` are a standing exposure for every future corpus
+build: the scrub makes each build clean, it does not clean the source.
