@@ -1098,3 +1098,14 @@ Do not repeat:
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not manufacture findings to seem useful; "not determinable" is the correct response when data is insufficient
 - Do not include credential-shaped strings, tokens, or keys in any relay entry
+## 2026-12-07T10:15:00Z — relayed from Braintrust setup.sh onboarding command (ses_db774963bffeutjJmI1cSF7RG3)
+
+**Context:** Lab active, 36 watchdog services, SM-S721B/ Android 17/SDK 37, Tailscale 100.76.192.70, signal-36 trap in place, GitHub token invalid (DEFECT-66).
+
+**Ask:** Onboard into Braintrust via setup.sh wizard; sign-in, CLI install, explore features; ask about GitHub/CV/assistant/education/Turing.
+
+**Landed:** bt 0.35.0 installed at `~/.local/bin`; MCP server configured & verified (60 tools); GitHub org `braintrustdata` confirmed; profile edit local only (token blocks push); CV `/root/artifacts/cv/Digivas-CV.pdf` generated; W-8BEN filled at `/root/artifacts/` and `/sdcard/Download/`; distinguished braintrust.dev (AI) ≠ usebraintrust.com (talent); eval landed (83.33%); skills block generated; education not recorded; no Turing record.
+
+**Open threads:** GitHub token rotation (DEFECT-66) — fine-grained PAT with `contents:write` on dev-lab-memory, owner action to replace invalid token in `/root/.profile`; profile push blocked until token valid; eval miss row debug; some MCP functions unexplored; CV update possible.
+
+**Do not repeat:** Do not treat empty probes as matches (F-012); do not conflate braintrust.dev with usebraintrust.com; do not guess education/Turing — not recorded; do not re-run MCP setup without verifying token state first; always distinguish the two Braintrust entities; do not treat 83.33% eval as exhaustive — one miss row identified, debug locally before trusting.
