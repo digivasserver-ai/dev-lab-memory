@@ -1215,3 +1215,34 @@ Do not repeat:
   - Do not start a full `du -x -d1 /` (killed by server restarts five times)
   - Do not use `pkill -f` or plain `grep` for `loop_watchdog`/`wedgewatch` (matches own cmdline, SIGTERMs the shell)
   - Do not read a null/empty result as a match (e.g. `glab api ... --jq` returns empty body + ERROR adjacently)
+## 2026-12-07T18:43:25Z — relayed from Greeting (ses_dae316807ffeukrTrTPHthjMSO)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Kazang session authenticated 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…)
+- 734 total apps (488 system / 246 third-party / 10 disabled) per F-040 VERIFIED 2026-11-30
+- Always-on layer: MEMORY-CORE, MASTER_MAP, DEV-PAPERS, STORAGE_MAP, LATEST
+
+**What was asked for:**
+- Simple greeting/hello session — test of basic device awareness and session relay
+- User said "hi" repeatedly, sent a period, queried USB/SSD presence, then asked about SSD
+- Intent was to test presence and basic device relay into the memory layer
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn, type='user')
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: session onboarding with greeting only
+
+**Open threads:**
+- SSD question — the user asked if there is an SSD on the device. This cannot be determined from the session data alone; a proper probe would require checking /proc/partitions, lsblk, or dumpsys block via ADB, but the proot layer cannot directly read device block info (uid 2000 permission denied on /dev/bus/usb). Not determinable from this handoff.
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place per F-010
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
