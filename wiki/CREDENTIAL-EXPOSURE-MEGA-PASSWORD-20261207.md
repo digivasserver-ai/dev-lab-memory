@@ -481,8 +481,10 @@ Clean (7): `GITHUB_TOKEN`; `gdrive_client.json.bak-20261119-155555:client_secret
 `cloud_platform_token.json:access_token`; `cloud_platform_token.json:refresh_token`;
 `client_secret_19567723801-...:client_secret`.
 
-Of the 20 with copies, the four already recorded in the git object store (reachable
-history; the redaction removed them from the current tree only — `secret_gate --rev HEAD`
+Of the 20 with copies, the four already recorded in the git object store (present
+in the object store per the leak scan's object-store pass; for `MEGA_PASSWORD` this
+is established by §1 as published history; the redaction removed them from the
+current tree only — `secret_gate --rev HEAD`
 scans the tree at the ref, not the history, so it cannot see this):
 
 - `BREV_API_KEY`: git:all-objects 168; .bash_history 2; opencode.db 31;
