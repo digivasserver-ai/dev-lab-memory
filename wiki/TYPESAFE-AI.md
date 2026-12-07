@@ -12,7 +12,7 @@
 npm list @typesafe-ai/sdk
 
 # Test
-export LANGSMITH_API_KEY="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"
+export LANGSMITH_API_KEY="<REDACTED:LANGSMITH_API_KEY>"
 node /root/typesafe_test.mjs
 ```
 

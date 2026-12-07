@@ -20,7 +20,7 @@ source /root/.profile   # loads all keys into env
 |---|---|---|---|---|
 | **Gmail App Password** | `GMAIL_APP_PASSWORD` | `/root/.profile` + `GMAIL.md` | `gmail imap` probe, homelab APK | 16-char App Password (not account password) |
 | **Gmail User** | `GMAIL_USER` | `/root/.profile` + `GMAIL.md` | `gmail imap` probe | `Digivas.server@gmail.com` |
-| **Healthchecks.io API Key** | `HC_API_KEY` | `/root/.profile` | `hc_ping.sh`, `hc_loop.sh` | `hcw_PQ1BkHfWgk0acCwxHlttMTmkp6Nw` |
+| **Healthchecks.io API Key** | `HC_API_KEY` | `/root/.profile` | `hc_ping.sh`, `hc_loop.sh` | `<REDACTED:HC_API_KEY>` |
 | **Healthchecks Ping URL** | `HC_PING_URL` | `/root/.profile` | `hc_ping.sh` | Full ping URL with UUID |
 | **LangSmith / TypeSafe AI** | `LANGSMITH_API_KEY` | `/root/.profile` + `wiki/TYPESAFE-AI.md` | TypeSafe SDK, LangSmith gateway | `lsv2_pt_...` |
 | **OpenRouter** | `OPENROUTER_API_KEY` | `/root/.profile` | OpenRouter probes, model calls | `sk-or-v1-...` |
