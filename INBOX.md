@@ -1456,3 +1456,32 @@ Do not repeat:
 **Open threads:** ELF patching capabilities, root access via termux/proot verification, GPU wildfire functionality, MPC braintrust test results, GGUF model building dataset/training path.
 
 **Do not repeat:** Do not manufacture findings about root/ELF capabilities without verification; do not repeat unverified community page claims; do not assume termux capabilities without lab verification; empty/killed probes are INCONCLUSIVE (F-012).
+## 2026-12-07T22:53:08Z — relayed from Greeting (ses_dae316807ffeukrTrTPHthjMSO)
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37, F-010 signal-36 trap in place, loop_watchdog.sh supervising 36+ services, MASTER_MAP.md current
+- Session began with greeting check-in; user asked to resume paused work and pick up from another terminal
+
+**What was asked for:**
+- User wanted to restart/pick up work previously done on another terminal, specifically around "OCB extraction," CLI operations, and evaluating whether the lab can build full root via termux/community packages
+- Questions about proot root access, ELF patching, USB device behavior in proot, Wildfire OS, benchmarks, and GPU availability after game install
+- Reference to labs knollage doc and discussion of termux having root su in community pages
+- Request to push termux setup for SSH since user not trying to actually do something
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (57 user turns, spanning greetings through owner reference)
+- Relay handoff entry written to /root/relay_out/ses_dae316807ffeukrTrTPHthjMSO.md per house style
+- No files modified in memory repo, no scripts changed, no commits or tags made
+- User intent documented: resume paused work, assess root/ELF/USB capabilities, evaluate termux community root claims
+
+**Open threads:**
+- Intent interpretation: whether session was onboarding, test, or genuine work-resume — unclear from turns alone
+- No device commands were triggered; no root/ELF/USB changes made
+- Braintrust MPC functionality and Wildfire OS status not verified
+- Termux root/su availability from community pages not confirmed
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not quote unverified community claims about termux root as lab fact
