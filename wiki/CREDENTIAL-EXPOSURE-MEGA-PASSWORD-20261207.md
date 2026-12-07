@@ -20,7 +20,7 @@ remediation is to **rotate the WLAN passphrase**:
 That identification is **wrong**, and the way it is wrong matters more than the fact of it.
 
 The string sitting in published history at `wiki/SESSION-CAM-AND-TRANSPORT-20261206.md:23` is a
-10-character alphanumeric value, `sha256:e71115f7621242cd…`. It is **byte-identical** to
+10-character alphanumeric value, `sha256:2e9bee560f70…`. It is **byte-identical** to
 `MEGA_PASSWORD` in `/root/.profile:5`, which is also used as `NUTSTORE_PASS` in
 `/root/.config/opencode/opencode.jsonc:566`.
 
@@ -166,7 +166,7 @@ four locations at once.
 - **VERIFIED** (2026-12-07, live): the 12 commits reachable from the tip that carry the value, and
   their per-file counts · `git show 71baa0d62:wiki/SESSION-CAM-AND-TRANSPORT-20261206.md` line 23
   is the only occurrence in that blob, and the token there is byte-identical to `MEGA_PASSWORD`
-  (`sha256:e71115f7621242cd…`, length 10) · the same value is `NUTSTORE_PASS` at
+  (`sha256:2e9bee560f70…`, length 10) · the same value is `NUTSTORE_PASS` at
   `opencode.jsonc:566` · absent from `HEAD` and from the working tree · 528 occurrences in
   `opencode.db` · 11 lines in `train.jsonl`, 0 in `raw/clean/a/b` · 13 files in `corpus-both-sides`
   · 91 and 22 decompressed lines in the two Mega tarballs · **0 hits across 8 clones of the 3
@@ -419,3 +419,37 @@ Durable rules that came out of this, in order of how much time they cost:
 clean and proven stored. It does **not** clean `opencode.db`, which still holds the 528 copies that
 every corpus build reads from — the scrub makes each *build* clean, it does not clean the *source*.
 Rotation remains the only remedy that reaches it, and that is an owner action.
+
+## 14. This record's own fingerprint was unreproducible — corrected
+
+While reconciling `leak_scan.sh` against the gate, the two tools printed **different** fingerprints
+for the same secret:
+
+| tool | `MEGA_PASSWORD` |
+|---|---|
+| `leak_scan.sh` | `sha256:2e9bee560f70` |
+| this document (§1, §10) | `sha256:e71115f7621242cd…` |
+
+Both tools compute `hashlib.sha256(value.encode()).hexdigest()[:12]`, so identical algorithm and
+identical truncation. That means one of the two byte strings was wrong. Run in-process, both loaders
+(`leak_scan.sh`'s regex and `secret_gate.py`'s own `load_secrets()`) return **the same 10-character
+value** → `sha256:2e9bee560f70`. The document was the odd one out.
+
+**The cause, measured rather than guessed:** `e71115f7621242cd` is exactly
+`sha256(value + "\n")[:16]`. Two defects hide in that one number — a **newline in the hash
+preimage**, and **16 hex characters where the tools print 12**. Neither tool can produce it, so no
+reader could ever have matched this record's fingerprint against `--list` or `leak_scan.sh` output.
+
+**What this does and does not invalidate.** The counts in §1-§13 were produced with `git grep -F` and
+direct byte comparison on the **value**, not on the fingerprint, so the newline never entered them —
+the blast radius, the 12 commits, the 528 `opencode.db` copies and the 0-hits public sweep all
+stand. What was wrong was the **published identifier** for the secret this entire record is about.
+Both sites are corrected in place. The other three fingerprints this record cites —
+`b85742c22d20` (BREV), `db2b9750f913` (HC), `eac36a1f13f7` (LANGSMITH) — were re-read against
+`secret_gate.py --list` and match exactly.
+
+**The rule this came from and re-teaches: a fingerprint is a derived value, and a derived value has
+to be reproducible by the tool of record.** Publish it from the tool's own output — never retype it,
+never recompute it by hand, and never hash a line when the tool hashes a value. A number that two
+tools disagree about is not a minor inconsistency; it is the identity of the thing being tracked, and
+a wrong one silently breaks every cross-reference that depends on it.
