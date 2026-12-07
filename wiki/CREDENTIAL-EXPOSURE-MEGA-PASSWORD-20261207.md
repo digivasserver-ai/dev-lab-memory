@@ -271,3 +271,44 @@ It now prints `path:line` only.
 is world-readable at `/proc/<pid>/cmdline` here. No new surface was created — that store already
 held 528 copies — but the method was wrong; the gate extracts by reading files in-process, and so
 should every probe.
+
+## 11. The archive is the artifact that actually leaves the device
+
+Every gate above covers what is *committed*. The tarball was never inspected, and it is the one
+thing that both leaves the device and lands on the account the password opens.
+
+`secret_gate.py --tar` on `/sdcard/Download/terminal-backup-20261206_151257.tar.gz` (39 778 322 B)
+found **two distinct leak paths in one archive**:
+
+| path inside the archive | secret | why it is there |
+|---|---|---|
+| `backup/opencode.jsonc`, `opencode.jsonc.bak-221237`, `.bak-222223` | `MEGA_PASSWORD` | `/root/backup` was in the tar list |
+| `github_sync.sh:145`, `gitlab_sync.sh:138` | `MEGA_PASSWORD` | the sync scripts, pre-fix, carried the literal |
+| `dev-lab-memory/sessions/terminal_*.md` | `BREV_API_KEY` | the pre-redaction worktree copy |
+
+`/root/backup` turned out to be a **20-file snapshot from 2026-09-30/10-01** — the lab's first day —
+and nothing reads it: the memory repo carries the real state and
+`/root/.config/opencode/opencode.jsonc` is the live config. So it cost a restore nothing and put a
+plaintext copy of the account password into every savepoint archive for two months.
+
+**Fix, measured in this order:** drop `backup` from the tar list in `savepoint.sh`, then build the
+**same archive** with the updated list to `/tmp` and gate it — `27 684 648 B`, **0 findings,
+rc=0**. Only then was a hard gate wired in, because a gate that refuses every legitimate backup is
+not a gate. It now runs `--tar` after the verified build, refuses to let the savepoint report `ok`
+when the archive carries a value (`result:"tarball_leak"` in the audit line, non-zero exit, an
+explicit *do NOT upload*), and fails closed if the gate is missing. Exercised in all three
+branches: clean archive → `ok`; archive holding one live value → `tarball_leak` naming
+`BREV_API_KEY` and `sha256:b85742c22d20`; gate absent → `tarball_leak`.
+
+**What this does NOT fix, stated plainly:** the archive still contains `dev-lab-memory/.git`, so
+anyone holding a tarball can recover the value from history with `git log -p`. Git objects are
+zlib-compressed, which is why a byte scan does not flag them — that is a limit of the scan, not
+evidence of absence. Dropping `.git` would make the backup unrestorable, and rewriting published
+history is barred. **The tarball remains a carrier of this value until the password is rotated**;
+what changed is that no *new* plaintext copy can ride out and the old `backup/` copies stop
+multiplying.
+
+Two further facts worth keeping: the tarball is a **credential store by design** (it carries
+`~/.profile` and the config so a restore can reconnect), so its presence on Mega is not a bug to
+fix but a risk to size; and it is uploaded to the account it authenticates, which is the circularity
+that makes rotation the only real remedy.
