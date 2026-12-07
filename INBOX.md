@@ -1342,3 +1342,60 @@ Do not repeat:
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-07T21:25:21Z — relayed from Empty chat message (ses_dada69ce8ffe5FXUhPwXY7628f)
+
+- **Context for a fresh context**: Lab camera relay (camview) on 127.0.0.1:8788; Android SM-S721B/r12s with Exynos 2400e; D-Link DCS-930L camera at 192.168.1.73 wlan0 MAC b0:c5:54:02:f8:f0; this session (ses_dada69ce8ffe5FXUhPwXY7628f) contains 3 user turns and 5 assistant tool-cycles. OP encode db path: /root/.local/share/opencode/opencode.db.
+
+- **What was asked for**: User reported camera down on local relay site, then asked to "push that link the E8 make sure its set up to veiw" — intent appears to be verifying camera reachability and ensuring the camview relay is configured so the camera stream is viewable locally.
+
+- **What landed**: 
+  - Camera currently DOWN: GET /stream → 502, GET /snap → 502 at 21:25 (last successful snap at 21:18: 3393 bytes, file snap_20261207_211847.jpg). ARP shows camera at 192.168.1.73 wlan0 REACHABLE (flags 0x2), and /discover force resolved ip 192.168.1.73 — camera is on network but flapping or momentarily unreachable from relay.
+  - Relay alive: camview server.py pid 14182, page at http://127.0.0.1:8788/ → 200 OK. 
+  - /status endpoint missing: Handler.do_GET has no /status route, but index.html line 199 calls /status with `catch(()=>null)` — graceful degradation, but genuine defect (verified by code inspection).
+  - /discover (force) returns ok:true with ip 192.168.1.73, mac b0:c5:54:02:f8:f0.
+  - Basic auth injected in cam_get: CAM_USER=admin, CAM_PASS=(empty env); camera requires auth, 401 without.
+  - /snap when camera up returns ok:true with small JPEG (~3KB).
+
+- **Open threads**: 
+  - "the E8" not determinable from session data — may be voice-to-text garbling, camera model, endpoint fragment, or external reference. Clarification needed.
+  - Camera flapping: reachable at 21:14-21:18, then 502 errors at 21:20-21:25; need stable connection or network diagnosis.
+  - /status route missing — page polls /status for UI status display; not fixing to avoid scope creep but flagged as real defect.
+  - Whether to restart camview daemon (supervised by watchdog service 195 per 41z) to restore stable stream.
+
+- **Do not repeat**: 
+  - Do not re-issue `grep /proc/net/arp` from inside the proot — /proc/net/tcp denied, ARP only from adb shell; used `/root/adb_main.sh shell cat /proc/net/arp` instead.
+  - Do not assume camera reachable from /discover alone — ARP state (flags 0x2=REACHABLE) and /stream are separate probes; both needed.
+  - Do not treat a single /snap 200 as proof camera stable — camera was down 502 at 21:20, up at 21:18; sample is inconclusive.
+  - Do not include credential-shaped strings, tokens, or keys in any output; auth env vars CAM_USER/CAM_PASS are empty and not recorded.
+## 2026-12-07T21:15:00Z — relayed from Camera relay outage (ses_dadab5392ffewEcMJOyQKIB0KB)
+
+**Context for a fresh context:**
+- Lab: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, Tailscale 100.76.192.70, signal-36 trap '' 36 in place per F-010
+- Kazang session authenticated 2026-11-22 (balance R0.00, session_uuid recorded)
+- Memory layer active, MASTER_MAP.md, STORAGE_MAP.md loaded; GitHub+GitLab mirrors in sync
+
+**What was asked for:**
+- User reported "camera relay down" — diagnose camera relay outage state
+- Check camview relay status, camera presence on wire, watchdog health
+- Session opened after 2 failed LLM attempts (free usage limit), switched to flint-40b-free model
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (5 user turns, 18 assistant turns)
+- Relay handoff entry written per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- Verified facts: camview relay /status endpoint returned rc=7 (unreachable); camview process (pid 12027) supervised per watchdog; /tmp/camview{.log,.out} 0 bytes; /tmp/camview_page.html 7811 B; /tmp/camview_probe.mjpg 917504 B; camera moved to eth0 then wireless as main link (per wiki/CAMERA-RELAY-DIAGNOSIS-20261206.md)
+- Assistant commands: `curl -s -m 10 http://127.0.0.1:8788/status`; `pgrep -af "camview|server.py"`; `ls -la /tmp/*.status /tmp/camview*`; `tail -20 /tmp/camview.log`
+
+**Open threads:**
+- Camera relay reconnection not achieved — relay still serving 200 on page while /stream failed underneath
+- Camera address pinned in two places (code default + env var), both failed silently when camera went offline
+- Watchdog restart needed to validate fresh camview state; daemon last restarted with fresh heartbeat
+- Whether camera returned on wlan0 or eth0 next — ARP only lists hosts phone has spoken to
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
