@@ -453,3 +453,59 @@ to be reproducible by the tool of record.** Publish it from the tool's own outpu
 never recompute it by hand, and never hash a line when the tool hashes a value. A number that two
 tools disagree about is not a minor inconsistency; it is the identity of the thing being tracked, and
 a wrong one silently breaks every cross-reference that depends on it.
+
+## 15. leak_scan.sh rewrite and the full sweep (2026-12-07)
+
+The original `/root/leak_scan.sh` slurped every target into RAM: `opencode.db` is 1.04 GiB,
+the `/sdcard/Download` terminal-backup tarballs decompress to ~1.5 GiB total, and the git
+object store was read whole — on a device with 208 MB MemFree. It was killed twice (the OOM
+killer takes the biggest process, `opencode serve`). It was rewritten (2026-12-07) to stream:
+every source is read in 4 MiB chunks with a 92 B overlap window, so a secret that straddles
+a chunk edge is counted once (`count = buf.count(v) - tail.count(v)`). Verified on a fixture:
+a secret at offset 505 with `LEAK_SCAN_CHUNK=512` counted once, a clean repo CLEAN, and a
+fake `ghp_` shape was caught by the shape sweep. The rewritten scan also takes its secret
+set from `secret_gate.py` (the commit gate's enforced set, 27 secrets) instead of the raw
+`.profile` regex (19), and reports values the gate does not enforce, with the reason:
+`SERVICE_KEY` (name not in KEY_HINT; a documented placeholder in `API_KEYS_INDEX.md`) and
+`CLOUDFLARE_R2_ACCESS_KEY_ID` (a key ID, not a secret). Both are identifiers/placeholders,
+not credentials.
+
+Full run (2026-12-07 ~16:00Z, ~12 min; the git store + working tree pass peaked at ~174 MB
+RSS, the opencode.db read alone is 1.04 GiB and is streamed in chunks).
+
+Result: **20/27** enforced secrets have copies somewhere; 7 are CLEAN.
+
+Clean (7): `GITHUB_TOKEN`; `gdrive_client.json.bak-20261119-155555:client_secret`;
+`gdrive_client.json.bak-20261119-165204:client_secret`;
+`gdrive_client.json.bak-20261119-170619:client_secret`;
+`cloud_platform_token.json:access_token`; `cloud_platform_token.json:refresh_token`;
+`client_secret_19567723801-...:client_secret`.
+
+Of the 20 with copies, the four already recorded in the git object store (reachable
+history; the redaction removed them from the current tree only — `secret_gate --rev HEAD`
+scans the tree at the ref, not the history, so it cannot see this):
+
+- `BREV_API_KEY`: git:all-objects 168; .bash_history 2; opencode.db 31;
+  13 terminal-backup tarballs (37-38 each); opencode.db:session_message 32;
+  sessions/terminal_785..terminal_814 (1-2 each).
+- `HC_API_KEY`: git:all-objects 2; 13 terminal-backup tarballs (1 each).
+- `LANGSMITH_API_KEY`: git:all-objects 1; 13 terminal-backup tarballs (1 each).
+- `MEGA_PASSWORD`: git:all-objects 8; 13 terminal-backup tarballs (5-6 each);
+  backup/opencode.jsonc, backup/opencode.jsonc.bak-221237, backup/opencode.jsonc.bak-222223 (1 each).
+
+The other 16 (GITLAB_TOKEN, GMAIL_APP_PASSWORD, OPENROUTER_API_KEY, HF_TOKEN,
+NVIDIA_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_R2_SECRET_ACCESS_KEY, CLOUDFLARE_API_TOKEN_2,
+RENDER_API_KEY, RENDER_API_TOKEN_2, OPENCODE_API_KEY, ENDPOINT_TOKEN, apiKey,
+gdrive_client.json:client_secret, gdrive_client.json.bak-20261017-internal:client_secret,
+gmail_client_secret.json:client_secret) have copies only in the opencode.db locations
+(.local/share/opencode/opencode.db plus the opencode.db row locations).
+
+Caveat: the opencode.db-derived counts count the same data twice (the file scan and the
+sqlite row join both read the same database); the deduplicated copy count is smaller.
+
+Shape sweep (secret shapes never seen in `.profile`): `github-pat` (git:all-objects 1350;
+opencode.db 289; opencode.db:session_message 275; terminal-backup tarballs 8 each),
+`gitlab-pat` (opencode.db 239; opencode.db:session_message 169; opencode.db:part 68;
+terminal-backup tarballs 2 each), `assign-secret` (opencode.db 92; opencode.db:session_message
+83; git:all-objects 4; terminal-backup tarballs 2 each), `private-key` (opencode.db 3;
+opencode.db:session_message 3).
