@@ -1485,3 +1485,42 @@ Do not repeat:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not quote unverified community claims about termux root as lab fact
+## 2026-12-08T01:00:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Lab active: memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, Signal-36 protections (trap '' 36) per F-010, GitHub+GitLab mirrors checked
+- Session: build/relay focused on lab infrastructure maintenance and automated system scans
+
+**What was asked for:**
+- Build/relay session: lab infrastructure maintenance, automated system scans
+- Map updates (MASTER_MAP.md, STORAGE_MAP.md/LATEST.md advanced through scan cycles 4236-4257)
+- In-house relay operations (forkcheck, device-data extractions from storage_map.db, installed-apps snapshot, device state verify doc)
+- Device state verification tasks and infrastructure status checks
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1030 user turns)
+- Relay handoff entry written per house style (INBOX.md)
+- MASTER_MAP.md refreshed (local scan 4236→4257, mega scan 4236→4257, commits 12964)
+- STORAGE_MAP.md/LATEST.md advanced to scan 4257 @ 2026-12-08T00:36:59Z
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: lab infrastructure build/relay operations
+- Signal-36 trap '' 36 protections verified in session context
+
+**Open threads:**
+- Terminal relay/dictionary functionality not fully completed
+- SELinux domain transition capabilities in proot not verified
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place
+- Mirror parity: GitHub 223 commits behind vs GitLab 0 unpushed (DEFECT-58 residue)
+- CPU cap oscillation unverified (measured moves between 1.44/1.536/1.632/1.728 GHz)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
+- Do not re-litigate known walls (no root, rish=uid 2000, proot cannot open /dev/bus/usb)
+- Do not quote stale CPU-cap figures as facts — they are timestamped samples that oscillate
+- Do not read a null/empty result as a match — it is INCONCLUSIVE, never "zero"
