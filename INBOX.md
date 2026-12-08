@@ -1587,3 +1587,14 @@ Do not repeat:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not skip `trap '' 36` first line on any new script (F-010)
 - Do not assume mirror parity without independent verification (F-016b); always fetch/ls-remote first
+## 2026-12-08T07:46:32Z — relayed from devlab init command (ses_dab6369e3ffeoCU7KH9v96Y0D0)
+
+Context for a fresh context: lab was at initial state; /root/dev-lab-memory present with MEMORY.md, MASTER_MAP.md, DEV-PAPERS.md; map_storage_loop and relay daemons may have been running; devlab_init is the one-word LLM command per AGENTS.md F-020
+
+What was asked for: user invoked the one-word command "devlab init" to initialize/reinitialize the dev lab environment, which runs /root/devlab_init.sh per MEMORY-CORE F-020
+
+What landed: /root/devlab_init.sh executed — primed MD docs into page cache (6 810 501 bytes / 2 919 files in 8.0 s, bound by file count per F-075, never in a loop); started map_storage_loop (nohup, pidfile /tmp/map_storage_loop.pid); started relay_watch (nohup, pidfile /tmp/relay_watch.pid); ran devlab_ensure_stack.sh; executed map_storage.sh and master_map.sh; checked GITLAB_TOKEN and GITHUB_TOKEN env vars (reported set/MISSING); nutstore status reported (parked or enabled); printed "== init done. Read /root/dev-lab-memory/DEV-PAPERS.md =="
+
+Open threads: full script output not captured in this relay; exact token values not persisted as credentials; relay daemon state after init not verified; mega scan (if MEGA_PASSWORD set) not observed
+
+Do not repeat: do not re-run devlab_init without cause; script already primes docs (F-075: bound by file count, not bytes, one pass per build); signal 36 trap '' 36 must be first line of every script; never treat an empty or killed probe as a match (F-012); do not treat INCONCLUSIVE as zero
