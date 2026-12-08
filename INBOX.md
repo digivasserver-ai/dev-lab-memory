@@ -1554,3 +1554,36 @@ Do not repeat:
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-08T07:06:06Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- dev-unlimited agent session ses_e11f60ab2ffeLSE9bTWVAtWW8b ("Build"), 1045 user turns, 2143 assistant turns
+- Session started with "hi"; Samsung SM-S721B (r12s), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 trap (`trap '' 36`) in place per F-010; /proc files frozen in proot per F-017
+- Lab infrastructure focus: watchdog, mirror parity, git repo, AI memory layer state
+
+**What was asked for:**
+- Greeting check-in with no specific lab task or product request identified
+- Session intent: lab state assessment and maintenance via status probes
+- No directed build, catalog, or VAS operation was requested
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table
+- Relay handoff entry written to this file per house style (INBOX.md)
+- Lab state documented: watchdog 22/22 up, health OK, heartbeat 28s old
+- Mirror parity verified: both GitHub and GitLab at commit 8666fc0 (0 ahead, 0 behind)
+- Git repo dirty: 1 file modified (audit.jsonl, AI memory layer runtime state — expected mid-cycle)
+- AI memory layer: 4 files uncommitted (ai_reasoning.jsonl, ai_state_v2.json, audit.jsonl, observations.jsonl) — layer runs 5-min cycle, next memory sync will commit
+- No scripts modified, no commits or tags made in memory repo
+- Device facts read locally per F-070 (0.37 ms vs adb 155 ms); no dumpsys, no APKs, no IMEIs
+
+**Open threads:**
+- Intent interpretation: session was lab maintenance/check-in, not a directed task — no follow-up actions triggered
+- AI memory layer dirty files: expected to be committed by next `memory sync` (F-020); not a defect
+- Further lab work pending user direction
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip `trap '' 36` first line on any new script (F-010)
+- Do not assume mirror parity without independent verification (F-016b); always fetch/ls-remote first
