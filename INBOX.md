@@ -1627,3 +1627,14 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not assume mirror parity without independent verification (F-016b); always run `git rev-list --left-right --count $r/master...master`
+## 2026-12-08T09:04:23Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab in build/relay mode with dev-unlimited agent; supervision stack cycling (down/up patterns via watchdog); Google MCP, admin tab, and WhatsApp portal under configuration; Tailscale 100.76.192.70 reachable; signal-36 LIVE SENDER CAPTURE previously verified 2026-11-19; mirrors at f835fe9; 30/30 services up at session close.
+
+- **What was asked for**: Configure admin tab with automation level on socials (Facebook/Whastapp/Twitter/TikTok) linked to Google Workspace; set up Google MCP with digivas.server@gmail.com; map Kazang/Flash/Solflare product endpoints; document product lists and API functions; establish SSH/Tailscale access; verify signal-36 sender; initialize devlab init + memory sync; integrate Ozow payment methods; configure WhatsApp sales portal with product flow.
+
+- **What landed**: Signal-36 LIVE SENDER CAPTURE added to wiki/SIGNAL-36.md (verified sender_uid=9999, si_code=-1 SI_QUEUE, traced_perf captured PID); MASTER_MAP.md refreshed 2026-12-08T09:04:23Z (scan 4288); STORAGE_MAP.md refreshed same scan; google-workspace MCP tools initialized; admin tab activated with social/brand awareness strategy; devlab init + memory sync run; ssh over tailscale verified end-to-end (localhost:2222); INBOX.md entry recorded for this relay; watchdog SVC_TABLE reports 30/30 services; mirrors converged at f835fe9.
+
+- **Open threads**: Full admin tab automation (social posting discipline pending); complete WhatsApp portal development with MCP functions; Google MCP fine-grained PAT scope (contents:write on dev-lab-memory only); signal-36 sender PID resolution (observed not inferred); Ozow credential setup for live API calls; admin tab brand/pillar content drafts.
+
+- **Do not repeat**: Do not re-run signal-36 capture without traced_perf active; do not quote unverified CPU cap values (1.536 GHz claim refuted live 2026-12-05); do not manufacture credential values; do not skip mirror parity check (git rev-list --count origin/master..master must print 0 for both GitHub and GitLab); do not treat empty probe as match (INCONCLUSIVE rule).
