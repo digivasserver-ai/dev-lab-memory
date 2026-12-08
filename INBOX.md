@@ -1808,3 +1808,30 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not quote stale CPU cap values (F-086: cap oscillates minute-to-minute)
 - Do not treat empty probe reads as matches (F-012: INCONCLUSIVE rule)
 - Do not commit GitHub writes without verifying token authenticity first
+## 2026-12-08T13:34:24Z — relayed from (untitled) (ses_daa286154ffegnGeuunwueHbRe)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, Tailscale 100.76.192.70, signal-36 protections in place
+- Mirrors (GitHub/GitLab) state not determinable from this session's data alone
+
+**What was asked for:**
+- Relay one opencode session into the dev lab memory layer
+- Session intent: test/greeting with no specific task or product request
+- Single user message "test" — no follow-up actions, no commands
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn, text="test")
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: session onboarding with test message only
+
+**Open threads:**
+- None — session had only one user turn ("test"), no follow-up actions, no scripts to run, no facts to verify beyond the relay write itself
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
