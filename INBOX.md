@@ -1524,3 +1524,33 @@ Do not repeat:
 - Do not re-litigate known walls (no root, rish=uid 2000, proot cannot open /dev/bus/usb)
 - Do not quote stale CPU-cap figures as facts — they are timestamped samples that oscillate
 - Do not read a null/empty result as a match — it is INCONCLUSIVE, never "zero"
+## 2026-12-05T07:12:00Z — relayed from Greeting (ses_dabeaf37cffeDoZuNlpDPwpDHU)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place
+- Session opened with greeting messages, no specific task or product request
+
+**What was asked for:**
+- Relay one opencode session into the dev lab memory layer
+- Session intent: greeting/onboarding with no specific task or product request
+- Single user messages ("hi", period, ADB inquiries, devlab init, package installations, webhook settings, WiFi question, launcher query)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (16 user turns)
+- Relay handoff entry written to /root/relay_out/ses_dabeaf37cffeDoZuNlpDPwpDHU.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: terminal relay/pipeline exploration, basic device awareness check
+
+**Open threads:**
+- Terminal dictionary/relay functionality not fully completed
+- SELinux domain transition capabilities in proot not verified
+- tmux session management in proot environment not resolved
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
