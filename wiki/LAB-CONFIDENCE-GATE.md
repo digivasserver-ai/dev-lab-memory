@@ -15,17 +15,24 @@ decides.
 The unit is not a job, it is an **interval**:
 
 ```
-[t0, t1, receptor, attended | blind]
+[t0, t1, receptor, attended | blind | unobserved]
 ```
 
 A system is awake for exactly the interval it can account for. The fraction:
 
 ```
-awareness = attended_seconds / (attended_seconds + blind_seconds)
+awareness = attended_seconds / (attended_seconds + blind_seconds + unobserved_seconds)
 ```
 
 Blind is a first-class state, not an error — an unreadable sensor is the
 **absence** of evidence, never a zero.
+
+**Unobserved is the third state, added 2026-12-08 after the record was caught
+lying about its own gaps.** Blind means *we looked and the probe failed*.
+Unobserved means *we were not running*. They are different facts and they must
+not share a label. An interval longer than two beat-widths is a break, not a
+sample — the beat that follows it is healthy, but its health cannot vouch for
+the time nobody was watching. See defect 8.
 
 ## 2. The loop (one process, one receptor)
 
@@ -96,7 +103,7 @@ say so in the record.
 Cost: 28 beats, **0 subprocesses per beat** (the only child ever spawned is one
 relay pulse, and only on an anomaly with a 15-minute cooldown).
 
-## 6. Six defects found by RUNNING it (the reusable part)
+## 6. Eight defects found by RUNNING it (the reusable part)
 
 Each was found by executing the loop and reading its own record, not by review.
 
@@ -123,6 +130,17 @@ Each was found by executing the loop and reading its own record, not by review.
    `--status` split on whitespace, so the meter printed `heartbeat absent` while
    the loop was running one beat earlier. *"Absent" must mean absent, not "my
    parser failed" — the same rule as an empty probe never being a zero.*
+8. **The record vouched for the time it was not running** (2026-12-08). The
+   interval state was taken from the *current* sample and applied to the whole
+   preceding gap, so a 20-minute stop followed by one healthy beat stamped
+   1242 s **attended**. Measured on the real record: `timeline.jsonl` contained
+   one such interval among four wide ones, and it alone made awareness read
+   **1.000** when the honest figure over that history is **0.088** — 91% of the
+   claimed attention was a period nothing was watching. *A break is not a
+   sample: the health of the return cannot vouch for the absence. Unobserved is
+   a third state.* This is the defect that matters most for the archive,
+   because it is not a missing record — it is a record asserting attention it
+   did not have. A missing record is honest; a false one is a charade.
 
 ## 7. What this does NOT prove
 
