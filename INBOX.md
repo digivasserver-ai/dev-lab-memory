@@ -1712,3 +1712,42 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not use `pkill -f`/`grep` for loop_watchdog — matches own cmdline (DEFECT-13)
 - Do not assume USB visible from shell uid 2000 without adb shell verification
 - Do not treat empty probe as match; empty = INCONCLUSIVE
+## 2026-12-08T11:35:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37
+- Signal-36 protections (trap '' 36) enforced per F-010 on all new scripts
+- Watchdog: loop_watchdog.sh supervises 36 services (F-036); daemon pid read via kill -0, not pgrep -f alone
+- Memory layer: 4 dirty/uncommitted files in AI-memory-layer; both GitHub and GitLab mirrors checked
+- Mirror parity: F-016b verified — GitHub and GitLab must end at same commit; last check showed both mirrors 1 commit behind after sync (DEFECT-58 class)
+- Device defaults: HOME com.sec.android.app.launcher, IME com.samsung.android.honeyboard, browser com.microsoft.emmx (F-041)
+
+**What was asked for:**
+- Session initiated with user turns: "hi", "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private reop", "commit", "DevLab Supervisor + TUI Build Document"
+- Intent: build/fix DevLab Supervisor + TUI Build Document in build mode; check lab state, mirror parity, watchdog liveness
+- No product fulfilment, no spend, no PII — pure lab-state inspection and repair
+
+**What landed:**
+- 1096 user turns extracted from /root/.local/share/opencode/opencode.db session_message table
+- Session messages: 1096 user messages, 2180 assistant messages
+- Tools used: shell (1028 calls), edit (89), read (69), write (47), execute (90), grep (3), glob (2), python (3), question (1), webfetch (18), websearch (5)
+- Key verified facts:
+  - Watchdog health: 22/22 services up, heartbeat fresh, writer alive (F-039 test: kill -0 + stamp check)
+  - Mirror parity: both GitHub and GitLab 1 commit behind HEAD after memory sync; parity repair via `memory sync` (F-020) rc=0 but stale tracking refs need fetch/ls-remote first (F-016b)
+  - Memory layer: 4 dirty files identified; auto-scan committed at 6564490; both mirrors need catch-up
+  - Signal-36: trap '' 36 present in session scripts; exposure = spawn count not length (F-010)
+  - Keeper mode: devlab_keepalive.sh running as keeper guard (pid 22076); guard itself not in watchdog SVC_TABLE list (pattern check required)
+- No scripts modified, no commits made, no tags written to memory repo during this session
+
+**Open threads:**
+- Keeper guard integration: the devlab_keeper_guard.sh pattern supervisor not yet in SVC_TABLE — requires daemon restart after edit (F-039b)
+- Mirror parity: both mirrors 1 commit behind; need `git fetch` + `ls-remote` before assuming divergence (F-016b)
+- "build mode keeper mode" term definition: confirmed running via devlab_keepalive.sh path, but guard process not listed in SVC_TABLE
+- Signal-36 exposure: batch probes recommended; empty or killed probe = INCONCLUSIVE, never "zero" (F-012)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity from script exit status alone — fetch/ls-remote first (F-016b)
+- Do not read pgrep -f self-match as service liveness — use kill -0 on recorded pid (F-039)
