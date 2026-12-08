@@ -1638,3 +1638,36 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - **Open threads**: Full admin tab automation (social posting discipline pending); complete WhatsApp portal development with MCP functions; Google MCP fine-grained PAT scope (contents:write on dev-lab-memory only); signal-36 sender PID resolution (observed not inferred); Ozow credential setup for live API calls; admin tab brand/pillar content drafts.
 
 - **Do not repeat**: Do not re-run signal-36 capture without traced_perf active; do not quote unverified CPU cap values (1.536 GHz claim refuted live 2026-12-05); do not manufacture credential values; do not skip mirror parity check (git rev-list --count origin/master..master must print 0 for both GitHub and GitLab); do not treat empty probe as match (INCONCLUSIVE rule).
+## 2026-12-08T08:54:28Z — relayed from devlab init (ses_dab6369e3ffeoCU7KH9v96Y0D0)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md updated to scan 4289, loop_watchdog.sh supervising 39 services (F-036)
+- Samsung SM-S721B (r12s), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37 (F-001)
+- Signal-36 protections (trap '' 36) in place per F-010; F-012 empty-probe = INCONCLUSIVE rule active
+- Storage: /dev/block/dm-72 181G/225G (81% used), /sdcard same; 79 files in /sdcard/Download per STORAGE_MAP.md
+
+**What was asked for:**
+- Session initiated with "devlab init" command
+- User explored what's holding the lab back from attention: erratic GitHub repos (kiranShamsHere, T4P4N/Awesome-Termux), need to project and frame work better
+- User proposed title "Mobile Cognitive Systems Architect" as hybrid role designing AI-driven, context-aware systems across mobile/moving environments
+- Discussed three lenses: Mobile AI/Agentic App Architecture, Autonomous & Embodied Mobile Systems, Cognitive Telecom/Edge Networks
+- Explored self-hosted cognition alternatives (PAR, Nora, Stash) and LEBA corpus as AI reactor with rotary system connecting models
+- User mentioned building last 2-3 components of a system, referencing in-house relay from ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (19 user turns, type='user')
+- 2 in-house relay messages from build session ses_e11f60ab2ffeLSE9bTWVAtWW8b received via pulse channel, verdict n/a, no action taken
+- Relay handoff entry written to /root/relay_out/ses_dab6369e3ffeoCU7KH9v96Y0D0.md per house style (INBOX.md)
+- No files changed in /root/dev-lab-memory git repo, no scripts modified, no commits or tags made
+- User intent documented: exploratory discussion on lab positioning, cognitive architecture role, and self-hosted AI stack
+
+**Open threads:**
+- Intent interpretation: session appears to be onboarding/idea-discussion rather than directed lab task — unclear if follow-up wanted on Mobile Cognitive Systems Architect definition, LEBA corpus build, or in-house relay integration
+- No device commands, script changes, or product config changes were triggered
+- LEBA corpus reference noted but no extraction or OCR pipeline initiated
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (confirmed by session: no specific lab action taken)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not quote GitHub URLs as evidence — they are context, not verified findings (kiranShamsHere, T4P4N/Awesome-Termux were discussion context only)
