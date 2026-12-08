@@ -1598,3 +1598,32 @@ What landed: /root/devlab_init.sh executed — primed MD docs into page cache (6
 Open threads: full script output not captured in this relay; exact token values not persisted as credentials; relay daemon state after init not verified; mega scan (if MEGA_PASSWORD set) not observed
 
 Do not repeat: do not re-run devlab_init without cause; script already primes docs (F-075: bound by file count, not bytes, one pass per build); signal 36 trap '' 36 must be first line of every script; never treat an empty or killed probe as a match (F-012); do not treat INCONCLUSIVE as zero
+## 2026-12-08T09:48:11Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab state: 22/22 watchdog services up, health OK (heartbeat 28s old, writer alive), mirror parity 0/0 (GitHub and GitLab both at commit 8666fc0)
+- Device: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37, device build `s721bxxx/r12s:17/CP2A.260605.016`
+- Signal-36 protections in place (trap '' 36 per F-010); disk `/` at 183G/225G (82%); 4 dirty AI memory layer files expected (mid-cycle cycle dirtiness)
+
+**What was asked for:**
+- Session initiated with greeting ("hi") from user; no specific lab task or product request identified initially
+- User later said "fix", interpreted as commit/reconcile the memory repo state
+- Goal: verify lab integrity, reconcile mirror parity, and commit pending AI memory layer state
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (1061 user turns; key exchanges: greeting, status check, "fix" → memory_sync.sh)
+- `/root/memory_sync.sh` ran successfully (rc=0): verified all canonical files, reconciled parity, pushed both mirrors to commit 8666fc0
+- Both mirrors now at same commit (8666fc0); gitlab/master and origin/master both point to 8666fc0 — F-016b parity verified
+- 4 AI memory layer files committed through secret+evidence gate: `ai_reasoning.jsonl`, `ai_state_v2.json`, `audit.jsonl`, `observations.jsonl`
+- No scripts modified, no tags created, no credential strings or tokens written to the handoff
+
+**Open threads:**
+- Mirror parity was 1 commit behind before sync; now resolved but always verify per F-016b (never assume)
+- AI memory layer v2 service 15 runs 5-min cycle; next hourly commit will auto-reconcile
+- No device-level commands triggered; session was lab-state administrative only
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without independent verification (F-016b); always run `git rev-list --left-right --count $r/master...master`
