@@ -41,7 +41,7 @@ notes; it must not appear in a public capability claim.
 |---|---|---|
 | **L0 Silicon** | Exynos 2400e (`s5e9945`, platform `erd9945`) on SM-S721B / `r12s`; 10 cores A520/A720/X4; 7.06 GiB RAM; zram 12 GiB `lzo-rle` | measured, never assumed; every clock/cap figure is a timestamped sample |
 | **L1 Android** | Android 17 / SDK 37; adb shell uid 2000; SELinux Enforcing; locked bootloader; dm-verity enforcing | no root, ever assumed absent until verified |
-| **L2 proot** | full openSUSE Tumbleweed userspace (843 rpm, zypper, glibc 2.44, gcc 16.2.1) | **a simulated syscall return is never evidence** |
+| **L2 proot** | full openSUSE Tumbleweed userspace (995 rpm packages as of 2026-12-08, zypper, glibc 2.44, gcc 16.2.1) | **a simulated syscall return is never evidence** |
 | **L3 Compute** | complete Linux toolchain: compilers, node, java, python, ffmpeg, tesseract, magick, jadx, apktool, aapt2 | read locally before re-deriving (0.37 ms vs 155 ms) |
 | **L4 Archive** | append-only facts: source, method, scope, hash, tag, falsifier, correction chain | history is never rewritten; corrections apply at read time |
 | **L5 Cognition** | locally hosted AI that ticks continuously over the corpus: memory cycle, revisit scheduler, pulse + confidence gate, local rotor, grounded retrieval | confidence gates action, never truth |
