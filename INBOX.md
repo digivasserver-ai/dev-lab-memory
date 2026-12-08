@@ -1671,3 +1671,44 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not manufacture findings to seem useful — write "not determinable" if not evident (confirmed by session: no specific lab action taken)
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not quote GitHub URLs as evidence — they are context, not verified findings (kiranShamsHere, T4P4N/Awesome-Termux were discussion context only)
+## 2026-12-08T11:00:00Z — relayed from Greeting (ses_dabeaf37cffeDoZuNlpDPwpDHU)
+
+**Context for a fresh context:**
+- Lab active: SM-S721B, aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services, memory repo /root/dev-lab-memory, Tailscale 100.76.192.70
+- Signal-36 protections (trap '' 36) per F-010, GitHub+GitLab mirrors checked
+- Session opened with "hi", shifted to terminal relay/pipeline and device connectivity
+
+**What was asked for:**
+- Connect "wildfire" via ADB/termux; explore terminal relay/pipeline
+- Discuss tmux/session management in proot/Termux
+- Investigate SELinux domain transitions in proot/Termux
+- Test device capabilities and relay function mapping
+- USB attachment attempts to wildfire; GTA to USB; wireless ADB to wildfire
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db (224 msg, 31 user turns)
+- devlab_init.sh completed: proot 5.1.107.104, libandroid-shmem, libtalloc
+- Memory sync completed
+- Termux RUN_COMMAND: protectionLevel="dangerous", needs consent + allow-external-apps
+- Termux automation: HTTP trigger on 127.0.0.1:8322 via termuxrunner
+- USB: Mass Storage `sdf` (3.9 GB) detected, mount `/mnt/media_rw` INCOCLUSIVE from shell uid
+- GTA San Andreas APK pulled (2.5 GB) and identified
+- Wireless ADB: Wildfire not showing as USB device; mDNS transport timing out
+- `com sec android app launcher` = One UI Home (profile updated)
+- No root/su on Wildfire; ADB shell uid 2000 (Shizuku)
+- USB host mode: device mode (`rndis,adb`), `sys.usb.config=rndis,adb`
+- Termux deepshell: no package; only one Termux process running
+- 7 user turns wireless ADB to wildfire; final state: only lab phone (r12s) visible
+
+**Open threads:**
+- Wireless ADB to wildfire: need fresh attempt with correct endpoint
+- USB mass storage mount from shell uid: INCONCLUSIVE
+- "Groundhog day" replay: resolvable root cause or session drift?
+- Termux deepshell/SSH: alternative IPC bridges needed
+
+**Do not repeat:**
+- Empty ADB result = INCONCLUSIVE (F-012); do not read as match
+- Do not use `pkill -f`/`grep` for loop_watchdog — matches own cmdline (DEFECT-13)
+- Do not assume USB visible from shell uid 2000 without adb shell verification
+- Do not treat empty probe as match; empty = INCONCLUSIVE
