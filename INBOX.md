@@ -1835,3 +1835,37 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-05T22:30:44Z — relayed from Build lab-rotor context size error (ses_daa268cd8ffesYzElWJejRJ30F)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory repo at /root/dev-lab-memory, Tailscale 100.76.192.70
+- Signal-36 protections (trap '' 36) in place per F-010, both GitHub+GitLab mirrors in sync
+- Session opened with placeholder "." then shifted to terminal/relay discussion
+
+**What was asked for:**
+- Explore terminal relay/pipeline functionality and session continuity
+- Discuss tmux and session management in proot/Termux context
+- Investigate SELinux domain transitions in proot/Termux setup
+- User appeared to be testing device capabilities and relay function mapping
+- Specific intent: compaction request cannot be reduced further without losing the latest exchange or checkpoint; request (101800 tokens) exceeds the available context size (2048 tokens); trying to build lab-rotor:latest (36.9s)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (7 user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: terminal relay/pipeline exploration, tmux discussion, SELinux considerations
+
+**Open threads:**
+- Terminal dictionary/relay functionality not fully completed
+- SELinux domain transition capabilities in proot not verified
+- tmux session management in proot environment not resolved
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell
