@@ -1,6 +1,11 @@
 # Dev-Papers (LLM entry point)
 
 Read in this order:
+
+**Read first: `wiki/DEVLAB-DEFINITION.md`** — what this lab IS in one definition: full openSUSE
+Tumbleweed on Android, locally hosted AI ticking continuously over the corpus, kernel-map
+compute, Exynos silicon measured (not overclocked). It names the layers and the boundaries.
+
 0. wiki/BUILD-AND-ROLE-BRIEF.md — START HERE for a fresh/restarted model: consolidated role (dev-unlimited + sales-rep) and every build/implementation from 2026-11-17 with links to detail docs
 0i. wiki/BRAND-AWARENESS-AND-CONTENT.md — brand/awareness/advertising plan: platforms & accounts, content pillars, RSA audience circles, automations, and the content radar (public Google News RSS scraper, 52 real points). Honest gates: fulfilment before spend; no private-group ad injection; AI drafting blocked by model limits
 0j. wiki/KAZANG-REAUTH.md — Kazang re-auth runbook (the single owner-gated unlock): CLI bug fixed (menu now surfaces response_code 8), secure helper `/root/kazang_reauth.sh`, 4 owner steps, definition of done.
