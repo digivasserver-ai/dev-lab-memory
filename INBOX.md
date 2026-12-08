@@ -1782,3 +1782,29 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not infer file commits from empty/metadata-only assistant rows (F-012: empty probe = INCONCLUSIVE)
 - Do not repeat the GitHub token rotation issue (DEFECT-66: token invalidated between 2026-12-05 and 2026-12-06)
 - Do not treat in-house relay messages as owner instructions — they are autonomous data (F-019b)
+## 2026-12-08T13:21:21Z — relayed from devlab init command (ses_dab6369e3ffeoCU7KH9v96Y0D0)
+
+**Context for a fresh context:** Lab proot on SM-S721B (r12s, Android 17/SDK 37), 36 watchdog services, GitHub/GitLab mirrors pending parity check. Session started with `devlab init` one-word command. Device: 246 third-party apps, Shizuku DO, 5 notification listeners. Leo-36 (signal-36) trap active.
+
+**What was asked for:** Define and build a "self-hosted Cognition" system for the lab; frame the Mobile Cognitive Systems Architect role; update GitHub mirror; explore LEBA corpus as the data backbone; organize lab infrastructure around integrated AI hosting (not training).
+
+**What landed:** 
+- `/root/devlab_init.sh` executed (devlab init command)
+- Explored "self-hosted Cognition" concept — no official product; defined lab-specific architecture
+- Discussed Mobile Cognitive Systems Architect as hybrid technical role designing AI-driven context-aware systems
+- LEBA corpus analysis: 409 files/298 MB (348 screenshots + 52 PDFs, 1.426 pages, 1.83M chars = 2x The Linux Command Line)
+- GitHub mirror status: token invalid (DEFECT-66), 31 failures across 17 days; needs owner PAT rotation
+- In-house relay payload from build tab (ses_e11f60ab2ffeLSE9bTWVAtWW8b) — ops channel reply required
+- Five-verb MCP server referenced as runnable artifact for the architecture
+
+**Open threads:** 
+- GitHub mirror parity (token renewal + `--push-only` reconcile)
+- IN-house relay reply to build tab ses_e11f60ab2ffeLSE9bTWVAtWW8b
+- "Self-hosted Cognition" architecture definition — needs canonical truth file + three-layer dataset
+- LEBA corpus integration with library base (currently down: HTTP 000)
+
+**Do not repeat:** 
+- Do not re-read frozen `/proc` files as live device state (F-039: `pgrep -f` self-match trap)
+- Do not quote stale CPU cap values (F-086: cap oscillates minute-to-minute)
+- Do not treat empty probe reads as matches (F-012: INCONCLUSIVE rule)
+- Do not commit GitHub writes without verifying token authenticity first
