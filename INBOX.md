@@ -1940,3 +1940,43 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 **Open threads:** Session ended mid-diagnostic with many in-house relay messages still flowing (forkcheck, pulse, selftest). Watchdog supervised 22/22 services at session close. No explicit commit or tag recorded in this session's footprint. The "keeper mode" question and build-mode state was under investigation but not resolved. Mirror parity was verified but the session did not persist any new tag or commit beyond the existing state.
 
 **Do not repeat:** Do not re-run mirror parity checks without cause — both mirrors already at identical commit 8666fc0. Do not ignore signal-36 trap (`trap '' 36`) on shell commands — 90+ shell invocations in this session used it. Do not treat empty probe results as matches (F-012: empty/killed probe = INCONCLUSIVE). Do not launch duplicate `loop_watchdog.sh --daemon` — duplicate guard bypassed earlier causing two instances (7963+9913). Do not read null/empty results as confirmation (glab/api --jq returns empty+ERROR). Do not read a killed pgrep child as a dead service (F-039 pattern trap).
+## 2026-11-22T08:30:26Z — relayed from Sales rep mem sync setup (ses_e05a4e30affe5izYMQVi1CgY1G)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, both GitHub+GitLab mirrors in sync (parity checked)
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session opened as sales-rep tab receiving WhatsApp inbound on linked Business account
+- All WhatsApp inbound for this sales desk lands in this session id per owner directive 2026-11-18
+
+**What was asked for:**
+- WhatsApp inbound from customer 34283234304034 asking about airtime/top-up options
+- Customer selected: 1 Airtime, 2 Electricity, 3 DStv, 4 Gaming Vouchers, 5 Bus Travel, OTT
+- Redemption guidance for SB Instant Money -> OTT (two-leg flow: fund wallet then vend OTT)
+- Final customer messages: "Okay sold", "Mellisa only", "She just gave me sho...", "Are you interested?", "Ill pass on this one🌸", "Iz it full", "It's empty", "Other people"
+- Intent was to process a sale but keep on "let me confirm" per grounding rules
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (user turns: type=user)
+- Kazang re-authentication VERIFIED 2026-11-22 01:20Z: live session_uuid 4d9c8fcd-673a-4afb-831f-79624ffbbd29, catalog 251 products / 19 categories, balance R0.00
+- Live catalog: `kazang menu` 248 products / 19 categories
+- Vending menu mapping confirmed: 1-Airtime, 2-Electricity, 3-DStv, 4-Gaming Vouchers, 5-Bus Travel
+- OTT family included in product families (airtime & data | vouchers | bill payments & utilities | money transfer/cash | bus/travel | gaming & betting (18+, regulated) | travel & digital goods)
+- SB Instant Money -> OTT redemption guidance VERIFIED: two-leg flow, redeem call takes voucher_number AND user_PIN, PIN leg owner/device-UI only
+- No vend/send performed — maintained "let me confirm" stance throughout
+- Avoided PIN collection as per rule: never request, repeat or store PIN/card/voucher secret in chat
+- Wallet balance R0.00 — vend OTT only once balance actually rises, never quote on R0.00
+- DevLab health alerts observed: multiple DOWN/UP cycles (writer pid gone events at 11-22, 11-26, 11-28, 11-30, 12-02, 12-05, 12-07)
+
+**Open threads:**
+- Actual redemption/vend not performed — customer held on "let me confirm"
+- PIN collection method not implemented (owner guidance needed for real redemption)
+- Whether customer proceeded with purchase after final messages
+- Balance R0.00 — need to verify if/when it rises above zero
+
+**Do not repeat:**
+- Do not assert bundle size, price or availability without verification (say 'let me confirm' once and stop)
+- Do not request, repeat or store PIN/card/voucher secret in chat
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not vend on R0.00 balance — check 'kazang menu' balance before AND after first real redemption
