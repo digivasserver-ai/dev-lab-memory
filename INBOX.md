@@ -2060,3 +2060,42 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not quote verified facts without a file path or command reference (F-012, F-014)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-10T15:51:27Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Lab in active state: 22/22 watchdog services up, memory repo /root/dev-lab-memory, Tailscale 100.76.192.70
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Both GitHub+GitLab mirrors in sync (parity 0/0), signal-36 trap '' 36 in place per F-010
+- Session opened with placeholder ".", shifted to terminal relay/digishell, Kazang RE, in-house relay
+- OpenCode session identity ses_e11f60ab2ffeLSE9bTWVAtWW8b confirmed via OPENCODE_SESSION_ID
+
+**What was asked for:**
+- Build mode keeper mode active, add to termux boot, add termux boot to GitHub private repo
+- Relay identity resolution (sender_session in in-house relay)
+- Investigate Kazang app endpoints/products for operator
+- Full automate / modes status check
+- Digishell command: run command in child shell, lift cd/export/alias changes back
+- Screenshots of Samsung Browser info (7 screenshots taken)
+
+**What landed:**
+- `/root/bin/digishell` now runs command in child shell and lifts cd/export/alias changes back into interactive shell at next prompt
+- `/root/.profile` updated (VERIFIED): added guarded `.bashrc` source (`[ -n "$BASH_VERSION" ] && [ -f ~/.bashrc ] && source ~/.bashrc`)
+- `/root/dev-lab-memory/wiki/INHOUSE-RELAY.md` updated with new sender_session identity resolution
+- Kazang app reverse-engineered: investigated product catalog endpoints, SELL categories, function map (auth, productMenu, executeProduct, balance, multi-store, bus ticketing, lotto)
+- In-house relay sent to field manager `ses_e11e0f579ffeKjJlX7xuydJyEY` (ops channel, 2026-11-18)
+- 7 Samsung Browser screenshots extracted (content noted but not verbatim — image extraction limited)
+- Parity verified: both mirrors 0/0 at commit ab8a218
+- `map_storage.sh` audit.jsonl.tmp tracking root cause found: `awk '!seen[$0]++'` on Nutstore jsonl gone from /sdcard; fix applied
+- "Full automate" confirmed: keeper guard absent, control correct, all 22 services up
+
+**Open threads:**
+- Digishell: child shell lift verified but not yet supervised (would need daemon restart + SVC_TABLE update)
+- Kazang: live catalog unavailable; endpoints documented from decompile but not re-fetchable without re-auth
+- 7 screenshots: text content not fully extracted (image-based), may need OCR run later
+- INHOUSE-RELAY.md: relay policy propagation across sessions still being calibrated
+
+**Do not repeat:**
+- Do not re-run `map_storage.sh` awk without checking for Nutstore jsonl absence (already caused push block)
+- Do not treat empty/in killed probe as match (F-012): 7 screenshots are image-based, not text — do not claim OCR'd text
+- Do not duplicate DEFECT entries without checking PLAYBOOK first
+- Do not omit OPENCODE_SESSION_ID from relay messages (verified: identity resolved correctly when present)
