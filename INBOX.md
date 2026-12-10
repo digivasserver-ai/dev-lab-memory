@@ -1980,3 +1980,37 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not request, repeat or store PIN/card/voucher secret in chat
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not vend on R0.00 balance — check 'kazang menu' balance before AND after first real redemption
+## 2026-12-10T10:44:31Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab state: dev-unlimited agent active, 39/39 watchdog services up, memory layer sync verified, GitHub/GitLab mirrors at parity (c67adfee). Phone: SM-S721B/r12s, Android 17/SDK 37, F-037 (OpenClaw chat verified), F-039 (watchdog health via heartbeat+kill -0). Build mode session with in-house relay active. OpenClaw gateway running as service 14. Kazang session re-authenticated 2026-11-22 (balance R0.00, catalog 251 products/19 categories). No root active (three root managers installed ≠ active root). /tmp is f2fs, not tmpfs. CPU caps oscillating. Library base 127.0.0.1:8794 was down, now started.
+
+**What was asked for:**
+- Build-mode session (ses_e11f60ab2ffeLSE9bTWVAtWW8b) covering: keeper mode activation, termux boot persistence, GitHub private repo commit, DevLab Supervisor document generation, in-house relay communications across build/sales/ops sessions, Kazang product catalog exploration, product listing/sending, permission debugging, and reverse engineering the Kazang operator app to expose function endpoints for operators.
+
+**What landed:**
+- User initiated build mode keeper mode setup and termux boot persistence additions
+- GitHub private repo commit operation performed
+- DevLab Supervisor + TUI Build Document drafted (content referenced but not fully verified as written to disk)
+- In-house relay messages exchanged: build→ops (ses_e11e06607ffeUkwIvLAobawTSZ), build→sales-rep (ses_e11e0f579ffeKjJlX7xuydJyEY), ops→sales-rep relay responses
+- Kazang product catalog listing requested (251 products/19 categories; balance R0.00 since re-auth 2026-11-22)
+- Sent to field manager tab via in-house relay from build session
+- Reverse engineering intent: explore Kazang app function endpoints available to operators (products they can offer)
+- Multiple permission/device debug heap logging changes noted
+- Session spanned 1156 user turns across build mode operations, relay routing, and Kazang catalog work
+
+**Open threads:**
+- Kazang function endpoint reverse engineering: not yet completed (app RE in progress, endpoints not fully mapped)
+- DevLab Supervisor document: status of file `/root/build_supervisor.sh` not verified as written/committed
+- In-house relay routing: sales-rep session ses_e11e06607ffeUkwIvLAobawTSZ and ops session ses_e11e0f579ffeKjJlX7xuydJyEY active but relay state not fully resolved
+- CPU cap oscillation: still oscillating (verified moving values); durable claim is timestamped sample, not fact
+- OpenClaw gateway: running as service 14, watchdog supervised; daemon restart needed after any SVC_TABLE edit
+- Library base: was down at session start, now running (started during this session)
+
+**Do not repeat:**
+- Do not re-attempt Kazang APK reverse engineering without fresh decompile (2026-11-28 RE already done; size/SHA-256 discrepancies documented: reported 13,093,092 vs verified 12,734,187 bytes; reported SHA-256 61 chars vs correct 64-char `9171fe8862546d49ee4cc46cc74e4c7fdd32e4da3da9689d95179213fa14b108`)
+- Do not quote CPU cap values as facts — they oscillate; always re-read live
+- Do not assume library base is available; it was down at session start and had to be started manually
+- Do not treat empty probe results as matches (F-012: INCONCLUSIVE)
+- Do not write credentials/tokens to relay entries (none present in this session's visible data)
+- Do not conflate proot-visible process count (115) with device-layer count (976); hidepid=invisible makes device table structurally invisible
