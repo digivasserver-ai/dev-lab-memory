@@ -2169,3 +2169,38 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not ignore in-house relay source=forkcheck messages as owner instructions
 - Do not assume mode state is permanent - it cycles across turns
 - Do not repeat permission debugging cycle without documenting the pattern
+## 2026-12-11T19:17:23Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010, both GitHub+GitLab mirrors in sync
+- Session opened with placeholder messages then shifted to in-house relay and forkcheck operations
+- Tailscale 100.76.192.70 reachable, watchdog running with services up
+
+**What was asked for:**
+- Session initiated with greeting messages ("hi" and ".") and "fix" — no specific lab task or product request identified
+- User appeared to be testing terminal relay/pipeline functionality and session continuity
+- Discussion included tmux and session management in proot/Termux context
+- SELinux domain transitions in proot/Termux setup were investigated
+- Session dominated by in-house relay operations (forkcheck, pulse, selftest channels)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1231 user turns, 2316 assistant turns)
+- Relay handoff entry written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: terminal relay/pipeline exploration, tmux discussion, SELinux considerations
+- 1231 user turns and 2316 assistant turns catalogued from session_message table
+
+**Open threads:**
+- Intent interpretation: unclear whether session was onboarding, test, or placeholder — no directed lab task was given
+- No follow-up actions or device commands were triggered
+- Forkcheck decision still pending: whether library-base build is complete or a named piece is still missing
+- Relation between greeting-initiated session and the flood of in-house relay data remains ambiguous
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not treat a killed/probed probe as a match — empty result is INCONCLUSIVE, not zero
+- Do not read a null/empty result as a match (F-012): glab api ... --jq returns empty body plus ERROR on success-adjacent calls
