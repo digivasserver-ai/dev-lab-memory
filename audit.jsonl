@@ -18202,3 +18202,22 @@
 {"ts": "2026-12-10T16:56:09Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-12-10T16:56:09Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
 {"ts":"2026-12-10T16:59:41Z","agent":"opencode","action":"github_sync","repo":"digivasserver-ai/dev-lab-memory","result":"ok"}
+{"ts": "2026-12-10T17:01:11Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 82% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-12-10T17:01:11Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 42 supervised services monitored", "result": "ok"}
+{"ts": "2026-12-10T17:01:11Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-12-10T17:01:11Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-12-10T17:01:11Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Observation confidence stable: 0.95", "result": "ok"}
+{"ts": "2026-12-11T13:02:51Z", "agent": "ai-memory-layer-v2", "action": "start", "detail": "AI memory layer v2 started", "result": "ok"}
+{"ts": "2026-12-11T13:03:00Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 82% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-12-11T13:03:00Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 42 supervised services monitored", "result": "ok"}
+{"ts": "2026-12-11T13:03:00Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-12-11T13:03:00Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-12-11T13:03:00Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-12-11T13:03:33Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "Command '['git', '-C', '/root/dev-lab-memory', 'commit', '-m', 'ai-memory-v2 auto-commit 2026-12-11T13:03:03Z']' timed out after 30 seconds", "result": "error"}
+{"ts": "2026-12-11T13:03:44Z", "agent": "marketing_loop", "action": "marketing_daily", "detail": "calendar+metrics+community for 20261211", "result": "ok"}
+{"ts": "2026-12-11T13:08:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Disk usage at 82% \u2014 approaching capacity", "result": "ok"}
+{"ts": "2026-12-11T13:08:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Watchdog running \u2014 42 supervised services monitored", "result": "ok"}
+{"ts": "2026-12-11T13:08:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
+{"ts": "2026-12-11T13:08:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
+{"ts": "2026-12-11T13:08:38Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-12-11T13:09:10Z", "agent": "ai-memory-layer-v2", "action": "git_commit", "detail": "Command '['git', '-C', '/root/dev-lab-memory', 'commit', '-m', 'ai-memory-v2 auto-commit 2026-12-11T13:08:39Z']' timed out after 30 seconds", "result": "error"}
