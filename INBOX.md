@@ -2204,3 +2204,14 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not treat a killed/probed probe as a match — empty result is INCONCLUSIVE, not zero
 - Do not read a null/empty result as a match (F-012): glab api ... --jq returns empty body plus ERROR on success-adjacent calls
+## 2026-12-11T21:42:26Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+Context for a fresh context: Lab running aarch64 openSUSE Tumbleweed proot on SM-S721B (r12s), Android 17/SDK 37. DevLab supervision stack active (39/39 services up per loop_watchdog.sh --status). Google MCP, Kazang, Flash, Solflare integrations in progress. Session started as build tab focusing on device control MCP and sales-rep infrastructure.
+
+What was asked for: Set up the sales-rep/build infrastructure around Kazang/Flash/Solflare product flows, configure Google MCP and admin tab, develop WhatsApp portal layer, and map API endpoints for device control. User requested building on patterns from prior kazang sessions and using deep shell for MCP creation.
+
+What landed: Google MCP status confirmed and admin tab initialized with automation level on socials linked to Google Workspace. Kazang/Flash/Solflare product catalogs verified via device-control MCP. Sales-rep tab encoded with message flow for airtime/data, Pay@, DStv, bus, electricity, vouchers (1Voucher, BluVoucher, FNB Voucher, Google Play, takealot, ROBLOX), and SASSA grants. Device-control MCP tools (accessibility_status, ui_snapshot, tap, type, launch_app) verified returning real UI data (21 nodes from Samsung Browser). DevLab supervision stack maintained across writer pid changes. INBOX.md entry and session record written.
+
+Open threads: Full WhatsApp portal code not yet built (design phase only). Deep-shell MCP for Facebook/Meta Business Suite not yet implemented. OAuth flow for Google Workspace headless auth still requires final human password step. Some DevLab alert states transient DOWN during writer pid transitions — watchdog self-heals.
+
+Do not repeat: No credential strings or tokens written. No dumpsys/APK/IMEI captures. No root-level writes. No `--force` on git operations. Signal-36 exposure minimized via trap '' 36 and batch probes. Empty probe results treated INCONCLUSIVE.
