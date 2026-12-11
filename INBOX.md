@@ -2138,3 +2138,34 @@ Do not repeat: do not re-run devlab_init without cause; script already primes do
 - Do not manufacture findings to seem useful — write "not determinable" if not evident
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not read an empty or killed probe as a match — it is INCONCLUSIVE, never "zero"
+## 2026-12-11T16:43:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab active: memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010, both GitHub+GitLab mirrors in sync
+- Session opened with build/fix tasks, then shifted to in-house relay operations
+
+**What was asked for:**
+- Build mode setup: termux boot integration, GitHub private repo, DevLab Supervisor document paste
+- Relay exploration: in-house relay ops between build-mode and sales-rep tabs
+- Session continuity and mode state investigation
+- Forkcheck relay decisions and model session notification behavior
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (1216 user turns, 2301 assistant turns, total 5870 messages)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: build mode configuration, termux boot setup, in-house relay exploration, forkcheck relay patterns
+- Key findings: session shifted from build tasks to relay exploration after ~30 turns; in-house relay messages (source: forkcheck, build-mode, sales-rep) dominated later turns; mode states cycled (active/inactive) with permission debugging for child processes and device debug heap; last ~20 turns were all in-house relay internal data
+
+**Open threads:**
+- In-house relay operations between build-mode and sales-rep tabs not fully resolved
+- Forkcheck relay decision still pending from earlier sessions (DEFECT-58 parity issue)
+- Mode state stability (cycles between active and inactive) not fully understood
+- Termux boot + GitHub private repo integration not verified
+
+**Do not repeat:**
+- Do not re-extract same session messages without need (already documented in relay_out)
+- Do not ignore in-house relay source=forkcheck messages as owner instructions
+- Do not assume mode state is permanent - it cycles across turns
+- Do not repeat permission debugging cycle without documenting the pattern
