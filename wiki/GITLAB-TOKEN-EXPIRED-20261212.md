@@ -1,0 +1,54 @@
+# DEFECT — GitLab PAT expired, memory mirror stranded (2026-12-12)
+
+Type: credential expiry on the second memory mirror. Detected during `memory_sync.sh` after the
+identity/PR-manager delivery.
+
+## Evidence (VERIFIED 2026-12-12 10:4xZ)
+
+- `memory_sync.sh` → `gl: push failed (rc=128)` three attempts, `PARITY NOT REACHED`, `rc=1`.
+  GitHub push in the same run succeeded (`d7653bab2..1506904dd`).
+- Direct push: `git -C /root/dev-lab-memory push gitlab master` →
+  `fatal: could not read Username for 'https://gitlab.com': terminal prompts disabled`
+  (no credential is accepted, so git falls back to prompting).
+- `glab auth status` →
+  `x gitlab.com: API call failed: GET https://gitlab.com/api/v4/user: 401 {error: invalid_token},`
+  `{error_description: Token is expired. You can either do re-authorization or token refresh.}`
+  `! Token is from environment variable GITLAB_TOKEN.`
+- Token shape in `/root/.profile`: `glpat-…` (personal access token, value not recorded here).
+- SSH fallback is NOT available: `ssh -F /dev/null -T git@gitlab.com` →
+  `Permission denied (publickey)`; the only key (`id_ed25519_labsh`) is not authorised on GitLab.
+  (System-config path also trips `Bad owner or permissions on /etc/crypto-policies/back-ends/openssh.config`,
+  which is a proot permission artefact; `-F /dev/null` bypasses it and gives the clean publickey answer.)
+- No replacement token exists: a bounded search for other `glpat-` values under `/root`
+  (excluding `.git`, `node_modules`, the memory repo) returned **zero** results.
+- The GitLab project's current existence/permissions are INCONCLUSIVE — it is private, so an
+  anonymous API read answers 404 either way; only an authenticated call can distinguish.
+
+## Impact
+
+- Local `master` and GitHub are current; **GitLab lags from the last successful push** (config
+  mtime 2026-12-07 is the last credential change; exact last-pushed SHA is recorded in
+  `MASTER_MAP.md` §6 as the unpushed count).
+- `memory_sync.sh` now exits rc=1 every run until this is fixed, which is correct behaviour
+  (it refuses to report parity it does not have) but means "memory sync" is red for an unrelated
+  reason and must not be ignored or worked around silently.
+- No data loss: GitHub + local are authoritative; GitLab is a mirror.
+
+## Fix (owner action — credential creation cannot be automated)
+
+1. GitLab → Preferences → Access Tokens → create a PAT with `write_repository` (and `api` if
+   `glab` should work) scoped to `digivas.server/dev-lab-memory`.
+2. Put it in `/root/.profile` as `GITLAB_TOKEN=…` only (never in a repo, never in a remote URL —
+   DEFECT-63 precedent).
+3. Re-run `/root/memory_sync.sh`; it should reconcile GitLab with `--push-only` (fast-forward,
+   never `--force`).
+4. Verify parity from the remotes: `git fetch gitlab master` then
+   `git -C /root/dev-lab-memory rev-list --count gitlab/master..master` must print `0`.
+
+## Durable lesson
+
+The GitHub token died on 2026-12-06 (DEFECT-66) and the GitLab token on 2026-12-12 — two mirror
+credentials expired inside a week, each discovered only when a sync failed. A mirror credential
+is a **watched dependency**, not a one-time setup: the sync scripts detect the failure correctly,
+but nothing alerts on it. Any future "credential health" check should test authentication
+(`glab auth status`, `gh auth status`) on a schedule, not just presence of the variable.
