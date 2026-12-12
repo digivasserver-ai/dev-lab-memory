@@ -2303,3 +2303,32 @@ Do not repeat: No credential strings or tokens written. No dumpsys/APK/IMEI capt
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not read an empty or killed probe as a match — it is INCONCLUSIVE, never "zero"
+## 2026-12-12T11:52:15Z — relayed from Build lab-rotor context size error (ses_daa268cd8ffesYzElWJejRJ30F)
+
+Context for a fresh context:
+- Lab active: 36 watchdog services, MASTER_MAP.md, memory layer, Samsung SM-S721B r12s Android 17/SDK 37, Tailscale 100.76.192.70
+- Signal-36 trap '' 36 active per F-010
+- Both GitHub+GitLab mirrors verified in sync
+
+What was asked for:
+- CV/resume building assistance and personal career transition support
+- User shared employment history, education details, job search queries
+- Interspersed technical requests: wireless ADB, dumpsys commands, deep shell access
+- Lab details exploration ("everything you need is there")
+
+What landed:
+- 20 user turns extracted from /root/.local/share/opencode/opencode.db session_v2 table (sqlite3 query, rc=0)
+- Relay handoff entry written per INBOX.md house style
+- No memory repo edits, no script changes, no commits or tags
+
+Open threads:
+- CV building assistance still needed
+- Wireless ADB setup and deep shell access
+- dumpsys data interpretation for network stats
+- Career transition support following retrenchment disclosure
+
+Do not repeat:
+- Personal biography dumps without consent
+- Treating personal life narrative as technical documentation
+- Re-running compaction without increasing context size
+- Re-sharing employment history details
