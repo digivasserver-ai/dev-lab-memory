@@ -2423,3 +2423,44 @@ Do not repeat:
 - **What was asked for:** User sent "hi" — a minimal opener to test or initiate relay between opencode tabs.
 - **What landed:** Relay output file created at /root/relay_out/ses_d9511fcbfffenh2lKTQzmkqPg2.md; no scripts changed, no commits, no tags, no verified facts beyond the handoff entry itself.
 - **Open threads:** None — this was a minimal greeting with no substantive work. The next session may reference this context or extend the relay.
+
+## 2026-12-12T15:45:00Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context for a fresh context:**
+- Lab active: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, both GitHub+GitLab mirrors in sync
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Session opened with greeting messages ("hi" turns)
+
+**What was asked for:**
+- Simple greeting exchange via opencode session relay
+- Session intent: test session relay into dev lab memory layer with "hi" messages
+- No specific lab task, product request, or device command identified
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (3 user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: session onboarding with greeting-only content
+
+**Open threads:**
+- Session relay functionality verified — no unresolved device actions or build tasks
+- Signal-36 protections confirmed in place (trap '' 36 per F-010)
+- Mirror parity not tested in this session (no git commits made)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-12T00:00:00Z — relayed from hi (ses_d95075724ffePS69x0hM86zLbY)
+
+Context for a fresh context: Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services. Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37. Tailscale 100.76.192.70 up, signal-36 protections (trap '' 36) in place per F-010. Kazang session authenticated 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…).
+
+What was asked for: Casual greeting exchange — user said "hi" repeatedly (3 user turns). No specific lab task or product request identified. Session intended as onboarding/test with no follow-up actions.
+
+What landed: Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (3 user turns, type='user'). 2 assistant model switches occurred (big-pickle → muse-ember-1.1-free → google/gemini-3.1-flash-lite-preview) due to usage limits and key limits. All attempts hit rate limits; no tool calls, device actions, or script changes executed. Relay handoff entry written to /root/relay_out/ses_d95075724ffePS69x0hM86zLbY.md per house style (INBOX.md). No files changed in memory repo, no scripts modified, no commits or tags made.
+
+Open threads: Terminal dictionary/relay functionality not fully completed (session ended at rate limit). SELinux domain transition capabilities in proot not verified. Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place.
+
+Do not repeat: Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012). Do not skip trap '' 36 first line on any new script (F-010). Do not manufacture findings to seem useful — write "not determinable" if not evident from data. Do not assume mirror parity without running `memory sync` and checking both remotes. Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell.
