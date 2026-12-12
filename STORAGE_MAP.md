@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-12T10:06:11+00:00 | scan_id=4458
+Updated: 2026-12-12T10:27:39+00:00 | scan_id=4460
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 182G | 43G | 81% | / |
+| /dev/block/dm-72 | 225G | 183G | 42G | 82% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,17 +14,16 @@ Updated: 2026-12-12T10:06:11+00:00 | scan_id=4458
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 182G | 43G | 81% | /sdcard |
+| /storage/emulated/0 | 225G | 183G | 42G | 82% | /sdcard |
 
-## /sdcard/Download (79 entries)
+## /sdcard/Download (77 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 79 files, 1820763495 bytes
+- total: 77 files, 1748266610 bytes
 - `.gz`: 17 file(s), 957415490 bytes
 - `.gguf`: 1 file(s), 532517120 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
-- `.xapk`: 1 file(s), 72466607 bytes
 - `.apk`: 3 file(s), 38343009 bytes
 - `.pdf`: 6 file(s), 2567429 bytes
 - `.mht`: 3 file(s), 2164939 bytes
@@ -35,9 +34,9 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.log`: 2 file(s), 285722 bytes
 - `.txt`: 10 file(s), 77485 bytes
 - `.dex`: 1 file(s), 59880 bytes
-- `.jpg`: 2 file(s), 59839 bytes
 - `.avif`: 1 file(s), 45773 bytes
 - `(no extension)`: 11 file(s), 37972 bytes
+- `.jpg`: 1 file(s), 29561 bytes
 - `.jpeg`: 1 file(s), 19820 bytes
 - `.html`: 1 file(s), 17166 bytes
 - `.other`: 3 file(s), 8755 bytes
@@ -59,7 +58,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_4458_20261212_100611.md
+- latest terminal_md: /root/sessions/terminal_4460_20261212_102739.md
 - subfolder: /root/sessions/
 
 ## Notes
