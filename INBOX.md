@@ -2268,3 +2268,38 @@ Do not repeat: No credential strings or tokens written. No dumpsys/APK/IMEI capt
 - **Open threads**: The PR mode status itself could not be verified from this session data alone — no device state probe, no dumpsys, no APK inspection, no adb commands ran. No conclusion can be drawn about whether PR mode is "alive" or "after cleanup." Next session would need devscope gate and ADB-backed checks to assess mode state.
 
 - **Do not repeat**: Do not manufacture a PR mode verdict from a bare user prompt. Do not re-run signal-36 traps or ADB probes unless the next session explicitly requests them. The only recorded fact is the user's text; all else is INCONCLUSIVE.
+
+## 2026-12-12T00:00:00Z — relayed from Tumbleweed zypper repo-oss metadata error (ses_d95f44e89ffeGemAdVmsQJVJlU)
+
+**Context for a fresh context:**
+- Lab was in active state with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place
+- Kazang session re-authenticated 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…)
+- Memory layer F-010 signal-36 trap active per F-010, both GitHub+GitLab mirrors in sync
+
+**What was asked for:**
+- User attempted zypper install ps on Tumbleweed proot
+- Encountered GPG key error for openSUSE-Tumbleweed-Non-Oss repository
+- Repository 'openSUSE-Tumbleweed-Oss' became invalid during metadata retrieval
+- User proceeded to resolve package availability despite repository errors
+- Session focused on zypper repository metadata and package installation
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn)
+- Relay handoff entry written to /root/relay_out/ses_d95f44e89ffeGemAdVmsQJVJlU.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: zypper repo-oss metadata error troubleshooting, package installation attempt
+
+**Open threads:**
+- zypper GPG key resolution for Non-Oss repository not completed in this session
+- openSUSE-Tumbleweed-Oss repository invalidity cause not determined
+- Whether `ps` package was successfully installed not verified from session data alone
+- Repository metadata recovery path for future sessions
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not read an empty or killed probe as a match — it is INCONCLUSIVE, never "zero"
