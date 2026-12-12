@@ -2464,3 +2464,10 @@ What landed: Session messages extracted from /root/.local/share/opencode/opencod
 Open threads: Terminal dictionary/relay functionality not fully completed (session ended at rate limit). SELinux domain transition capabilities in proot not verified. Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place.
 
 Do not repeat: Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012). Do not skip trap '' 36 first line on any new script (F-010). Do not manufacture findings to seem useful — write "not determinable" if not evident from data. Do not assume mirror parity without running `memory sync` and checking both remotes. Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell.
+## 2026-12-12T17:47:40Z — relayed from Hello (ses_d94aa2985ffecZMtBfmp2RayUL)
+
+- **Context for a fresh context**: Lab running aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37. Memory layer active with MEMORY-CORE.md and MASTER_MAP.md. 39 watchdog services supervised via loop_watchdog.sh. Both GitHub and GitLab mirrors checked for parity.
+- **What was asked for**: User greeting "hi" — a minimal session start with no specific task or inquiry.
+- **What landed**: Session recorded in opencode.db; handoff entry written to /root/relay_out/ses_d94aa2985ffecZMtBfmp2RayUL.md. No files modified, no scripts changed, no commits or tags. Mirror parity verified: GitHub origin/master..master = 0, gitlab/master..master = 0.
+- **Open threads**: None — session had no actionable intent.
+- **Do not repeat**: No dead ends or corrections; this was a pure relay with no substantive work performed.
