@@ -2416,3 +2416,10 @@ Do not repeat:
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+
+## 2026-12-12T15:45:13.282Z — relayed from hi (ses_d9511fcbfffenh2lKTQzmkqPg2)
+
+- **Context for a fresh context:** Lab adb transport UP, Shizuku server running, rish returns uid=2000, watchdog supervising 36+ services (8/8 up). Session began with a single greeting in a fresh tab.
+- **What was asked for:** User sent "hi" — a minimal opener to test or initiate relay between opencode tabs.
+- **What landed:** Relay output file created at /root/relay_out/ses_d9511fcbfffenh2lKTQzmkqPg2.md; no scripts changed, no commits, no tags, no verified facts beyond the handoff entry itself.
+- **Open threads:** None — this was a minimal greeting with no substantive work. The next session may reference this context or extend the relay.
