@@ -49,7 +49,8 @@ centre. Full diagnosis and evidence: identity brief §1.
 2. **Write it** — plain first-person voice, evidence-backed, no adjective stacks.
 3. **Verify** — link resolves (HTTP 200), fact is current, commit is on the **default branch**
    (verify with `git show origin/<default>:<path>`, never the contents API alone).
-4. **Record** — decision + evidence into `wiki/`, committed through memory sync.
+4. **Record** — decision + evidence into `wiki/`, committed through `/root/github_sync.sh --push`
+   (the live route while the GitLab PAT is expired — DEFECT-68; `/root/memory_sync.sh` once renewed).
 
 ## Voice
 
@@ -85,7 +86,7 @@ No hype vocabulary. No exclamation marks in product copy. No "we are passionate 
 | X `@DIGIvasCoNNeCt` | this role drafts | owner-gated publishing via social MCP act gate |
 | Facebook / TikTok / Instagram / YouTube | not created | owner-gated creation |
 | WhatsApp Business line | **sales-rep** | never used for PR broadcasts |
-| Memory wiki | this role + dev-unlimited | committed via `/root/memory_sync.sh` |
+| Memory wiki | this role + dev-unlimited | committed via `/root/github_sync.sh --push` while the GitLab PAT is expired (DEFECT-68); `/root/memory_sync.sh` once it is renewed |
 
 ## 30-day plan (carried from the identity brief §10)
 

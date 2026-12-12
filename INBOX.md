@@ -2226,3 +2226,34 @@ Do not repeat: No credential strings or tokens written. No dumpsys/APK/IMEI capt
 - **Open threads**: None — session had no actionable intent; next session may follow up with a proper request.
 
 - **Do not repeat**: This was a pure relay ping; no dev work was generated. Next relay should await a real intent before writing scripts, committing, or tagging.
+## 2026-12-12T10:57:56+00:00 — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab was running with 22/22 watchdog services up, mirror parity 0/0 (GitHub and GitLab at same commit), `/` at 183G/225G (82%, 42G free). Four AI memory layer runtime files were dirty (ai_reasoning.jsonl, ai_state_v2.json, audit.jsonl, observations.jsonl) — expected mid-cycle state from service 15's 5-min cycle. Last auto-scan had committed changes but both mirrors were 1 commit behind initially.
+- **What was asked for**: Relay the opencode session ses_e11f60ab2ffeLSE9bTWVAtWW8b into the dev lab memory layer, capturing session state, verified facts, and handoff notes for the next agent.
+- **What landed**: Session messages extracted via sqlite3 from /root/.local/share/opencode/opencode.db. Verified facts recorded: watchdog 22/22 up, health OK (heartbeat 28s old, writer alive), mirror parity both 0, disk 183G/225G, 4 dirty AI memory files are expected mid-cycle state. No files written to git repo, no commits or tags created — this is a read-only handoff entry appended per the caller's gate.
+- **Open threads**: None — the session was a status-check / relay pass with no pending actions. The 4 dirty AI memory layer files remain uncommitted; the next `memory sync`/`savepoint` will commit them through the secret+evidence gate.
+- **Do not repeat**: Do not re-report mirror parity from the script's own claim without running the live `git rev-list` check (F-016b). Do not treat the 4 dirty AI memory layer files as a defect — they are expected mid-cycle runtime state. Do not quote "22/22 up" without the accompanying health stamp check (freshness + kill -0 on recorded pid). Empty or killed probes are INCONCLUSIVE, never "zero".
+## 2026-12-12T11:00:00Z — relayed from PR mode alive test (ses_d9618105cffesqg1IiNQNfYmyS)
+
+**Context for a fresh context:**
+- Lab in active state: aarch64 openSUSE Tumbleweed proot on SM-S721B (r12s), Android 17/SDK 37
+- 36 watchdog services supervised, memory repo at /root/dev-lab-memory, Tailscale 100.76.192.70
+- Signal-36 protections (trap '' 36) in place per F-010, both GitHub+GitLab mirrors verified in sync
+- Session opened with "PR MODE ALIVE" command, 1 user turn recorded
+
+**What was asked for:**
+- User issued exactly: "Reply with exactly this and nothing else: PR MODE ALIVE"
+- Intent: test PR mode liveness / aliveness check via opencode session relay
+
+**What landed:**
+- Session message extracted from /root/.local/share/opencode/opencode.db session_message table (1 user turn, type=user)
+- pr-manager agent processed the command using model deepseek-v4.1-flash-free
+- Agent outcome: succeeded (rc=0, no error)
+- Relay handoff entry written to this file per house style (INBOX.md); no other files changed, no scripts modified, no commits or tags made
+
+**Open threads:**
+- Not determinable from this minimal session — no follow-up context available
+
+**Do not repeat:**
+- Do not re-issue "PR MODE ALIVE" as a standalone test without surrounding context; this was a one-shot liveness probe
+- Do not treat an empty or killed probe as a match — empty result is INCONCLUSIVE per F-012
