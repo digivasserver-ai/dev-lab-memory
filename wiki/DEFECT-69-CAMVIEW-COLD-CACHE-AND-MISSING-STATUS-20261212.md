@@ -117,3 +117,54 @@ time (log lines quoted above).
    in the page's `setInterval` since the first build; only executing it showed the 404.
 4. **A second definition silently wins.** Duplicate function names are dead code that reads
    like live code.
+
+---
+
+## 7. Fourth defect, same service: the camera's boundary breaks every demuxer
+
+Owner asked "can i open the feed with a live stream player". The answer needed a measurement,
+and the measurement found a defect: the DCS-930L sends
+
+```
+Content-Type: multipart/x-mixed-replace;boundary=--video boundary--
+```
+
+an **unquoted boundary containing spaces**. A browser scans for JPEG SOI markers and renders it,
+which is why the page always worked; a demuxer parses `boundary=` only up to the first space,
+never matches the separator, and gives up.
+
+**Causal proof on the camera itself, not just the relay:**
+
+```
+ffprobe -f mpjpeg http://admin:@192.168.1.73/mjpeg.cgi
+  -> Invalid data found when processing input
+```
+
+`/stream` forwards that header verbatim, so it fails the same way. "The page works" was never
+evidence that a player would.
+
+### Fix
+New `GET /mjpeg`: split the camera's byte stream on JPEG SOI/EOI (with chunk-edge carry-over),
+re-emit each frame as
+
+```
+--frameboundary\r\nContent-Type: image/jpeg\r\nContent-Length: N\r\n\r\n<jpeg>\r\n
+```
+
+### Verified
+| test | result |
+|---|---|
+| `ffprobe -f mpjpeg http://127.0.0.1:8788/mjpeg` | `codec_name=mjpeg width=320 height=240 pix_fmt=yuvj422p` |
+| `ffmpeg -f mpjpeg -i …/mjpeg -frames:v 1` | decoded a real **baseline JPEG 320x240** |
+| `/stream` regression (page path) | 200, 1 966 080 B in 6.007 s |
+| device-side reachability (`toybox nc 127.0.0.1 8788`) | `HTTP/1.0 200 OK` + real headers |
+| player present on phone | VLC **3.7.2** (`org.videolan.vlc`, targetSdk 36) |
+
+**Player URL: `http://127.0.0.1:8788/mjpeg`** (also shown on the control page).
+
+**Honest limit:** ffmpeg's demuxer is verified end-to-end; VLC ships its own, so the phone is the
+final acceptance test. Fallback if a player refuses MJPEG: record in `raw` mode and `POST
+/convert` to MP4. The relay stays loopback-only: `CAMVIEW_BIND=0.0.0.0` would expose an
+unauthenticated feed to the LAN while the camera's admin password is blank — not done.
+
+Source mirror: `tools/camview/`.
