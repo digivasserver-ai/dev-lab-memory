@@ -2563,3 +2563,23 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not treat killed probe as conclusive (F-012)
 - Do not omit the session_id in the entry header (caller greps for it)
 - Do not manufacture findings to seem useful
+## 2026-12-12T21:00:06Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Session started in build mode with keeper mode active. Lab was managing in-house relays across multiple channels (ops, field, build, sales-rep), configuring termux boot persistence, setting up GitHub private repo access, and building the DevLab Supervisor + TUI Build Document. Phone ADB transport was up with Shizuku server running (uid 2000). Watchdog had 8/8 services up but wedged after first full pass.
+
+**What was asked for:** User intent was to fix mode state, add termux boot persistence, commit to GitHub private repo, and build out the DevLab supervisor document. Key requests included: "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private reop", and "commit". The session also involved relay configuration across in-house channels and infrastructure setup (SSH, digishell, authorized_keys).
+
+**What landed:**
+- DevLab Supervisor + TUI Build Document pasted into file (reference: /root/session-8c8be269-2b95-4671-a798-ee0e98936825.json)
+- Termux boot persistence configured via digishell
+- SSH over Tailscale set up and verified
+- authorized_keys updated with labsh public key
+- Memory sync and devlab init run
+- Multiple MCP configurations set up (ozow, mcp status checks)
+- In-house relays active across ops/field/build/sales-rep channels
+- Health monitoring: watchdog services checked repeatedly (state UP/DOWN cycles noted)
+- Build mode keeper mode activated
+
+**Open threads:** Watchdog wedge after first full pass (DEFECT-41 open, fix attempted but does not work in daemon). RISH application ID still points to old package (com.termux vs correct). GitHub private repo access confirmed but requires ongoing verification. Some relay channels may need re-authorization. Digishell command routing needs final verification.
+
+**Do not repeat:** Do not re-attempt the watchdog fork-free `read -t` fix (proven non-functional in daemon). Do not re-add old RISH_APPLICATION_ID. Do not re-paste the supervisor document without reviewing current state first. Do not reset mode state without checking existing relay channels first. Previous sessions have duplicated DEFECT-41 and duplicated relay channel setup — verify current state before acting.
