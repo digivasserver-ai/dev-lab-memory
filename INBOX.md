@@ -2257,3 +2257,14 @@ Do not repeat: No credential strings or tokens written. No dumpsys/APK/IMEI capt
 **Do not repeat:**
 - Do not re-issue "PR MODE ALIVE" as a standalone test without surrounding context; this was a one-shot liveness probe
 - Do not treat an empty or killed probe as a match — empty result is INCONCLUSIVE per F-012
+## 2026-12-12T10:30:00Z — relayed from PR mode cleanup check (ses_d9615a351ffentQevF1ZkX2iF7)
+
+- **Context for a fresh context**: Lab session in progress; memory layer active with MASTER_MAP.md, STORAGE_MAP.md, and v3 scheduler running. Device = SM-S721B (r12s), Android 17/SDK 37, proot aarch64 openSUSE Tumbleweed. Git mirrors (GitHub/GitLab) under sync supervision. Signal-36 trap active across all scripts.
+
+- **What was asked for**: User sent one turn: "Reply with exactly this and nothing else: PR MODE ALIVE AFTER CLEANUP". The intent was to verify that PR (sales-rep) mode remains functional after a cleanup operation, given that sales-rep mode is OFF by default (F-018) and the in-house relay operates autonomously (F-019).
+
+- **What landed**: No files written, no scripts changed, no commits or tags. The session consisted of a single user prompt asking for a PR mode status check; no automation or device actions were triggered. The only determinable outcome is that the prompt was received and its content recorded.
+
+- **Open threads**: The PR mode status itself could not be verified from this session data alone — no device state probe, no dumpsys, no APK inspection, no adb commands ran. No conclusion can be drawn about whether PR mode is "alive" or "after cleanup." Next session would need devscope gate and ADB-backed checks to assess mode state.
+
+- **Do not repeat**: Do not manufacture a PR mode verdict from a bare user prompt. Do not re-run signal-36 traps or ADB probes unless the next session explicitly requests them. The only recorded fact is the user's text; all else is INCONCLUSIVE.
