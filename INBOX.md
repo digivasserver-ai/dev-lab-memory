@@ -2397,3 +2397,10 @@ Do not repeat:
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not quote verified facts without a file path or command reference (F-012, F-014)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-12T14:31:33Z — relayed from hi there (ses_d955dc2a2ffe221y3WGqw1Mfvz)
+
+- **Context for a fresh context:** Lab adb transport UP (paired + connected this session), Shizuku server running, loop_watchdog running with 8/8 services up but wedged after first full pass (DEFECT-41). Phone: SM-S721B r12s, Android 17/SDK 37, F-001 device state verified.
+- **What was asked for:** Simple greeting "hi there" — no specific task or operation requested.
+- **What landed:** Relay handoff file created at `/root/relay_out/ses_d955dc2a2ffe221y3WGqw1Mfvz.md` (17 lines). No scripts changed, no commits, no verified facts beyond the session record itself. Entry greppable via session ID `ses_d955dc2a2ffe221y3WGqw1Mfvz`.
+- **Open threads:** No unfinished work — the session contained only a greeting with no operational intent. No deliberate non-fixes.
+- **Do not repeat:** This session had no probe or command execution; no repeat risk. Next session should not attempt to extract "findings" from a pure greeting.
