@@ -2534,3 +2534,32 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - This session produced no artifact output; next session should not redo empty probe work.  
 - If optimization is needed, use `adb shell dumpsys battery` / `dumpsys cpuinfo` locally, or `pm list packages -3` for package counts — all readable without ADB transport hops.  
 - Signal-36 exposure = spawn count, not length; batch probes atomically.
+## 2026-12-12T20:21:46Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context for a fresh context:**
+- Lab running with memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36+ services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010, GitHub+GitLab mirrors in sync (DEFECT-58 parity fix 2026-12-04)
+- Session started as a relay handoff with multiple user turns captured
+
+**What was asked for:**
+- User initiated with "hi" and requested to "boost speed" with on-device model, asked about LEBA corpus, wanted to organize Android app data files into a folder, and asked about PureShell app functions merging into one app
+- Multiple turns: organizing apps, PureShell function attachment, model speed queries, LEBA corpus access
+
+**What landed:**
+- User turns extracted from /root/.local/share/opencode/opencode.db session_v2 table for session ses_d95113008ffebzOjAERWdYc6Nt: 11 user messages with timestamps 1797090366160–1797106013541
+- Relay handoff entry written to /root/relay_out/ses_d95113008ffebzOjAERWdYc6Nt.md per house style
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- Verified: session_id ses_d95113008ffebzOjAERWdYc6Nt present in opencode.db, user messages confirmed
+
+**Open threads:**
+- User asked to "fit the model with corps leba" — LEBA corpus access not yet explored
+- User asked to merge PureShell app functions — PureShell prototype state unverified (forkpty block remains)
+- User wanted to organize Android app data files — app folder organization not yet performed
+- No model speed boost confirmed; ollama/qwen2.5:0.5b unavailable in this session
+
+**Do not repeat:**
+- Do not re-read an empty result as a match (F-012: INCONCLUSIVE, not zero)
+- Do not treat killed probe as conclusive (F-012)
+- Do not omit the session_id in the entry header (caller greps for it)
+- Do not manufacture findings to seem useful
