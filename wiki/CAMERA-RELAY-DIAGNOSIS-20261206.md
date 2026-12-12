@@ -90,3 +90,23 @@ A factory reset would also clear it, at the cost of re-doing the whole setup.
 - **DEFECT (this lab, now fixed)**: the relay was unsupervised and died silently overnight.
 - **INCONCLUSIVE**: what `/setform/wireless` is rejecting - the reply is identical whether the
   save lands or not, so it cannot be used to tell the two apart.
+
+---
+
+## §2026-12-12 — the relay itself produced the next "camera is down"
+
+Owner reported "camera is down" again. The camera was **up** (targeted connect
+`192.168.1.73:80` OPEN in 0.168 s; `/snap` 200 / 7 330 B; `/stream` 200 / 655 360 B in 5 s).
+The relay was declaring it missing on a **cold ARP cache**, because `_require_camera()` ran
+before the configured-host fallback and ARP only lists hosts this phone has already spoken
+to — so every restart guaranteed a false 502 until something primed ARP. Two further defects
+in the same file: `/status` was documented and polled every second by the page but had **no
+route** (404 → the recorder panel could never track state), and `camera_base_url()` was
+defined **twice** with the first copy dead.
+
+Fixed and verified by running: cold-cache restart first `/snap` 200 (was 502); negative
+instance with a dead configured host returns a **named** 502 in 0.962 s; `/status` 200 with
+the exact fields the page reads; recorder round-trip 589 824 B @ 4.1 s → 655 360 B with the
+file on disk exactly 655 360 B. No write reached the camera (DEFECT-67 unchanged).
+
+Detail: `wiki/DEFECT-69-CAMVIEW-COLD-CACHE-AND-MISSING-STATUS-20261212.md`.
