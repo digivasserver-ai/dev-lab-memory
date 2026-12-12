@@ -162,9 +162,58 @@ re-emit each frame as
 
 **Player URL: `http://127.0.0.1:8788/mjpeg`** (also shown on the control page).
 
-**Honest limit:** ffmpeg's demuxer is verified end-to-end; VLC ships its own, so the phone is the
-final acceptance test. Fallback if a player refuses MJPEG: record in `raw` mode and `POST
-/convert` to MP4. The relay stays loopback-only: `CAMVIEW_BIND=0.0.0.0` would expose an
-unauthenticated feed to the LAN while the camera's admin password is blank — not done.
+### 7a. VLC acceptance test — PASSED (owner's device, 2026-12-12)
+
+The limit stated when `/mjpeg` shipped was that ffmpeg's demuxer was the only one measured, and
+VLC ships its own. That gap is now closed on the real device:
+
+```
+am start -n org.videolan.vlc/.StartActivity -a android.intent.action.VIEW \
+         -d 'http://127.0.0.1:8788/mjpeg'
+```
+
+VLC pulled the stream and displayed the picture (VideoPlayerActivity in SurfaceFlinger, camera
+frame visible on screen), and kept pulling: **16 205 855 bytes** served to
+`ua='VLC/3.0.25 LibVLC/3.0.25'` over the session, with `active=1` holding during playback.
+
+**Two things this settles that a "does it work" answer would have missed:**
+
+1. **The failure mode is silent.** VLC logged *no error in logcat* and the relay logged *nothing*
+   (`log_message` is silenced to keep spawn count down). Before instrumenting, "VLC never reached
+   the relay" and "VLC reached it and rejected the stream" were **indistinguishable** — an empty
+   log is not evidence of absence (F-012). The relay now carries a `players` block in `/status`:
+   `stream_reqs/mjpeg_reqs`, `*_active`, `*_bytes`, `last_ua`, `last_route`, `last_client`,
+   `last_at`, `last_err`. Proven by one probe registering
+   `mjpeg_reqs=1, last_ua='Lavf/62.12.103'` before VLC was launched at all.
+
+2. **`video/x-motion-jpeg` does not resolve to VLC on this phone** — `cmd package resolve-activity`
+   returns the generic `com.android.internal.app.ResolverActivity`, so a MIME handoff is not a
+   reliable launch path. Starting the activity explicitly with `-d <url>` is.
+
+`ConnectionResetError` / `BrokenPipeError` in `last_err` are **normal**, not faults: VLC closes and
+reopens its connection per session, and the counters show it immediately reconnect
+(`mjpeg_reqs` advances, `*_active` returns to 1, bytes keep climbing).
+
+Fallback if a player refuses MJPEG: record in `raw` mode and `POST /convert` to MP4. The relay
+stays loopback-only: `CAMVIEW_BIND=0.0.0.0` would expose an unauthenticated feed to the LAN while
+the camera's admin password is blank — not done.
+
+### 7b. `loop_watchdog.sh --status` "timing out" is a duration, not a fault
+
+A 150 s `--status` pass returned **rc=124 after 35 of 43 services**, which reads as a broken
+watchdog if the exit code is taken at face value. It is not: the pass spawns one `pgrep -f` per
+service (~4 s each on this host), so a full pass needs roughly 3 minutes and any timeout shorter
+than that truncates it. The camview entry sits at SVC_TABLE line 194, late in the table, which is
+exactly why it was absent from the truncated output.
+
+**The health question is answered by the heartbeat, not by `--status`** (F-039):
+`/tmp/loop_watchdog.heartbeat` = `1797080751 30689`, `--health` rc=0, writer pid 30689 alive.
+Service liveness was then confirmed by the same predicate the watchdog uses —
+`pgrep -f 'camview/server.py'` → live pid — plus one LISTEN socket on 8788 and the relay's own
+`/config` answering `mode=auto, resolved=http://192.168.1.73`.
+
+**Trap worth keeping:** a `enumerate | grep x | head` chain guards `head`, not the timeout, so
+`|| echo "INCONCLUSIVE"` on that pipeline can never fire. Capture the exit code of the command
+that actually failed.
 
 Source mirror: `tools/camview/`.

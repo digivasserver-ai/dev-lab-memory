@@ -150,6 +150,42 @@ def discover_camera(mac=None, force=False):
 
 _cache["lock"] = threading.Lock()
 
+# --- player-connection accounting ------------------------------------------------
+# The relay used to log nothing (log_message is silenced to keep spawn count low), so a
+# player that failed to connect and a player that connected and gave up looked identical.
+# These counters make an attempt VISIBLE: route, client, user agent, bytes served, last
+# error. Read them at /status -> "players". They are the difference between "VLC never
+# reached the relay" and "VLC reached it and then rejected the stream".
+PLAYERS = {"lock": threading.Lock(), "stream_reqs": 0, "stream_active": 0, "stream_bytes": 0,
+           "mjpeg_reqs": 0, "mjpeg_active": 0, "mjpeg_bytes": 0,
+           "last_ua": "", "last_route": "", "last_at": 0.0, "last_client": "", "last_err": ""}
+
+
+def _player_open(route, handler):
+    with PLAYERS["lock"]:
+        PLAYERS["%s_reqs" % route] += 1
+        PLAYERS["%s_active" % route] += 1
+        PLAYERS["last_ua"] = (handler.headers.get("User-Agent", "") or "")[:90]
+        PLAYERS["last_route"] = route
+        PLAYERS["last_client"] = handler.client_address[0] if handler.client_address else ""
+        PLAYERS["last_at"] = time.time()
+
+
+def _player_err(route, msg):
+    with PLAYERS["lock"]:
+        PLAYERS["last_err"] = "%s: %s" % (route, msg)
+
+
+def _player_close(route, nbytes):
+    with PLAYERS["lock"]:
+        PLAYERS["%s_active" % route] = max(0, PLAYERS["%s_active" % route] - 1)
+        PLAYERS["%s_bytes" % route] += nbytes
+
+
+def players_snapshot():
+    with PLAYERS["lock"]:
+        return {k: v for k, v in PLAYERS.items() if k != "lock"}
+
 
 def camera_base_url():
     cfg = _load_config()
@@ -320,37 +356,45 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     # ---- the live stream: stream straight through, no buffering
     def _stream(self):
-        # In auto mode a camera that is not in ARP is a fast, named 502 rather than a
-        # request that hangs on the connect timeout while the page shows a spinner.
+        _player_open("stream", self)
+        sent, resp = 0, None
         try:
-            cfg = _load_config()
-            if cfg.get("mode") == "auto":
-                ip, err = discover_camera()
-                if not ip:
-                    return self._json({"ok": False, "why": "camera not found",
-                                       "detail": err,
-                                       "hint": "it appears in ARP only after it has "
-                                               "talked to this phone since coming up"},
-                                      502)
-            resp = cam_get("/mjpeg.cgi", timeout=30, stream=True)
-        except Exception as e:
-            return self._json({"ok": False, "why": "camera unreachable at %r: %s"
-                               % (camera_host() or "<unset>", e)}, 502)
-        self.send_response(200)
-        self.send_header("Content-Type", resp.headers.get("Content-Type",
-                              "multipart/x-mixed-replace; boundary=--video boundary--"))
-        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
-        self.send_header("Connection", "close")
-        self.end_headers()
-        try:
+            # In auto mode a camera that is not in ARP is a fast, named 502 rather than a
+            # request that hangs on the connect timeout while the page shows a spinner.
+            try:
+                cfg = _load_config()
+                if cfg.get("mode") == "auto":
+                    ip, err = discover_camera()
+                    if not ip:
+                        _player_err("stream", "camera not found")
+                        return self._json({"ok": False, "why": "camera not found",
+                                           "detail": err,
+                                           "hint": "it appears in ARP only after it has "
+                                                   "talked to this phone since coming up"},
+                                          502)
+                resp = cam_get("/mjpeg.cgi", timeout=30, stream=True)
+            except Exception as e:
+                _player_err("stream", "%s: %s" % (type(e).__name__, e))
+                return self._json({"ok": False, "why": "camera unreachable at %r: %s"
+                                   % (camera_host() or "<unset>", e)}, 502)
+            self.send_response(200)
+            self.send_header("Content-Type", resp.headers.get("Content-Type",
+                                  "multipart/x-mixed-replace; boundary=--video boundary--"))
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+            self.send_header("Connection", "close")
+            self.end_headers()
             while True:
                 c = resp.read(65536)
                 if not c:
                     break
                 self.wfile.write(c)
-        except Exception:
-            pass
+                sent += len(c)
+        except (BrokenPipeError, ConnectionResetError) as e:
+            _player_err("stream", type(e).__name__)
+        except Exception as e:
+            _player_err("stream", "%s: %s" % (type(e).__name__, e))
         finally:
+            _player_close("stream", sent)
             try: resp.close()
             except Exception: pass
 
@@ -365,20 +409,23 @@ class Handler(http.server.BaseHTTPRequestHandler):
         Content-Length and a boundary without spaces is what VLC/mpv/ffmpeg expect from an
         IP camera.
         """
+        _player_open("mjpeg", self)
+        sent, resp = 0, None
         try:
-            _require_camera()
-            resp = cam_get("/mjpeg.cgi", timeout=30, stream=True)
-        except Exception as e:
-            return self._json({"ok": False, "why": "camera unreachable: %s" % e}, 502)
-        boundary = "frameboundary"
-        self.send_response(200)
-        self.send_header("Content-Type",
-                         "multipart/x-mixed-replace; boundary=%s" % boundary)
-        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
-        self.send_header("Connection", "close")
-        self.end_headers()
-        buf = b""
-        try:
+            try:
+                _require_camera()
+                resp = cam_get("/mjpeg.cgi", timeout=30, stream=True)
+            except Exception as e:
+                _player_err("mjpeg", "%s: %s" % (type(e).__name__, e))
+                return self._json({"ok": False, "why": "camera unreachable: %s" % e}, 502)
+            boundary = "frameboundary"
+            self.send_response(200)
+            self.send_header("Content-Type",
+                             "multipart/x-mixed-replace; boundary=%s" % boundary)
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            buf = b""
             while True:
                 chunk = resp.read(65536)
                 if not chunk:
@@ -399,11 +446,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
                                      b"Content-Type: image/jpeg\r\n"
                                      b"Content-Length: " + str(len(frame)).encode() +
                                      b"\r\n\r\n" + frame + b"\r\n")
-        except (BrokenPipeError, ConnectionResetError):
-            pass
-        except Exception:
-            pass
+                    sent += len(frame)
+        except (BrokenPipeError, ConnectionResetError) as e:
+            _player_err("mjpeg", type(e).__name__)
+        except Exception as e:
+            _player_err("mjpeg", "%s: %s" % (type(e).__name__, e))
         finally:
+            _player_close("mjpeg", sent)
             try: resp.close()
             except Exception: pass
 
@@ -495,7 +544,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             # 404 body, s.bytes was undefined, undefined.toLocaleString() threw, and the
             # recorder panel could never notice a stop. Recorder.state() already returns
             # exactly the fields tick() reads.
-            return self._json(dict(REC.state(), ok=True))
+            return self._json(dict(REC.state(), ok=True, players=players_snapshot()))
         if p == "/config":
             return self._json({"ok": True, "host": camera_host(),
                                "configured": bool(camera_host()),
