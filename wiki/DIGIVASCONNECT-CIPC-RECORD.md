@@ -25,6 +25,11 @@ filings, use the full legal name as on ID/CIPC record to avoid mismatch.
 - Beneficial-ownership reference number from the email is intentionally
   not recorded in this public wiki.
 
+## Compliance status (CIPC eServices screenshot, 2026-12-13)
+- **AR COMPLIANT** — Annual Returns up to date
+- **AR FILE BO COMPLIANT** — Beneficial Ownership filing compliant
+- Director disqualification status: NOT DISQUALIFIED
+
 ## Ongoing obligations (per CIPC registration letter)
 - Annual Returns to CIPC (not SARS tax return) with AFS (iXBRL) or FAS
 - Beneficial Ownership updates within 10 business days of any change
