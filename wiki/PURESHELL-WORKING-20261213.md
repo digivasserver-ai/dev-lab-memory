@@ -174,3 +174,36 @@ custom shell builtins, so making system the shipping default is an owner
 product call, not made here. Revert on device: Settings toggle off, or gated
 force-stop + remove the `shell_mode` entry. Bundled-mode limitations above
 (no histedit, weak scripted `kill %1`) remain true of bundled mode itself.
+
+## Privilege attempt 2026-12-13 — rish/Shizuku bridge: blocked from app domain
+
+Goal: escape `untrusted_app` (uid u0_a654) to shell uid 2000 inside PureShell.
+
+- **Shizuku+ server is alive:** `shizuku_plus_server` running as shell
+  (ppid 1); stock `moe.shizuku.privileged.api` package installed.
+  **rish works from shell/run-as contexts:** `/data/local/tmp/rish -c id` →
+  prints `Waiting for Shizuku authorization...` then `uid=2000(shell)`.
+  With `RISH_APPLICATION_ID=com.digivas.deepsync.pureshell` set explicitly it
+  reaches the server and waits on owner authorization (25 s timeout, rc=124)
+  — that prompt is an owner tap on the phone, still pending.
+- **Installed into the app:** `files/rishdir/{rish, rish_shizuku.dex (400)}`
+  + `files/priv.sh` wrapper (`RISH_APPLICATION_ID` set explicitly, script run
+  via `sh` because app-private dirs are noexec for `untrusted_app`).
+- **From inside PureShell it fails silently:** `sh ~/priv.sh -c id` (and a
+  direct `app_process … ShizukuShellLoader` preset) return to prompt with
+  **no output, no loader process, no Waiting line** — traced with `sh -x`:
+  wrapper exports and execs, then nothing. No AVC denials in the logcat
+  window. Mechanism INCONCLUSIVE (binder attach refused for the
+  `untrusted_app_34` child domain is the leading hypothesis; Termux/run-as
+  domains reach the same server fine). The app's own `runShizuku()` button
+  execs `/root/shizuku_up.sh` — a proot path that cannot exist in app context;
+  dead as written.
+- **Proper remaining route:** in-app Shizuku API (provider + permission flow +
+  `Shizuku.newProcess`) — app-process binder with owner-granted package
+  authorization. Blocker: the app deliberately has **zero dependencies**
+  (AAPT2 daemon cannot run in this proot; `app/build.gradle.kts:49-57`), and
+  no rikka artifacts are in the local Gradle cache. Needs a deliberate
+  dependency decision + network fetch + rebuild. Not attempted unilaterally.
+- Net: PureShell remains app-uid today; shell-uid is one Shizuku-API
+  integration (owner-approved build change) away, with the authorization tap
+  still owed by the owner either way.
