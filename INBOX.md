@@ -1052,3 +1052,14 @@ The session began with "hay" and quickly moved through: shell command testing (p
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-13T23:17:00Z — relayed from android dosnt want to launch mario 3D (ses_d8e53b874ffed55guHCL5IYwvE)
+
+- **Context for a fresh context:** Lab phone (SM-S721B/r12s, Android 17/SDK 37, r12s device) in opencode session; user connected via OTG cable; no prior RE evidence for Mario 3D launch issues in this session.
+
+- **What was asked for:** User wanted to know why the attached Android device wouldn't launch Mario 3D; user also asked to check OTG cable connectivity and see attached storage.
+
+- **What landed:** No files written, no scripts changed, no commits or tags. Assistant messages in the session are all empty — no tool calls, no outcomes, no determinations recorded. The session has 4 user turns but zero assistant responses with content.
+
+- **Open threads:** Unverified why Mario 3D fails to launch; OTG cable status undetermined; attached storage visibility undetermined. No assistant action was taken due to empty/inconclusive probe results.
+
+- **Do not repeat:** Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (per F-012 in MEMORY-CORE.md). Do not manufacture a finding to seem useful. Next session should verify device state via adb `pm list packages -3` and `dumpsys package` locally before asking about app launch failures.
