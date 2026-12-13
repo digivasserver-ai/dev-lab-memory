@@ -26870,3 +26870,13 @@
 {"ts": "2026-12-13T02:49:26Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
 {"ts": "2026-12-13T02:49:26Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
 {"ts": "2026-12-13T02:49:26Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-13T02:56:26Z", "category": "resource", "content": "Disk usage at 88% \u2014 approaching capacity", "confidence": 0.9, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-13T02:56:27Z", "category": "resource", "content": "Memory availability low: 18.7%", "confidence": 0.85, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-13T02:56:27Z", "category": "service", "content": "Watchdog running \u2014 42 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-12-13T02:56:27Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-13T02:56:27Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-13T03:01:39Z", "category": "resource", "content": "Disk usage at 88% \u2014 approaching capacity", "confidence": 0.9, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-13T03:01:39Z", "category": "service", "content": "Watchdog running \u2014 42 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-12-13T03:01:39Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-13T03:01:39Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-13T03:01:40Z", "category": "meta", "content": "Observation confidence stable: 0.92", "confidence": 0.9, "type": "status", "version": "2.0"}
