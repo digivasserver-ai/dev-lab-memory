@@ -5,6 +5,16 @@ so the South Africa disclosure question can be answered from evidence,
 not recollection. Nothing moves after this packet is committed — hashes below
 let counsel confirm the blobs are unchanged.
 
+**The public disclosure is the push containing commit `0bbca94`** — that is
+the moment the PTY/JNI approach and source became public. The later
+signed-name and README commits are subsequent states, not the disclosure
+event. This packet records state; it does not characterize patentability
+and is not a legal opinion.
+
+**Gate:** no public launch post (HN / Reddit / vendor outreach) until
+counsel answers the South Africa disclosure question on this hashed
+snapshot — answers to adjacent questions do not clear that gate.
+
 ## Repos (both public)
 - `digivasserver-ai/pureshell`
 - `digivasserver-ai/dev-lab-memory`
