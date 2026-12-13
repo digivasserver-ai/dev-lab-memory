@@ -1,7 +1,7 @@
 #!/bin/bash
-# PATENT PENDING: Evidence-gated commit/check system
+# PATENT APPLICATION IN PREPARATION (NOT YET FILED): Evidence-gated commit/check system
 # Patent owner: Digivas Connect
-# US Provisional Application No. TBD
+# No application number yet - provisionals in preparation
 
 #!/bin/bash
 
