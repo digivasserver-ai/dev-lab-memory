@@ -1,6 +1,14 @@
 # PureShell Patent Strategy — 2026-12-13
 
-## Owned Patent (Confirmed)
+
+> **CORRECTION (2026-12-13):** Sections below instruct adding "PATENT PENDING"
+> headers and describe provisionals as filed. **That was premature**: no
+> application has been filed and no number exists, so "patent pending" must
+> not be claimed (false-marking risk). Headers now read "PATENT APPLICATION
+> IN PREPARATION (NOT YET FILED)" and public docs say the same. The strategy
+> text below is kept as the original plan, superseded by this note.
+
+## Owned Patent (Confirmed) — see correction above
 - **Owner:** Digivas Connect (Jean-Pierre Van Der Schyff)
 - **Coverage:** PTY/JNI shell embedding architecture + shell embedding architecture for Android apps
 - **License:** Apache-2.0 Section 3 patent grant (perpetual, worldwide, royalty-free)

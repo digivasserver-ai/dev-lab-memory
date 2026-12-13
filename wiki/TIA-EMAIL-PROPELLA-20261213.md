@@ -11,7 +11,7 @@
 
 ## Email Template
 
-**Subject:** TIA Pre-Seed Application — PureShell: Embeddable Android Shell Capability (Patent Pending)
+**Subject:** TIA Pre-Seed Application — PureShell: Embeddable Android Shell Capability (Applications in Preparation)
 
 ---
 
@@ -27,7 +27,7 @@ I am writing to apply for TIA Pre-Seed funding through Propella Business Incubat
 | **Company** | Digivas Connect (CIPC: [YOUR_CIPC_NUMBER]) |
 | **Project** | PureShell — Embeddable Shell Capability for Android |
 | **Stage** | TRL 4 → 5/6 (Prototype runtime validated) |
-| **IP Status** | Patent pending (PTY/JNI shell embedding architecture), US Provisional filed 2026-12-13 |
+| **IP Status** | Provisional drafts prepared 2026-12-13, NOT YET FILED (PTY/JNI shell embedding architecture) |
 | **License** | Apache-2.0 (includes patent grant) |
 | **Funding Request** | R500,000 (TIA Pre-Seed, 6 months) |
 
