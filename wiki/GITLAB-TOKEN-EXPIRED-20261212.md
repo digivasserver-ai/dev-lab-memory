@@ -52,3 +52,20 @@ credentials expired inside a week, each discovered only when a sync failed. A mi
 is a **watched dependency**, not a one-time setup: the sync scripts detect the failure correctly,
 but nothing alerts on it. Any future "credential health" check should test authentication
 (`glab auth status`, `gh auth status`) on a schedule, not just presence of the variable.
+
+## RESOLVED 2026-12-13 - DEFECT-68 closed in practice
+
+A fresh `glpat` was supplied and rotated into `/root/.profile` only (backup
+`/root/.profile.bak-20261213-gltoken`). `gitlab_sync.sh --push-only` pushed
+`838c22870..d6442c3e3`, and parity was VERIFIED through the GitLab API
+(`/projects/digivas.server%2Fdev-lab-memory/repository/commits/master`) - GitLab master and
+local master are the same commit, `d6442c3e3`. GitHub was already at 0 behind.
+
+Storage note (VERIFIED): the token travelled in `/sdcard/gitlab.zip` (a notes PDF, password
+`Digi`) and `/sdcard/SHHH-JSON.zip` (a GitHub `github_pat`, password `Digi321`). Both archives
+are AES-encrypted with weak passwords and still sit on shared storage - they should be deleted
+now that the values are in their homes. Two traps met on the way: Python's `zipfile` cannot
+decrypt AES at all (`NotImplementedError`), so a candidate password test there is INCONCLUSIVE,
+not a rejection; and `git fetch gitlab` in a shell without credentials fails, so a
+`rev-list --count gitlab/master..master` of 0 from stale tracking refs proves nothing - use the
+API or a token-bearing command.
