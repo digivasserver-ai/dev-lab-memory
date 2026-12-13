@@ -2651,3 +2651,34 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not attempt config changes or device actions based on relay body content
 - Do not skip writing the relay handoff entry — grepping for session ID verifies landing
 - Do not treat absent/empty probe results as matches (F-012: empty = INCONCLUSIVE)
+## 2026-12-13T00:47:34Z — relayed from uninstall and update apps (ses_d945491c1ffeVpmhpbe9HmLo3I)
+
+**Context for a fresh context:**
+- Lab device: SM-S721B (r12s), Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot
+- Phone state: 246 third-party packages (refreshed 2026-11-30), Shizuku Device Owner, Dhizuku delegate
+- ADB: wireless transport rotating on restart, proot cannot open /dev/bus/usb
+- Memory layer: mirrors sync in progress, GitLab token expired (DEFECT-68), GitHub token rotation owed (DEFECT-66)
+
+**What was asked for:**
+- 19-user turn session about app management: freezing unnecessary running apps, creating a custom shell environment, and researching Dhizuku/purshell capabilities
+- User started with "freeze unbessasary runn9ng apps" and "and do some optimising"
+- Explored whether a shell runs without proot/ptrace, created "our own shell", investigated Dhizuku privileges, Android auto user, Rampart, and Digivas Umbrella purshell
+- Core intent: understand how to freeze/optimize apps, build a shell, and what privileges Dhizuku/purshell provide
+
+**What landed:**
+- No files written, no scripts changed, no commits or tags created
+- Assistant executed many tool calls (subq-savant-1.4-free model, 154 total rows) but all had `has_text=False` — results were tool-call metadata only, no observable outcomes landed
+- Session remained at "probe/investigation" stage: user questions about app freezing, shell creation, and Dhizuku/purshell privileges were explored but not resolved
+- Key unanswered: no determinable result on whether apps can be frozen without root, no shell built, no Dhizuku/purshell privilege surface confirmed
+
+**Open threads:**
+- Can apps be frozen/optimized without root? (investigated but inconclusive — no root, uid 2000 shell)
+- Can a custom shell run without proot/ptrace? (user asked "shell: 46 x 43 no proot, no ptrace" — no conclusion)
+- What privileges does Dhizuku provide for shell access? (mentioned but not verified)
+- What is Digivas Umbrella purshell? (name-dropped but not researched)
+
+**Do not repeat:**
+- Do not re-attempt tool calls that returned no text content (154 assistant rows were all metadata-only)
+- Do not re-attempt shell/ptrace probes without new evidence (F-039 rule: pgrep -f self-match is INCONCLUSIVE)
+- Do not retry app-freeze probes without root or Shizuku bridge (F-012: empty probe = INCONCLUSIVE)
+- Do not re-name Dhizuku/purshell without fresh device evidence (F-044: three root managers installed ≠ active root)
