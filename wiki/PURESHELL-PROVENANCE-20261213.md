@@ -59,3 +59,8 @@ Until (1)-(6) exist, the honest sentence is the one in §4, not the one in a pit
 - `wc -l` over `app/src/main/**/*.kt` and `ptyjni.c`
 - `unzip -l app-debug.apk | grep lib/arm64` shows the bundled libraries
 - `sha256sum` of each bundled asset vs its Termux source file
+- **system-mode capture (VERIFIED 2026-12-13)** at
+  `/root/artifacts/pureshell-provenance/system-mode-evidence.txt`: child cmdline
+  `/system/bin/sh -l`, `Name: sh`, fds 0/1/2 all `/dev/pts/2`, the GPL-library grep
+  **empty**, and the pty output showing mksh's prompt `:/ $`. An earlier "silent"
+  reading of the same mode was a timing artifact, recorded here so it is not repeated.
