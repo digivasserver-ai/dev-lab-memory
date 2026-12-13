@@ -94,3 +94,24 @@ Also noted, not reproduced: `deepsync_prefs.xml` holds an `api_token` entry
   Device is SDK 37, so the surface is closed here.
 - The broadcast debug path documented earlier in this file is now same-app
   only on SDK 33+; external `am broadcast` injection no longer works by design.
+
+## Capability test 2026-12-13 (scripted session, VERIFIED)
+
+`captest.sh` pushed to `/data/local/tmp`, copied by the app into its private
+`files/root/`, run interactively in the bundled shell. Output in `pty_raw.log`:
+
+- Identity: `uid=10654(u0_a654) context=u:r:untrusted_app_34:s0:…`, groups incl. inet.
+- `uname -srm` → `Linux 6.1.162-android14-11 aarch64` — the **real** kernel
+  (contrast: the proot's faked `6.17.0-PRoot-Distro`; PureShell processes are
+  genuine Android app processes, syscall answers are the device's).
+- `pwd`/`HOME` = `/data/user/0/com.digivas.deepsync.pureshell/files`
+  (explains `~/captest.sh` failing: HOME is `files/`, not `files/root/`).
+- TTY: `test -t 0/1` both yes; `stty size` → `33 115` (real PTY winsize).
+- Language: pipes (`abc→ABC`), arithmetic (`41+1=42`), for-loop, functions,
+  background job + `wait` (`BG_RC=0`), redirection round-trip,
+  builtins `echo/cd/jobs/trap/umask` all present.
+- Externals resolve on PATH: `/system/bin/{sort,find,grep,awk,sed}`;
+  `df -h /data` → 224G, 78% (matches device).
+- Scoped-storage boundary (expected, not a defect): `sh` on a shell-pushed
+  file in `/sdcard/Download` → Permission denied (app can create/read its own
+  files there, not others'); app-private paths work.
