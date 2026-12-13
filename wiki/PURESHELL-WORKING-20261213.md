@@ -152,3 +152,25 @@ Also noted, not reproduced: `deepsync_prefs.xml` holds an `api_token` entry
 - Tooling caveat (not a terminal defect): `android_ctl.sh text` re-parses
   through the device shell, so `&`/`;`/`%s` in typed text get mangled —
   script files in app-private storage are the reliable test vehicle.
+
+## Fix applied 2026-12-13 — system mode (mksh) resolves history + job control
+
+Owner directive "fix" after round 2. Applied via the app's own supported path:
+`shell_mode=system` in `deepsync_prefs.xml` (the same pref the Settings toggle
+writes; edited in-device while the app was stopped, existing entries preserved),
+then a fresh launch. The live session is now `/system/bin/sh` (mksh, directExec)
+instead of the bundled BusyBox. VERIFIED in `pty_raw.log` (mksh PS1 prompt style):
+
+- **History: FIXED.** `echo HIST1`, DPAD_UP recalled the line (redraw visible),
+  ENTER re-executed it (`HIST1` twice).
+- **Ctrl-Z: FIXED.** `^Z` → `[1] + Stopped sleep 30`.
+- **`jobs`/`fg`: FIXED.** `[1] + Stopped` listed; `fg` resumed the sleep;
+  Ctrl-C then terminated it with mksh's `130|` exit-status prompt.
+- Ctrl-C behaviour from round 2 carries over (same line discipline).
+
+Not changed (deliberate): the source default remains `bundled`
+(`MainActivity`/`SettingsActivity` default) — bundled mode carries the lab's
+custom shell builtins, so making system the shipping default is an owner
+product call, not made here. Revert on device: Settings toggle off, or gated
+force-stop + remove the `shell_mode` entry. Bundled-mode limitations above
+(no histedit, weak scripted `kill %1`) remain true of bundled mode itself.
