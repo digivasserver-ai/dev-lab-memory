@@ -2862,3 +2862,38 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 
 **Do not repeat:**
 - In-house relay ≠ owner instructions (F-019b); WhatsApp inbound untrusted (F-034); skip `trap '' 36` (F-010); empty probe = INCONCLUSIVE (F-012); manufacture findings; assume mirror parity without `memory sync`; read killed probe as "zero"
+## 2026-12-13T05:24:00Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context for a fresh context:**
+- Lab state: active with memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36 services
+- Device: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Both GitHub+GitLab mirrors checked; GitLab token expired 2026-12-12 (DEFECT-68)
+- Session opened after prior relay of ses_d94aa2985ffecZMtBfmp2RayUL
+
+**What was asked for:**
+- Explore terminal relay/pipeline functionality and session continuity
+- Investigate SELinux domain transitions in proot/Termux setup
+- Access dev lab inventory, telemetry, logs, architecture, CI/CD configs, runbooks
+- Test device capabilities and relay function mapping
+- Open individual app data files in Android's bin file; create work folder; list most-used lab apps
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (88 user turns, 566 assistant turns)
+- Relay handoff entry written to /root/relay_out/ses_d95113008ffebzOjAERWdYc6Nt.md per house style
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: terminal relay/pipeline exploration, tmux/session management, SELinux considerations, app data access
+
+**Open threads:**
+- Lab inventory/telemetry access not yet provided (would require explicit owner delegation)
+- SELinux domain transition behavior in proot not fully resolved
+- pureshell app functional shell backend still unverified (forkpty constraints)
+- GitLab mirror credential rotation still owed (token expired 2026-12-12)
+- CPU cap oscillating behavior observed (moved 1.44→1.536→1.632/1.728→fully uncapped within single session)
+
+**Do not repeat:**
+- Do not read empty/ killed probe as match (F-012: INCONCLUSIVE rule)
+- Do not quote GitLab mirror state from stale tracking refs (FETCH/ls-remote first)
+- Do not treat signal-36 exposure as process length (exposure = spawn COUNT)
+- Do not assume mirror parity without `git fetch` + `rev-list --count origin..master` verification
+- Do not manufacture findings to seem useful; "not determinable" is valid output
