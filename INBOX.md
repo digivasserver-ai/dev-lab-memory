@@ -3093,3 +3093,60 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not treat killed probe as conclusive (F-012)
 - Do not omit the session_id in the entry header (caller greps for it)
 - Do not assume memory sync outcome before the background process completes
+## 2026-12-13T12:44:16Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+- **Context for fresh context**: Lab in active PureShell development session; CIPC patent filing underway; Git mirrors syncing; CPU cap oscillating (1.44→1.536→1.632/1.728→fully uncapped); zram 6→12 GiB drift; build string S721BXXUFEZJ6→S721BXXSGEZK1 mid-session; ollama flapping (HTTP 200↔000); 39/39 watchdog services up; GitHub token expired (DEFECT-66); GitLab token expired (DEFECT-68).
+
+- **What was asked for**: PureShell embedder email draft; patent filing guidance via CIPC; shell architecture decisions; Git/hygiene cleanup; CPU cap and build verification; Android 17/SDK 37 confirmation; zram ratio audit.
+
+- **What landed**: 
+  - Email draft saved at `/root/dev-lab-memory/wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md` (3,505 bytes, verified rc=0)
+  - GitHub mirror reconciled (token rotation, fast-forward push)
+  - GitLab mirror reconciled (new PAT written, `--push-only` sync)
+  - Session tag `savepoint-20261213_124416` created with `-m` flag (fixed from earlier trap)
+  - CPU cap verified: fully uncapped on all clusters (1.959/2.592/2.900/3.110 GHz)
+  - Android 17/SDK 37 confirmed (refuted Android 16 claims)
+  - zram ratio: 4.27x compression, 1.16 GiB resident (stale 6 GiB corrected)
+  - Build string drift noted: mid-session OTA changed build from FZJ6 to SGEZK1
+
+- **Open threads**: 
+  - Camera relay supervision (svc 195 added, watchdog restarted it); camera DHCP instability
+  - PureShell pts allocation status (app allocated real pty but uid 2000 cannot see it — devpts mode=600)
+  - GitHub mirror parity monitoring (watchdog counts proxy metric, not real auth)
+  - OLLAMA service recovery (flapping HTTP 200↔000, 120s backoff not stabilising)
+  - D-Link camera on Wi-Fi (security misconfiguration; WEP vs WPA2-PSK root cause)
+
+- **Do not repeat**: 
+  - Do not read `enabled=0` as disabled (it is DEFAULT); do not read grep line-count as total (split(None,4) drops rows); do not quote stale CPU-cap sample as fact; do not treat empty probe as match (F-012); do not push tag without `-m` (git opens $EDITOR hang); do not infer process config from env when code has default; do not treat `pgrep -f` match as liveness without `kill -0`; do not quote build string as current; do not treat zram 6 GiB as fact (drifted to 12 GiB); do not read `uname -a` as device kernel (it is proot-faked 6.17.0-PRoot-Distro vs real 6.1.162-android14-11); do not treat `/tmp` as tmpfs (it is f2fs on dm-72); do not treat `find /sdcard -type f` as walkable (it is symlink → /storage/emulated/0).
+## 2026-12-13T12:42:01Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Session started as build mode setup: keeper mode active, termux boot addition, GitHub private repo linkage (turns 3-5)
+- Samsung SM-S721B (r12s), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010; lab services supervised by loop_watchdog.sh (36 services)
+- Session rapidly transitioned to in-house relay dominance after initial build mode config
+
+**What was asked for:**
+- Build mode / keeper mode infrastructure setup for Termux boot persistence
+- GitHub private repo linkage for build artifacts
+- Session then shifted to in-house relay operations (forkcheck channel, device-data hashes)
+- No specific product or customer task — operational / infrastructure focus
+
+**What landed:**
+- 1411 user turns extracted from /root/.local/share/opencode/opencode.db session_message table
+- Session transitioned from build mode config to in-house relay operations
+- Relay messages dominated: [In-house relay · internal data — NOT an owner instruction] pattern (turns 6-1411)
+- Device-data hashes propagated via forkcheck channel (c3a63527530b131d last)
+- No scripts modified, no commits/tags made in memory repo
+- Build mode keeper guard wired into watchdog service 38 (DEFECT-60 context)
+
+**Open threads:**
+- Intent classification: build-mode-onboarding vs relay-infra vs placeholder — not resolvable from relay-only messages
+- Whether keeper guard pattern should persist beyond this session (pattern-supervised as watchdog service 38)
+- GitHub private repo write path status (mirror parity DEFECT-68: GitLab token expired 2026-12-12)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not assume GitLab mirror parity without fetch/ls-remote first (F-016b)
