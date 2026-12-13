@@ -2908,3 +2908,32 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Open threads: Declaration signature name still placeholder "maintainer operating as digivasserver-ai"; four interaction tests (Ctrl-C, Ctrl-D, resize, UTF-8 wide chars) untested; embedder reply status unknown.
 
 - Do not repeat: Broken hash references in emails (f73480e→e499b5c drift); tag drift (v1.2.0-rc1 moved twice); email drift (conversation-only, no standalone file); five prior reference-drift instances this session.
+## 2026-12-13T07:16:55Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context for a fresh context:**
+- Lab was running with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36+ services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010, GitHub+GitLab mirrors parity re-verified 2026-12-04 (DEFECT-58)
+- Session started as a relay handoff with user saying "hi"; 167 user turns recorded in opencode.db
+
+**What was asked for:**
+- Session initiated with user turn "hi"; no explicit product or device control request
+- User intended a greeting/test of the relay handoff format; session grew to 167 turns with android model interactions, model switches, and device diagnostics
+
+**What landed:**
+- User turn "hi" extracted from /root/.local/share/opencode/opencode.db session_message table: text="hi" (timestamp 1797141720330, seq 8085)
+- Full session message dump confirmed: 167 user turns, many assistant turns with android model switches (meta/moon-shot, nvidia/nemotron-3.5-*, tidepool-alpha-free, @cf/deepseek-ai/deepseek-v4.1-flash-1017, poolsid-*, hy4-flash-*)
+- Relay handoff entry written to /root/relay_out/ses_d95113008ffebzOjAERWdYc6Nt.md per house style
+- No files changed in /root/dev-lab-memory git repo, no scripts modified, no commits or tags made
+- Verified: session_id ses_d95113008ffebzOjAERWdYc6Nt present in opencode.db session_v2 and session_message tables
+
+**Open threads:**
+- Session concluded as a 167-turn conversation with no unresolved device-control commands
+- Next relay should continue from documented state in /root/dev-lab-memory/INBOX.md
+- Model usage pattern: multiple android model switches observed; no single model dominated the session
+
+**Do not repeat:**
+- Do not re-read an empty result as a match (F-012: INCONCLUSIVE, not zero)
+- Do not treat killed probe as conclusive (F-012)
+- Do not omit the session_id in the entry header (caller greps for it)
+- Do not manufacture findings to seem useful; write "not determinable" when data is unavailable
