@@ -84,3 +84,26 @@ focus without touching the owner's overlay.
   child branch.
 - A failure message written to a pty is invisible to adb: mirror it to a file or logcat.
 - A NEEDED library missing from the device only shows up at exec time, on stderr.
+
+## Continuation 2026-12-13 - cwd, getenv and two evidence traps
+
+- **DEFECT: the child started in `/` while the env advertised `PWD=$HOME`.** `sh t.sh` failed
+  with "No such file or directory" and `ls` said "Permission denied" (listing `/` is denied to
+  an app). FIXED by `chdir(HOME)` in the child; VERIFIED `/proc/<child>/cwd` =
+  `/data/data/com.digivas.deepsync.pureshell/files` and `sh t.sh` then printed its DONE line.
+- **ROOT CAUSE of two silent failures at once: `getenv()` in the child reads the APP's
+  `environ`, not the `envp` array we pass to `execve`.** Android app processes have no `HOME`
+  in their own environment, so `getenv("HOME")` returned NULL (chdir never ran) and
+  `getenv("PURESHELL_TRACE")` returned NULL (the trace file never appeared). FIXED with
+  `env_lookup(envp, key)`, a lookup over our own array. The trace now writes
+  `child setsid_errno=0 tiocsctty_errno=0` (VERIFIED).
+- **Evidence trap 1:** `files/pty_raw.log` is SHARED by every instance of the app. With two
+  instances running it mixed output from both ("hallo world", which this session never typed),
+  so a reading from it is only attributable when exactly one instance runs.
+- **Evidence trap 2:** a running process keeps the `.so` it loaded at startup. Checking
+  `/proc/<child>/cwd` against a process started BEFORE the install measures the old code -
+  force-stop, confirm `pidof` is empty, then start.
+- Concurrency: another session edits `/root/pureshell` at the same time (it bumped
+  versionCode 3 -> 10, replaced the bundled userland and left `ShellSession.kt` with a missing
+  brace that broke the build). Reconcile against the file as it is, never against a memory of
+  what it was.
