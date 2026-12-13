@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-13T18:34:55+00:00 | scan_id=4638
+Updated: 2026-12-13T18:48:49+00:00 | scan_id=4639
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 157G | 69G | 70% | / |
+| /dev/block/dm-72 | 225G | 160G | 66G | 71% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,14 +14,14 @@ Updated: 2026-12-13T18:34:55+00:00 | scan_id=4638
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 157G | 69G | 70% | /sdcard |
+| /storage/emulated/0 | 225G | 160G | 66G | 71% | /sdcard |
 
 ## /sdcard/Download (95 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 95 files, 6549757663 bytes
-- `.zip`: 5 file(s), 4710274145 bytes
+- total: 95 files, 8400415805 bytes
+- `.zip`: 5 file(s), 6560932287 bytes
 - `.gz`: 20 file(s), 1576134024 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
 - `.apk`: 3 file(s), 38343009 bytes
@@ -46,7 +46,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.json`: 2 file(s), 634 bytes
 - `.data`: 1 file(s), 32 bytes
 - `.ahc`: 1 file(s), 0 bytes
-- size rank 1: 4708957437 bytes (modified 2026-12-13T18:34:54+00:00)
+- size rank 1: 6559615579 bytes (modified 2026-12-13T18:48:49+00:00)
 - size rank 2: 268867269 bytes (modified 2026-12-13T05:38:37+00:00)
 - size rank 3: 255718725 bytes (modified 2026-12-13T03:45:22+00:00)
 - size rank 4: 211122614 bytes (modified 2026-12-05T15:29:36+00:00)
@@ -58,7 +58,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_4638_20261213_183455.md
+- latest terminal_md: /root/sessions/terminal_4639_20261213_184849.md
 - subfolder: /root/sessions/
 
 ## Notes
