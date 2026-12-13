@@ -830,3 +830,36 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident (F-012)
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not assume GitLab mirror parity without fetch/ls-remote first (F-016b)
+
+## 2026-12-13T14:30:00Z — relayed from hi (ses_d90bc8d96ffe2LQzhTUKXLkFoH)
+
+**Context for a fresh context:**
+The lab was engaged in PureShell SDK development, working to freeze an API contract. The session involved extensive discussions about implementation notes, gate additions, device test requirements, and documentation updates. The environment had an adb architecture mismatch (x86-64 adb on aarch64 host) that was later fixed. The team was balancing SDK surface freezing against behavioral verification requirements.
+
+**What was asked for:**
+The intent was to finalize and freeze the PureShell SDK contract, incorporating implementation notes, gate additions for API surface verification, device test requirements, and documentation consistency. The session sought to ensure the SDK's public surface is exactly four types (InteractiveSession, PureShell, ShellResult, StreamingResult) while also establishing behavioral contracts that require five device tests to verify.
+
+**What landed:**
+- Session data relayed from opencode database (ses_d90bc8d96ffe2LQzhTUKXLkFoH, 26 user turns)
+- PureShell SDK contract freezing discussions documented
+- Gate logic identified with subtle bugs documented (lines 143-146 assuming single top-level public type, line 158 naked grep boolean)
+- API surface freezing requirements documented (four public types only, internal sweep)
+- Device test harness requirements documented (five androidTest methods for: separate streams, 200 KB line fragments, timeout→124+marker, 17 KiB main-thread write rejection, listener-before-spawn)
+- Environment fix documented (adb architecture: cp /usr/bin/adb over x86-64 platform-tools/adb)
+- Documentation inconsistency items cataloged (rsync example, runOnUiThread example, verification tag reference)
+- Build/interrupt state documented (footer: "Build · Muse Ember 1.1 · 2m 5s · interrupted")
+
+**Open threads:**
+- Five behavioral device tests not yet written or run (require androidTest harness in pureshell-sdk/src/androidTest/)
+- Gate logic bugs still present and needing fix before commit
+- API verification tag reference (v1.2.0-rc3 predates documented API) needs resolution
+- Environment durability: adb fix is manual; local.properties sdk.dir path and mislabeled build-tools directory need durable fix
+- Build was interrupted; five tests + gate pass + doc fixes must complete before sync
+
+**Do not repeat:**
+- Do not assume API surface is verified without the five passing instrumentation tests
+- Do not ship claims past failing device tests (session discipline: claims must not outrun artifact)
+- Do not repeat the gate logic false positive on nested/top-level type assertion
+- Do not ignore the adb architecture vulnerability (x86-64 adb will be silently replaced if SDK manager re-installs)
+- Do not leave verification section pointing at a tag that predates the documented API
+- Do not repeat the "claims outrun artifact" pattern that has characterized this session
