@@ -2897,3 +2897,14 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not treat signal-36 exposure as process length (exposure = spawn COUNT)
 - Do not assume mirror parity without `git fetch` + `rev-list --count origin..master` verification
 - Do not manufacture findings to seem useful; "not determinable" is valid output
+## 2026-12-13T06:08:23Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+- Context: Lab building pureshell Android terminal, resolving Apache-2.0 vs GPLv3 licensing, signing AI-assisted declarations, and managing git repos for public artifact distribution.
+
+- What was asked for: Relay session ses_d95113008ffebzOjAERWdYc6Nt ("hi", 147 user turns) into dev lab memory layer as handoff entry.
+
+- What landed: AI-assisted declaration signed and scoped to shell.c; both repos public; tags v1.2.0-rc1/rc2 frozen with hash→commit mapping recorded; conformance baseline (host /bin/sh 18/18, custom shell 5/18); email draft finalized citing tags only; evidence gate rc=0 green.
+
+- Open threads: Declaration signature name still placeholder "maintainer operating as digivasserver-ai"; four interaction tests (Ctrl-C, Ctrl-D, resize, UTF-8 wide chars) untested; embedder reply status unknown.
+
+- Do not repeat: Broken hash references in emails (f73480e→e499b5c drift); tag drift (v1.2.0-rc1 moved twice); email drift (conversation-only, no standalone file); five prior reference-drift instances this session.
