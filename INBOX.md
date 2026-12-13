@@ -928,3 +928,33 @@ The intent was to finalize and freeze the PureShell SDK contract, incorporating 
 - Do not assume "add to termux boot" acted on without confirmation
 - Do not rely on grep spelling for filesDir assertion (behavioral test needed)
 - Do not infer process config from environment when code has defaults
+## 2026-12-13T18:02:43Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Session is a "build" agent session (agent: build, status: failed) in the opencode lab
+- Samsung SM-S721B (r12s), Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot
+- Session contains predominantly automated in-house relay messages (forkcheck channel: ops) and master_map/storage_map diff updates
+- No user-driven tool calls, device commands, or directed lab work products detected
+
+**What was asked for:**
+- Session initiated as a build check-in with no specific lab task or product request
+- 1441 user turns recorded, but all are automated relay messages (master map diffs, storage map updates)
+- No directed intent or actionable request identified from the session content
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table
+- 40630 total messages: majority are in-house relay messages (forkcheck/ops) and master_map/storage_map auto-diffs
+- No files written to memory repo, no scripts changed, no commits/tags made
+- Session status documented as "failed" per session_v2 metadata
+- Relay handoff entry written per house style (INBOX.md)
+
+**Open threads:**
+- Intent interpretation: session appears to be an automated build relay with no human-directed task
+- No follow-up actions or device commands were triggered by this session
+- Next session should not re-process automated relay messages as user intent
+
+**Do not repeat:**
+- Do not treat automated relay messages as user-directed work — they are internal lab communication
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not repeat: do not read empty probe results as conclusive (F-012)
