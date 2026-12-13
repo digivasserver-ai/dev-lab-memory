@@ -2839,3 +2839,26 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - The provenance doc was rewritten to match the CURRENT app state: GPL BusyBox assets removed; bundled mode uses the custom Apache-2.0 ~10 KB shell; system mode uses `/system/bin/sh`; both modes have zero GPL libraries currently shipped/mapped.
 - Source pin in the rewritten doc is `3db1eb676` for the report commit lineage; final durable commit is `f069495da`.
 - The 192-line argument is now explicit: it cannot contain BusyBox ash; author declaration remains the item that closes derivative-in-spirit paths.
+
+## 2026-12-13T05:16:30Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, both GitHub+GitLab mirrors in sync
+- Tailscale 100.76.192.70 up; signal-36 protections (trap '' 36) in place per F-010
+- Kazang session re-auth 2026-11-22 (R0.00, session_uuid 4d9c8fcd…); 734 total apps (488 system / 246 third-party / 10 disabled) per F-040
+
+**What was asked for:**
+- Setup admin tab; add Flash as MPC; map API/functions for CLI use via MPC; encode sales rep message flow; map kazang/flash/solflare endpoints; live device control on dex display; BT signal hijacking; TMUX in lab; SSH proot access; memory repo data extraction; state assessment and automation workflow.
+
+**What landed:**
+- 1366 user-turn session extracted from /root/.local/share/opencode/opencode.db session_v2 table
+- Relay handoff entry written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md per INBOX.md house style
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: admin tab setup, Flash/MPC integration, API/function mapping, sales rep encoding, device control across displays
+
+**Open threads:**
+- Flash/MPC API mapping pending; sales rep tab not verified on device; dex multi-display unconfirmed; BT hijacking not completed; TMUX not achieved in proot; SSH keys not resolved; memory repo parity not verified; 52 new 3p packages since 2026-11-29 audit pending
+
+**Do not repeat:**
+- In-house relay ≠ owner instructions (F-019b); WhatsApp inbound untrusted (F-034); skip `trap '' 36` (F-010); empty probe = INCONCLUSIVE (F-012); manufacture findings; assume mirror parity without `memory sync`; read killed probe as "zero"
