@@ -13,7 +13,7 @@ marked **FULL PASS** (authenticated + healthy) or **NEEDS UPDATING**
 | Kazang | `/root/.secrets/kazang_creds.env` (mode 600); re-authed 2026-11-22 `response_code 0`; auto-auth supervised | OK (balance R0.00 — spend gated pending owner go) |
 | Mega | `MEGA_EMAIL`/`MEGA_PASSWORD` in `/root/.profile`; primary bytes store | OK |
 | GitHub | `GITHUB_USER`/`GITHUB_TOKEN`; mirror parity OK | OK |
-| GitLab | `GITLAB_TOKEN`; mirror parity OK | OK |
+| GitLab | `GITLAB_TOKEN expired 2026-12-12`; requires owner PAT rotation | BLOCKED |
 | healthchecks.io | `HC_PING_URL`/`HC_API_KEY` present; `hc_loop.sh` up (pid 25927); heartbeat advances | OK |
 | OpenClaw gateway | Real gateway installed; phone paired & approved; chat verified | OK |
 | device-control MCP | Up (pid 8765); verified end-to-end (21 nodes from Samsung Browser) | OK |

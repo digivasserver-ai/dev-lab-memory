@@ -41,7 +41,7 @@ escalating:
 = **223** unpushed commits; GitHub's last known ref is `36293390 audit github_sync` against
 a local HEAD of `dc488129 sync 20261206_111946`.
 
-GitLab is unaffected: `git rev-list --count gitlab/master..master` = **0**, and `glab api`
+GitLab is BLOCKED `git rev-list --count gitlab/master..master` = **0**, and `glab api`
 still returns the current SHA. So this is a **GitHub-credential** failure, not a network or
 permissions-layer one.
 
