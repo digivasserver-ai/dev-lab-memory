@@ -31,12 +31,18 @@ filings, use the full legal name as on ID/CIPC record to avoid mismatch.
 - Director disqualification status: NOT DISQUALIFIED
 
 ## Support ticket (2026-12-13)
-- Submitted via CIPC eServices: Trade Mark new-application enquiry
+- Submitted via CIPC eServices: Trade Mark new-application **enquiry**
   (PURESHELL word mark, Classes 9 & 42) with PDF description attached
-  (`CIPC-TICKET-TRADEMARK-PURESHELL.pdf`).
-- CIPC success notice received ("Your query has been successfully sent").
-  Ticket reference is held by the owner and intentionally not recorded
-  in this public wiki.
+  (`CIPC-TICKET-TRADEMARK-PURESHELL.pdf`). An enquiry is not an application:
+  no TM1 has been filed, nothing has been examined or registered.
+- CIPC success notice received ("Your query has been successfully sent") —
+  that is an acknowledgement of receipt only, not a filing or a grant.
+- Ticket reference withheld from this public wiki (it is a lookup
+  identifier, not for publication); it is stored in a private record
+  with the date and PDF filename/hash. This stated omission is deliberate.
+- The attached PDF is the authoritative copy of the intended description;
+  if CIPC asks for clarification, resend it as a fresh clean submission.
+- Next step: await CIPC reply (form/fee/channel), then file TM1.
 
 ## Ongoing obligations (per CIPC registration letter)
 - Annual Returns to CIPC (not SARS tax return) with AFS (iXBRL) or FAS
