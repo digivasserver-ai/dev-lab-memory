@@ -50,10 +50,10 @@ GPLv3, which puts a copyleft obligation on your own code. We built PureShell: a 
 Apache-2.0 shell layer for Android (PTY-backed, bound to the ordinary app sandbox, no
 root, no proot) with a loopback HTTP control API behind a mandatory bearer token. The
 shipped APK contains no GPL libraries (verified by `unzip -l`), and the system-shell
-mode maps none at runtime. The bundled shell is a ~192-line Apache-2.0 implementation,
+mode maps none. The bundled shell is a ~192-line Apache-2.0 implementation,
 conformance-measured at 5/18 against a harness its host `/bin/sh` baseline passes 18/18
 — a measured starting point, not a claim of POSIX compliance; the PTY and terminal
-layers are verified independently.
+layers are build-time inspected.
 
 We are looking for one written sentence from an embedder, nothing more: "we cannot ship
 Termux because of GPLv3; we would evaluate an Apache-2.0 alternative with an
