@@ -28,7 +28,7 @@ bundled shell's provenance declaration is signed (AI-assisted, scoped to `shell.
 see `provenance/PROVENANCE-SHELL.md`), and four interaction cases (Ctrl-C, Ctrl-D,
 resize, UTF-8 wide chars) are untested. Could your team state that sentence?
 
-— digivasserver-ai (Digivas Connect)
+— Jean-Pierre Van Der Schyff, Digivas Connect (digivasserver-ai)
 
 ## Send-time checklist
 

@@ -88,8 +88,7 @@ execution path.
 
 ## 9. Author declaration (signed 2026-12-13)
 
-- Declarant: the maintainer operating as digivasserver-ai (Digivas Connect).
-  A legal human name was not supplied in-session; amend this line in one edit when provided.
+- Declarant: Jean-Pierre Van Der Schyff, operating as digivasserver-ai (Digivas Connect).
 - Substance: directed creation; implementation produced with AI assistance under direction.
 - No shell source consulted as reference during implementation; no code copied.
 - Scope: `shell.c` only — not the PTY/JNI layer or Kotlin terminal.
