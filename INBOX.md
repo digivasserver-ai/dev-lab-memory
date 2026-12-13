@@ -2979,3 +2979,19 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-13T08:54:00Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context for a fresh context:** Lab in active build session; PureShell embedder email draft in progress; Git tag v1.2.0-rc3 managed; phone ADB transport up; Shizuku server running; watchdog 8/8 services up.
+
+**What was asked for:** Session initiated with model query; evolved into PureShell app deep-dive: shell design for Android, Git tag/ repo hygiene, patent considerations, email draft creation, and GitHub page setup for the project.
+
+**What landed:**
+- Email draft saved at `/root/dev-lab-memory/wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md` (3,505 bytes, verified)
+- Git tag v1.2.0-rc3 managed with remote tracking; commit dc488129 local, 31 github_sync.sh rc=1 failures across 17 days (DEFECT-66: GitHub token expired)
+- Discussions on C-based shell for Android (192 lines / 4,379 bytes source, 10,224 bytes compiled ELF)
+- Patent strategy noted: package as South African SMME, not product sale
+- GitHub repo/page setup discussed; three first deliveries verified (DEFECT-64, DEFECT-63, DEFECT-68)
+
+**Open threads:** GitHub mirror token rotation needed (DEFECT-66); DEFECT-63 live token in two remotes; watchdog wedge after first pass (DEFECT-41); pure shell embedder — email draft ready but full build not executed; C-shell discrepancy (source vs compiled size); four errors recorded this session (pgrep self-match, split(None,4) parsing, dumpsys cpuinfo sliding window, empty probe read as match).
+
+**Do not repeat:** Read empty/probe results as INCONCLUSIVE not zero (F-012); git tag -a without -m opens editor hang; `pkill -f` self-match kills own shell; treating a label/presentation as mechanism — always test observable consequence; empty CSV rows under narrow header = schema defect not data gap.
