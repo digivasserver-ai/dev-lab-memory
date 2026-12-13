@@ -2794,3 +2794,42 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 **Open threads:** OLLAMA service unstable — re-run baseline eval when service stabilizes; GitHub mirror token rotation (owner action: fine-grained PAT into /root/.profile, then fast-forward push); fullscope read not yet executed; training steps 2-3 blocked (no PyTorch/transformers/peft, no GPU); camera relay supervision added (SVC_TABLE 195, 42→43); D-Link camera on Wi-Fi unstable (prefers wired, DHCP lease moves); 137 savepoint tags backfilled after tag.gpgsign=true hang; CPU cap moves ~21x/hour; D probe jadx pass bug (EF1/EF15 fabricated, writer chain at y5/c.java:595 real).
 
 **Do not repeat:** Do not read /proc/self/status id as uid 0 (faked, truth u0_a10386); do not quote CPU cap as fact (oscillates, any value is timestamped sample); do not treat empty probe as zero (INCONCLUSIVE); do not write annotated git tag without `-m` (tag.gpgsign=true opens $EDITOR, hangs); do not assume /tmp is tmpfs (it is f2fs); do not cite Android 16 (device is 17/SDK 37); do not treat pgrep -f self-match as service liveness; do not treat /proc/kcore or /dev/mem as accessible (compiled out); do not say "delivery blocked" for upstream contributions (fork→branch→push→PR verified); do not treat "refuted" as "dead" (ABSENT = configured-but-not-enforced); do not re-iterate "blocked by PAT" as gate (our repos have push=true/admin=true).
+## 2026-12-13T05:12:00Z — relayed from uninstall and update apps (ses_d945491c1ffeVpmhpbe9HmLo3I)
+
+**Context for a fresh context:**
+- Lab: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, Tailscale 100.76.192.70, both GitHub+GitLab mirrors in sync
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session started with PureShell/shell discussion, terminal relay/pipeline exploration
+
+**What was asked for:**
+- Investigate whether PureShell is emulated or running on real Android kernel
+- Verify licensing claims (Apache 2.0 custom shell vs GPL BusyBox)
+- Explore system mode vs bundled mode functionality
+- Document Shizuku integration capability and /shizuku endpoint status
+- Assess API server purpose, auth, and command scope
+- Disambiguate emulator-5554 transport label from physical device
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (50+ user turns)
+- Emulation disambiguation: native aarch64 real kernel, emulator-5554 is adb transport label anomaly
+- Licensing verification: custom Apache-2.0 shell (10,224 B, no BusyBox strings) in bundled mode; zero GPL libraries in system mode (/system/bin/sh = mksh)
+- /shizuku endpoint documented as non-functional: /root/shizuku_up.sh absent, rc=127 on attempt
+- API server: loopback-bound, mandatory bearer token (app-private, never logged), auth matrix verified (401/401/200)
+- System mode verified: /system/bin/sh directly on PTY, fds 0/1/2 on same pts, live prompt
+- Bundled mode: custom shell through linker64; multi-command session, clean exit (code=0 sig=0), zero zombies
+- Evidence hygiene noted: no PID citations, artifact hashes preferred, git commit pin 4b426a9f with provenance check
+
+**Open threads:**
+- Four untested interaction items: Ctrl-C, Ctrl-D, resize, UTF-8 wide chars (testable via raw byte injection)
+- /shizuku dead route status: documented but endpoint path /root/shizuku_up.sh may need device-valid script
+- 03:41 rewrite evidence chain: assets/bin/sh mtime 03:41:39Z, tests 04:04-04:48Z, pty_raw.log 04:48Z — pre-rewrite state from session notes, not artifact
+- /tool name-set fix: compile-time whitelist, correct characterization
+- Git commit pin consistency: header cites 4b426a9f but PROVENANCE-SHELL.md at 2f1f22e (one commit later)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not cite PIDs as evidence — artifact files and build hashes are reproducible
+- Do not merge system-mode GPL-free property into bundled-mode claim; they are mode-scoped
+- Do not leave /shizuku as implied-working feature; document as dead route or remove endpoint
+- Do not omit the mode-scoped GPL statement; header must clarify system vs bundled separately
