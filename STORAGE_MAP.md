@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-13T16:50:33+00:00 | scan_id=4628
+Updated: 2026-12-13T17:02:08+00:00 | scan_id=4629
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 151G | 74G | 68% | / |
+| /dev/block/dm-72 | 225G | 152G | 73G | 68% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,14 +14,14 @@ Updated: 2026-12-13T16:50:33+00:00 | scan_id=4628
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 151G | 74G | 68% | /sdcard |
+| /storage/emulated/0 | 225G | 152G | 73G | 68% | /sdcard |
 
 ## /sdcard/Download (96 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 96 files, 10390007331 bytes
-- `.rar`: 1 file(s), 8549203653 bytes
+- total: 96 files, 11085316604 bytes
+- `.rar`: 1 file(s), 9244512926 bytes
 - `.gz`: 20 file(s), 1576134024 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
 - `.apk`: 3 file(s), 38343009 bytes
@@ -47,7 +47,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.json`: 2 file(s), 634 bytes
 - `.data`: 1 file(s), 32 bytes
 - `.ahc`: 1 file(s), 0 bytes
-- size rank 1: 8549203653 bytes (modified 2026-12-13T16:50:33+00:00)
+- size rank 1: 9244512926 bytes (modified 2026-12-13T16:55:23+00:00)
 - size rank 2: 268867269 bytes (modified 2026-12-13T05:38:37+00:00)
 - size rank 3: 255718725 bytes (modified 2026-12-13T03:45:22+00:00)
 - size rank 4: 211122614 bytes (modified 2026-12-05T15:29:36+00:00)
@@ -59,7 +59,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_4628_20261213_165033.md
+- latest terminal_md: /root/sessions/terminal_4629_20261213_170208.md
 - subfolder: /root/sessions/
 
 ## Notes
