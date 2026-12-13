@@ -2949,3 +2949,33 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
   - `sh /data/data/com.termux/files/home/devlab_keepalive.sh` running in background
 - **Open threads**: Termux boot entry remains `enabled=0`; no auto-start yet. GitHub token rotation still owed (DEFECT-66: token expired 2026-12-12, rc=1 failures on sync).
 - **Do not repeat**: Do not re-patch keeper without checking `devlab_keepalive.sh` state; do not trust `git push` claims without fetching first (stale local snapshot can trigger false parity alarms).
+## 2026-12-13T08:15:00Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37
+- 36 watchdog services supervised, memory layer synced, Tailscale 100.76.192.70 up
+- Signal-36 protections (trap '' 36) in place per F-010, both GitHub+GitLab mirrors at parity
+- Session opened with greeting "hi" and basic device awareness exploration
+- Session contained 183 user turns per title, primarily greeting and device probe sequence
+
+**What was asked for:**
+- Test basic device presence and awareness via OpenCode session relay
+- Explore minimal device capability queries in proot/Termux context
+- No specific lab task or product request identified from the session data
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (1 user turn: "hi")
+- Relay handoff entry written to /root/relay_out/ses_d95113008ffebzOjAERWdYc6Nt.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: session onboarding with greeting only
+
+**Open threads:**
+- Terminal dictionary/relay functionality not fully completed — minimal greeting session, no follow-up actions
+- SELinux domain transition capabilities in proot not verified from this session
+- Signal-36 root cause still UNVERIFIED — mitigations (retries in parent shell, trap '' 36) in place per F-010
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
