@@ -1,12 +1,12 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-13T10:46:00+00:00 | scan_id=4591
+Updated: 2026-12-13T11:10:12+00:00 | scan_id=4595
 
 ## Disks
 
 | fs | size | used | avail | use% | mount |
 |---|---|---|---|---|---|
-| /dev/block/dm-72 | 225G | 145G | 80G | 65% | / |
+| /dev/block/dm-72 | 225G | 146G | 79G | 65% | / |
 | /dev | 2.7G | 2.5M | 2.7G | 1% | /dev |
 | /linkerconfig/ld.config.txt | 3.4G | 1.4M | 3.4G | 1% | /linkerconfig/ld.config.txt |
 | /vendor | 1.3G | 1.3G | 0 | 100% | /vendor |
@@ -14,13 +14,13 @@ Updated: 2026-12-13T10:46:00+00:00 | scan_id=4591
 | /product | 1.6G | 1.6G | 0 | 100% | /product |
 | /odm | 676K | 676K | 0 | 100% | /odm |
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
-| /storage/emulated/0 | 225G | 145G | 80G | 65% | /sdcard |
+| /storage/emulated/0 | 225G | 146G | 79G | 65% | /sdcard |
 
-## /sdcard/Download (90 entries)
+## /sdcard/Download (93 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 90 files, 1746154042 bytes
+- total: 93 files, 1746669063 bytes
 - `.gz`: 19 file(s), 1482001484 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
 - `.apk`: 3 file(s), 38343009 bytes
@@ -29,6 +29,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.bin`: 1 file(s), 1398732 bytes
 - `.zip`: 4 file(s), 1316708 bytes
 - `.webm`: 1 file(s), 1033034 bytes
+- `.jpeg`: 4 file(s), 534841 bytes
 - `.png`: 1 file(s), 478269 bytes
 - `.ko`: 2 file(s), 351744 bytes
 - `.log`: 2 file(s), 285722 bytes
@@ -37,7 +38,6 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `(no extension)`: 14 file(s), 48328 bytes
 - `.avif`: 1 file(s), 45773 bytes
 - `.jpg`: 1 file(s), 29561 bytes
-- `.jpeg`: 1 file(s), 19820 bytes
 - `.html`: 1 file(s), 17166 bytes
 - `.other`: 3 file(s), 8755 bytes
 - `.csv`: 1 file(s), 4503 bytes
@@ -58,7 +58,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_4591_20261213_104600.md
+- latest terminal_md: /root/sessions/terminal_4595_20261213_111012.md
 - subfolder: /root/sessions/
 
 ## Notes
