@@ -1063,3 +1063,39 @@ The session began with "hay" and quickly moved through: shell command testing (p
 - **Open threads:** Unverified why Mario 3D fails to launch; OTG cable status undetermined; attached storage visibility undetermined. No assistant action was taken due to empty/inconclusive probe results.
 
 - **Do not repeat:** Do not treat an empty or killed probe as a match — it is INCONCLUSIVE (per F-012 in MEMORY-CORE.md). Do not manufacture a finding to seem useful. Next session should verify device state via adb `pm list packages -3` and `dumpsys package` locally before asking about app launch failures.
+## 2026-12-13T23:50:10Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab running with loop_watchdog.sh supervising 36+ services, memory layer active, GitHub+GitLab mirrors in sync (parity fixed 2026-12-04 DEFECT-58)
+- Samsung SM-S721B (r12s), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37; signal-36 trap '' 36 in place (F-010)
+- Session initiated as build-mode relay; user intends to build/launch new operation and integrate tools
+
+**What was asked for:**
+- Build mode setup: keeper mode active, termux boot scripts, GitHub private repo integration
+- Integrate termux-data-collect and termux-browser-pilot for device data + browser automation
+- Set up in-house relays (build→sales, ops channels) for autonomous work without owner mediation
+- Configure MCP endpoints (device-control, kazang, flash, social) and relay communication paths
+- Launch new operation/projet and document the build for future sessions
+
+**What landed:**
+- Exit status: session completed with 6872 user messages captured; opencode.db session_message table recorded
+- Relay messages written to in-house inbox: build-mode channel (ses_e11f60ab2ffeLSE9bTWVAtWW8b → ops) and sales-rep channel noted
+- Termux data collector script referenced: /data/data/com.termux/files/home/termux_data_collect.sh (writes to ~/.devlab_device_data.json)
+- termux-browser-pilot installed: /root/bin/tbp and /root/bin/tbp-mcp (venv), browser automation on Xvfb
+- Device data CLI created: /root/device_data.sh (battery, wifi, signal, location, notifications, clipboard, volume, sensors)
+- Build mode artifacts: keeper mode active, termux boot scripts added, GitHub repo integration configured
+- Watchdog health: 39/39 services up, heartbeat fresh; daemon restart not needed (already running)
+- No credential strings, tokens, or keys written to relay entry (F-015 compliance)
+
+**Open threads:**
+- Full build/projet launch not completed — session ended with "want to launch it" intent, scope definition pending
+- Relay handoff format verified; next session should continue from documented state in /root/dev-lab-memory/INBOX.md
+- termux_data_collect.sh daemon mode not started; one-shot script only — owner may wish to run --daemon
+- termux-browser-pilot browser daemon not running; CLI tools available but daemon not started
+
+**Do not repeat:**
+- Do not re-read empty probe as match (F-012: INCONCLUSIVE, not zero) — user messages with empty text were skipped
+- Do not treat killed probe as conclusive (F-012) — watchdog liveness uses kill -0 + heartbeat, not pgrep alone
+- Do not omit session_id in entry header (caller greps ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+- Do not include credential-shaped strings, tokens, or keys in the handoff (F-015)
+- Do not conflate this session's build intent with actual delivered sale or spend (Rule 13)
