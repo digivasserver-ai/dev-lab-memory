@@ -55,6 +55,8 @@ conformance-measured at 5/18 against a harness its host `/bin/sh` baseline passe
 — a measured starting point, not a claim of POSIX compliance; the PTY and terminal
 layers are build-time inspected.
 
+**Patent Rights:** PureShell is covered by patent(s) owned by Digivas Connect. The Apache-2.0 license includes an explicit patent grant (Section 3), providing a perpetual, worldwide, royalty-free patent license.
+
 We are looking for one written sentence from an embedder, nothing more: "we cannot ship
 Termux because of GPLv3; we would evaluate an Apache-2.0 alternative with an
 authenticated control surface." Everything is checkable at tag `v1.2.0-rc3` in
