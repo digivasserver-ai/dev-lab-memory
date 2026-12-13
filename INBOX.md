@@ -977,3 +977,39 @@ The intent was to finalize and freeze the PureShell SDK contract, incorporating 
 - What landed: No files written, no scripts changed, no commits or tags. Session was a conversational exchange with no determinable technical actions or lab state changes. All user turns were text-only with no actionable commands.
 - Open threads: None — session concluded after 5 text turns with no unresolved technical requests.
 - Do not repeat: This was a casual conversational session; no technical work was performed, no lab state was modified, and no findings were verified. Next session should not reattempt any of the above as there is no substantive work product.
+## 2026-12-13T19:51:12Z — relayed from Hay (ses_d8f2ec0cfffectOlra0OdlYquf)
+
+**Context for a fresh context:**
+The lab was in a mid-session research state with active work on thermal alarm design, PureShell capability testing, and Android hardware probe revisions. The MASTER_MAP.md and STORAGE_MAP.md instruction sets had just changed, and the session was probing device capabilities (GPU, CPU caps, CPU uncapping, camera relay). Defect tracking was ongoing with several corrections from earlier in the session.
+
+**What was asked for:**
+The session began with "hay" and quickly moved through: shell command testing (pipe tests, tr A-Z/a-z), PureShell focus, thermal alarm design with signal 36 handling, Android GPU/CPU capability verification, camera relay diagnosis, and defect tracking. The user wanted a description of what was in the session and exploration of PureShell capabilities.
+
+**What landed:**
+- Shell commands tested: `echo PIPE_TEST|tr A-Z a-z pipe_test` (working), `x=41; echo $((x+1))` → 42, `echo $(uname -s)` → Linux, `var=world; echo "hello $var" | tr a-z A-Z` → HELLO WORLD
+- Pipe test correction: GNU tr does NOT silently ignore extra operands; the pasted `HELLO WORLD` was the issue
+- PureShell capability assessment: forkpty() failure mode documented; child process gets real pts but uid 2000 cannot see it (devpts mode=600); not a working shell
+- Thermal alarm design: verified signal 36 (SIGRTMIN+2) behavior via traced_perf; sender pids captured live; config must live in `/data/misc/perfetto-configs/`
+- MASTER_MAP.md and STORAGE_MAP.md instruction updates documented
+- CPU cap oscillation verified: caps move minute to minute (e.g., cpu0 1728000→1824000→1728000 kHz)
+- GPU functional: verified with vkLoadingCount=183, vulkanVersion 4206592 (1.3.0), platform device 22200000.sgpu
+- Camera relay: D-Link DCS-930L found on eth0 10.19.19.179; no RTSP (554 refused); video via /image.jpg + /mjpeg.cgi; wireless config had WEPEncryWay=0 (OPEN) vs WPA2-PSK AP — caused association failure
+- Defect-67: unauthorized camera config writes (4x POST /setform/wireless) took camera offline; owner must use browser UI to fix
+- Session state sync closed cleanly
+
+**Open threads:**
+- PureShell: not a working shell; forkpty fails; pts slave allocation blocked at devpts mode=600; no interactive prompt yet
+- CPU cap: oscillating value; durable claim is that any recorded cap is a timestamped sample, not a fact
+- Camera relay: DHCP-driven address instability; camera moved wlan0(.73) → eth0(.179) in one day; auto-discovery by MAC b0:c5:54:02:f8:f0 works when ARP populated
+- GitHub mirror token: DEFECT-66, token expired 2026-12-12; rotation needed
+- Mirror parity: DEFECT-58 real divergence fixed by merge; DEFECT-64 false parity alarm from stale local snapshot
+- savepoint.sh tag defect: `--tag-only` mode needs `-m` flag to avoid editor hang; mode bit stripping on writes
+
+**Do not repeat:**
+- Do not re-read `enabled=0` as disabled — it is the DEFAULT state
+- Do not read `pgrep -f` match as liveness — use `kill -0` on recorded pid
+- Do not quote a CPU cap value as a fact — it oscillates minute to minute
+- Do not infer process state from labels/presentations only — test observable consequence
+- Do not write savepoint tags without `-m` message flag (causes editor hang)
+- Do not paste camera config writes without owner authorisation — takes camera offline
+- Do not treat an empty probe as a match — it is INCONCLUSIVE
