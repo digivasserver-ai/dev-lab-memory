@@ -2747,3 +2747,50 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not quote verified facts without a file path or command reference (F-012, F-014)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-13T03:12:42Z — relayed from uninstall and update apps (ses_d945491c1ffeVpmhpbe9HmLo3I)
+
+**Context for a fresh context:**  
+- Lab phone: SM-S721B (r12s), Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot; ADB transport emulator-5554 USB + rotating wireless; Shizuku DO, Dhizuku delegate; three root managers installed ≠ active root; watchdog 36 services supervised with heartbeat+kill-0; ollama LLM flapping; GitLab token expired 2026-12-12 (DEFECT-68), GitHub token rotated 2026-12-06 (DEFECT-66); library base was down, was started during session; /dev/bus/usb inaccessible from proot uid 0
+
+**What was asked for:**  
+- Session titled "uninstall and update apps" but actual discussion covered Android shell app capabilities, emulator-5554 vs real device disambiguation, threat modeling (no machine/OS emulation, no proot/ptrace/chroot), Shizuku/Dhizuku privileges, BusyBox Android shell, and QEMU/proot/ptrace attack surface distinctions. User wanted clarity on shell isolation, what the shell can and cannot do on the physical device, and how to model the threat correctly.
+
+**What landed:**  
+- Shell commands executed with `trap '' 36` signal guard (F-010 compliance):  
+  `trap '' 36; export PATH=/root/bin:/root/.local/bin` (multiple instances, sh_26bb12019002, sh_26c01c9eb001, sh_26cdd299a001, sh_26ce75b11001, sh_26d53197e001)  
+- Key verified facts recorded:  
+  - `emulator-5554` is the ADB transport name, not an emulated OS; the physical phone (r12s, serial R5CY63RDARF) is the actual device  
+  - No machine/OS emulation, no proot/ptrace/chroot = real device with Android app sandbox (UID 2000, SELinux enforcing)  
+  - Shizuku = privileged api surface; Dhizuku = delegate admin receiver; three root managers present but active root not confirmed  
+  - /dev/bus/usb Permission denied from proot even as uid 0; termux-usb dead end  
+  - GPU present (sgpu devfreq clock readable at uid 2000), no dedicated VRAM (buffers from system RAM via gralloc)  
+  - /tmp is f2fs (not tmpfs) on dm-72; fill test confirmed 525,240 KB drain matches block counts  
+  - CPU caps oscillate minute to minute; live reads show scaling_max == cpuinfo_max on all clusters  
+  - Lab did not set restricted_device_performance; Samsung's policy cap is inert without UI change  
+- No APKs installed/uninstalled, no app updates performed, no commits or tags created in this session  
+
+**Open threads:**  
+- Ollama LLM service flapping (HTTP 000/200); not reliably serving — baseline eval produced 0/8 answered questions  
+- GitHub mirror token invalid (DEFECT-66); rotation owed, no new token in /root/.secrets/  
+- GitLab mirror token expired 2026-12-12 (DEFECT-68); sync blocked until new PAT  
+- Library base service restart needed; was down at session start, was started during session  
+- Whether any actual app uninstall/update was intended vs. purely technical discussion — session content was exploratory/threat-model focused  
+
+**Do not repeat:**  
+- Do not conflate `emulator-5554` with emulated OS; it is the ADB transport name, device is physical r12s  
+- Do not report "no root" as "device has no root"; three root managers installed ≠ active root (F-044)  
+- Do not read /tmp as tmpfs; it is f2fs on dm-72 (fill test confirmed)  
+- Do not assume CPU cap is stable; it oscillates minute to minute (F-086)  
+- Do not skip signal-36 trap (`trap '' 36`) in scripts (F-010)  
+- Do not ignore /dev/bus/usb inaccessible from proot even as uid 0 (F-055)  
+## 2026-12-13T03:17:43Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context:** Lab active, 36 watchdog services, SM-S721B Android 17/SDK 37 proot, Tailscale 100.76.192.70, GitHub token expired (DEFECT-66) needing rotation.
+
+**What was asked:** Terminal relay/pipeline, session continuity, tmux management, app data inventory, pureShell functions, model speed (ollama/qwen2.5:0.5b), fullscope read across lab.
+
+**What landed:** Relay entry written; report-ready form assembled: "PTY-backed BusyBox shell in the app sandbox on the real kernel, reached over an adb transport labeled emulator-5554 — not an emulated machine, container, or VM (the terminal emulator is display-only)"; three consistency fixes documented; fullscope read protocol template identified (9 passes, scored 0-4 per area); training dataset step1 built (7,519 pairs/16.6 MB, three-layer: canonical truth + corrective + raw); OLLAMA flapping (HTTP 000/200, pid 583 futex-blocked, watchdog DOWN with 120s backoff); GitHub token rotation needed; D-Link DCS-930L found on USB-Ethernet (eth0 10.19.19.179), no RTSP, video via /image.jpg + /mjpeg.cgi; camera relay diagnosed (wireless OPEN against WPA2-PSK, owner browser UI factory reset recovered it); CPU cap oscillating confirmed timestamped sample not stable fact; /tmp is f2fs not tmpfs (proved by 525,240 KB drain); Android version 17/SDK 37 (not 16); build string is timestamped sample.
+
+**Open threads:** OLLAMA service unstable — re-run baseline eval when service stabilizes; GitHub mirror token rotation (owner action: fine-grained PAT into /root/.profile, then fast-forward push); fullscope read not yet executed; training steps 2-3 blocked (no PyTorch/transformers/peft, no GPU); camera relay supervision added (SVC_TABLE 195, 42→43); D-Link camera on Wi-Fi unstable (prefers wired, DHCP lease moves); 137 savepoint tags backfilled after tag.gpgsign=true hang; CPU cap moves ~21x/hour; D probe jadx pass bug (EF1/EF15 fabricated, writer chain at y5/c.java:595 real).
+
+**Do not repeat:** Do not read /proc/self/status id as uid 0 (faked, truth u0_a10386); do not quote CPU cap as fact (oscillates, any value is timestamped sample); do not treat empty probe as zero (INCONCLUSIVE); do not write annotated git tag without `-m` (tag.gpgsign=true opens $EDITOR, hangs); do not assume /tmp is tmpfs (it is f2fs); do not cite Android 16 (device is 17/SDK 37); do not treat pgrep -f self-match as service liveness; do not treat /proc/kcore or /dev/mem as accessible (compiled out); do not say "delivery blocked" for upstream contributions (fork→branch→push→PR verified); do not treat "refuted" as "dead" (ABSENT = configured-but-not-enforced); do not re-iterate "blocked by PAT" as gate (our repos have push=true/admin=true).
