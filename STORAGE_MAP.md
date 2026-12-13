@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-13T16:04:45+00:00 | scan_id=4624
+Updated: 2026-12-13T16:20:01+00:00 | scan_id=4625
 
 ## Disks
 
@@ -20,8 +20,8 @@ Updated: 2026-12-13T16:04:45+00:00 | scan_id=4624
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 96 files, 8021782366 bytes
-- `.rar`: 1 file(s), 6180978688 bytes
+- total: 96 files, 8127082334 bytes
+- `.rar`: 1 file(s), 6286278656 bytes
 - `.gz`: 20 file(s), 1576134024 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
 - `.apk`: 3 file(s), 38343009 bytes
@@ -47,7 +47,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.json`: 2 file(s), 634 bytes
 - `.data`: 1 file(s), 32 bytes
 - `.ahc`: 1 file(s), 0 bytes
-- size rank 1: 6180978688 bytes (modified 2026-12-13T16:04:45+00:00)
+- size rank 1: 6286278656 bytes (modified 2026-12-13T16:20:01+00:00)
 - size rank 2: 268867269 bytes (modified 2026-12-13T05:38:37+00:00)
 - size rank 3: 255718725 bytes (modified 2026-12-13T03:45:22+00:00)
 - size rank 4: 211122614 bytes (modified 2026-12-05T15:29:36+00:00)
@@ -59,7 +59,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_4624_20261213_160445.md
+- latest terminal_md: /root/sessions/terminal_4625_20261213_162001.md
 - subfolder: /root/sessions/
 
 ## Notes
