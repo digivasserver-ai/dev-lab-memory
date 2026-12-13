@@ -120,3 +120,35 @@ Also noted, not reproduced: `deepsync_prefs.xml` holds an `api_token` entry
 - Scoped-storage boundary (expected, not a defect): `sh` on a shell-pushed
   file in `/sdcard/Download` → Permission denied (app can create/read its own
   files there, not others'); app-private paths work.
+
+## Interactive round 2 (2026-12-13, VERIFIED unless noted)
+
+- **Ctrl-C: PASS.** Foreground `sleep 30` interrupted via keycombination
+  (CTRL_LEFT + KEYCODE_C=31): log shows `^C` + fresh prompt, the sleep is gone
+  from `ps`, and typed-ahead input buffered during the sleep was flushed by
+  the line discipline (correct tty semantics — echoes typed during the sleep
+  did **not** execute). Probe error caught live: keycode 29 is Ctrl-A (`^A`
+  in log), not Ctrl-C.
+- **Ctrl-Z / interactive job control: INCONCLUSIVE-to-absent.** `^Z` byte
+  delivered (visible in log) but no Stopped notification and no Stopped
+  listing from the following `jobs`/`fg`. Scripted job control partially
+  works: `jobs` lists `[1] + Running sleep 60`, a second `jobs` after `wait`
+  is empty — but `kill %1` in script did **not** terminate the job (`wait`
+  blocked the full 60 s, `WAIT_RC=0`). Mechanism unexplained; behaviour recorded.
+- **`clear`: PASS.** Emits `ESC[2J ESC[H` (visible in `pty_raw.log`), following
+  output renders at the cleared screen.
+- **History / arrow keys: FAIL (limitation).** DPAD_UP correctly sends
+  `ESC[A` (KeyEncoder is xterm-faithful), but the bundled ash has no line
+  editing/history: the shell errors `[A: No such file or directory`. Up-arrow
+  at a prompt breaks the line instead of recalling history. Fix would need a
+  histedit-enabled shell build or a system-mode shell with editing.
+- **Focus caveat (testing + possible UX issue):** injected `input text` only
+  landed reliably when the view gained focus via fresh `onCreate`
+  (`requestFocus()` in `startSession`). When the existing activity was merely
+  brought to front, window focus was PureShell's yet injected keys did not
+  reach the shell, and a synthetic tap at screen centre did not restore it in
+  our tests. Mechanism INCONCLUSIVE (view focus vs window focus vs IME state);
+  the app's own soft keyboard on a real tap is the owner's normal path.
+- Tooling caveat (not a terminal defect): `android_ctl.sh text` re-parses
+  through the device shell, so `&`/`;`/`%s` in typed text get mangled —
+  script files in app-private storage are the reliable test vehicle.
