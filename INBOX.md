@@ -2834,7 +2834,7 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not leave /shizuku as implied-working feature; document as dead route or remove endpoint
 - Do not omit the mode-scoped GPL statement; header must clarify system vs bundled separately
 **Correction — provenance pin/name (2026-12-13, VERIFIED):**
-- No file named `PROVENANCE-SHELL.md` exists in the memory repo or artifacts. The durable provenance doc is `wiki/PURESHELL-PROVENANCE-20261213.md`.
+- No file named `PROVENANCE-SHELL.md` exists in the memory repo or artifacts; the app-project copy exists at `/root/pureshell/provenance/PROVENANCE-SHELL.md`. The durable memory-repo provenance doc is `wiki/PURESHELL-PROVENANCE-20261213.md`.
 - The pins `4b426a9f` / `2f1f22e` are not present in the current memory git history (`git log --oneline` top: `f069495da`, then `3db1eb676`, `3c4c00264`).
 - The provenance doc was rewritten to match the CURRENT app state: GPL BusyBox assets removed; bundled mode uses the custom Apache-2.0 ~10 KB shell; system mode uses `/system/bin/sh`; both modes have zero GPL libraries currently shipped/mapped.
 - Source pin in the rewritten doc is `3db1eb676` for the report commit lineage; final durable commit is `f069495da`.
