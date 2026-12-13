@@ -46,8 +46,29 @@ be logged: `-(1000+errno)` fork failed, `-(2000+errno)` openpty failed, `-3`/`-4
 - prompt rendered: `u0_a624@localhost:/$ `; the emulator answered DSR with `ESC[1;22R`
   (VERIFIED in `files/pty_dbg.log`)
 - no binder abort; no `last_exit.txt` (the session has not exited)
-- NOT verified: interactive typing. Termux's floating window owns input focus on this device,
-  so injected text never reaches the app. That is a UI condition, not a shell defect.
+- **INTERACTIVE PROOF (VERIFIED 2026-12-13)**: with the app on a virtual overlay display
+  (`settings put global overlay_display_devices`, appears as Display 7 - NOT 1 - and it
+  brings up Samsung's secondary launcher), `input -d 7 text "id"` + Enter produced
+  `uid=10624(u0_a624) gid=10624 ... context=u:r:untrusted_app_34:s0:...` in `pty_raw.log`.
+  Typing -> pty -> shell -> output works end to end. The overlay setting was deleted afterwards.
+
+## Two more input defects found while proving the above
+4. **The view was never focusable.** `TerminalView` set neither `isFocusable` nor
+   `isFocusableInTouchMode`, so `tv.requestFocus()` in MainActivity silently failed and no
+   key could ever reach it. FIXED, plus `onCheckIsTextEditor() = true` and an
+   `InputConnection` (BaseInputConnection: `commitText` -> pty, backspace -> DEL 0x7f) so a
+   soft keyboard can type; tap now requests focus and opens the IME.
+5. **Printable key events were dropped.** `KeyEncoder` returns null for letters by design
+   ("handled by the IME"), but a hardware keyboard - and adb's `input text`, which injects
+   key events, not IME commits - carries characters in `KeyEvent.unicodeChar`. FIXED in
+   `TerminalView.onKeyDown`: special keys first, then `unicodeChar` as UTF-8.
+
+## Why typing looked impossible for a while
+The focused window on this device was Termux:Float (`com.termux.window`), an always-on-top
+overlay. `input` targets the focused window, and `monkey`'s `DispatchString` is literally a
+shell `input text` (VERIFIED in its log: `// Shell command input text ... status was 0`), so
+both typed into Termux, not the app. A virtual secondary display is the way to give an app
+focus without touching the owner's overlay.
 
 ## Debug channels added (keep or strip later)
 - `PURESHELL_TRACE=<filesDir>/trace.log` env var: the native child appends step markers
