@@ -2995,3 +2995,21 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 **Open threads:** GitHub mirror token rotation needed (DEFECT-66); DEFECT-63 live token in two remotes; watchdog wedge after first pass (DEFECT-41); pure shell embedder — email draft ready but full build not executed; C-shell discrepancy (source vs compiled size); four errors recorded this session (pgrep self-match, split(None,4) parsing, dumpsys cpuinfo sliding window, empty probe read as match).
 
 **Do not repeat:** Read empty/probe results as INCONCLUSIVE not zero (F-012); git tag -a without -m opens editor hang; `pkill -f` self-match kills own shell; treating a label/presentation as mechanism — always test observable consequence; empty CSV rows under narrow header = schema defect not data gap.
+## 2026-12-13T10:15:24Z — relayed from PureShell build verification & email draft (ses_d95113008ffebzOjAERWdYc6Nt)
+
+- **Context**: Lab verified PureShell build artifacts, tags, and repository state at build time; runtime validation pending. Email draft prepared and saved at /root/dev-lab-memory/wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md. Session emphasized verification discipline and distinguishing build-time inspection from runtime testing.
+
+- **What was asked for**: Relay the session state, verify PureShell verification status, prepare handoff entry for the email draft, and identify runtime-sounding claims that should be softened. Session also discussed TIA funding path for patent commercialization.
+
+- **What landed**: Email draft verified 3,505 bytes dated Dec 13 08:10, contains verification links, patent notice, open items. Tag v1.2.0-rc3 confirmed pointing at remote commit 32c34cc. Two phrases flagged: "system-shell mode maps none at runtime" and "PTY and terminal layers are verified independently" should be softened to "build-time inspected". TIA Pre-Seed funding guidance documented (R50k–R650k, enter via partner, prototype required).
+
+- **Open threads**: Email still needs sending (requires recipient name, signature by Jean-Pierre Van Der Schyff, send channel). Runtime validation pending — APK install, launch, and PTY execution not tested. Name amend on declaration (whether Jean-Pierre cited) needs confirmation. TIA partner selection depends on operator's province.
+
+- **Do not repeat**: Do not re-verify build-time evidence already documented. Do not claim runtime behavior without device testing. Do not re-do TIA analysis without province context. Do not ignore the build-versus-runtime verification distinction established this session.
+## 2026-12-13T10:15:24Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab state at relay time — 22/22 watchdog services up, health OK (heartbeat 28s old, writer pid alive). Mirror parity 0/0 (GitHub and GitLab at same commit, F-016b holding). Disk `/` at 183G/225G (82%), 42G free. One minor flap: in-house feed went DOWN at 09:10:57 and self-healed OK at 09:11:00 (pid 29913).
+- **What was asked for**: Relay session ses_e11f60ab2ffeLSE9bTWVAtWW8b into the dev lab memory layer as a handoff entry; session started with "hi" and assistant was to pull live lab state and write a concise INBOX-style summary.
+- **What landed**: Handoff file written at `/root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md`. Lab status verified: watchdog 22/22 up, mirror parity 0/0, disk 82% used. Noted that 4 files in the memory repo are dirty (ai_reasoning.jsonl, ai_state_v2.json, audit.jsonl, observations.jsonl) — these are AI memory layer runtime files from service 15's 5-min cycle; expected mid-cycle state, will commit on next `memory sync`.
+- **Open threads**: None — the relay was a status check; no unfinished work or deliberate non-fixes. The in-house feed flap was self-healing and closed.
+- **Do not repeat**: The 4 dirty AI memory layer files — do not treat uncommitted runtime state as a defect; they are normal between `memory sync` cycles. Mirror parity must be verified both directions (`origin/master..master` and `gitlab/master..master` both = 0). Signal-36: `trap '' 36` first line of every script; empty/killed probes are INCONCLUSIVE, not zero.
