@@ -85,3 +85,14 @@ worth recording.
 `/shizuku` is intentionally retained as a documented legacy route; removing it is a
 product decision, not a provenance correction. It is not part of the current shell
 execution path.
+
+## 9. Author declaration (signed 2026-12-13)
+
+- Declarant: the maintainer operating as digivasserver-ai (Digivas Connect).
+  A legal human name was not supplied in-session; amend this line in one edit when provided.
+- Substance: directed creation; implementation produced with AI assistance under direction.
+- No shell source consulted as reference during implementation; no code copied.
+- Scope: `shell.c` only — not the PTY/JNI layer or Kotlin terminal.
+- Full text: `/root/pureshell/provenance/PROVENANCE-SHELL.md` (commit `2716398`).
+- Grant consequence noted: NLnet path treated as closed for this AI-assisted component;
+  retarget to STF or frame grant around packaging/conformance/tooling.
