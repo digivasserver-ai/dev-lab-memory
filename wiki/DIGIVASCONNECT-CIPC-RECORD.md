@@ -30,6 +30,14 @@ filings, use the full legal name as on ID/CIPC record to avoid mismatch.
 - **AR FILE BO COMPLIANT** — Beneficial Ownership filing compliant
 - Director disqualification status: NOT DISQUALIFIED
 
+## Support ticket (2026-12-13)
+- Submitted via CIPC eServices: Trade Mark new-application enquiry
+  (PURESHELL word mark, Classes 9 & 42) with PDF description attached
+  (`CIPC-TICKET-TRADEMARK-PURESHELL.pdf`).
+- CIPC success notice received ("Your query has been successfully sent").
+  Ticket reference is held by the owner and intentionally not recorded
+  in this public wiki.
+
 ## Ongoing obligations (per CIPC registration letter)
 - Annual Returns to CIPC (not SARS tax return) with AFS (iXBRL) or FAS
 - Beneficial Ownership updates within 10 business days of any change
