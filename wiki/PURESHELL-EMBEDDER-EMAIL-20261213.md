@@ -18,7 +18,7 @@ Subject: Apache-2.0 Android shell layer with an authenticated control API (no GP
 | Git history clean | tag `v1.2.0-rc2` | `https://github.com/digivasserver-ai/pureshell/tree/d544ffee3fb1ad2cd48f67acaef6ba7130cf0776` |
 | Provenance declaration | commit `0bbca94` | `provenance/PROVENANCE-SHELL.md` |
 | Conformance harness | commit `06beb12` | `conformance/scoreboard.py` |
-| Email draft | commit `d20236923` | `wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md` |
+| Email draft | commit `464f4dcfd` | `wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md` |
 
 **Key verification commands:**
 ```bash
