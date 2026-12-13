@@ -8,27 +8,28 @@ Subject: Apache-2.0 Android shell layer with an authenticated control API (no GP
 
 ## Verification
 
-**All claims verifiable at frozen tags:**
+**All claims verifiable at frozen tags (per repo — the two repos do NOT share a tag):**
 
-| Artifact | Tag/Location | Hash (dec 2026-12-13) |
-|----------|--------------|----------------------|
-| Memory wiki docs | tag `v1.2.0-rc3` | `https://github.com/digivasserver-ai/dev-lab-memory/tree/32c34cc` |
-| Pureshell source + shell.c | tag `v1.2.0-rc3` | `https://github.com/digivasserver-ai/pureshell/tree/32c34cc` |
-| Git history clean | tag `v1.2.0-rc2` | `https://github.com/digivasserver-ai/pureshell/tree/d544ffee3fb1ad2cd48f67acaef6ba7130cf0776` |
-| Provenance declaration | commit `32c34cc` | `provenance/PROVENANCE-SHELL.md` |
-| Conformance harness | commit `06beb12` | `conformance/scoreboard.py` |
-| Email draft | commit `32c34cc` | `wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md` |
+| Artifact | Location | Note |
+|----------|----------|------|
+| Memory wiki docs | `digivasserver-ai/dev-lab-memory`, file `wiki/PURESHELL-CONFORMANCE-20261213.md` on the default branch | memory repo has `v1.2.0-rc1` only — do not cite an rc tag here |
+| Pureshell source + shell.c | tag `v1.2.0-rc4` in `digivasserver-ai/pureshell` | rc1/rc2/rc3 precede the parser rewrite |
+| Git history clean | tag `v1.2.0-rc2` | pre-rewrite history state |
+| Provenance declaration | `provenance/PROVENANCE-SHELL.md` on the default branch | signed declaration |
+| Conformance harness | `conformance/run.py` on the default branch | 18 cases |
+| Email draft | `wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md` (memory repo) | this file |
 
 **Key verification commands:**
 ```bash
 # Verify no GPL in APK
-unzip -l app-build-outputs-apk-debug-app-debug.apk | grep -i '\.so'  # only libptyjni.so
+unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -i '\.so'  # only libptyjni.so
 
 # Verify conformance harness baseline
-python3 conformance/scoreboard.py  # host sh: 18/18
+python3 conformance/run.py /bin/sh host-baseline        # 18/18
+python3 conformance/run.py app/src/main/assets/bin/sh bundled  # 18/18
 
 # Verify shell.c is not BusyBox
-grep -ci busybox pureshell/shell.c  # returns 0
+grep -ci busybox app/src/main/c/shell.c  # returns 0
 
 # Verify ELF interpreter
 readelf -p .interp app/src/main/assets/bin/sh  # shows /system/bin/linker64
@@ -38,8 +39,8 @@ git -C pureshell log --all --oneline -- '.kotlin/'  # empty result
 ```
 
 **Send-time verification checklist:**
-- [x] Tags resolve publicly
-- [x] `32c34cc` = both repos HEAD at tag `v1.2.0-rc3`
+- [x] Pureshell tag resolves publicly (re-check with `git ls-remote --tags`)
+- [ ] Re-copy each hash/size from live artifacts immediately before sending
 - [ ] Name of recipient
 - [ ] Signature: human name added to declaration
 
@@ -50,20 +51,22 @@ GPLv3, which puts a copyleft obligation on your own code. We built PureShell: a 
 Apache-2.0 shell layer for Android (PTY-backed, bound to the ordinary app sandbox, no
 root, no proot) with a loopback HTTP control API behind a mandatory bearer token. The
 shipped APK contains no GPL libraries (verified by `unzip -l`), and the system-shell
-mode maps none. The bundled shell is a ~192-line Apache-2.0 implementation,
-conformance-measured at 5/18 against a harness its host `/bin/sh` baseline passes 18/18
-— a measured starting point, not a claim of POSIX compliance; the PTY and terminal
-layers are build-time inspected.
+mode maps none. The bundled shell is a 1,173-line Apache-2.0 implementation,
+conformance-measured at 18/18 against an 18-case harness whose host `/bin/sh` baseline
+also passes 18/18 — a measured surface, not a claim of POSIX compliance (no job control
+or globbing); the PTY and terminal layers are build-time inspected.
 
 **Patent Rights:** Patent applications for PureShell are in preparation by Digivas Connect (not yet filed; no application number exists). The Apache-2.0 license includes an explicit patent grant (Section 3), providing a perpetual, worldwide, royalty-free patent license.
 
 We are looking for one written sentence from an embedder, nothing more: "we cannot ship
 Termux because of GPLv3; we would evaluate an Apache-2.0 alternative with an
-authenticated control surface." Everything is checkable at tag `v1.2.0-rc3` in
-`digivasserver-ai/pureshell` and tag `v1.2.0-rc3` in `digivasserver-ai/dev-lab-memory`
-— including our open items, documented not hidden: the bundled shell's provenance
-declaration is signed (AI-assisted, scoped to `shell.c`; see `provenance/PROVENANCE-SHELL.md`),
-and four interaction cases (Ctrl-C, Ctrl-D, resize, UTF-8 wide chars) are untested.
+authenticated control surface." Everything is checkable at tag `v1.2.0-rc4` in
+`digivasserver-ai/pureshell` (the memory repo carries the written record on its default
+branch; the two repos do not share tag names) — including our open items, documented not
+hidden: the bundled shell's provenance declaration is signed (AI-assisted, scoped to
+`shell.c`; see `provenance/PROVENANCE-SHELL.md`), and of the four interaction cases,
+Ctrl-C, Ctrl-D and PTY resize are device-tested while UTF-8 wide-character rendering is
+implemented and host-tested but not yet device-verified visually.
 Could your team state that sentence?
 
 — Jean-Pierre Van Der Schyff, Digivas Connect (digivasserver-ai)

@@ -1,5 +1,12 @@
 # PureShell one-pager + embedder email (2026-12-13)
 
+> **UPDATE 2026-12-13 19:30Z — this page predates the parser rewrite. Do not send as-is.**
+> The shell is now 1,173 lines (not 192) and scores 18/18 on the 18-case harness (not 5/18);
+> Ctrl-C, Ctrl-D and resize are device-tested, and the only open interaction item is UTF-8
+> wide-character visual verification. Use `PURESHELL-EMBEDDER-EMAIL-20261213.md` (corrected)
+> and the current repo README for anything outbound. The body below is kept as the
+> earlier-state record.
+
 Corrected from the owner's draft. The only wording change: the bundled-shell row now says
 what the evidence proves (not stock BusyBox) instead of a provenance claim (is our code).
 

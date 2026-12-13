@@ -12,15 +12,23 @@ This is checkable: ~192 lines of C, Apache-2.0 header and `LICENSE`, custom ELF 
 
 It is **not** "a better BusyBox", "POSIX-complete", or "production shell".
 
-## 2. What the shell actually is (VERIFIED)
+## 2. What the shell actually is (VERIFIED, updated 2026-12-13 19:30Z)
 
-- `app/src/main/c/shell.c` is ~192 lines.
-- Implements a fork/execvp/waitpid loop with `cd`, `pwd`, and `exit`.
-- No real grammar, job control, expansion, `.profile`, `-l` semantics, or full POSIX shell behaviour.
-- Built binary is an aarch64 ELF via Android clang/LLD, around 10 KB.
-- Runtime proof: PTY commands returned output (`echo ALIVE_OK`, `id -u`, `pwd`, `FINAL_TEST`).
+> **Superseded numbers:** this section originally described the pre-rewrite shell
+> (~192 lines, 5/18 conformance). The parser rewrite (`47f56f0`), kernel tooling
+> builtins (`a14e0fe`) and gate (`49ba700`) moved it to the state below.
+
+- `app/src/main/c/shell.c` is 1,173 lines / 38,178 bytes.
+- Implements quoting, `$VAR`/`$?` expansion, `$((…))` arithmetic, `$(…)`/backtick
+  substitution, assignments, `;`/`&&`/`||` sequencing, pipelines, redirection,
+  and `uname`/`ps`/`kill`/`sysctl` builtins on top of fork/execvp/waitpid.
+- No job control, no globbing — not a full POSIX shell, and not claimed as one.
+- Built binary is a 32,136-byte aarch64 ELF via Android clang/LLD, entry `0x1d20`.
+- Harness score: **18/18** (`conformance/run.py`); host `/bin/sh` baseline also 18/18.
+- On-device 2026-12-13: pipeline, arithmetic, command substitution and quoted
+  variable expansion verified through the real PTY input path.
 - App is `com.digivas.deepsync.pureshell`, versionCode 10, versionName `1.2.0-deepsync`.
-- GPL BusyBox binary/libraries removed from current assets and app data.
+- No GPL userland is bundled in the current build.
 - Apache License 2.0 present in `/root/pureshell/LICENSE`.
 
 ## 3. Why smallness is an asset
@@ -64,14 +72,14 @@ Not safe now:
 
 ## 6. Open interaction items
 
-The four remaining interaction checks are not blockers to publication, but must stay marked UNVERIFIED until tested:
+Status as of 2026-12-13 evening (on-device unless noted):
 
-- Ctrl-C behaviour
-- Ctrl-D / EOF
-- PTY resize
-- UTF-8 wide characters
-
-These are closeable by raw byte injection and state readback.
+- Ctrl-C — **tested**: foreground `sleep 30` child died, shell survived (soft-keyboard
+  Ctrl latch + on-screen Ctrl-C added; bug was ignored SIGINT inherited across exec).
+- Ctrl-D — **tested**: mid-line executes the buffered line; at an empty prompt exits.
+- PTY resize — **tested**: size callback fired on rotation (43×43 → 18×65).
+- UTF-8 wide characters — decoder + wcwidth implemented and host-tested; **not yet
+  device-verified visually**. This is the one interaction item still open.
 
 ## 7. Evidence commands
 
