@@ -94,6 +94,11 @@ Also noted, not reproduced: `deepsync_prefs.xml` holds an `api_token` entry
   Device is SDK 37, so the surface is closed here.
 - The broadcast debug path documented earlier in this file is now same-app
   only on SDK 33+; external `am broadcast` injection no longer works by design.
+- Published: commit `f0a7e8b` ("fix: guard DEBUG_INPUT receiver with
+  RECEIVER_NOT_EXPORTED (SDK 33+)") pushed to public
+  `digivasserver-ai/pureshell` `main` (verified via `git ls-remote` =
+  `f0a7e8bb05bfa…`, local tree clean). Security-fix commit only; no launch
+  post/outreach (counsel-packet hold line unchanged).
 
 ## Capability test 2026-12-13 (scripted session, VERIFIED)
 
