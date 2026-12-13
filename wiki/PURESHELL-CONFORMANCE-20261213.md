@@ -8,7 +8,7 @@ Harness: `conformance/run.py` — feeds each case to the shell on stdin, strips 
 | shell | score |
 |---|---|
 | host `/bin/sh` (baseline) | **18/18** |
-| bundled custom shell, HEAD `ff7e02b` | **18/18** |
+| bundled custom shell, tag `v1.2.0-rc4` (`ac30b01`) | **18/18** |
 
 The bundled shell scored **5/18** before the parser rewrite (`47f56f0`). That number was
 honest at the time and is superseded, not hidden: the pre-rewrite shell was a

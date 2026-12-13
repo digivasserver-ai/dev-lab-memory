@@ -1,0 +1,74 @@
+# PureShell works — focus session 2026-12-13 (VERIFIED live)
+
+Owner: "need to pureshell foucse". Re-probed from source + live device, one
+batched ADB shell per step, gate via `devscope.py r12s --class state` (rc=0)
+for the single input broadcast.
+
+## Verdict: there IS a working interactive shell on this phone
+
+`com.digivas.deepsync.pureshell` **1.2.0-deepsync** (versionCode 10, minSdk 26,
+targetSdk 36) is installed and running: parent + child `linker64 …/files/root/bin/sh -l`,
+child session leader, foreground process group, controlling tty **136:2 (devpts)**.
+
+Proof, end to end (2026-12-13, this session):
+- Marker test via the app's exported DEBUG_INPUT receiver
+  (`am broadcast -p com.digivas.deepsync.pureshell -a …DEBUG_INPUT --es line "echo PURESHELL_OK > /sdcard/Download/pureshell_marker.txt"`)
+  → `/sdcard/Download/pureshell_marker.txt` contains `PURESHELL_OK`.
+- `files/pty_raw.log` (264 B) contains a real interactive session: `$` prompts,
+  `ls`, the pipe/arithmetic/uname/HELLO WORLD tests, and the marker echo.
+- `files/trace.log`: `child setsid_errno=0 tiocsctty_errno=0` ×3 — the native
+  child's setsid + TIOCSCTTY succeed in the app domain.
+- `files/last_exit.txt` absent in this package: deleted at session start
+  (`MainActivity.startSession`) and not rewritten because the session is still
+  running. Consistent, not missing.
+
+## Why Nov-29 said "impossible" — wrong-layer probe (now explained)
+
+`PURESHELL-PROTOTYPE-20261129.md` concluded forkpty/openpty cannot work because
+shell (uid 2000) and `run-as` probes got `Permission denied` on `/dev/pts/N`
+(devpts `mode=600,ptmxmode=000`). But `mode=600` means the **owner** can open it —
+and the app process *is* the owner (uid u0_a450). The app's own `openpty()` works;
+external probes in other uids/domains were never representative. Same failure
+class as `enabled=0`-as-disabled and the frozen proot `/proc` files: a probe in
+the wrong layer read as a property of the thing.
+
+Current native path (`ptyjni.c`): `openpty()` + `fork()`, best-effort
+`TIOCSCTTY`, async-signal-safe child, encoded errors `-(2000+errno)` /
+`-(1000+errno)`. Bundled mode execs `linker64 <app>/bin/sh -l`; system mode
+(directExec `/system/bin/sh`) exists in source behind `shell_mode` pref —
+no such pref is set on the device, so the live session is **bundled BusyBox**.
+
+## Two packages installed — the stale one caused the confusion
+
+- `com.digivas.deepsync.pureshell` 1.2.0-deepsync — **current, working, running**.
+- `dev.lab.pureshell` 0.1.0 (the Nov-29 prototype) — still installed, not the
+  running process. Its `files/last_exit.txt` (`code=-1 sig=0 spawnRc=-1`,
+  mtime 2026-12-13 15:06) describes *its own* failed spawns. Probing it with
+  `run-as dev.lab.pureshell` produced the "contradiction" of 2026-12-02.
+  Removal is an owner decision (destructive); not done here.
+
+## DEFECT found: exported DEBUG_INPUT receiver has no permission guard
+
+`MainActivity` registers `com.digivas.deepsync.pureshell.DEBUG_INPUT` with
+`RECEIVER_EXPORTED` and no signature/permission check: **any app on the device
+can broadcast a line and have it typed into this terminal**. That is how the
+marker test worked — and it is also an injection surface into a shell owned by
+the phone owner. Fix (owner/source decision): signature permission or
+`RECEIVER_NOT_EXPORTED` + explicit intra-app path. Not changed here (source fix
+needs a rebuild; recorded, not silently patched).
+
+Also noted, not reproduced: `deepsync_prefs.xml` holds an `api_token` entry
+(value withheld from this doc).
+
+## Evidence
+
+- VERIFIED: marker file content; `pty_raw.log` session transcript; trace.log
+  errno 0 ×3; child `Ss+`, tty 136:2, SID/PGRP own pid, TracerPid 0;
+  package versions for both installs; gate `authorised r12s rc=0` before the
+  one broadcast.
+- INCONCLUSIVE from shell uid: child `/proc/<pid>/{maps,fd,syscall,cwd}` all
+  Permission denied (hidepid) — the app-domain view above comes from the app's
+  own files via `run-as`, which is the representative layer.
+- Supersedes the root-cause claim in `PURESHELL-PROTOTYPE-20261129.md`;
+  `PURESHELL-STATE-AND-C5-PRISTINE-20261202.md` Part 1's contradiction is
+  resolved by the two-package explanation.
