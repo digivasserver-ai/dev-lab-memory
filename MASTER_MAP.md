@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-12-13T03:29:00+0000 | host=aarch64 openSUSE Tumbleweed | root=144G/224G (64%)
+Updated: 2026-12-13T03:43:58+0000 | host=aarch64 openSUSE Tumbleweed | root=145G/224G (64%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -22,7 +22,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 | component | path | state |
 |---|---|---|
-| map_storage.sh | `/root/map_storage.sh` | 2026-12-06 23:40:00 |
+| map_storage.sh | `/root/map_storage.sh` | 2026-12-13 03:30:11 |
 | map_storage_loop.sh | `/root/map_storage_loop.sh` | 2026-11-17 15:38:31 |
 | map_mega.py | `/root/map_mega.py` | 2026-10-10 23:32:37 |
 | mega_cli.py | `/root/mega_cli.py` | 2026-09-30 20:16:37 |
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 33481 |
+| files | 33502 |
 | sessions | 48 |
 | mega_files | 15414 |
 
-- last local scan: 4540 @ 2026-12-13T03:24:50+00:00
-- last mega scan: 4535 @ 2026-12-13T03:05:23+00:00
+- last local scan: 4543 @ 2026-12-13T03:39:02+00:00
+- last mega scan: 4541 @ 2026-12-13T03:32:38+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,7 +72,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> origin/master
-- commits: 13860, pending: 0 uncommitted file(s), 2 unpushed commit(s) vs origin/master
+- commits: 13870, pending: 0 uncommitted file(s), 6 unpushed commit(s) vs origin/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261207_131952 savepoint-20261207_171400 snap-20260930_203248-clean
 
