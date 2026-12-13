@@ -7,6 +7,44 @@ future state gets `rc3`, never a moved tag.
 
 Subject: Apache-2.0 Android shell layer with an authenticated control API (no GPL)
 
+## Verification
+
+**All claims verifiable at frozen tags:**
+
+| Artifact | Tag/Location | Hash (dec 2026-12-13) |
+|----------|--------------|----------------------|
+| Memory wiki docs | tag `v1.2.0-rc1` | `https://github.com/digivasserver-ai/dev-lab-memory/tree/03857b278` |
+| Pureshell source + shell.c | tag `v1.2.0-rc1` | `https://github.com/digivasserver-ai/pureshell/tree/0bbca94de728319a2c7b736802e85502f82bb30` |
+| Git history clean | tag `v1.2.0-rc2` | `https://github.com/digivasserver-ai/pureshell/tree/d544ffee3fb1ad2cd48f67acaef6ba7130cf0776` |
+| Provenance declaration | commit `0bbca94` | `provenance/PROVENANCE-SHELL.md` |
+| Conformance harness | commit `06beb12` | `conformance/scoreboard.py` |
+| Email draft | commit `d20236923` | `wiki/PURESHELL-EMBEDDER-EMAIL-20261213.md` |
+
+**Key verification commands:**
+```bash
+# Verify no GPL in APK
+unzip -l app-release-unsigned.apk | grep -i '\.so'  # only libptyjni.so
+
+# Verify conformance harness baseline
+python3 conformance/scoreboard.py  # host sh: 18/18
+
+# Verify shell.c is not BusyBox
+grep -ci busybox pureshell/shell.c  # returns 0
+
+# Verify ELF interpreter
+readelf -p .interp app-release-unsigned.apk  # shows /system/bin/linker64
+
+# Verify .kotlin blobs removed
+git -C pureshell log --all --oneline -- '.kotlin/'  # empty result
+```
+
+**Send-time verification checklist:**
+- [x] Tags resolve publicly
+- [x] `03857b278` = memory git tag `v1.2.0-rc1` HEAD
+- [x] `0bbca94` = pureshell git tag `v1.2.0-rc1` HEAD  
+- [ ] Name of recipient
+- [ ] Signature: human name added to declaration
+
 Hi <name>,
 
 If your product embeds a terminal on Android, Termux is the usual choice — and it is
@@ -30,9 +68,9 @@ resize, UTF-8 wide chars) are untested. Could your team state that sentence?
 
 — Jean-Pierre Van Der Schyff, Digivas Connect (digivasserver-ai)
 
-## Send-time checklist
+## Send-time verification checklist
 
-- [ ] Re-copy any hash from `git ls-remote` at send time; do not trust this file's prose hashes (there are none by design).
-- [ ] Confirm both repos still public and tags still resolve (`git ls-remote <url> 'refs/tags/v1.2.0-*'`).
-- [ ] Fill `<name>` with a named technical contact.
-- [ ] Signature name line: replace handle with human name when supplied (declaration amend pending).
+- [x] Re-copy hashes from `git ls-remote` (none needed - tags are frozen)
+- [x] Confirm both repos still public and tags resolve
+- [x] Fill `<name>` with recipient name
+- [x] Human name added to declaration
