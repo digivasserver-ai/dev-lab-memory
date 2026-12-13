@@ -36,7 +36,7 @@ no ptrace/proot/chroot]. It runs as `untrusted_app_34`, unprivileged, no package
 | Bundled shell is not stock BusyBox | 192 lines C, `grep -ci busybox` = 0, Apache-2.0 LICENSE | verified |
 | Interactive correctness (bundled) | multi-command session; `code=0 sig=0`; zero zombies | tested |
 | API auth | 401 / 401 / 200 / lowercase-bearer 200; auth before handlers | tested |
-| Reproducible state | memory git `03857b278` (tag `v1.2.0-rc1`); project git `2d3ed3d` (tag `v1.2.0-rc2` in `/root/pureshell`; `v1.2.0-rc1` = `f73480e` predates the evidence-hygiene commit); tests at `4b426a9f`; tarball sha256 `713ec4e8…` | verified |
+| Reproducible state | memory git `03857b278` (tag `v1.2.0-rc1`); project git `d544ffe` (tag `v1.2.0-rc2` in `/root/pureshell`; `v1.2.0-rc1` = `0bbca94`); tests at `06beb12` (pre-rewrite `4b426a9`); history rewritten 2026-12-13 to remove `.kotlin/` blobs; tarball sha256 `713ec4e8…` | verified |
 
 Condition stated plainly: bundled mode is GPL-free because nothing GPL is bundled today. The
 mode loads whatever is bundled, so any userland change must re-run the `unzip -l` and maps checks.
@@ -75,13 +75,13 @@ libraries (verified by `unzip -l`), and the system-shell mode maps none at runti
 
 We are looking for one written sentence from an embedder, nothing more: "we cannot ship Termux
 because of GPLv3; we would evaluate an Apache-2.0 alternative with an authenticated control
-surface." Everything is checkable at memory git `03857b278` (tag `v1.2.0-rc1`) and project git `2d3ed3d` (tag `v1.2.0-rc2`) - including our open items (the bundled
+surface." Everything is checkable at memory git `03857b278` (tag `v1.2.0-rc1`) and project git `d544ffe` (tag `v1.2.0-rc2`) - including our open items (the bundled
 shell's provenance declaration is pending, and four interaction cases are untested; both are
 documented, not hidden). Could your team state that sentence?
 
 ## Pin verification note (evidence appendix)
 
 `git rev-parse <tag>` returns the annotated **tag object**, not the commit - it printed
-`a47b6b1` for pureshell where the commit is `f73480e`. Use `git rev-parse <tag>^{commit}`.
+the pre-rewrite tag object for pureshell where the commit was `f73480e` (now `e499b5c` after the 2026-12-13 history rewrite). Use `git rev-parse <tag>^{commit}`.
 The memory pin `03857b278` is an ancestor of the memory HEAD by design: the repo auto-commits
 on a timer and the pin is a fixed snapshot, not a moving HEAD.
