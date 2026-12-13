@@ -78,3 +78,10 @@ because of GPLv3; we would evaluate an Apache-2.0 alternative with an authentica
 surface." Everything is checkable at memory git `03857b278` (tag `v1.2.0-rc1`) and project git `f73480e` (tag `v1.2.0-rc1`) - including our open items (the bundled
 shell's provenance declaration is pending, and four interaction cases are untested; both are
 documented, not hidden). Could your team state that sentence?
+
+## Pin verification note (evidence appendix)
+
+`git rev-parse <tag>` returns the annotated **tag object**, not the commit - it printed
+`a47b6b1` for pureshell where the commit is `f73480e`. Use `git rev-parse <tag>^{commit}`.
+The memory pin `03857b278` is an ancestor of the memory HEAD by design: the repo auto-commits
+on a timer and the pin is a fixed snapshot, not a moving HEAD.
