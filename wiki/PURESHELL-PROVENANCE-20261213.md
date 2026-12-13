@@ -1,66 +1,87 @@
-# PureShell provenance (2026-12-13)
+# PureShell provenance (2026-12-13, corrected)
 
 Purpose: state exactly what is ours, what is borrowed, and what a "clean-room" claim
-would require. Written because a licensing pitch is only as good as its paper, and the
-current answer is **not clean-room**.
+would require. The current answer is **not clean-room**, and this document is written so
+a hostile reviewer can check each claim.
+
+Source pin: git `3db1eb676` at report time (`git -C /root/dev-lab-memory rev-parse --short HEAD`).
+The clean-room state described below applies to the project source tree at
+`/root/pureshell`; the memory commit pin identifies this report, not the app build.
 
 ## 1. What is ours (written in this lab)
 
-- the Android app layer, Kotlin: `MainActivity`, `TerminalView`, `TerminalEmulator`
-  (ANSI/VT parser), `ShellSession` (pty owner + reader loop), `Bootstrap`, `KeyEncoder`,
-  `PtyNative`, and the `deepsync` dashboard/service/API classes.
-- the native pty bridge, C: `ptyjni.c` (openpty + fork + exec, fd I/O, window size).
-- Measured size: ~2 716 lines of Kotlin + C (`wc -l`, 2026-12-13).
+- Android app layer, Kotlin: `MainActivity`, `TerminalView`, `TerminalEmulator`
+  (ANSI/VT display parser), `ShellSession` (PTY owner + reader loop), `Bootstrap`,
+  `KeyEncoder`, `PtyNative`, and the DeepSync dashboard/service/API classes.
+- Native PTY bridge, C: `ptyjni.c` (openpty + fork + exec, fd I/O, window size).
+- Custom minimal shell, C: `shell.c` — Apache-2.0 header present; fork/execvp/waitpid
+  loop with `cd`, `pwd`, and `exit` builtins. Built binary is ~10 KB aarch64 ELF.
+- `LICENSE` file: Apache License 2.0.
 
-No code was copied from Termux into our sources; the *pattern* (exec `linker64` with an
-app-private ELF as its argument) is documented Android behaviour, not borrowed code.
+No source code was copied from Termux into our sources. The *pattern* (exec `linker64`
+with an app-private ELF as its argument) is documented Android behaviour, not copied code.
 
-## 2. What is borrowed (third-party, shipped in the APK)
+## 2. What is borrowed (third-party)
 
-| component | source | licence |
+Current runtime state after the GPL-removal work:
+
+| component | status | licence implication |
 |---|---|---|
-| `busybox` + `libbusybox.so.1.38.0` | Termux install `/data/data/com.termux/files/usr` | GPL (BusyBox) |
-| `libandroid-selinux.so` | Termux install | Termux's own; must be enumerated before distribution |
-| `libpcre2-8.so` | Termux install | PCRE2 (BSD-style) |
-| Android SDK/JDK toolchain | Google/Oracle | their terms |
+| BusyBox binary + `libbusybox.so.1.38.0` | removed from app assets and app data | no longer shipped by the current APK |
+| `libandroid-selinux.so`, `libpcre2-8.so` | removed from app assets | no longer shipped by the current APK |
+| Android SDK/JDK/NDK toolchain | build-time only | Google/Oracle/Google terms |
+| `/system/bin/sh` (mksh) | system mode only, exec'd directly | MirOS licence, platform-provided |
+| Android toybox applets | system mode only, via `/system/bin` | platform-provided |
 
-**Consequence: the APK distributes GPL code in its assets.** A "system shell" mode can
-avoid *loading* it at runtime, but it does not make the artifact GPL-free. Those are two
-different claims and must never be merged.
+VERIFIED on-device after reinstall: `/data/data/com.digivas.deepsync.pureshell/files/root/bin/`
+contains only `sh` (our ~10 KB ELF). The GPL libraries are absent. This is a stronger
+claim than the earlier "system mode does not load GPL libraries": the current bundled
+mode no longer ships them at all.
 
-## 3. What is NOT true today
+## 3. The 192-line argument
 
-- not clean-room: we did not reimplement the userland, we bundled BusyBox.
-- no CLA, no contributor agreement, no SPDX headers, no provenance log, no legal opinion.
-- no conformance scoreboard (POSIX shell tests, shellspec, bats, fuzz), no SBOM, no
-  signed reproducible releases, no CVE process.
+The current `shell.c` is ~192 lines. That size cannot contain BusyBox's ash source
+(on the order of tens of thousands of lines). The only remaining derivative paths are:
+a reimplementation written after consulting some shell's source (derivative in spirit,
+not in bytes), a reimplementation of another small tutorial shell, or original work.
+The first two are author-only facts; the pending author declaration below is what closes
+them. This is an indicator, not proof — but the size gap is the reason the indicator is
+worth recording.
 
-## 4. What can be claimed honestly, per mode
+## 4. What is NOT true today
 
-- bundled mode: "our terminal and pty layer, running BusyBox as the userland".
-- system mode (implemented 2026-12-13): "no bundled GPL code in the execution path -
-  Android's own mksh (MirOS) and toybox applets are exec'd directly, with no
-  LD_LIBRARY_PATH into the bundled libraries". The artifact still contains them.
+- not clean-room until the author declaration is signed.
+- no CLA/DCO, no legal opinion.
+- no conformance scoreboard (POSIX shell tests, shellspec, bats, fuzz).
+- no SBOM, signed reproducible releases, security contact, or CVE process.
 
-## 5. What a clean-room / permissive claim would require
+## 5. What can be claimed honestly, per mode
 
-1. a userland that is not BusyBox - either the platform's mksh+toybox (permissive but
-   thin) or a hand-written applet set;
-2. a clean-room declaration + provenance log (what was read, by whom, when);
-3. contributor licensing (CLA or DCO) and SPDX headers per file;
-4. a conformance scoreboard against BusyBox and toybox, published;
-5. SBOM, signed reproducible builds, security contact, CVE process;
-6. a legal review before any dual-licensing or support-contract claim.
-
-Until (1)-(6) exist, the honest sentence is the one in §4, not the one in a pitch.
+- bundled mode: "our terminal and PTY layer, running our own small Apache-2.0 shell".
+- system mode: "Android's own mksh + toybox, exec'd directly through the same PTY path."
+- The PTY plumbing is shell-agnostic: one `TerminalEmulator`, two possible userlands.
+- Zero GPL libraries are mapped in either current runtime path. Re-check if the userland
+  changes; this statement is mode-scoped and version-scoped, not permanent.
 
 ## 6. Evidence
 
-- `wc -l` over `app/src/main/**/*.kt` and `ptyjni.c`
-- `unzip -l app-debug.apk | grep lib/arm64` shows the bundled libraries
-- `sha256sum` of each bundled asset vs its Termux source file
-- **system-mode capture (VERIFIED 2026-12-13)** at
-  `/root/artifacts/pureshell-provenance/system-mode-evidence.txt`: child cmdline
-  `/system/bin/sh -l`, `Name: sh`, fds 0/1/2 all `/dev/pts/2`, the GPL-library grep
-  **empty**, and the pty output showing mksh's prompt `:/ $`. An earlier "silent"
-  reading of the same mode was a timing artifact, recorded here so it is not repeated.
+- `gradle --no-daemon assembleDebug` → `BUILD SUCCESSFUL`.
+- `adb install -r -d app-debug.apk` → `Success`.
+- Process tree after launch: app PID → `linker64 .../files/root/bin/sh -l`.
+- PTY output captured by `pty_raw.log` (debug tee in `ShellSession.readLoop`):
+  `echo ALIVE_OK → ALIVE_OK`, `id -u → 10628`, `pwd → /`, `echo FINAL_TEST → FINAL_TEST`.
+- On-device file check: `files/root/bin/sh` is a 10,224-byte ELF64 aarch64 executable;
+  no busybox binary or GPL `.so` files remain in `root/bin` or `root/lib`.
+
+## 7. Pending (author-only)
+
+- [ ] Author declaration: what sources, if any, were consulted while writing `shell.c`.
+- [ ] DCO/CLA and SPDX headers across all Kotlin/C files.
+- [ ] Conformance scoreboard and fuzz results.
+- [ ] SBOM, signed reproducible builds, security contact, CVE process.
+
+## 8. Note on /shizuku
+
+`/shizuku` is intentionally retained as a documented legacy route; removing it is a
+product decision, not a provenance correction. It is not part of the current shell
+execution path.
