@@ -2937,3 +2937,15 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not treat killed probe as conclusive (F-012)
 - Do not omit the session_id in the entry header (caller greps for it)
 - Do not manufacture findings to seem useful; write "not determinable" when data is unavailable
+## 2026-12-13T07:46:19Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context**: Lab in active build mode; session focused on keeper mode configuration and GitHub mirror sync. 1381 user turns logged.
+- **What was asked**: Init build mode keeper; add Termux boot entry; sync to GitHub private repo; verify mirror parity.
+- **What landed**:
+  - Keeper patched to 60s timeout (build assistant, rc=0)
+  - Termux:Boot installed (v0.8.1) but `enabled=0` — component not auto-starting
+  - GitHub mirror parity verified: origin 0/0, gitlab 0/0, both at 8666fc0
+  - One audit line from memory_sync itself recorded at 09:49
+  - `sh /data/data/com.termux/files/home/devlab_keepalive.sh` running in background
+- **Open threads**: Termux boot entry remains `enabled=0`; no auto-start yet. GitHub token rotation still owed (DEFECT-66: token expired 2026-12-12, rc=1 failures on sync).
+- **Do not repeat**: Do not re-patch keeper without checking `devlab_keepalive.sh` state; do not trust `git push` claims without fetching first (stale local snapshot can trigger false parity alarms).
