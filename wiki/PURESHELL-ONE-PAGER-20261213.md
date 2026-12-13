@@ -44,9 +44,8 @@ A maintained invariant, not a one-time result.
 
 ### What is not proven
 - Ctrl-C, Ctrl-D, resize, UTF-8 wide chars - [untested]; all closeable by raw byte injection.
-- Provenance declaration for the bundled shell - [pending, author-only]. Facts recorded in
-  `provenance/PROVENANCE-SHELL.md`; whether other shells' source was consulted is answerable
-  only by the author.
+- Provenance declaration for the bundled shell - [signed 2026-12-13, AI-assisted under
+  direction, scoped to `shell.c`]. Full text in `provenance/PROVENANCE-SHELL.md`.
 - `/shizuku` endpoint - [verified broken]: runs `/root/shizuku_up.sh`, absent on-device, rc=127.
 - Absence of competitors - [claim].
 
@@ -76,7 +75,7 @@ libraries (verified by `unzip -l`), and the system-shell mode maps none at runti
 We are looking for one written sentence from an embedder, nothing more: "we cannot ship Termux
 because of GPLv3; we would evaluate an Apache-2.0 alternative with an authenticated control
 surface." Everything is checkable at memory git `03857b278` (tag `v1.2.0-rc1`) and project git `d544ffe` (tag `v1.2.0-rc2`) - including our open items (the bundled
-shell's provenance declaration is pending, and four interaction cases are untested; both are
+shell's provenance declaration is signed (AI-assisted, scoped to `shell.c`), and four interaction cases are untested; both are
 documented, not hidden). Could your team state that sentence?
 
 ## Pin verification note (evidence appendix)
