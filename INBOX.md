@@ -2682,3 +2682,33 @@ User intended to "freeze unnecessary running apps and do some optimising" — a 
 - Do not re-attempt shell/ptrace probes without new evidence (F-039 rule: pgrep -f self-match is INCONCLUSIVE)
 - Do not retry app-freeze probes without root or Shizuku bridge (F-012: empty probe = INCONCLUSIVE)
 - Do not re-name Dhizuku/purshell without fresh device evidence (F-044: three root managers installed ≠ active root)
+## 2026-12-13T01:00Z — relayed from hi (ses_d95113008ffebzOjAERWdYc6Nt)
+
+**Context for a fresh context:**
+- Lab active: memory layer, MASTER_MAP.md, loop_watchdog.sh 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) per F-010
+
+**What was asked for:**
+- PureShell: rebuild, install, clean shell environment
+- Android app data investigation and shell func checks
+- Model availability (ollama/qwen2.5:0.5b) and Git sync ops
+
+**What landed:**
+- PureShell 1.2.0-deepsync installed (versionCode 10) via devscope gate
+- Debug bridge removed; pty_dbg.log/pty_raw.log deleted
+- App data cleaned: /data/data/com.digivas.deepsync.pureshell/files/ root/ tmp/
+- No last_exit.txt or temp logs; shell launched successfully
+- ollama/qwen2.5:0.5b unavailable in session; Git profile checks done
+
+**Open threads:**
+- PTY→shell keyboard input not verified end-to-end
+- Navigation reliability in shell unconfirmed
+- Production-readiness not achieved; deep Shizuku mode pending
+- Ollama service flapping (HTTP 000/200 cycles) needs restart
+
+**Do not repeat:**
+- Empty probe = INCONCLUSIVE (F-012); skip trap '' 36 = risk (F-010)
+- Do not manufacture findings; write "not determinable" if unclear
+- Do not assume mirror parity without `memory sync` both remotes
+- Signal 36 exit 164 ≠ clean exit; retry in parent shell
