@@ -4,8 +4,9 @@ Source: CIPC confirmation email pasted by owner in-session 2026-12-13.
 
 | Field | Value |
 |-------|-------|
-| Enterprise Name | DIGIVASCONNECT |
+| Enterprise Name | DIGIVASCONNECT (PTY) LTD |
 | Enterprise Number | 2026/025791/07 |
+| Registration date (per CIPC letter) | 13/01/2026 |
 | Categorisation | "non-affected company" (beneficial ownership filing acknowledged) |
 | Commissioner | Adv. Rory Voller |
 
@@ -23,3 +24,11 @@ filings, use the full legal name as on ID/CIPC record to avoid mismatch.
   on the SA disclosure question still gates any filing).
 - Beneficial-ownership reference number from the email is intentionally
   not recorded in this public wiki.
+
+## Ongoing obligations (per CIPC registration letter)
+- Annual Returns to CIPC (not SARS tax return) with AFS (iXBRL) or FAS
+- Beneficial Ownership updates within 10 business days of any change
+  (initial filing acknowledged — see above) and at Annual Returns
+- Keep director/authorised-representative contact details current
+- IP rights (Trade Mark / Patents / Designs / Copyright) are a **separate**
+  process via iponline.cipc.co.za — company registration confers no IP rights
