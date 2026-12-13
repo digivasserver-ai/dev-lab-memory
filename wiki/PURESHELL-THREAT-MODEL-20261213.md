@@ -79,12 +79,25 @@ app" (the shell IS the app), "safe to run untrusted code in", "sandboxed shell".
 ## 8. Fixes implied
 
 1. Bind loopback when no token is configured; allow the wildcard only with a token set.
-   **APPLIED in code 2026-12-13** (`ApiServer.start()`: `ServerSocket(port, 50, bindAddr)` with
-   `bindAddr = 127.0.0.1` when the token is blank), built and installed (build rc 0, install
-   Success). Runtime verification is still owed: on this launch the API server did not start
-   from MainActivity, and port 8399 was already held by another lab service
-   (`0100007F:20CF`, uid 10386 = Termux, i.e. `endpoint_sync`) - a port collision worth
-   resolving if both are meant to run.
-2. Never treat an empty token as authenticated (the loopback bind now bounds it; a stricter
-   form would refuse empty-token requests from non-loopback peers outright).
+   **DONE AND VERIFIED 2026-12-13**: token is now generated on first run (SecureRandom,
+   stored in app prefs, shown in Settings) and the bind is loopback by default
+   (`api_bind_lan` pref opts into the wildcard). Runtime proof: log line
+   `API server listening on /127.0.0.1:8795`, and `curl` results - no token 401,
+   wrong token 401, correct token 200 `{"ok":true,"service":"deepsync"}`, lowercase
+   `bearer` scheme 200.
+2. Never treat an empty token as authenticated. **DONE**: the blank-token shortcut is
+   removed; a request without a matching token is 401.
 3. Keep the terminal parser side-effect-free (already true - do not regress it by adding OSC 52).
+
+## 9. Two further defects found while verifying §8 (all fixed)
+
+- **Correct bearer token was rejected with 401.** The header KEY was matched
+  case-insensitively but the VALUE was extracted from the lowercased copy, so
+  `Bearer` became `bearer` and the case-sensitive `removePrefix("Bearer ")` failed.
+  A second pass lowercased nothing but still took the value from the lowercased string.
+  FIXED: key compared lowercased, value taken from the original line, scheme parsed
+  case-insensitively. VERIFIED by the four curl cases above.
+- **Default port collided with a lab service.** The app defaulted to 8399, which the
+  proot's `endpoint_sync` already owns (VERIFIED `/proc/net/tcp` `0100007F:20CF`,
+  uid 10386 = Termux; the app's bind failed EADDRINUSE in logcat). Default changed to
+  **8795** in both `ApiServer.startIfEnabled` and `SettingsActivity`.
