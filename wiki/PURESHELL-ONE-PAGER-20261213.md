@@ -36,7 +36,7 @@ no ptrace/proot/chroot]. It runs as `untrusted_app_34`, unprivileged, no package
 | Bundled shell is not stock BusyBox | 192 lines C, `grep -ci busybox` = 0, Apache-2.0 LICENSE | verified |
 | Interactive correctness (bundled) | multi-command session; `code=0 sig=0`; zero zombies | tested |
 | API auth | 401 / 401 / 200 / lowercase-bearer 200; auth before handlers | tested |
-| Reproducible state | git `03857b278` (tag `v1.2.0-rc1`) clean; project HEAD at report time `f73480e`; tests at `4b426a9f`; tarball sha256 `713ec4e8…` | verified |
+| Reproducible state | memory git `03857b278` (tag `v1.2.0-rc1`); project git `f73480e` (tag `v1.2.0-rc1` in `/root/pureshell`); tests at `4b426a9f`; tarball sha256 `713ec4e8…` | verified |
 
 Condition stated plainly: bundled mode is GPL-free because nothing GPL is bundled today. The
 mode loads whatever is bundled, so any userland change must re-run the `unzip -l` and maps checks.
@@ -75,6 +75,6 @@ libraries (verified by `unzip -l`), and the system-shell mode maps none at runti
 
 We are looking for one written sentence from an embedder, nothing more: "we cannot ship Termux
 because of GPLv3; we would evaluate an Apache-2.0 alternative with an authenticated control
-surface." Everything is checkable at git `03857b278` (tag `v1.2.0-rc1`) - including our open items (the bundled
+surface." Everything is checkable at memory git `03857b278` (tag `v1.2.0-rc1`) and project git `f73480e` (tag `v1.2.0-rc1`) - including our open items (the bundled
 shell's provenance declaration is pending, and four interaction cases are untested; both are
 documented, not hidden). Could your team state that sentence?
