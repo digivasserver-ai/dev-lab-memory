@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-13T03:39:02+00:00 | scan_id=4543
+Updated: 2026-12-13T03:55:30+00:00 | scan_id=4544
 
 ## Disks
 
@@ -16,12 +16,12 @@ Updated: 2026-12-13T03:39:02+00:00 | scan_id=4543
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 145G | 80G | 65% | /sdcard |
 
-## /sdcard/Download (88 entries)
+## /sdcard/Download (89 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 88 files, 1221567746 bytes
-- `.gz`: 17 file(s), 957415490 bytes
+- total: 89 files, 1477286622 bytes
+- `.gz`: 18 file(s), 1213134215 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
 - `.apk`: 3 file(s), 38343009 bytes
 - `.mht`: 4 file(s), 5318906 bytes
@@ -42,15 +42,15 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.other`: 3 file(s), 8755 bytes
 - `.csv`: 1 file(s), 4503 bytes
 - `.md`: 2 file(s), 4435 bytes
-- `.jsonl`: 1 file(s), 3171 bytes
+- `.jsonl`: 1 file(s), 3322 bytes
 - `.json`: 2 file(s), 634 bytes
 - `.data`: 1 file(s), 32 bytes
 - `.ahc`: 1 file(s), 0 bytes
-- size rank 1: 211122614 bytes (modified 2026-12-05T15:29:36+00:00)
-- size rank 2: 132568160 bytes (modified 2026-12-05T20:19:08+00:00)
-- size rank 3: 100746708 bytes (modified 2026-12-05T10:09:40+00:00)
-- size rank 4: 87818240 bytes (modified 2026-12-02T12:56:54+00:00)
-- size rank 5: 75672134 bytes (modified 2026-12-01T19:28:25+00:00)
+- size rank 1: 255718725 bytes (modified 2026-12-13T03:45:22+00:00)
+- size rank 2: 211122614 bytes (modified 2026-12-05T15:29:36+00:00)
+- size rank 3: 132568160 bytes (modified 2026-12-05T20:19:08+00:00)
+- size rank 4: 100746708 bytes (modified 2026-12-05T10:09:40+00:00)
+- size rank 5: 87818240 bytes (modified 2026-12-02T12:56:54+00:00)
 
 ## .deb highlight
 
@@ -58,7 +58,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_4543_20261213_033902.md
+- latest terminal_md: /root/sessions/terminal_4544_20261213_035530.md
 - subfolder: /root/sessions/
 
 ## Notes
