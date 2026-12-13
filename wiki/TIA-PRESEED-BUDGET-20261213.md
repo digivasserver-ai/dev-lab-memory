@@ -1,6 +1,6 @@
 # TIA Pre-Seed Budget — PureShell Prototype Development
 
-**Applicant:** Digivas Connect (CIPC: [YOUR_CIPC_NUMBER])  
+**Applicant:** Digivas Connect (CIPC: 2026/025791/07)  
 **Project:** PureShell — Embeddable Shell Capability for Android  
 **Stage:** TRL 4 (Prototype Validated) → TRL 5/6 (Market-Ready Prototype)  
 **Funding Request:** R500,000 (TIA Pre-Seed via [PARTNER])  
@@ -79,7 +79,7 @@
 
 ## Contact
 
-**Applicant:** Digivas Connect (CIPC: [YOUR_CIPC_NUMBER])  
+**Applicant:** Digivas Connect (CIPC: 2026/025791/07)  
 **Contact:** Jean-Pierre Van Der Schyff  
 **Email:** hello@digivas.io  
 **GitHub:** https://github.com/digivasserver-ai/pureshell  

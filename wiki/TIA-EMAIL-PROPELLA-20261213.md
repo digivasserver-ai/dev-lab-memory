@@ -24,7 +24,7 @@ I am writing to apply for TIA Pre-Seed funding through Propella Business Incubat
 ### Company & Project Summary
 | Item | Detail |
 |------|--------|
-| **Company** | Digivas Connect (CIPC: [YOUR_CIPC_NUMBER]) |
+| **Company** | Digivas Connect (CIPC: 2026/025791/07) |
 | **Project** | PureShell — Embeddable Shell Capability for Android |
 | **Stage** | TRL 4 → 5/6 (Prototype runtime validated) |
 | **IP Status** | Provisional drafts prepared 2026-12-13, NOT YET FILED (PTY/JNI shell embedding architecture) |
