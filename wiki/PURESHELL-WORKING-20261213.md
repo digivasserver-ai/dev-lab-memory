@@ -72,3 +72,25 @@ Also noted, not reproduced: `deepsync_prefs.xml` holds an `api_token` entry
 - Supersedes the root-cause claim in `PURESHELL-PROTOTYPE-20261129.md`;
   `PURESHELL-STATE-AND-C5-PRISTINE-20261202.md` Part 1's contradiction is
   resolved by the two-package explanation.
+
+## FOLLOW-UP 2026-12-13 — DEBUG_INPUT receiver fix VERIFIED on device
+
+- Stale `dev.lab.pureshell` uninstalled (gated destructive, `pm uninstall` →
+  Success; `pm path` empty; current app pids unchanged at the time).
+- Source fix (`MainActivity.kt`): SDK 33+ registration changed
+  `RECEIVER_EXPORTED` → `RECEIVER_NOT_EXPORTED` with an in-code comment (defect,
+  date, fix, API<33 residual). No internal sender exists (grep: receiver only).
+- Build `tools/build_apk.sh` rc=0 → gated `adb install -r` Success →
+  MainActivity relaunched, new child `Ss+` on tty 136:2, trace errno 0.
+- **Negative test PASS:** the same shell-uid DEBUG_INPUT broadcast that injected
+  the marker pre-fix now produces **no marker file** and `pty_raw.log` size
+  unchanged (266 B before/after). Sender still sees `Broadcast completed:
+  result=0` — delivery is silently withheld; the observable consequence
+  (no injection) is the evidence.
+- **Positive control PASS:** UI-typed `echo UI_OK` into the focused terminal
+  executed and appears in `pty_raw.log` — owner's input path unaffected.
+- Residual: API<33 branch remains exported-by-default (no flag exists there);
+  proper old-API fix would be a manifest receiver + signature permission.
+  Device is SDK 37, so the surface is closed here.
+- The broadcast debug path documented earlier in this file is now same-app
+  only on SDK 33+; external `am broadcast` injection no longer works by design.
