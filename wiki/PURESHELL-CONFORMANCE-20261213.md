@@ -1,41 +1,47 @@
-# PureShell conformance scoreboard (2026-12-13, initial)
+# PureShell conformance scoreboard (2026-12-13, updated after the parser rewrite)
 
-Harness: `/root/pureshell/conformance/run.py` — feeds each case to the shell on stdin,
-strips the `$ ` prompt, compares stdout exactly. 18 cases.
+Harness: `conformance/run.py` — feeds each case to the shell on stdin, strips the
+`$ ` prompt, compares stdout exactly. 18 cases.
 
-## Results (VERIFIED by execution)
+## Results (VERIFIED by execution, 2026-12-13 ~19:30Z)
 
 | shell | score |
 |---|---|
 | host `/bin/sh` (baseline) | **18/18** |
-| bundled custom shell (`assets/bin/sh`) | **5/18** |
+| bundled custom shell, HEAD `ff7e02b` | **18/18** |
 
-## Bundled passes
+The bundled shell scored **5/18** before the parser rewrite (`47f56f0`). That number was
+honest at the time and is superseded, not hidden: the pre-rewrite shell was a
+fork/execvp/waitpid loop with `cd`/`pwd`/`exit` only.
 
-- `echo-basic`, `echo-empty`, `pwd`, `exit-0`, `external-ls` (non-empty output, rc=0)
+## On-device verification (VERIFIED through the real PTY input path)
 
-## Bundled failures (honest list)
+Installed the HEAD build (`app-debug.apk`, 978,789 B; asset `assets/bin/sh` 32,136 B),
+launched `MainActivity`, typed through `input text` and read `files/pty_raw.log`:
 
-- `cd-root` — `cd /` then prompt/exit handling differs from expected empty output (builtin exists; harness expectation is strict)
-- `semicolon` (`;` sequencing) — not implemented
-- `and` / `or` (`&&`, `||`) — not implemented
-- `pipe` (`|`) — not implemented
-- `redirect` (`>`) — not implemented
-- `var` (assignment + `$X` expansion) — not implemented
-- `quote-s` / `quote-d` (quote handling) — not implemented
-- `arith` (`$(( ))`) — not implemented
-- `cmdsub` / `backtick` (`$( )`, `` ` ` ``) — not implemented
-- `empty-line` — recorded fail (prompt/output artifact under investigation)
+| command | device output |
+|---|---|
+| `echo PIPE_TEST\|tr A-Z a-z` | `pipe_test` |
+| `x=41; echo $((x+1))` | `42` |
+| `echo $(uname -s)` | `Linux` |
+| `var=world; echo "hello $var" \| tr a-z A-Z` | `HELLO WORLD` |
+
+So pipeline, arithmetic, command substitution, variable expansion and quoting are
+verified on the physical SM-S721B (r12s), not only host-side.
+
+## Bootstrap defect found in the same pass (FIXED, `0b96e21`)
+
+The installed APK carried the 32,136-byte shell but the extracted binary on disk was
+still **11,144 bytes** — the pre-rewrite build. `Bootstrap` gated extraction on a stamp
+file it never wrote, so it re-extracted on every session start and the disk binary could
+lag the packaged asset. It now stamps `SHA-256:size` of the asset and re-extracts when
+that changes. Gate line added to `tools/verify_measurements.sh`.
 
 ## Interpretation
 
-The bundled shell is a fork/execvp/waitpid loop with `cd`/`pwd`/`exit` builtins.
-It is **not** a POSIX shell and must never be claimed as one. The 5/18 is the honest
-starting point; the failure list above is the roadmap, ordered by user impact:
-quoting → variables → `;`/`&&`/`||` → pipes/redirection → substitution → arithmetic.
-
-Baseline host `/bin/sh` scores 18/18 on the same harness, which validates the harness
-itself (prompt-stripping and comparison logic).
+18/18 measures the bundled shell's surface **on this 18-case harness**, not the terminal
+or PTY layer, and not POSIX certification: there is no job control and no globbing. Use
+`/system/bin/sh` (mksh) mode for full POSIX behaviour.
 
 ## Reproduce
 
@@ -44,5 +50,6 @@ itself (prompt-stripping and comparison logic).
 /root/bin/python3 /root/pureshell/conformance/run.py /root/pureshell/app/src/main/assets/bin/sh bundled-custom
 ```
 
-Cached copy of this harness run is in the pureshell repo at `conformance/run.py`.
-App pin: memory `03857b278` (tag `v1.2.0-rc1`); project `0bbca94` (tag `v1.2.0-rc1`, dereferenced; pre-rewrite `f73480e`/`2716398`).
+Both paths are absolute-ised by the harness (a relative path used to fail because cases
+run with `cwd=/tmp`). Source `shell.c` at this record: 1,173 lines / 38,178 bytes;
+binary 32,136 bytes, entry `0x1d20`.
