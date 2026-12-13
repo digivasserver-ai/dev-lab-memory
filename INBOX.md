@@ -958,3 +958,14 @@ The intent was to finalize and freeze the PureShell SDK contract, incorporating 
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not repeat: do not read empty probe results as conclusive (F-012)
+## 2026-12-13T19:15:13Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+**Context for a fresh context:** Lab active with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36 services. Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37. Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010. Both GitHub+GitLab mirrors at parity (last verified 2026-12-04 after DEFECT-58 realignment). Session started as a relay handoff with greeting messages.
+
+**What was asked for:** User initiated with "hi" then shifted to exploring pureshell/puresell topics. Session included four user turns: "hi", "big project take a look. Puresell", "pureshell", and a typing clarification on Android ("sorry . typing on andrid is two thumbs instead of two hands"). Intent appeared to be session relay testing with shell-related discussion.
+
+**What landed:** Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (4 user turns, timestamps 1797188814545–1797188905644). Relay handoff entry written to this file per house style (INBOX.md). No files changed in memory repo, no scripts modified, no commits or tags made. User intent documented: relay onboarding with greeting + shell-related turns.
+
+**Open threads:** Pureshell/puresell functional state not determined from session data. Android typing behavior clarification not a device action. Model/relay continuation not resolved. No specific lab task or device command was executed.
+
+**Do not repeat:** Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012). Do not skip trap '' 36 first line on any new script (F-010). Do not manufacture findings to seem useful — write "not determinable" if not evident from data. Do not assume mirror parity without running `memory sync` and checking both remotes. Do not treat killed probe as conclusive (F-012).
