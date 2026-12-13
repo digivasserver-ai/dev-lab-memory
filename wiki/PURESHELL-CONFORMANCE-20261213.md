@@ -45,4 +45,4 @@ itself (prompt-stripping and comparison logic).
 ```
 
 Cached copy of this harness run is in the pureshell repo at `conformance/run.py`.
-App pin: memory `03857b278` (tag `v1.2.0-rc1`); project `f73480e` (tag `v1.2.0-rc1`).
+App pin: memory `03857b278` (tag `v1.2.0-rc1`); project `0bbca94` (tag `v1.2.0-rc1`, dereferenced; pre-rewrite `f73480e`/`2716398`).

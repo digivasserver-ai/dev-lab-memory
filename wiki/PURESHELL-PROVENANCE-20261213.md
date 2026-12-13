@@ -93,6 +93,6 @@ execution path.
 - Substance: directed creation; implementation produced with AI assistance under direction.
 - No shell source consulted as reference during implementation; no code copied.
 - Scope: `shell.c` only — not the PTY/JNI layer or Kotlin terminal.
-- Full text: `/root/pureshell/provenance/PROVENANCE-SHELL.md` (commit `2716398`).
+- Full text: `/root/pureshell/provenance/PROVENANCE-SHELL.md` (commit `0bbca94`, tag `v1.2.0-rc1`; pre-rewrite `2716398`).
 - Grant consequence noted: NLnet path treated as closed for this AI-assisted component;
   retarget to STF or frame grant around packaging/conformance/tooling.
