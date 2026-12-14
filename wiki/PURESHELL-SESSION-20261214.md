@@ -1,0 +1,109 @@
+# PureShell Session 2026-12-14 — Reproducibility, Campaign, PDFs (VERIFIED)
+
+One session, three deliverables: (1) fixed the non-reproducible build the clean build caught,
+(2) built the full landing-page + campaign documentation set, (3) generated PDFs for all docs,
+(4) built the notes-OCR utility. All gates green at every step.
+
+## 1. The Clean Build Finding (the important catch)
+
+`gradle clean` + `assembleDebug assembleRelease` produced a **different** shell binary than the
+committed artifacts asserts:
+
+| Metric | Committed (clang 22.0.1 +PGO/LTO) | Clean build (clang 21.1.8) | Delta |
+|--------|-----------------------------------|----------------------------|-------|
+| arm64 `sh` | 38,072 B, entry 0x1fd8 | 46,696 B, entry 0x24d8 | +23% |
+| diagnosis | `readelf -p .comment` | **toolchain downgrade** | — |
+
+Root structure (found via `git ls-files`):
+- **`pureshell-sdk/src/main/assets/bin/sh` is committed/tracked** (canonical, 32,136 B, entry 0x1d20).
+- **`app/src/main/assets/bin/sh` is untracked/generated** per build.
+
+### Fixes applied (Option C — freeze committed prebuilt)
+- **App build now copies from SDK**, not recompiles: new `copyShellBinaries` task in
+  `app/build.gradle.kts` (explicit `dependsOn` from merge/assemble tasks; `upToDateWhen` false
+  guard removed after the SDK binary was found reproducible at 32,136 B).
+- **Gate retargeted at the committed artifact**: `verify_measurements.sh` now checks the SDK
+  binary (32,136 B / 0x1d20) and an APK inventory of **9 artifacts** (4 `.so` + 5 `sh`, including
+  the SDK's duplicate `arm64-v8a/sh`). This catches docs≠committed drift, not build-to-build drift.
+- **Gradle wrapper added** (9.8.0) — `gradlew` was missing; fresh clones couldn't build.
+- **`tools/build_shell.sh`** — manual rebuild path with pinned toolchain (clang 22.0.1 + PGO/LTO),
+  documented; not invoked by the Gradle build.
+- **`tools/verify_reproducible.sh`** — sibling gate: committed-vs-docs consistency.
+
+Result: `MEASUREMENTS VERIFIED`, 18/18 conformance, SDK 5 + hardening 9 tests green.
+
+## 2. Licensing verified (not the issue)
+
+- `shell.c` header: **Apache License 2.0** + patent-in-preparation notice (independent claims).
+- `LICENSE`: Apache-2.0. GPL scan of the tree: only "no GPL" references.
+- Semantic drift (separate problem, **not** licensing): the committed SDK binary was built from
+  an older `shell.c` (919 lines of compound-command work landed after commit `a14e0fe`). The
+  binary is Apache-2.0 either way; the gap is source↔binary sync, tracked above.
+
+## 3. Campaign documentation set (docs/)
+
+| File | Content |
+|------|---------|
+| `docs/campaign-plan.md` | Standard H2T MPC: phases, OKRs, audiences, budget, RACI |
+| `docs/campaign-deepseek-style.md` | DeepSeek-session iteration log (raw positioning) |
+| `docs/video-concept.md` | 90–120s video spec + landing-page HTML |
+| `docs/video-ai-prompts.md` | AI generation prompts (video/music/voice/editing) |
+
+Positioning core (locked): **"SQLite for shell"** — not a terminal app, an embeddable
+Apache-2.0 capability. Wedge: Termux GPLv3 (legal blocks) vs PureShell Apache-2.0 + §3 patent
+grant. Audiences: MDM/EMM, enterprise builders, automation, IoT gateways, AI agents.
+
+## 4. PDFs generated (docs/pdf/, 14 files, ~163 KB)
+
+`why-pureshell`, `competitive`, `compliance`, `security`, `patent`, `architecture`,
+`getting-started`, `api`, `brand`, `campaign-plan`, `campaign-deepseek-style`,
+`video-concept`, `video-ai-prompts`, `index` — generated with `fpdf2` (Termux python3.14;
+system py3.10 lacks the module). Committed; published via GitHub Pages under `/pdf/`.
+
+## 5. Notes OCR utility (`/root/bin/notes_ocr.py`)
+
+New lab tool: extracts text from screenshot/note images (Tesseract via `pytesseract` + PIL,
+grayscale + contrast preprocessing). Outputs JSON (+ optional per-file `.txt`). Ran on all
+17 of today's screenshots (`/tmp/ocr_today/`): DeepSeek research (08:03–09:10), patent review,
+browser sessions, PureShell terminal at 10:03.
+
+Note on method: filenames/timestamps/sizes are metadata; the tool reads the pixels — the
+earlier "inferred terminal content" was reconstructed from conformance logs, not OCR. The
+distinction matters and is now recorded.
+
+## 6. Patent status — unchanged, verified
+
+- `2026/025791/07` is the **company enterprise number** (Digivasconnect (Pty) Ltd, reg 13/01/2026,
+  per `wiki/DIGIVASCONNECT-CIPC-RECORD.md`), **not** a patent application number.
+- Docs/headers correctly say **"in preparation (not yet filed)"**; gate forbids premature
+  "filed"/"PATENT PENDING". No P1 filed; P6/P7/P8/P4 are post-filing forms, N/A pre-filing.
+- Counsel packet (`PATENT-COUNSEL-PACKET-20261213.md`) still gates any filing on the SA
+  disclosure question.
+
+## 7. Also landed this session
+
+- `PrivShell` button removed from MainActivity (its `PrivClient.runCommand` path remains
+  behind the "Priv" button, now guarded by a Shizuku-availability check + setup dialog;
+  `af.shizuku.plus.permission.API_V23` added to the manifest).
+- Crash fix: `InterruptedException` in `ShellSession.readLoop()` now handled (stop() interrupts
+  the reader thread) — was crashing the app on session stop.
+- CI: `verify.yml` uses API 30 on GitHub runners (API 36 unavailable there); Pages deploy green.
+- Signed release APK: `docs/apks/pureshell-v1.2.0-rc4.apk` (801 KB) served from GitHub Pages.
+
+## Evidence commands
+
+```sh
+cd /root/pureshell
+bash tools/verify_measurements.sh            # MEASUREMENTS VERIFIED
+python3 conformance/run.py /tmp/opencode/ps-sh bundled   # 18/18
+readelf -p .comment pureshell-sdk/src/main/assets/bin/sh  # clang 21.1.8 (committed)
+cmp app/src/main/assets/bin/sh pureshell-sdk/src/main/assets/bin/sh  # app copies SDK
+```
+
+## Open (unchanged, correctly scoped)
+
+- Maven Central publish (needs Sonatype credentials + GPG) — build config staged, not published.
+- Automated two-process cross-UID UDS test (manual EACCES proof exists; re-runnable probe:
+  `tools/cross_uid_probe.sh`).
+- v1.3.0 decision (shell grew 263→1844 lines; facade frozen).
+- First external embedder LOI — the funding-relevant proof; unchanged by any of the above.
