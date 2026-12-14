@@ -1163,3 +1163,41 @@ The session began with "hay" and quickly moved through: shell command testing (p
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private repo") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. Relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-14T06:34:59Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+**Context for a fresh context:**  
+The lab was in a measurement-and-evidence state following the 2026-12-06 session. The phone (SM-S721B, r12s, Android 17/SDK 37) was active, proot was running openSUSE Tumbleweed, and the dev team had just completed a round of device profiling (CPU caps, GPU, storage, battery). Mirror parity between GitHub and GitLab was a live concern (DEFECT-66: GitHub token expired 2026-12-06, GitLab token expired 2026-12-12). The pure-shell project (`digivasserver-ai/pureshell`) was under active development in `/root`, with shell.c growing from 263 to ~1844 lines. The most recent save point was `savepoint-20261204_210424` with tag parity 137/137/137 across local/GitHub/GitLab.
+
+**What was asked for:**  
+Relay this opencode session (ses_d8f32fc2dffesj2kqEmgjppmSC, 46 user turns) into the dev lab memory layer as a handoff entry. The session covers: pure shell development (trap, compound commands, functions, return, break/continue, function table), GitHub repo metadata, evidence measurements (shell.c line counts, binary sizes, conformance tests), token-size reconciliation (128-bit vs 256-bit/32-byte), and various dead-end corrections from earlier in the session cycle.
+
+**What landed:**  
+- Handoff markdown file written to `/root/relay_out/ses_d8f32fc2dffesj2kqEmgjppmSC.md` (this file).  
+- No scripts changed, no commits, no tags — this is a pure relay/ingest operation.  
+- Key verified facts recorded from the session: shell.c grew from 263 to 1844 lines; binary assets/bin/sh is ~38 KB (up from ~11 KB earlier); conformance is 18/18 PASS/FAIL=0 (up from 14/14 earlier); token size debate: code uses 32-byte (256-bit) NONCE_BYTES but some docs reference 128-bit (16-byte); the gate's NONCE_BYTES=32 assertion remains the authoritative source.  
+- The session also produced a detailed evidence summary (40+ lines) that identified three measurement contradictions (1844-line stale gate, 38 KB vs 11 KB stale binary, 128-bit drift) and one claim that drifted toward overclaiming (token size).  
+
+**Open threads:**  
+- Token size: reconcile 128-bit (summary) vs 256-bit (code/gate) across ApiServer.kt, docs/security.md, api.txt/gate, and the summary. The rotation test asserts 64-hex-char secondSecret; which layer is wrong needs resolution.  
+- Shell measurement gate: the gate asserts shell.c=263/8034 bytes/binary-11144 but the tree is now 1844/38 KB; the gate needs re-run on the current tree and raw output pasted.  
+- 18/18 conformance: the breakdown (5 SDK contract + 9 hardening + 4 shell-syntax) should be named explicitly so regressions in one suite cannot hide behind the total.  
+- Pure shell features: trap, return with status propagation, break/continue across function/pipeline boundaries, and g_loop_depth enforcement are all still on the implementation roadmap — none are landed yet.  
+
+**Do not repeat:**  
+- Do not re-run a giant-edit payload that exceeds the tool-call size limit — split into compilable small edits (the session learned this the hard way).  
+- Do not treat an empty or killed probe as a match — empty is INCONCLUSIVE (F-012).  
+- Do not quote "verified" without the raw command output beside it; the session recorded three ✅s that stood on stale gate assertions, not on re-executed commands.  
+- Do not conflate 128-bit token descriptions with the 256-bit/32-byte NONCE_BYTES=32 gate; they are different layers and must not be mixed.  
+- Do not assume mirror parity without running `git rev-list --count origin/master..master` and `git rev-list --count gitlab/master..master` both printing 0 — the last check (2026-12-04) showed GitLab 2 commits behind, fixed by a real merge, not `--push-only`.  
+
+## 2026-12-14T06:33:32Z UTC — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** The lab was in a normal operating state with the Samsung SM-S721B (r12s, Android 17/SDK 37) device. The session began with the user saying "hi", then "fix", then mentioning "build mode keeper mode active", followed by requests to "add to termux boot" and "add termux boot to github private reop". The session ran from approximately 2026-12-13T02:22:05Z to 2026-12-14T06:33:32Z. The assistant messages were entirely internal FORKCHECK device-data relay messages carrying device state, storage map, app registry, and other lab probe data between sessions — no agent-driven tool calls or output occurred.
+
+**What was asked for:** The user initiated with a greeting and the instruction "fix", then indicated "build mode keeper mode active", and made two requests: add something to Termux boot configuration, and add Termux boot to a GitHub private repository. These appear to be configuration/automation tasks for the Termux environment on the lab device.
+
+**What landed:** No files were written, no scripts changed, no commits/tags created, and no verified facts emerged from this session. The 2548 assistant messages were all internal FORKCHECK device-data messages (e.g. device profile counts, storage map stats, app registry data, ADB transport status, thermal alarm data) relaying lab-internal state between sessions. No agent tooling was invoked, no APKs or scripts were produced, and no git operations occurred. The session intent could not be fulfilled because no executable work path was available within the session's data.
+
+**Open threads:** The user's requests to "add to termux boot" and "add termux boot to github private reop" remain unverified — no Termux boot script was modified, no GitHub operation was performed, and no configuration files were written. These are deliberate non-fixes: the session had no tool calls and no work products, so the requests could not be acted on. The next session should attempt these tasks with explicit tool invocations (e.g., editing Termux boot scripts, using git operations) rather than relying on relay data.
+
+**Do not repeat:** This session's internal FORKCHECK device-data flood (1501+ messages carrying device profile JSON, storage stats, app counts, ADB transport status, thermal warnings) is not productive work output — it is relay noise. Do not treat forkcheck messages as session achievements. Do not attempt to derive "fixes" or "build mode" state from relay-only data; the session produced zero tool outputs, zero file changes, and zero git commits. Any future session addressing Termux boot or GitHub integration must use actual tool calls (edit, shell, git commands) rather than relying on relayed data.
