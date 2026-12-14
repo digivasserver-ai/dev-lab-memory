@@ -1396,3 +1396,15 @@ Do not repeat:
 - **What landed**: Relay handoff file written at `/root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md`. No scripts changed, no commits, no tags. Session data preserved as conversation record. Mirror parity checked: GitHub 223 behind, GitLab current. No credential exposure.
 - **Open threads**: Thermal alarm persistence pattern (status 2 = MODERATE, entered ~19:58). CPU cap oscillation unverified between samples. ollama service health uncertain (flapping). GitHub mirror lag (223 commits) needs owner re-auth.
 - **Do not repeat**: Thermal-alarm watches from prior sessions that produced no actionable fix. GitHub token rotation that only partially resolved (DEFECT-66). ICMP ping sweeps that rebooted Urovo device (method retired to /proc/net/arp). pgrep -f self-match pattern (7x this session). Splitting ps rows with `split(None,4)` that silently drops 853/991 rows.
+
+## 2026-12-14T20:52:00Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+- Context: Lab session with 142 user turns focused on payment HIDL activity, logcat capture (334k lines at /tmp/opencode/logcat_live.log), and PureShell Apache-2.0 embeddability discussion. Payment channel exchange captured at 22:39:29 via PAYMENT_HIDL_CLIENT/SERVER — Samsung Pay lines were launcher/search indexing only, no transaction records. PureShell is Apache-2.0 with explicit patent grant vs Termux GPLv3 embeddability risk.
+
+- Intent: User asked whether logcat data could simulate "approved" payment status; also asked why a company would pay to maintain PureShell. The payment question centered on using logcat lines (PAYMENT_HIDL_CLIENT/SERVER) to fake approval; PureShell question focused on legal risk removal, maintenance burden, and support SLA value for an Apache-2.0 embeddable Android shell.
+
+- Outcomes: Logcat capture confirmed a payment-channel burst at 22:39:29 with no duplicate-transaction lines (duplicates live on Peach/issuer side, not in logcat). Assistant explained secure-element cryptograms (ARQC) cannot be forged in software — approval requires issuer-side verification after network round-trip. PureShell maintenance pitch: risk removal (GPLv3→Apache-2.0 legal clearance), burden removal (no in-house build needed), support (named human for device-specific fixes, roadmap influence). Zero external embedders currently exist. No files written; logcat resides at /tmp/opencode/logcat_live.log.
+
+- Open threads: Payment approval simulation impossible without secure hardware cryptograms. PureShell adoption requires an embedder first (adoption precedes revenue). Mirror parity between GitHub/GitLab remains unverified per F-016b (MEMORY-CORE.md). GitHub token expired 2026-12-12 (DEFECT-68) — rotation owed.
+
+- Do not repeat: Do not re-offer dispute drafting without new bank/statement data. Do not re-discuss PureShell legal risk without new embedder interest. Do not re-explain that logcat cannot show approval decisions. Do not re-assert mirror parity without fetch/ls-remote first (stale tracking refs proved nothing per F-016b).
