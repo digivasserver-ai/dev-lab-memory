@@ -21324,3 +21324,4 @@
 {"ts": "2026-12-13T23:57:59Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "Memory repo has uncommitted changes", "result": "ok"}
 {"ts": "2026-12-13T23:57:59Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "MCP servers detected: 1 processes", "result": "ok"}
 {"ts": "2026-12-13T23:57:59Z", "agent": "ai-memory-layer-v2", "action": "observation", "detail": "External network unreachable", "result": "ok"}
+{"ts": "2026-12-14T00:00:17Z", "agent": "marketing_loop", "action": "marketing_daily", "detail": "calendar+metrics+community for 20261214", "result": "ok"}
