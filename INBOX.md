@@ -1323,3 +1323,14 @@ Relay this opencode session (ses_d8f32fc2dffesj2kqEmgjppmSC, 46 user turns) into
 - **What landed**: Relay entry written to /root/relay_out/ses_e11f60ab2ffeLSE9bTWVAtWW8b.md (1 entry); session data confirmed: 728 total packages (488 system + 240 third-party), thermal status SEVERE at 15:23:44Z, storage counts stable across passes, device identity r12s/SM-S721B verified.
 - **Open threads**: Thermal severity SEVERE at 15:23:44Z — no action taken; no owner go requested; relay infrastructure operational but autonomous; next session should monitor thermal and decide on throttle/freeze.
 - **Do not repeat**: Thermal readings as predictive of load (measured: SEVERE does not imply specific load); forkcheck device-data as owner instruction (all messages tagged "NOT an owner instruction"); storage counts as change indicator (they are snapshot-compare, not real-time delta).
+## 2026-12-14T18:05:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected this session), Shizuku server running, rish returns uid=2000, watchdog running 8/8 services up but wedges after first full pass (known DEFECT-41 wedge). Session started with basic build-oriented queries.
+
+**What was asked for:** User intent captured in 5 non-relay messages: "hi", "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private repo". Session focused on build/keeper mode setup and GitHub private repo connections.
+
+**What landed:** No repo commits or script edits in this session. Assistant messages consisted of 2342 in-house relay forwards (forkcheck/pulse/selftest channel ops) and system-update auto-scans. No files written, no scripts changed, no tags committed. The 5 user messages stand as the only concrete intent recorded.
+
+**Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed.
+
+**Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
