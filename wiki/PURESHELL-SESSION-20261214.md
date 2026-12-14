@@ -187,3 +187,26 @@ Reviewer follow-ups, each checked against code/artifacts (not assumed):
   regex; stale size expectation) — ALL CHECKS PASSED.
 
 CI green on `1774718` (Verify + Pages). Patent caveat unchanged.
+
+## 11. Addendum 4 (same day): token-history residual + NOTICE verified
+
+Reviewer follow-ups, each checked rather than assumed:
+
+- **Token history scope**: `git log --all -S <token> --name-only` shows the leaked sample
+  token ever lived in exactly one file — `docs/api.md` (commits `c49d1c5`..`b7fdab3`).
+  The api.md-scoped gate check therefore covered the only file it ever appeared in;
+  extended anyway to a prefix ban across README + docs/*.md (prefix only, gate publishes
+  nothing usable). Device secret rotated at source earlier today (fresh per-run value in
+  prefs; leaked value absent). History not rewritten (no-force policy); exposure bounded
+  by per-run invalidation.
+- **Security residual documented**: `docs/security.md` Known residual risks #5 now states
+  the git-history token explicitly (commits, rotation date, no-rewrite rationale).
+- **NOTICE wording verified by reading lines 17-20**: "Patent applications ... are in
+  preparation by Digivas Connect and have not been filed" — no "patent pending" claim.
+  Gate now asserts NOTICE exists with in-preparation/not-filed wording.
+- **Stale regenerate instruction**: confirmed gone from api.md (grep clean); per-run
+  rotation is the documented mechanism.
+
+CI green on `7f2519b` (Verify + Pages). Gate now at five check classes: measurements,
+cross-doc consistency, token hygiene (generic + leaked-prefix), artifact presence
+(SDK binaries per ABI, differential suite, NOTICE), wrapper pin.
