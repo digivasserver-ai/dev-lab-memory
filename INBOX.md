@@ -1334,3 +1334,43 @@ Relay this opencode session (ses_d8f32fc2dffesj2kqEmgjppmSC, 46 user turns) into
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-13T18:00:00Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+Context for a fresh context:
+- Lab active with memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- GitHub+GitLab mirrors at parity (last verified 2026-12-04 after DEFECT-58 realignment)
+
+What was asked for:
+- Session initiated with greeting and explored PureShell development, CI status, nine contradiction analyses, token/license matters
+- PureShell licensing (Apache-2.0 vs GPLv3), CI pipeline, artifact integrity, SHA-256 pinning
+- Token lifetime (per-run vs stored), NOTICE/LICENSE file structure
+- CPU cap oscillation, /tmp filesystem type, Android version verification
+- Mirror parity and memory sync status
+
+What landed:
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (126 user turns)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: PureShell session with CI/CD, licensing, and token management discussions
+- Verified: session_id ses_d8f32fc2dffesj2kqEmgjppmSC present in opencode.db
+
+Open threads:
+- PureShell binary rebuild and conformance verification status
+- Token rotation and license file structure finalization
+- CPU cap oscillation understanding and stabilization
+- Mirror parity verification (would require memory sync)
+- Nine contradiction resolution status and gate extensions
+
+Do not repeat:
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat killed probe as conclusive (F-012)
+- Do not read /proc/self/status id as uid 0 (faked, truth u0_a10386)
+- Do not quote CPU cap as fact (oscillates, any value is timestamped sample)
+- Do not treat /proc/kcore or /dev/mem as accessible (compiled out)
+- Do not say "delivery blocked" for upstream contributions (fork→branch→push→PR verified)
+- Do not treat "refuted" as "dead" (ABSENT = configured-but-not-enforced)
+- Do not re-iterate "blocked by PAT" as gate (our repos have push=true/admin=true)
