@@ -1408,3 +1408,14 @@ Do not repeat:
 - Open threads: Payment approval simulation impossible without secure hardware cryptograms. PureShell adoption requires an embedder first (adoption precedes revenue). Mirror parity between GitHub/GitLab remains unverified per F-016b (MEMORY-CORE.md). GitHub token expired 2026-12-12 (DEFECT-68) — rotation owed.
 
 - Do not repeat: Do not re-offer dispute drafting without new bank/statement data. Do not re-discuss PureShell legal risk without new embedder interest. Do not re-explain that logcat cannot show approval decisions. Do not re-assert mirror parity without fetch/ls-remote first (stale tracking refs proved nothing per F-016b).
+## 2026-12-14T22:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context:** Lab adb UP (paired+connected), Shizuku server running, rish uid=2000, watchdog 22/22 up. Session started with build-oriented queries and in-house relay messages (forkcheck/pulse/selftest channel ops).
+
+**User intent:** "hi", "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private reop". Focused on build/keeper mode setup and verifying GitHub mirror parity.
+
+**What landed:** Keeper mode activated at 60s interval (verified alive, guard absent). Termux boot script installed into boot dir. DevLab Supervisor built with 4-tab TUI. Guard verified: 22/22 refused, 0 managed. DEV-PAPERS.md updated with incident 2026-11-18 duplicate writer section. Both GitHub and GitLab mirrors at parity (0/0). tools/devlab-supervisor/ created with supervisor and selftest scripts.
+
+**Open threads:** Termux boot GitHub private repo connection referenced but not confirmed landed. Supervisor functional but not yet supervising live services beyond initial check.
+
+**Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
