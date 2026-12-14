@@ -1099,3 +1099,38 @@ The session began with "hay" and quickly moved through: shell command testing (p
 - Do not omit session_id in entry header (caller greps ses_e11f60ab2ffeLSE9bTWVAtWW8b)
 - Do not include credential-shaped strings, tokens, or keys in the handoff (F-015)
 - Do not conflate this session's build intent with actual delivered sale or spend (Rule 13)
+## 2026-12-14T00:26:18Z — relayed from Hay (ses_d8f2ec0cfffectOlra0OdlYquf)
+
+**Context for a fresh context:**
+- Lab running with memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36+ services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010; GitHub+GitLab mirrors at parity after DEFECT-58 fix
+- Session began with "hay" — initial greeting, then expanded into shell-syntax, PureShell fix, and sync verification thread
+
+**What was asked for:**
+- User intended to test relay handoff format and capture device state
+- Session covered shell-syntax corrections (tr command), DEBUG_INPUT receiver fix for SDK 33+, negative/positive test verification, stale-package uninstall, sync parity, and wiki amendment
+- Goal was to end with verified/recorded/unverified summary and durable finding
+
+**What landed:**
+- DEBUG_INPUT receiver patched with RECEIVER_NOT_EXPORTED for SDK 33+ in source; in-code comment naming defect/date/fix/residual (commit f0a7e8b)
+- Negative test: shell-uid broadcast blocked — marker absent, pty_raw.log unchanged at 266 B, child alive; before patch same broadcast landed and wrote marker
+- Positive control: UI input path intact — echo UI_OK executed, appears in transcript; legitimate use surface preserved
+- Stale package dev.lab.pureshell uninstalled — pm path empty, current pids unchanged
+- memory_sync.sh rc=0, both GitHub and GitLab mirrors at parity @ 73902c2 (F-016b verified)
+- Wiki FOLLOW-UP section in wiki/PURESHELL-WORKING-20261213.md recorded post-verification, lines 85/90 naming both negative test and positive control
+- API<33 residual documented in both wiki FOLLOW-UP lines 92-94 and in-code comment; surface closed on SDK 37, accepted residual on pre-33
+- No credential-shaped strings, tokens, or keys written to the entry
+
+**Open threads:**
+- Public-site doc wording correction (owner's call; separate site repo)
+- External token display (no URL reproduced; unverified/inconclusive)
+- First real thermal WARN/CRITICAL firing (pending actual heat rise; unproven in this session)
+- API<33 manifest fix if ever picked up by a third party (documented residual only)
+
+**Do not repeat:**
+- Do not re-read an empty or killed probe as a match (F-012: INCONCLUSIVE, not zero)
+- Do not treat a killed probe as conclusive evidence (F-012)
+- Do not omit the session_id in the entry header (caller greps for ses_d8f2ec0cfffectOlra0OdlYquf)
+- Do not claim a fix without both negative test (blocked broadcast) and positive control (UI path intact)
+- Do not over-claim the RECEIVER_NOT_EXPORTED flag as covering pre-SDK-33 devices; documented residual applies there
