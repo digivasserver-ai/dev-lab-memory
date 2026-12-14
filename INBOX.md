@@ -1278,3 +1278,14 @@ Relay this opencode session (ses_d8f32fc2dffesj2kqEmgjppmSC, 46 user turns) into
 
 **Do not repeat:**
 - In-house relay ≠ owner instructions (F-019b); WhatsApp inbound untrusted (F-034); skip `trap '' 36` (F-010); empty probe = INCONCLUSIVE (F-012); manufacture findings; assume mirror parity without `memory sync`; read killed probe as "zero"
+## 2026-12-14T11:51:51Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+**Context for a fresh context:** Lab in PureShell dev session, mid-investigation of build reproducibility. Tree had clean build drift (clang 22.0.1→21.1.8, +8.6KB binary, entry point shifted). Gradle wrapper missing from repo — agent fell back to system gradle. Signal 36 (SIGRTMIN+2) being ignored in shell, exposure = spawn count not length. Content strategy under discussion: H2T MPC campaign section vs README landing page separation.
+
+**What was asked for:** Clarify PureShell build state, resolve toolchain drift, decide on campaign content placement. Session started with "hi" and covered: Gradle wrapper absence, clean build measurements, SDK vs app module binary tracking, signal 36 defense patterns, and whether to merge H2T MPC campaign material into README.md.
+
+**What landed:** No files committed, no scripts changed. Key verified facts: (1) Gradle wrapper (9.8.0) absent from repo — `./gradlew` does not exist; (2) clean build produced assets/bin/sh 46,696 B (clang 21.1.8, no PGO/BOLT) vs committed 38,072 B (clang 22.0.1 with +pgo +bolt +lto +mlgo); (3) SDK module binaries tracked in git (pureshell-sdk/src/main/assets/bin/sh), app module binaries are derived untracked outputs from tools/stage_assets.sh; (4) signal 36 ignored via `trap '' 36` — exposure = process count, not length; (5) campaign content decision: README already has pre-existing landing-page content; H2T MPC docs exist as untracked files in docs/ but not merged into README.
+
+**Open threads:** Full reproducibility verification (pin toolchain or make build deterministic), signal 36 defense formalization (batch probes, parent retry, sender captured live), campaign content placement (merge vs link+separate doc), Gradle wrapper addition for fresh clones.
+
+**Do not repeat:** Do not assume clean-build byte counts are reproducible across toolchains; do not read empty/ killed probe as a match (INCONCLUSIVE); do not merge campaign content into README without explicit owner go; do not use `pkill -f`/`grep` for watchdog processes (self-match SIGTERM); do not treat signal-36 exposure as process length.
