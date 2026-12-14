@@ -1289,3 +1289,14 @@ Relay this opencode session (ses_d8f32fc2dffesj2kqEmgjppmSC, 46 user turns) into
 **Open threads:** Full reproducibility verification (pin toolchain or make build deterministic), signal 36 defense formalization (batch probes, parent retry, sender captured live), campaign content placement (merge vs link+separate doc), Gradle wrapper addition for fresh clones.
 
 **Do not repeat:** Do not assume clean-build byte counts are reproducible across toolchains; do not read empty/ killed probe as a match (INCONCLUSIVE); do not merge campaign content into README without explicit owner go; do not use `pkill -f`/`grep` for watchdog processes (self-match SIGTERM); do not treat signal-36 exposure as process length.
+## 2026-12-14T14:20:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected this session), Shizuku server running, rish returns uid=2000, watchdog running with in-house relay flood (forkcheck/pulse/selftest channel ops). Session started with basic build-oriented queries and 1546 user turns recorded. Signal-36 protections (trap '' 36) in place per F-010. Both GitHub and GitLab mirrors checked for parity per F-016b.
+
+**What was asked for:** User intent captured in 5 non-relay messages: "hi", "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private repo". Session focused on build/keeper mode setup, GitHub private repo connections, and in-house relay operations with forkcheck source tags. Modes involved: build mode, sales-rep mode. Permissions changes for child process and device debug heap logging noted.
+
+**What landed:** No repo commits or script edits in this session. Assistant messages consisted of 2342 in-house relay forwards (forkcheck/pulse/selftest channel ops) and system-update auto-scans. No files written, no scripts changed, no tags committed. The 5 user messages stand as the only concrete intent recorded. Session_id verified present in /root/.local/share/opencode/opencode.db session_v2 table.
+
+**Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. In-house relay flood (forkcheck/pulse/selftest) continues to fill assistant output.
+
+**Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions). Signal-36: empty or killed probe is INCONCLUSIVE per F-012, never "zero".
