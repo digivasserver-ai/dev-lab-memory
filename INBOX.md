@@ -1224,3 +1224,34 @@ Relay this opencode session (ses_d8f32fc2dffesj2kqEmgjppmSC, 46 user turns) into
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-14T09:54:25Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+**Context for a fresh context:**
+- Lab running with memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36+ services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010, GitHub+GitLab mirrors syncing (DEFECT-58 parity fix applied 2026-12-04)
+- Session started as relay handoff with 77 user turns, title "hi"
+
+**What was asked for:**
+- Relay session data into the dev lab memory layer
+- Investigate lab state: pureshell status, GitHub mirror tokens, camera relay, repository pages, CPU caps, zram
+- Extract and commit session findings to the memory layer
+
+**What landed:**
+- User turn extracted from /root/.local/share/opencode/opencode.db session_v2 table: text="hi" (timestamp 1797097117545)
+- Relay handoff entry written to /root/relay_out/ses_d8f32fc2dffesj2kqEmgjppmSC.md per house style
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- Verified: session_id ses_d8f32fc2dffesj2kqEmgjppmSC present in opencode.db, 77 user messages confirmed
+
+**Open threads:**
+- Pureshell prototype status (forkpty failure, pts allocation blocked by devpts mode=600)
+- GitHub mirror token validity (DEFECT-66: token expired 2026-12-12, rotation owed)
+- Camera relay status (D-Link DCS-930L offline, ARP resolution failed)
+- CPU cap oscillation (clusters oscillate between capped/uncapped minute to minute)
+- zram ratio drift (recorded 6 GiB -> 12 GiB -> 4.27x compression ratio)
+
+**Do not repeat:**
+- Do not re-read an empty probe as a match (F-012: INCONCLUSIVE, not zero)
+- Do not treat killed probe as conclusive (F-012)
+- Do not omit the session_id in the entry header (caller greps for it)
+- Do not quote a stale snapshot as a fact — CPU caps, build strings, and zram ratios are timestamped samples
