@@ -156,3 +156,34 @@ Follow-up review flagged three residuals; all resolved against code:
 
 CI green on `b7fdab3` (Verify + Pages). Patent novelty caveat unchanged: PTY/JNI embedding
 is well-trodden; value rests on packaging + evidence discipline, per docs/patent.md.
+
+## 10. Addendum 3 (same day): for-loop bug + token rotation + residuals re-verified
+
+Reviewer follow-ups, each checked against code/artifacts (not assumed):
+
+- **Literal token**: was still in `docs/api.md` shell example (`5d241205…`, 32 hex).
+  Replaced with placeholder; gate now forbids ≥32-hex literals in api.md. Tree grep clean.
+  Git history retains it (introduced `c49d1c5`, removed `b7fdab3`); history rewrite not done
+  (no-force rule). Exposure bounded: per-run secret, and the device token was **rotated at
+  source** (app restart → fresh secret in prefs; leaked value absent, grep count 0).
+- **Per-run ↔ Settings**: reconciled in api.md — secret generated every start
+  (`startIfEnabled`), persisted copy lets Settings show the *current run's* secret;
+  previous run's value → 401. Stale "delete api_token to regenerate" instruction: gone (grep clean).
+- **Per-ABI conformance**: 18/18 verified only on arm64-v8a; README now states other ABIs
+  build-verified (ELF headers) only. Rebuilt SDK binary also run directly: 18/18.
+- **For-loop trailing-`;` bug FIXED** (not a gap): raw word-list slice included the separator
+  before `do`, yielding last word `b;`. Trim trailing `;`/whitespace in `exec_for`.
+  Differential vs dash (0.5.13.6, aarch64 proot host) now **19/24**. Remaining honest gaps:
+  compound-after-`;` (e.g. `i=0; while ...`), function definition + call on one line,
+  heredoc, `case`, trap EXIT. Suite committed at `conformance/differential.py` with baseline noted.
+- **shell.c** now 1853 lines / 62,977 B (for-fix); SDK binaries rebuilt again from it
+  (arm64 46,776 B entry 0x24d8; armeabi 49,272; x86 46,036; x86_64 49,168); gate + all doc
+  numbers updated to actuals. Hosted signed APK rebuilt from HEAD (830,155 B,
+  sha256 `82ede1f1…`, live Pages hash == checked-in copy); docs corrected 789 KB → 830 KB.
+- **LICENSE/NOTICE**: LICENSE is standard Apache-2.0 text with no project copyright line;
+  added `NOTICE` (Copyright 2026 Digivas Connect + patent-in-preparation wording matching
+  docs). README licensing now notes redistributors must include NOTICE (§4(d)).
+- `verify_reproducible.sh` bugs fixed (checked deleted app-assets path; broken untracked
+  regex; stale size expectation) — ALL CHECKS PASSED.
+
+CI green on `1774718` (Verify + Pages). Patent caveat unchanged.
