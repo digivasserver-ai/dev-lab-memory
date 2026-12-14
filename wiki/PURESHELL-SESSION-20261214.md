@@ -210,3 +210,40 @@ Reviewer follow-ups, each checked rather than assumed:
 CI green on `7f2519b` (Verify + Pages). Gate now at five check classes: measurements,
 cross-doc consistency, token hygiene (generic + leaked-prefix), artifact presence
 (SDK binaries per ABI, differential suite, NOTICE), wrapper pin.
+
+## 12. Addendum 5 (same day, evening): shell completion + Gap 1 proven
+
+**Gap 1 closed — proven integration mechanism.** `pureshell-sdk` now publishes
+`com.digivas.pureshell:pureshell:1.2.0-rc4` (AAR + sources jar, complete POM) via
+maven-publish with manual artifact wiring (`bundleReleaseAar` + `sourceJar`, deferred
+via `afterEvaluate` — AGP's `singleVariant` component was not created in this setup).
+`sample/` consumes the published coordinate from `mavenLocal()` instead of
+`project(":pureshell-sdk")`: builds, installs, launches on device with SDK shell assets
+inside. Version stays 1.2.0-rc4 for the local proof (matches existing tag); the GA
+version decision (1.3.0 candidate) is recorded in the build file, with Dokka javadoc +
+GPG + Sonatype noted as GA-time additions.
+
+**Gap 2 closed to differential parity.** Shell work this round:
+- **heredoc** (`<<[-]DELIM`, quoted = literal, unquoted = expanded; body collected
+  verbatim by the line reader, skipped by the tokenizer, captured by the parser,
+  fed to stdin via memfd/tempfile in forked, pipeline, and builtin paths)
+- **case** statement (fnmatch patterns, `|` alternatives)
+- **trap EXIT** builtin (other signals fail loudly)
+- **compound-after-`;`** (`i=0; while ...` now dispatches correctly)
+- **function def + call on one line** (`f() { ...; }; f`)
+- Two underlying bugs found by instrumentation: operator tokens carried offset −1
+  (case bodies sliced empty), and empty commands reset `$?` to 0 (while conditions
+  with trailing `;` always evaluated true — the multi-minute spin). Both fixed at root.
+
+Result: differential vs dash 0.5.13.6 = **24/24** (was 19/24, before that 12/24);
+harness 18/18. Remaining POSIX gaps beyond the battery, stated in docs: job control,
+trap signals ≠ EXIT, no `read` builtin, heredoc expansion follows word rules.
+
+shell.c now **2197 lines / 77,384 B**; SDK binaries rebuilt (arm64 53,688 B entry
+0x2810; armeabi 57,172; x86 53,132; x86_64 56,792) and re-verified (conformance run
+directly against the committed binary: 18/18). Gate/docs/PDFs updated to actuals.
+CI green on `011e201`.
+
+**Gap 3 remains honestly open**: only arm64-v8a is runtime-verified; other ABIs are
+build-verified (ELF headers) only. Closing it needs an x86 emulator, which does not
+boot on GitHub runners (no KVM — two timeouts documented in-workflow).
