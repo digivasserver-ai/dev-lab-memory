@@ -135,3 +135,24 @@ SOURCE_DATE_EPOCH not in build.gradle.kts; APK entries already emit 1981 epoch).
 New SDK binary verified: conformance 18/18 run directly against it on aarch64.
 CI green on `a114271` (after one transient Kotlin-plugin resolution failure, re-run passed).
 PDFs regenerated for all changed docs.
+
+## 9. Addendum 2 (same day): residual items closed
+
+Follow-up review flagged three residuals; all resolved against code:
+
+1. **Literal sample token** — `docs/api.md` still carried `5d241205…` (32 hex) in its shell
+   example. Replaced with a placeholder; gate now forbids ≥32-hex literals in api.md.
+2. **Per-run vs Settings** — reconciled in api.md: secret is generated fresh every start
+   (`startIfEnabled`, NONCE_BYTES=32), persisted copy in prefs lets Settings show the
+   *current run's* secret; previous run's value returns 401. (Settings edits don't affect
+   the running server; next start overwrites prefs.)
+3. **18/18 per-ABI** — verified only on arm64-v8a (aarch64 host/device). README now states
+   other ABIs are build-verified (ELF headers) only.
+4. **Differential suite** — committed as `conformance/differential.py` (was /tmp-only);
+   result: 18/24 vs dash, gaps = case/heredoc/trap-exit (+ for-loop trailing-; artifact).
+5. **LICENSE** — standard Apache-2.0 text verified (head/tail); added `NOTICE` with the
+   copyright line (2026 Digivas Connect) + patent-in-preparation notice, since the bare
+   LICENSE carries no project copyright line.
+
+CI green on `b7fdab3` (Verify + Pages). Patent novelty caveat unchanged: PTY/JNI embedding
+is well-trodden; value rests on packaging + evidence discipline, per docs/patent.md.
