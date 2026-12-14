@@ -1374,3 +1374,17 @@ Do not repeat:
 - Do not say "delivery blocked" for upstream contributions (fork→branch→push→PR verified)
 - Do not treat "refuted" as "dead" (ABSENT = configured-but-not-enforced)
 - Do not re-iterate "blocked by PAT" as gate (our repos have push=true/admin=true)
+## 2026-12-14T18:26:20Z — relayed from Hay (ses_d8f2ec0cfffectOlra0OdlYquf)
+
+- **Context**: Lab in pure-shell debugging session; DEBUG_INPUT receiver surface under investigation on SDK 37; wiki/doc sync pending; memory mirrors being reconciled.
+- **What was asked for**: Fix DEBUG_INPUT exported receiver that allowed uid-shell broadcasts to inject markers; verify negative test (block) and positive control (UI intact); land wiki amendment and sync mirrors.
+- **What landed**: 
+  - Source patched: RECEIVER_EXPORTED → RECEIVER_NOT_EXPORTED on SDK 33+ (+1/−1, receiver flag + in-code comment naming defect/date/fix/residual)
+  - Negative test verified: shell-uid broadcast did not inject — marker absent, pty_raw.log unchanged at 266 B, child alive
+  - Positive control verified: UI input path intact — echo UI_OK executed, appears in transcript
+  - Stale package dev.lab.pureshell uninstalled; pm path empty, current pids unchanged
+  - Wiki FOLLOW-UP section landed (lines 85/90 + closing line), dated, names defect, fix, negative+positive verification
+  - memory_sync.sh rc=0; both mirrors at parity @ 73902c2 (ade3252 confirmed earlier)
+  - API<33 residual tracked as its own bullet in FOLLOW-UP (exposure accepted, proper old-API fix noted, device is SDK 37 so surface closed here)
+- **Open threads**: Public-site doc wording (owner's call, correcting now-false statement, no new disclosure); external token display (still unverified/inconclusive); real thermal WARN/CRITICAL firing untested (needs actual heat rise)
+- **Do not repeat**: Do not write amendment before negative/positive tests pass (recording a claim, not a fix); do not treat pgrep -f self-match as liveness; do not infer process config from environment when code has defaults; do not treat empty probe as zero (INCONCLUSIVE); do not push tag without -m flag; do not compare origin against stale local snapshot; do not cite label/presentation as mechanism — test observable consequence
