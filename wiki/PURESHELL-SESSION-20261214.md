@@ -107,3 +107,31 @@ cmp app/src/main/assets/bin/sh pureshell-sdk/src/main/assets/bin/sh  # app copie
   `tools/cross_uid_probe.sh`).
 - v1.3.0 decision (shell grew 263→1844 lines; facade frozen).
 - First external embedder LOI — the funding-relevant proof; unchanged by any of the above.
+
+## 8. Addendum (same day, later): cross-document reconciliation
+
+An external review correctly noted the gate checked docs==build-output, not docs==docs.
+Audit of all nine flagged contradictions, resolved against code as ground truth:
+
+| # | Contradiction | Code truth | Resolution |
+|---|---------------|------------|------------|
+| 1 | shell.c lines 1844/1173/929 | 1844 (`wc -l`) | brand/competitive/why updated to 1844; compliance/provenance keep dated milestone history + appended final step |
+| 2 | binary size 32136/46696/38072 | SDK committed rebuilt = 46696, entry 0x24d8 | **Rebuilt SDK binaries from current source** (they predated 919 lines of compound work); gate+docs updated to actuals |
+| 3 | `/tool/shell` endpoint | Does not exist (routes: health/status/tools/tool/<name>/endpoint/shizuku) | why-pureshell example replaced with SDK `run()` + `/health`; api.md documents lab-only tools |
+| 4 | token 16 vs 32 bytes | `NONCE_BYTES=32` (256-bit) | api.md corrected to 32 bytes/64 hex |
+| 5 | token lifetime first-run vs per-run | Per-run: generated every `startIfEnabled`, invalidated on stop | api.md + security.md Controls aligned to per-run wording |
+| 6 | query-string auth | Removed in code (query stripped, header-only) | api.md examples removed; security.md corrected (its own spec section already said removed) |
+| 7 | `/root/<name>.sh` | Lab-only host scripts via SyncService; absent on stock devices | Documented as lab-only in api.md + security.md asset row |
+| 8 | 18/18 vs "13 failing" | Harness 18/18; differential battery 18/24 (case/heredoc/trap remain) | competitive.md roadmap reworded to differential gaps |
+| 9 | API 23+ vs 26+ | `minSdk=26` both modules | competitive.md corrected to 26+ |
+
+Gate extended (`verify_measurements.sh`): cross-doc stale-claim block (1173/38178/API 23/
+13 failing//tool/shell forbidden in current-tense docs), token facts (32 bytes, per-run,
+no first-run/16-byte claims), SDK binary presence per ABI, Gradle wrapper pinned 9.8.0.
+`verify_reproducible.sh` bugs fixed (checked deleted app-assets path; broken untracked
+regex; stale 38072 expectation) — now ALL CHECKS PASSED (one advisory WARN remains:
+SOURCE_DATE_EPOCH not in build.gradle.kts; APK entries already emit 1981 epoch).
+
+New SDK binary verified: conformance 18/18 run directly against it on aarch64.
+CI green on `a114271` (after one transient Kotlin-plugin resolution failure, re-run passed).
+PDFs regenerated for all changed docs.
