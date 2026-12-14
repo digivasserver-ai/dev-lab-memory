@@ -1134,3 +1134,21 @@ The session began with "hay" and quickly moved through: shell command testing (p
 - Do not omit the session_id in the entry header (caller greps for ses_d8f2ec0cfffectOlra0OdlYquf)
 - Do not claim a fix without both negative test (blocked broadcast) and positive control (UI path intact)
 - Do not over-claim the RECEIVER_NOT_EXPORTED flag as covering pre-SDK-33 devices; documented residual applies there
+## 2026-12-14T21:34:00Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected), Shizuku server running, rish returns uid=2000, watchdog supervising 36+ services. Session began with greeting "hi" and immediately pivoted to PureShell project examination, GitHub/GitLab mirror parity, and disk space cleanup. The lab proot is on aarch64 openSUSE Tumbleweed (SM-S721B, r12s, Android 17/SDK 37). Disk was critical at ~90% due to large APK mirror artifacts (.7z/.zip).
+
+**What was asked for:** User intent across 31 turns: examine PureShell project and its SDK capabilities vs documented promises, resolve GitHub/GitLab mirror sync issues, clean up Downloads disk space (large .NFSTheRun-apkvision.7z at 11 GB and GTA-IV .zip at 6.4 GB), understand what PureShell was meant to be (embeddable shell capability, not terminal app), and fit PureShell improvements to the actual SDK path.
+
+**What landed:** 
+- GitHub and GitLab mirrors re-synchronized to `cd47f43000` (0 unpushed against GitLab); memory_sync.sh completed cleanly with parity 0 for both remotes
+- Disk usage reduced from critical (~90%) to ~83% by cleaning /tmp/opencode/se-defence-20261205/ (862 MB), /tmp/opencode/intellij/ (1.5 GB), and other test artifacts
+- `/sdcard/Download` reduced from ~10.4 GB to ~1.8 GB (only backups and small files remain)
+- PureShell SDK gap documented: docs promise `implementation 'com.digivas.pureshell'` → run a shell, but actual `PureShell.run()` uses `/system/bin/sh -c`, not the bundled shell; SDK facade is real (init, run, runStreaming) but terminal UI and shell feature creep are secondary; the product is the embeddable capability
+- pureshell repo commits intact (`f0a7e8b`, `ac30b01`, `ff7e02b`) despite scan/audit overwrites in the memory repo
+- Various shell.c edits performed (arith_add, expand_simple_words, run_exit_trap, sh_exit → run_exit_trap, trap wiring) but these live in the separate `digivasserver-ai/pureshell` repo, not the memory repo
+- Mirror parity restored via `git push` to both GitHub and GitLab; final sync confirmed `git rev-list --count gitlab/master..HEAD` = 0
+
+**Open threads:** PureShell SDK fit-to-purpose — the embeddable capability vs terminal app distinction still needs owner sign-off on whether to proceed with SDK integration or redirect effort. Termux boot setup references ("add to termux boot", "add termux boot to github private repo") from earlier session activity with no confirmation these were executed. Disk monitoring: large APK mirror artifacts re-appear automatically via map_storage_loop; need scheduled cleanup policy.
+
+**Do not repeat:** Do not treat scan/audit overwrites as permanent code loss — the memory repo tracks docs/references, not code commits (actual code in `digivasserver-ai/pureshell`). Do not read empty/probe- killed results as matches (INCONCLUSIVE rule). Do not assume mirror parity without running `git rev-list --count gitlab/master..HEAD` and `git rev-list --count origin/master..master` inside one command. Do not IGNORE the signal-36 trap `trap '' 36` first line of every script; exposure = spawn COUNT, not length. Do not quote disk usage as a fact — it oscillates minute to minute (cap oscillates, build strings are timestamped samples). Do not re-edit PLAYBOOK.md/MEMORY.md without reading prior session entries (known DEFECT id collision risk from parallel sessions).
