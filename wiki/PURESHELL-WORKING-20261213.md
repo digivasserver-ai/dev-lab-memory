@@ -207,3 +207,33 @@ Goal: escape `untrusted_app` (uid u0_a654) to shell uid 2000 inside PureShell.
 - Net: PureShell remains app-uid today; shell-uid is one Shizuku-API
   integration (owner-approved build change) away, with the authorization tap
   still owed by the owner either way.
+
+### RESOLVED 2026-12-14 — own-code Shizuku client works from the app process
+
+Owner directive "try but use own code". No rish, no API dependency: a minimal
+binder client written from the protocol decompiled out of the installed
+Shizuku+ APK (`zj.d` client, server `onTransact`, `he.b` RemoteProcess):
+
+- `PrivClient.kt` (new, pure `android.os.Binder/Parcel`): broadcast
+  `rikka.shizuku.intent.action.REQUEST_BINDER` (flags 32, extras bundle with
+  delivery binder + callingPackage/callingUid) → delivery callback code 1
+  (strongBinder + package string) → attach transact **17**
+  (`attach-api-version=13`, `attach-package-name`) → callback code 2 bundle
+  (`permission-granted`, uid, version, secontext) → if needed permission
+  transact **14** (result via callback code 3) → `newProcess` transact **7**
+  (`cmd[]/env[]/cwd`) → RemoteProcess fds (codes 1/2/3), `waitFor` (4).
+- **Priv** button (MainActivity key row) runs `sh -c id` through it.
+- **VERIFIED on device twice:** `priv_test.log` shows delivery →
+  `attach reply granted=true uid=2000 version=13 secontext=u:r:shell:s0` →
+  `remote process created` → `result exit=0 out=uid=2000(shell) …` (status
+  line screenshot corroborates). Package was **already granted** server-side,
+  so the code-14 dialog path is written but **unexercised** — first denial/
+  fresh-install case will be its test.
+- **Published:** commit `53c0c00` ("feat: own-code Shizuku client
+  (PrivClient) with Priv test button", +230 lines) pushed to public
+  `digivasserver-ai/pureshell` `main`, verified via `ls-remote`.
+- Limits/next: one-shot command runner only — not yet an interactive priv
+  shell session (RemoteProcess streams are pipes: no tty, no winsize, no job
+  control; a priv session mode would be pipe-based and labelled as such).
+  Improvements sourced from the decompiled client, not web search this night
+  (websearch HTTP 402; library base transport error — both INCONCLUSIVE).
