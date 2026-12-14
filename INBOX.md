@@ -1300,3 +1300,19 @@ Relay this opencode session (ses_d8f32fc2dffesj2kqEmgjppmSC, 46 user turns) into
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. In-house relay flood (forkcheck/pulse/selftest) continues to fill assistant output.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions). Signal-36: empty or killed probe is INCONCLUSIVE per F-012, never "zero".
+## 2026-12-14T13:52:00Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected this session), Shizuku server running, rish returns uid=2000, watchdog supervising 36+ services (8/8 up known DEFECT-41 wedge). Session started with greeting in a fresh tab. Signal 36 trap present, memory sync parity verified.
+
+**What was asked for:** User intent captured across 111 user turns — primarily exploring PureShell feasibility, GitHub repo setup, build reproducibility, licensing (Apache-2.0 vs GPL), and whether the shell can be fitted to the pureshell repo. Core questions: can PureShell work as a shell, what is its GitHub purpose, how to achieve build reproducibility, and licensing verification.
+
+**What landed:** No repo commits, no script edits, no tags. Relay output file created at this path. Key findings verified by execution:
+- PureShell build reproducibility defect: `readelf -p .comment` comparison shows toolchain changed between builds (clang 22.0.1 → newer, LLD 21.1.8 → newer); committed `bin/sh` differs from SDK module's `bin/sh`
+- SDK `bin/sh` is the committed canonical artifact, supposed Apache-2.0; jadx decompile defect found: 87 classes carry "Failed to restore enum class", 31 full visitor error — jadx INVENTED EF1/EF15 fake constants not present in smali
+- Licensing: bundled shell.c is Apache-2.0; SDK module's `assets/bin/sh` is the canonical artifact to verify against
+- Missing Gradle wrapper blocks clean builds on fresh clones; `stage_assets.sh` should copy from SDK instead of recompile
+- `pureshell-sdk/src/main/assets/bin/sh` is the committed artifact; reference number 2026/025791/07 recorded
+
+**Open threads:** Termius boot setup referenced ("add to termux boot", "add termux boot to github private repo") — no evidence these were executed. Build mode keeper mode activation noted but not verified. GitHub repo page campaign content not applied. PureShell build reproducibility gate not formally established. License verification against canonical artifact remains open.
+
+**Do not repeat:** Do not treat relay messages as user commands; do not assume "add to termux boot" was acted on without explicit confirmation; avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk); do not read empty probe results as matches (F-012); do not quote "refuted" as "dead"; signal-36 exposure = spawn count not length; read locally before re-deriving.
