@@ -61,3 +61,8 @@ no USB-sysfs descriptor access, no chmod.
 - `/root/bin/ui_nodes` = read-only uiautomator snapshot used to drive the picker.
 - Verify with `content query`/`content read`, never from the copy app's return
   value alone.
+- **TEST USE (VERIFIED):** `/root/bin/test_usb_pureshell_bundle` pulled the debug
+  APK and source tarball back off the USB through the provider: APK SHA-256
+  `d1d7c7ad…f43b9` (same as staged), `unzip -t` = No errors; tarball SHA-256
+  `f377436c…eda03` (same as staged), `tar -tzf` lists 1,747 entries. So the USB
+  files are not just byte-correct but usable.

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Read-only "test use" of the PureShell bundle ON the USB: pull two files back
+# through ExternalStorageProvider, verify hashes and that they are usable.
+trap '' 36
+set -e
+ADB=/root/adb_main.sh
+BASE='content://com.android.externalstorage.documents/tree/B640-081C%3A/document/B640-081C%3A'
+OUT=/tmp/opencode/usb-use-test
+mkdir -p "$OUT"
+$ADB shell "content read --uri '${BASE}apks%2Fpureshell-app-debug-v1.2.0-deepsync.apk'" > "$OUT/app.apk"
+$ADB shell "content read --uri '${BASE}pureshell-source-full.tar.gz'" > "$OUT/source.tar.gz"
+echo "APK  $(sha256sum "$OUT/app.apk" | awk '{print $1}')"
+echo "TAR  $(sha256sum "$OUT/source.tar.gz" | awk '{print $1}')"
+unzip -t "$OUT/app.apk" | tail -1
+tar -tzf "$OUT/source.tar.gz" | head -5
+tar -tzf "$OUT/source.tar.gz" | wc -l
