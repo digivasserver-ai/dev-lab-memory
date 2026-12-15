@@ -247,3 +247,29 @@ CI green on `011e201`.
 **Gap 3 remains honestly open**: only arm64-v8a is runtime-verified; other ABIs are
 build-verified (ELF headers) only. Closing it needs an x86 emulator, which does not
 boot on GitHub runners (no KVM — two timeouts documented in-workflow).
+
+## 13. Addendum 6 (2026-12-15): README front-door claims fixed
+
+External review of the rendered README found four front-page issues; each checked
+against artifacts, fixed, and gated:
+
+1. **Gradle coordinate** said `1.2.0` — no such artifact is resolvable. Published
+   coordinate is `1.2.0-rc4` (mavenLocal proof). README + 5 other docs corrected;
+   gate now forbids bare `pureshell:1.2.0"` in current docs. README states honestly:
+   not yet on Maven Central, mavenLocal() shown.
+2. **"Release (signed)"** — verified TRUE but imprecise: APK is signed with the project
+   debug keystore (`CN=PureShell Debug`, META-INF/DEBUG.RSA present, apksigner OK).
+   README now says exactly that + "re-sign with your own key for distribution".
+3. **Mermaid parse error** — `<br/>` HTML inside node labels broke GitHub rendering.
+   Labels rewritten as quoted strings with `\n` (cylinder in quoted form). Raw README
+   on GitHub now contains zero `<br/>` in the diagram.
+4. **2197 lines** — confirmed correct (`wc -l -c` = 2197 / 77,384; gate asserts both).
+   No drift; the reviewer asked for the check, it passed.
+
+Structural fix in the same pass: README had a duplicated `## API Reference` heading and
+mixed the demo app's HTTP API with the SDK surface. Now separated explicitly — SDK API
+(`PureShell.*`, frozen `api.txt`) vs demo-app HTTP API (`:app` deepsync service, not part
+of the SDK) — and a stale "auto-generated on first run" token line corrected to per-run.
+
+CI green on `52407e4` (Verify + Pages); live README verified (0 `<br/>`, rc4 coordinate,
+demo-app labeling, debug-keystore wording all present on GitHub).
