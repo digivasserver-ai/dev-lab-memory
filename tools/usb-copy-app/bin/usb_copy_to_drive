@@ -1,0 +1,18 @@
+#!/bin/bash
+# Install/launch the minimal DocumentsProvider copier, then show its log.
+# Source bundle: /sdcard/Download/PURESHELL-MULTIVERSION-20261215
+# Target: USB public volume B640-081C via ExternalStorageProvider.
+trap '' 36
+set -e
+ADB=/root/adb_main.sh
+APK=/root/usb-copy-app/app/build/outputs/apk/debug/app-debug.apk
+[ -f "$APK" ] || { echo "APK missing: $APK" >&2; exit 2; }
+/root/devscope/devscope.py r12s --class state >/dev/null || exit 1
+$ADB install -r "$APK" 2>&1 | tail -1
+$ADB shell pm grant dev.digivas.usbcopy android.permission.READ_EXTERNAL_STORAGE 2>/dev/null || true
+$ADB shell pm grant dev.digivas.usbcopy android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null || true
+$ADB shell appops set dev.digivas.usbcopy MANAGE_EXTERNAL_STORAGE allow
+$ADB shell am force-stop dev.digivas.usbcopy
+$ADB logcat -c
+$ADB shell am start -n dev.digivas.usbcopy/.MainActivity
+echo "launched; log with: $ADB logcat -d -s USBCOPY:I"

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Compatibility entry point: the shell cannot access /mnt/media_rw/B640-081C
+# (uid 2000, no external_storage group, SELinux Enforcing). The real copy uses
+# the DocumentsProvider app: /root/bin/usb_copy_to_drive
+# Evidence: /root/artifacts/pureshell-multiversion-20261215/USB-COPY-VERIFIED.md
+trap '' 36
+exec /root/bin/usb_copy_to_drive "$@"
