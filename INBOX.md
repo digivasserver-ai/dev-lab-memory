@@ -1419,3 +1419,14 @@ Do not repeat:
 **Open threads:** Termux boot GitHub private repo connection referenced but not confirmed landed. Supervisor functional but not yet supervising live services beyond initial check.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-08T08:30:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected this session), Shizuku server running, rish returns uid=2000, watchdog running with services up but wedging after first full pass (known DEFECT-41). Session started with build-oriented queries and was dominated by in-house relay messages (forkcheck/pulse/selftest channel ops) and system-update auto-scans of MASTER_MAP.md. The lab device is SM-S721B r12s, Android 17/SDK 37, inside Termux proot.
+
+**What was asked for:** User intent captured in 5 non-relay messages: "hi", "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private repo". Session focused on build/keeper mode setup and GitHub private repo connections, but was largely relay-noise dominated.
+
+**What landed:** No repo commits or script edits in this session. Assistant messages consisted of 2342+ in-house relay forwards (forkcheck/pulse/selftest channel ops) and system-update auto-scans. No files written, no scripts changed, no tags committed. The 5 user messages stand as the only concrete intent recorded.
+
+**Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. Relay flood masking real user intent.
+
+**Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
