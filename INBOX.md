@@ -1531,3 +1531,41 @@ Do not repeat:
 - Do not skip trap '' 36 first line on any new script (F-010)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-15T11:54:24Z — relayed from hi (ses_d8f32fc2dffesj2kqEmgjppmSC)
+
+- **Context**: Session started with "hi" about PureShell; lab on SM-S721B r12s, Android 17/SDK 37, proot aarch64 openSUSE; PureShell GitHub repo digivasserver-ai/pureshell under review.
+- **What was asked**: Improve/pure shell GitHub presence; assess build reproducibility; add campaign/MPC section to README; evaluate SDK/wrapper needs; check patent status (CIPC 2026/025791/07).
+- **What landed**: CI confirmed green on commit 91c03f3 (Verify PureShell + Deploy to GitHub Pages success); readelf -p .comment comparison identified toolchain drift as reproducibility blocker; Gradle wrapper added; stage_assets.sh fixed to copy from SDK; four false/unverified README claims resolved and fixed; GitHub repo metadata updated; CIPC company registration confirmed (not a patent application).
+- **Open threads**: Whether SDK assets need real root for full clean build; full apk publish path; patent vs company-registration distinction; graduate from campaign MVP to full H2T MPC integration.
+- **Do not repeat**: Do not re-read working-tree state vs HEAD blob as reproducibility test (the session learned the hard way); do not treat CI "success" as proof of artifact integrity without HEAD-blob verification; do not omit Gradle wrapper when sharing fresh clones.
+## 2026-12-15T12:12:33+00:00 — relayed from hi (ses_d86705730ffeoewOGbAtdrVdph)
+
+**Context for a fresh context:**
+- Lab active: memory layer, MASTER_MAP.md, loop_watchdog.sh supervising 36 services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Session started as a relay handoff with greeting messages
+
+**What was asked for:**
+- User initiated with "hi" and requested to "take a look around the lab"
+- Project: pure shell — user wanted to locate studies
+- Minimal opener to test or initiate relay between opencode tabs
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (2 user turns)
+- Relay handoff entry written to this file per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: session onboarding with greeting-only content and pure shell study location request
+
+**Open threads:**
+- Pure shell studies location not yet explored
+- Model availability (ollama/qwen2.5:0.5b) not verified in this session
+- GitHub mirror token rotation still owed (DEFECT-66), GitLab token expired (DEFECT-68)
+- Library base service status (was down at session start, was started during session)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not treat killed probe as conclusive (F-012)
