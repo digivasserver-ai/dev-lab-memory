@@ -1472,3 +1472,17 @@ Do not repeat:
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-15T09:18:17Z — relayed from hi (ses_d8708ec12ffeZ1siS80RKJIi2D)
+
+- Context for a fresh context: Lab in normal state; last savepoint 2026-12-04_210424; GitHub/LabLab mirrors at parity (c67adfee); 39/39 watchdog services up; memory layer v3 active; cpu cap oscillating 1.44–3.11 GHz; /tmp is f2fs, not tmpfs.
+- What was asked for: greeting-only session; user said "hi" followed by two periods; no specific task or tool request.
+- What landed: no files written, no scripts changed, no commits, no tags; handoff entry created at /root/relay_out/ses_d8708ec12ffeZ1siS80RKJIi2D.md (rc=0).
+- Open threads: none — session ended after greeting; no unfinished work.
+- Do not repeat: no prior work to avoid; this was a pure hello with no repeatable actions or findings.
+## 2026-12-15T00:00:00Z — relayed from hi (ses_d870367d9ffeUgnqO1CUr5BTXZ)
+
+- **Context for a fresh context:** Lab adb transport UP (paired+connected), Shizuku server running, rish returns uid=2000, watchdog supervising 36+ services with known DEFECT-41 wedge after first full pass. Fresh opencode tab with no prior state.
+- **What was asked for:** User sent "hi" — a minimal greeting/opener to test or initiate relay between opencode tabs.
+- **What landed:** Relay output file created at /root/relay_out/ses_d870367d9ffeUgnqO1CUr5BTXZ.md; no scripts changed, no commits, no tags, no verified facts beyond the handoff entry itself. Session message "hi" recorded in opencode.db session_message table.
+- **Open threads:** None — this was a minimal greeting with no substantive work. The next session may reference this context or extend the relay.
+- **Do not repeat:** In-house relay flood fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume minimal openers carry implicit work context.
