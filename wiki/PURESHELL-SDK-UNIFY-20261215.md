@@ -1,8 +1,15 @@
 # PureShell SDK unification (2026-12-15, VERIFIED build/gate/publish-local)
 
-Executed the review's defect plan (P0×3 + P1×2) in `/root/pureshell`, commit
-`7d05095`, pushed to `main` (CI runs 49600304392 Verify incl. arm leg +
-49600304438 Pages queued at write time).
+Executed the review's defect plan (P0×3 + P1×2) in `/root/pureshell`, commits
+`7d05095` (unify) + `80d3e57`/`002e463`/`4030031`/`3ecc891` (ARM CI iterations)
++ `65e0248` (doc-currency + rc1 APK), all pushed to `main`. **CI fully green:
+run 49613544106** (Verify Measurements ✓, Verify Bundled Shell arm64 ✓,
+pages-deploy ✓). Two earlier ARM-leg failures diagnosed and fixed en route:
+arm image preinstalls no Android SDK (install step added, then rescoped away);
+AGP aapt2 linux artifact is x86_64-only; committed Android ELF needs
+`/system/bin/linker64` (ENOENT on Ubuntu) — so the ARM leg compiles `shell.c`
+with host `cc` and runs conformance+differential on the glibc build (18/18 +
+24/24 locally verified first); the Android ELF itself stays lab/device-verified.
 
 ## What landed
 
@@ -58,11 +65,12 @@ Executed the review's defect plan (P0×3 + P1×2) in `/root/pureshell`, commit
 - **Not on Maven Central yet:** no OSSRH/GPG secrets in lab; upload needs
   owner-provided CI secrets (`OSSRH_*`, `SIGNING_*`) on a `v*` tag.
 - **APK production signing key is owner material** — not generated/faked.
-  `debug.keystore` remains tracked for the disclosed demo APK only; hosted
-  `docs/apks/pureshell-v1.2.0-rc4.apk` still lags the rc1 bump (rebuild for
-  front-door currency).
+  `debug.keystore` remains tracked for the disclosed demo APK only. Hosted
+  APK rebuilt as `docs/apks/pureshell-v1.3.0-rc1.apk` (858,827 B, signed
+  CN=PureShell Debug, verified) and README now points at it (859 KB); gate
+  derives EXPECTED_VERSION from the SDK publication version and asserts
+  SECURITY.md `1.3.x (current)` + README APK filenames match.
 - **On-device runtime of the unified build not re-verified this session**
-  (build+gate+sample proven; no install performed). CI arm leg result
-  pending at write time.
+  (build+gate+sample+CI proven; no install performed).
 - `app/src/main/c` remains the native source home while prebuilts live in
   the SDK — moving C sources into the SDK is a follow-up, not done here.
