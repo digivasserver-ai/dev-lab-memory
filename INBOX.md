@@ -1498,3 +1498,36 @@ Do not repeat:
 **Open threads:** The session ended as a passive relay with no unfinished development work. The initial build-mode/termux-boot intent was noted but not acted upon beyond the relay receiving. No deliberate non-fixes were recorded; the session simply terminated after receiving the final thermal alarm at 10:31:40Z.
 
 **Do not repeat:** This session was a relay-only pass — do not expect or initiate development actions from in-house relay data. The initial user messages ("fix", "build mode keeper mode active", "add to termux boot") were session-start markers, not development instructions. Thermal alarm and forkcheck data are internal lab communication, not user intent. Future sessions should distinguish relay data from actual asks.
+## 2026-12-15T11:00:00Z — relayed from hi (ses_d870367d9ffeUgnqO1CUr5BTXZ)
+
+**Context for a fresh context:**
+- Lab active: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, GitHub+GitLab mirrors in sync
+- Tailscale 100.76.192.70, signal-36 protections (trap '' 36) in place per F-010
+- Session started with smart watch connection queries
+
+**What was asked for:**
+- User reported a smart watch (MOY-53V3-2.0.0, Device ID: 38:3F:50:39:D5:76) connected via "volanatio fit" to the Samsung relay
+- Asked to establish a link to the device
+- Queries about whether the device is Android
+- Device has no ports observed
+- Requests to get the app working and using sandbox apps
+- Interest in syncing the watch with custom software (GitHub VK-GL-CTS link)
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (16 user turns)
+- Relay handoff entry written to /root/relay_out/ses_d870367d9ffeUgnqO1CUr5BTXZ.md per house style (INBOX.md)
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: smart watch connection setup and device link establishment
+
+**Open threads:**
+- Smart watch Android compatibility and app integration
+- Establishing ADB/link connection to the watch device
+- Custom software sync for the watch (VK-GL-CTS reference)
+- Whether the watch can be used with the lab's Samsung relay setup
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
