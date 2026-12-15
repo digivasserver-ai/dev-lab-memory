@@ -1,9 +1,9 @@
-# LATEST scan 4802 @ 2026-12-15T01:31:50+00:00
+# LATEST scan 4803 @ 2026-12-15T07:08:49+00:00
 
-terminal: /root/sessions/terminal_4802_20261215_013150.md
+terminal: /root/sessions/terminal_4803_20261215_070849.md
 
 ## disks
-- /: 183G/225G (82%)
+- /: 181G/225G (81%)
 - /dev: 2.5M/2.7G (1%)
 - /linkerconfig/ld.config.txt: 1.4M/3.4G (1%)
 - /vendor: 1.3G/1.3G (100%)
@@ -11,6 +11,6 @@ terminal: /root/sessions/terminal_4802_20261215_013150.md
 - /product: 1.6G/1.6G (100%)
 - /odm: 676K/676K (100%)
 - /apex: 32K/3.4G (1%)
-- /sdcard: 183G/225G (82%)
+- /sdcard: 181G/225G (81%)
 
 ## .deb
