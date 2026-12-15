@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-15T15:41:35+00:00 | scan_id=4857
+Updated: 2026-12-15T15:53:19+00:00 | scan_id=4860
 
 ## Disks
 
@@ -16,12 +16,12 @@ Updated: 2026-12-15T15:41:35+00:00 | scan_id=4857
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 184G | 41G | 82% | /sdcard |
 
-## /sdcard/Download (102 entries)
+## /sdcard/Download (103 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 102 files, 1871116343 bytes
-- `.gz`: 20 file(s), 1576134024 bytes
+- total: 103 files, 2058582904 bytes
+- `.gz`: 21 file(s), 1763600424 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
 - `.apk`: 5 file(s), 68647621 bytes
 - `.mht`: 4 file(s), 5318906 bytes
@@ -42,7 +42,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.other`: 3 file(s), 8755 bytes
 - `.csv`: 2 file(s), 5042 bytes
 - `.md`: 2 file(s), 4435 bytes
-- `.jsonl`: 1 file(s), 3624 bytes
+- `.jsonl`: 1 file(s), 3785 bytes
 - `.json`: 2 file(s), 634 bytes
 - `.sh`: 1 file(s), 607 bytes
 - `.data`: 1 file(s), 32 bytes
@@ -50,8 +50,8 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - size rank 1: 268867269 bytes (modified 2026-12-13T05:38:37+00:00)
 - size rank 2: 255718725 bytes (modified 2026-12-13T03:45:22+00:00)
 - size rank 3: 211122614 bytes (modified 2026-12-05T15:29:36+00:00)
-- size rank 4: 132568160 bytes (modified 2026-12-05T20:19:08+00:00)
-- size rank 5: 100746708 bytes (modified 2026-12-05T10:09:40+00:00)
+- size rank 4: 187466400 bytes (modified 2026-12-15T15:45:30+00:00)
+- size rank 5: 132568160 bytes (modified 2026-12-05T20:19:08+00:00)
 
 ## .deb highlight
 
@@ -59,7 +59,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_4857_20261215_154135.md
+- latest terminal_md: /root/sessions/terminal_4860_20261215_155319.md
 - subfolder: /root/sessions/
 
 ## Notes
