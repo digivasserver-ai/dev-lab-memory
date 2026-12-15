@@ -1647,3 +1647,13 @@ Do not repeat:
 **Open threads:** Code quality judgement beyond badges remains open — next session may continue code review. Conformance pass is confirmed but deeper API analysis pending. No scripts changed or commits tagged.
 
 **Do not repeat:** Do not treat conformance badge counts as full quality assurance — 18/18 and 24/24 pass only the documented gate, not arbitrary code quality. Do not re-run conformance without the `trap '' 36` signal guard. Do not assume PureShell SDK binary sizes are immutable; they are verified against docs but the SDK rebuild path was not exercised this session.
+## 2026-12-15T18:27:39Z — relayed from Hi (ses_d858e91fdffedz5BpeZZru3PZa)
+
+- Session focused on publishing to Sonatype Central Portal after OSSRH EOL (2025-06-30)
+- Search confirmed OSSRH dead; compatibility endpoint `https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/` is the lowest-change path
+- Edited `pureshell/pureshell-sdk/build.gradle.kts`: replaced dead OSSRH URL with compatibility endpoint, updated comment documenting Portal User Token credentials (old OSSRH tokens return 401 by design)
+- Added manual handoff step to `.github/workflows/verify.yml`: `POST /manual/upload/defaultRepository/com.digivas.pureshell?publishingType=USER_MANAGED` after Gradle deploy, using same Portal token pair (`OSSRH_USERNAME`/`OSSRH_PASSWORD` env vars)
+- Updated `PUBLISHING.md Route A` section: documents the handoff requirement (`USER_MANAGED` stops at VALIDATED for manual Portal Publish click) and the automated alternative (`io.github.gradle-nexus.publish-plugin` + `closeAndReleaseSonatypeStagingRepository`)
+- Committed changes: 3 files modified, 48 insertions, 29 deletions — `publish-maven` CI job now runs two steps: Gradle deploy + manual handoff curl; without handoff, upload succeeds but Portal never sees the deployment
+- Key verified fact: `ossrh-staging-api.central.sonatype.com` is the live compatibility service; old `s01.oss.sonatype.org` returns 402/404
+- Open thread: first real publish needed to confirm credentials work and handoff moves deployment visible in Portal; gradient alternative (`gradle-nexus.publish-plugin`) to adopt only if hand-rolled handoff proves flaky
