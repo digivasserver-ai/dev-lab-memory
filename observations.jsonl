@@ -30440,3 +30440,8 @@
 {"ts": "2026-12-16T08:46:24Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
 {"ts": "2026-12-16T08:46:24Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
 {"ts": "2026-12-16T08:46:24Z", "category": "meta", "content": "Observation confidence stable: 0.95", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-16T08:51:36Z", "category": "resource", "content": "Disk usage at 84% \u2014 approaching capacity", "confidence": 0.9, "type": "warning", "version": "2.0"}
+{"ts": "2026-12-16T08:51:36Z", "category": "service", "content": "Watchdog running \u2014 43 supervised services monitored", "confidence": 0.99, "type": "status", "version": "2.0"}
+{"ts": "2026-12-16T08:51:36Z", "category": "git", "content": "Memory repo has uncommitted changes", "confidence": 0.99, "type": "info", "version": "2.0"}
+{"ts": "2026-12-16T08:51:36Z", "category": "mcp", "content": "MCP servers detected: 1 processes", "confidence": 0.9, "type": "status", "version": "2.0"}
+{"ts": "2026-12-16T08:51:36Z", "category": "network", "content": "External network unreachable", "confidence": 0.95, "type": "warning", "version": "2.0"}
