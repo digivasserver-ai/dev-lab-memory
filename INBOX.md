@@ -1668,3 +1668,10 @@ Do not repeat:
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. Kazang app reverse engineering intent (endpoints/products) not followed through. Screenshot data extraction method not resolved. Relay communication pattern "full sudo" not operationally established.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions). Do not read a null/empty result as a match (F-012).
+## 2026-12-16T00:04:51Z — relayed from hi there (ses_d83d9fc29ffeIj02Eg7dY9MsX2)
+
+- Context for a fresh context: not determinable from session data alone
+- What was asked for: two greeting messages ("hi there", "ghi th"); no lab work or device automation requested
+- What landed: no files written, no scripts changed, no commits, no verified facts
+- Open threads: none — session ended after two user turns with no follow-up work
+- Do not repeat: this was a brief greeting-only session; no dead ends or corrections apply
