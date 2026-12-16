@@ -2032,3 +2032,14 @@ Do not repeat:
 - Don't forget the GitHub Actions tag trigger limitation: `on.push.branches: [main]` prevents tag pushes from triggering the workflow; this was a real defect found and fixed in verify.yml (remove or adjust that restriction)
 - Don't leave plaintext secret values in /tmp or shared storage; the PDF on /sdcard was a close call — owner deletion approved, treat /tmp/opencode similarly ephemeral
 - Don't run pre-flight or signing operations without confirmed SIGNING_PASSWORD in central.env — deterministic failure; the pre-flight check will not proceed without it
+## 2026-12-15T13:24:05Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context:** Lab in build/relay mode; session started with "hi", "fix", "build mode keeper mode active"; termux boot and GitHub private repo configured; DevLab Supervisor build script generated from paste; thermal alarms (status 2 MODERATE/3 SEVERE) prevalent throughout the session; in-house relay messages (forkcheck, thermal-alarm) dominated assistant output.
+
+- **What was asked for:** User intent: "hi" opener, "fix" issue resolution, build mode keeper activation, "add to termux boot" setup, "add termux boot to github private repo" connection, relay to build mode tab using ses_e11f60ab2ffeLSE9bTWVAtWW8b, and "take a look at the Lab for Project pureshell" (turn 1763).
+
+- **What landed:** DevLab Supervisor build script created from the paste content (Turn 6); in-house relay configured with build tab session ID; PureShell project examined (noted "take a look at the Lab for Project pureshell"); no git commits or script edits to the memory repo; thermal alarms monitored and reported; session relay established.
+
+- **Open threads:** PureShell project deep dive not completed — session only noted the project; relay sustainability for extended operations; whether "add to termux boot" was fully acted on or just noted; thermal management during extended build operations.
+
+- **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early; do not treat relay messages as user commands; do not assume "add to termux boot" was acted on without explicit confirmation; avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
