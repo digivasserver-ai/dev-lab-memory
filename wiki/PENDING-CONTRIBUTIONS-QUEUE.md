@@ -173,3 +173,37 @@ pushes and irrelevant to the route a contribution actually uses.
 the draft it would carry was refuted. A working pipeline does not make a stale claim true.
 The order is: re-measure → rewrite → verify the draft against the current docs → then the
 proven five commands above.
+
+## Current state, re-verified 2026-12-16 (owner ask: "continue contributions")
+
+### Content: all three drafts refreshed against today's upstream + device state
+
+| target | live state | draft | sha256[:16] | change |
+|---|---|---|---|---|
+| `jackpal/gateway` | **#52 CLOSED as fixed** — jackpal implemented the netlink fallback in **v1.2.2** (2026-11-26), issue closed 2026-11-30 | `drafts/gateway-android-issue.md` (NEW issue, replaces the obsolete #52 comment `gateway-52.md`) | `d203118d4719b319` | Live-tested v1.2.2 on this device: the fallback works on Linux but **cannot find Android's default gateway in ANY environment** — `parseLinuxNetlinkDefaultRoutes` requires `table == rtTableMain`, Android's default is policy-table tagged (`RTA_TABLE=1055`, `rtm_table` saturated at 252/RT_TABLE_COMPAT) and gets parsed-then-discarded. Inside the proot the failure misreports as "can't access /proc/net/route". IPv6 works (asymmetry). The Nov "netlink replies dropped in sandbox" claim is **REFUTED today** (bogus-type control got its NLMSG_ERROR; dump returns 796 bytes) and is NOT in the new draft. Probe sources + hashes: `/root/artifacts/upstream-contributions/2026-12-16/` |
+| `termux/proot-distro#567` | **open**, 19 comments, unchanged since 2026-11-09 | `drafts/proot-distro-567.md` (rewritten) | `7c4a48c71bf34052` | The refuted "pinned at 1.536 GHz" numbers are gone; rewritten to the durable finding — **a cap figure is a timestamped sample** — with today's live sample (22:55 UTC: cpu0 1728000/1959000, cpu4/7 2304000, `low_power=1`, `restricted=1,1`, `energy_aware`; the cap moved again since this morning). Both /proc traps re-verified. |
+| `nohajc/termux-adb#43` | **open**, 12 comments, last activity 2025-12-17; README (52 lines) has **no** environment-check section — gate 2 holds | `drafts/termux-adb-43.md` (refreshed) | `06a865b7fc43cbb5` | Both facts re-verified 2026-12-16. One correction: the `ss` citation replaced with `getprop service.adb.tcp.port` (ss returns EMPTY inside a proot — `/proc/net/tcp` denied — and an empty probe is not evidence). |
+| `termux/termux-tasker` | 4 candidates probed 2026-11-27 | none | — | **Deprioritized**: candidate scores ≤ 0, question-type issues (#24 checkbox question, #110 usage question) — no evidence-backed contribution angle. Re-probe only if a real defect appears. |
+
+### Credential: the 12-04 conclusion needs one precision added
+
+The 12-04 test proved fork→branch→push→PR end-to-end **on our own repo**. What it did not
+(and cannot) prove is the final step on a THIRD-PARTY base: `POST /repos/{base}/pulls` acts
+on the base repo, and a fine-grained PAT **cannot be granted any permission on a repository
+its owner does not administer** — that is inherent to the token class, not a scoping
+mistake. Today's permissions check confirms all three targets are `{"pull":true,"push":false}`.
+
+So the accurate state is: **push-to-fork works; issue/comment/PR-create on upstream does
+not.** The unblock remains one owner action, ~30 s, and the 11-27 doc's option 2 is the
+right one: a **classic PAT with `public_repo` scope** (works across all public repos
+regardless of ownership) into `/root/.profile` only. A fine-grained PAT cannot be extended
+to third-party repos at any scope.
+
+### What posting looks like once the credential lands (order matters)
+
+1. `gateway-android-issue.md` — NEW issue (highest value: verified mechanism + fix directions in a just-released version; the maintainer was responsive on #52 — implemented within a day of the suggestion)
+2. `proot-distro-567.md` — comment (issue open, content re-measured today)
+3. `termux-adb-43.md` — comment (issue open a year, README suggestion still novel)
+
+All three carry their own reproduction and current-date verification; none claims anything
+not measured today.
