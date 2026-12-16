@@ -69,3 +69,15 @@ decrypt AES at all (`NotImplementedError`), so a candidate password test there i
 not a rejection; and `git fetch gitlab` in a shell without credentials fails, so a
 `rev-list --count gitlab/master..master` of 0 from stale tracking refs proves nothing - use the
 API or a token-bearing command.
+
+## RESOLVED (observed 2026-12-16 ~10:57Z) — cause of restoration NOT established here
+
+Live re-check during the rish-relay memory sync: `glab auth status` reports
+"Logged in to gitlab.com as digivas.server (GITLAB_TOKEN)" and a real push landed —
+`glab api .../branches/master` returns **b1e39a689**, matching local and GitHub. So the
+GitLab mirror is healthy and at parity again. HOW the credential was restored (owner
+swapped a new PAT vs the old one refreshing) is NOT verified from this side — the token
+value was never inspected, only its live effect. Recorded as an observed recovery, not a
+claimed fix. Parity method that works here: the live API call (`glab api`), never a
+`rev-list` against stale tracking refs and never `git ls-remote gitlab` from a shell
+without GIT_ASKPASS (that fails "could not read Username" and reads as a dead mirror).
