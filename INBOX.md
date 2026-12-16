@@ -1845,3 +1845,39 @@ Do not repeat:
 **Open threads:** Publishing method choice (compatibility API vs plugin) remains unresolved — requires owner account check which publishing route the `com.digivas.pureshell` namespace supports. README/SECURITY.md alignment (rc4/rc1 APK version mismatch, header-only auth correction, per-run token rotation) not verified in this session. Signal-36 protections confirmed in place. Mirror parity not tested (no git commits made).
 
 **Do not repeat:** Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012). Do not skip trap '' 36 first line on any new script (F-010). Do not manufacture findings to seem useful — write "not determinable" if not evident from data. Do not assume mirror parity without running `memory sync` and checking both remotes. Do not treat exit status 164 (signal 36) as a clean exit; retry in parent shell. Do not read an empty or killed probe as a match — it is INCONCLUSIVE, never "zero".
+
+## 2026-12-16T12:01:49Z — relayed from hi (ses_d81b9d4f4ffe0FncBII5iC62F9)
+
+**Context for a fresh context:**
+- Lab was running with memory layer, MASTER_MAP.md, and loop_watchdog.sh supervising 36+ services
+- Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- Signal-36 protections (trap '' 36) in place per F-010, GitHub+GitLab mirrors in sync (DEFECT-58 parity fix applied 2026-12-04)
+- Session started as a relay handoff with 18 user turns spanning PureShell discussion, GPG key reconciliation, and publishing workflow questions
+
+**What was asked for:**
+- User initiated with "hi" and asked to look at a portfolio piece called "pureshell" on their GitHub repo
+- Session covered PureShell patent review, Apache-2.0 shell SDK assessment, metrics (15,067 commits, 304 wiki docs, 50 defects, 613 VERIFIED lines, 43/43 services up)
+- GPG key management: two keys reconciled, Key 2 (9BDEB66A2EC2499A080694768A9B03043F94A775) with hello@digivas.io email confirmed for use
+- Publishing workflow: CI route (5 secrets in root-only file, gh secret set, delete/re-push tag) vs Manual Portal route (upload bundle, click Publish); Central Portal credential still needed
+- File download from downloads.apache.org (279 KB)
+- Session ended at shell prompt u0_a386@localhost ~$
+
+**What landed:**
+- User turns extracted from /root/.local/share/opencode/opencode.db session_v2 table: 18 user messages recorded (timestamps 1797097117545 to 1797100861209)
+- Relay handoff entry written to /root/relay_out/ses_d81b9d4f4ffe0FncBII5iC62F9.md per house style
+- Session_id ses_d81b9d4f4ffe0FncBII5iC62F9 verified present in opencode.db
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- Verified: session message texts captured, GPG key fingerprints noted (BA930BAA197DE1D03D7F6DE2CF0012E9FD3E82B7 vs 9BDEB66A2EC2499A080694768A9B03043F94A775)
+
+**Open threads:**
+- PureShell publish pathway unresolved — CI route needs 5 secrets (Central Portal token + GPG keypair) in root-only file, Manual Portal route needs owner upload + credential; Portal credential not yet provided
+- GPG key reconciliation: Key 2 confirmed for hello@digivas.io, but which key to use for future signing still pending owner decision
+- Central Publishing: whether publishingType=USER_MANAGED stops at VALIDATED (CI finishes) or requires manual Publish click not determined
+- No further opencode session activity after turn 18; next session should continue from this captured state
+
+**Do not repeat:**
+- Do not re-read an empty result as a match (F-012: INCONCLUSIVE, not zero)
+- Do not treat killed probe as conclusive (F-012)
+- Do not omit the session_id in the entry header (caller greps for it)
+- Do not re-attempt GPG passphrase regeneration — losing passphrase does not force new keypair (gpg --change-passphrase available)
+- Do not treat a pgrep -f self-match as liveness (F-039: stale pidfile / dead process distinction)
