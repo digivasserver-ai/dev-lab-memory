@@ -56,6 +56,7 @@ anything whose function the lab neither calls nor audits.
 | LAB-A31 | `org.mian.gitnex` | 15.0.0 | GitNex — GitLab client | app UI | 9 granted |
 | LAB-A32 | `com.microsoft.launcher` | 6.2604 | **current HOME/launcher** | HOME intent | 29 granted incl. CONTACTS |
 | LAB-A33 | `com.microsoft.emmx` | 153.0.4234 | **current default browser** | VIEW+http | 36 granted |
+| LAB-A35 | `com.arslan.shizuwall` | 4.7.2 (56) | **ShizuWall — per-app firewall (no root)**: shell-uid `SystemDaemon` on 127.0.0.1:18522 via LADB/Shizuku; started+verified 2026-12-15. See `wiki/SHIZUWALL-DAEMON-AND-LADB.md`. | Shizuku API + LADB daemon | 13 granted incl. INTERNET, QUERY_ALL_PACKAGES, FOREGROUND_SERVICE_SPECIAL_USE, USE_BIOMETRIC, moe.shizuku.manager.permission.API_V23 |
 | LAB-A34 | `com.sysreadout.app` | 0.2.4 | **Launcher with system monitor** — pinned apps, CRT terminal readout, 52 status rows, Shizuku-dependent system monitoring, gestures, presets. See `wiki/SysReadout-Launcher.md` for details. | HOME intent | 29 granted incl. QUERY_ALL_PACKAGES, READ_PHONE_STATE, ACCESS_NETWORK_STATE, CHANGE_WIFI_STATE, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, BLUETOOTH_CONNECT, READ_PHYSICAL_ACTIVITY, SET_ALARM, REQUEST_DELETE_PACKAGES, EXPAND_STATUS_BAR, SET_WALLPAPER, INTERNET, USAGE_ACCESS, NOTIFICATION_ACCESS, ACCESSIBILITY (lock service), LOCATION, PHYSICAL_ACTIVITY, BLUETOOTH (Android ≤ 11) |
 
 ### Removed from scope — 10 packages uninstalled 2026-10-09 (user-approved)

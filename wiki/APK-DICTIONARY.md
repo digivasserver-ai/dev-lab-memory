@@ -519,6 +519,10 @@ and define exactly what each module will call once root exists.
 
 ## ShizuWall-4.6.4.apk
 - package: `com.arslan.shizuwall` — v4.6.4 (49) — 16371238 bytes
+- NOTE (2026-12-15): the live installed build is now **4.7.2 (56)**; daemon/LADB
+  operation and the pairing-port trap are documented in
+  `wiki/SHIZUWALL-DAEMON-AND-LADB.md`. The analysis below is of the on-disk
+  4.6.4 APK as originally catalogued.
 - entries: 1035
 - permissions (16): android.permission.QUERY_ALL_PACKAGES, android.permission.POST_NOTIFICATIONS, android.permission.RECEIVE_BOOT_COMPLETED, android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.FOREGROUND_SERVICE, android.permission.FOREGROUND_SERVICE_DATA_SYNC, android.permission.FOREGROUND_SERVICE_SPECIAL_USE, android.permission.SYSTEM_ALERT_WINDOW, android.permission.USE_BIOMETRIC, android.permission.WAKE_LOCK, com.arslan.shizuwall.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, moe.shizuku.manager.permission.API_V23, android.permission.WRITE_EXTERNAL_STORAGE, android.permission.READ_PHONE_STATE, android.permission.READ_EXTERNAL_STORAGE
 - intent actions (29):
