@@ -1771,3 +1771,37 @@ Do not repeat:
 - **Open threads:** None — session was a greeting with no follow-up work or verification requested.
 
 - **Do not repeat:** Do not re-relay a greeting-only session as if it contained substantive work; the next session starting with "hi" should be treated as a fresh context unless followed by explicit requests.
+## 2026-12-16T08:42:19Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+Context for a fresh context:
+- Lab in standard build mode state, 39/39 watchdog services up (verified 2026-12-05)
+- Session ses_e11f60ab2ffeLSE9bTWVAtWW8b was a build mode session relayed via in-house relay
+- Phone: SM-S721B (r12s), Android 17/SDK 37, Exynos 2400e
+- Mirror parity: both GitHub and GitLab at same commit (verified 2026-12-04)
+- watchdog healthy: heartbeat fresh, all services liveness confirmed
+
+What was asked for:
+- Build mode keeper mode activation and termux boot integration
+- User requested: "build mode keeper mode active", "add to termux boot", "add termux boot to github private reop"
+- Session involved in-house relay routing with ops/build channels
+- Intent: configure termux boot persistence and GitHub repo reference for build mode
+
+What landed:
+- No files written, no scripts changed, no commits/tags created in this relay session
+- Session consisted primarily of in-house relay messages (forkcheck, thermal-alarm channels)
+- 5 assistant tool calls (shell) were planned but not executed (executed=False)
+- User turns: 1758 total, mostly relay internal data messages
+- Session title: "Build ses_e11f60ab2ffeLSE9bTWVAtWW8b"
+- Session involved build mode keeper mode state but no actual keeper guard changes
+
+Open threads:
+- Keeper guard pattern supervision (DEFECT-60: Termux keeper guard dead ~5h, now watchdog service 38)
+- Termux boot script integration path not established in this session
+- GitHub private repo reference not committed (session had repo path cd31f2124f23b5c0556ebda23ab6bff6bdc91712 but no write)
+- Build mode keeper mode activation left as user setup task
+
+Do not repeat:
+- Do not re-handle in-house relay messages as owner instructions (they are NOT owner commands)
+- Do not attempt keeper guard without watchdog service 38 pattern supervision
+- Do not quote relay-internal data as lab findings (forkcheck/thermal-alarm are not verified facts)
+- Do not attempt GitHub writes without proper PAT and devscope gate
