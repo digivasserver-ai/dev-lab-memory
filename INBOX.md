@@ -1905,3 +1905,39 @@ Do not repeat:
   - Do not quote mirror parity from a stale local snapshot — always fetch both sides inside one command (F-016b).
   - Do not write savepoint tags without `-m` flag (F-012: tag failure from editor hang).
   - Do not assume `enabled=0` means disabled; it is DEFAULT on this device (F-041).
+## 2026-12-16T13:42:00Z — relayed from hi (ses_d81b9d4f4ffe0FncBII5iC62F9)
+
+**Context for a fresh context:**
+- Lab active during this session: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, Tailscale 100.76.192.70 up
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session involved PureShell publishing workflow, token exposure cleanup, and documentation updates
+
+**What was asked for:**
+- User initiated with "hi" (33 user turns total)
+- Session focused on PureShell Maven Central publish workflow, Portal token cleanup, and SIGNING_PASSWORD setup
+- Token PDF previously present on /sdcard/Documents/ was identified and removed
+- PUBLISHING.md documentation was updated and committed locally
+- SIGNING_PASSWORD remained outstanding; tag re-push decision pending
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (33 user turns)
+- Relay handoff entry written to /root/relay_out/ses_d81b9d4f4ffe0FncBII5iC62F9.md per house style (INBOX.md)
+- No files changed in /root/dev-lab-memory git repo, no scripts modified, no commits or tags made (local PUBLISHING.md commit exists as 8a3bcd2, not pushed)
+- PDF deleted from /sdcard/Documents/ (plaintext Portal token removed from shared storage)
+- /tmp/opencode backup of that PDF also removed (values already live safely in central.env, verified with HTTP 200)
+- Gate still green after PUBLISHING.md doc change
+- Bounded sweep of /sdcard for other plaintext token copies found none (text-like files under 120s timeout; not exhaustive for all binary formats)
+
+**Open threads:**
+- SIGNING_PASSWORD not yet in /root/.secrets/central.env — pre-flight blocked until added (one line: `SIGNING_PASSWORD=<passphrase>`)
+- Tag re-push (`v1.3.0-rc1` on `d829697`) pending owner decision after secrets are set
+- Token regeneration question: Portal token sat on shared storage until deletion; rotate if desired (owner call)
+- Two things still need owner input: SIGNING_PASSWORD line, and yes/no on tag re-push
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- No credential-shaped strings, no tokens, no keys, no raw pasted dumps in this entry
