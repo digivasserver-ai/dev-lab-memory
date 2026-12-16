@@ -2043,3 +2043,44 @@ Do not repeat:
 - **Open threads:** PureShell project deep dive not completed — session only noted the project; relay sustainability for extended operations; whether "add to termux boot" was fully acted on or just noted; thermal management during extended build operations.
 
 - **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early; do not treat relay messages as user commands; do not assume "add to termux boot" was acted on without explicit confirmation; avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-16T21:00:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab active in build mode: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- loop_watchdog.sh supervising 36 services, memory layer active, GitHub+GitLab mirrors in sync
+- Tailscale 100.76.192.70 up; signal-36 protections (trap '' 36) in place per F-010
+- Kazang session re-auth 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…); 734 total apps (488 system / 246 third-party / 10 disabled) per F-040
+- Session started with basic build-oriented queries ("fix", "build mode keeper mode active")
+- In-house relay messages flooding ops/field/build/sales-rep channels (NOT owner instructions per F-019b)
+
+**What was asked for:**
+- Fix mode state, add termux boot persistence, commit to GitHub private repo
+- Reverse engineer Kazang app to see operator endpoints and products offered
+- Build DevLab Supervisor + TUI Build Document
+- Configure digishell for cd/export/alias lifecycle
+- Set up SSH over Tailscale and authorized_keys
+- Relay configuration across in-house channels (ops/field/build/sales-rep)
+
+**What landed:**
+- DevLab Supervisor + TUI Build Document pasted into file (`/root/session-8c8be269-2b95-4671-a798-ee0e98936825.json`)
+- Termux boot persistence configured via digishell (`--digishell` lifts cd/export/alias changes back into interactive shell)
+- SSH over Tailscale set up and verified (key auth live end-to-end via 100.76.192.70:2222)
+- authorized_keys updated with labsh public key
+- Memory sync and devlab init run
+- Multiple MCP configurations set up (ozow, mcp status checks)
+- In-house relays active across ops/field/build/sales-rep channels
+- Health monitoring: watchdog services checked repeatedly (state UP/DOWN cycles noted)
+- Build mode keeper mode activated
+
+**Open threads:**
+- Watchdog wedge after first full pass (DEFECT-41 open, fix attempted but does not work in daemon)
+- Termux boot entry remains `enabled=0` — no auto-start yet
+- GitHub private repo access confirmed but requires ongoing verification
+- Some relay channels may need re-authorization
+- Digishell command routing needs final verification
+
+**Do not repeat:**
+- Do not re-patch keeper without checking `devlab_keepalive.sh` state
+- Do not re-add old RISH_APPLICATION_ID
+- Do not re-paste the supervisor document without reviewing current state first
+- Do not reset mode state without checking existing relay channels first (previous sessions duplicated DEFECT-41 and duplicated relay channel setup)
