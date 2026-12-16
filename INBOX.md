@@ -1991,3 +1991,44 @@ Do not repeat:
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private repo") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. Project pureshell investigation referenced but no build or APK changes recorded.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-16T18:45:00Z — relayed from hi (ses_d81b9d4f4ffe0FncBII5iC62F9)
+
+**Context for a fresh context:**
+- Lab deep in GPG key generation and Maven Central publication effort for pureshell project
+- Owner had been pasting command/hint strings about passphrases ("echo test", whole scripts) without saving SIGNING_PASSWORD to central.env
+- Previous Key 2 generated but passphrase never properly stored; public key published unused
+- Session started with owner asking to "take a look at one portfolio piece" called pureshell
+- Lab state: Key 2's public key published but unused; central.env missing SIGNING_PASSWORD; PDF secret token on /sdcard present
+
+**What was asked for:**
+- Set up GPG signing for Maven Central publication of pureshell project
+- Generate new GPG key (Key 3) with proper passphrase storage in central.env
+- Publish to Maven Central via Central Portal
+- Verify namespace authorization (com.digivas.pureshell)
+- Clean up secret files (PDF on /sdcard, temp files)
+
+**What landed:**
+- Key 3 generated: rsa4096/7F4244D6DD6D96F7, fingerprint 877921E34A216F784E4C8AE97F4244D6DD6D96F7, expiry 0 (no expiry), uid Jean-Pierre van der Schyff <hello@digivas.io>
+- Public key published to keyserver (keyserver accepted Key 3: inserted (4)rsa4096/9bdeb66a2ec2499a080694768a9b03043f94a775)
+- 3 CI secrets set in GitHub repo: SIGNING_KEY_ID=7F4244D6DD6D96F7, SIGNING_PASSWORD stored, SIGNING_SECRET_KEY_RING_FILE set via binary base64 export (secring-bin.gpg → .b64)
+- PUBLISHING.md updated: Status (2026-12-16) section added near top; §0 status section updated with Key 3 facts; §1 checkboxes updated (Central Portal account with verified namespace still unchecked); §2b stale refs cleaned; §3 tag re-push note added; §4 post-publish verification steps retained; pre-flight section updated with traps learned
+- Tag v1.3.0-rc1 created (annotated, pointing at d829697), pushed to main, deleted, re-pushed onto new HEAD a04c239
+- GitHub Actions verify.yml fixed: removed `on.push.branches: [main]` defect — tag pushes do not trigger workflow under that restriction; main push now triggers verify job; publish-maven skipped on main push as ref is refs/heads/main
+- /sdcard/Documents/Token secret.pdf deleted (owner explicitly approved); backup copy in /tmp/opencode also removed
+- Sweep of /sdcard for other plaintext secret copies: empty result, rc=0, nothing printed (covered common text extensions)
+- Pipeline proven working up to namespace gate: GPG signing succeeds (SIGN_OK), but publish-maven fails with 400 "File is not related to an authorized namespace" — namespace `com.digivas.pureshell` is NOT an authorized/verified namespace for this token/account
+- Owner report sent: everything on pipeline proven up to Portal namespace gate; final server error is namespace authorization, not a pipeline or signing failure
+
+**Open threads:**
+- Owner must verify `com.digivas.pureshell` namespace in Central Portal web UI — single remaining blocker; no programmatic alternative in this session; a web UI action only the owner can perform
+- GitHub Actions workflow: tag push does not trigger verify job (currently only main push triggers it); if tag-triggered runs are desired, workflow trigger configuration needs explicit adjustment (not auto-inferred)
+- SIGNING_PASSWORD status in central.env: set at some point during session but not confirmed persistently; owner to verify presence/absence
+- Local Gradle signReleasePublication verified successful with short 8-hex key ID DD6D96F7 and binary keyring, but full CI pipeline stalled at namespace gate
+
+**Do not repeat:**
+- Don't guess the passphrase from command hints ("echo test", whole scripts) — the owner's "echo test" references were misleading; always ask for passphrase explicitly and store in central.env
+- Don't poll /sdcard aggressively for secrets (session grep timed out at 120s, moved to background); use targeted checks instead
+- Don't assume token validity (HTTP 200, empty deployments list) implies namespace authorization — Central Portal UI verification is a separate gate that must be cleared independently
+- Don't forget the GitHub Actions tag trigger limitation: `on.push.branches: [main]` prevents tag pushes from triggering the workflow; this was a real defect found and fixed in verify.yml (remove or adjust that restriction)
+- Don't leave plaintext secret values in /tmp or shared storage; the PDF on /sdcard was a close call — owner deletion approved, treat /tmp/opencode similarly ephemeral
+- Don't run pre-flight or signing operations without confirmed SIGNING_PASSWORD in central.env — deterministic failure; the pre-flight check will not proceed without it
