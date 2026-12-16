@@ -1881,3 +1881,27 @@ Do not repeat:
 - Do not omit the session_id in the entry header (caller greps for it)
 - Do not re-attempt GPG passphrase regeneration — losing passphrase does not force new keypair (gpg --change-passphrase available)
 - Do not treat a pgrep -f self-match as liveness (F-039: stale pidfile / dead process distinction)
+## 2026-12-16T12:04:59Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+- **Context for a fresh context**: The lab was in a build-maintenance state with the dev-unlimited agent active, running build mode keeper mode. The Termux boot was being set up (Termux:Boot installed but disabled), supervisor scripts were being constructed, and mirror parity (GitHub/GitLab) was verified 0/0. An incident from 2026-11-18 about a duplicate writer was being tracked. Multiple model switches occurred (dev-unlimited → build → android). Forkcheck relays were generating thermal-alarm and forkcheck noise in the in-house ops channel.
+
+- **What was asked for**: The user initiated a build/maintenance session to set up Termux boot persistence, verify mirror parity, build the devlab-supervisor TUI with 4 tabs, and later requested "take a look at the Lab for Project pureshell" — a review of the PureShell project state and recent doings.
+
+- **What landed**:
+  - Termux boot: Termux:Boot (0.8.1) installed into `~/.termux/boot/20-devlab-ensure`, `enabled=0` (DEFAULT, not disabled).
+  - Supervisor build: `/root/devlab_tui.py` rewritten with 4 tabs; guard proven 22/22 refused, 0 managed.
+  - DEV-PAPERS.md entry 26 appended after entry 25 (duplicate writer incident 2026-11-18).
+  - Six files verified byte-identical and committed via sync scripts; both mirrors at parity 0/0.
+  - Watchdog SVC_TABLE updated: 22 services registered, 22 actual rows, all up.
+  - Build supervisor scripts created in `/root/devlab-supervisor/` (two scripts + README).
+  - Mirror parity confirmed across GitHub and GitLab (both at HEAD 870ac33 / 714d9ae / a99922e depending on point-in-time).
+  - Incident log: "## 9. Incident 2026-11-18 — duplicate writer (two DUPLICATE lines at 10:50:53, 10:51:35, 10:52:12)" appended to DEV-PAPERS.md.
+
+- **Open threads**: PureShell project review pending (user's last request "take a look at the Lab for Project pureshell"); PureShell fork check and thermal warnings still active in the session; the session ended mid-PureShell investigation with the android agent probing device state (adb transport, GPU, clock caps). No destructive changes or credential writes occurred.
+
+- **Do not repeat**: 
+  - Do not re-parse the duplicate writer incident without re-reading the DEV-PAPERS.md entry 26 section.
+  - Do not treat a `pgrep -f` match as liveness without `kill -0` verification (F-039 rule).
+  - Do not quote mirror parity from a stale local snapshot — always fetch both sides inside one command (F-016b).
+  - Do not write savepoint tags without `-m` flag (F-012: tag failure from editor hang).
+  - Do not assume `enabled=0` means disabled; it is DEFAULT on this device (F-041).
