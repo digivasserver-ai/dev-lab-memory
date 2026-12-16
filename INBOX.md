@@ -1704,3 +1704,25 @@ Do not repeat:
 **Open threads:** Termux boot setup referenced but not verified as executed ("add to termux boot", "add termux boot to github private repo") — no evidence these were acted on. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed.
 
 **Do not repeat:** In-house relay flood fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-16T05:13:42Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected), Shizuku server running, rish uid=2000, watchdog running 30/36 services up with DEFECT-41 wedge after first full pass. Session opened with build/integration focus across multiple systems.
+
+**What was asked for:** User intent across 24 non-relay messages spanning SSH/Tailscale setup, termux-ai integration, Kazang/Flash/Solflare product mapping, admin tab social automation, Google MCP status, WhatsApp portal development, device control endpoints, and build/keeper mode configuration. Core request: map product functions and endpoints for automated build workflow.
+
+**What landed:** No repo commits, no script edits, no tags. Assistant output dominated by 2342 in-house relay messages (forkcheck/pulse/selftest channel ops) and system-update auto-scans. Key artefacts noted: SSH key auth live via Tailscale (100.76.192.70:2222), watchdog SVC_TABLE drift observed, Google MCP probe initiated but not resolved, termux-ai clone downloaded but installation blocked (version downgrade). No files written to dev-lab-memory repo.
+
+**Open threads:** Termux boot setup ("add to termux boot", "add termux boot to github private repo") — no evidence executed. Google MCP authentication not completed. WhatsApp portal design not built. Kazang product endpoint mapping incomplete. Build/keeper mode activation unverified. CPU cap oscillation not resolved (moved 1.44→1.536→1.632→fully uncapped within session).
+
+**Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions). Do not re-read empty probe results as matches (glab/jq returns empty+ERROR ≠ drift).
+## 2026-12-16T00:00:00Z — relayed from hello (ses_d8339d480ffeUy4TMVgCqPHxUb)
+
+- **Context for a fresh context:** Lab running aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37. Signal-36 protections (trap '' 36) in place per F-010. Watchdog supervising 36 services. Session started as minimal relay handoff with greeting-only content.
+
+- **What was asked for:** User intent from 4 user turns: "hi", "can you praforn a memory sync", "serch globly for dev-lab init script", "hi". Requests for memory sync and global script search were included but no tool calls executed in this session.
+
+- **What landed:** No files written in /root/dev-lab-memory, no scripts modified, no commits or tags made. Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (4 user turns, type='user'). Relay handoff entry written per house style (INBOX.md). No verified facts beyond the handoff entry itself.
+
+- **Open threads:** Memory sync and dev-lab init script search not acted upon — no evidence these commands were executed. Session relay functionality verified but no substantive lab work performed. Next session may reference this context or extend the relay.
+
+- **Do not repeat:** Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012). Do not skip trap '' 36 first line on any new script (F-010). Do not manufacture findings to seem useful — write "not determinable" if not evident from data. Do not assume mirror parity without running `memory sync` and checking both remotes.
