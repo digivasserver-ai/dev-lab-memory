@@ -1980,3 +1980,14 @@ Do not repeat:
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not quote verified facts without a file path or command reference (F-012, F-014)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-16T16:13:15Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected this session), Shizuku server running, rish returns uid=2000, watchdog running with thermal alarms active (status=3 CRITICAL and status=2 MODERATE observed). Session had 1818 user turns, majority in-house relay messages (forkcheck, pulse, selftest, thermal-alarm). Device profile scans show 728 total packages (488 system/240 third-party), thermal status oscillating between MODERATE and CRITICAL indicating sustained heating.
+
+**What was asked for:** User intent captured in key messages: "take a look at the Lab for Project pureshell" (10:09:26Z), with session focused on build/keeper mode setup and GitHub private repo connections. Thermal data and device state verification were ongoing themes.
+
+**What landed:** No repo commits or script edits. Assistant messages consisted of 2342 in-house relay forwards (forkcheck/pulse/selftest channel ops) and system-update auto-scans. No files written, no scripts changed, no tags committed. The 5 concrete user messages stand as the only recorded intent. Device profile and storage_map.db data were read and forwarded but not persisted as new artifacts.
+
+**Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private repo") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. Project pureshell investigation referenced but no build or APK changes recorded.
+
+**Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
