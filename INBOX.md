@@ -1812,3 +1812,14 @@ Do not repeat:
 - **What landed**: DNS guidance written in-session; no files modified, no scripts changed, no commits or tags created. Session remained a consultation only.
 - **Open threads**: User may need to run the actual installation command with the suggested `--dns` flags. Providing the specific installer interface or host environment would enable exact command syntax.
 - **Do not repeat**: This was a pure DNS consultation — no dead ends, no corrections, no credential exposure. Next session on this topic should start from the three flag options listed above.
+## 2026-12-16T09:55:03Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected this session), Shizuku server running, rish returns uid=2000, watchdog running 36 services (thermal alarm armed, current status SEVERE=3, rows=6946). Session dominated by in-house relay flood (forkcheck/pulse/selftest channel ops) with 2342 relay forwards across forkcheck/pulse/selftest channels. Device state verified at 2026-11-30 with 40 app registry mentions, 1273 device state verification passes, and storage_map showing 432 disks, 36122 files, 15414 mega_files, 48 scans, 48 sessions.
+
+**What was asked for:** Session captured in 1773 user turns, but 99% were in-house relay messages (forkcheck device-data dumps, thermal alarm armed/warn/critical series, selftest forwards). Only 5 non-relay user messages: "hi", "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private repo". No explicit user intent or build work recorded — session was consumed by relay infrastructure noise.
+
+**What landed:** No repo commits or script edits in this session. Assistant messages consisted of 2342 in-house relay forwards (forkcheck/pulse/selftest channel ops) and system-update auto-scans. No files written, no scripts changed, no tags committed. The 5 user messages stand as the only concrete intent recorded. Last user message was "." with no files or agents attached.
+
+**Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private repo") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. Thermal alarm series running (status SEVERE=3) requiring attention.
+
+**Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions). Do not read a null/empty result as a match (glab api ... --jq returns empty body plus ERROR).
