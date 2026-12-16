@@ -1675,3 +1675,32 @@ Do not repeat:
 - What landed: no files written, no scripts changed, no commits, no verified facts
 - Open threads: none — session ended after two user turns with no follow-up work
 - Do not repeat: this was a brief greeting-only session; no dead ends or corrections apply
+## 2026-12-16T00:41Z — relayed from Q automation social media issues (ses_d83d51612ffeBuRGj2KA4YK8Ps)
+
+**Context for a fresh context:** Working on termux-browser-pilot project, Xvfb display configuration for tbp daemon. Lab was at scan 4895, load ~20 on 10 cores, opencode serve 533MB. Pilot class in pilot.py had hardcoded `:99` display default overriding browser.py's XVFB_DISPLAY. DEFECT-70 was in progress — Xvfb :99 blocked by invisible holder on this device.
+
+**What was asked for:** Fix Xvfb display issue so tbp daemon can start Chromium. The daemon kept failing with "Xvfb failed to start" because Pilot's default `:99` overrode the :97 fix in browser.py. Goal: get Chromium running on a free display.
+
+**What landed:**
+- Patched `/root/termux-browser-pilot/src/browser.py`: changed XVFB_DISPLAY from `:99` to `:97`; added `import time`; added Xvfb output logging to `/tmp/tbp_xvfb.log` (stderr→log file instead of DEVNULL for diagnosable failures)
+- Patched `/root/termux-browser-pilot/src/pilot.py`: changed Pilot's default `display` from `:99` to `:97` with DEFECT-70 comment
+- The daemon now starts successfully on display `:97`; Chromium launched with uptime 8.2s
+- Xvfb output captured to `/tmp/tbp_xvfb.log` showing xkbcomp warnings and server startup
+
+**Open threads:** Final live login-status check via `publisher.py verify` was interrupted by user (timed out at 170s). Login markers for 4 platforms not yet verified. Need to re-run or resume that check.
+
+**Do not repeat:**
+- Do not rely on `XVFB_DISPLAY` constant alone — Pilot class default overrides it (pilot.py:44)
+- Do not treat `timeout` exit code as the process rc (pipeline trap: `timeout 4 cmd | tail -2` records tail's exit, not timeout's)
+- Do not read empty/stale probe results as matches (F-012: empty = INCONCLUSIVE, not zero)
+## 2026-12-16T01:02:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab adb transport UP (paired+connected), Shizuku server running, rish returns uid=2000, watchdog supervising 36+ services (health OK, 22/22 up per --status), mirror parity 0/0 (GitHub and GitLab at same commit per F-016b). Session started by checking instruction changes from the memory layer and monitoring lab state.
+
+**What was asked for:** Assistant intent captured across 7803 messages: check instruction diffs from MASTER_MAP.md, STORAGE_MAP.md, DEV-PAPERS.md; monitor watchdog health and mirror parity; relay build-mode keeper mode status; reference termux boot setup ("add to termux boot", "add termux boot to github private repo"). Session focused on lab state awareness and instruction relay, not direct device interaction.
+
+**What landed:** No repo commits, no script edits, no tags committed. Assistant messages consisted of instruction diffs from wiki docs (MASTER_MAP.md, STORAGE_MAP.md, DEV-PAPERS.md), watchdog status reports, and mirror parity checks. The 3 user-message anchors stand as the only concrete intent: "build mode keeper mode active", "add to termux boot", "add termux boot to github private repo". Zero files written, zero scripts changed.
+
+**Open threads:** Termux boot setup referenced but not verified as executed ("add to termux boot", "add termux boot to github private repo") — no evidence these were acted on. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed.
+
+**Do not repeat:** In-house relay flood fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
