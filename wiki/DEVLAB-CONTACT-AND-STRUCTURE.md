@@ -84,6 +84,10 @@
 │   ├── salesbot.db              # SQLite: catalog/orders/order_items
 │   └── config.json              # admin_jids, replies_enabled:false
 │
+├── rishrelay/                   # **Project**: loopback relay for the rish-mcp agent (service 44)
+│   ├── relay.py                 # WS face 127.0.0.1:8395 (app) + HTTP face :8396 (lab)
+│   ├── selftest.py              # 14/14 mock-agent test, zero device involvement
+│   └── audit.jsonl              # per-exec audit with stdout SHA-256 (NOT in git)
 ├── venvs/                       # Python virtual environments
 │   └── devlab-tui/              # textual 8.2.8 (uv shim blocks pip)
 │
@@ -154,6 +158,7 @@
 | `USB-C-HDMI-NO-VIDEO.md` | Dock diagnosis: no DP Alt Mode negotiation |
 | `USB-DRIVE.md` | Two USB disks (80GB Seagate ro + unreadable SSD) |
 | `VNC-CONTAINER.md` | UserLAnd Fedora 44 + Xtightvnc :5951 |
+| `RISHMCP-RELAY.md` | rish-mcp agent RE + self-hosted loopback relay (adb-independent shell channel, service 44) |
 
 ### Sales & Kazang
 | Doc | Purpose |
@@ -212,6 +217,7 @@
 | **DevLab Supervisor + TUI** | Python (asyncio + textual) | `/root/tools/devlab-supervisor/` | `/root/tools/devlab-supervisor/*.py` | Committed, watchdog-only mode |
 | **Cloudstream (upstream)** | Android (Kotlin/Gradle) | `/root/cloudstream/` | GitHub Releases (v4.8.0) | GPL-3.0, no illegal extensions |
 | **Streamit (upstream)** | Web (SvelteKit) | `/root/streamit/` | `build/` (npm run build) | MIT, local experiments |
+| **rish-relay** | Python (websockets asyncio) | `/root/rishrelay/` | RE'd APK at `/root/artifacts/rishmcp/`; audit.jsonl local | LIVE 2026-12-16, service 44/44, self-test 14/14 — `RISHMCP-RELAY.md` |
 
 ### Reference Repos (No Build Here)
 
@@ -232,6 +238,7 @@
 ## 6. Service Architecture (Supervised)
 
 ### `loop_watchdog.sh` — 30 services @ 2026-11-19 (Termux-supervised; always derive with `--status`)
+> Count has moved since this snapshot: **44 services @ 2026-12-16** (added since: camview relay, rish relay, device metrics recorder/watcher, thermal alarm relay, fork-check relay, IntelliJ, social listening, and others — the table below is the 2026-11-19 view; `--status` is the only truth).
 
 | # | Service | Command | Healthcheck |
 |---|---|---|---|
