@@ -139,7 +139,7 @@ different local projects want the name" by giving the name to neither product an
 | GitHub profile README (`digivasserver-ai`, branch `main`) | live at `c5a6cd2`, Android-led headline | **rewritten today** to the cross-platform thesis; pushed to the default branch |
 | GitHub Pages site `digivasserver-ai.github.io` | live at `d57dbc2`; index is stale (last content push weeks ago) | next delivery: hero + about aligned to the one-liner |
 | Umbrella repo `digivasserver-ai/digivas-connect` | **404** — the old profile card linked to a repo that never existed | **published today** from this document, so the name has a home |
-| X `@DIGIvasCoNNeCt` | account exists (linked from profile) | pinned intro post drafted from §4/§5 |
+| X `@DIGIvasCoNNeCt` — **corrected 2026-12-16: canonical handle is `@DigiDevTeam`** (owner-confirmed; this row records the state as of 2026-12-12, when the stale handle was what the profile linked) | account exists (linked from profile) | pinned intro post drafted from §4/§5 |
 | WhatsApp line 27641725210 | live, but belongs to the **sales lane** (sales-rep agent) | never used for PR broadcasts without owner go |
 | Facebook / TikTok / Instagram / YouTube | not created | owner-gated account creation; do not squat |
 

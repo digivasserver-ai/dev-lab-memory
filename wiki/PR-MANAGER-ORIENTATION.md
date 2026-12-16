@@ -83,7 +83,7 @@ No hype vocabulary. No exclamation marks in product copy. No "we are passionate 
 | GitHub profile README (`main`) | this role | push to default branch; verify with `git show` |
 | GitHub Pages site | this role | build is static files; verify with a live fetch |
 | Umbrella repo `digivasserver-ai/digivas-connect` | this role | public; created 2026-12-12 from the identity brief |
-| X `@DIGIvasCoNNeCt` | this role drafts | owner-gated publishing via social MCP act gate |
+| X `@DigiDevTeam` — **corrected 2026-12-16, owner-confirmed canonical** (was recorded as `@DIGIvasCoNNeCt`; the GitHub account setting carries @DigiDevTeam, and all public surfaces were aligned to it the same day) | this role drafts | owner-gated publishing via social MCP act gate |
 | Facebook / TikTok / Instagram / YouTube | not created | owner-gated creation |
 | WhatsApp Business line | **sales-rep** | never used for PR broadcasts |
 | Memory wiki | this role + dev-unlimited | committed via `/root/github_sync.sh --push` while the GitLab PAT is expired (DEFECT-68); `/root/memory_sync.sh` once it is renewed |

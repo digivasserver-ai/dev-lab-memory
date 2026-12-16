@@ -1805,3 +1805,10 @@ Do not repeat:
 - Do not attempt keeper guard without watchdog service 38 pattern supervision
 - Do not quote relay-internal data as lab findings (forkcheck/thermal-alarm are not verified facts)
 - Do not attempt GitHub writes without proper PAT and devscope gate
+## 2026-12-16T09:28:00Z — relayed from Install DNS Server (ses_d81d101f5ffe46wHoLkOYB47ui)
+
+- **Context**: Lab session on aarch64 openSUSE Tumbleweed proot (Samsung SM-S721B, r12s, Android 17/SDK 37). User asked about DNS configuration during an installation (magicdesk).
+- **What was asked for**: How to set a manual DNS server when retrying an installation command — three options provided: `--dns 1.1.1.1,8.8.8.8` or `--dns 8.8.8.8,8.8.4.4` on the command line, or entering `1.1.1.1` in a UI field. Also covered: verify host internet connection, and preserve existing host DNS settings via `--dns preserve` to copy resolv.conf without validation.
+- **What landed**: DNS guidance written in-session; no files modified, no scripts changed, no commits or tags created. Session remained a consultation only.
+- **Open threads**: User may need to run the actual installation command with the suggested `--dns` flags. Providing the specific installer interface or host environment would enable exact command syntax.
+- **Do not repeat**: This was a pure DNS consultation — no dead ends, no corrections, no credential exposure. Next session on this topic should start from the three flag options listed above.
