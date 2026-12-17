@@ -61,7 +61,35 @@ the old string would have contradicted the live device within days.
 **Samsung's SMR bulletin page still returns HTTP 403** (`security.samsungmobile.com`,
 nginx). So the *bulletin* remains unreadable even though the build is now known. The firmware
 gate is closed on build identity, **not** on "this is the newest available for XFA" — those are
-different claims and the second stays INCONCLUSIVE.
+different claims and the second stayed INCONCLUSIVE — **until the update below**.
+
+## UPDATE 2026-12-17 — the release-history question is now answered
+
+The owner pasted the **official SM-S721B firmware release history** (the Samsung support
+changelog list, RECORDED — owner-provided, the source page itself was not independently
+fetched this session). Its **top entry is `S721BXXSGEZK1`, released 2026-11-25, security
+patch 2026-11-05, "C (Android 17)"** — exactly what the device is running.
+
+Re-verified live 2026-12-17 (`adb_main.sh shell getprop ...`, one batched call):
+
+```code
+ro.product.device=r12s
+ro.build.version.incremental=S721BXXSGEZK1
+ro.build.version.security_patch=2026-11-05
+ro.build.version.release=17  ro.build.version.sdk=37
+ro.build.fingerprint=samsung/r12sxxx/r12s:17/CP2A.260605.016/S721BXXSGEZK1:user/release-keys
+ro.build.date.utc=1794196015  (compile 2026-11-09T03:46:55Z — precedes the 2026-11-25
+                                release date in the list, consistent)
+ro.boot.bootreason=reboot,lpm
+```
+
+So the previous INCONCLUSIVE resolves as: **per this release history, the device is on the
+newest listed build for SM-S721B** — compile date < release date < today (2026-12-17), and no
+entry in the list is newer than GEZK1. Remaining honest caveats: (1) the list is owner-pasted,
+so its completeness is RECORDED not VERIFIED; (2) it says nothing about whether a newer
+rollout exists *for this specific CSC/channel* — release histories lag carrier pushes;
+(3) `ro.csc.sales.code` came back empty in this probe (XFA was established earlier via
+`ro.csc.country_code=SOUTH AFRICA`), so the CSC join rests on the earlier read.
 
 **ollama is still flapping** — HTTP 200 at 06:06, HTTP 000 at 06:15. The baseline eval has run
 twice now and has not produced a single answered question.
