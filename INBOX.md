@@ -2106,3 +2106,14 @@ Do not repeat:
 **Open threads:** Termux boot setup referenced ("add to termux boot") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions).
+## 2026-12-16T00:00:00Z — relayed from hi (ses_d81b9d4f4ffe0FncBII5iC62F9)
+
+- **Context**: Lab evaluating PureShell (Apache-2.0 Android shell SDK) for Maven Central publish; GPG key management and namespace verification were central topics. 79 user turns covered key IDs, tag triggers, domain proofs, and publish workflow fixes.
+
+- **What was asked**: Review PureShell publishing state; determine correct GPG key (Key 2: uid hello@digivas.io, SIGNING_KEY_ID=8A9B03043F94A775); whether to delete+re-push v1.3.0-rc1 tag; verify namespace ownership for Central.
+
+- **What landed**: Five published fixes documented (CI tag trigger, GPG loopback mode, short key ID + binary keyring, Kotlin plugin 2.0.20, namespace io.github.digivasserver-ai); namespace verification steps for digivas.io TXT record recorded; tag re-push decision pending owner go.
+
+- **Open threads**: Tag re-push (yes/no) after secrets set; `/sdcard/Documents/` plaintext token PDF removal; `central.env` SIGNING_PASSWORD placement; Portal namespace verification status; GPG keyring backup/shred discipline.
+
+- **Do not repeat**: Do not reuse wrong 16-hex key ID slice (use last 16 hex from fingerprint, not middle bytes); do not treat empty probe as match (F-012); do not keep plaintext tokens on `/sdcard`; do not skip domain TXT verification for `com.digivas.pureshell` namespace — Sonatype checks exact `digivas.io`, not subdomains.
