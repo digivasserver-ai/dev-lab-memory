@@ -78,6 +78,17 @@ Live re-check during the rish-relay memory sync: `glab auth status` reports
 GitLab mirror is healthy and at parity again. HOW the credential was restored (owner
 swapped a new PAT vs the old one refreshing) is NOT verified from this side — the token
 value was never inspected, only its live effect. Recorded as an observed recovery, not a
-claimed fix. Parity method that works here: the live API call (`glab api`), never a
+claimed fix.
+
+**Addendum 2026-12-17 (android mode):** `/root/.profile` mtime is **2026-12-13 03:56 UTC** —
+the day after the expiry was recorded. A file edited at that moment is consistent with an
+owner PAT swap but does not PROVE the token value changed (the file could have been touched
+for anything), so this stays corroborating evidence, not the mechanism. Re-verified live
+2026-12-17: `glab auth status` ✓ and a real `gitlab_sync.sh --push-only` push landed;
+parity closed at `3123b83bf` across local + GitHub + GitLab, read via `gh api` / `glab api`.
+Also corrected in the same pass: **MEMORY-CORE F-065 still said "EXPIRED"** five days after
+this section existed — a resolved defect recorded only in the wiki left the always-loaded
+layer claiming a blocker that was gone. Both layers must be patched together when a
+credential state changes. Parity method that works here: the live API call (`glab api`), never a
 `rev-list` against stale tracking refs and never `git ls-remote gitlab` from a shell
 without GIT_ASKPASS (that fails "could not read Username" and reads as a dead mirror).
