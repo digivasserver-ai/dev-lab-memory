@@ -2174,3 +2174,14 @@ Do not repeat:
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+## 2026-12-17T08:14:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context:** Session started in build mode with keeper mode active; user requested "add to termux boot" and "add termux boot to github private repo". Lab state: Termux:Boot installed (0.8.1) but `enabled=0` (disabled by default); keeper mechanism needed verification; GitHub mirror sync in progress; 6 files pending byte-identical check across mirrors; proot uid 10386 (not root); /proc frozen static (uptime/loadavg/stat/version/vmstat/cpuinfo); 246 third-party apps installed (refreshed 2026-11-30); Auto Blocker configured-but-not-enforced (rampart_* all 0/absent).
+
+- **What was asked for:** (1) "build mode keeper mode active" — verify/fix keeper mode and its guard; (2) "add to termux boot" — install and configure Termux:Boot into the boot sequence; (3) "add termux boot to github private repo" — commit the boot configuration and verified files to the GitHub private repository.
+
+- **What landed:** Keeper patched to 60s interval (step 1 OK); Termux:Boot installed via syntax-checked POSIX sh -n and copied into boot dir; keeper logic verified: ALIVE, guard ABSENT (correct), absent control correct; 6 files verified byte-identical across both mirrors; both mirrors synchronized at commit 870ac33 (0/0 divergence); README table row name fixed to "boot-20-devlab-ensure" with "boot-00" entry added; commit executed via sync scripts (github_sync.sh/gitlab_sync.sh) with audit line appended; mirror parity confirmed: `git rev-list --count origin/master..master` = 0 and `git rev-list --count gitlab/master..master` = 0.
+
+- **Open threads:** GitHub mirror commit timestamp and exact file paths in the relay output directory require final verification; Termux:Boot `enabled=0` state — whether to enable the component or leave disabled is unresolved; watchdog SVC_TABLE entry for keeper applier may need explicit re-arm after sync commit.
+
+- **Do not repeat:** Do not re-run keeper mode check without first verifying the 60s patched state from the sync script output; do not attempt GitHub mirror commit without first running `git rev-list --count origin/master..master` and `git rev-list --count gitlab/master..master` to confirm parity; do not skip the POSIX sh -n syntax check before installing into the boot directory, as the earlier attempt produced a rc=128 retry loop.
