@@ -4,10 +4,10 @@ global/settings_enable_monitor_phantom_procs	false	false	ok	phantom-process moni
 system/screen_off_timeout	2147483647	2147483647	ok	keep the phone awake while lab work runs
 global/stay_on_while_plugged_in	3	3	ok	stay awake on AC+USB power
 global/hidden_api_policy	null	-	recorded	hidden API enforcement length (record only)
-global/adb_wifi_enabled	1	1	fixed (0 -> 1)	wireless debugging transport the lab depends on
-run	2026-12-17T15:33:57Z	-	info	n=5
+global/adb_wifi_enabled	1	1	ok	wireless debugging transport the lab depends on
+run	2026-12-17T15:54:03Z	-	info	n=5
 
 # proot facts
 proot/uname	Linux aarch64	-	info	
 proot/python	Python 3.10.21	-	info	/root/bin/python3 shim
-proot/transport	emulator-5554	-	info	resolved via adb_main.sh
+proot/transport	unknown	-	info	resolved via adb_main.sh
