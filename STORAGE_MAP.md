@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-17T01:15:39+00:00 | scan_id=5033
+Updated: 2026-12-17T01:30:11+00:00 | scan_id=5035
 
 ## Disks
 
@@ -16,16 +16,16 @@ Updated: 2026-12-17T01:15:39+00:00 | scan_id=5033
 | /apex | 3.4G | 32K | 3.4G | 1% | /apex |
 | /storage/emulated/0 | 225G | 191G | 34G | 85% | /sdcard |
 
-## /sdcard/Download (125 entries)
+## /sdcard/Download (127 entries)
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 125 files, 2651364936 bytes
+- total: 127 files, 2666107966 bytes
 - `.gz`: 22 file(s), 1953143541 bytes
 - `.apk`: 17 file(s), 448564695 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
-- `.pdf`: 16 file(s), 24420414 bytes
-- `.mht`: 4 file(s), 5318906 bytes
+- `.pdf`: 17 file(s), 25054139 bytes
+- `.mht`: 5 file(s), 19428211 bytes
 - `.zip`: 5 file(s), 3999005 bytes
 - `.bin`: 1 file(s), 1398732 bytes
 - `.webm`: 1 file(s), 1033034 bytes
@@ -59,7 +59,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_5033_20261217_011539.md
+- latest terminal_md: /root/sessions/terminal_5035_20261217_013011.md
 - subfolder: /root/sessions/
 
 ## Notes
