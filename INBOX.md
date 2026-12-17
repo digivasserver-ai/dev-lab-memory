@@ -2280,3 +2280,15 @@ Do not repeat:
 - **What landed:** Relay handoff entry created at /root/relay_out/ses_d7a5b1be9ffeura8nVLxoF5GQK.md only. No scripts changed, no commits, no tags, no verified facts beyond this entry. Session records confirm 2 user turns, no assistant tool calls executed.
 - **Open threads:** Outreach scheduling (twice daily artifact send) remains on the originator's agenda — no automation built in this relay. The relay's purpose was handoff, not fulfillment.
 - **Do not repeat:** Do not treat this relay as a completed outreach run. Do not infer artifact content or send schedule from a two-message greeting. Next session must re-provide intent and artifact details if outreach is to proceed.
+
+## 2026-12-17T22:35:20Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** Lab repo had dirty state from prior session; watchdog keeper (pid 22076) was alive running devlab_keepalive.sh; in-house relay traffic active between build/ops/sales-rep channels; user mentioned "fix" triggering repo parity check; keeper patched to 60s interval; /proc fakes /proc/uptime (frozen static).
+
+**What was asked for:** User wanted to add Termux boot configuration and push to github private repo; verify/repair memory layer state; check keeper/guard status; handle in-house relay communications; address token usage reset.
+
+**What landed:** Repo parity verified (origin 0/0, gitlab 0/0 both at 8666fc0); working tree clean (auto-scan committed); audit.jsonl appended by memory_sync after commit (expected churn); keeper pidfile 22076 alive; keeper patched to 60s step interval; `sh /data/data/com.termux/files/home/devlab_keepalive.sh` running as pid 22076; proot /proc uptime noted as bogus (frozen 124.08s against real process); 4 dirty files from AI-memory-layer auto-scan resolved; in-house relay messages flowing (build→ops, sales-rep→ops channels); user intent to add keeper to Termux boot documented.
+
+**Open threads:** Add keeper guard to Termux boot permanently; verify github private repo push works; continue in-house relay communication setup; monitor keeper freshness beyond single check; address token usage reset mentioned by user.
+
+**Do not repeat:** Re-checking repo parity from script claim alone (always fetch/ls-remote first); assuming pidfile liveness without kill -0 verification; reading /proc/uptime from proot as real uptime; duplicate DEFECT ids when editing PLAYBOOK.md/Memory files across sessions; in-house relay messages without token auth fingerprint check.
