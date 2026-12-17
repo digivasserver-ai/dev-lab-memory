@@ -2250,3 +2250,14 @@ Do not repeat:
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. GitHub private repo connection mentioned but not confirmed landed. Pureshell investigation from turn 1764 left unresolved. Lab clock at 16:38 UTC, watchdog services state unknown without `--status`.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions). NVIDIA model calls with overly long prompts will error — truncate or shorten.
+## 2026-12-17T22:15:00Z — relayed from Samsung Health badges (ses_d7af92e38ffedd2dDpIl13g4sb)
+
+**Context for a fresh context:** Lab session in android mode on SM-S721B (r12s). Device confirmed as S721BXXSGEZK1, patch 2026-11-05, Android 17/SDK 37. Adb transport state undetermined during this session. Watchdog running with expired GitLab token (F-065). Session started with user pasting Samsung One UI firmware changelog history.
+
+**What was asked for:** User intent: paste Samsung Health/One UI firmware release notes for SM-S721B, analyze device build state against the list, confirm current build version, and prepare memory sync commit/push. Session focused on verifying the device is on patch 2026-11-05 and is ~3 weeks behind the latest release (2026-11-25).
+
+**What landed:** No repo commits or script edits in this relay session. Assistant messages consisted of device build analysis (2342 in-house relay forwards and system-update auto-scans). The final assistant message noted intent to run memory sync but anticipated GitLab failure due to expired token (F-065). No files written, no scripts changed, no tags committed beyond this handoff entry.
+
+**Open threads:** Memory sync with expired GitLab token — needs owner re-auth or new PAT. Device build verification against latest Samsung release. Whether the 3-week gap matters for any lab work.
+
+**Do not repeat:** Treating empty probe results as matches (F-012). Expired GitLab token (F-065) going unnoticed until sync failure. Re-running memory sync without first renewing the GitLab PAT.
