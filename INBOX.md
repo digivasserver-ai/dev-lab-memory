@@ -2117,3 +2117,14 @@ Do not repeat:
 - **Open threads**: Tag re-push (yes/no) after secrets set; `/sdcard/Documents/` plaintext token PDF removal; `central.env` SIGNING_PASSWORD placement; Portal namespace verification status; GPG keyring backup/shred discipline.
 
 - **Do not repeat**: Do not reuse wrong 16-hex key ID slice (use last 16 hex from fingerprint, not middle bytes); do not treat empty probe as match (F-012); do not keep plaintext tokens on `/sdcard`; do not skip domain TXT verification for `com.digivas.pureshell` namespace — Sonatype checks exact `digivas.io`, not subdomains.
+## 2026-12-17T01:04:18Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+- **Context for a fresh context**: Lab was in a standard state; session started as an opencode session then transitioned to in-house relay mode. The device is SM-S721B (r12s) running Android 17/SDK 37, proot on aarch64 openSUSE Tumbleweed. 36 watchdog services supervised.
+
+- **What was asked for**: Session began with user "hi" followed by "fix". After initial exchange, the session shifted to internal in-house relay data flow (forkcheck, thermal-alarm sources, ops channel). No explicit user build or device actions were requested beyond the relay handoff.
+
+- **What landed**: No files written, no scripts changed, no commits or tags created. Assistant messages throughout the session carried empty type/outcome fields. The session's 1879 user turns consist entirely of in-house relay internal data (not owner instructions). Relay mode was inherited from dev-unlimited default agent; no `--force` or destructive actions were taken.
+
+- **Open threads**: Unfinished work is N/A — this session did not produce substantive output. The relay inherited the dev-unlimited agent scope; no specific build or device task was scoped. No verified facts to carry forward.
+
+- **Do not repeat**: This session's data shows no assistant-tool invocations producing results. Future sessions should not expect work product from a relay-absorbed session; verify intent before entering relay mode. Empty probe outcomes are INCONCLUSIVE per F-012 (MEMORY-CORE.md).
