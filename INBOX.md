@@ -2261,3 +2261,15 @@ Do not repeat:
 **Open threads:** Memory sync with expired GitLab token — needs owner re-auth or new PAT. Device build verification against latest Samsung release. Whether the 3-week gap matters for any lab work.
 
 **Do not repeat:** Treating empty probe results as matches (F-012). Expired GitLab token (F-065) going unnoticed until sync failure. Re-running memory sync without first renewing the GitLab PAT.
+
+## 2026-12-17T19:35:51Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:** The session ran from 2026-12-16 to 2026-12-17 as an in-house relay session monitoring device forks and thermal alarms on the r12s (SM-S721B). The lab was in its normal state with the watchdog running 8/8 services, adb transport up, Shizuku server running, and the phone holding Android 17/SDK 37. No owner-directed work was in progress.
+
+**What was asked for:** This was an automated in-house relay session (source: forkcheck channel: ops, source: thermal-alarm channel: ops) with no owner instruction. The intent was to forward relay messages — device-fork check events and thermal status updates — between lab tabs. The user turns (2002 of them) consisted entirely of relay messages: `FORKCHECK device-data <hash>` and `THERMAL WARN/ALARM ARMED on r12s: watching` / `THERMAL WARN: status entered 2 (MODERATE)` from unidentified senders. The assistant (dev-unlimited, model longcat-2.5-free) responded to each relay message with acknowledgment.
+
+**What landed:** No files were written, no scripts changed, no commits or tags were created, and no verified facts emerged from this session. The 3045 assistant turns were all relay-acknowledgment responses. The session ended with thermal status 2 (MODERATE) armed on r12s, which was the live state at 2026-12-17T19:35:51Z.
+
+**Open threads:** None — this was a pure relay-forwarding session with no deliverable work, no unverified findings, and no pending items. The next session should not expect any output from this one.
+
+**Do not repeat:** Do not treat this session as having performed any lab work, built any artifact, or produced any state change. All 2002 user turns were relay messages only; reading them as user intent or assistant output would be a misinterpretation. The next session should begin from a clean state with no assumptions about prior relay state.
