@@ -47,3 +47,12 @@ any MXC backend, so our strongest evidence rule (observe the consequence) cannot
 be applied. If pursued later: clone → `cargo build --workspace` for
 aarch64-unknown-linux-gnu → report only a concrete, reproducible build failure,
 after checking the 2 open aarch64 issues do not already cover it.
+
+## BUILD RESULT 2026-12-18 — rc=101, toolchain defect not MXC
+
+`cargo build --release -p lxc` fails: `cannot produce proc-macro for clap_derive v4.6.1
+as the target aarch64-unknown-linux-gnu does not support these crate types`.
+Minimal repro (zero-dep proc-macro crate, `proc-macro=true`) fails identically:
+this rustc 1.99.0 here cannot build proc-macro crates at all (host == target
+aarch64-unknown-linux-gnu). Root cause INCONCLUSIVE. So X/build evidence is an
+environment fault, not a reportable MXC bug.
