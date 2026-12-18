@@ -55,3 +55,56 @@ Backups of edited files: `*.bak-20261218-floatbefore`.
 Companion docs: `PURESHELL-WORKING-20261213.md`, `PURESHELL-SESSION-20261214.md`,
 `TERMUX-ADDONS-AND-PLAY-CHANNEL-20261204.md` (Termux:Float package id `com.termux.window`),
 `DESKTOP-LAYER-AND-APPLIST-LOGIC-20261218.md` (Blue Line Console home candidate).
+
+## Update 2026-12-18 (later): the button now calls up a FLOATING TERMINAL, and it works
+
+Owner: "the buttons function is to call up a float of terminal". Rebuilt as one
+version, **v12 / 1.4.0-float**, installed over the old one (single app, not a second copy).
+App renamed **Digivas Coder Board**.
+
+### What changed
+
+- `ShellFloatService` hosts a real floating terminal: an overlay panel with a header
+  (title, `⇥` Tab, `⌃C`, `–` minimize, `×` close), a `TerminalView` and a `ShellSession`.
+  Tap `>_` = show/hide, long-press = hide button. Header drags the panel.
+- The `>_` button is half size (**28dp**, was 56dp) and half opacity (**0.46**, was 0.92).
+- The service runs in its own process (**`:float`**) - see defect 1.
+- Launcher alias renamed "Digivas Coder Board · shell".
+
+### Three defects found by running it (each was "it looks alive but does nothing")
+
+1. **`spawnRc=-2` = already running.** `PtyNative` allows ONE PTY per process, and
+   MainActivity's terminal already held it, so the float could never spawn
+   (VERIFIED: `PSFloat: session started spawnRc=-2`). Fixed by `android:process=":float"`.
+2. **The bundled shell has no `-l`.** `ShellSession` passed `-l` to every session;
+   the lab's own shell treats it as a script path:
+   `pureshell: -l: No such file or directory`, exit 127. Proved with
+   `run-as ... sh -c "echo ls | files/root/bin/sh -l"` (fails) vs the same without
+   `-l` (lists the directory). Fixed in the SDK: `-l` only for the system shell.
+   This was breaking the MAIN terminal too, not just the float.
+3. **`updateViewLayout` did not change the window flags.** The panel kept its
+   creation-time `NOT_FOCUSABLE`, so keystrokes never reached it
+   (VERIFIED `fl=28` in `dumpsys window`). Fixed by removing and re-adding the view
+   with the focusable params; now `fl=1000020` and `mCurrentFocus=Window{... u0
+   com.digivas.deepsync.pureshell}` (the overlay, not an activity).
+
+### End-to-end proof (VERIFIED)
+
+After install and `am start ... --ez float_debug true` (a debug-only shortcut, gated
+on `FLAG_DEBUGGABLE`), typed through the overlay with `input text`:
+
+```
+$ echo FLOAT_OK
+FLOAT_OK
+$ id
+uid=10660(u0_a660) ... context=u:r:untrusted_app_34:s0
+```
+
+Read back from the PTY stream with `run-as ... cat files/pty_raw.log`.
+
+### Honest limits
+
+- The overlay takes input focus while open, so the app underneath does not.
+- The re-attach approach is a workaround for defect 3, not a clean flag update.
+- No boot-time foreground-service start (Android 12+ forbids it); the dashboard re-arms it.
+- Blue Line's list itself was not clicked; the alias is registered and the app resolves.
