@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-12-18T18:19:11+0000 | host=aarch64 openSUSE Tumbleweed | root=191G/224G (85%)
+Updated: 2026-12-18T18:33:39+0000 | host=aarch64 openSUSE Tumbleweed | root=191G/224G (85%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 37786 |
+| files | 37788 |
 | sessions | 48 |
 | mega_files | 15414 |
 
-- last local scan: 5245 @ 2026-12-18T18:14:33+00:00
-- last mega scan: 5223 @ 2026-12-18T14:57:42+00:00
+- last local scan: 5246 @ 2026-12-18T18:27:54+00:00
+- last mega scan: 5245 @ 2026-12-18T18:20:41+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,15 +72,15 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 16159, pending: 0 uncommitted file(s), 42 unpushed commit(s) vs gitlab/master
+- commits: 16162, pending: 0 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261218_123437 snap-20260930_203248-clean v1.2.0-rc1
 
 ## 6b. Memory integration (what the AI loads)
 
-- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 82 on-demand references
+- config: /root/.config/opencode/opencode.jsonc -> instructions: 5 always-on | 83 on-demand references
 - always-on: MEMORY-CORE.md | MASTER_MAP.md | DEV-PAPERS.md | STORAGE_MAP.md | LATEST.md
-- on-demand: admin-orientation, admin-tab-setup, ai-memory-layer, ai-memory-v3, android-ai-dev-wiki, android-installed-apps, android-mode-orientation, android-re, android-re-references, android-skills, api-keys, app-registry, build-orientation-kazang, build-role-brief, cloudstream, consciousness, credentials, deciphering-packed-settings, dev-papers, device-owner-and-new-apps, digivas-connect, digivas-connect-identity, digivas-text-library, gemini-overlay-openclaw-re, github, github-gitlab-mode, gitlab, installed-apps-snapshot, kazang-function-map, kazang-product-catalog, kazang-smart-api-zambia, knollage, library-base-core, lora-trailcam-sentinel-path, master-map, mega, memory, memory-full, metadata-tier, minipay-onramp, model-400, money-movement-rails, playbook, post-tumbleweed, pr-manager-orientation, products-and-flows-end-to-end, prompt-header, proot-sound, proxy-mode, pybridge-workaround, python-android-gui, rishmcp-relay, sales-first-contact-dialog, sales-followup, sales-rep-blueprint-and-flow, sales-rep-contingency, sales-rep-field-guide, sales-service-flow, scrapy, sentinel-t10, session-index, session-registry, shizuwall-daemon-ladb, social-content-automation-recovery-20261216, spazaone-re, streamit, suse-linux, teaching-app-pipeline, termux-layer-focus-20261202, two-model-link, typesafe-ai, usb-adb-and-work-profile, usb-c-hdmi-no-video, usb-drive, usb-index, v3-bug-study, vas-app-product-map, vnc-container, waba-webhook-implementation, wasend-followup, whatsapp-cli, zypper-repo-refresh-fix
+- on-demand: admin-orientation, admin-tab-setup, ai-memory-layer, ai-memory-v3, android-ai-dev-wiki, android-installed-apps, android-mode-orientation, android-re, android-re-references, android-skills, api-keys, app-registry, build-orientation-kazang, build-role-brief, cloudstream, consciousness, credentials, deciphering-packed-settings, desktop-layer-applist, dev-papers, device-owner-and-new-apps, digivas-connect, digivas-connect-identity, digivas-text-library, gemini-overlay-openclaw-re, github, github-gitlab-mode, gitlab, installed-apps-snapshot, kazang-function-map, kazang-product-catalog, kazang-smart-api-zambia, knollage, library-base-core, lora-trailcam-sentinel-path, master-map, mega, memory, memory-full, metadata-tier, minipay-onramp, model-400, money-movement-rails, playbook, post-tumbleweed, pr-manager-orientation, products-and-flows-end-to-end, prompt-header, proot-sound, proxy-mode, pybridge-workaround, python-android-gui, rishmcp-relay, sales-first-contact-dialog, sales-followup, sales-rep-blueprint-and-flow, sales-rep-contingency, sales-rep-field-guide, sales-service-flow, scrapy, sentinel-t10, session-index, session-registry, shizuwall-daemon-ladb, social-content-automation-recovery-20261216, spazaone-re, streamit, suse-linux, teaching-app-pipeline, termux-layer-focus-20261202, two-model-link, typesafe-ai, usb-adb-and-work-profile, usb-c-hdmi-no-video, usb-drive, usb-index, v3-bug-study, vas-app-product-map, vnc-container, waba-webhook-implementation, wasend-followup, whatsapp-cli, zypper-repo-refresh-fix
 - integrity check: /root/memory_sync.sh (memory sync) - verifies every path exists, pushes both mirrors, logs an audit line
 
 ## 7. Secrets (never in git)
