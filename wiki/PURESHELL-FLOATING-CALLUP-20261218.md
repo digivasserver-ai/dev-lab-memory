@@ -108,3 +108,25 @@ Read back from the PTY stream with `run-as ... cat files/pty_raw.log`.
 - The re-attach approach is a workaround for defect 3, not a clean flag update.
 - No boot-time foreground-service start (Android 12+ forbids it); the dashboard re-arms it.
 - Blue Line's list itself was not clicked; the alias is registered and the app resolves.
+
+### Fourth defect: the soft keyboard's composing text was dropped (2026-12-18)
+
+Owner: "it dosnt take input". The IME was attached correctly - VERIFIED
+`mServedView=dev.lab.pureshell.TerminalView`, `mServedInputConnection=TerminalView$onCreateInputConnection$1`,
+`mInputShown=true` - so the window and focus were fine. The gap was in the input
+connection: modern IMEs (Gboard, KeliBoard) send each keystroke as
+`setComposingText`, and only call `commitText` on space/enter. `BaseInputConnection`
+with `fullEditor=false` discards composing text, so the characters sat in an
+invisible buffer and the terminal looked dead.
+
+Fixed in `TerminalView.onCreateInputConnection`: `setComposingText` now forwards the
+delta (and erases + retypes when the IME rewrites the word), `finishComposingText`
+resets it, `sendKeyEvent` is routed to the view's own key handler, and
+`deleteSurroundingTextInCodePoints` maps to DEL. Same connection serves the main
+terminal, so this fix applies to both.
+
+VERIFIED after install: the connection is the served one and adb-injected keys land in
+the float (`echo IME_PATH_TEST` -> `IME_PATH_TEST` in `pty_raw.log`).
+HONEST LIMIT: the soft keyboard's own commit path needs a human tap to exercise;
+it is fixed by construction (the composing stream now reaches the same listener that
+the verified adb path uses) but was not driven by a robot finger.
