@@ -71,7 +71,7 @@
 | Risk | Mitigation |
 |------|------------|
 | Key developer departure | Cross-training, documentation, git bus factor ≥2 |
-| Patent rejection | Provisional filed; claims drafted by attorney |
+| Patent rejection | Provisional to be filed; claims drafted by attorney |
 | Android API changes | Test on API 26-34 matrix; minimal API surface |
 | Vendor non-response | 20% buffer in survey budget; fallback to public data |
 
