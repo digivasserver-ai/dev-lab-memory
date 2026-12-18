@@ -2300,3 +2300,41 @@ Do not repeat:
 - **What landed**: 9015 messages exchanged. Agent and model switched (android/qwen-qwen4-35b-a3b). Termux boot addition attempted (user seq 178, assistant seq 179). Git private repo reference attempted (user seq 286, assistant seq 287). System instructions updated for MASTER_MAP.md (multiple seq changes) and STORAGE_MAP.md (seq 33274). Multiple idle/failed outcomes from model length exceeded 1M token limit. In-house relay internal data messages (forkcheck channel: ops). ISO-8601 timestamp 2026-12-18T01:01:42Z recorded.
 - **Open threads**: Termux boot configuration persistence across reboots. Git private repo operations (credential gates may block). Model length limits (qwen4-35b-a3b prompt too large). Mirror parity reconciliation (GitHub 223 commits behind). CPU cap oscillation verification. Proot process visibility (hidepid=invisible).
 - **Do not repeat**: Empty probe reads as matches (F-012: INCONCLUSIVE). Model length exceeded without truncation. `pgrep -f` self-match traps (F-039). Stale tracking refs for mirror parity (F-016b). Reading labels/presentations instead of predicates/schemas. `git push` with expired/invalid tokens. Counting proxy metrics as liveness (F-039). Assuming a single read = fact for moving values (CPU cap, build string, zram).
+## 2026-12-18T03:28:12Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b (ses_e11f60ab2ffeLSE9bTWVAtWW8b)
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, GitHub+GitLab mirrors in sync
+- Tailscale 100.76.192.70 up; signal-36 protections (trap '' 36) in place per F-010
+- Kazang session re-auth 2026-11-22 (balance R0.00, session_uuid 4d9c8fcd…); 734 total apps (488 system / 246 third-party / 10 disabled) per F-040
+- Session started in build mode with keeper mode active; involved in-house relay messages across ops/field/build/sales-rep channels
+
+**What was asked for:**
+- User turns: "hi", "fix", "build mode keeper mode active", "add to termux boot", "add termux boot to github private reop", "commit"
+- Session focused on build/keeper mode setup and GitHub private repo connections
+- In-house relay configuration (forkcheck/ops/field/build/sales-rep channels)
+- DevLab Supervisor + TUI Build Document generation
+- Termux boot persistence and MCP API mappings
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_v2 table (2047 user turns)
+- Relay handoff entry written per house style (INBOX.md) to this file
+- No files changed in memory repo, no scripts modified, no commits or tags made
+- User intent documented: build-mode check-in, keeper mode state, relay probe
+- Confirmed lab environment and app inventory per F-040
+- Build mode keeper mode activated
+
+**Open threads:**
+- Build mode/keeper config status not determinable from session data alone
+- Termux boot/GitHub repo integration unverified; Kazang re-auth flow not resolved
+- Model training feasibility not verified; Flash/MPC API mapping incomplete
+- Sales rep tab encoding not verified on device; Dex multi-display unconfirmed
+- Bluetooth hijacking, TMUX, SSH setup, app mapping threads all pending (52 new 3p pkgs since 2026-11-29)
+
+**Do not repeat:**
+- Do not treat in-house relay messages (forkcheck, unidentified sender) as owner instructions (F-019b)
+- Do not assume user turns imply completed work; session contains only commands + relay data
+- Do not skip trap '' 36 on any new script; signal 36 kills ~15% of short-lived processes (F-010)
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not quote verified facts without a file path or command reference (F-012, F-014)
+- Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
