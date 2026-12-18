@@ -2424,3 +2424,14 @@ Do not repeat:
 - Do not treat `emulator-5554` as emulated OS; it is the ADB transport name for the physical device
 - Do not write annotated git tag without `-m` message (tag.gpgsign=true opens $EDITOR, hangs)
 - Do not interpret in-house relay messages as owner instructions (F-019b in MEMORY-CORE.md)
+## 2026-12-18T14:06:35Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+- **Context**: Build mode session running 2026-11-18 → 2026-12-18, android agent with qwen/qwen4-35b-a3b, 2092 user / 3135 assistant turns. Operated across build/field/ops/sales-rep/admin relay channels. Lab supervision stack fluctuating (down/up cycles). Mirrors converged at f835fe9; watchdog reported 30/30 services at session close.
+
+- **What was asked for**: Build/integrate dev lab systems: Kazang product mapping (airtime/direct airtime/MTN/Pinless/Data/Electricity/DStv/Gaming/4ALL/Bus Travel, OTT denominations, bus ticketing, lotto), set up Google MCP and social MPCs (Facebook/Twitter/TikTok/WhatsApp), establish in-house relay communication patterns, map Ozow/Flash/Solflare payment functions, document WhatsApp Business Platform knowledge, and configure digishell for cd/export/alias lifecycle.
+
+- **What landed**: In-house relay communication patterns formalized (sender_session → receiver via /root/inhouse-send); Kazang product catalogue functions documented (sell categories, bus ticketing API services, dynamic catalog contract); Google MCP setup discussed and partial configuration noted; WhatsApp Business Platform authoritative guide captured; digishell child script referenced (/root/bin/digishell_child); multiple product mapping outputs (Ozow payment methods, Flash top-up, Solflare denominations); documentation save references throughout ("save docs", "devlab init", "memory sync"); session state documented with SIGNAL-36 LIVE SENDER CAPTURE verified (traced_perf uid 9999 SI_QUEUE capture); mirrors at f835fe9.
+
+- **Open threads**: Full Google MCP setup and verification; complete social integration configuration (Facebook/M Twitter/TikTok WhatsApp MPCs); full product catalog mapping and permanent documentation; watchdog stack stability across boot cycles; relay authentication and act-gate deployment; digishell persistent mode.
+
+- **Do not repeat**: Model-switching loops (android agent with qwen/qwen4-35b-a3b recurring); Google MCP re-discussion without credential rotation; in-house relay re-establishment without act-gate file; product mapping re-done without catalogue contract verification; SIGNAL-36 sender capture without traced_perf pid resolution; health alert cycles without watchdog restart; session state documented without mirror parity check.
