@@ -43,7 +43,7 @@ I am writing to apply for TIA Pre-Seed funding through Propella Business Incubat
 - **Solution:** PureShell — Apache-2.0 shell capability with PTY/JNI + local HTTP API
 - **Market:** MDM, kiosk, automation, IoT, enterprise Android apps
 - **Model:** Apache-2.0 base + commercial extensions (enterprise support, SLA, advanced features)
-- **IP Moat:** Patent pending (PTY/JNI embedding), Apache-2.0 patent grant
+- **IP Moat:** Patent application in preparation (not yet filed; no application number) — Apache-2.0 §3 patent grant
 
 ### Funding Request: R500,000 (6 months)
 
