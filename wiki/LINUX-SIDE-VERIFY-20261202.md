@@ -153,3 +153,12 @@ makes the boundary explicit and testable.
 - **INCONCLUSIVE:** whether `/proc/meminfo` is a passthrough of the device's
   global memory or a per-namespace view — it is live either way, but the
   semantics are untested.
+
+## CORRECTION 2026-12-18 — the frozen /proc files are proot-distro sysdata bind-mounts
+
+Mechanism found (see `PROOT-DISTRO-SYSDATA-METADATA-20261218.md`): `/proc/uptime|loadavg|stat|version|vmstat`
+are `containers/tumbleweed/sysdata/*` files bind-mounted over `/proc` by proot-distro
+(`cmp` byte-identical 5/5; `sys_empty` → `/sys/fs/selinux`). They are static because they are
+static files, not because proot fakes syscalls. **`/proc/cpuinfo` is NOT bound** and is the
+real kernel file (aarch64 has no "cpu MHz" field, so the earlier double-read "frozen" verdict
+compared empty to empty — INCONCLUSIVE, not frozen). Frozen set = 5 bound files.

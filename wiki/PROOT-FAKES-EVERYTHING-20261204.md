@@ -135,3 +135,11 @@ modify kernel or hardware state will not work."*
 `wiki/PROCESS-VISIBILITY-IN-PROOT.md` (the frozen `/proc` set) ·
 `wiki/WHY-THE-ATTACKS-WERE-EVADED-20261202.md` (the four walls the fakes do not move) ·
 `wiki/ANDROID-MODE-ORIENTATION.md`.
+
+## ADDENDUM 2026-12-18 — not all of it is proot
+
+The five static `/proc` files (`uptime, loadavg, stat, version, vmstat`) are not a proot fake
+at all: proot-distro **bind-mounts** `containers/tumbleweed/sysdata/*` over them (`cmp`
+byte-identical), and `/sys/fs/selinux` is `sysdata/sys_empty`. The lab's `$HOME`
+(memory repo, `storage_map.db`, `opencode.db`) is the same inode inside that container
+rootfs. Detail: `PROOT-DISTRO-SYSDATA-METADATA-20261218.md`.
