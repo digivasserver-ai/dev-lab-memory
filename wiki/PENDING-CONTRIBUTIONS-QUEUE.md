@@ -207,3 +207,28 @@ to third-party repos at any scope.
 
 All three carry their own reproduction and current-date verification; none claims anything
 not measured today.
+
+## Current state, re-verified 2026-12-18 09:25Z (W1 triage of the accelerator plan)
+
+- `proot-distro-567.md` — **refreshed**: today's sample `cpu0 1728000/1959000`,
+  `cpu4 2304000/2592000`, `cpu7 2304000/2900000`, `low_power=1`, `restricted=0,1`
+  (capped again; the draft's thesis holds). Added a caveat that the two `settings` lines
+  must run over `adb shell` in a proot (`/system/bin/settings` is not executable there).
+  New sha256 prefix `30cfaabde63cf222` (was `7c4a48c71bf34052`).
+- `termux-adb-43.md` — **all five facts re-verified**: `/dev/bus/usb` denied; `termux-usb`
+  → `app_process: Operation not permitted`; `service.adb.tcp.port=5555`; `adb devices -l`
+  shows `emulator-5554 … product:r12sxxx device:r12s`; `ro.product.device=r12s`.
+  Hash unchanged `06a865b7fc43cbb5`.
+- `gateway-52.md` — **remains dropped** (#52 closed as completed 2026-11-30, fix in
+  v1.2.2); the replacement `gateway-android-issue.md` (table-1055 parse bug) stands.
+
+### Post attempt 2026-12-18 — the wall is the credential, measured
+
+- `gh issue comment 43 --repo nohajc/termux-adb --body-file …` →
+  **`GraphQL: Resource not accessible by personal access token (addComment)`**
+- `gh gist create --public …` → **HTTP 403 (gists)**
+So the token has contents-write on our own repos only: no `Issues: write`, no gist scope.
+**Content is ready; delivery needs an owner-side token change.** Unblock: a fine-grained PAT
+with **Issues: write** on `nohajc/termux-adb`, `termux/proot-distro`, `jackpal/gateway`
+(and optionally `Gists: write`), then `gh issue comment <n> --repo <repo> --body-file
+/tmp/opencode/<draft>.body`.
