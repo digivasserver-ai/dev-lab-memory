@@ -646,3 +646,23 @@ two sessions editing `PLAYBOOK.md` at once.
 - **What landed**: No files modified, no scripts changed, no commits or tags. Session was a relay/inquiry only; the user's question about the Android apps list layer was recorded as a handoff entry. The lab's current state (storage, mirrors, services) was captured contextually.
 - **Open threads**: None — this was an informational relay with no actionable work items. The Android home/apps layer architecture remains as previously documented (DESKTOP-LAYER-AND-APPLIST-LOGIC-20261218.md).
 - **Do not repeat**: Do not conflate MASTER_MAP.md (system map) with STORAGE_MAP.md (scan state) — they are separate per F-017. Do not treat empty probe results as conclusive (F-012). Do not re-litigate known walls: no root, rish=uid 2000, proot cannot open /dev/bus/usb, Device Owner=Shizuku≠active root.
+
+## 2026-12-18T20:08:04Z — relayed from issue 412 (ses_d7550bf58ffeG1Sn63pl5v8zb7)
+
+**Context for a fresh context:**  
+The lab was in a standard state after the latest map_storage_loop scan (scan 5257, 2026-12-18T20:02:43Z). The dev-unlimited agent had taken over from the plan agent. The device is an r12s (SM-S721B) running Android 17/SDK 37, inside Termux on aarch64 openSUSE Tumbleweed proot. The memory repo at /root/dev-lab-memory was at commit 16183 with 5 uncommitted files. No services were uniquely affected; the watchdog supervised 39 services.
+
+**What was asked for:**  
+The user opened with "hay" then "do a full lab init". The substantive request was to apply 2 features: (1) a terminal call-up function that acts like a "Blue Line" app, and (2) a stationary on-display button that when pressed calls up a shell in Termux. The user also typed "this is pursgell" and "pureshelk" — likely typo-laden references to "pureshell" / PureShell prototyping work.
+
+**What landed:**  
+No files were written, no scripts changed, no commits or tags were created, and no verified facts emerged from this session. The dev-unlimited agent ran for ~180 turns (seq 54–230) but every assistant turn finished with `tool-calls` and `tool_calls=0` — zero tool calls executed. The plan agent was active initially (seq 7–29) then switched to dev-unlimited (seq 54+). The session ended with the server restart notice at seq 260 ("The server restarted while you were working. Continue from where you left off without repeating completed work."). No determinable outcome; the session was primarily conversational with no executable action.
+
+**Open threads:**  
+The user's requested features (Blue Line–style terminal call function, stationary display button→shellp) were not implemented; no code or configuration was produced. The "pureshelk"/PureShell references suggest prior or pending PureShell prototyping, but nothing from this session advanced that work. The server-restart notice at the end implies the session state may need resumption, but no resumable work product exists.
+
+**Do not repeat:**  
+- Do not assume tool_calls=0 implies work was done; this session produced zero executable output despite many turns.  
+- Do not re-read the session as having "hidden" results — the data is conclusive: 0 tool calls, 0 file writes, 0 commits.  
+- Do not restart from this session's midpoint expecting a build artifact; the server-restart notice is a system message, not a work product.  
+- Avoid invoking the plan agent then switching to dev-unlimited without a clear task, as this session showed the pattern yields only conversational turns with no outcomes.
