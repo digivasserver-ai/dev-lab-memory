@@ -1,4 +1,4 @@
-# TermKB — custom Android keyboard design (2026-12-18, v0.2 draft)
+# TermKB — custom Android keyboard design (2026-12-18, v0.3)
 
 Owner concept: standard QWERTY with long-press symbols; the number row REPLACED by a
 control rail (ESC / back / CTL + TAB + NUM- + NAV); `NUM-` calls up a numpad; a NAV
@@ -40,18 +40,32 @@ TAB hold repeats = completion cycling · long-press CTL = caps.
   (`popupCharacters` for long-press symbols, custom touch layer for flick). Lab-proven
   toolchain; precedents: camview/PureShell/usbcopy APKs. ~600–900 LOC.
 - **B**: trial Son of Hacker first (installed; 30 s via Settings) to validate workflow.
-- **C**: KeliBoard custom-layout XML import — INCONCLUSIVE (its settings UI or APK RE
-  settles it); if supported, Route-A XML loads there with zero app code.
+- **C — PROBED 2026-12-18: SUPPORTED.** KeliBoard 4.0.6 (versionCode 4060) has native
+  custom layouts: "Add custom layout" UI string + `getCustomLayoutFile`/`customLayoutMap`/
+  `isCustomLayout` code strings; format is **JSON** (rows → keys with `label`, `width`,
+  `type`, long-press `popup` {relevant slide-list | main}, `labelFlags`, `$` context/
+  state selectors); built-in families include **dpad.json** (arrows + word_left/word_right
+  + select_word + undo/redo + cut/copy/paste + page_start/end) and **numpad.json**.
+  WALL: no escape/tab/ctrl/caps label vocabulary in the dex → the TermKB rail needs
+  Route A code; sticky/flick are code regardless. Hybrid viable: KeliBoard JSON now
+  (~60% of the spec, zero app code), Route A later for 100%. (Guard: two long
+  "custom layout" strings are Compose measurement warnings — false positives.)
 
-## Open decisions (owner, as of v0.2)
+## Decisions (as of v0.3)
 
-D0 confirm NAV "& /" = directional flick · D1 NUM toggle vs momentary (draft: toggle) ·
-D2 "back" = ⌫ backspace (draft) vs Android BACK · D4 digits only via NUM/?123 — confirm ·
-D5 arrows auto-exit (draft: yes) · D6 vehicle A/B/C. D3 (rail composition) RESOLVED with TAB.
+RESOLVED: D0 NAV = tap → arrow D-pad (hold+flick demoted to variant; hold-arrow =
+repeat movement) · D3 rail composition (TAB added) · D6 vehicle = **Route A parked as
+the implementation route** ("leave as A to implement" — build on owner's word); Route C
+probed positive. OPEN (draft defaults hold): D1 NUM toggle vs momentary · D2 "back" = ⌫
+vs Android BACK · D4 digits only via NUM/?123 · D5 arrows auto-exit.
 
 ## Verification tags
 
 - VERIFIED: keyboard inventory + default-IME drift + ime roster (2026-12-18 probe).
 - RECORDED: lab build toolchain (F-030/F-032), adbkeyboard freeze (41e).
-- INCONCLUSIVE: KeliBoard custom-XML support; `ime set` from shell without a Settings
-  tap on this build; PureShell Ctrl-code handling (the IME's end-to-end target).
+- VERIFIED 2026-12-18 (local RE of pulled APK at /tmp/opencode/kb/, 23,310,244 B):
+  KeliBoard 4.0.6 custom-layout support + JSON schema + built-in dpad/numpad families +
+  label vocabulary; no escape/tab/ctrl vocabulary (the Route-A wall).
+- INCONCLUSIVE: custom-layout file ingest path; numpad/dpad switch-key mechanism;
+  ToolbarKeysCustomizer selectable codes; `ime set` from shell without a Settings tap;
+  PureShell Ctrl-code handling (the IME's end-to-end target).
