@@ -736,3 +736,41 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not skip trap '' 36 first line on any new script (F-010: signal 36 exposure = spawn COUNT)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-18T22:01:12Z — relayed from issue 412 (ses_d7550bf58ffeG1Sn63pl5v8zb7)
+
+**Context for a fresh context:**
+- Lab active: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, Tailscale 100.76.192.70 up
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session focused on PureShell terminal float prototype with display overlay button
+
+**What was asked for:**
+- User wanted a stationary on-display button like Blue Line that calls up a terminal shell float
+- Requested the shell to be 50% smaller and 50% more transparent
+- User wanted to name it "Digivas Coder Board"
+- Shell was not working / not taking input
+- User wanted to apply a "pristine ironed-out session" and fix bugs
+- Final user turn: "update the git"
+
+**What landed:**
+- No repo commits or script edits in /root/dev-lab-memory
+- No files written to /root/dev-lab-memory git repo
+- No scripts changed, no tags committed
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (25 user turns)
+- Relay handoff entry written to /root/relay_out/ses_d7550bf58ffeG1Sn63pl5v8zb7.md per house style (INBOX.md)
+- Assistant messages consisted of system probes and user intent documentation
+
+**Open threads:**
+- Shell input not functioning — probe result INCONCLUSIVE per F-012 (empty probe ≠ match)
+- Transparency/size adjustments not verified — no display surface accessible from proot
+- "Digivas Coder Board" name recorded but no APK or launcher built
+- Git update intent at session end — not acted on, no repo changes
+- Whether shell float can work at all in this proot environment — requires device-side test
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of processes; exposure = spawn COUNT, not length)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+- Do not treat in-house relay messages as owner instructions (per F-019b in MEMORY-CORE.md)
