@@ -2338,3 +2338,14 @@ Do not repeat:
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not quote verified facts without a file path or command reference (F-012, F-014)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-18T09:31:48Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:** Lab session started 2026-11-18; proot uid 10386 (not root), /proc frozen static (uptime/loadavg/stat/version/vmstat/cpuinfo); Tailscale 100.76.192.70; Shizuku/Dhizuku as Device Owner delegation; 36 watchdog services up; Kazang session authenticated (balance R0.00, re-auth self-healing via /root/.secrets/kazang_creds.env); Auto Blocker configured-but-not-enforced (rampart_* all 0/absent); GitHub mirror 223 commits behind local, GitLab parity OK; audit.jsonl 1 line appended by memory_sync; 246 third-party apps installed (refreshed 2026-11-30).
+
+**What was asked for:** Session opened with "hi" messages, then build mode & keeper mode discussion, process-hold hardening, product mapping for Kazang operator app endpoints, in-house relay communication (forkcheck, thermal-alarm, build→sales replies), PureShell build verification, USB copy permission fix, ADB transport status, and user said "fix" interpreted as repo sync repair.
+
+**What landed:** `/root/memory_sync.sh` executed rc=0 — verified 5 instructions + 42 references with 0 missing, all canonical files present, 35 unique defect IDs; reconciled and pushed both mirrors to 8666fc0 (origin 0/0, gitlab 0/0); audit.jsonl appended with `ts=2026-11-18T09:49:35Z event=memory_sync`; PureShell SDK unification commits verified (7d05095→80d3e57→002e463→4030031→3ecc891); 24/24 SHA-256 matches on USB multiversion bundle; adb transport verified reachable at 192.168.1.100:38043; device reachability confirmed via pm list packages.
+
+**Open threads:** Memory sync auto-scan (30-min loop) will commit audit.jsonl next cycle; init script location inconclusive without targeted path; whether camera relay stabilizes on Wi-Fi (DHCP lease instability observed); full upstream contribution gate still unresolved (DEFECT-66/68 class).
+
+**Do not repeat:** Do not re-attempt memory sync without explicit go; do not re-glob for devlab_init without a targeted path; the frozen /proc means any script relying on /proc/uptime/loadavg will read stale values; do not rely on /proc/net/tcp from inside proot (Permission denied, returns empty not zero); Kazang balance R0.00 → do not spend until balance rises; relay communications are autonomous — no owner mediation needed for routine ops.
