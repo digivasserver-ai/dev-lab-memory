@@ -2360,3 +2360,26 @@ Do not repeat:
 **Open threads:** Termux boot setup referenced ("add to termux boot", "add termux boot to github private reop") — no evidence these were actually executed. Build mode keeper mode activation noted but not verified as applied. Ozow payments integration design discussed but no code delivered. WhatsApp portal design discussed but no APK built. Signal-36 capture verified but not yet published as formal doc.
 
 **Do not repeat:** In-house relay flood (forkcheck/pulse/selftest) fills assistant output and masks real user intent — next session should filter relay noise early. Do not treat relay messages as user commands. Do not assume "add to termux boot" was acted on without explicit confirmation. Avoid duplicate DEFECT ids when editing PLAYBOOK.md/MEMORY.md (known collision risk from parallel sessions). Do not read empty jq results as drift (pipe through head -c first).
+## 2026-12-18T12:14:13Z — relayed from Samsung Health badges (ses_d7af92e38ffedd2dDpIl13g4sb)
+
+**Context for a fresh context:** Lab in android mode on SM-S721B (r12s), device verified at S721BXXSGEZK1, Android 17/SDK 37, patch 2026-11-05. Memory sync had just run with GitLab token expiry F-065 still marked stale from 2026-12-12. Local /root/.profile mtime was 2026-12-13 03:56 (owner token swap). Three mirrors (GitHub, GitLab, local) were out of sync due to prior divergence.
+
+**What was asked for:** User intent: go through session records over last 48h, check what Google was up to, examine the 14-page download, apply for Google Accelerate program. The session focused on verifying the device's current build against Samsung's official firmware release history, specifically resolving whether S721BXXSGEZK1 is the latest XFA build.
+
+**What landed:**
+- Device build verified: S721BXXSGEZK1, patch 2026-11-05, Android 17/SDK 37, r12s matches the top entry in Samsung's official release history (2026-11-25)
+- INCONCLUSIVE item resolved: wiki 41d entry about whether S721BXXSGEZK1 is the latest build for XFA is now backed by owner-provided official release history — according to the list, the latest listed build is S721BXXSGEZK1 (2026-11-25), matching the running build
+- Memory sync executed: rc=0, all three mirrors (GitHub, GitLab, local) confirmed at same commit 3123b83bf — parity achieved
+- GitLab token state corrected: F-065 line in MEMORY-CORE.md updated; /root/.profile mtime 2026-12-13 03:56 confirms owner swapped the PAT on 2026-12-13, making the token live again
+- `/root/.profile` mtime verified as data point for token rotation timeline
+
+**Open threads:**
+- Termux boot setup referenced ("add to termux boot", "add termux boot to github private repo") — no evidence these were actually executed in this session
+- Whether the Google Accelerate application was submitted — not verified
+- Full 48h session record review — only user turns from last ~12h were examined
+
+**Do not repeat:**
+- Do not treat a null/empty `glab api` result as drift without piping through `head -c` first (F-012 / F-039 trap)
+- Do not read a stale "expired" token status without checking /root/.profile mtime for owner-led rotation (F-065 correction)
+- Do not resolve an INCONCLUSIVE build-identity question without verifying against the owner-provided official release history (this session's successful pattern)
+- Do not assume mirror parity without running memory sync and confirming all three stores at the same commit
