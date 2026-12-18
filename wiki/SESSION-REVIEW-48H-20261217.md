@@ -150,3 +150,25 @@ operating posture. No answer yet.**
 - **INCONCLUSIVE**: whether the profile fixes landed (X/LinkedIn/GitHub not re-checked);
   whether the smartwatch thread concluded; GPU ceiling truth.
 - **NOT DONE / PENDING**: outreach campaign setup; admin re-tasking confirmation.
+
+## RE-CHECK 2026-12-18 10:1xZ — "1 unpushed commit" and do keys need rotating
+
+**Sync is healthy — no issue, no rotation triggered by it.** The MASTER_MAP diff's
+`1 unpushed commit(s) vs gitlab/master` was a snapshot taken inside the 30-min
+map_storage_loop's commit→push window. Live API reads minutes later: local = GitHub =
+GitLab = `91ff9de2c7ce` (then 91ff9de → 3 auto-commits with parity maintained). Auth
+answered: `gh api user` → `digivasserver-ai`; GitLab branch API 200.
+
+**The standing rotation item (open item 3 above) is still real and now measured:**
+- Current `central.env` values are in `opencode.db`: `OSSRH_PASSWORD` (33 chars) in 16
+  messages, `SIGNING_PASSWORD` (32 chars) in 2 messages, `OSSRH_USERNAME` (6 chars) in 14
+  messages — substring counts since 2026-12-14, values not printed.
+- Publishing of 1.3.0-rc1 is done, so the "after publishing settles" condition is met.
+  **Rotate:** Central Portal token pair → update `/root/.secrets/central.env`.
+- **GPG state:** `gpg --list-secret-keys` returns nothing; `/root/.gnupg/private-keys-v1.d`
+  is EMPTY (no key material found under /root or /tmp/opencode in a bounded find). So
+  `SIGNING_PASSWORD` may be moot unless the 1.3.0-rc1 signing key exists outside this
+  proot — UNVERIFIED. If a new key is made for the next release, give it a fresh passphrase.
+- **Scarf token**: already a dead end (401/403/404); revoke in its dashboard if active.
+- **GitHub PAT / GitLab token**: both live, not in this exposure. Audit remark stands
+  (GitHub PAT is admin on 33 repos → narrowing is an owner choice, not a rotation).
