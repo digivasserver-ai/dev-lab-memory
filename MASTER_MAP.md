@@ -1,6 +1,6 @@
 # MASTER_MAP (auto)
 
-Updated: 2026-12-18T01:02:34+0000 | host=aarch64 openSUSE Tumbleweed | root=190G/224G (85%)
+Updated: 2026-12-18T01:16:04+0000 | host=aarch64 openSUSE Tumbleweed | root=190G/224G (85%)
 
 ## 1. Purpose
 Continuous-AI dev lab on an Android-proot aarch64 openSUSE Tumbleweed terminal. Four stores, one memory repo:
@@ -53,12 +53,12 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 |---|---|
 | scans | 48 |
 | disks | 432 |
-| files | 37523 |
+| files | 37537 |
 | sessions | 48 |
 | mega_files | 15414 |
 
-- last local scan: 5157 @ 2026-12-18T00:58:25+00:00
-- last mega scan: 5156 @ 2026-12-18T00:51:31+00:00
+- last local scan: 5159 @ 2026-12-18T01:12:18+00:00
+- last mega scan: 5157 @ 2026-12-18T01:03:14+00:00
 
 ## 5. Cloud + mirrors
 | store | role | detail |
@@ -72,7 +72,7 @@ savepoint.sh (on "save point") = scan + mega map + commit + tag + tarball /sdcar
 
 - path: /root/dev-lab-memory
 - branch: master -> gitlab/master
-- commits: 15912, pending: 0 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
+- commits: 15916, pending: 1 uncommitted file(s), 1 unpushed commit(s) vs gitlab/master
 - docs: DEV-PAPERS.md (LLM entry point), MEMORY.md, STORAGE_MAP.md, MEGA.md, GITHUB.md, GITLAB.md, LEAKS.md, SUSE.md, CREDENTIALS.md, PLAYBOOK.md, SPIDER_MAP.md, MASTER_MAP.md, wiki/ (incl. wiki/ANDROID-RE-REFERENCES.md - the cloned reference repos), sessions/, audit.jsonl
 - tags: savepoint-20261215_155109 snap-20260930_203248-clean v1.2.0-rc1
 
