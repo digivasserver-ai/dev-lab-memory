@@ -83,6 +83,30 @@ post so the hash-match/idempotency works):
 Also re-verified 2026-12-18: nothing was ever posted — `state.json` shows `posted: []` and
 the CONTRIBUTED-WORK.md ledger's last entry is the 2026-11-17 aShellYou build record.
 
+**Backlog correction (2026-12-18, `gitprofile_check`):** the "3 repos ahead of upstream"
+backlog line is NOT unpushed work in our repos. All three carry local commits on top of
+THIRD-PARTY upstreams, so they can never be pushed and are not sync debt:
+`/root/UpgradeAll-rules` (dfea8df "Add IzzyOnDroid F-Droid repository hub", origin =
+DUpdateSystem/UpgradeAll-rules), `/root/aoooa-webadb` (e654748 ADB-command-reference docs,
+origin = aoooa101/aoooa-webadb), `/root/pg_listen` (18b384c initial import, origin =
+supabase/pg_listen — import commit, not a contribution). The first two are potential
+fork→PR contribution candidates under F-086 (content review pending — the two upstream
+gates: does it help the project, and does upstream already have it); pg_listen is not.
+`/root/UpgradeAll` also sits on fork branch `docs-arm-build` (2 docs commits, myfork
+remote set) — unpushed, content unreviewed, left alone. DEFECT-63's credential-strip
+holds: zero remotes carry a credential anywhere in the 90-repo inventory.
+
+**Public-site counterpart (2026-12-18, VERIFIED):** the live github.io site carried the
+REFUTED gateway claim in its community section ("netlink replies dropped, proved via a
+bogus message type") and presented #52 as an open contribution target. Fixed in
+`digivasserver-ai.github.io` commit `3fdfddf` on `main` (pushed + verified from the
+fetched ref): the bullet now states #52 is closed as fixed, gives the real finding
+(RTA_TABLE parsed then discarded by the main-table filter), and explicitly marks the
+November sandbox-netlink observation as refuted and not claimed. Also 1.537→1.536 for
+consistency with the site's own performance section. Local clone:
+`/root/digivasserver-ai.github.io` (public repo, token via `gh auth setup-git`, never
+in the remote URL). Stale-marker sweep of all 7 pages: otherwise clean.
+
 ---
 
 ## B. Device automation — what is already handled (VERIFIED 2026-11-27)
