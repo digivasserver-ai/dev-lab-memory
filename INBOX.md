@@ -638,3 +638,11 @@ two sessions editing `PLAYBOOK.md` at once.
 **Open threads:** Termux boot setup unexecuted; keeper mode activation unverified; GitHub private repo connection unconfirmed; artifact commit to private mirror unresolved.
 
 **Do not repeat:** Relay flood masks user intent — filter early. Do not treat relay as user commands. Do not assume "add to termux boot" acted on without confirmation. Avoid DEFECT id collisions in PLAYBOOK.md/MEMORY.md.
+
+## 2026-12-18T18:35:00Z — relayed from Android apps list layer (ses_d75972f9bffesyQm74WD9pmq88)
+
+- **Context for a fresh context**: Lab on aarch64 openSUSE Tumbleweed proot (SM-S721B r12s, Android 17/SDK 37). STORAGE_MAP scan 5246 shows / at 86% use (191G/225G), /sdcard similarly mounted. 48 sessions in DB, LATEST scan 5246 @ 18:27:54. Shizuku is Device Owner, Dhizuku delegate. OpenClaw gateway paired and approved. Watchdog 36 services up.
+- **What was asked for**: User requested relay of Android apps list layer concept — home screen as desktop map to storage/utility, with an apps list layer beneath. Intent: pull logic from Android regarding the home screen + apps layer architecture (One UI Home, apps-list layer with 204 MAIN+LAUNCHER activities across 203 packages).
+- **What landed**: No files modified, no scripts changed, no commits or tags. Session was a relay/inquiry only; the user's question about the Android apps list layer was recorded as a handoff entry. The lab's current state (storage, mirrors, services) was captured contextually.
+- **Open threads**: None — this was an informational relay with no actionable work items. The Android home/apps layer architecture remains as previously documented (DESKTOP-LAYER-AND-APPLIST-LOGIC-20261218.md).
+- **Do not repeat**: Do not conflate MASTER_MAP.md (system map) with STORAGE_MAP.md (scan state) — they are separate per F-017. Do not treat empty probe results as conclusive (F-012). Do not re-litigate known walls: no root, rish=uid 2000, proot cannot open /dev/bus/usb, Device Owner=Shizuku≠active root.
