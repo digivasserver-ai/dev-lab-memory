@@ -130,3 +130,29 @@ the float (`echo IME_PATH_TEST` -> `IME_PATH_TEST` in `pty_raw.log`).
 HONEST LIMIT: the soft keyboard's own commit path needs a human tap to exercise;
 it is fixed by construction (the composing stream now reaches the same listener that
 the verified adb path uses) but was not driven by a robot finger.
+
+## Shell capability upgrade (2026-12-18, VERIFIED)
+
+The bundled shell (`app/src/main/c/shell.c`) gained the script builtins a real shell
+needs: `test` / `[` (file -e -f -d -s -r -w -x, string -z -n = != < >, integer
+-eq -ne -lt -le -gt -ge, `!`, `( )`, `-a` / `-o`), `read [-r] [NAME...]`,
+`shift [N]`, `true`, `false`, `wait`, `exec`, `eval`, `export NAME=value`.
+
+Evidence:
+- Host build runs every new builtin; conformance harness scores **18/25 before
+  and after** the change - no regression (the 7 failures are pre-existing
+  mksh-semantics mismatches, identical on the old binary).
+- The aarch64 Android build ran on-device (`/data/local/tmp/sh_new`):
+  `test -d /system`, `[ 5 -ge 5 ]`, `true`, `eval`, `shift` all correct.
+- After install, the app's OWN extracted shell (`run-as ... files/root/bin/sh`,
+  59,176 B) printed GATE_OK / EVAL_OK / TRUE_OK and `1 b` for
+  `set a b; shift; echo $# $1`.
+- `tools/verify_measurements.sh` passes (`GATE_RC=0`): source 2381 lines /
+  84,011 bytes, arm64 `sh` 59,176 bytes entry 0x2f48, sha256 `8857e7a0…`.
+
+HONEST LIMITS: the rebuild used the NDK r29 sysroot with the native aarch64
+clang 21 because the pinned clang 22 host toolchain cannot run on an aarch64
+machine - it is NOT bit-reproducible against the 2026-12-14 binaries, and the
+provenance file says so. `read` in a pipeline sees a subshell (POSIX behaviour).
+Commits: pureshell `21887b0` (float/IME) and `637d481` (capabilities), both
+verified on the remote with `ls-remote`.
