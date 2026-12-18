@@ -60,6 +60,31 @@ is write authorisation. If a draft needs changing, edit the file and re-run
 
 ---
 
+## A2. Re-measurement 2026-12-18 (android mode, read-only) — SUPERSEDES parts of §A
+
+Token re-measured against all three targets with the CURRENT token (rotated 2026-12-05/06):
+`gh api repos/<target> --jq .permissions` returns `{"pull":true,"push":false,...}` on
+`termux/proot-distro`, `nohajc/termux-adb` and `jackpal/gateway` — **the Nov-27 blocker
+record stands**; nothing in this queue is postable, and the 30-second unblock above is
+still the only route (issue comments need Issues:write on the target; a fork does NOT
+help for comments, unlike the code-contribution route in F-086).
+
+Draft rework status since Nov 27 (files edited 2026-12-16/18; `state.json` still carries
+the Nov-27 hashes and is STALE — re-run `gh_contribute.py queue add` before any future
+post so the hash-match/idempotency works):
+
+| draft | state 2026-12-18 | verdict |
+|---|---|---|
+| `proot-distro-567.md` | REWRITTEN 2026-12-16 per the F-086 re-measure rule: leads with the METHOD (a recorded CPU-cap figure is a timestamped sample, never a fact), carries the 2026-12-18 09:25 UTC sample as an example, retracted the refuted "pinned at 1.536 GHz" claim | POSTABLE once authorised; re-measure the sample at post time (its own rule) |
+| `termux-adb-43.md` | REFRESHED 2026-12-16; both facts re-verified (USB denied in proot; `emulator-5554` naming on a physical handset); issue still open | POSTABLE once authorised |
+| `gateway-android-issue.md` | NEW (2026-12-16) — a **new issue**, not a comment: #52 was closed as fixed by the v1.2.2 netlink fallback, and the fallback still cannot discover Android's policy-table default route (`RTA_TABLE` parsed, then discarded by the `table != rtTableMain` filter). Includes a correction: the Nov "sandbox drops netlink replies" observation was REFUTED by a 2026-12-16 re-test with the bogus-type control — netlink answers; the main-table requirement is the blocker | Needs Issues:**create** capability, not just comment — a comment-scoped token will not post it even when unblocked for the others |
+| `gateway-52.md` | SUPERSEDED by `gateway-android-issue.md`, and it carries the now-REFUTED sandbox-drops-netlink claim (#23 of that draft) | **DO NOT POST.** If §A's "do not re-draft these" line is read alone it would send a future session to post this; this row is the correction |
+
+Also re-verified 2026-12-18: nothing was ever posted — `state.json` shows `posted: []` and
+the CONTRIBUTED-WORK.md ledger's last entry is the 2026-11-17 aShellYou build record.
+
+---
+
 ## B. Device automation — what is already handled (VERIFIED 2026-11-27)
 
 Checked because the obvious "automate the barrier" candidates were suspected to be unset.
