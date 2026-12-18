@@ -707,3 +707,32 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-18T21:15:00Z — relayed from Android keyboard layout with ESC row (ses_d750263c4ffeP8Oj9ge7RuT40Y)
+
+**Context for a fresh context:**
+- Lab: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, signal-36 protections (trap '' 36) per F-010
+- Session involved 1 user turn requesting keyboard layout design
+
+**What was asked for:**
+- Android keyboard layout: standard QWERTY with long-press symbols
+- Special row replacing number row: ESC / back / CTL-Num to call up number pad
+- Navigation button with long-press direction &
+- Intent: design Android keyboard UI/UX with custom key row
+
+**What landed:**
+- Relay handoff entry written to /root/relay_out/ses_d750263c4ffeP8Oj9ge7RuT40Y.md per INBOX.md house style
+- Session message extracted from /root/.local/share/opencode/opencode.db session_message table (1 user turn, VERIFIED)
+- No repo commits, no script edits, no tags, no files written to device paths
+- User intent recorded for session continuity via relay handoff
+
+**Open threads:**
+- Keyboard layout design concept not yet implemented as actual APK or Jetpack Compose layout
+- No files changed in /root/dev-lab-memory git repo, no scripts modified
+- Design remains at proposal/discussion stage; no code or APK produced
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010: signal 36 exposure = spawn COUNT)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
