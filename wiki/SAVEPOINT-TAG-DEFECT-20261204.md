@@ -164,3 +164,37 @@ github reads d30f5be0
 
 **The rule that came out of it, which is the whole session in one line: verify a change by
 executing it, not by parsing it.** `bash -n` validated two broken versions of this script.
+
+## Addendum — 2026-12-19: tag-object churn under retry (DEFECT-69 family), found and repaired
+
+`savepoint-20261219_073041` (RC=0, tarball 491,303,139 B) surfaced a NEW tag defect, distinct
+from the 2026-12-04 pair:
+
+1. **Symptom:** after the run, GitHub's tag ref pointed at tag object `86c999780` while local
+   pointed at `9ef7d47f7`; the push output also showed the GitHub tag had been **forced-updated
+   once already** (`53fb51722...86c999780 (forced update)`) — two tag states for one name.
+2. **Mechanism:** the run hit `commit failed (index.lock wedge?) - NOT reporting ok, refusing
+   to push` mid-way; the retry path then re-created/moved the tag against a HEAD that the
+   30-min loop and the audit commits kept moving. Because tags are ANNOTATED, each attempt
+   minted a new tag object: `53fb517→52f49c37d` (savepoint audit commit), then
+   `86c9997→e2454ba05` (audit github_sync commit). Mirrors ended on different tag objects.
+   (`git log -1 <tag-object>` dereferencing to the commit explains hash "mismatches" that
+   looked like unexplained anomalies — dereference before concluding.)
+3. **Repair (VERIFIED):** `git push -f origin refs/tags/savepoint-20261219_073041` repinned
+   GitHub to the local tag object; all three mirrors now resolve
+   `savepoint-20261219_073041 -> 9ef7d47f7922...` (-> commit `e2454ba05`), and the tagged
+   tree was content-verified to contain the night's final wiki corrections
+   (`ALREADY DELIVERED`, `Postscript`, connectivity doc).
+4. **False alarm corrected in-flight:** GitLab's tag was NEVER missing — an unauthenticated
+   `git ls-remote gitlab` probe died with `could not read Username`, and the auth failure was
+   initially read as ref absence. The proper probe (token via one-shot URL, value masked)
+   showed GitLab correct since 07:36. **F-012 applied live: a denied probe is INCONCLUSIVE,
+   not zero.** Plain `git ls-remote gitlab` cannot work from a bare shell — the remotes carry
+   no embedded credentials by design (DEFECT-63); use gitlab_sync.sh's GIT_ASKPASS mechanism
+   or a masked one-shot URL.
+5. **Script observation (not fixed, recorded):** the commit phase printed "refusing to push"
+   yet the tag phase pushed regardless — the error-handling messaging is inconsistent, and the
+   tag phase re-tags a moving HEAD instead of pinning once. A future fix: create the tag ONCE
+   against a recorded commit, push by ref, then verify each mirror's ls-remote target equals
+   the local tag target before declaring ok (the script's own parity lines already do the
+   branch equivalent).
