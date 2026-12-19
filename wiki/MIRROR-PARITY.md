@@ -257,3 +257,32 @@ An empty or failed fetch is INCONCLUSIVE, never `0 behind`.
 **Verified end state that day** (all three live, not tracking refs):
 local HEAD `a21283d5`, GitHub `a21283d5` (via `gh api`), GitLab `a21283d5`
 (via `glab api`), 0 ahead / 0 behind on both.
+
+## 2026-12-19 addendum — reading sync output in a self-committing repo (one incident, three readings, one synthesis)
+
+Three parity checks in one session produced three different-looking readings of the same
+underlying behavior. Synthesis, after an explicit retraction of one imprecise phrase:
+
+1. A sync run printing "parity OK" for both remotes at DIFFERENT sha pairs reports the
+   remotes mid-churn (each phase commits its own audit line and pushes; the first and last
+   phase can quote different shas). Such a line is NOT a parity proof — verify the final
+   state from the remotes (ls-remote + API), never from the script's own claim.
+   (Standing DEFECT-58/40s lesson.)
+2. A later independent check finding one remote BEHIND local by a commit or two is an
+   ACCURATE snapshot of a real, transient state — the loop had committed locally and not
+   yet pushed. It is NOT a stale-ref artifact. ("Not a false alarm" — correct as far as it
+   went; the lag was real at observation time.)
+3. Calling such a reading a "mid-cycle timestamped sample" (phrasing used once on
+   2026-12-19, RETRACTED here) conflates two things: the READING was accurate; the STATE
+   was transient. The "sample" language belongs to the DEFECT-58 class (stale refs prove
+   nothing), which is not what happened. An owner-side review caught the tension between
+   (2) and (3) — recorded so the two never stand un-reconciled.
+
+The safety conclusion that survives all three: origin was always an ANCESTOR of local
+(never divergent — no commit on a remote that local lacked); the transient lag resolved by
+the loop's own push, no manual intervention; final authoritative reads (ls-remote + glab
+API) had both remotes at the same commit. Operational rule: in a self-committing repo,
+parity = "both remotes at the same commit, each an ancestor of local"; a remote behind
+local is cadence, divergence is a remote HOLDING commits local lacks (check with
+`git merge-base --is-ancestor`; reconcile only with --push-only / a real merge, never
+--force).
