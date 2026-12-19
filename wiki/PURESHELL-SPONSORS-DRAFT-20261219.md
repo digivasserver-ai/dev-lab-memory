@@ -99,8 +99,27 @@ moves the docs — the sponsors page quotes the gated numbers, so it cannot drif
    an org (company receipt; migration cost). The company-receipt recommendation implies the
    org route — decide with that cost visible.
 2. **Enable Sponsors** (account/org settings; identity + bank + tax form — accountant
-   confirms SA treatment of company-received sponsorship: donation vs income; W-8BEN-E
-   typically for the entity form).
+   confirms SA treatment of company-received sponsorship: donation vs income).
+   **Tax-form detail (RECORDED — owner-pasted Stripe-form advice, 2026-12-19; the
+   accountant confirms scope/rates — this lab does not give tax advice):**
+   - The ENTITY decision determines the form: company (Digivas Connect (Pty) Ltd) →
+     **W-8BEN-E** (foreign entity); personal account → **W-8BEN** (individual). Wrong
+     form = delay + incorrect withholding.
+   - GitHub Sponsors pays via Stripe (and Stripe for the COMMERCIAL.md contract path
+     collects the same docs) — file the form BEFORE the first payout, or the payer
+     withholds at the default statutory rate (often 30%).
+   - Treaty benefit (the US–SA income tax treaty exists) requires BOTH a valid foreign
+     TIN (the SA company tax number) AND the correct treaty article for the income type —
+     sponsorship/donation vs service fees vs royalties are different articles; a blank
+     TIN with a treaty claim = no benefit. Which article/rate applies: the accountant's
+     call, not this record's.
+   - Expiry: the form generally lapses after three calendar years (or on change of
+     residence) — calendar a resubmission reminder AT FILING TIME (the countdown starts
+     then, not now — no lab reminder is warranted before Sponsors is enabled).
+   - Permanent address must be a real address, not a PO box (invalidation risk).
+   - The SA side is a separate question: how the company treats USD sponsorship/donation
+     vs service revenue in SA tax — accountant; both sides matter.
+   - ("AICP" in the source advice = CIPC, the SA registry — the record's term.)
 3. **Greenlight the files**: commit SPONSORS.md (draft above, ready) + tier descriptions
    into the Sponsors UI.
 4. **Landing-page link**: separate owner/PR-manager call (public-voice rules) — the
