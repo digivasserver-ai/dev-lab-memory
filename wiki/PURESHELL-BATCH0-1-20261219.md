@@ -66,6 +66,10 @@ armv7 61,780→**64,796** (+3,016, `8b4ef56a…547a9`) · x86 57,748→**60,028*
 `7a3dd216…67fa`) · x86_64 62,376→**64,896** (+2,520, `c5408d8f…4338`); bare `bin/sh` =
 arm64 copy (cmp-verified). Full hashes in `provenance/PROVENANCE-SHELL.md`.
 Gaps: quote defect (red by design) · job control (NOT started, per constraint) · heredoc
-quote approximation · on-device execution of the new Android binaries NOT performed (host
-evidence + fingerprinted rebuild only) · debug APK still contains Dec-18 binaries — APK/release
-rebuild is a separate owner-gated step · **push to remote not done** (owner's call).
+quote approximation · debug APK still contains pre-batch-1 binaries (installed app is 1.4.0-float)
+— APK/release rebuild is a separate owner-gated step.
+**CLOSED post-report (2026-12-19):** on-device execution — the committed arm64 batch-1 binary ran
+a 10-case trap suite on r12s/Android 17: **10/10 PASS** (including the production latch test,
+child self-kill rc=130), probe files cleaned up, recorded as a follow-up provenance bullet (batch-1
+record itself untouched); and **push to remote done** — `main` at the provenance commit, verified
+via `ls-remote`. devscope authorised the state-class device action before the push/test.
