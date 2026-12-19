@@ -123,3 +123,36 @@ imm, RIP-relative global, `[rsp+disp]` locals), `x86=1` on both.
 **Still INCONCLUSIVE:** on-device (libpejni still v0 — integration is
 the next rung); x86-path imports/TLS (fail loudly — host-call ABI not
 built); flags after logical ops approximate CF/OF. No Wine claim.
+
+## ADDENDUM 3 2026-12-19 — v3: custom x86-64 ELF loader (VERIFIED host)
+
+Owner spec: "Custom x86 ELF loader • Parses ELF headers." Commit
+`da3fb2e` (local, no remote). New `src/elfwine_elf.{c,h}`:
+ELF64-LE validation (magic — byte-compared, after a `"\x7fELF"` hex-escape
+bug — class/data/version, ET_EXEC|ET_DYN, EM_X86_64, phentsize=56,
+table bounds, PN_XNUM refused), PT_LOAD validation (memsz≥filesz, file
+range, vaddr overflow, align power-of-two), PT_DYNAMIC scan refusing
+DT_NEEDED + RELA/RELR/JMPREL/PLTRELSZ/TEXTREL, PT_TLS refusal, mapping
+(ET_EXEC preferred NOREPLACE w/ anywhere fallback; ET_DYN anywhere),
+per-segment mprotect from p_flags, Linux initial stack (argc/argv/
+NULL/envp=NULL/AT_PAGESZ+AT_NULL auxv, 16-aligned), entry segment via
+the translator, thunk call with sentinel.
+
+Two translator upgrades this rung forced, both real-world ELF facts:
+(1) **reachable-only translation** (worklist over fallthrough/call/jump
+edges) replaces the linear sweep — ELF RX segments carry padding and
+data after functions (`66 66 66 2e 0f1f…` nopw sleds between `entry`
+and `helper` in the fixture); unreachable bytes are never decoded.
+(2) `66`/segment-prefixed NOP padding and `endbr64` (`f3 0f1e fa`)
+accepted as nops; prefixes on real instructions still fail loudly.
+
+VERIFIED: PIE fixture (type=3, dyn=1) and ET_EXEC fixture (type=2)
+both exit=48 through the ELF loader; full 9-fixture suite PASS;
+negatives loud (`/usr/bin/true` aarch64 ELF → "not EM_X86_64 ELF";
+PE fed to ELF loader → "not ELF magic"). PE x86fx regression PASS
+after the worklist refactor.
+
+**INCONCLUSIVE:** on-device (libpejni gate unchanged); real `_start`
++ syscall exit (next rung — translator has no `syscall` yet, entry is
+called as a returning function with the sentinel below the argc slot);
+ELF relocations for absolute-addressed rebased code (refused loudly).
