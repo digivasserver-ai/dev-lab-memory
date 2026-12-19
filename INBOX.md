@@ -1138,3 +1138,44 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - No credential-shaped strings, no tokens, no keys, no raw pasted dumps in this entry
+## 2026-12-19T11:31:12Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+### Context for a fresh context:
+- Build-mode session, ~2233 user turns; lab: Samsung SM-S721B (r12s), Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot
+- 36 watchdog services supervised, memory layer active, Tailscale 100.76.192.70 up
+- Signal-36 protections (trap '' 36) in place per F-010
+- In-house relay used for inter-session comms (build↔ops, build↔field, admin→ops)
+
+### What was asked for:
+- Relay build mode into dev lab memory layer; activate keeper mode
+- Termux boot persistence and GitHub private repo integration
+- Map Kazang app products/functions for operator use
+- Configure social MPCs (facebook, twitter, tiktok) for brand awareness
+- Set up WhatsApp relay between platform sessions
+- Extract/Kazang app endpoints and product catalog for build-mode ops
+
+### What landed:
+- Build mode keeper mode activated ("build mode keeper mode active")
+- Termux boot additions and GitHub private repo commits wired
+- DevLab Supervisor + TUI Build Document referenced (`/root/build_supervisor.sh`)
+- In-house relay communications established across sessions
+- Product mapping for Kazang: SELL categories (Airtime/Direct Airtime/MNT/Electricity/DStv/Gaming/4ALL/Bus), 4Connect/O denominations, productMenu functions
+- Social MPC configuration discussions (facebook, twitter, tiktok)
+- WhatsApp relay integration between platform sessions
+- Signal-36 trap verified in autoconnect.sh, shizuku_up.sh, hc_loop.sh, inbox_watch.sh
+- Session title/ID recorded for relay routing: ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+### Open threads:
+- Social MPC setup not fully configured — admin gated, pending owner go for daily ads
+- WhatsApp relay full end-to-end not verified — bridge connection status unclear
+- Kazang re-auth: session expired (response_code 0, products R0.00) — durable creds in `/root/.secrets/kazang_creds.env` but re-auth pending
+- PureShell build: batch 3 completed (commit f2da18c), on-device trap suite not fully verified
+- CPU cap oscillating between 1.44 GHz and full uncapped — durable claim is timestamped sample, not fact
+
+### Do not repeat:
+- Do not quote remembered service count — read `loop_watchdog.sh --status` live; count drifted
+- Do not use `pkill -f` or plain `grep` for `loop_watchdog` — matches own cmdline, SIGTERM the shell (DEFECT-13)
+- Do not read empty/INCONCLUSIVE probe as match: empty result is never "zero" or "absent" per F-012
+- Do not paste credential-shaped strings in relay messages — rotate per CREDENTIALS.md if exposed
+- Do not assume CPU cap is permanent: measured oscillating within same session
+- Do not treat INCONCLUSIVE probe as definitive — per F-012, empty/killed probe is INCONCLUSIVE, not "zero"
