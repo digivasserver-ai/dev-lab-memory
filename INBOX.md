@@ -1179,3 +1179,35 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not paste credential-shaped strings in relay messages — rotate per CREDENTIALS.md if exposed
 - Do not assume CPU cap is permanent: measured oscillating within same session
 - Do not treat INCONCLUSIVE probe as definitive — per F-012, empty/killed probe is INCONCLUSIVE, not "zero"
+## 2026-12-19T12:23:07+00:00 — relayed from hi (ses_d71be817fffedgGVP8v4B04Gj7)
+
+**Context for a fresh context:**
+- Lab state: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37
+- Services: 39/39 up (loop_watchdog.sh --status), memory sync running, GitHub/LabLab mirrors in sync
+- Recent: MASTER_MAP.md and STORAGE_MAP.md auto-updated by map_storage_loop.sh (scan_id=5361)
+- Device: /data 224G/173G/51G (78% used), battery 51% charging, verified boot green/locked
+
+**What was asked for:**
+- Session opened with "hi" then three project-related requests:
+  1. Open the pureshell project
+  2. Create a private project called "Elf wine"
+  3. Implement Windows native run capability
+
+**What landed:**
+- memory_sync.sh executed (trap '' 36; bash /root/memory_sync.sh; echo "sync_rc=$?") — rc captured
+- MASTER_MAP.md auto-updated multiple times during session (reflecting scan_id=5361 state)
+- STORAGE_MAP.md updated to scan_id=5361 (193G/225G used, 32G avail, 87% use)
+- /root/relay_out/ directory confirmed existing with prior relay entries
+- No APKs, scripts, or git commits modified in /root/dev-lab-memory
+
+**Open threads:**
+- Pureshell project state not determined — no build or APK produced in this session
+- "Elf wine" private project creation not attempted — no project directory created
+- Windows native run implementation not attempted — no cross-compile or Wine setup attempted
+- GPU columns in device_metrics.csv schema defect (header/row mismatch) identified but unfixed
+
+**Do not repeat:**
+- Do not re-run memory_sync.sh and claim map changes as session output — maps auto-update independently
+- Do not attempt pm disable-user on system packages (uid 2000 lacks capability, rc=126)
+- Do not interpret frozen /proc files (uptime/loadavg/stat/version/cpuinfo/version) as live device state
+- Do not read /tmp filesystem type from proot (it is f2fs, not tmpfs — verified by 525MB fill test)
