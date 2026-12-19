@@ -9,6 +9,14 @@ feature to choose to run it instead?"). This doc records the vision as stated, t
 decomposition reviewed against the record, and the evidence-scoped version that survives a
 skeptical reader.
 
+**Epistemic status of the two texts in this file — do not conflate:**
+- **The vision as stated** (section below) = OWNER/chat — an unverified aspiration; it is
+  recorded here as the owner's words, NOT as a claim of the record.
+- **The evidence-scoped version** (section below) = the version the RECORD carries — every
+  sentence in it is backed by a pointer to verified evidence, and its scope words ("today",
+  "fixture-level", "portable substrate with a measured wedge") are part of the claim.
+The decomposition section between them is the review's analysis, checked against the record.
+
 ## The vision as stated (OWNER, chat — RECORDED, not a doc claim)
 
 - "Android is a neanderthal that evolved" — the hardware outgrew the software/policy model.
@@ -58,7 +66,7 @@ system". The right word for today: **"portable substrate with a measured Android
 - The verification culture is the differentiator, not the code: every claim carrying a hash,
   a run, or a tag is the moat for a solo-dev infrastructure pitch.
 
-## The evidence-scoped version (ADOPTED into the record)
+## The evidence-scoped version (EVIDENCE-SCOPED — the version the record carries)
 
 > Android's hardware has outgrown its policy model: the silicon can run native code the OS
 > refuses to exec from files, but anonymous exec-mmap in the app domain is open — a measured
