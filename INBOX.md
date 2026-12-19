@@ -939,3 +939,31 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - No credential-shaped strings, no tokens, no keys, no raw pasted dumps in this entry
+## 2026-12-19T15:45:00Z — relayed from Hi (ses_d7320efcbffepl3sE3eOXZfMl7)
+
+**Context for a fresh context:**
+- Lab: Samsung SM-S721B (r12s), Android 17/SDK 37, aarch64 openSUSE Tumbleweed proot
+- 36 watchdog services supervised, memory layer active, signal-36 protections (trap '' 36) per F-010
+- Session involved exploratory "look around" with AI model trials and tool calls
+
+**What was asked for:**
+- User initiated with "hi" (3 turns) and "take a look around"
+- Exploratory session trying different AI models: qwen/qwen3.8-27b (provider tier limit), openai/gpt-oss-120b (TPM limit), then deepseek-v4.1-flash-free model
+- Multiple tool calls executed; server restart noted mid-session ("The server restarted while you were working. Continue from where you left off without repeating comp.")
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (user + assistant turns)
+- Relay handoff entry written per INBOX.md house style to this file
+- No files changed in /root/dev-lab-memory git repo, no scripts modified, no commits or tags made
+- AI model trials documented: deepseek-v4.1-flash-free model used after initial failures with other models; process notes about edit attempts and anchor mismatches
+
+**Open threads:**
+- Model selection workflow for future exploratory sessions
+- Server restart recovery pattern (note: do not re-run prior work after restart without verifying state)
+- Continue look-around on next session — try different model/backend combinations
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012, MEMORY-CORE.md)
+- Do not skip trap '' 36 first line on any new script (F-010, signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
