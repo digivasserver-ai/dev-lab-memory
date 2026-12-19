@@ -49,3 +49,42 @@ the implicit assumption, not a new defect in the shell. (3) The mmap-anonymous-e
 (the loader's actual mechanism) is STILL OPEN and now provably so: no external binary can
 probe it in the app domain — the loader must run in-process, i.e. JNI. That step (libpejni.so
 + debug-gated `pe_debug` extra) is in flight; result recorded below when it lands.
+
+## Update 2026-12-19 (latest): part 2 — the in-process answer: mmap-exec is OPEN (VERIFIED)
+
+JNI integration (commit `d847968`): `pe_jni.c` (JNI wrapper, result to logcat tag PeDebug,
+never to a file) + `NativePeLoader.kt` + a FLAG_DEBUGGABLE-gated `pe_debug` intent extra in
+MainActivity + `libpejni.so` (arm64-v8a, 8,752 B, sha256
+`12506f69a6f4f79ebd4db97a4132646bdf64f118c79ec26a8bdeca5fb61fa408`, DT_NEEDED
+liblog+libdl+libc). APK native inventory 9→10 artifacts; gates+docs moved together.
+
+**My own build bug, caught cleanly:** the first .so linked WITHOUT `-llog` → dlopen failed
+`cannot locate symbol "__android_log_print"` (the symbol was UNDEF with no DT_NEEDED to
+satisfy it). The debug try/catch logged it and the app did NOT crash — then fixed by linking
+`-llog` (a stable public NDK stub). Second build installed and ran first try.
+
+**Result (r12s, app process, uid 10660, `u:r:untrusted_app_34:s0:c148,c258,c512,c768`):**
+`pe_run=0 exit=42 err=` (empty) + `kotlin_side: pe_run=0 exit=42` — the loader parsed
+hello.exe (read from the app's own files/ dir — file READ is fine), mmap'd anonymous
+PROT_READ|WRITE|EXEC at the PE ImageBase, called the native aarch64 entry, got 42 back.
+No crash, no W^X denial, no SELinux kill; app alive afterwards.
+
+**The boundary map is now complete, all measured on this build:**
+| operation in untrusted_app_34 | result |
+|---|---|
+| read a file from app data | OK (loader read hello.exe) |
+| exec a file from app data | DENIED — rc 126 EACCES, domain-pinned (runas_app control PASSes; includes the app's own extracted shell) |
+| mmap anonymous PROT_EXEC + direct call | **OPEN** — pe_run=0 exit=42, no crash |
+
+So the PE-loader capability is REAL in-process; delivery must be in-process (JNI), never an
+external binary. The in-app terminal is system-shell-only on this device (bundled mode cannot
+exec its own shell in-app here).
+
+**Honest limits:** single build + single device — NOT a general Android claim (the W^X/
+execmem policy landscape differs across versions/domains); MAP_FIXED without NOREPLACE at
+0x180000000 happened to clobber nothing here — a latent hazard of the naive loader, a
+hardening item, not a claim; no import/relocation handling; arm64-only; the trigger is
+debug-gated (`pe_debug` extra, FLAG_DEBUGGABLE), not a release surface. App installed on
+r12s (debug build, versionCode/versionName unchanged: 12/1.4.0-float); all probes cleaned
+(files/ps_pe removed, /data/local/tmp/ps_b2.apk removed, app force-stopped, residue
+verified absent).
