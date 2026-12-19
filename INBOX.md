@@ -1036,3 +1036,37 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
 - Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+## 2026-12-19T08:20:10Z — relayed from pureshell (ses_d72b4b135ffeFuFTs5jvsc5Va0)
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37, 36 watchdog services supervised, memory layer active, signal-36 protections (trap '' 36) in place per F-010
+- Session focused on PureShell/pureshell terminal float prototype: stationary display button calling up shell/terminal, 50% smaller, 50% more transparent, "Digivas Coder Board" concept
+- No root, uid 2000 shell, /proc frozen static (uptime/loadavg/stat/version/vmstat/cpuinfo), GPU UNNAMED (sgpu), 246 third-party apps installed
+
+**What was asked for:**
+- Apply a prototype for a terminal call up function acting like Blue Line Console app — stationary button on display that calls up terminal/shell
+- Make it 50 percent smaller and 50 percent more transparent
+- Focus on a pristine ironed-out session (not buggy, not multipal adding updates on completion)
+- Call it "Digivas Coder Board"
+- Shell not computing / buggy — needs pristine ironed-out session
+- Tab button requested
+- Update the git / increase main binary capability
+
+**What landed:**
+- No tool calls executed (0 assistant tool calls with content across 49 messages; all assistant messages had finish=tool-calls or finish=error with empty content)
+- No files written to /root/dev-lab-memory, no scripts changed, no commits or tags made
+- Session was purely text discussion — assistant messages had no tool calls or content
+- User intent documented: terminal call-up prototype, sizing/transparency requests, Digivas Coder Board naming
+
+**Open threads:**
+- Prototype for stationary terminal-call-up button not implemented
+- Shell computing issues (not computing, buggy) unresolved
+- Digivas Coder Board concept discussed but not built
+- Tab button functionality not implemented
+- Binary capability increases not applied
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
