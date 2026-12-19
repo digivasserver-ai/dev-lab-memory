@@ -1070,3 +1070,38 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-19T10:00:00Z — relayed from Build ses_e11f60ab2ffeLSE9bTWVAtWW8b
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (r12s), Android 17/SDK 37, 36 watchdog services supervised, memory layer active, signal-36 protections (trap '' 36) in place per F-010
+- Session was a Build mode tab (ses_e11f60ab2ffeLSE9bTWVAtWW8b) focused on devlab supervisor/TUI build and in-house relay work
+- Lab state: 22/22 services up, mirrors initially 4 commits behind gitlab/master, reconciliation completed
+- signal-36: trap '' 36 in effect; exposure = spawn COUNT, not length (F-010)
+
+**What was asked for:**
+- Build a devlab supervisor/TUI system with 4-tab console (Launch/Build/Plan/Sales)
+- Add keeper mode to termux boot and commit to github private repo
+- Add session identity (sender_session) to in-house relay so receiver knows who is contacting
+- Fix audit.jsonl.tmp leftovers from signal-36 kills
+- Reconcile mirror parity between GitHub and GitLab
+
+**What landed:**
+- Supervisor_services schema (4 tables) created in /root/storage_map.db via sqlite3 CLI
+- textual (TUI framework) installed in venv at /root/venvs/devlab-tui (rc=0)
+- 4-tab devlab_tui.py built and verified: 22/22 services live, heartbeat 15s
+- Supervisor daemon started: 23/23 services up, all health checks passing
+- In-house relay: sender_session=ses_e11f60ab2ffeLSE9bTWVAtWW8b added to /root/inhouse-send (identity TEST confirmed end-to-end)
+- map_storage.sh fixed: awk deduplication of audit.jsonl.tmp leftovers (signal-36 exposure), rc=0 on selftest
+- 7 Termux boot files committed to both GitHub and GitLab mirrors (parity 0/0 verified)
+- DEFECT-49 documented in PLAYBOOK: map_storage.sh tmp-leftover guard, never treat empty probe as match
+
+**Open threads:**
+- Terminal-call-up button prototype (stationary overlay) not implemented in this session
+- Binary capability increases not applied (root absent, wall: /proc sysctl unreadable)
+- Some doc defects from the build document still open (13-col vs 11-col table, adb_main.sh case gap)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
