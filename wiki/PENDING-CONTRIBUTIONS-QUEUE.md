@@ -96,6 +96,19 @@ gates: does it help the project, and does upstream already have it); pg_listen i
 remote set) — unpushed, content unreviewed, left alone. DEFECT-63's credential-strip
 holds: zero remotes carry a credential anywhere in the 90-repo inventory.
 
+**F-086 candidate review (2026-12-19, VERIFIED against upstream via `gh api`):** the three
+"repos ahead" local commits were reviewed against the two F-086 gates (helps the project;
+upstream doesn't already have it):
+
+| candidate | gate 1 (helps project) | gate 2 (upstream lacks it) | verdict |
+|---|---|---|---|
+| `UpgradeAll-rules` dfea8df — IzzyOnDroid F-Droid hub + TwoFactorAuthenticator_Izzy rule | PASS-leaning: IzzyOnDroid is a major F-Droid repo builder; hubs are this repo's established pattern (14 hub files upstream) | **PASS** — no `IzzyOnDroid.json` in upstream `rules/hubs/` (checked live); upstream active (Feb-2026 commits) | **CONTRIBUTION-WORTHY, REWORK REQUIRED**: draft is on an Oct-2026 base; upstream added `auth_keywords` (Feb-2026) — rebase, validate JSON against current hub/app-rule schema, verify apt.izzysoft.de URLs + TFA mapping before any fork→PR |
+| `aoooa-webadb` e654748 — ADB_COMMANDS.md (215 ln) + DEVICES.md (60 ln) + README excerpt | **FAIL on DEVICES.md** (lab-specific device profiles — serves the lab, not the project); the command reference is generic but the project is 3-star, bilingual (CN conventions), 0 open issues/PRs | PASS — no equivalent docs upstream (root listing checked live) | **LEAVE LOCAL / LOW PRIORITY**: device-profile half is out; a minimal, convention-matched docs PR is possible but the effort/credibility ratio is poor |
+| `UpgradeAll` docs-arm-build — maintainer bio + FUNDING/CONTRIBUTING "sponsor-worthy" | **FAIL** — self-promotional content (personal contacts) in a third-party README | n/a | **DO NOT CONTRIBUTE** — branch stays local; reason recorded |
+
+Posting remains blocked regardless (token: `pull`-only on all three targets — re-verified
+2026-12-19); the fork→PR route is available for the one rework-required candidate.
+
 **Public-site counterpart (2026-12-18, VERIFIED):** the live github.io site carried the
 REFUTED gateway claim in its community section ("netlink replies dropped, proved via a
 bogus message type") and presented #52 as an open contribution target. Fixed in
