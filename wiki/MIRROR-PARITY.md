@@ -286,3 +286,18 @@ parity = "both remotes at the same commit, each an ancestor of local"; a remote 
 local is cadence, divergence is a remote HOLDING commits local lacks (check with
 `git merge-base --is-ancestor`; reconcile only with --push-only / a real merge, never
 --force).
+
+**Term-collision note (added post-close-out, same day).** "Timestamped sample" has an
+ESTABLISHED prior sense in this lab: an accurate reading of a MOVING device value that must
+never be quoted as fact (CPU caps, build strings — see DEVICE-OTA-MID-SESSION-20261205,
+METRICS-COLLECTOR-AND-CAP-OSCILLATION-20261205, DEVLAB-DEFINITION,
+DEVICE-ARCHITECTURE-AARCH64-20261202 and the INBOX entries citing them). Borrowing that
+term for the git-state situation above dragged its DEFECT-58 connotation ("stale readings
+prove nothing") along with it — which is what made an ACCURATE reading of a transient state
+sound like a wrong reading. Writing rule, so the fix stays fixed: when writing about git or
+mirror state, say **"transient reading"** (the reading was accurate; the state was moving);
+reserve "timestamped sample" for its established sense (moving device values). Verification
+used at close-out, re-runnable by anyone touching this vocabulary:
+`grep -rn "mid-cycle\|timestamped sample\|not a false alarm" /root/dev-lab-memory --include="*.md"`
+— every hit is either this addendum's own quotation (retraction site, not a live claim) or
+the established device-value sense; the PureShell repo had zero hits.
