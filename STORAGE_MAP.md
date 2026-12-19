@@ -1,6 +1,6 @@
 # STORAGE_MAP (auto, every 30min)
 
-Updated: 2026-12-19T07:58:58+00:00 | scan_id=5333
+Updated: 2026-12-19T08:10:32+00:00 | scan_id=5334
 
 ## Disks
 
@@ -20,7 +20,7 @@ Updated: 2026-12-19T07:58:58+00:00 | scan_id=5333
 
 Full filenames: local `storage_map.db` (table `files`) only - this page is pushed to both mirrors.
 
-- total: 138 files, 4052091888 bytes
+- total: 138 files, 4052092039 bytes
 - `.gz`: 25 file(s), 3297219156 bytes
 - `.apk`: 18 file(s), 463814590 bytes
 - `.dmg`: 1 file(s), 211122614 bytes
@@ -43,7 +43,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 - `.html`: 1 file(s), 17166 bytes
 - `.other`: 3 file(s), 8755 bytes
 - `.csv`: 3 file(s), 5352 bytes
-- `.jsonl`: 1 file(s), 4238 bytes
+- `.jsonl`: 1 file(s), 4389 bytes
 - `.json`: 2 file(s), 634 bytes
 - `.sh`: 1 file(s), 607 bytes
 - `.data`: 1 file(s), 32 bytes
@@ -60,7 +60,7 @@ Full filenames: local `storage_map.db` (table `files`) only - this page is pushe
 
 ## Sessions
 - total logged in DB: 48
-- latest terminal_md: /root/sessions/terminal_5333_20261219_075858.md
+- latest terminal_md: /root/sessions/terminal_5334_20261219_081032.md
 - subfolder: /root/sessions/
 
 ## Notes
