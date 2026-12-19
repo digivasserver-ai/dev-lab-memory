@@ -15,3 +15,37 @@ So: PureShell's own `pureshell_pe_run_file()` parsed an ARM64 PE and called its 
 on the phone (adb shell domain, `/data/local/tmp`), **no emulation, no Wine, no root**.
 Host test: `/root/pureshell/conformance/pe/run.sh` (PASS); commit `08b87a3` on `digivasserver-ai/pureshell` main.
 Not yet: inside the Android app process (JNI/execmem SELinux) and PE import tables.
+
+## Update 2026-12-19 (later): the app-process boundary, part 1 — file exec is DENIED (VERIFIED)
+
+The "not yet" was attacked by staging the test binary into the app's own data dir and running
+it from the app's shell session. Result: **untrusted_app cannot exec app_data_file on this
+build** — and the denial is domain-pinned, proven by control:
+
+- Staged `pe_test_android` (sha256 `251a3ab2...`, 9,312 B) + `hello.exe` (sha256
+  `36843305...`, 1,024 B PE32+ ARM64) into `/data/data/com.digivas.deepsync.pureshell/files/ps_pe/`
+  via `run-as` (streamed through adb stdin); labels verified identical to app-created files
+  (`u:object_r:app_data_file:s0:c148,c258,c512,c768`), owner u0_a660, mode 755/644.
+- **runas_app control** (`run-as pkg sh -c 'pe_test_android hello.exe'`): `pe_run=0 exit=42`
+  **PASS** — the loader works in the runas_app domain.
+- **App-domain test** (MainActivity `--es preset_command`, the app's own PTY session):
+  `id -Z` → `u:r:untrusted_app_34:s0:c148,c258,c512,c768` (domain confirmed), then the SAME
+  binary → `/system/bin/sh: .../pe_test_android: Permission denied`, **rc 126 (EACCES)**.
+- **Decisive control**: the app's OWN extracted shell (`files/root/bin/sh`, the app's own
+  Bootstrap extraction, same label/owner/mode) → also `Permission denied`, rc 126, from the
+  app's own session. So it is not about my staged files: untrusted_app_34 cannot exec ANY
+  app_data_file on this build.
+- avc denials do NOT surface in this build's logcat buffers (two scans, broad and narrow —
+  the only "avc:" hit was my own command echoed by adbd), so the SELinux attribution is
+  INFERRED from the domain-pinned behaviour (DAC allows: same uid owner +x; the runas_app
+  domain execs the same file fine). Not recorded as a verified SELinux verdict.
+
+**Consequences recorded:** (1) `shell_mode=system` in the app's prefs is consistent with this
+wall — the in-app terminal on this device can only ever run /system/bin/sh; (2) EVERY
+bundled-shell proof in the earlier docs (FLOAT_OK, GATE_OK/EVAL_OK, capability builtins)
+was executed via `run-as` (runas_app) or /data/local/tmp (shell) — NONE was in-app; the
+bundled shell has never run inside the app process on this device. That is a correction to
+the implicit assumption, not a new defect in the shell. (3) The mmap-anonymous-exec question
+(the loader's actual mechanism) is STILL OPEN and now provably so: no external binary can
+probe it in the app domain — the loader must run in-process, i.e. JNI. That step (libpejni.so
++ debug-gated `pe_debug` extra) is in flight; result recorded below when it lands.
