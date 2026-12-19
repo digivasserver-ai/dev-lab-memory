@@ -82,3 +82,44 @@ still carries the v0 baseline; v1 must be integrated there and re-proven
 in `untrusted_app` before any on-device claim. TLS thread storage itself
 (index/per-thread blocks) is not modelled; non-DIR64 reloc types fail
 loudly; rung 6 (real-world PE) not started. No Wine compatibility claimed.
+
+## ADDENDUM 2 2026-12-19 — v2: x86-64 CPU translation (VERIFIED host)
+
+Owner: "Elf x86Cpu translation". Elf Wine commit `461a320` (local, no
+remote). New `src/elfwine_x86.{c,h}`: own decode-first x86-64→ARM64
+translator, contractual subset in the header (integer ALU/mov/imul/
+inc-dec/push-pop/leave/shifts, SIB+RIP-relative addressing, internal
+call/jmp/jcc; 8-bit ops, indirect branches, SSE, mul/div excluded —
+all fail loudly). Register map: rsp→x4, rbp→x20, rbx/r12-r15→x19-x24
+(AAPCS callee-saved), scratch x5/x16/x17. Calls/rets go through the
+x86 stack (8-byte slots; absolute return addresses ⇒ loader allocates
+the exec buffer *before* translating and passes `code_base`). Entry
+thunk saves x19-x24+x30 into a per-run save area in the RW stack
+buffer, pushes a sentinel return address, `bl`s the entry.
+
+Host suite (7 fixtures) ALL PASS: ARM64 rungs as before + **x86hello
+exit=42** and **x86fx exit=48** (`-O0`: loop, internal call, `imul`
+imm, RIP-relative global, `[rsp+disp]` locals), `x86=1` on both.
+
+**Four bring-up bugs, each caught by a probe, none by reading:**
+1. Thunk `bl` delta off by one instruction (extra +4; ARM branch target
+   is PC-of-branch + imm×4) — landed on zero padding, SIGILL. Found by
+   disassembling the dumped exec buffer.
+2. Thunk `ret` looped into its own restore sequence: the `bl` had
+   clobbered `x30` to the restore address, and the entry returns via an
+   x86-stack sentinel *to that same address* — 17-minute spin, killed
+   by hand. Fix: save host x30 in save-slot 6, restore before final ret.
+   General form: nested translated calls must not rely on ARM `bl`/`ret`
+   linkage at all — hence x86-stack call/ret in the translator itself.
+3. Save area placed in the exec buffer faulted on its first store: the
+   buffer is `PROT_READ|EXEC` by entry time (fault PC/addr captured via
+   an LD_PRELOAD SIGSEGV handler — no gdb in this proot). Save area now
+   lives in the RW stack buffer.
+4. AND/ORR encoding bases swapped (`0x8A`=AND, `0xAA`=ORR): every
+   address computation zeroed its destination (`and x16,xzr,x4`).
+   Found by disassembling translated output + checking encodings
+   against `clang -target aarch64` assembler output, word for word.
+
+**Still INCONCLUSIVE:** on-device (libpejni still v0 — integration is
+the next rung); x86-path imports/TLS (fail loudly — host-call ABI not
+built); flags after logical ops approximate CF/OF. No Wine claim.
