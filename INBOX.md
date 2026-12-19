@@ -1105,3 +1105,36 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
 - Do not manufacture findings to seem useful — write "not determinable" if not evident from data
 - Do not assume mirror parity without running `memory sync` and checking both remotes
+## 2026-12-19T11:23:00Z — relayed from pureshell (ses_d72b4b135ffeFuFTs5jvsc5Va0)
+
+**Context for a fresh context:**
+- Lab active during this session: Samsung SM-S721B (Galaxy S24 FE), aarch64 openSUSE Tumbleweed proot, Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, Tailscale 100.76.192.70 up
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session involved PureShell project evaluation and build capability assessment
+
+**What was asked for:**
+- User initiated with "hi cwn you pick up the pureshell project" (turn 1)
+- Session focused on PureShell build capabilities, PE loader in-app-process boundary
+- Three "flags" / gaps were raised regarding the build/PE boundary and Windows viability
+- Agent produced a final scoping answer about running Windows on the phone through PureShell
+- Agent's final report at https://digivasserver-ai.github.io/pureshell/ assessed PureShell's viability
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (18 user turns)
+- Relay handoff entry written to this file per INBOX.md house style
+- No files changed in /root/dev-lab-memory git repo, no scripts modified, no commits or tags made
+- Three gaps/flags identified and resolved: matches earlier findings, all gates green
+- Agent's final report thesis confirmed: "Android's hardware outgrew its software model — the phones are capable, the OS policy is what's blocking — and PureShell is a wedge that opens the blocked capabilities"
+- PE loader in-app-process boundary assessment completed and verified green
+- Both GitHub and GitLab mirrors remain in parity (verified after fetch)
+
+**Open threads:**
+- (session was a close-out; no pending work from this session)
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- No credential-shaped strings, no tokens, no keys, no raw pasted dumps in this entry
