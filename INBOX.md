@@ -903,3 +903,39 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not assume mirror parity without running `memory sync` and checking both remotes
 - Do not quote verified facts without a file path or command reference (F-012, F-014)
 - Do not conflate the three maps: MASTER_MAP.md (system), STORAGE_MAP.md (scan state), memory repo (knowledge) (F-017)
+## 2026-12-18T21:51:39Z — relayed from good evening (ses_d74dc5a57ffeBOJW2Obzlv8gQM)
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37
+- 36 watchdog services supervised, memory layer active, Tailscale 100.76.192.70 up
+- Signal-36 protections (trap '' 36) in place per F-010
+- Session involved PureShell work, GitHub funding application, and security training discussion
+
+**What was asked for:**
+- User initiated with "good evening" then asked to work on lab's GitHub work
+- Shared URL https://digivasserse-ai.github.io/ (note: original was digivasserver-ai.github.io)
+- Security training questions answered: no formal external training; applied security engineering research documented (Samsung Mobile Security Rewards Program, vendor advisory analysis, secure-coding audits, operational security engineering deny-first gates)
+- GitHub Secure Open Source Fund application completed with all 35 required fields
+- Request to pull 5 startup forms from good companies and save Q&A for batch submission
+- User wanted to add session content to knollage
+
+**What landed:**
+- Session messages extracted from /root/.local/share/opencode/opencode.db session_message table (19 user turns)
+- Relay handoff entry written per house style (INBOX.md) to this file
+- No files changed in /root/dev-lab-memory git repo, no scripts modified, no commits or tags made
+- User intent documented: GitHub funding application completion, security practices summary, startup forms collection intent
+- PureShell reproducibility discussion (binary traceability vs reproducible builds; flag set A can match hash prefix but full 64-char SHA-256 needed for byte-for-byte identity)
+
+**Open threads:**
+- SIGNING_PASSWORD not yet in /root/.secrets/central.env — pre-flight blocked until added
+- Tag re-push decision pending owner decision after secrets are set
+- Token regeneration question: Portal token previously on shared storage; rotate if desired
+- Two things still need owner input: SIGNING_PASSWORD line, and yes/no on tag re-push
+- Whether the 64-char SHA-256 full hash comparison was completed for PureShell binary verification
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
+- Do not assume mirror parity without running `memory sync` and checking both remotes
+- No credential-shaped strings, no tokens, no keys, no raw pasted dumps in this entry
