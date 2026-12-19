@@ -1007,3 +1007,32 @@ The user's requested features (Blue Line–style terminal call function, station
 - Do not re-attempt watchdog fork-free `read -t` fix (proven non-functional in daemon, DEFECT-41)
 - Do not skip `trap '' 36` first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
 - Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+## 2026-12-19T08:00:00Z — relayed from ses_d7320efcbffepl3sE3eOXZfMl7
+
+**Context for a fresh context:**
+- Lab active: aarch64 openSUSE Tumbleweed proot on Samsung SM-S721B (Galaxy S24 FE), Android 17/SDK 37, 36 watchdog services supervised, memory layer active, signal-36 protections (trap '' 36) in place per F-010
+- Session focused on running Windows on phone via QEMU/Wine/PureShell, tokenisation logic, and memory build work; no root, uid 2000 shell, /proc frozen static (uptime/loadavg/stat/version/vmstat/cpuinfo), 246 third-party apps installed
+
+**What was asked for:**
+- Explore running Windows on the Android phone using QEMU user-mode emulation and Wine ELF layering
+- Build with PureShell as terminal/harness, not PE loader
+- Understand tokenisation and compress meta in cash LoRA
+- Work on memory builds and savepoint/docs
+- QEMU/x86_64 PE needs Box64/FEX; aarch64 PE runs natively under Wine
+
+**What landed:**
+- No tool calls executed successfully (multiple model errors: token limits, provider errors, context length exceeded)
+- No files written to /root/dev-lab-memory, no scripts changed, no commits or tags
+- Session was purely text discussion — assistant messages had model errors and text exchanges only
+- User intent documented: Windows-on-phone feasibility, PureShell boundaries, tokenisation, memory build compaction
+
+**Open threads:**
+- Implementing Windows-on-phone via QEMU/Wine/PureShell not resolved
+- PureShell terminal prototype not built
+- Tokenisation logic and LoRA compaction unverified
+- Memory build compaction workflow not established
+
+**Do not repeat:**
+- Do not treat empty probe results as conclusive — report as INCONCLUSIVE (F-012)
+- Do not skip trap '' 36 first line on any new script (F-010: signal 36 kills ~15% of short-lived processes; exposure = spawn COUNT, not length)
+- Do not manufacture findings to seem useful — write "not determinable" if not evident from data
