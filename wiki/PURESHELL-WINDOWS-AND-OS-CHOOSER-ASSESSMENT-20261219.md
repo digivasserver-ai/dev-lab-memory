@@ -53,3 +53,10 @@ scope bounded below.
 - `/dev/kvm` appears as `crw-rw-rw-` (0666) — the mode is a lie; **SELinux denies the open**.
 - "Android is dull" — the interesting boundaries of this device are not UI: verified
   boot + SELinux + TTBR0/1 PAN + no root. Those are the walls any "OS swap" hits.
+
+Update (2026-12-19, later): the owner's vision grew from this question ("mobile versions of
+operating systems", "almost fully universal") — the vision as stated vs as evidence-scoped,
+with the decomposition and the adopted scoped wording, is recorded in
+`PURESHELL-VISION-EVIDENCE-SCOPE-20261219.md`. Short version: PureShell is the APPLICATION
+layer (shell + PE loader + harness), not the OS layer; the boot path stays closed by the
+walls above; the fork (stub-DLL vs Wine) is still open.
