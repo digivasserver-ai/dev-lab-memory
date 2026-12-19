@@ -88,3 +88,25 @@ debug-gated (`pe_debug` extra, FLAG_DEBUGGABLE), not a release surface. App inst
 r12s (debug build, versionCode/versionName unchanged: 12/1.4.0-float); all probes cleaned
 (files/ps_pe removed, /data/local/tmp/ps_b2.apk removed, app force-stopped, residue
 verified absent).
+
+**Answer-quality review (2026-12-19, owner-pasted review of the "can it run a full Windows
+environment" scoping answer):** structure and honesty accepted; seven tag/evidence gaps
+corrected on the spot. The durable discipline points, recorded because they generalize:
+(1) scoping answers must DEFINE their terms — "fixture" needed a definition (here:
+`conformance/pe/hello.c`, `int entry(void){return 42;}`, freestanding, `/nodefaultlib`,
+entry `mov w0,#42; ret` — no imports/CRT/DLLs); (2) multi-domain claims must state the
+observation status per domain — here all three domains (shell, runas_app, in-process
+untrusted_app_34) were DIRECTLY observed with `pe_run=0 exit=42`, each with its own probe,
+and the answer should have said so in one line instead of leaving "three domains" to trust;
+(3) one tag vocabulary — "package reality verified" reconciled to VERIFIED 2026-12-19 with
+the probe named (`zypper se wine` + Termux Packages grep); (4) time estimates get a basis
+or no unit — "weeks-scale stub-DLL" dropped; the honest shape is "cost scales with the
+target app's API surface, not the loader; without a named target app any time unit is
+ungrounded"; (5) hazard words get a concrete mechanism — MAP_FIXED hazard = the loader's
+`MAP_FIXED` at ImageBase silently unmaps any pre-existing mapping at that address
+(point-in-time clear here, not a guarantee; fix direction MAP_FIXED_NOREPLACE + relocations);
+(6) referenced artifacts (the boundary map) carry their own tag + date; (7) a fork answer
+ends with which branch the CURRENT evidence supports committing to — here: stub-DLL can
+start now (builds on the two measured primitives, no external gate, first decision = a
+named target app); Wine is behind the aarch64-Wine packaging gate (verified absent locally)
+and is a direction, not yet a project.
