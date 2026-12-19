@@ -102,12 +102,24 @@ upstream doesn't already have it):
 
 | candidate | gate 1 (helps project) | gate 2 (upstream lacks it) | verdict |
 |---|---|---|---|
-| `UpgradeAll-rules` dfea8df — IzzyOnDroid F-Droid hub + TwoFactorAuthenticator_Izzy rule | PASS-leaning: IzzyOnDroid is a major F-Droid repo builder; hubs are this repo's established pattern (14 hub files upstream) | **PASS** — no `IzzyOnDroid.json` in upstream `rules/hubs/` (checked live); upstream active (Feb-2026 commits) | **CONTRIBUTION-WORTHY, REWORK REQUIRED**: draft is on an Oct-2026 base; upstream added `auth_keywords` (Feb-2026) — rebase, validate JSON against current hub/app-rule schema, verify apt.izzysoft.de URLs + TFA mapping before any fork→PR |
+| `UpgradeAll-rules` dfea8df — IzzyOnDroid F-Droid hub + TwoFactorAuthenticator_Izzy rule | PASS-leaning: IzzyOnDroid is a major F-Droid repo builder; hubs are this repo's established pattern (14 hub files upstream) | **SUPERSEDED — see verdict**: no `IzzyOnDroid.json` in the MASTER tree, but the contribution already landed in the DEV schema | **ALREADY DELIVERED — NO ACTION.** Our own PR **#213** (digivasserver-ai, "Add IzzyOnDroid F-Droid repository hub" — same title as local dfea8df) was closed 2026-11-24 as superseded by xz-dev's PR **#217** ("Generate an Izzy-capable catalog without changing the legacy feed"), **MERGED the same day**. xz-dev's comment: the contribution was ported to the Android-facing dev schema "preserving the app and hub IDs"; it is deliberately absent from the master-schema catalog so signed 0.20.1 shows no unusable entry; compatible clients use the generated `rules-v2.json`. Re-verified live 2026-12-19 via `gh api search/issues ... is:pull-request` + PR files/comments |
 | `aoooa-webadb` e654748 — ADB_COMMANDS.md (215 ln) + DEVICES.md (60 ln) + README excerpt | **FAIL on DEVICES.md** (lab-specific device profiles — serves the lab, not the project); the command reference is generic but the project is 3-star, bilingual (CN conventions), 0 open issues/PRs | PASS — no equivalent docs upstream (root listing checked live) | **LEAVE LOCAL / LOW PRIORITY**: device-profile half is out; a minimal, convention-matched docs PR is possible but the effort/credibility ratio is poor |
 | `UpgradeAll` docs-arm-build — maintainer bio + FUNDING/CONTRIBUTING "sponsor-worthy" | **FAIL** — self-promotional content (personal contacts) in a third-party README | n/a | **DO NOT CONTRIBUTE** — branch stays local; reason recorded |
 
 Posting remains blocked regardless (token: `pull`-only on all three targets — re-verified
-2026-12-19); the fork→PR route is available for the one rework-required candidate.
+2026-12-19); with candidate #1 already delivered, **no fork→PR work is outstanding** from
+this review.
+
+**Process lesson (2026-12-19, the near-miss):** the first-pass review judged candidate #1
+"CONTRIBUTION-WORTHY, REWORK REQUIRED" because its gate-2 check looked at the master tree
+(`rules/hubs/`) and the issue tracker but NOT the PR list — despite this queue's own standing
+rule requiring "the issue tracker, the PR list and the current source." The PR-history search
+(`is:pull-request`) is what surfaced #213 (ours, closed as superseded) and #217 (the merged
+port) — and prevented a duplicate PR to a repo that had already merged the contribution in a
+different schema. Two durable rules: **(1)** gate 2 must search closed/merged PR history, not
+just the current tree — a merged contribution can live in a schema other than the one being
+checked (dev catalog vs master tree here); **(2)** when a local commit's title matches an
+upstream PR title, check that PR before anything else.
 
 **Public-site counterpart (2026-12-18, VERIFIED):** the live github.io site carried the
 REFUTED gateway claim in its community section ("netlink replies dropped, proved via a
