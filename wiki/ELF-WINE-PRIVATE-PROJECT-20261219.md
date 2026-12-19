@@ -50,3 +50,35 @@ Git: `git init -b main`, one commit `4273e6e`, working tree clean,
 Rung 1 per DESIGN.md: relocations — a fixture that runs correctly at a
 non-preferred base. Each rung needs its own host + on-device proof before
 any capability claim moves.
+
+## ADDENDUM 2026-12-19 — v1: Windows-native run implemented (VERIFIED host, INCONCLUSIVE on-device)
+
+Owner: "implement windows native run". Elf Wine commit `434843b` (local,
+no remote). `src/elfwine_pe.c` rewritten (seed lineage PureShell,
+Apache-2.0) to: bounds-validate all headers/dirs/sections/thunks; map
+preferred-base `MAP_FIXED_NOREPLACE` else anywhere; DIR64 relocations;
+import resolution via resolver callback (builtin: `stub.dll!stub_answer`→77,
+`elfwine.dll!elfwine_answer`→42, else loud fail); TLS callbacks with
+DLL_PROCESS_ATTACH; mprotect normalisation (headers R, sections per
+characteristics) before entry; EXE `int(void)` vs DLL `DllMain(base,1,NULL)`
+dispatch; run-info struct (base/delta/reloc/imports/tls/dll/perms).
+
+Fixtures are now **built, not copied**: `tools/build_fixtures.sh`
+(clang `--target=aarch64-windows-msvc` + `lld-link /Brepro` — arm64 rejects
+`/DYNAMICBASE:NO`; a NODEFAULTLIB stub DLL needs `/ENTRY:DllMain`) plus
+`tools/make_tls_fixture.py` (deterministic hand-crafted TLS PE, SHA-256
+`14397e55…`, because lld-link synthesises no TLS directory CRT-less —
+measured). Double-run rebuild hashes byte-identical (VERIFIED).
+
+Host suite `bash tools/build_host_test.sh` → ALL PASS: rung0 hello 42,
+rung1 reloc 55 (anywhere, reloc=1), rung2 imp 77 (imports=1), rung5 dll 42
+(dll=1), rung3 tls 42 (tls=1), perms=1 on every run. Two own-errors caught
+by running: a host_test ternary passing NULL out_rc (read as entry=-1), and
+a branch-offset error in the TLS generator (b.ne +20 vs +16) caught by
+`llvm-objdump` review before the run.
+
+**INCONCLUSIVE (not claimed):** on-device/in-app — PureShell's `libpejni`
+still carries the v0 baseline; v1 must be integrated there and re-proven
+in `untrusted_app` before any on-device claim. TLS thread storage itself
+(index/per-thread blocks) is not modelled; non-DIR64 reloc types fail
+loudly; rung 6 (real-world PE) not started. No Wine compatibility claimed.
